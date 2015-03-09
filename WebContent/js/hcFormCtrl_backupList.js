@@ -3,7 +3,7 @@
 //form1.hidden_fields.ddlProgramCode.rawValue = "1"; //Consumer Product Safety	
 //form1.hidden_fields.ddlCaseTypeCode.rawValue = "51605"; //Incident-Consumer
 //form1.hidden_fields.ddlSubjectTypeCode.rawValue = "1"; //Product
-
+//
 
 //Transport
 
@@ -16,7 +16,7 @@
 //form1.hidden_fields.ddlConsumerIndustryTypeCode.rawValue = "51746"; //Consumer but why this?
 
 //FOOD
-//form1.sfNotifier.ddlNotifierContactTypeCode = 531062; //Petitioner Requérant
+//form1.sfNotifier.ddlNotifierContactTypeCode = 531062; //Petitioner Requï¿½rant
 //form1.hidden_fields.ddlProgramCode.rawValue = "2"; Food
 
 //Cosmetic
@@ -30,7 +30,7 @@
 //case "Modification":					
 //		form1.hidden_fields.ddlNotificationTypeCode.rawValue = "520051";
 //		form1.hidden_fields.ddlCaseSubTypeCode.rawValue = "51679";
-//case "Arrêt de la vente":					
+//case "Arrï¿½t de la vente":					
 //		form1.hidden_fields.ddlNotificationTypeCode.rawValue = "520052";
 //		form1.hidden_fields.ddlCaseSubTypeCode.rawValue = "51680";
 
@@ -69,11 +69,11 @@ formApp.controller('hcFormCtrl', function ($scope) {
        {"id": "5", "name": "Medical Devices"}
     ];
     $scope.lstProgramsF= [
-       {"id": "1", "name": "Sécurité des produits de consommation"},                
-       {"id": "1", "name": "Cosmétiques"},
-       {"id": "2", "name": "Alimentation pré-marché"},
-       {"id": "3", "name": "Médicaments et produits de santé naturels"},
-       {"id": "5", "name": "Instruments médicaux"}
+       {"id": "1", "name": "Sï¿½curitï¿½ des produits de consommation"},                
+       {"id": "1", "name": "Cosmï¿½tiques"},
+       {"id": "2", "name": "Alimentation prï¿½-marchï¿½"},
+       {"id": "3", "name": "Mï¿½dicaments et produits de santï¿½ naturels"},
+       {"id": "5", "name": "Instruments mï¿½dicaux"}
     ];     
     
     //Food Market
@@ -99,7 +99,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
     
     $scope.lstFdSubTypesAdditiveF= [
        {"id": "531056", "name": "Additif alimentaire nouveau"},                
-       {"id": "527063", "name": "Élargissement d'utilisation"},
+       {"id": "527063", "name": "ï¿½largissement d'utilisation"},
        {"id": "532061", "name": "Niveau de changement d'utilisation"}
     ];
    
@@ -110,7 +110,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
     ]; 
                                 
     $scope.lstFdSubTypesFormulaF= [
-      {"id": "531129", "name": "Nouvelle préparation pour nourrisson"},                
+      {"id": "531129", "name": "Nouvelle prï¿½paration pour nourrisson"},                
       {"id": "531130", "name": "Changement majeur"},
       {"id": "531131", "name": "Changement mineur"}
     ];
@@ -122,7 +122,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
    ]; 
                                                            
    $scope.lstlstFdSubTypesNovelFdF= [
-     {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},                
+     {"id": "531126", "name": "Organisme gï¿½nï¿½tiquement modifiï¿½ (OGM)"},                
      {"id": "531127", "name": "Processus pour produits nouveaux"},
      {"id": "531128", "name": "Produit nouveau"}
    ];
@@ -135,8 +135,8 @@ formApp.controller('hcFormCtrl', function ($scope) {
    ]; 
                                                                                        
   $scope.lstlstFdSubTypesSuppFdF= [
-    {"id": "531058", "name": "Boisson énergisante caféinée"},                
-    {"id": "531059", "name": "Boisson énergisante non-caféinée"},
+    {"id": "531058", "name": "Boisson ï¿½nergisante cafï¿½inï¿½e"},                
+    {"id": "531059", "name": "Boisson ï¿½nergisante non-cafï¿½inï¿½e"},
     {"id": "531061", "name": "Substitut de nutrition"},
     {"id": "531060", "name": "Substitut de repas"}
   ];
@@ -152,7 +152,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
     {"id": "51746", "name": "Consommateurs"},                
     {"id": "531063", "name": "Consultant"},
     {"id": "51751", "name": "Fabricant"},
-    {"id": "531062", "name": "Requérant"}
+    {"id": "531062", "name": "Requï¿½rant"}
   ];
   
   $scope.lstSubjectTypes= [
@@ -171,7 +171,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
   ];
                          
   $scope.lstDocumentTypesFd= [
-    {"id": "531067", "name": "Réponse a une déficience"},                
+    {"id": "531067", "name": "Rï¿½ponse a une dï¿½ficience"},                
     {"id": "531068", "name": "Soumission"}
   ];
   
@@ -186,7 +186,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
   $scope.lstNotificationTypesF= [
     {"id": "520050", "name": "Nouvelle"},
     {"id": "520051", "name": "Modification"},                
-    {"id": "520052", "name": "Arrêt de la vente"}
+    {"id": "520052", "name": "Arrï¿½t de la vente"}
   ];
   
   $scope.lstContactTypes= [
@@ -197,7 +197,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
   ];
   
   $scope.lstContactTypesF= [	
-	{"id": "51747", "name": "Détaillant"},
+	{"id": "51747", "name": "Dï¿½taillant"},
     {"id": "51748", "name": "Distributeur"},                    
     {"id": "51751", "name": "Fabricant"},
     {"id": "51749", "name": "Importateur"}   
@@ -216,14 +216,14 @@ formApp.controller('hcFormCtrl', function ($scope) {
   ];
                                                    
   $scope.lstDocumentTypesCosmeF= [
-     {"id": "52020", "name": "Publicité"},                
+     {"id": "52020", "name": "Publicitï¿½"},                
      {"id": "52023", "name": "Correspondance"},
-     {"id": "52030", "name": "Preuve d'innocuité"},
+     {"id": "52030", "name": "Preuve d'innocuitï¿½"},
      {"id": "52054", "name": "Image - Produit"},
      {"id": "52055", "name": "Information sur l'importation"},
-     {"id": "52060", "name": "Étiquette - Marché"},                
-     {"id": "52061", "name": "Étiquette - Texte"},
-     {"id": "52069", "name": "Spécifications du produit"},
+     {"id": "52060", "name": "ï¿½tiquette - Marchï¿½"},                
+     {"id": "52061", "name": "ï¿½tiquette - Texte"},
+     {"id": "52069", "name": "Spï¿½cifications du produit"},
      {"id": "52089", "name": "Autre"}
   ];
   });
