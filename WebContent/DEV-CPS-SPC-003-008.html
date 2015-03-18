@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+		wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Consumer Product Incident Report - Form for Industry</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<!-- Meta data -->
+<meta name="description" content="Health Canada Forms">
+<!-- Meta data-->
+<!--[if gte IE 9 | !IE ]><!-->
+
+<link href="./assets/favicon.ico" rel="icon" type="image/x-icon">
+<link rel="stylesheet" href="./css/wet-boew.min.css">
+<!--<![endif]-->
+<link rel="stylesheet" href="./css/theme.min.css">
+<!--[if lt IE 9]>
+<link href="./assets/favicon.ico" rel="shortcut icon" />
+
+<link rel="stylesheet" href="./css/ie8-wet-boew.min.css" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="./js/ie8-wet-boew.min.js"></script>
+<![endif]-->
+<!--[if lte IE 9]>
+
+
+<![endif]-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="js/hcFormCtrl.js"></script>
+<!--<script src="js/angular-aria.min.js"></script>
+
+<script src="./js/jquery-2.1.1.min.js"></script>
+<noscript>
+<link rel="stylesheet" href="./css/noscript.min.css" />
+</noscript>
+<script>dataLayer1 = [];</script>
+</head>
+
+<body vocab="http://schema.org/" typeof="WebPage">
+<!-- Google Tag Manager -->
+<noscript>
+<iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer1'?'&l='+l:'';j.async=true;j.src='//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer1','GTM-TLGQ9K');</script> 
+<!-- End Google Tag Manager -->
+<ul id="wb-tphp">
+  <li class="wb-slc"> <a class="wb-sl" href="#wb-cont">Skip to main content</a> </li>
+  <li class="wb-slc visible-sm visible-md visible-lg"> <a class="wb-sl" href="#wb-info">Skip to "About this site"</a> </li>
+</ul>
+<header role="banner">
+  <div id="wb-bnr" class="container">
+    <section id="wb-lng" class="visible-md visible-lg text-right">
+      <h2 class="wb-inv">Language selection</h2>
+      <div class="row">
+        <div class="col-md-12">
+          <ul class="list-inline margin-bottom-none">
+            <li><a lang="fr" href="content-fr.html">Français</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <div class="row">
+      <div class="brand col-xs-8 col-sm-9 col-md-6"> <a href="http://www.canada.ca/en/index.html">
+        <object type="image/svg+xml" tabindex="-1" data="./assets/sig-blk-en.svg">
+        </object>
+        <span class="wb-inv"> Government of Canada</span></a> </div>
+      <section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
+        <h2>Search and menus</h2>
+        <ul class="list-inline text-right chvrn">
+          <li><a href="#mb-pnl" title="Search and menus" aria-controls="mb-pnl" class="overlay-lnk" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Search and menus</span></span></span></a></li>
+        </ul>
+        <div id="mb-pnl"></div>
+      </section>
+      <section id="wb-srch" class="col-xs-6 text-right visible-md visible-lg">
+        <h2 class="wb-inv">Search</h2>
+        <form action="#" method="post" name="cse-search-box" role="search" class="form-inline">
+          <div class="form-group">
+            <label for="wb-srch-q" class="wb-inv">Search website</label>
+            <input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="wb-srch-q" type="search" value="" size="27" maxlength="150" placeholder="Search Canada.ca">
+            <datalist id="wb-srch-q-ac"> 
+              <!--[if lte IE 9]><select><![endif]--> 
+              <!--[if lte IE 9]></select><![endif]--> 
+            </datalist>
+          </div>
+          <div class="form-group submit">
+            <button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Search</span></button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+  <nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-fetch="./ajax/sitemenu-en.html" typeof="SiteNavigationElement">
+    <h2 class="wb-inv">Topics menu</h2>
+    <div class="container nvbar">
+      <div class="row">
+        <ul class="list-inline menu">
+          <li><a href="http://www.esdc.gc.ca/en/jobs/index.page">Jobs</a></li>
+          <li><a href="http://www.cic.gc.ca/english/index.asp">Immigration</a></li>
+          <li><a href="http://travel.gc.ca/">Travel</a></li>
+          <li><a href="http://www.canada.ca/en/services/business/index.html">Business</a></li>
+          <li><a href="http://www.canada.ca/en/services/benefits/index.html">Benefits</a></li>
+          <li><a href="http://healthycanadians.gc.ca/index-eng.php">Health</a></li>
+          <li><a href="http://www.canada.ca/en/services/taxes/index.html">Taxes</a></li>
+          <li><a href="http://www.canada.ca/en/services/index.html">More services</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <nav role="navigation" id="wb-bc" class="" property="breadcrumb">
+    <h2 class="wb-inv">You are here:</h2>
+    <div class="container">
+      <div class="row">
+        <ol class="breadcrumb">
+          <li><a href="http://www.canada.ca/en/index.html">Home</a></li>
+          <li>Content page</li>
+        </ol>
+      </div>
+    </div>
+  </nav>
+</header>
+<!-- Main page content -->
+<main role="main" property="mainContentOfPage" class="container">
+  <h1 property="name" id="wb-cont">Consumer Product Incident Report - Form for Industry</h1>
+   	<p><small>Fields marked with an asterisk(*) must be filled in.</small></p>
+   
+  
+ <div class="wb-frmvld">
+  	<form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
+   		autocomplete="off">
+   		
+   	  
+   	  <div class="report">   	      	  		 	
+   	 	<fieldset> 
+   	 		<legend>Report - Section 1</legend>    	 		
+   	 		<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>    		   
+   	  		
+   	  		<div class="row">
+   				<div class="col-md-6 pull-left">    		
+    		 			
+    			  	<div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Report Type:</span></label>
+    							<div class="col-sm-10">
+    							  <select class="form-control" id="report_catReportTypeId" ng-model="report.catReportTypeId" required/>
+    							  	<option value="">Select a Report Type</option> 
+    							  	<option value="52386">New</option>  									
+  									<option value="52387">Update</option>  									  						 			
+								  </select>
+								</div>
+					</div>
+					
+					<div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report.caseIdentifier">Case Number:</label><br>
+            			<div class="col-sm-10"><input class="form-control" id="report.caseIdentifier" ng-model="report.caseIdentifier" type="text"          			
+            				placeholder="ex.2014-000001" maxlength="11"/></div>
+        			</div>					
+					
+					<div class="form-group"><label for="report_internalNumber"><span class="field-name">Internal Number:</span></label>					
+    					<div class="col-sm-10"><input class="form-control" id="report_internalNumber" ng-model="report.internalNumber" type="text" placeholder="Internal Number" maxlength="11"/></div>
+    				</div>    				
+					<div class="form-group"><label for="report_catProductTypeId"><span class="field-name">Product Type:</span></label><br> 
+    					<div class="col-sm-10">
+    					<select class="form-control" id="report_catProductTypeId" ng-model="report.catProductTypeId"/>
+    						<option value="">Select a Product Type</option>
+  							<option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option> 													
+  						</select></div>						
+					</div>  
+				</div>
+				<div class="col-md-6 pull-right">					
+					<div class="form-group"><label>Purpose of Report:</label>														
+						<div class="checkbox col-sm-10" >
+							<label for="report_purposeReport142"><input type="checkbox" name="purposeReport" value="518073" id="report_purposeReport142" ng-model="report.purposeReport142" />&#160;&#160;14(2) - Information regarding incident (Section 7 not required)</label>
+						</div>
+						<div class="checkbox col-sm-10">
+							<label for="report_purposeReport143"><input type="checkbox" name="purposeReport" value="518074" id="report_purposeReport143" ng-model="report.purposeReport143"/>&#160;&#160;14(3) - Manufacturer/Importer report (Section 7 required)</label>
+						</div>
+						<div class="checkbox col-sm-10">
+							<label for="report_purposeReportNotification"><input type="checkbox" name="purposeReport" value="518075" id="report_purposeReportNotification" ng-model="report.purposeReportNotification"/>&#160;&#160;Notification - evaluated as not an incident</label>
+						</div> 
+					</div>
+					
+   				</div>
+     		</div>  
+    	 </fieldset>
+    	 <br>
+    	 <p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
+			<a href="#section6" aria-label="You want to report to Health Canada with no changes to the content of the report, go to Where you got the product - Section 6." >Where you got the product - Section 6.</a>			 
+		</p>
+		 
+    </div>
+   
+    <div class="submitter">    	
+      <fieldset>	
+    		<legend>Who is reporting - Section 2</legend>
+      <div class="row">
+	   		<div class="col-md-6 pull-left">     		
+	      		 <div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<textarea class="form-control" id="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"/></textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">
+	    		<div class="form-group"><label for="submitter_address"><span class="field-name">Address (number and street):</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<textarea class="form-control" id="submitter_address" ng-model="submitter.address" placeholder="Address" rows="1" cols="60" maxlength="100"/></textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+     </div>
+      <div class="row">
+	   		<div class="col-md-6 pull-left"> 
+	    		<div class="form-group"><label for="submitter_city"><span class="field-name">City:</span></label><br>					
+	    					<div class="col-sm-10">    						
+	    						<textarea class="form-control" id="submitter_city" ng-model="submitter.city" placeholder="City" rows="1" cols="60" maxlength="50"/>
+	    						</textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">
+	    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="text" id="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10"/>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	    <div class="row">
+	   		<div class="col-md-6 pull-left">      				   		
+	    		<div class="form-group">    		
+	   						<label for="submitter_lstCountries"><span class="field-name">Country:</span></label><br>  
+	    					<div class="col-sm-10">
+	    					  <select class="form-control" id="submitter_lstCountries" ng-model="submitter.lstCountries"/>
+	    						<option value="">Select a Country</option>
+	  							<option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option> 													
+	  						  </select>
+	  						</div>
+	  		    </div>
+	  		</div>
+	  		<div class="col-md-6 pull-right">
+	  			<div class="form-group">			
+	  					 <div ng-show="submitter.lstCountries==3"><label for="submitter_country"><span class="field-name">Other Country:</span></label><br>  					 						
+	    					<div class="col-sm-10"><textarea class="form-control" id="submitter_country" ng-model="submitter.country" placeholder="Enter a Country" rows="1" cols="30" maxlength="50"/></textarea></div>
+	    				 </div>  										
+				</div>
+			</div>
+		</div>
+		<div class="row">
+	    	<div class="col-md-6 pull-left"> 
+				 <div class="form-group">    		  
+	    			<div ng-show="submitter.lstCountries==1"><label for="submitter_lstProvinces"><span class="field-name">Province:</span></label><br> 
+	    				<div class="col-sm-10">
+	    				<select class="form-control" id="submitter_lstProvinces" ng-model="submitter.lstProvinces"/>
+	    					<option value="">Select a Province</option>
+	  						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option> 													
+	  					</select>
+	  					</div>
+	  				</div>
+	  				<div ng-show="submitter.lstCountries==2"><label for="submitter_lstStates"><span class="field-name">State:</span></label><br>
+	  					<div class="col-sm-10">
+	  					<select class="form-control" id="submitter_lstStates" ng-model="submitter.lstStates"/>
+	    					<option value="">Select a State</option>
+	  						<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option> 													
+	  					</select>
+	  					</div>
+	  				</div>  					
+	  				<div ng-show="submitter.lstCountries==3"><label for="submitter_provinceRegion"><span class="field-name">Region:</span></label><br>					
+	    				<div class="col-sm-10">
+	    					<textarea class="form-control" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" placeholder="Enter a Region" rows="1" cols="30" maxlength="50"/>
+	    					</textarea>
+	    				</div>
+	    			</div>  										
+				</div>
+			</div>		
+			<div class="col-md-6 pull-right">
+					<div class="form-group"><label for="submitter_website"><span class="field-name">Website:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<textarea class="form-control" id="submitter_website" ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50"/></textarea>
+		    					</div>
+		    		</div>     
+				
+	   		</div>
+	   	</div>
+   		<div class="row">
+	   		<div class="col-md-6 pull-left">   		  		
+	   			<div class="form-group"><label for="submitter_catContactContextId" class="required"><span class="field-name">Who are you?:</span></label><br>
+	    					<div class="col-sm-10">
+	    						<select class="form-control" id="submitter_catContactContextId" ng-model="submitter.catContactContextId" required/>
+	  									<option value="">Who are you</option>
+	  									<option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>   						 			
+								</select>
+							</div>
+				</div>
+			</div>
+			<div class="col-md-6 pull-right"> 	
+				<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<textarea class="form-control" type="text" id="submitter_personName" ng-model="submitter.personName" required placeholder="Name" maxlength="50"/>
+	    						</textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	    <div class="row">
+	   		<div class="col-md-6 pull-left">  
+				<div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title:</span></label><br>					
+	    					<div class="col-sm-10">    						
+	    						<textarea class="form-control" id="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"/>
+	    						</textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">    		
+	    		<div class="form-group"><label for="submitter_email"><span class="field-name">Email:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="email" id="submitter_email" ng-model="submitter.email" placeholder="Email" maxlength="50"/>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	     <div class="row">
+	   		<div class="col-md-6 pull-left">
+	    		<div class="form-group"><label for="submitter_telephoneNunber"><span class="field-name">Telephone:</span> A Telephone Number OR Fax is mandatory</label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="tel" id="submitter_telephoneNunber" ng-model="submitter.telephoneNunber" placeholder="Telephone" maxlength="50"/>	    						
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right"> 
+				<div class="form-group"><label for="submitter_faxNunber"><span class="field-name">Fax:</span> A Telephone Number OR Fax is mandatory</label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="tel" id="submitter_faxNunber" ng-model="submitter.faxNunber" placeholder="Fax" maxlength="50"/>
+	    					</div>
+	    		</div>
+	    	</div>
+    	</div>
+    
+    	
+		   <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
+		    <div class="form-group"><label for="submitter_cbiClaimCodeId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
+					basis of the definition under Section 2 of the <i>Canada Consumer Product Safety Act</i> (CCPSA). Select Yes or No.</span></label><br>					
+		    		<div class="col-sm-10">
+		    			<select class="form-control" id="submitter_cbiClaimCodeId" ng-model="submitter.cbiClaimCodeId" required/>
+		  						<option value="">Select a value</option>
+		  						<option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>		  										 			
+						</select>
+		    		</div>
+		    </div>
+		    <div class="form-group"><label for="submitter_releaseInfoId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+					safety and/or to the supplier of the product so that they may evaluate this incident. Select Yes or No.</span></label>
+		    		<div class="col-sm-10">
+		    			<select class="form-control" id="submitter_releaseInfoId" ng-model="submitter.releaseInfoId" required/>
+		  						<option value="">Select a value</option>		  						
+		  						<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option> 		  						
+		  				</select>				 			
+					</div>
+			</div>		 
+	   	
+	   	
+			<div class="form-group">
+				<p><small>Under the CCPSA manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
+				information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
+				prosecution.</small></p>
+				<p><small>Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this report is collected under the authority of the
+				<i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to consumer product safety, including monitoring product safety trends.
+				Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives
+				you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
+				Reporting System" (HC PPU 088).</small></p>
+				<p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" aria-label="Contact the Privacy Coordinator if you you require clarification about personal information.">contact our Privacy Coordinator</a>.</small></p>
+			
+			</div>
+				 
+   		</fieldset>
+   	</div>
+    <div id="incident">
+    	<fieldset>
+    		<legend>Incident - Section 3</legend>
+    		<div id="descriptionAddPerson">    	 			
+	   		<p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>t 
+	   		</div>
+	   		<p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
+	   		
+	   		<div class="panel panel-primary" ng-repeat="affectedperson in affectedpersons">	   			
+	   			<div class="panel-heading"><h3 class="panel-title">Affected Person {{affectedpersons.$index}}</h3></div>
+	   			<div class="panel-body">
+	   				 	<div class="row">
+	   				 		<div class="col-md-6 pull-left">	   				 		
+			   				 	<div class="form-group"><label for="affectedperson_incidentDate" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+									<div class="col-sm-10">
+										<input class="form-control" id="affectedperson_incidentDate" ng-model="affectedperson.incidentDate" type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
+									</div>		   				 
+			   				    </div>
+			   				</div>
+			   				<div class="col-md-6 pull-right">
+			   				    <div class="form-group"><label for="affectedperson_catGenderId">Sex:</label><br>
+			    					 <div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_catGenderId" ng-model="affectedperson.catGenderId"/>
+			  									<option value="">Sex</option>
+			  									<option ng-repeat="obj in lstSex" value="{{obj.id}}">{{obj.name}}</option>   						 			
+										</select>
+									</div>
+			   				    </div>
+			   				 </div>
+			   			</div>
+			   			<div class="row">		 	
+			   				 <div class="col-md-6 pull-left">   
+			   				    <div class="form-group"><label for="affectedperson_ageRange">Age Range</label><br>
+			    					 <div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_ageRange" ng-model="affectedperson.ageRange"/>
+			  									<option value="">Age Range</option>
+			  									<option value="1">0-2</option>
+			  									<option value="2">More than 2</option>   						 			
+										</select>
+									</div>
+			   				    </div>			   				  
+			   				    
+			   				 </div>
+			   				 <div class="col-md-6 pull-right">
+			   				 	<div class="form-group" ng-show="affectedperson.ageRange==1"><label for="affectedperson_ageMonth"><span class="field-name">Age (months):</span></label><br>
+	    							<div class="col-sm-10">
+	    								<input class="form-control" type="number" id="affectedperson_ageMonth" ng-model="affectedperson.ageMonth" min="1" max="24"/>
+	    							</div>
+	   							</div>
+	   							 <div class="form-group" ng-show="affectedperson.ageRange==2"><label for="affectedperson_ageYear"><span class="field-name">Age (years):</span></label><br>
+	    							<div class="col-sm-10">
+	    								<input class="form-control" type="number" id="affectedperson_ageYear" ng-model="affectedperson.ageYear" min="3" max="150"/>
+	    							</div>
+	   							</div>		     
+	   						 </div>
+	   				    </div>
+	   				    <div class="row">
+	   				    	<div class="col-md-6 pull-left">
+			   				    <div class="form-group"><label for="affectedperson_catIncidentTypeId" class="required">Incident Type:</label><br>
+			    					<div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_catIncidentTypeId" ng-model="affectedperson.catIncidentTypeId" required/>
+			  									<option value="">Incident Type</option>
+			  									<option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>   						 			
+										</select>
+										<!--{{affectedpersons.length===1}}--->										
+										<input type="hidden" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">
+									</div>
+			   				    </div>
+			   				 </div>
+			   				 <div class="col-md-6 pull-right">
+			   				    <div class="form-group"><label for="affectedperson_catInjuryTypeId" class="required">Injury Type:</label><br>
+			    					<div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_catInjuryTypeId" ng-model="affectedperson.catInjuryTypeId" required/>
+			  									<option value="">Injury Type</option>
+			  									<option ng-repeat="obj in lstInjury" value="{{obj.id}}">{{obj.name}}</option>   						 			
+										</select>
+									</div>
+			   				    </div>
+			   				  </div>
+	   				    </div>
+	   				     <div class="row">
+	   				    	<div class="col-md-6 pull-left">
+			   				    <div class="form-group"><label for="affectedperson_catTreatmentTypeId" class="required">Treatment Type:</label><br>
+			    					<div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_catTreatmentTypeId" ng-model="affectedperson.catTreatmentTypeId" required/>
+			  									<option value="">Treatment Type</option>
+			  									<option ng-repeat="obj in lstTreatment" value="{{obj.id}}">{{obj.name}}</option>   						 			
+										</select>
+									</div>
+			   				    </div>
+			   				 </div>
+			   				 <div class="col-md-6 pull-right">
+			   				    <div class="form-group"><label for="affectedperson_catBodyPartId">Body Part:</label><br>
+			    					<div class="col-sm-10">
+			    						<select class="form-control" id="affectedperson_catBodyPartId" ng-model="affectedperson.catBodyPartId" />
+			  									<option value="">Body Part</option>
+			  									<option ng-repeat="obj in lstBodyPart" value="{{obj.id}}">{{obj.name}}</option>   						 			
+										</select>
+									</div>
+			   				    </div>
+			   				 </div>
+			   		</div>
+			   		<div ng-show="{{affectedpersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Remove
+            	 	</button></div>
+	   	      </div>	   			 
+	   		</div>    
+	   		<div>
+	   			<div class="form-group">
+        			<div ng-show="{{affectedpersons.length < 11}}"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person
+        			</button></div>        			
+        			
+       			</div>
+       		</div> 
+       	
+     </fieldset> 
+     <fieldset>	
+     		<div class="row">
+     			<div class="col-md-6 pull-left">    
+		   			<div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of people affected:</span></label><br>
+		    			<div class="col-sm-10">
+		    				<input class="form-control" type="number" id="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Number of people affected" min="1"/>
+		    			</div>
+		   			</div>
+		   		</div>
+	   			<div class="col-md-6 pull-right">
+		   			<div class="form-group"><label for="incident_description" class="required"><span class="field-name">Describe the Incident:</span></label><br>
+		    			<div class="col-sm-10">
+		   					<p><small>Characters remaining: <span>{{2000-incident.description.length}}</span></small></p>    
+		   				</div>
+		    			<div class="col-sm-10">
+		    				<textarea class="form-control" id="incident_description" ng-model="incident.description" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="40" maxlength="2000"/>
+		    				</textarea>
+						</div>
+		   			</div>
+		   		</div>		  
+	   		</div>	 
+   	 </fieldset>
+   </div>
+   	
+   	<div id="product"> 
+   		<fieldset>
+   			<legend>Product - Section 4</legend>
+   			<div class="row">
+	   			<div class="col-md-6 pull-left">
+		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Product Brand and Name:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<textarea class="form-control" id="product_productBrandName" ng-model="product.productBrandName" required placeholder="Product Brand and Name" rows="1" cols="40" maxlength="100"/>
+			    					</textarea>
+			    				</div>
+		    		</div>
+		    	</div>
+		    </div>
+    		<p><small>Please include any of the information below that you can find on the product or packaging</small></p>
+    		<div class="row">
+	   			<div class="col-md-6 pull-left">
+		    		<div class="form-group"><label for="product_modelNumber"><span class="field-name">Model Number:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_modelNumber" ng-model="product.modelNumber" placeholder="Model Number" maxlength="50"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    	<div class="col-md-6 pull-right">
+		    		<div class="form-group"><label for="product_serialNumber"><span class="field-name">Serial Number:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_serialNumber" ng-model="product.serialNumber" placeholder="Serial Number" maxlength="45"/>
+		    					</div>
+		    		</div>
+		    	</div>
+    		</div>
+    		<div class="row">
+	   			<div class="col-md-6 pull-left">
+		    		<div class="form-group"><label for="product_dateCode"><span class="field-name">Date Codes:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_dateCode" ng-model="product.dateCode" placeholder="Date Codes" maxlength="50"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    	<div class="col-md-6 pull-right">
+		    		<div class="form-group"><label for="product_upc"><span class="field-name">Universal Product Code / UPC / Bar Code:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_upc" ng-model="product.upc" placeholder="UPC / Bar Code" maxlength="20"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    </div>
+		    <div class="row">
+	   			<div class="col-md-6 pull-left">
+		    		<div class="form-group"><label for="product_certification"><span class="field-name">Certification / Standards: (e.g. CSA, ULC stickers):</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_certification" ng-model="product.certification" placeholder="Certification / Standards" maxlength="50"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    	<div class="col-md-6 pull-right">
+		    		<div class="form-group"><label for="product_batchNumber"><span class="field-name">Batch Number:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="product_batchNumber" ng-model="product.batchNumber" placeholder="Batch Number" maxlength="45"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    </div>
+		     <div class="row">
+	   			<div class="col-md-6 pull-left">
+	    			<div class="form-group"><label for="product.description" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span></label><br>
+		    			<div class="col-sm-10">
+		   					<div class="pull-left"><small>Characters remaining: <span>{{1500-product.description.length}}</span></small></div>    
+		   				</div>
+		    			<div class="col-sm-10">
+		    				<textarea class="form-control" id="product.description" ng-model="product.description" required placeholder="Product description" rows="5" cols="40" maxlength="1500"/>
+		    				</textarea>
+						</div>
+		   			</div>
+		   		</div>
+		   	</div>		
+   		</fieldset>    		
+   	</div>
+   <div id="productlbl"> 
+   	<fieldset>
+   		<legend>Manufacturer from the product label or package - Section 5</legend>
+   		<div class="row">
+   			<div class="col-md-6 pull-left">     		
+	      		 <div class="form-group"><label for="productlbl_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>					
+	    					<div class="col-sm-10"><textarea class="form-control" id="productlbl_organizationName" ng-model="productlbl.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"/></textarea></div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">
+	    		<div class="form-group"><label for="productlbl_address"><span class="field-name">Address (number and street):</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<textarea class="form-control" id="productlbl_address" ng-model="productlbl.address" placeholder="Address" rows="1" cols="60" maxlength="100"/></textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	    <div class="row">
+	    	<div class="col-md-6 pull-left">	    	
+	    		<div class="form-group"><label for="productlbl_city"><span class="field-name">City:</span></label><br>					
+	    					<div class="col-sm-10">    						
+	    						<textarea class="form-control" id="productlbl_city" ng-model="productlbl.city" placeholder="City" rows="1" cols="60" maxlength="50"/>
+	    						</textarea>
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">
+	    		<div class="form-group"><label for="productlbl_postalcode"><span class="field-name">Postal Code:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="text" id="productlbl_postalcode" ng-model="productlbl.postalcode" placeholder="Postal Code" maxlength="10"/>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	    <div class="row">
+	    	<div class="col-md-6 pull-left">
+	    		<div class="form-group">    		
+	   						<label for="productlbl_lstCountries"><span class="field-name">Country:</span></label><br>  
+	    					<div class="col-sm-10">
+	    					  <select class="form-control" id="productlbl_lstCountries" ng-model="productlbl.lstCountries"/>
+	    						<option value="">Select a Country</option>
+	  							<option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option> 													
+	  						  </select>
+	  						</div>
+	  		    </div>
+	  		</div>
+	  		<div class="col-md-6 pull-right">
+	  			<div class="form-group">			
+	  					 <div ng-show="productlbl.lstCountries==3"><label for="productlbl_country"><span class="field-name">Other Country:</span></label><br>					
+	    					<div class="col-sm-10"><textarea class="form-control" id="productlbl_country" ng-model="productlbl.country" placeholder="Enter a Country" rows="1" cols="30" maxlength="50"/></textarea></div>
+	    				 </div>  										
+				</div>
+			</div>
+		</div>
+		<div class="row">
+	    	<div class="col-md-6 pull-left"> 
+				 <div class="form-group">    		  
+	    			<div ng-show="productlbl.lstCountries==1"><label for="productlbl_lstProvinces"><span class="field-name">Province:</span></label><br> 
+	    				<div class="col-sm-10">
+	    				<select class="form-control" id="productlbl_lstProvinces" ng-model="productlbl.lstProvinces"/>
+	    					<option value="">Select a Province</option>
+	  						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option> 													
+	  					</select>
+	  					</div>
+	  				</div>
+	  				<div ng-show="productlbl.lstCountries==2"><label for="productlbl_lstStates"><span class="field-name">State:</span></label><br>
+	  					<div class="col-sm-10">
+	  					<select class="form-control" id="productlbl_lstStates" ng-model="productlbl.lstStates"/>
+	    					<option value="">Select a State</option>
+	  						<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option> 													
+	  					</select>
+	  					</div>
+	  				</div>  					
+	  				<div ng-show="productlbl.lstCountries==3"><label for="productlbl_provinceRegion"><span class="field-name">Region:</span></label><br>					
+	    				<div class="col-sm-10">
+	    					<textarea class="form-control" id="productlbl_provinceRegion" ng-model="productlbl.provinceRegion" placeholder="Enter a Region" rows="1" cols="30" maxlength="50"/>
+	    					</textarea>
+	    				</div>
+	    			</div>  										
+				</div>
+			</div>		
+			<div class="col-md-6 pull-right">
+					<div class="form-group"><label for="productlbl_website"><span class="field-name">Website:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<textarea class="form-control" id="productlbl_website" ng-model="productlbl.website" placeholder="Website" rows="1" cols="60" maxlength="50"/></textarea>
+		    					</div>
+		    		</div>     
+				
+	   		</div>
+	   	</div>
+	   	<div class="row">
+	    	<div class="col-md-6 pull-left">	   		   		    		
+	    		<div class="form-group"><label for="productlbl_email"><span class="field-name">Email:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="email" id="productlbl_email" ng-model="productlbl.email" placeholder="Email" maxlength="50"/>
+	    					</div>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right">
+	    		<div class="form-group"><label for="productlbl_telephoneNumber"><span class="field-name">Telephone:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="tel" id="productlbl_telephoneNumber" ng-model="productlbl.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+	    					</div>
+	    		</div>
+	    	</div>
+	    </div>
+	    <div class="row">
+	    	<div class="col-md-6 pull-left">
+				<div class="form-group"><label for="productlbl_faxNumber"><span class="field-name">Fax:</span></label><br>					
+	    					<div class="col-sm-10">
+	    						<input class="form-control" type="tel" id="productlbl_faxNumber" ng-model="productlbl.faxNumber" placeholder="Fax" maxlength="50"/>
+	    					</div>
+	    		</div>
+	    	</div>
+    	</div>
+   		</fieldset>    		
+   	</div>
+    <div id="wheregotprdct">
+   		<fieldset>   		
+   			<legend id="section6">Where you got the product - Section 6</legend>
+   			<p><small>If you are not the manufacturer or importer, you must notify the person from whom you received the product, of this incident, within 2 days. CCPSA 14(2).</small></p>
+   			
+   		   	<div class="row">
+				<div class="col-md-6 pull-left"> 		
+		   			<div class="form-group"><label for="wheregotprdct_acquiredProductDate"><span class="field-name">When was the product acquired? (may be approximate): </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+											<div class="col-sm-10">
+												<input class="form-control" id="wheregotprdct_acquiredProductDate" ng-model="wheregotprdct.acquiredProductDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+											</div>		   				 
+					 </div>
+				</div>
+				<div class="col-md-6 pull-right"> 
+		   			<div class="form-group"><label for="wheregotprdct_catContactContextId"><span class="field-name">From whom did you get the product?:</span></label><br>
+		    					<div class="col-sm-10">
+		    						<select class="form-control" id="wheregotprdct_catContactContextId" ng-model="wheregotprdct.catContactContextId" />
+		  									<option value="">From whom did you get the Product</option>
+		  									<option ng-repeat="obj in lstProductFromWhom" value="{{obj.id}}">{{obj.name}}</option>   						 			
+									</select>
+								</div>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6 pull-left">     		
+		      		 <div class="form-group"><label for="wheregotprdct_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>					
+		    					<div class="col-sm-10"><textarea class="form-control" id="wheregotprdct_organizationName" ng-model="wheregotprdct.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"/></textarea></div>
+		    		</div>
+		    	</div>
+		    	<div class="col-md-6 pull-right">
+		    		<div class="form-group"><label for="wheregotprdct_address"><span class="field-name">Address (number and street):</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<textarea class="form-control" id="wheregotprdct_address" ng-model="wheregotprdct.address" placeholder="Address" rows="1" cols="60" maxlength="100"/></textarea>
+		    					</div>
+		    		</div>
+		    	</div>
+		    </div>
+		    <div class="row">
+				<div class="col-md-6 pull-left">   
+		    		<div class="form-group"><label for="wheregotprdct_city"><span class="field-name">City:</span></label><br>					
+		    					<div class="col-sm-10">    						
+		    						<textarea class="form-control" id="wheregotprdct_city" ng-model="wheregotprdct.city" placeholder="City" rows="1" cols="60" maxlength="50"/>
+		    						</textarea>
+		    					</div>
+		    		</div>
+		    	</div>
+		        <div class="col-md-6 pull-right"> 
+		    		<div class="form-group"><label for="wheregotprdct_postalcode"><span class="field-name">Postal Code:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="text" id="wheregotprdct_postalcode" ng-model="wheregotprdct.postalcode" placeholder="Postal Code" maxlength="10"/>
+		    					</div>
+		    		</div> 
+		    	</div>
+		    </div> 
+		    <div class="row">
+				<div class="col-md-6 pull-left">    				   		
+		    		<div class="form-group">    		
+		   						<label for="wheregotprdct_lstCountries"><span class="field-name">Country:</span></label><br>  
+		    					<div class="col-sm-10">
+		    					  <select class="form-control" id="wheregotprdct_lstCountries" ng-model="wheregotprdct.lstCountries"/>
+		    						<option value="">Select a Country</option>
+		  							<option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option> 													
+		  						  </select>
+		  						</div>
+		  		    </div>
+		  		 </div>
+		  		 <div class="col-md-6 pull-right"> 
+		  			<div class="form-group">			
+		  					 <div ng-show="wheregotprdct.lstCountries==3"><label for="wheregotprdct_country"><span class="field-name">Other Country:</span></label><br>					
+		    					<div class="col-sm-10"><textarea class="form-control" id="wheregotprdct_country" ng-model="wheregotprdct.country" placeholder="Enter a Country" rows="1" cols="30" maxlength="50"/></textarea></div>
+		    				 </div>  										
+					</div>
+				</div>
+			 </div>
+			 <div class="row">
+				<div class="col-md-6 pull-left"> 
+					 <div class="form-group">    		  
+		    			<div ng-show="wheregotprdct.lstCountries==1"><label for="wheregotprdct_lstProvinces"><span class="field-name">Province:</span></label><br> 
+    						<div class="col-sm-10">
+    						<select class="form-control" id="wheregotprdct_lstProvinces" ng-model="wheregotprdct.lstProvinces"/>
+    							<option value="">Select a Province</option>
+  								<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option> 													
+  							</select>
+  							</div>
+  						</div>
+		  				<div ng-show="wheregotprdct.lstCountries==2"><label for="wheregotprdct_lstStates"><span class="field-name">State:</span></label><br>
+		  					<div class="col-sm-10">
+		  					<select class="form-control" id="wheregotprdct_lstStates" ng-model="wheregotprdct.lstStates"/>
+		    					<option value="">Select a State</option>
+		  						<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option> 													
+		  					</select>
+		  					</div>
+		  				</div>  					
+		  				<div ng-show="wheregotprdct.lstCountries==3"><label for="wheregotprdct_provinceRegion"><span class="field-name">Region:</span></label><br>					
+		    				<div class="col-sm-10">
+		    					<textarea class="form-control" id="wheregotprdct_provinceRegion" ng-model="wheregotprdct.provinceRegion" placeholder="Enter a Region" rows="1" cols="30" maxlength="50"/>
+		    					</textarea>
+		    				</div>
+		    			</div>    										
+					</div>
+				</div>
+				<div class="col-md-6 pull-right"> 
+					<div class="form-group"><label for="wheregotprdct_website"><span class="field-name">Website:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<textarea class="form-control" id="wheregotprdct_website" ng-model="wheregotprdct.website" placeholder="Website" rows="1" cols="60" maxlength="50"/></textarea>
+		    					</div>
+		    		</div>     
+			   </div>
+   			</div>
+   			<div class="row">
+   				<div class="col-md-6 pull-left">   				
+					<div class="form-group"><label for="wheregotprdct_personName"><span class="field-name">Name:</span></label><br>					
+				    			<div class="col-sm-10">
+				    				<textarea class="form-control" type="text" id="wheregotprdct_personName" ng-model="wheregotprdct.personName" placeholder="Name" maxlength="50"/>
+				    				</textarea>
+				    			</div>
+				    </div>
+				</div> 
+				<div class="col-md-6 pull-right">
+					<div class="form-group"><label for="wheregotprdct_titleWithinOrganization"><span class="field-name">Title:</span></label><br>					
+				    			<div class="col-sm-10">    						
+				    				<textarea class="form-control" id="wheregotprdct_titleWithinOrganization" ng-model="wheregotprdct.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"/>
+				    				</textarea>
+    							</div>
+    				</div>
+    			</div>
+    		</div>
+    		<div class="row">
+   				<div class="col-md-6 pull-left">       		
+		    		<div class="form-group"><label for="wheregotprdct_email"><span class="field-name">Email:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="email" id="wheregotprdct_email" ng-model="wheregotprdct.email" placeholder="Email" maxlength="50"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    	<div class="col-md-6 pull-right">
+		    		<div class="form-group"><label for="wheregotprdct_telephoneNumber"><span class="field-name">Telephone:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="tel" id="wheregotprdct_telephoneNumber" ng-model="wheregotprdct.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+		    					</div>
+		    		</div>
+		    	</div>
+		    </div>
+		    <div class="row">
+   				<div class="col-md-6 pull-left"> 
+					<div class="form-group"><label for="wheregotprdct_faxNumber"><span class="field-name">Fax:</span></label><br>					
+		    					<div class="col-sm-10">
+		    						<input class="form-control" type="tel" id="wheregotprdct_faxNumber" ng-model="wheregotprdct.faxNumber" placeholder="Fax" maxlength="50"/>
+		    					</div>
+		    		</div>												
+    			</div>
+    		</div>
+    		
+    		<div class="row">
+	   				<div class="col-md-6 pull-left">       		
+			    		<div class="form-group"><label for="wheregotprdct_quantityOfProduct"><span class="field-name">Quantity of Product involved:</span></label><br>					
+			    			<div class="col-sm-10">
+			    				<input class="form-control" type="text" id="wheregotprdct_quantityOfProduct" ng-model="wheregotprdct.quantityOfProduct" placeholder="Quantity of product involved" maxlength="20"/>
+			    			</div>
+			    		</div>
+			    	</div>
+			    	<div class="col-md-6 pull-right">
+			    		<div class="form-group"><label for="wheregotprdct_countryOfOrigin"><span class="field-name">Country of Origin:</span></label><br>					
+			    			<div class="col-sm-10">
+			    				<input class="form-control" type="text" id="wheregotprdct_countryOfOrigin" ng-model="wheregotprdct.countryOfOrigin" placeholder="Country of Origin" maxlength="20"/>
+			    			</div>
+			    		</div>
+			    	</div>
+		    </div>
+		    <div class="row">
+				<div class="col-md-6 pull-left"> 		
+		   			<div class="form-group"><label for="wheregotprdct_productionBeginDate"><span class="field-name">Production / Importation began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+							<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_productionBeginDate" ng-model="wheregotprdct.productionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+							</div>		   				 
+					 </div>
+				</div>
+				<div class="col-md-6 pull-right"> 
+		   			<div class="form-group"><label for="wheregotprdct_productionEndDate"><span class="field-name">Production / Importation ended: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+							<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_productionEndDate" ng-model="wheregotprdct.productionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+							</div>		   				 
+					 </div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6 pull-left"> 		
+		   			<div class="form-group"><label for="wheregotprdct_distributionBeginDate"><span class="field-name">Distribution began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+							<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_distributionBeginDate" ng-model="wheregotprdct.distributionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+							</div>		   				 
+					 </div>
+				</div>
+				<div class="col-md-6 pull-right"> 
+		   			<div class="form-group"><label for="wheregotprdct_distributionEndDate"><span class="field-name">Distribution ended: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+							<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_distributionEndDate" ng-model="wheregotprdct.distributionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+							</div>		   				 
+					 </div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-6 pull-left"> 		
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleBeginDate"><span class="field-name">Retail Sale began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+							<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_retailSaleBeginDate" ng-model="wheregotprdct.retailSaleBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+							</div>		   				 
+					 </div>
+				</div>
+				<div class="col-md-6 pull-right"> 
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleEndDate"><span class="field-name">Retail Sale ended:</span></label><br>
+		    			<div class="col-sm-10">
+								<input class="form-control" id="wheregotprdct_retailSaleEndDate" ng-model="wheregotprdct.retailSaleEndDate" type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
+						</div>
+					</div>
+				</div>
+			</div>		       		
+   		</fieldset>
+   	</div>
+   	<div id="corrective">
+   		<fieldset>   		
+   			<legend>Measures and other products - Section 7</legend>   			
+   			 <div class="form-group"><label for="corrective_correctiveMeasureRequiredFlg"><span class="field-name">In your opinion, are corrective measures required?</span></label><br>					
+		    		<div class="col-sm-10">
+		    			<select class="form-control" id="corrective_correctiveMeasureRequiredFlg" ng-model="corrective.correctiveMeasureRequiredFlg"/>
+		  						<option value="">Select if corrective measures required</option>
+		  						<option ng-repeat="obj in lstCorrectiveMeasures" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
+						</select>
+		    		</div>		    		
+		    </div>
+		    <div class="row">
+				<div class="col-md-6 pull-left"> 
+				    <div class="form-group"><label for="corrective_correctiveMeasureExplanation"><span class="field-name">Enter explanation of why corrective measures are not required OR enter details of corrective measures:</span></label><br>
+			    			<div class="col-sm-10">
+			   					<div class="pull-left"><small>Characters remaining: <span>{{2000-corrective.explanation.length}}</span></small></div>    
+			   				</div>
+			    			<div class="col-sm-10">
+			    				<textarea class="form-control" id="corrective_correctiveMeasureExplanation" ng-model="corrective.correctiveMeasureExplanation" required placeholder="Enter explanation of corrective measures" rows="5" cols="40" maxlength="2000"/>
+			    				</textarea>
+							</div>
+			   		</div>
+			   	</div>
+			  	<div class="col-md-6 pull-right">
+			   		<div class="form-group"><label for="corrective_otherProductsIncident"><span class="field-name">Identify any other products that you manufacture or import that to your knowledge could be involved in a similar incident:</span></label><br>
+			    			<div class="col-sm-10">
+			   					<div class="pull-left"><small>Characters remaining: <span>{{1500-corrective.moreInvolve.length}}</span></small></div>    
+			   				</div>
+			    			<div class="col-sm-10">
+			    				<textarea class="form-control" id="corrective_otherProductsIncident" ng-model="corrective.otherProductsIncident" placeholder="Identify any other products involved" rows="5" cols="40" maxlength="1500"/>
+			    				</textarea>
+							</div>
+			   		</div>
+			   	</div>
+		  </div>
+   		</fieldset>		
+   	</div>
+   	<div id="document">
+   		<fieldset>   		
+   			<legend>Documents and Pictures - Section 8</legend>
+   			<p><small>Add any additional information in your control regarding the incident.</small></p>
+   			
+   			<div class="panel panel-primary" ng-repeat="document in documents">
+        		<div class="panel-heading"><h3 class="panel-title">Document {{documents.$index}}</h3></div>
+       			 <div class="panel-body">
+       			 	<div class="form-group"><label for="document_attachmentFileName"><span class="field-name">File Name:</span></label><br>
+       			 		<div class="col-sm-10">
+       			 				<input type="file" id="document_attachmentFileName" ng-model="document.attachmentFileName" accept="image/*">       			 			
+       			 		</div>
+       			 	</div>   
+			   		<div class="form-group"><label for="document_attachmentFileType"><span class="field-name">Document Type:</span></label><br>					
+					    		<div class="col-sm-10">
+					    			<select class="form-control" id="document_attachmentFileType" ng-model="document.attachmentFileType"/>
+					  						<option value="">Select a document type</option>
+				  						<option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
+								</select>
+				    		</div>		    		
+				    </div>
+		   			
+					<div class="form-group"><label for="document_attachmentFileTitle"><span class="field-name">Title:</span></label><br>
+							<div class="col-sm-10">
+					    		<textarea class="form-control" id="document_attachmentFileTitle" ng-model="document.attachmentFileTitle" placeholder="Title" rows="5" cols="40" maxlength="255"/>
+					    		</textarea>
+							</div>
+					 </div>							
+			 	 	<div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteDocument($index)">Remove
+            	 	</button></div>
+	   	   		 </div>	   			 
+	   		</div>    
+	   		<div>
+	   			<div class="form-group">
+        			<div><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDocument()">Add another file
+        			</button></div>
+       			</div>
+       		</div>
+			
+   		</fieldset>		
+   	</div>   	
+  	<div id="admin">
+  	 	<fieldset>
+   			<legend>Administrative Information - Section 9</legend> 
+   			<p>Health Canada invites you to  <a href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" aria-label="Subscribe to our consumer product safety newsletter.">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p> 
+   			   				   		
+		    		<div class="form-group">    		
+		   						<label for="admin_catHowAwareIncdtId"><span class="field-name">How were you made aware of the incident:</span></label><br>  
+		    					<div class="col-sm-10">
+		    					  <select class="form-control" id="admin_catHowAwareIncdtId" ng-model="admin.catHowAwareIncdtId"/>
+		    						<option value="">How were you made aware</option>
+		  							<option ng-repeat="obj in lstHowAwares" value="{{obj.id}}">{{obj.name}}</option> 													
+		  						  </select>
+		  						</div>
+		  		    </div>
+		  		   
+		  		    <h3>How to submit your incident report </h3> 
+		  		     <div class="form-group"> 
+		  		     	<label for="admin_submitOption" class="required"><span class="field-name">Submit Options:</span></label><br>  
+		    					<div class="col-sm-10">
+		    					  <select class="form-control" id="admin_submitOption" ng-model="admin.submitOption" required/>
+		    						<option value="">Submit Option</option>
+		  							<option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option> 													
+		  						  </select>
+		  						</div>
+		  		     </div>
+		  		      
+		  		      <div  ng-show="admin.submitOption==1">
+			  		      	<p>	Mail/courier the CD/DVD to:<br><br>
+								Incident Report - Consumer Product Safety Directorate<br>
+								Health Canada<br>
+								269 Laurier Avenue West<br>
+								Ottawa, ON, Canada, K1A 0K9<br>
+								Address Locator: 4909A<br>
+							</p>
+						</div>
+						<div  ng-show="admin.submitOption==2">
+							<p>	Mail/courier the printed report to:
+								Incident Report - Consumer Product Safety Directorate<br>
+								Health Canada<br>
+								269 Laurier Avenue West<br>
+								Ottawa, ON, Canada, K1A 0K9<br>
+								Address Locator: 4909A<br>
+							<p>
+		  		      	</div>
+		  		      	<div  ng-show="admin.submitOption==0">
+							<p>	To submit online follow these steps.<br><br>
+								Before you begin, ensure your internet connection is active.<br>
+								STEP 1: Click the Proceed to Submit button.<br>
+								• Mandatory fields on the form and maximum size limit (70 MB) will be verified.<br>
+								• A Case and a Submission Number will appear on your form.<br>
+								STEP 2: You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
+								• The internet browser will then open to the secure web page Health Canada - Submit a form.<br>
+								• If the browser does not launch - go to https://ex-was7dev-http.hc-sc.gc.ca/Upload-Televersement/index-eng.jsp<br>
+								STEP 3: Use the Browse button to select your newly saved form and upload it.<br>
+								STEP 4: Click on the Submit Form button.<br>
+								• Once the confirmation is received, close the browser and the form.<br>
+								It is recommended to keep a copy for your own records.<br>
+								Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
+
+							<p>
+		  		      	</div>
+		  		      	<div class="row">
+			  		      	<div class="pull-right">
+				  		      	<div class="form-group">
+				  		      		<div class="col-sm-10">
+				  		      			<label for="form_formIdentifier"><span class="field-name">Form Identifier:</span></label>
+				  		      			<input type="text" id="form_formIdentifier" value="CPS-SPC-0003.07" ng-readonly="true"><br>
+				  		      		</div>
+				  		      	</div>		
+			  		      	 </div>
+			  		      	 <div class="pull-left">
+				  		      	 <p>The case and submission numbers are assigned by <br>Health Canada when you submit the form online.</p>
+				  		      	<div class="form-group"> 				  		     		
+				  		     			<div class="col-sm-10">	
+				  		     				 <label for="form_caseIdentifier"><span class="field-name">Case Number:</span></label>  
+				    						 <input class="form-control" type="text" id="form_caseIdentifier" ng-model="form.caseIdentifier" value="" readonly/>
+				    						 <label for="form_submissionIdentifier"><span class="field-name">Submisssion Number:</span></label> 
+				    						 <input class="form-control" type="text" id="form_submissionIdentifier" value="" readonly/> 
+				    					</div>	      		   
+				  		    		
+				  		    	 </div>
+				  		    </div>
+				  		</div>		  		      	
+		  		      	<input type="hidden" id="form_formLang" ng-model="form.formLang" value="en">
+		  		      	<input type="hidden" id="form_formKey" ng-model="form.formKey" value="HCFORM">  
+		  		      	<input type="hidden" id="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">		  		      		  		      	  
+		  		      	<input type="hidden" id="form_prgrmId" ng-model="form.prgrmId" value="1">  
+		  		      	<input type="hidden" id="form_catCaseCategoryTypeId" ng-model="form.catCaseCategoryTypeId" value="51604">
+		  		      	<input type="hidden" id="form_subjectDefId" ng-model="form.subjectDefId" value="1">     
+		 </fieldset>
+	 </div>	
+	 <div id="submit"> 		
+			<input type="reset" value="Reset" class="btn btn-primary mrgn-tp-md pull-left"> 
+			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
+	 </div> 
+	 <div class="alert alert-success" role="alert"> {{report}}</div>
+   <div class="alert alert-success" role="alert"> {{submitter}}</div>
+   <div class="alert alert-success" role="alert"> Total number of affected person: {{affectedpersons.length}}</div>
+   <div class="alert alert-success" role="alert"> {{affectedperson}}</div>
+   <div class="alert alert-success" role="alert"> {{form}}</div>   
+  </form> 
+ 
+</div>
+<div></div>
+
+<div class="row pagedetails">
+    <div class="col-xs-6 datemod">
+      <dl id="wb-dtmd">
+        <dt>Date modified:&#32;</dt>
+        <dd>
+          <time property="dateModified">2014-02-19</time>
+        </dd>
+      </dl>
+    </div>
+    <div class="col-xs-6 text-right"> <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a> </div>
+ </div>
+</main>
+
+<aside class="gc-nttvs container">
+  <h2>Government of Canada activities and initiatives</h2>
+  <div class="wb-eqht row">
+    <section class="col-lg-4 col-md-6"> <a href="http://www.fin.gc.ca/news-nouvelles/nr-nc/2013/prebudget-prebudgetaire-eng.asp">
+      <h3>Pre-Budget Consultations</h3>
+      <img src="./img/features/pi-2013-11-07_budget-en.jpg" alt="" class="img-responsive"> </a>
+      <p>Brief description of the initiative, task or information being promoted.</p>
+    </section>
+    <section class="col-lg-4 col-md-6"> <a href="http://www.canada150.gc.ca/eng/1344275798109/1344275838665">
+      <h3><span class="wb-inv">Canada 150 </span>Have your say!</h3>
+      <img src="./img/features/pi-2013-12-12_haveyoursay-en.jpg" alt="" class="img-responsive"> </a>
+      <p>Brief description of the initiative, task or information being promoted.</p>
+    </section>
+    <section class="col-lg-4 col-md-6"> <a href="http://www.ic.gc.ca/eic/site/icgc.nsf/eng/07389.html?Open&amp;wtpromo=More_Choices">
+      <h3>Our wireless policy is clear.<span class="wb-inv"> More choice. Lower prices.</span></h3>
+      <img src="./img/features/pi-2013-09-04_wl-en.png" alt="" class="img-responsive"> </a>
+      <p>Brief description of the initiative, task or information being promoted.</p>
+    </section>
+  </div>
+</aside>
+<footer role="contentinfo" id="wb-info">
+  <nav role="navigation" class="container visible-sm visible-md visible-lg wb-navcurr">
+    <h2 class="wb-inv">About this site</h2>
+    <div class="row">
+      <div class="col-sm-3 col-lg-3">
+        <section>
+          <h3>Contact information</h3>
+          <ul class="list-unstyled">
+            <li><a href="#">Link 1</a></li>
+            <li><a href="#">Link 2</a></li>
+            <li><a href="#">Link 3</a></li>
+          </ul>
+        </section>
+        <section>
+          <h3>News</h3>
+          <ul class="list-unstyled">
+            <li><a href="http://news.gc.ca/web/index-en.do">Newsroom</a></li>
+            <li><a href="http://news.gc.ca/web/nwsprdct-en.do?mthd=tp&amp;crtr.tp1D=1">News releases</a></li>
+            <li><a href="http://news.gc.ca/web/nwsprdct-en.do?mthd=tp&amp;crtr.tp1D=3">Media advisories</a></li>
+            <li><a href="http://news.gc.ca/web/nwsprdct-en.do?mthd=tp&amp;crtr.tp1D=970">Speeches</a></li>
+            <li><a href="http://news.gc.ca/web/nwsprdct-en.do?mthd=tp&amp;crtr.tp1D=980">Statements</a></li>
+          </ul>
+        </section>
+      </div>
+      <section class="col-sm-3 col-lg-3">
+        <h3>Government</h3>
+        <ul class="list-unstyled">
+          <li><a href="http://www.canada.ca/en/gov/system/index.html">How government works</a></li>
+          <li><a href="http://www.canada.ca/en/gov/dept/index.html">Departments &amp; agencies</a></li>
+          <li><a href="http://pm.gc.ca/eng">Prime Minister</a></li>
+          <li><a href="http://www.canada.ca/en/gov/ministers/index.html">Ministers</a></li>
+          <li><a href="http://www.canada.ca/en/gov/policy/index.html">Policies, regulations &amp; laws</a></li>
+          <li><a href="http://www.canada.ca/en/gov/libraries/index.html">Libraries</a></li>
+          <li><a href="http://www.canada.ca/en/gov/publications/index.html">Publications</a></li>
+          <li><a href="http://www.canada.ca/en/gov/statistics/index.html">Statistics &amp; data</a></li>
+          <li><a href="http://www.canada.ca/en/newsite.html">About Canada.ca</a></li>
+        </ul>
+      </section>
+      <section class="col-sm-3 col-lg-3 brdr-lft">
+        <h3>Transparency</h3>
+        <ul class="list-unstyled">
+          <li><a href="http://www.canada.ca/en/transparency/reporting.html">Government-wide reporting</a></li>
+          <li><a href="http://www.canada.ca/en/transparency/open.html">Open government</a></li>
+          <li><a href="http://www.canada.ca/en/transparency/disclosure.html">Proactive disclosure</a></li>
+          <li><a href="http://www.canada.ca/en/transparency/terms.html">Terms &amp; conditions</a></li>
+          <li><a href="http://www.canada.ca/en/transparency/privacy.html">Privacy</a></li>
+        </ul>
+      </section>
+      <div class="col-sm-3 col-lg-3 brdr-lft">
+        <section>
+          <h3>Feedback</h3>
+          <p><a href="http://www.canada.ca/en/contact/feedback.html"><img src="./assets/feedback.png" alt="Feedback about this Web site"></a></p>
+        </section>
+        <section>
+          <h3>Social media</h3>
+          <p><a href="http://www.canada.ca/en/social/index.html"><img src="./assets/social.png" alt="Social media"></a></p>
+        </section>
+        <section>
+          <h3>Mobile centre</h3>
+          <p><a href="http://www.canada.ca/en/mobile/index.html"><img src="./assets/mobile.png" alt="Mobile centre"></a></p>
+        </section>
+      </div>
+    </div>
+  </nav>
+  <div class="brand">
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-6 visible-sm visible-xs tofpg"> <a href="#wb-cont">Top of Page <span class="glyphicon glyphicon-chevron-up"></span></a> </div>
+        <div class="col-xs-6 col-md-12 text-right">
+          <object type="image/svg+xml" tabindex="-1" role="img" data="./assets/wmms-blk.svg" aria-label="Symbol of the Government of Canada">
+          </object>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--[if gte IE 9 | !IE ]><!--> 
+-<!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>--> 
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> 
+<script src="./js/wet-boew.min.js"></script> 
+<script src="./js/theme.min.js"></script> 
+<!--<![endif]--> 
+<!--[if lt IE 9]>
+<script src="./js/ie8-wet-boew2.min.js"></script>
+<![endif]-->
+</body>
+</html>
