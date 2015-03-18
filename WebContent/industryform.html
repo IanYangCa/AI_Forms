@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./css/wet-boew.min.css">
 <!--<![endif]-->
 <link rel="stylesheet" href="./css/theme.min.css">
+<link rel="stylesheet" href="./css/radarForms.css">
 <!--[if lt IE 9]>
 <link href="./assets/favicon.ico" rel="shortcut icon" />
 
@@ -32,6 +33,10 @@
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 <script src="js/hcFormCtrl.js"></script>
+
+<script src="js/fileUpload/angular-file-upload-shim.min.js"></script> 
+<script src="js/fileUpload/angular-file-upload.min.js"></script> 
+
 <!--<script src="js/angular-aria.min.js"></script>
 
 <!--<script src="./js/jquery-2.1.1.min.js"></script><!Delete BEFORE PUTTING ON SERVER--> 
@@ -152,9 +157,9 @@
 					</div>
 					
 					<div class="form-group" ng-show="report.reportType==52387"><label for="report.caseNumber">Case Number:</label><br>
-            			<div class="col-sm-10"><input class="form-control" id="report.caseNumber" ng-model="report.caseNumber" type="text" 
-            				ng-pattern="[0-9]" placeholder="ex.2014-0000" maxlength="11"/></div>
-        			</div>					
+            		 	<div class="col-sm-10"><input class="form-control" id="report.caseNumber" ng-model="report.caseNumber" type="text" 
+            				ng-pattern="/[0-9]{4}/" placeholder="ex.2014-0000" maxlength="11"/></div>
+        			</div>				
 					
 					<div class="form-group"><label for="report.internalNumber"><span class="field-name">Internal Number:</span></label>					
     					<div class="col-sm-10"><input class="form-control" id="report.internalNumber" ng-model="report.internalNumber" type="text" placeholder="Internal Number" maxlength="11"/></div>
@@ -961,14 +966,19 @@
    			<legend>Documents and Pictures - Section 8</legend>
    			<p><small>Add any additional information in your control regarding the incident.</small></p>
    			
-   			<div class="panel panel-primary" ng-repeat="document in documents">
+   			<div class="panel panel-primary" ng-repeat="document in documents" ng-init="documentsIndex = $index">
         		<div class="panel-heading"><h3 class="panel-title">Document {{documents.$index}}</h3></div>
        			 <div class="panel-body">
-       			 	<div class="form-group"><label for="document.file"><span class="field-name">File Name:</span></label><br>
+       			 	<div class="form-group"><label for="document.file"><span class="field-name">File Name:</span></label> <br>      			 		
        			 		<div class="col-sm-10">
-       			 				<input type="file" id="document.file" ng-model="document.file" accept="image/*">       			 			
-       			 		</div>
-       			 	</div>   
+       			 			<input type="file" id="document.file" ng-model="filesname1" accept="image/*" ng-file-select="storeDocument($files,$index)" ng-file-change="storeDocument($files,$index)" multiple/>
+							<div class="form-group" ng-repeat="file in document.files">
+								<div class="col-sm-10"  ng-show="{{document.files.length> 1}}">																					
+									<div><label for="file.dataurl">{{$index}}:</label><a ng-href="{{file.dataurl}}" href="{{file.dataurl}}" target="_blank" download="{{file.filename}}">{{file.filename}}</a><button class="btn btn-xs btn-primary mrgn-lft-md input-sm" type="button" ng-click="deleteFile(documentsIndex,$index)">remove</button></div>
+								</div> 
+			       			</div>
+     			 		</div>
+       			 	</div>     
 			   		<div class="form-group"><label for="document.doctype"><span class="field-name">Document Type:</span></label><br>					
 					    		<div class="col-sm-10">
 					    			<select class="form-control" id="document.doctype" ng-model="document.doctype"/>
@@ -1211,8 +1221,8 @@
 </footer>
 <!--[if gte IE 9 | !IE ]><!--> 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> 
-<script src="./js/wet-boew.min.js"></script> 
-<script src="./js/theme.min.js"></script> 
+<script src="/js/wet-boew.min.js"></script> 
+<!--<script src="./js/theme.min.js"></script> -->
 <!--<![endif]--> 
 <!--[if lt IE 9]>
 <script src="./js/ie8-wet-boew2.min.js"></script>

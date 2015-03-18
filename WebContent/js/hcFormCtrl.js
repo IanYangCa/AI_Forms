@@ -1,7 +1,29 @@
-var formApp = angular.module('hcFormApp', []);
+var formApp = angular.module('hcFormApp', ['angularFileUpload']);
+formApp.config( [
+          '$compileProvider',
+          function( $compileProvider )
+          {  
+        	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+          }
+      ]);
+formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
-formApp.controller('hcFormCtrl', function ($scope) {
+	      $scope.storeDocument = function (files,index) {
 
+	      	  if (files && files.length) {
+	      		$(files).each(function () {   
+		      	      var reader = new FileReader();
+		      	      var filename=this.name;
+		      	      	reader.readAsDataURL(this);
+		      	      	reader.onload = function(e)
+				        {	      	  
+		      	      	//$scope.apply is used to display the new uploaded file immediately 
+		      	      	$scope.$apply(function () {	$scope.documents[index].files.push({dataurl:e.target.result, filename:filename}); });
+				        }      	
+	      	    	});
+	          } 
+	      };
+     
     $scope.devices = [
         {'name': 'Diffuser Pump', 'code': 'q49587-X4', 'contacts': [{'first': 'Corey', 'last': 'Groves'}, {'first': 'Dude', 'last': 'Jones'}]},
         {'name': 'EKG', 'code': 'WRIFOWIRG-WW4-99X', 'contacts': []},
@@ -14,7 +36,7 @@ formApp.controller('hcFormCtrl', function ($scope) {
   
     $scope.noAffectedpersons =  $scope.affectedpersons.length;
     
-    $scope.documents = [ {'file':'', 'doctype': '', 'title': ''}];                 
+    $scope.documents = [ {'file':'', 'doctype': '', 'title': '', 'filename':'','files':[{'dataurl':'','filename':''}]}];
     
     $scope.addAffectedPerson = function () {
         $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
@@ -25,7 +47,8 @@ formApp.controller('hcFormCtrl', function ($scope) {
     };
     
     $scope.addDocument = function () {
-        $scope.documents.push({'file':'', 'doctype': '', 'title': ''});
+        $scope.documents.push({'file':'', 'doctype': '', 'title': '','filename':'','files':[{'dataurl':'','filename':''}]});
+       
     };
 
     $scope.deleteDocument = function (index) {
@@ -47,6 +70,12 @@ formApp.controller('hcFormCtrl', function ($scope) {
     $scope.deleteContact = function (device, index) {    	
         device.contacts.splice(index, 1);
     };
+    
+    $scope.deleteFile = function(documentsIndex,index)
+    {    	
+    	//documentsIndex is the parent index from the main documents section
+  	  $scope.documents[documentsIndex].files.splice(index, 1);  	 
+    }
     
     //form Incident for Industry and Consumer
     $scope.lstReportTypes = [                           
@@ -868,4 +897,4 @@ formApp.controller('hcFormCtrl', function ($scope) {
       {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
       {"id": "0", "name": "Soumettez-le en ligne."}
     ];
-  });
+  }]);
