@@ -36,7 +36,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
   
     $scope.noAffectedpersons =  $scope.affectedpersons.length;
     
-    $scope.documents = [ {'file':'', 'doctype': '', 'title': '', 'filename':'','files':[{'dataurl':'','filename':''}]}];
+    $scope.documents = [ {'doctype': '', 'title': '', 'files':[{'dataurl':'','filename':''}]}];
     
     $scope.addAffectedPerson = function () {
         $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
@@ -47,7 +47,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     };
     
     $scope.addDocument = function () {
-        $scope.documents.push({'file':'', 'doctype': '', 'title': '','filename':'','files':[{'dataurl':'','filename':''}]});
+        $scope.documents.push({'doctype': '', 'title': '','files':[{'dataurl':'','filename':''}]});
        
     };
 
