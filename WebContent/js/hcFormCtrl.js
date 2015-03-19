@@ -8,7 +8,7 @@ formApp.config( [
       ]);
 formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
-	      $scope.storeDocument = function (files,index) {
+	      $scope.storeDocument = function (files) {
 
 	      	  if (files && files.length) {
 	      		$(files).each(function () {   
@@ -18,7 +18,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 		      	      	reader.onload = function(e)
 				        {	      	  
 		      	      	//$scope.apply is used to display the new uploaded file immediately 
-		      	      	$scope.$apply(function () {	$scope.documents[index].files.push({dataurl:e.target.result, filename:filename}); });
+		      	      	$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'' }); });
 				        }      	
 	      	    	});
 	          } 
@@ -36,7 +36,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
   
     $scope.noAffectedpersons =  $scope.affectedpersons.length;
     
-    $scope.documents = [ {'doctype': '', 'title': '', 'files':[{'dataurl':'','filename':''}]}];
+    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': ''}];
     
     $scope.addAffectedPerson = function () {
         $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
@@ -47,7 +47,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     };
     
     $scope.addDocument = function () {
-        $scope.documents.push({'doctype': '', 'title': '','files':[{'dataurl':'','filename':''}]});
+        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': ''});
        
     };
 
@@ -70,12 +70,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.deleteContact = function (device, index) {    	
         device.contacts.splice(index, 1);
     };
-    
-    $scope.deleteFile = function(documentsIndex,index)
-    {    	
-    	//documentsIndex is the parent index from the main documents section
-  	  $scope.documents[documentsIndex].files.splice(index, 1);  	 
-    }
     
     //form Incident for Industry and Consumer
     $scope.lstReportTypes = [                           

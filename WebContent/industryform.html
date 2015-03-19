@@ -965,46 +965,46 @@
    		<fieldset>   		
    			<legend>Documents and Pictures - Section 8</legend>
    			<p><small>Add any additional information in your control regarding the incident.</small></p>
+   			<p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
+   			<p><small>To add multiple documents at one time, click on browse button and when in document dialogue box highlight each document using shift key</small></p>
+   			<p><small>Click on the Remove button to remove a document.</small></p>
    			
-   			<div class="panel panel-primary" ng-repeat="document in documents" ng-init="documentsIndex = $index">
-        		<div class="panel-heading"><h3 class="panel-title">Document {{documents.$index}}</h3></div>
+   			<div class="panel panel-primary">
+        		<div class="panel-heading"><h3 class="panel-title">Document</h3></div>
+	       		<div class="panel-body">
+	       		 	<div class="form-group"><label for="document.file"><span class="field-name">File Name:</span></label> <br>      			 		
+	       		 		<div class="col-sm-10">
+	       		 			<input type="file" id="document.file" ng-model="document.filename" accept="image/*" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/>
+	   					</div>
+	   				</div>
+	   			</div>
+	   		</div> 			
+   			
+   			<div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
+        		<div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
        			 <div class="panel-body">
-       			 	<div class="form-group"><label for="document.file"><span class="field-name">File Name:</span></label> <br>      			 		
-       			 		<div class="col-sm-10">
-       			 			<input type="file" id="document.file" ng-model="filesname1" accept="image/*" ng-file-select="storeDocument($files,$index)" ng-file-change="storeDocument($files,$index)" multiple/>
-							<div class="form-group" ng-repeat="file in document.files">
-								<div class="col-sm-10"  ng-show="{{document.files.length> 1}}">																					
-									<div><label for="file.dataurl">{{$index}}:</label><a ng-href="{{file.dataurl}}" href="{{file.dataurl}}" target="_blank" download="{{file.filename}}">{{file.filename}}</a><button class="btn btn-xs btn-primary mrgn-lft-md input-sm" type="button" ng-click="deleteFile(documentsIndex,$index)">remove</button></div>
-								</div> 
-			       			</div>
-     			 		</div>
-       			 	</div>     
-			   		<div class="form-group"><label for="document.doctype"><span class="field-name">Document Type:</span></label><br>					
-					    		<div class="col-sm-10">
-					    			<select class="form-control" id="document.doctype" ng-model="document.doctype"/>
-					  						<option value="">Select a value</option>
-				  						<option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
-								</select>
-				    		</div>		    		
-				    </div>
-		   			
-					<div class="form-group"><label for="document.title"><span class="field-name">Title:</span></label><br>
-							<div class="col-sm-10">
-					    		<textarea class="form-control" id="document.title" ng-model="document.title" placeholder="Title" rows="5" cols="40" maxlength="255"/>
-					    		</textarea>
-							</div>
-					 </div>							
-			 	 	<div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteDocument($index)">Remove
-            	 	</button></div>
-	   	   		 </div>	   			 
-	   		</div>    
-	   		<div>
-	   			<div class="form-group">
-        			<div ng-hide="{{documents.length > 10}}"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDocument()">Add another file
-        			</button></div>
-       			</div>
+       			 	<div class="form-group"><label for="file.dataurl"><span class="field-name">Filename:</span></label><br>
+ 						<div class="col-sm-10">																					
+							<div><a ng-href="{{document.dataurl}}" target="_blank" download="{{document.filename}}">{{document.filename}}</a></div>
+						</div>
+					</div> 
+					<div class="form-group" ><label for="document.doctype"><span class="field-name">Document Type:</span></label><br>					
+						<div class="col-sm-10">
+							<select class="form-control" id="document.doctype" ng-model="document.doctype"/>
+								<option value="">Select a value</option>
+				  				<option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
+							</select>
+				    	</div>		    		
+		    		</div>
+					<div class="form-group" ><label for="document.title"><span class="field-name">Title:</span></label><br>
+						<div class="col-sm-10">
+			    			<textarea class="form-control" id="document.title" ng-model="document.title" placeholder="Title" rows="5" cols="40" maxlength="255"/>
+			    			</textarea>
+						</div>
+			 		</div>
+					<div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteDocument($index)">Remove</button></div>
+       			</div>  
        		</div>
-			
    		</fieldset>		
    	</div>   	
   	<div id="admin">
