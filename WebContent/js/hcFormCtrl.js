@@ -55,6 +55,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
         $scope.documents.splice(index, 1);
     };
     
+    $scope.deleteAllDocuments = function()
+    {  
+    	$scope.documents.splice(1);
+    }
+    
     $scope.addDevice = function () {
         $scope.devices.push({'name': '', 'code': '', 'contacts': []});
     };
