@@ -383,7 +383,7 @@
     	<fieldset>
     		<legend>Incident - Section 3</legend>
     		<div id="descriptionAddPerson">    	 			
-	   		<p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>t 
+	   		<p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p> 
 	   		</div>
 	   		<p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
 	   		
@@ -978,44 +978,46 @@
    			<p><small>Click on the Remove button to remove a document.</small></p>
    			
    			<div class="panel panel-primary">
-        		<div class="panel-heading"><h3 class="panel-title">Document</h3></div>
+        		<div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
 	       		<div class="panel-body">
 	       		 	<div class="form-group"><label for="document_file"><span class="field-name">File Name:</span></label> <br>	       		 	   			 		
-	       		 		<div class="col-sm-10">		       		 		    		 		
-	       		 			<input type="file" id="document_file" ng-model="document.filename" accept="image/*" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-	   						<span class="field-name">Number of uploaded files: {{documents.length-1}}</span>       
+	       		 		<div class="col-sm-10" >		       		 		    		 		
+	       		 			<input  ng-show="!isLimitMsg.msgBoolean" type="file" id="document_file" ng-model="document.filename" accept="image/*" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
+	   						<span class="field-name">Number of uploaded files: {{documents.length-1}}</span><br>
+	   						<span class="field-name">Total file size of uploaded files: {{totalFileSize.size/1000}} KB (Maximum file size: 100MB)</span><br>
+	   						<span ng-show="isLimitMsg.msgBoolean">{{limitMsg}}</span>
 	   					</div>
 	   				</div>
-	   			</div>
-	   		</div>	
-   			<div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
-        		<div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
-       			 <div class="panel-body">
-       			 	<div class="form-group"><label for="file_dataurl"><span class="field-name">Filename:</span></label><br>
- 						<div class="col-sm-10">																					
-							<div><a ng-href="{{document.dataurl}}" target="_blank" download="{{document.filename}}">{{document.filename}}</a></div>
-						</div>
-					</div> 
-					<div class="form-group" ><label for="document_doctype"><span class="field-name">Document Type:</span></label><br>					
-						<div class="col-sm-10">
-							<select class="form-control" id="document_doctype" ng-model="document.doctype"/>
-								<option value="">Select a value</option>
-				  				<option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
-							</select>
-				    	</div>		    		
-		    		</div>
-					<div class="form-group" ><label for="document_title"><span class="field-name">Title:</span></label><br>
-						<div class="col-sm-10">
-			    			<textarea class="form-control" id="document_title" ng-model="document.title" placeholder="Title" rows="5" cols="40" maxlength="255"/>
-			    			</textarea>
-						</div>
-			 		</div>
-					<div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteDocument($index)">Remove</button></div>
-       			</div>  
-       		</div>
-  			       							<div><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
-
-   		</fieldset>		
+		   			<div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
+		        		<div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>        	 
+		       			<div class="panel-body">
+		       			 	<div class="form-group"><label for="file_dataurl"><span class="field-name">Filename:</span></label><br>
+		 						<div class="col-sm-10">																					
+									<div><a ng-href="{{document.dataurl}}" target="_blank" download="{{document.filename}}">{{document.filename}}</a>	<span class="field-name">({{document.size/1000}} KB)</span>  </div>
+								</div>
+							</div> 
+							<div class="form-group" ><label for="document_doctype"><span class="field-name">Document Type:</span></label><br>					
+								<div class="col-sm-10">
+									<select class="form-control" id="document_doctype" ng-model="document.doctype"/>
+										<option value="">Select a value</option>
+						  				<option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>		  						    						 			
+									</select>
+						    	</div>		    		
+				    		</div>
+							<div class="form-group" ><label for="document_title"><span class="field-name">Title:</span></label><br>
+								<div class="col-sm-10">
+					    			<textarea class="form-control" id="document_title" ng-model="document.title" placeholder="Title" rows="1" cols="20" maxlength="255"/>
+					    			</textarea>
+								</div>
+					 		</div>
+							<div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index)">Remove</button></div>
+		       			</div>  
+		       		</div>
+					<div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+				</div>
+			</div>
+   		</fieldset>
+   		</div>
    	</div>   	
   	<div id="admin">
   	 	<fieldset>

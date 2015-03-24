@@ -14,29 +14,44 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	      		$(files).each(function () {   
 		      	      var reader = new FileReader();
 		      	      var filename=this.name;
-		      	      	reader.readAsDataURL(this);
+		      	      var size = this.size;
+		      	      var initalTotalFileSize=0;
+		      	      reader.readAsDataURL(this);
+		      	      
+		      	      //store inital total size of the uploaded files without the new file
+		      	      initalTotalFileSize=$scope.totalFileSize.size;
+		      	      //Store the updated size of the uploaded files with the new file
+		      	      $scope.totalFileSize.size= $scope.totalFileSize.size+ size;
+		      	      	if($scope.totalFileSize.size>1000000)
+		      	      	{
+		      	      	$scope.totalFileSize.size=initalTotalFileSize;
+		      	      	$scope.isLimitMsg.msgBoolean   = true;
+		      	      		return;
+		      	      	}
 		      	      	reader.onload = function(e)
-				        {	      	  
+				        {	 		      	      
 		      	      	//$scope.apply is used to display the new uploaded file immediately 
-		      	      	$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'' }); });
+		      	      	$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
 				        }      	
 	      	    	});
 	          } 
 	      };
-     
+	$scope.totalFileSize={size:0};       
+    $scope.isLimitMsg={msgBoolean:false};
+    $scope.limitMsg="****Maximum size limit has occured.  No further files can be uploaded****.";
     $scope.devices = [
         {'name': 'Diffuser Pump', 'code': 'q49587-X4', 'contacts': [{'first': 'Corey', 'last': 'Groves'}, {'first': 'Dude', 'last': 'Jones'}]},
         {'name': 'EKG', 'code': 'WRIFOWIRG-WW4-99X', 'contacts': []},
         {'name': 'Force Ventilator', 'code': 'w23984987', 'contacts': []},
         {'name': 'ET Vitals Monitor', 'code': 'SD38376-99E', 'contacts': []}
     ];
-    
+   
     $scope.affectedpersons = [ 
         {'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''}];                 
   
     $scope.noAffectedpersons =  $scope.affectedpersons.length;
     
-    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': ''}];
+    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];
     
     $scope.addAffectedPerson = function () {
         $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
@@ -47,17 +62,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     };
     
     $scope.addDocument = function () {
-        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': ''});
+        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});
        
     };
 
-    $scope.deleteDocument = function (index) {
+    $scope.deleteDocument = function (index) {       
+        var totalFileSizeTemp =$scope.totalFileSize.size;
+        var currentSelectedFileSize = $scope.documents[index].size;
+        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
+        $scope.totalFileSize.size =totalFileSizeNew;
+     	if($scope.totalFileSize.size<1000000)
+	    {
+	      	$scope.isLimitMsg.msgBoolean   = false;	      		
+	    }
         $scope.documents.splice(index, 1);
     };
     
     $scope.deleteAllDocuments = function()
     {  
     	$scope.documents.splice(1);
+    	$scope.totalFileSize.size= 0;
+    	$scope.isLimitMsg.msgBoolean   = false;	
     }
     
     $scope.addDevice = function () {
