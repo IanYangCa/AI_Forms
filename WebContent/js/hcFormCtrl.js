@@ -1,4 +1,5 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload']);
+
 formApp.config( [
           '$compileProvider',
           function( $compileProvider )
@@ -6,6 +7,20 @@ formApp.config( [
         	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
           }
       ]);
+
+formApp.directive('onFinishRender', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinished');
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
 	      $scope.storeDocument = function (files) {
@@ -45,31 +60,36 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
         {'name': 'Force Ventilator', 'code': 'w23984987', 'contacts': []},
         {'name': 'ET Vitals Monitor', 'code': 'SD38376-99E', 'contacts': []}
     ];
-   
-    $scope.affectedpersons = [ 
-        {'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''}];                 
-  
-       
-    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];
+    
+    // Start: handle adding/removing affected persons.
+    $scope.affectedpersons = [
+        {'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''}];
     
     $scope.addAffectedPerson = function () {
-        $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
-        $scope.totalAffectedPersons.size=$scope.affectedpersons.length;
+    	$scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
+        $scope.totalAffectedPersons.size = $scope.affectedpersons.length;
     };
+    
+    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    });
 
     $scope.deleteAffectedPerson = function (index) {
         $scope.affectedpersons.splice(index, 1);
-        $scope.totalAffectedPersons.size=$scope.affectedpersons.length;
+        $scope.totalAffectedPersons.size = $scope.affectedpersons.length;
     };
     
     $scope.totalAffectedPersons = {size:0};
     
-    $scope.addDocument = function () {
-        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});
-       
-    };
-    
     $scope.personCount = $scope.affectedpersons.length;
+    
+    // End: handle adding/removing affected persons.
+    
+    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];
+    
+    $scope.addDocument = function () {
+        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});       
+    };
 
     $scope.deleteDocument = function (index) {       
         var totalFileSizeTemp =$scope.totalFileSize.size;
@@ -108,14 +128,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     
     //form Incident for Industry and Consumer
     $scope.lstReportTypes = [                           
-         {"id": "52386", "name": "New"},
-         {"id": "52387", "name": "Update"}
-   ];  
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
+    ];  
                           
-   $scope.lstReportTypesF = [                           
-         {"id": "52386", "name": "Nouveau"},
-         {"id": "52387", "name": "Mise à jour"}
-   ];
+    $scope.lstReportTypesF = [                           
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
+    ];
    
     $scope.lstProductTypes = [                           
            {"id": "52180", "name": "Asbestos"},
@@ -195,8 +215,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
            {"id": "52212", "name": "Textile"},
            {"id": "52189", "name": "Vêtements de nuit pour enfants"},
            {"id": "52216", "name": "Autres - pas sur cette liste"}		
-        ];             
-      
+        ];
       
     $scope.lstSex= [
          {"id": "52392", "name": "Female"},                
