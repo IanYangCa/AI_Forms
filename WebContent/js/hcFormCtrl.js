@@ -22,7 +22,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 		      	      initalTotalFileSize=$scope.totalFileSize.size;
 		      	      //Store the updated size of the uploaded files with the new file
 		      	      $scope.totalFileSize.size= $scope.totalFileSize.size+ size;
-		      	      	if($scope.totalFileSize.size>1000000)
+		      	      	if($scope.totalFileSize.size>100000000)
 		      	      	{
 		      	      	$scope.totalFileSize.size=initalTotalFileSize;
 		      	      	$scope.isLimitMsg.msgBoolean   = true;
@@ -49,29 +49,34 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.affectedpersons = [ 
         {'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''}];                 
   
-    $scope.noAffectedpersons =  $scope.affectedpersons.length;
-    
+       
     $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];
     
     $scope.addAffectedPerson = function () {
         $scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
+        $scope.totalAffectedPersons.size=$scope.affectedpersons.length;
     };
 
     $scope.deleteAffectedPerson = function (index) {
         $scope.affectedpersons.splice(index, 1);
+        $scope.totalAffectedPersons.size=$scope.affectedpersons.length;
     };
+    
+    $scope.totalAffectedPersons = {size:0};
     
     $scope.addDocument = function () {
         $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});
        
     };
+    
+    $scope.personCount = $scope.affectedpersons.length;
 
     $scope.deleteDocument = function (index) {       
         var totalFileSizeTemp =$scope.totalFileSize.size;
         var currentSelectedFileSize = $scope.documents[index].size;
         var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
         $scope.totalFileSize.size =totalFileSizeNew;
-     	if($scope.totalFileSize.size<1000000)
+     	if($scope.totalFileSize.size<100000000)
 	    {
 	      	$scope.isLimitMsg.msgBoolean   = false;	      		
 	    }
@@ -105,7 +110,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.lstReportTypes = [                           
          {"id": "52386", "name": "New"},
          {"id": "52387", "name": "Update"}
-                                                ];  
+   ];  
                           
    $scope.lstReportTypesF = [                           
          {"id": "52386", "name": "Nouveau"},
@@ -152,43 +157,43 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
            {"id": "52216", "name": "Other-Not On This List"}		
     ];
     
-    $scope.lstProductTypesF = [                           
-           {"id": "52180", "name": "Amiante"},
-           {"id": "52181", "name": "Siège d'appoint"},
-           {"id": "52182", "name": "Bougie"},
-           {"id": "52183", "name": "Tapis"},
-           {"id": "52184", "name": "Landaus, poussettes"},
-           {"id": "52185", "name": "Isolant cellulosique"},
-           {"id": "52186", "name": "Charbon de bois"},
-           {"id": "52187", "name": "Produits chimiques"},
-           {"id": "52188", "name": "Ensemble de retenue d'enfant"},
-           {"id": "52189", "name": "Vêtements de nuit pour enfants"},
-           {"id": "52190", "name": "Bijoux pour enfants"},
-           {"id": "52191", "name": "Cosmétique"},	
-           {"id": "52192", "name": "Lits d'enfant et berceaux"},
-           {"id": "52193", "name": "Électriques"},
-           {"id": "52194", "name": "Barrières extensibles"},	
-           {"id": "52195", "name": "Protection du visage"},	
-           {"id": "52196", "name": "Portes contenant du verre"},
-           {"id": "52197", "name": "Céramiques ou verre émaillés"},
-           {"id": "52198", "name": "Casque de hockey"},
-           {"id": "52199", "name": "Tétines de biberon"},
-           {"id": "52200", "name": "Bouilloires"},
-           {"id": "52201", "name": "Plomb (contact avec la bouche)"},
-           {"id": "52202", "name": "Briquet"},
+    $scope.lstProductTypesF = [ 
+           {"id": "52208", "name": "Alarme  ou  détecteur de fumée  ou  d'incendie"},                    
            {"id": "52203", "name": "Allumettes"},
-           {"id": "52204", "name": "Matelas"},
-           {"id": "52205", "name": "Sucette"},
-           {"id": "52206", "name": "Parcs pour enfants"},
-           {"id": "52207", "name": "Kit d'expérience scientifique"},
-           {"id": "52208", "name": "Alarme  ou  détecteur de fumée  ou  d'incendie"},
+           {"id": "52180", "name": "Amiante"},
+           {"id": "52194", "name": "Barrières extensibles"},
+           {"id": "52190", "name": "Bijoux pour enfants"},          
+           {"id": "52182", "name": "Bougie"},
+           {"id": "52200", "name": "Bouilloires"},
            {"id": "52209", "name": "Bouteille de soda"},
-           {"id": "52210", "name": "Revêtement de surface"},		
-           {"id": "52211", "name": "Tente"},	
-           {"id": "52212", "name": "Textile"},
+           {"id": "52202", "name": "Briquet"},
+           {"id": "52198", "name": "Casque de hockey"},
+           {"id": "52197", "name": "Céramiques ou verre émaillés"},
+           {"id": "52186", "name": "Charbon de bois"},
+           {"id": "52191", "name": "Cosmétique"},
+           {"id": "52215", "name": "Couvre-fenètres"},
+           {"id": "52193", "name": "Électriques"},
+           {"id": "52188", "name": "Ensemble de retenue d'enfant"},
+           {"id": "52185", "name": "Isolant cellulosique"},
            {"id": "52213", "name": "Jouet"},
            {"id": "52214", "name": "Jouets en vinyle"},
-           {"id": "52215", "name": "Couvre-fenètres"},
+           {"id": "52207", "name": "Kit d'expérience scientifique"},
+           {"id": "52184", "name": "Landaus, poussettes"},
+           {"id": "52192", "name": "Lits d'enfant et berceaux"},
+           {"id": "52204", "name": "Matelas"},
+           {"id": "52206", "name": "Parcs pour enfants"},
+           {"id": "52201", "name": "Plomb (contact avec la bouche)"},
+           {"id": "52196", "name": "Portes contenant du verre"},
+           {"id": "52187", "name": "Produits chimiques"},
+           {"id": "52195", "name": "Protection du visage"},
+           {"id": "52210", "name": "Revêtement de surface"},
+           {"id": "52181", "name": "Siège d'appoint"}, 
+           {"id": "52205", "name": "Sucette"},
+           {"id": "52183", "name": "Tapis"},
+           {"id": "52211", "name": "Tente"},
+           {"id": "52199", "name": "Tétines de biberon"},
+           {"id": "52212", "name": "Textile"},
+           {"id": "52189", "name": "Vêtements de nuit pour enfants"},
            {"id": "52216", "name": "Autres - pas sur cette liste"}		
         ];             
       
@@ -288,14 +293,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     ];
     
     $scope.lstTreatmentF= [
-       {"id": "52299", "name": "Aucun"},                
-       {"id": "52300", "name": "Premiers soins"},
-       {"id": "52301", "name": "Service infosanté provincial"},
-       {"id": "52302", "name": "Centre anti-poison"},
-       {"id": "52303", "name": "Médecin de famille"},
-       {"id": "52304", "name": "Urgence d'un hôpital"},
+       {"id": "52299", "name": "Aucun"},
        {"id": "52305", "name": "Autre service d'un hôpital"},
        {"id": "52306", "name": "Autre professionnel de la santé"},
+       {"id": "52302", "name": "Centre anti-poison"},
+       {"id": "52303", "name": "Médecin de famille"},
+       {"id": "52300", "name": "Premiers soins"},
+       {"id": "52301", "name": "Service infosanté provincial"},
+       {"id": "52304", "name": "Urgence d'un hôpital"},
        {"id": "52307", "name": "Autre"},
        {"id": "52308", "name": "Inconnu"}
     ];
@@ -328,27 +333,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.lstBodyPartF= [
        {"id": "51581", "name": "25-50% Du corps"},                
        {"id": "51582", "name": "Toutes les parties du corps"},
-       {"id": "51583", "name": "Cheville"},
        {"id": "51584", "name": "Bras"},
-       {"id": "51585", "name": "Oreille"},
-       {"id": "51586", "name": "Coude"},
-       {"id": "51587", "name": "Globe oculaire"},
-       {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
-       {"id": "51589", "name": "Doigt"},
-       {"id": "51590", "name": "Pied"},                
-       {"id": "51591", "name": "Main"},
-       {"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)"},
-       {"id": "51593", "name": "Genou"},
-       {"id": "51594", "name": "Jambe"},
-       {"id": "51595", "name": "Bouche"},
+       {"id": "51595", "name": "Bouche"},      
+       {"id": "51583", "name": "Cheville"},
        {"id": "51596", "name": "Cou"},
-       {"id": "51597", "name": "Pas enregistré"},
+       {"id": "51586", "name": "Coude"},
+       {"id": "51589", "name": "Doigt"},
+       {"id": "51599", "name": "Épaule (y compris la clavicule)"}, 
+       {"id": "51593", "name": "Genou"},
+       {"id": "51587", "name": "Globe oculaire"},
+       {"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)"},
+       {"id": "51594", "name": "Jambe"},
+       {"id": "51591", "name": "Main"},
+       {"id": "51585", "name": "Oreille"},
+       {"id": "51600", "name": "Orteil"},       
+       {"id": "51590", "name": "Pied"},
+       {"id": "51602", "name": "Poignet"}, 
        {"id": "51598", "name": "Région pubienne"},
-       {"id": "51599", "name": "Épaule (y compris la clavicule)"},                
-       {"id": "51600", "name": "Orteil"},
        {"id": "51601", "name": "Tronc"},
-       {"id": "51602", "name": "Poignet"}    
-     ];
+       {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
+       {"id": "51597", "name": "Pas enregistré"} 
+    ];
+    
     $scope.lstDocumentTypes= [
        {"id": "52020", "name": "Advertisement"},                
        {"id": "52023", "name": "Correspondence"},
@@ -373,25 +379,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
    ];
                           
     $scope.lstDocumentTypesF= [
-       {"id": "52020", "name": "Publicité"},                
        {"id": "52023", "name": "Correspondance"},
+       {"id": "52087", "name": "Données d'essai"},
        {"id": "52027", "name": "Dossiers de distribution (S13)"},
+       {"id": "52060", "name": "Étiquette - Marché"},                
+       {"id": "52061", "name": "Étiquette - Texte"},
        {"id": "52052", "name": "Image - Incident"},
        {"id": "52053", "name": "Image - Localisation"},
        {"id": "52054", "name": "Image - Produit"},
+       {"id": "52086", "name": "Information sur le stockage"},
+       {"id": "52088", "name": "Information sur le transport"},
        {"id": "52055", "name": "Information sur l'importation"},
-       {"id": "52056", "name": "Rapport d'incident - Consommateur"},
-       {"id": "52057", "name": "Rapport d'incident - Industrie"},
-       {"id": "52060", "name": "Étiquette - Marché"},                
-       {"id": "52061", "name": "Étiquette - Texte"},
-       {"id": "52069", "name": "Spécifications du produit"},
        {"id": "52070", "name": "Preuve d'accréditation"},
-       {"id": "52074", "name": "Rappel - Affaires Étrangères"},
        {"id": "52071", "name": "Preuve de certification"},
        {"id": "52072", "name": "Preuve de conformité aux normes"},
-       {"id": "52086", "name": "Information sur le stockage"},
-       {"id": "52087", "name": "Données d'essai"},
-       {"id": "52088", "name": "Information sur le transport"},
+       {"id": "52020", "name": "Publicité"},
+       {"id": "52074", "name": "Rappel - Affaires Étrangères"},
+       {"id": "52056", "name": "Rapport d'incident - Consommateur"},
+       {"id": "52057", "name": "Rapport d'incident - Industrie"},      
+       {"id": "52069", "name": "Spécifications du produit"},
        {"id": "52089", "name": "Autre"}
      ];    
     
@@ -403,7 +409,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
                         
    $scope.lstReleaseInfoF= [
      {"id": "52131", "name": "Oui"},
-     {"id": "52132", "name": "No"},
+     {"id": "52132", "name": "Non"},
      {"id": "52133", "name": "Non évaluée"}
    ];
    
@@ -419,8 +425,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.lstProductFromWhomF= [
       {"id": "52430", "name": "Détaillant"},                
       {"id": "52431", "name": "Distributeur"},
-      {"id": "52432", "name": "Importateur"},
-      {"id": "52433", "name": "Fabricant"}
+      {"id": "52433", "name": "Fabricant"},
+      {"id": "52432", "name": "Importateur"}
+     
     ];
     
     $scope.lstcbiClaim= [
@@ -429,8 +436,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     ];
 
     $scope.lstcbiClaimF= [
-      {"id": "52390", "name": "oui"},                
-      {"id": "52391", "name": "Nno"}
+      {"id": "52390", "name": "Oui"},                
+      {"id": "52391", "name": "Non"}
     ]; 
 
     $scope.lstCorrectiveMeasure= [
@@ -467,11 +474,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     ];
    
     $scope.lstHowAwaresF= [
-       {"id": "1182", "name": "Expérience directe"},                
-       {"id": "1183", "name": "Rapports de consommateur"},
-       {"id": "1184", "name": "Rapports commerciaux"},
-       {"id": "1185", "name": "Essais internes"},
        {"id": "1186", "name": "Avis de Santé Canada"},
+       {"id": "1182", "name": "Expérience directe"}, 
+       {"id": "1185", "name": "Essais internes"},
+       {"id": "1183", "name": "Rapports de consommateur"},
+       {"id": "1184", "name": "Rapports commerciaux"},            
        {"id": "1187", "name": "Autre"}
    ];
     //Consumer
@@ -488,10 +495,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     
    $scope.lstRelationshipTypesF = [ 
         {"id": "51754", "name": "Personne elle-même"},
-        {"id": "51755", "name": "Mon enfant"},
-        {"id": "51756", "name": "Mes parents"},
-        {"id": "51757", "name": "Mon conjoint"},
         {"id": "51759", "name": "Mon ami  ou  voisin  ou  collègue"},
+        {"id": "51757", "name": "Mon conjoint"},
+        {"id": "51755", "name": "Mon enfant"},
+        {"id": "51756", "name": "Mes parents"},       
         {"id": "51758", "name": "Autre personne apparentée"},
         {"id": "51760", "name": "Relations professionnelles (client, étudiants, patients)"},
         {"id": "51761", "name": "Aucune relation"}
@@ -553,11 +560,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
   ];
   
   $scope.lstProgramsF= [
-      {"id": "1", "name": "Sécurité des produits de consommation"},                
-      {"id": "1", "name": "Cosmétiques"},
       {"id": "2", "name": "Alimentation pré-marché"},
+      {"id": "1", "name": "Cosmétiques"},
+      {"id": "5", "name": "Instruments médicaux"},
       {"id": "3", "name": "Médicaments et produits de santé naturels"},
-      {"id": "5", "name": "Instruments médicaux"}
+      {"id": "1", "name": "Sécurité des produits de consommation"}               
   ];   
   
   $scope.lstDocumentTypesTransport= [
@@ -585,26 +592,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     ];
                         
     $scope.lstDocumentTypesTransportF= [
-       {"id": "52020", "name": "Publicité"},                
+	   {"id": "52056", "name": "Rapport d'incident - Consommateur"},
        {"id": "52023", "name": "Correspondance"},
        {"id": "520067", "name": "Déclaration de cosmétique"},
+       {"id": "52087", "name": "Données d'essai"},
        {"id": "52027", "name": "Dossiers de distribution (S13)"},
+       {"id": "52060", "name": "Étiquette - Marché"},                
+       {"id": "52061", "name": "Étiquette - Texte"},       
+       {"id": "52086", "name": "Information sur le stockage"},
+       {"id": "52088", "name": "Information sur le transport"},
+       {"id": "52055", "name": "Information sur l'importation"},
        {"id": "52052", "name": "Image - Incident"},
        {"id": "52053", "name": "Image - Localisation"},
        {"id": "52054", "name": "Image - Produit"},
-       {"id": "52055", "name": "Information sur l'importation"},
-       {"id": "52056", "name": "Rapport d'incident - Consommateur"},
-       {"id": "52057", "name": "Rapport d'incident - Industrie"},
-       {"id": "52060", "name": "Étiquette - Marché"},                
-       {"id": "52061", "name": "Étiquette - Texte"},
-       {"id": "52069", "name": "Spécifications du produit"},
        {"id": "52070", "name": "Preuve d'accréditation"},
-       {"id": "52074", "name": "Rappel - Affaires Étrangères"},
        {"id": "52071", "name": "Preuve de certification"},
        {"id": "52072", "name": "Preuve de conformité aux normes"},
-       {"id": "52086", "name": "Information sur le stockage"},
-       {"id": "52087", "name": "Données d'essai"},
-       {"id": "52088", "name": "Information sur le transport"},
+       {"id": "52020", "name": "Publicité"},
+       {"id": "52074", "name": "Rappel - Affaires Étrangères"},
+       {"id": "52057", "name": "Rapport d'incident - Industrie"},      
+       {"id": "52069", "name": "Spécifications du produit"}, 
        {"id": "52089", "name": "Autre"}
     ];
                         
@@ -617,10 +624,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     ]; 
     
     $scope.lstFdTypesF= [
-       {"id": "527061", "name": "Additifs alimentaires"},                
+       {"id": "527061", "name": "Additifs alimentaires"},
+       {"id": "531057", "name": "Aliments enrichis"},
        {"id": "531125", "name": "Formules pour enfant"},
-       {"id": "531124", "name": "Nouveaux aliments"},
-       {"id": "531057", "name": "Aliments enrichis"}
+       {"id": "531124", "name": "Nouveaux aliments"}       
     ]; 
     
     $scope.lstFdSubTypesAdditive= [
@@ -748,13 +755,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
   ];
                                                    
   $scope.lstDocumentTypesCosmeF= [
-     {"id": "52020", "name": "Publicité"},                
-     {"id": "52023", "name": "Correspondance"},
-     {"id": "52030", "name": "Preuve d'innocuité"},
+	 {"id": "52023", "name": "Correspondance"},
+	 {"id": "52060", "name": "Étiquette - Marché"},                
+     {"id": "52061", "name": "Étiquette - Texte"},
      {"id": "52054", "name": "Image - Produit"},
      {"id": "52055", "name": "Information sur l'importation"},
-     {"id": "52060", "name": "Étiquette - Marché"},                
-     {"id": "52061", "name": "Étiquette - Texte"},
+     {"id": "52030", "name": "Preuve d'innocuité"},
+     {"id": "52020", "name": "Publicité"},    
      {"id": "52069", "name": "Spécifications du produit"},
      {"id": "52089", "name": "Autre"}
   ];
