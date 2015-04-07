@@ -387,21 +387,21 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	   		<p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire
 			est déjà fourni.</small></p>
 	   		
-	   		<div class="panel panel-primary" ng-repeat="affectedperson in affectedpersons">	   			
+	   		<div class="panel panel-primary" ng-repeat="affectedperson in affectedpersons"  on-finish-render="ngRepeatFinished">	   			
 	   			<div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index  + 1}}</h3></div>
 	   			<div class="panel-body">
 	   				 	<div class="row">
 	   				 		<div class="col-md-6 pull-left">	   				 		
-			   				 	<div class="form-group"><label for="affectedperson_incidentDate" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+			   				 	<div class="form-group"><label for="affectedperson_incidentDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
 									<div class="col-sm-10">
-										<input class="form-control" id="affectedperson_incidentDate" ng-model="affectedperson.incidentDate" type="date" placeholder="aaaa-mm-jj" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
+										<input class="form-control" id="affectedperson_incidentDate_{{$index}}" ng-model="affectedperson.incidentDate" type="date" placeholder="aaaa-mm-jj" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
 									</div>		   				 
 			   				    </div>
 			   				</div>
 			   				<div class="col-md-6 pull-right">
-			   				    <div class="form-group"><label for="affectedperson_catGenderId">Sexe :</label><br>
+			   				    <div class="form-group"><label for="affectedperson_catGenderId_{{$index}}">Sexe :</label><br>
 			    					 <div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catGenderId" ng-model="affectedperson.catGenderId"/>
+			    						<select class="form-control" id="affectedperson_catGenderId_{{$index}}" ng-model="affectedperson.catGenderId"/>
 			  									<option value="">Sélectionnez le sexe</option>
 			  									<option ng-repeat="obj in lstSexF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
@@ -410,10 +410,10 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			   				 </div>
 			   			</div>
 			   			<div class="row">		 	
-			   				  <div class="form-group"><label for="affectedperson_ageRange"><span class="field-name">Barème d'âge</label><br>
+			   				  <div class="form-group"><label for="affectedperson_ageRange_{{$index}}"><span class="field-name">Barème d'âge</label><br>
 			   				 <div class="col-md-6 pull-left">   
 			    					 <div class="col-sm-10">
-			    					 	<select class="form-control" id="affectedperson_ageRange" ng-model="affectedperson.ageRange"/>
+			    					 	<select class="form-control" id="affectedperson_ageRange_{{$index}}" ng-model="affectedperson.ageRange"/>
 			  									<option value="">Sélectionnez un barème d'âge</option>			    						
 			  									<option value="1">0-2</option>
 			  									<option value="2">Plus de 2</option>   						 			
@@ -423,23 +423,23 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			   				    
 			   				 </div>
 			   				 <div class="col-md-6 pull-right">
-			   				 	<div class="form-group" ng-show="affectedperson.ageRange==1"><label for="affectedperson_ageMonth"><span class="field-name">Âge (mois):</span></label><br>
+			   				 	<div class="form-group" ng-show="affectedperson.ageRange==1"><label for="affectedperson_ageMonth_{{$index}}"><span class="field-name">Âge (mois):</span></label><br>
 	    							<div class="col-sm-10">
-	    								<input class="form-control" type="number" id="affectedperson_ageMonth" ng-model="affectedperson.ageMonth" min="1" max="24"/>
+	    								<input class="form-control" type="number" id="affectedperson_ageMonth_{{$index}}" ng-model="affectedperson.ageMonth" min="1" max="24"/>
 	    							</div>
 	   							</div>
-	   							 <div class="form-group" ng-show="affectedperson.ageRange==2"><label for="affectedperson_ageYear"><span class="field-name">Âge (années):</span></label><br>
+	   							 <div class="form-group" ng-show="affectedperson.ageRange==2"><label for="affectedperson_ageYear_{{$index}}"><span class="field-name">Âge (années):</span></label><br>
 	    							<div class="col-sm-10">
-	    								<input class="form-control" type="number" id="affectedperson_ageYear" ng-model="affectedperson.ageYear" min="3" max="150"/>
+	    								<input class="form-control" type="number" id="affectedperson_ageYear_{{$index}}" ng-model="affectedperson.ageYear" min="3" max="150"/>
 	    							</div>
 	   							</div>		     
 	   						 </div>
 	   				    </div>
 	   				    <div class="row">
 	   				    	<div class="col-md-6 pull-left">
-			   				    <div class="form-group"><label for="affectedperson_catIncidentTypeId" class="required">Type d'incident :</label><br>
+			   				    <div class="form-group"><label for="affectedperson_catIncidentTypeId_{{$index}}" class="required">Type d'incident :</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catIncidentTypeId" ng-model="affectedperson.catIncidentTypeId" required/>
+			    						<select class="form-control" id="affectedperson_catIncidentTypeId_{{$index}}" ng-model="affectedperson.catIncidentTypeId" required/>
 			  									<option value="">Sélectionnez un type d'incident</option>
 			  									<option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
@@ -449,9 +449,9 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			   				    </div>
 			   				 </div>
 			   				 <div class="col-md-6 pull-right">
-			   				    <div class="form-group"><label for="affectedperson_catInjuryTypeId" class="required">Type de blessure :</label><br>
+			   				    <div class="form-group"><label for="affectedperson_catInjuryTypeId_{{$index}}" class="required">Type de blessure :</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catInjuryTypeId" ng-model="affectedperson.catInjuryTypeId" required/>
+			    						<select class="form-control" id="affectedperson_catInjuryTypeId_{{$index}}" ng-model="affectedperson.catInjuryTypeId" required/>
 			  									<option value="">Sélectionnez le type de blessure</option>
 			  									<option ng-repeat="obj in lstInjuryF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
@@ -461,9 +461,9 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	   				    </div>
 	   				     <div class="row">
 	   				    	<div class="col-md-6 pull-left">
-			   				    <div class="form-group"><label for="affectedperson_catTreatmentTypeId" class="required">Traitement :</label><br>
+			   				    <div class="form-group"><label for="affectedperson_catTreatmentTypeId_{{$index}}" class="required">Traitement :</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catTreatmentTypeId" ng-model="affectedperson.catTreatmentTypeId" required/>
+			    						<select class="form-control" id="affectedperson_catTreatmentTypeId_{{$index}}" ng-model="affectedperson.catTreatmentTypeId" required/>
 			  									<option value="">Sélectionnez un traitement</option>
 			  									<option ng-repeat="obj in lstTreatmentF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
@@ -471,9 +471,9 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			   				    </div>
 			   				 </div>
 			   				 <div class="col-md-6 pull-right">
-			   				    <div class="form-group"><label for="affectedperson_catBodyPartId">Partie du corps :</label><br>
+			   				    <div class="form-group"><label for="affectedperson_catBodyPartId_{{$index}}">Partie du corps :</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catBodyPartId" ng-model="affectedperson.catBodyPartId" />
+			    						<select class="form-control" id="affectedperson_catBodyPartId_{{$index}}" ng-model="affectedperson.catBodyPartId" />
 			  									<option value="">Sélectionnez une partie du corps</option>
 			  									<option ng-repeat="obj in lstBodyPartF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
@@ -1253,7 +1253,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 <!--[if gte IE 9 | !IE ]><!-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="./js/wet-boew.min.js"></script>
-<script src="./js/theme.min.js"></script>
+<!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <script src="./js/ie8-wet-boew2.min.js"></script>
