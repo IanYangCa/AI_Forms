@@ -392,7 +392,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	   			<div class="panel-body">
 	   				 	<div class="row">
 	   				 		<div class="col-md-6 pull-left">	   				 		
-			   				 	<div class="form-group"><label for="affectedperson_incidentDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+			   				 	<div class="form-group"><label for="affectedperson_incidentDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 									<div class="col-sm-10">
 										<input class="form-control" id="affectedperson_incidentDate_{{$index}}" ng-model="affectedperson.incidentDate" type="date" placeholder="aaaa-mm-jj" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
 									</div>		   				 
@@ -719,7 +719,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
    			
    		   	<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_acquiredProductDate"><span class="field-name">À quelle date avez-vous obtenu le produit? (approximative, s'il y a lieu) : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_acquiredProductDate"><span class="field-name">À quelle date avez-vous obtenu le produit? (approximative, s'il y a lieu) : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 											<div class="col-sm-10">
 												<input class="form-control" id="wheregotprdct_acquiredProductDate" ng-model="wheregotprdct.acquiredProductDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 											</div>		   				 
@@ -884,14 +884,14 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 		    </div>
 		    <div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_productionBeginDate"><span class="field-name">Début production ou Début importation : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_productionBeginDate"><span class="field-name">Début production ou Début importation : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_productionBeginDate" ng-model="wheregotprdct.productionBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_productionEndDate"><span class="field-name">Fin production ou Fin importation : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_productionEndDate"><span class="field-name">Fin production ou Fin importation : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_productionEndDate" ng-model="wheregotprdct.productionEndDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 							</div>		   				 
@@ -900,14 +900,14 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			</div>
 			<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_distributionBeginDate"><span class="field-name">Début distribution : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_distributionBeginDate"><span class="field-name">Début distribution : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_distributionBeginDate" ng-model="wheregotprdct.distributionBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_distributionEndDate"><span class="field-name">Fin distribution : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_distributionEndDate"><span class="field-name">Fin distribution : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_distributionEndDate" ng-model="wheregotprdct.distributionEndDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 							</div>		   				 
@@ -916,14 +916,14 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			</div>
 			<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_retailSaleBeginDate"><span class="field-name">Début vente : </span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleBeginDate"><span class="field-name">Début vente : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_retailSaleBeginDate" ng-model="wheregotprdct.retailSaleBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_retailSaleEndDate"><span class="field-name">Fin vente :</span><span class="datepicker-format"> (AAAA-MM-JJ)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleEndDate"><span class="field-name">Fin vente :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 		    			<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_retailSaleEndDate" ng-model="wheregotprdct.retailSaleEndDate" type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 						</div>

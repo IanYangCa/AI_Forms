@@ -391,7 +391,7 @@
 	   			<div class="panel-body">
 	   				 	<div class="row">
 	   				 		<div class="col-md-6 pull-left">	   				 		
-			   				 	<div class="form-group"><label for="affectedperson_incidentDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+			   				 	<div class="form-group"><label for="affectedperson_incidentDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 									<div class="col-sm-10">
 										<input class="form-control" id="affectedperson_incidentDate_{{$index}}" ng-model="affectedperson.incidentDate" type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
 									</div>		   				 
@@ -718,7 +718,7 @@
    			
    		   	<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_acquiredProductDate"><span class="field-name">When was the product acquired? (may be approximate): </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_acquiredProductDate"><span class="field-name">When was the product acquired? (may be approximate): </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 											<div class="col-sm-10">
 												<input class="form-control" id="wheregotprdct_acquiredProductDate" ng-model="wheregotprdct.acquiredProductDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 											</div>		   				 
@@ -883,14 +883,14 @@
 		    </div>
 		    <div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_productionBeginDate"><span class="field-name">Production / Importation began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_productionBeginDate"><span class="field-name">Production / Importation began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_productionBeginDate" ng-model="wheregotprdct.productionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_productionEndDate"><span class="field-name">Production / Importation ended: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_productionEndDate"><span class="field-name">Production / Importation ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_productionEndDate" ng-model="wheregotprdct.productionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 							</div>		   				 
@@ -899,14 +899,14 @@
 			</div>
 			<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_distributionBeginDate"><span class="field-name">Distribution began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_distributionBeginDate"><span class="field-name">Distribution began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_distributionBeginDate" ng-model="wheregotprdct.distributionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_distributionEndDate"><span class="field-name">Distribution ended: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_distributionEndDate"><span class="field-name">Distribution ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_distributionEndDate" ng-model="wheregotprdct.distributionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 							</div>		   				 
@@ -915,14 +915,14 @@
 			</div>
 			<div class="row">
 				<div class="col-md-6 pull-left"> 		
-		   			<div class="form-group"><label for="wheregotprdct_retailSaleBeginDate"><span class="field-name">Retail Sale began: </span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleBeginDate"><span class="field-name">Retail Sale began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 							<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_retailSaleBeginDate" ng-model="wheregotprdct.retailSaleBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
 							</div>		   				 
 					 </div>
 				</div>
 				<div class="col-md-6 pull-right"> 
-		   			<div class="form-group"><label for="wheregotprdct_retailSaleEndDate"><span class="field-name">Retail Sale ended:</span><span class="datepicker-format"> (YYYY-MM-DD)</span></label>
+		   			<div class="form-group"><label for="wheregotprdct_retailSaleEndDate"><span class="field-name">Retail Sale ended:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		    			<div class="col-sm-10">
 								<input class="form-control" id="wheregotprdct_retailSaleEndDate" ng-model="wheregotprdct.retailSaleEndDate" type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 						</div>
