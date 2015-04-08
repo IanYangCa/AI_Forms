@@ -981,10 +981,13 @@
 	       		<div class="panel-body">
 	       		 	<div class="form-group"><label for="document_file"><span class="field-name">File Name:</span></label> <br>	       		 	   			 		
 	       		 		<div class="col-sm-10" >		       		 		    		 		
-	       		 			<input  ng-show="!isLimitMsg.msgBoolean" type="file" id="document_file" ng-model="document.filename" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
+	       		 			<input type="file" id="document_file" ng-model="document.filename" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
 	   						<span class="field-name">Number of uploaded files: {{documents.length-1}}</span><br>
 	   						<span class="field-name">Total file size of uploaded files: {{totalFileSize.size/1000}} KB (Maximum file size: 100MB)</span><br>
-	   						<span ng-show="isLimitMsg.msgBoolean">{{limitMsg}}</span>
+	   						<div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
+	   						<span ng-show="filesRejected.length>1" class="field-name">Rejected Files: {{filesRejected.length-1}}</span><br>
+	   						<div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
+ 							<span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
 	   					</div>
 	   				</div>
 		   			<div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">

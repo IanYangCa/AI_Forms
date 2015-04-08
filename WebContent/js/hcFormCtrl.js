@@ -24,42 +24,50 @@ formApp.directive('onFinishRender', function ($timeout) {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
 	      $scope.storeDocument = function (files) {
-
-	      	  if (files && files.length) {
-	      		$(files).each(function () {   
-		      	      var reader = new FileReader();
-		      	      var filename=this.name;
-		      	      var size = this.size;
-		      	      var initalTotalFileSize=0;
-		      	      reader.readAsDataURL(this);
-		      	      
-		      	      //store inital total size of the uploaded files without the new file
-		      	      initalTotalFileSize=$scope.totalFileSize.size;
-		      	      //Store the updated size of the uploaded files with the new file
-		      	      $scope.totalFileSize.size= $scope.totalFileSize.size+ size;
-		      	      	if($scope.totalFileSize.size>100000000)
-		      	      	{
-		      	      	$scope.totalFileSize.size=initalTotalFileSize;
-		      	      	$scope.isLimitMsg.msgBoolean   = true;
-		      	      		return;
-		      	      	}
-		      	      	reader.onload = function(e)
-				        {	 		      	      
-		      	      	//$scope.apply is used to display the new uploaded file immediately 
-		      	      	$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
-				        }      	
-	      	    	});
-	          } 
+	    	 
+	      	  if (files && files.length) 
+	      	  { 
+	      		$scope.filesRejected.splice(1);
+	      	  	$scope.fileSuccessMessage={'successMessage':''};
+	      		$(files).each(function () {
+	      			$scope.fileCheckingError.splice(1); 
+     	    		var reader = new FileReader();
+		      	    var filename=this.name;
+		      	    var size = this.size;
+		      	    var type=this.type;		      	    
+			      	$scope.checkDuplicateFiles(filename);
+			      	$scope.checkMimeType(filename);
+			      	$scope.checkTotalSize(size,filename);
+			      	//Process file and store as dataURL into documents array
+			        if($scope.fileCheckingError.length==1)
+			      	{	
+				        //Use fileReader to load the file and store into documents array
+				        reader.onload = function(e)
+				        {
+				        	$scope.checkDuplicateFilesDataURL(e);
+				        	if($scope.fileCheckingError.length==1)				        		
+					      	{	
+				        		$scope.totalFileSize.size=$scope.totalFileSize.size+ size;
+				        		$scope.fileSuccessMessage.successMessage=$scope.FileUploadSuccessMsg;
+				        		//$scope.apply is used to display the new uploaded file immediately 
+				        		$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
+					      	}
+				        	else
+				        	{				        		
+				        		$scope.$apply(function() {$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
+				        	}
+					    }
+			        	//Use fileReader to read as a dataURL
+			        	reader.readAsDataURL(this);
+			      	 }
+			        else
+			        {
+			        	$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+			        }
+			        
+	      	    });
+	         } 
 	      };
-	$scope.totalFileSize={size:0};       
-    $scope.isLimitMsg={msgBoolean:false};
-    $scope.limitMsg="****Maximum size limit has occured.  No further files can be uploaded****.";
-    $scope.devices = [
-        {'name': 'Diffuser Pump', 'code': 'q49587-X4', 'contacts': [{'first': 'Corey', 'last': 'Groves'}, {'first': 'Dude', 'last': 'Jones'}]},
-        {'name': 'EKG', 'code': 'WRIFOWIRG-WW4-99X', 'contacts': []},
-        {'name': 'Force Ventilator', 'code': 'w23984987', 'contacts': []},
-        {'name': 'ET Vitals Monitor', 'code': 'SD38376-99E', 'contacts': []}
-    ];
     
     // Start: handle adding/removing affected persons.
     $scope.affectedpersons = [
@@ -85,20 +93,120 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     
     // End: handle adding/removing affected persons.
     
-    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];
+    // Start: handle adding/removing documents
     
+  //Check if there are any duplicate files based on dataURL
+    $scope.checkDuplicateFilesDataURL = function(e)
+    {
+  	    var isMatch=false;
+    	angular.forEach($scope.documents, function(value, key) {
+	      	   	if(value.dataurl==e.target.result)
+	      	   	{			  
+	      	   		
+	      	   		return isMatch=true;			      	   		
+	      	   	}
+	      	});
+			if(isMatch)
+	    	{
+	    		$scope.fileCheckingError.push({'errorMessage':$scope.DuplicationMsg});
+	    	}
+    }
+     
+  //Check if there are any duplicate files based on filename
+    $scope.checkDuplicateFiles = function(filename)
+    {
+  	    var isMatch=false;
+    	angular.forEach($scope.documents, function(value, key) {
+	      	   	if(value.filename==filename)
+	      	   	{		      	   		
+	      	   		return isMatch=true;			      	   		
+	      	   	}
+	      	});
+			if(isMatch)
+	    	{
+	    		$scope.fileCheckingError.push({'errorMessage':$scope.DuplicationMsg});
+	    	}
+    }
+  //Check if the file extension is accepted	
+    $scope.checkMimeType = function(filename)
+    {	
+	    var	isMatch=false;
+	    angular.forEach($scope.fileExtensionList, function(value, key) {
+  	  		if(filename!='')
+  	  		{
+	  	  		var extArr = value.ext.split(",");
+	  	  		var index = filename.indexOf('.');
+	  	  		var filenameExt = filename.slice(index+1);
+	  	  		$(extArr).each(function()
+	  	  		{
+	  	  			if(filenameExt.toUpperCase()==(this))
+	  	  			{	  			
+						return isMatch=true;	
+	  	  			}
+	  	  		});
+	  	  	
+  	  		}
+		});
+  	  	if(isMatch)
+  	    {  	  		
+	    	$scope.fileCheckingError.push({'errorMessage':$scope.MimeTypeNotAcceptMsg});
+  	    }
+    }
+  //Check if total size of all uploaded files exceeds 100MB or single file size exceeds 6MB
+    $scope.checkTotalSize = function(size,filename)
+    {
+    	
+	    if($scope.totalFileSize.size+ size>100000000 || size>6000000)
+      	{  	    	
+	    	if(size>6000000)
+	    	{
+	    		$scope.fileCheckingError.push({'errorMessage':	$scope.SingleFileSizeMaxExceedMsg});
+	    	}
+	    	else
+	    	{
+	    		$scope.fileCheckingError.push({'errorMessage':	$scope.TotalFileSizeMaxExceedMsg});
+	    	}
+      	}
+    }
+    
+	$scope.fileCheckingError= [{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];    
+	$scope.fileExtensionList=[
+	    {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
+	    {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
+	    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
+	    {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
+	    {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
+	    {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
+	    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH}'
+	    	 }];
+	
+	$scope.DuplicationMsg = '******Duplicate file found.  File(s) have not been uploaded*****';
+	$scope.MimeTypeNotAcceptMsg = '******Mimetype is not accepted.  *****';
+	$scope.TotalFileSizeMaxExceedMsg = '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****';
+	$scope.SingleFileSizeMaxExceedMsg ='****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****';
+	$scope.FileUploadSuccessMsg='************File upload successful***********';
+
+        
     $scope.addDocument = function () {
         $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});       
     };
 
-    $scope.deleteDocument = function (index) {       
+    $scope.deleteDocument = function (index){    	 
+     	$scope.fileCheckingError.splice(1);
+    	$scope.filesRejected.splice(1); 
+    	$scope.fileSuccessMessage={'successMessage':''};
         var totalFileSizeTemp =$scope.totalFileSize.size;
         var currentSelectedFileSize = $scope.documents[index].size;
         var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
         $scope.totalFileSize.size =totalFileSizeNew;
-     	if($scope.totalFileSize.size<100000000)
+      	if($scope.totalFileSize.size>100000000)
 	    {
-	      	$scope.isLimitMsg.msgBoolean   = false;	      		
+	      	$scope.fileCheckingError.push({'errorMessage':'****Maximum size limit has occured.  File(s) have not been uploaded.****.'});
+	      	 $scope.totalFileSize.size =totalFileSizeTemp;
 	    }
         $scope.documents.splice(index, 1);
     };
@@ -107,8 +215,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     {  
     	$scope.documents.splice(1);
     	$scope.totalFileSize.size= 0;
-    	$scope.isLimitMsg.msgBoolean   = false;	
-    }
+    	$scope.fileCheckingError.splice(1);
+    	$scope.filesRejected.splice(1); 
+    	$scope.fileSuccessMessage={'successMessage':''};
+    }    
+    // End: handle adding/removing documents.
+    
+    // Start: handle adding/removing devices 
+    $scope.devices = [
+        {'name': 'Diffuser Pump', 'code': 'q49587-X4', 'contacts': [{'first': 'Corey', 'last': 'Groves'}, {'first': 'Dude', 'last': 'Jones'}]},
+        {'name': 'EKG', 'code': 'WRIFOWIRG-WW4-99X', 'contacts': []},
+        {'name': 'Force Ventilator', 'code': 'w23984987', 'contacts': []},
+        {'name': 'ET Vitals Monitor', 'code': 'SD38376-99E', 'contacts': []}
+    ];
     
     $scope.addDevice = function () {
         $scope.devices.push({'name': '', 'code': '', 'contacts': []});
@@ -116,8 +235,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 
     $scope.deleteDevice = function (index) {
         $scope.devices.splice(index, 1);
-    };
+    };    
+    // end: handle adding/removing devices  
 
+    // Start: handle adding/removing contacts 
     $scope.addContact = function (device) {
         device.contacts.push({'first': '', 'last': ''});
     };
@@ -125,6 +246,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     $scope.deleteContact = function (device, index) {    	
         device.contacts.splice(index, 1);
     };
+    // end: handle adding/removing contacts  
     
     //form Incident for Industry and Consumer
     $scope.lstReportTypes = [                           
