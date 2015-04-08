@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="./css/wet-boew.min.css">
 <!--<![endif]-->
 <link rel="stylesheet" href="./css/theme.min.css">
+<link rel="stylesheet" href="./css/radarForms.css">
 <!--[if lt IE 9]>
 <link href="./assets/favicon.ico" rel="shortcut icon" />
 
@@ -487,7 +488,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	   		</div>    
 	   		<div>
 	   			<div class="form-group">
-        			<div ng-show="{{affectedpersons.length < 11}}"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+        			<div ng-show="totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
         			</button></div>        			
         			
        			</div>
@@ -983,11 +984,14 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	       		<div class="panel-body">
 	       		 	<div class="form-group"><label for="document_file"><span class="field-name">Nom de ficher :</span></label> <br>	       		 	   			 		
 	       		 		<div class="col-sm-10" >		       		 		    		 		
-	       		 			<input  ng-show="!isLimitMsg.msgBoolean" type="file" id="document_file" ng-model="document.filename" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
+	       		 			<input type="file" id="document_file" ng-model="document.filename" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
 	   						<span class="field-name">Nombre de fichiers téléchargés : {{documents.length-1}}</span><br>
 	   						<span class="field-name">Taille des fichiers téléchargés : {{totalFileSize.size/1000}} Ko (Taille maximale permise 100 Mo)</span><br>
-	   						<span ng-show="isLimitMsg.msgBoolean">{{limitMsgF}}</span>
-	   					</div>
+	   						<div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
+	   						<span ng-show="filesRejected.length>1" class="field-name">Rejected Files: {{filesRejected.length-1}}</span><br>
+	   						<div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
+ 							<span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
+ 							</div>	   					
 	   				</div>
 		   			<div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
 		        		<div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>        	 
