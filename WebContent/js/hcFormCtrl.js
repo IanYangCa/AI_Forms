@@ -23,51 +23,49 @@ formApp.directive('onFinishRender', function ($timeout) {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
-	      $scope.storeDocument = function (files) {
-	    	 
-	      	  if (files && files.length) 
-	      	  { 
-	      		$scope.filesRejected.splice(1);
-	      	  	$scope.fileSuccessMessage={'successMessage':''};
-	      		$(files).each(function () {
-	      			$scope.fileCheckingError.splice(1); 
-     	    		var reader = new FileReader();
-		      	    var filename=this.name;
-		      	    var size = this.size;
-		      	    var type=this.type;		      	    
-			      	$scope.checkDuplicateFiles(filename);
-			      	$scope.checkMimeType(filename);
-			      	$scope.checkTotalSize(size,filename);
-			      	//Process file and store as dataURL into documents array
-			        if($scope.fileCheckingError.length==1)
-			      	{	
-				        //Use fileReader to load the file and store into documents array
-				        reader.onload = function(e)
-				        {
-				        	$scope.checkDuplicateFilesDataURL(e);
-				        	if($scope.fileCheckingError.length==1)				        		
-					      	{	
-				        		$scope.totalFileSize.size=$scope.totalFileSize.size+ size;
-				        		$scope.fileSuccessMessage.successMessage=$scope.FileUploadSuccessMsg;
-				        		//$scope.apply is used to display the new uploaded file immediately 
-				        		$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
-					      	}
-				        	else
-				        	{				        		
-				        		$scope.$apply(function() {$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
-				        	}
-					    }
-			        	//Use fileReader to read as a dataURL
-			        	reader.readAsDataURL(this);
-			      	 }
-			        else
-			        {
-			        	$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
-			        }
-			        
-	      	    });
-	         } 
-	      };
+    $scope.storeDocument = function (files) {
+  	 
+    	if (files && files.length) {
+    		$scope.filesRejected.splice(1);
+    	  	$scope.fileSuccessMessage={'successMessage':''};
+    		$(files).each(function () {
+    			$scope.fileCheckingError.splice(1); 
+    			var reader = new FileReader();
+    			var filename=this.name;
+    			var size = this.size;
+    			var type=this.type;		      	    
+    			$scope.checkDuplicateFiles(filename);
+    			$scope.checkMimeType(filename);
+    			$scope.checkTotalSize(size,filename);
+    			//Process file and store as dataURL into documents array
+    			if($scope.fileCheckingError.length==1)
+    			{
+    				//Use fileReader to load the file and store into documents array
+    				reader.onload = function(e)
+    				{
+    					$scope.checkDuplicateFilesDataURL(e);
+    					if($scope.fileCheckingError.length==1)				        		
+    					{	
+    						$scope.totalFileSize.size=$scope.totalFileSize.size+ size;
+    						$scope.fileSuccessMessage.successMessage=$scope.FileUploadSuccessMsg;
+    						//$scope.apply is used to display the new uploaded file immediately 
+    						$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
+    					}
+			        	else
+			        	{				        		
+			        		$scope.$apply(function() {$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
+			        	}
+    				}
+    				//Use fileReader to read as a dataURL
+    				reader.readAsDataURL(this);
+    			}
+		        else
+		        {
+		        	$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+		        }	        
+    	    });
+        } 
+    };
     
     // Start: handle adding/removing affected persons.
     $scope.affectedpersons = [
@@ -91,11 +89,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     
     $scope.personCount = $scope.affectedpersons.length;
     
+    $scope.form = {};
+    $scope.saveFirstIncidenType = function(obj) {
+    	$scope.form.catCaseCategorySubtypeId = obj;
+    }
+    
     // End: handle adding/removing affected persons.
     
     // Start: handle adding/removing documents
     
-  //Check if there are any duplicate files based on dataURL
+    //Check if there are any duplicate files based on dataURL
     $scope.checkDuplicateFilesDataURL = function(e)
     {
   	    var isMatch=false;
@@ -112,7 +115,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	    	}
     }
      
-  //Check if there are any duplicate files based on filename
+    //Check if there are any duplicate files based on filename
     $scope.checkDuplicateFiles = function(filename)
     {
   	    var isMatch=false;
@@ -127,7 +130,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	    		$scope.fileCheckingError.push({'errorMessage':$scope.DuplicationMsg});
 	    	}
     }
-  //Check if the file extension is accepted	
+    //Check if the file extension is accepted	
     $scope.checkMimeType = function(filename)
     {	
 	    var	isMatch=false;
@@ -152,7 +155,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	    	$scope.fileCheckingError.push({'errorMessage':$scope.MimeTypeNotAcceptMsg});
   	    }
     }
-  //Check if total size of all uploaded files exceeds 100MB or single file size exceeds 6MB
+    //Check if total size of all uploaded files exceeds 100MB or single file size exceeds 6MB
     $scope.checkTotalSize = function(size,filename)
     {
     	

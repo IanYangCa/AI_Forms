@@ -136,9 +136,9 @@
   
  <div class="wb-frmvld">
   	<form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
-   		autocomplete="off">  		
-   	  
-   	  <div class="report">   	      	  		 	
+   		autocomplete="off">
+   		
+   	<div class="report">   	      	  		 	
    	 	<fieldset> 
    	 		<legend>Report - Section 1</legend>    	 		
    	 		<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>    		   
@@ -195,7 +195,7 @@
     </div>
    
     <div class="submitter">    	
-      <fieldset>	
+        <fieldset>	
     		<legend>Who is reporting - Section 2</legend>
       <div class="row">
 	   		<div class="col-md-6 pull-left">     		
@@ -378,9 +378,10 @@
 				 
    		</fieldset>
    	</div>
+    
     <div id="incident">
-    	<fieldset>
-    		<legend>Incident - Section 3</legend>
+        <fieldset>
+            <legend>Incident - Section 3</legend>
     		<div id="descriptionAddPerson">    	 			
 	   		<p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p> 
 	   		</div>
@@ -438,12 +439,13 @@
 	   				    	<div class="col-md-6 pull-left">
 			   				    <div class="form-group"><label for="affectedperson_catIncidentTypeId_{{$index}}" class="required">Incident Type:</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catIncidentTypeId_{{$index}}" ng-model="affectedperson.catIncidentTypeId" required/>
+			    						<select class="form-control" id="affectedperson_catIncidentTypeId_{{$index}}" ng-model="affectedperson.catIncidentTypeId" 
+			    						        ng-change="saveFirstIncidenType(affectedperson.catIncidentTypeId)" required/>
 			  									<option value="">Select Incident Type</option>
 			  									<option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
-										<!--{{affectedpersons.length===1}}--->										
-										<input type="hidden" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">
+										<!--{{affectedpersons.length===1}}--->
+										<input ng-if="$first" type="hidden" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">
 									</div>
 			   				    </div>
 			   				 </div>
@@ -487,13 +489,11 @@
 	   		<div>
 	   			<div class="form-group">
         			<div ng-show="totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person
-        			</button></div>        			
-        			
+        			</button></div>
        			</div>
-       		</div> 
-       	
-     </fieldset> 
-     <fieldset>	
+       		</div>
+        </fieldset>
+<!--         <fieldset> -->
      		<div class="row">
      			<div class="col-md-6 pull-left">    
 		   			<div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of people affected:</span></label><br>
@@ -514,8 +514,8 @@
 		   			</div>
 		   		</div>		  
 	   		</div>	 
-   	 </fieldset>
-   </div>
+<!--    	 </fieldset> -->
+    </div>
    	
    	<div id="product"> 
    		<fieldset>
@@ -594,9 +594,10 @@
 		   	</div>		
    		</fieldset>    		
    	</div>
-   <div id="productlbl"> 
-   	<fieldset>
-   		<legend>Manufacturer from the product label or package - Section 5</legend>
+    
+    <div id="productlbl"> 
+        <fieldset>
+            <legend>Manufacturer from the product label or package - Section 5</legend>
    		<div class="row">
    			<div class="col-md-6 pull-left">     		
 	      		 <div class="form-group"><label for="productlbl_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>					
@@ -711,6 +712,7 @@
     	</div>
    		</fieldset>    		
    	</div>
+    
     <div id="wheregotprdct">
    		<fieldset>   		
    			<legend id="section6">Where you got the product - Section 6</legend>
@@ -931,6 +933,7 @@
 			</div>		       		
    		</fieldset>
    	</div>
+   	
    	<div id="corrective">
    		<fieldset>   		
    			<legend>Measures and other products - Section 7</legend>   			
@@ -968,6 +971,7 @@
 		  </div>
    		</fieldset>		
    	</div>
+    
     <div id="document">
    		<fieldset>   		
    			<legend>Documents and Pictures - Section 8</legend>
@@ -1020,6 +1024,7 @@
 			</div>
    		</fieldset>   		
    	</div> 
+   	
    	<div id="admin">
   	 	<fieldset>
    			<legend>Administrative Information - Section 9</legend>
@@ -1114,7 +1119,7 @@
 		  		      	<input type="hidden" id="form_catCaseCategoryTypeId" ng-model="form.catCaseCategoryTypeId" value="51604">
 		  		      	<input type="hidden" id="form_subjectDefId" ng-model="form.subjectDefId" value="1">        
 		 </fieldset>
-	 </div>
+    </div>
 
 		<div id="submit">
 			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
@@ -1124,9 +1129,7 @@
 				Export Test
 			</button>
 		</div>
-
-
-
+		
 	</form>
  
 </div>

@@ -136,8 +136,7 @@
   	<form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
    		autocomplete="off">
    		
-   	 
-   	  <div class="report">   	      	  		 	
+    <div class="report">   	      	  		 	
    	 	<fieldset> 
    	 		<legend>Rapport - Section 1</legend>    	 		
    	 		<p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>    		   
@@ -195,7 +194,7 @@
     </div>
    
     <div class="submitter">    	
-      <fieldset>	
+        <fieldset>	
     		<legend>Auteur du rapport - Section 2</legend>
       <div class="row"> 
 	   		<div class="col-md-6 pull-left">     		
@@ -379,6 +378,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 				 
    		</fieldset>
    	</div>
+   	
     <div id="incident">
     	<fieldset>
     		<legend>Incident - Section 3</legend>
@@ -440,12 +440,13 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 	   				    	<div class="col-md-6 pull-left">
 			   				    <div class="form-group"><label for="affectedperson_catIncidentTypeId_{{$index}}" class="required">Type d'incident :</label><br>
 			    					<div class="col-sm-10">
-			    						<select class="form-control" id="affectedperson_catIncidentTypeId_{{$index}}" ng-model="affectedperson.catIncidentTypeId" required/>
+			    						<select class="form-control" id="affectedperson_catIncidentTypeId_{{$index}}" ng-model="affectedperson.catIncidentTypeId" 
+			    						        ng-change="saveFirstIncidenType(affectedperson.catIncidentTypeId)" required/>
 			  									<option value="">Sélectionnez un type d'incident</option>
 			  									<option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
-										<!--{{affectedpersons.length===1}}--->										
-										<input type="hidden" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">
+										<!--{{affectedpersons.length===1}}--->
+										<input ng-if="$first" type="type" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">								
 									</div>
 			   				    </div>
 			   				 </div>
@@ -495,7 +496,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
        		</div> 
        	
      </fieldset> 
-     <fieldset>	
+<!--      <fieldset>	 -->
      		<div class="row">
      			<div class="col-md-6 pull-left">    
 		   			<div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Nombre de personnes affectées :</span></label><br>
@@ -516,7 +517,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 		   			</div>
 		   		</div>		  
 	   		</div>	 
-   	 </fieldset>
+<!--    	 </fieldset> -->
    </div>
    	
    	<div id="product"> 
@@ -596,9 +597,10 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 		   	</div>		
    		</fieldset>    		
    	</div>
-   <div id="productlbl"> 
-   	<fieldset>
-   		<legend>Étiquette ou emballage - Section 5</legend>
+    
+    <div id="productlbl"> 
+        <fieldset>
+   		   <legend>Étiquette ou emballage - Section 5</legend>
    		<div class="row">
    			<div class="col-md-6 pull-left">     		
 	      		 <div class="form-group"><label for="productlbl_organizationName"><span class="field-name">Nom de l'entreprise (figurant sur l'étiquette) :</span></label><br>					
@@ -712,6 +714,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
     	</div>
    		</fieldset>    		
    	</div>
+    
     <div id="wheregotprdct">
    		<fieldset>   		
    			<legend id="section6">Endroit où vous avez obtenu le produit - Section 6</legend>
@@ -933,6 +936,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			</div>		       		
    		</fieldset>
    	</div>
+   	
    	<div id="corrective">
    		<fieldset>   		
    			<legend>Mesures et d'autres produits - Section 7</legend>   			
@@ -970,6 +974,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 		  </div>
    		</fieldset>		
    	</div>   
+   	
    	<div id="document">
    		<fieldset>   		
    			<legend>Documents et photographies - Section 8</legend>
@@ -1023,6 +1028,7 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 			</div>
    		</fieldset>   		
    	</div>    	
+  	
   	<div id="admin">
   	 	<fieldset>
    			<legend>Renseignements administratifs - Section 9</legend> 
@@ -1118,18 +1124,19 @@ santé ou la sécurité humaines ou au fournisseur du produit afin qu'ils puisse
 		  		      	<input type="hidden" id="form_prgrmId" ng-model="form.prgrmId" value="1">  
 		  		      	<input type="hidden" id="form_catCaseCategoryTypeId" ng-model="form.catCaseCategoryTypeId" value="51604">
 		  		      	<input type="hidden" id="form_subjectDefId" ng-model="form.subjectDefId" value="1">     
-		 </fieldset>
-	 </div>	
-	 <div id="submit"> 		
-			<input type="reset" value="Reset" class="btn btn-primary mrgn-tp-md pull-left"> 
-			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
-	 </div> 
-	 <div class="alert alert-success" role="alert"> {{report}}</div>
-   <div class="alert alert-success" role="alert"> {{submitter}}</div>
-   <div class="alert alert-success" role="alert"> Total number of affected person: {{affectedpersons.length}}</div>
-   <div class="alert alert-success" role="alert"> {{affectedperson}}</div>
-   <div class="alert alert-success" role="alert"> {{form}}</div>   
-  </form> 
+        </fieldset>
+    </div>	
+	 
+        <div id="submit">
+            <input type="submit" value="Proceed to Submit - FR" class="btn btn-primary mrgn-tp-md pull-right">
+        </div>
+        <div id="exporttest">
+            <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
+                Export Test - FR
+            </button>
+        </div> 
+ 
+    </form> 
  
 </div>
 <div></div>
