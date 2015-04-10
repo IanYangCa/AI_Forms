@@ -89,9 +89,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     
     $scope.personCount = $scope.affectedpersons.length;
     
-    $scope.form = {};
+    $scope.incident = {};
     $scope.saveFirstIncidenType = function(obj) {
-    	$scope.form.catCaseCategorySubtypeId = obj;
+    	$scope.incident.catCaseCategorySubtypeId = obj;
     }
     
     // End: handle adding/removing affected persons.
