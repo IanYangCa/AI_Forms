@@ -33,10 +33,8 @@
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 <script src="js/hcFormCtrl.js"></script>
-
-<script src="js/fileUpload/angular-file-upload-shim.min.js"></script> 
-<script src="js/fileUpload/angular-file-upload.min.js"></script> 
-
+<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+<script src="js/fileUpload/angular-file-upload.min.js"></script>
 <!--<script src="js/angular-aria.min.js"></script>
 
 <script src="./js/jquery-2.1.1.min.js"></script>
@@ -134,11 +132,11 @@
    	<p><small>Fields marked with an asterisk(*) must be filled in.</small></p>
    
   
- <div class="wb-frmvld">
+  <div class="wb-frmvld">
   	<form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
    		autocomplete="off">
    		
-   	<div class="report">   	      	  		 	
+    <div class="report">   	      	  		 	
    	 	<fieldset> 
    	 		<legend>Report - Section 1</legend>    	 		
    	 		<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>    		   
@@ -158,7 +156,7 @@
 					<div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report.caseIdentifier">Case Number:</label><br>
             			<div class="col-sm-10"><input class="form-control" id="report.caseIdentifier" ng-model="report.caseIdentifier" type="text"          			
             				placeholder="ex.2014-000001" maxlength="11"/></div>
-        			</div>					
+        			</div>
 					
 					<div class="form-group"><label for="report_internalNumber"><span class="field-name">Internal Number:</span></label>					
     					<div class="col-sm-10"><input class="form-control" id="report_internalNumber" ng-model="report.internalNumber" type="text" placeholder="Internal Number" maxlength="11"/></div>
@@ -186,9 +184,9 @@
 					
    				</div>
      		</div>  
-    	 </fieldset>
-    	 <br>
-    	 <p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
+        </fieldset>
+        <br>
+    	<p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
 			<a href="#section6" title="You want to report to Health Canada with no changes to the content of the report, go to Where you got the product - Section 6. (internal link)" >Where you got the product - Section 6.</a>			 
 		</p>
 		 
@@ -197,7 +195,7 @@
     <div class="submitter">    	
         <fieldset>	
     		<legend>Who is reporting - Section 2</legend>
-      <div class="row">
+        <div class="row">
 	   		<div class="col-md-6 pull-left">     		
 	      		 <div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>					
 	    					<div class="col-sm-10">
@@ -212,8 +210,8 @@
 	    					</div>
 	    		</div>
 	    	</div>
-     </div>
-      <div class="row">
+        </div>
+        <div class="row">
 	   		<div class="col-md-6 pull-left"> 
 	    		<div class="form-group"><label for="submitter_city"><span class="field-name">City:</span></label><br>					
 	    					<div class="col-sm-10">    						
@@ -309,61 +307,58 @@
 	    <div class="row">
 	   		<div class="col-md-6 pull-left">  
 				<div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title:</span></label><br>					
-	    					<div class="col-sm-10">    						
+	    					<div class="col-sm-10">
 	    						<textarea class="form-control" id="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"/>
 	    						</textarea>
 	    					</div>
 	    		</div>
 	    	</div>
-	    	<div class="col-md-6 pull-right">	    		
-					<div class="form-group"><label for="submitter_faxNunber"><span class="field-name">Fax:</span> </label><br>					
+	    	<div class="col-md-6 pull-right">
+                <div class="form-group"><label for="submitter_faxNunber"><span class="field-name">Fax:</span> </label><br>					
 		    					<div class="col-sm-10">
 		    						<input class="form-control" type="tel" id="submitter_faxNunber" ng-model="submitter.faxNunber" placeholder="Fax" maxlength="50"/>
 		    					</div>
-		    		</div>
-	    		    		
+                </div>
 	    	</div>
 	    </div>
-	     <div class="row">
+	    <div class="row">
 	   		<div class="col-md-6 pull-left">
 	    		<div class="form-group"><label for="submitter_telephoneNunber"><span class="field-name">Telephone:</span><br> A Telephone Number OR Email is mandatory</label><br>					
-	    					<div class="col-sm-10">
-	    						<input class="form-control" type="tel" id="submitter_telephoneNunber" ng-model="submitter.telephoneNunber" placeholder="Telephone" maxlength="50"/>	    						
-	    					</div>
+                            <div class="col-sm-10">
+                                <input class="form-control" type="tel" id="submitter_telephoneNunber" ng-model="submitter.telephoneNunber" placeholder="Telephone" maxlength="50"/>	    						
+                            </div>
 	    		</div>
 	    	</div>
-	    	<div class="col-md-6 pull-right"> 
-				<div class="form-group"><label for="submitter_email"><span class="field-name">Email:</span><br> An Email OR Telephone Number is mandatory</label><br>					
-	    					<div class="col-sm-10">
+	    	<div class="col-md-6 pull-right">
+                <div class="form-group"><label for="submitter_email"><span class="field-name">Email:</span><br> An Email OR Telephone Number is mandatory</label><br>					
+                            <div class="col-sm-10">
 	    						<input class="form-control" type="email" id="submitter_email" ng-model="submitter.email" placeholder="Email" maxlength="50"/>
 	    					</div>
 	    		</div>
 	    	</div>
     	</div>
-    
-    	
-		   <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
-		    <div class="form-group"><label for="submitter_cbiClaimCodeId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
-					basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). Select Yes or No.</span></label><br>					
+
+		<div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
+		<div class="form-group"><label for="submitter_cbiClaimCodeId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
+            basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). Select Yes or No.</span></label><br>					
 		    		<div class="col-sm-10">
 		    			<select class="form-control" id="submitter_cbiClaimCodeId" ng-model="submitter.cbiClaimCodeId" required/>
 		  						<option value="">Select a value</option>
 		  						<option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>		  										 			
 						</select>
 		    		</div>
-		    </div>
-		    <div class="form-group"><label for="submitter_releaseInfoId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-					safety and/or to the supplier of the product so that they may evaluate this incident. Select Yes or No.</span></label>
+		</div>
+		<div class="form-group"><label for="submitter_releaseInfoId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+            safety and/or to the supplier of the product so that they may evaluate this incident. Select Yes or No.</span></label>
 		    		<div class="col-sm-10">
 		    			<select class="form-control" id="submitter_releaseInfoId" ng-model="submitter.releaseInfoId" required/>
 		  						<option value="">Select a value</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 					</div>
-			</div>		 
-	   	
-	   	
-			<div class="form-group">
+        </div>
+
+        <div class="form-group">
 				<p><small>Under the CCPSA manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
 				information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
 				prosecution.</small></p>
@@ -373,12 +368,11 @@
 				you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
 				Reporting System" (HC PPU 088).</small></p>
 				<p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>
-			
-			</div>
+        </div>
 				 
    		</fieldset>
    	</div>
-    
+
     <div id="incident">
         <fieldset>
             <legend>Incident - Section 3</legend>
@@ -409,9 +403,9 @@
 			   				    </div>
 			   				 </div>
 			   			</div>
-			   			<div class="row">		 	
+			   			<div class="row">
 			   				 <div class="col-md-6 pull-left">   
-			   				    <div class="form-group"><label for="affectedperson_ageRange_{{$index}}">Age Range</label><br>
+			   				    <div class="form-group"><label for="affectedperson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label><br>
 			    					 <div class="col-sm-10">
 			    						<select class="form-control" id="affectedperson_ageRange_{{$index}}" ng-model="affectedperson.ageRange"/>
 			  									<option value="">Select Age Range</option>
@@ -444,8 +438,7 @@
 			  									<option value="">Select Incident Type</option>
 			  									<option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>   						 			
 										</select>
-										<!--{{affectedpersons.length===1}}--->
-										<input ng-if="$first" type="hidden" id="form_catCaseCategorySubtypeId" ng-model="form.catCaseCategorySubtypeId" value="">
+										<input ng-if="$first" type="hidden" id="incident_catCaseCategorySubtypeId" ng-model="incident.catCaseCategorySubtypeId" value="">
 									</div>
 			   				    </div>
 			   				 </div>
@@ -681,12 +674,11 @@
 		    					<div class="col-sm-10">
 		    						<textarea class="form-control" id="productlbl_website" ng-model="productlbl.website" placeholder="Website" rows="1" cols="60" maxlength="50"/></textarea>
 		    					</div>
-		    		</div>     
-				
+                    </div>
 	   		</div>
 	   	</div>
 	   	<div class="row">
-	    	<div class="col-md-6 pull-left">	   		   		    		
+	    	<div class="col-md-6 pull-left">
 	    		<div class="form-group"><label for="productlbl_email"><span class="field-name">Email:</span></label><br>					
 	    					<div class="col-sm-10">
 	    						<input class="form-control" type="email" id="productlbl_email" ng-model="productlbl.email" placeholder="Email" maxlength="50"/>
@@ -1023,7 +1015,7 @@
 				</div>
 			</div>
    		</fieldset>   		
-   	</div> 
+   	</div>
    	
    	<div id="admin">
   	 	<fieldset>
@@ -1040,9 +1032,9 @@
 		  						  </select>
 		  						</div>
 		  		    </div>
-		  		    	  		   
+
 		  		    <div><h3>How to submit your incident report </h3></div> 
-		  		     <div class="form-group"> 
+		  		    <div class="form-group"> 
 		  		     	<label for="admin_submitOption" class="required"><span class="field-name">Submit Options:</span></label><br>  
 		    					<div class="col-sm-10">
 		    					  <select class="form-control" id="admin_submitOption" ng-model="admin.submitOption" required/>
@@ -1050,9 +1042,9 @@
 		  							<option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option> 													
 		  						  </select>
 		  						</div>
-		  		     </div>
+		  		    </div>
 		  		      
-		  		      <div  ng-show="admin.submitOption==1">
+                        <div  ng-show="admin.submitOption==1">
 			  		      	<p>	Mail/courier the CD/DVD to:<br><br>
 								Incident Report - Consumer Product Safety Directorate<br>
 								Health Canada<br>
@@ -1098,20 +1090,20 @@
 			  		      	 </div>
 			  		     </div>
 			  		     <div class="row">
-			  		     	 <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
+			  		     	<p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
 			  		      	<div class="col-md-3 pull-left">
 			  		      		<div class="col-sm-10">	
 				  		     				 <label for="form_caseIdentifier"><span class="field-name">Case Number:</span></label>  
 				    						 <input class="form-control" type="text" id="form_caseIdentifier" ng-model="form.caseIdentifier" value="" readonly/>
 				    			</div>
 				    		</div>
-			  		      	 <div class="col-md-9 pull-right">				  		      	
+			  		      	<div class="col-md-9 pull-right">				  		      	
 				  		      	<div class="form-group"> 		     		
 				  		     				 <label for="form_submissionIdentifier"><span class="field-name">Submisssion Number:</span></label> 
 				    						 <input class="form-control" type="text" id="form_submissionIdentifier" value="" readonly/> 
 				    			</div>				  		    	
 				  		    </div>
-				  		</div>		  		      	
+				  		</div>
 		  		      	<input type="hidden" id="form_formLang" ng-model="form.formLang" value="en">
 		  		      	<input type="hidden" id="form_formKey" ng-model="form.formKey" value="HCFORM">  
 		  		      	<input type="hidden" id="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">		  		      		  		      	  
@@ -1134,9 +1126,9 @@
  
 </div>
 <div></div>
-
+<br><br><br>
 <div class="row pagedetails">
-    <div class="col-xs-6 datemod">
+    <div class="col-sm-5 col-xs-12 datemod">
       <dl id="wb-dtmd">
         <dt>Date modified:&#32;</dt>
         <dd>
@@ -1144,8 +1136,16 @@
         </dd>
       </dl>
     </div>
-    <div class="col-xs-6 text-right"> <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a> </div>
- </div>
+    <div class="clear visible-xs"></div>
+    <div class="col-sm-4 col-xs-6">
+        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
+    </div>
+    <div class="col-sm-3 col-xs-6 text-right">
+        <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
+    </div>
+    <div class="clear visible-xs"></div>
+</div>
+
 </main>
 
 <aside class="gc-nttvs container">
