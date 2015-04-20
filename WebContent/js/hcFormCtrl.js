@@ -21,6 +21,65 @@ formApp.directive('onFinishRender', function ($timeout) {
     }
 });
 
+formApp.directive('documentMessage', function() {
+	  return {
+		link: function(scope, elem, attrs){  
+			scope.DuplicationMsg_en = '******Duplicate file found.  File(s) have not been uploaded*****';
+			scope.MimeTypeNotAcceptMsg_en = '******Mimetype is not accepted.  *****';
+			scope.TotalFileSizeMaxExceedMsg_en = '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****';
+			scope.SingleFileSizeMaxExceedMsg_en ='****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****';
+			scope.FileUploadSuccessMsg_en='************File upload successful***********';
+			
+			scope.DuplicationMsg_fr = '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)';
+			scope.MimeTypeNotAcceptMsg_fr = '******Type de fichier non accepté.  *****(fr)';
+			scope.TotalFileSizeMaxExceedMsg_fr = '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)';
+			scope.FileUploadSuccessMsg_fr='************Fichier téléchargé avec succès***********(fr)';
+			scope.SingleFileSizeMaxExceedMsg_fr ='****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo   ****(fr)';
+
+			scope.numFileUploadMsg_en ='Number of uploaded files: ';
+			scope.totalFileSizeUploadMsg_en='Total file size of uploaded files: ';
+			scope.maximumFileSizeMsg_en='(Maximum file size: 100MB)';
+			scope.rejectedFilesMsg_en='Rejected Files: ';
+			
+			scope.numFileUploadMsg_fr ='Nombre de fichiers téléchargés :(fr)';
+			scope.totalFileSizeUploadMsg_fr='Taille des fichiers téléchargés :(fr)';
+			scope.maximumFileSizeMsg_fr='(Taille maximale permise 100 Mo)(fr)';
+			scope.rejectedFilesMsg_fr='Fichiers rejetés : (fr)';
+		  
+		    var language = $( "html" ).attr("lang");
+			if(language=='en')
+			{
+				scope.DuplicationMsg = scope.DuplicationMsg_en;
+				scope.MimeTypeNotAcceptMsg = scope.MimeTypeNotAcceptMsg_en;
+				scope.TotalFileSizeMaxExceedMsg = scope.TotalFileSizeMaxExceedMsg_en;
+				scope.SingleFileSizeMaxExceedMsg =scope.SingleFileSizeMaxExceedMsg_en;
+				scope.FileUploadSuccessMsg=scope.FileUploadSuccessMsg_en;
+				
+				scope.numFileUploadMsg =scope.numFileUploadMsg_en;
+				scope.totalFileSizeUploadMsg=scope.totalFileSizeUploadMsg_en;
+				scope.maximumFileSizeMsg=scope.maximumFileSizeMsg_en;
+				scope.rejectedFilesMsg=scope.rejectedFilesMsg_en;
+			}
+			else if(language=='fr')
+			{
+				scope.DuplicationMsg = scope.DuplicationMsg_fr;
+				scope.MimeTypeNotAcceptMsg = scope.MimeTypeNotAcceptMsg_fr;
+				scope.TotalFileSizeMaxExceedMsg = scope.TotalFileSizeMaxExceedMsg_fr;
+				scope.SingleFileSizeMaxExceedMsg =scope.SingleFileSizeMaxExceedMsg_fr;
+				scope.FileUploadSuccessMsg=scope.FileUploadSuccessMsg_fr;
+					
+				scope.numFileUploadMsg =scope.numFileUploadMsg_fr;
+				scope.totalFileSizeUploadMsg=scope.totalFileSizeUploadMsg_fr;
+				scope.maximumFileSizeMsg=scope.maximumFileSizeMsg_fr;
+				scope.rejectedFilesMsg=scope.rejectedFilesMsg_fr;
+
+			}
+		}
+		  
+	  };
+	});
+
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
 
     $scope.storeDocument = function (files) {
@@ -49,7 +108,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     						$scope.totalFileSize.size=$scope.totalFileSize.size+ size;
     						$scope.fileSuccessMessage.successMessage=$scope.FileUploadSuccessMsg;
     						//$scope.apply is used to display the new uploaded file immediately 
-    						$scope.$apply(function () {	$scope.documents.push({'filename':filename,'dataurl':e.target.result,'doctype': '','title':'','size':size });});
+    						$scope.$apply(function () {	$scope.documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });});
     					}
 			        	else
 			        	{				        		
@@ -68,12 +127,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     };
     
     // Start: handle adding/removing affected persons.
-    $scope.affectedpersons = [
-        {'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''}];
+    $scope.affectedPersons = [
+        {'incidentExperiencedDate': '', 'catGenderId': '', 'ageRange': '', 'ageYrs': '', 'ageMths': '', 'catIncidentTypeId': '', 'catInjuryTypeId': '', 'catTreatmentTypeId': '', 'catBodyPartId': ''}];
     
     $scope.addAffectedPerson = function () {
-    	$scope.affectedpersons.push({'incidentdate': '', 'sex': '', 'agerange': '', 'ageyear': '', 'agemonth': '', 'incidenttype': '', 'injury': '', 'treatment': '', 'bodypart': ''});
-        $scope.totalAffectedPersons.size = $scope.affectedpersons.length;
+    	$scope.affectedPersons.push({'incidentExperiencedDate': '', 'catGenderId': '', 'ageRange': '', 'ageYrs': '', 'ageMths': '', 'catIncidentTypeId': '', 'catInjuryTypeId': '', 'catTreatmentTypeId': '', 'catBodyPartId': ''});
+        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
     };
     
     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
@@ -81,17 +140,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     });
 
     $scope.deleteAffectedPerson = function (index) {
-        $scope.affectedpersons.splice(index, 1);
-        $scope.totalAffectedPersons.size = $scope.affectedpersons.length;
+        $scope.affectedPersons.splice(index, 1);
+        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
     };
     
     $scope.totalAffectedPersons = {size:0};
     
-    $scope.personCount = $scope.affectedpersons.length;
+    $scope.personCount = $scope.affectedPersons.length;
     
     $scope.incident = {};
     $scope.saveFirstIncidenType = function(obj) {
-    	$scope.incident.catCaseCategorySubtypeId = obj;
+    	$scope.incident.catCaseSubtypeId = obj;
     }
     
     // End: handle adding/removing affected persons.
@@ -103,7 +162,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     {
   	    var isMatch=false;
     	angular.forEach($scope.documents, function(value, key) {
-	      	   	if(value.dataurl==e.target.result)
+    		if(value.fileDataUrl==e.target.result)
 	      	   	{			  
 	      	   		
 	      	   		return isMatch=true;			      	   		
@@ -120,7 +179,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     {
   	    var isMatch=false;
     	angular.forEach($scope.documents, function(value, key) {
-	      	   	if(value.filename==filename)
+    		if(value.fileName==filename)
 	      	   	{		      	   		
 	      	   		return isMatch=true;			      	   		
 	      	   	}
@@ -176,7 +235,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	$scope.fileSuccessMessage={'successMessage':''};
 	$scope.totalFileSize={'size':0};
 	$scope.filesRejected=[{'filename':''}];
-    $scope.documents = [ {'filename':'', 'dataurl':'', 'doctype': '', 'title': '','size':''}];    
+	$scope.documents = [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];      
 	$scope.fileExtensionList=[
 	    {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
 	    {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
@@ -187,15 +246,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
 	    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH}'
 	    	 }];
 	
-	$scope.DuplicationMsg = '******Duplicate file found.  File(s) have not been uploaded*****';
-	$scope.MimeTypeNotAcceptMsg = '******Mimetype is not accepted.  *****';
-	$scope.TotalFileSizeMaxExceedMsg = '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****';
-	$scope.SingleFileSizeMaxExceedMsg ='****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****';
-	$scope.FileUploadSuccessMsg='************File upload successful***********';
-
-        
+	        
     $scope.addDocument = function () {
-        $scope.documents.push({'filename':'','dataurl':'','doctype': '', 'title': '','size':''});       
+    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});              
     };
 
     $scope.deleteDocument = function (index){    	 
@@ -203,7 +256,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     	$scope.filesRejected.splice(1); 
     	$scope.fileSuccessMessage={'successMessage':''};
         var totalFileSizeTemp =$scope.totalFileSize.size;
-        var currentSelectedFileSize = $scope.documents[index].size;
+        var currentSelectedFileSize = $scope.documents[index].fileSize;
         var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
         $scope.totalFileSize.size =totalFileSizeNew;
       	if($scope.totalFileSize.size>100000000)
@@ -1072,12 +1125,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
       {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
       {"id": "0", "name": "Soumettez-le en ligne."}
     ];
+    
+    $scope.lstAgeRange= [
+      {"id": "1", "name": "2 years old and less"},                
+      {"id": "2", "name": "More than 2 years old"}
+    ];
+    
+    $scope.lstAgeRangeF= [
+      {"id": "1", "name": "2 ans et moins"},                
+      {"id": "2", "name": "Plus de 2 ans"}
+    ];
 
     $scope.exportModel = function () {
         var formData = {};
         formData.report = $scope.report;
         formData.submitter = $scope.submitter;
-        formData.affectedpersons = $scope.affectedpersons;
+        formData.affectedPersons = $scope.affectedPersons;
         formData.incident = $scope.incident;
         formData.product = $scope.product;
         formData.productlbl = $scope.productlbl;
