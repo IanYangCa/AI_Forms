@@ -153,9 +153,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     	$scope.incident.catCaseSubtypeId = obj;
     }
     
-    // End: handle adding/removing affected persons.
+    // End: handle adding/removing affected persons.   
     
-    // Start: handle adding/removing documents
     
     //Check if there are any duplicate files based on dataURL
     $scope.checkDuplicateFilesDataURL = function(e)
@@ -275,34 +274,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     	$scope.filesRejected.splice(1); 
     	$scope.fileSuccessMessage={'successMessage':''};
     }    
-    // End: handle adding/removing documents.
-    
-    // Start: handle adding/removing devices 
-    $scope.devices = [
-        {'name': 'Diffuser Pump', 'code': 'q49587-X4', 'contacts': [{'first': 'Corey', 'last': 'Groves'}, {'first': 'Dude', 'last': 'Jones'}]},
-        {'name': 'EKG', 'code': 'WRIFOWIRG-WW4-99X', 'contacts': []},
-        {'name': 'Force Ventilator', 'code': 'w23984987', 'contacts': []},
-        {'name': 'ET Vitals Monitor', 'code': 'SD38376-99E', 'contacts': []}
-    ];
-    
-    $scope.addDevice = function () {
-        $scope.devices.push({'name': '', 'code': '', 'contacts': []});
-    };
-
-    $scope.deleteDevice = function (index) {
-        $scope.devices.splice(index, 1);
-    };    
-    // end: handle adding/removing devices  
-
-    // Start: handle adding/removing contacts 
-    $scope.addContact = function (device) {
-        device.contacts.push({'first': '', 'last': ''});
-    };
-
-    $scope.deleteContact = function (device, index) {    	
-        device.contacts.splice(index, 1);
-    };
-    // end: handle adding/removing contacts  
+    // End: handle adding/removing documents.   
+ 
     
     //form Incident for Industry and Consumer
     $scope.lstReportTypes = [                           
@@ -911,57 +884,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     {"id": "531068", "name": "Soumission"}
   ];
   
-//Cosmetic
-  $scope.lstNotificationTypes= [
-	{"id": "520050", "name": "New"},
-    {"id": "520051", "name": "Amendment"},                
-    {"id": "520052", "name": "Discontinue Sale"}
-    
-  ];
-  
-  $scope.lstNotificationTypesF= [
-    {"id": "520050", "name": "Nouvelle"},
-    {"id": "520051", "name": "Modification"},                
-    {"id": "520052", "name": "Arrêt de la vente"}
-  ];
-  
-  $scope.lstContactTypes= [
-     {"id": "51748", "name": "Distributor"},
-     {"id": "51749", "name": "Importer"},                
-     {"id": "51751", "name": "Manufacturer"},     
-     {"id": "51747", "name": "Retailer"}
-  ];
-  
-  $scope.lstContactTypesF= [	
-	{"id": "51747", "name": "Détaillant"},
-    {"id": "51748", "name": "Distributeur"},                    
-    {"id": "51751", "name": "Fabricant"},
-    {"id": "51749", "name": "Importateur"}   
-  ];
-  
-  $scope.lstDocumentTypesCosme= [
-     {"id": "52020", "name": "Advertisement"},                
-     {"id": "52023", "name": "Correspondence"},
-     {"id": "52030", "name": "Evidence of Safety"},
-     {"id": "52054", "name": "Image - Product"},
-     {"id": "52055", "name": "Import Information"},
-     {"id": "52060", "name": "Label - Marketplace"},                
-     {"id": "52061", "name": "Label - Text"},
-     {"id": "52069", "name": "Product Specifications"},
-     {"id": "52089", "name": "Other"}
-  ];
-                                                   
-  $scope.lstDocumentTypesCosmeF= [
-	 {"id": "52023", "name": "Correspondance"},
-	 {"id": "52060", "name": "Étiquette - Marché"},                
-     {"id": "52061", "name": "Étiquette - Texte"},
-     {"id": "52054", "name": "Image - Produit"},
-     {"id": "52055", "name": "Information sur l'importation"},
-     {"id": "52030", "name": "Preuve d'innocuité"},
-     {"id": "52020", "name": "Publicité"},    
-     {"id": "52069", "name": "Spécifications du produit"},
-     {"id": "52089", "name": "Autre"}
-  ];
 
   //all forms
    $scope.lstCountries = [

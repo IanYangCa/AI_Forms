@@ -143,16 +143,15 @@
     <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
         autocomplete="off">
 
-    <div class="report">
-        <fieldset>
-            <legend><h2>Report - Section 1</h2></legend>
+    <div class="report">        
+            <h2>Report - Section 1</h2>
             <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Report Type:</span></label>
                         <div class="col-sm-10">
                             <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" required>
-                                <option value="">Select a Report Type</option>
+                                <option value="">Select Report Type</option>
                                 <option ng-repeat="obj in lstReportTypes" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                     </div>
@@ -168,13 +167,14 @@
                     <div class="form-group"><label for="report_catProductSourceTypeId"><span class="field-name">Product Type:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="report_catProductSourceTypeId" name="report_catProductSourceTypeId" ng-model="report.catProductSourceTypeId">
-                                <option value="">Select a Product Type</option>
+                                <option value="">Select Product Type</option>
                                 <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                     </div>
                 </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group"><label><span class="field-name">Purpose of Report:</span></label>
+                <div class="col-md-6 pull-right">                   
+                    <fieldset>
+                    	<legend>Purpose of Report:</legend>
                         <div class="checkbox col-sm-10" >
                             <label for="report_purpose_incident"><input type="checkbox" name="purposeReport" value="518073" id="report_purpose_incident" ng-model="report.purpose.incident" />&#160;&#160;14(2) - Information regarding incident (Section 7 not required)</label>
                         </div>
@@ -184,19 +184,19 @@
                         <div class="checkbox col-sm-10">
                             <label for="report_purpose_notification"><input type="checkbox" name="purposeReport" value="518075" id="report_purpose_notification" ng-model="report.purpose.notification"/>&#160;&#160;Notification - evaluated as not an incident</label>
                         </div>
-                    </div>
+                     </fieldset>   
+                    
                 </div>
             </div>
-        </fieldset>
+        
         <br>
         <p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
             <a href="#section6" title="You want to report to Health Canada with no changes to the content of the report, go to Where you got the product - Section 6. (internal link)" >Where you got the product - Section 6.</a>
         </p>
     </div>
 
-    <div class="submitter">
-        <fieldset>
-            <legend><h2>Who is reporting - Section 2</h2></legend>
+    <div class="submitter">       
+         <h2>Who is reporting - Section 2</h2>
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
@@ -234,7 +234,7 @@
                 <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country:</span></label><br>
                             <div class="col-sm-10">
                                 <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry">
-                                    <option value="">Select a Country</option>
+                                    <option value="">Select Country</option>
                                     <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                             </div>
@@ -257,7 +257,7 @@
                     <div ng-show="submitter.lstCountry==1"><label for="submitter_lstProvince"><span class="field-name">Province:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" ng-model="submitter.lstProvince">
-                                <option value="">Select a Province</option>
+                                <option value="">Select Province</option>
                                 <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -265,7 +265,7 @@
                     <div ng-show="submitter.lstCountry==2"><label for="submitter_lstState"><span class="field-name">State:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState">
-                                <option value="">Select a State</option>
+                                <option value="">Select State</option>
                                 <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -315,25 +315,25 @@
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_faxNunber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
+                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="tel" id="submitter_faxNunber" name="submitter_faxNunber" ng-model="submitter.faxNunber" placeholder="Fax" maxlength="50"/>
+                                <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
                             </div>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_telephoneNunber"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
+                <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="tel" id="submitter_telephoneNunber" name="submitter_telephoneNunber" ng-model="submitter.telephoneNunber" placeholder="Telephone" maxlength="50"/>
+                                <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                             </div>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="Email" maxlength="50"/>
+                                <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
                             </div>
                 </div>
             </div>
@@ -370,12 +370,12 @@
                 Reporting System" (HC PPU 088).</small></p>
                 <p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>
         </div>
-        </fieldset>
+        
     </div>
 
     <div id="incident">
-        <fieldset>
-            <legend><h2>Incident - Section 3</h2></legend>
+        
+            <h2>Incident - Section 3</h2>
             <div id="person">
             <p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>
             </div>
@@ -483,8 +483,8 @@
                     </button></div>
                 </div>
             </div>
-        </fieldset>
-<!--         <fieldset> -->
+        
+
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of people affected:</span></label><br>
@@ -504,12 +504,11 @@
                     </div>
                 </div>
             </div>
-<!--         </fieldset> -->
     </div>
 
     <div id="product">
-        <fieldset>
-            <legend><h2>Product - Section 4</h2></legend>
+       
+            <h2>Product - Section 4</h2>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Product Brand and Name:</span></label><br>
@@ -579,13 +578,12 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </fieldset>
+            </div>       
     </div>
 
     <div id="productLabel">
-        <fieldset>
-            <legend><h2>Manufacturer from the product label or package - Section 5</h2></legend>
+       
+        <h2>Manufacturer from the product label or package - Section 5</h2>
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
@@ -623,7 +621,7 @@
                 <div class="form-group"><label for="productLabel_lstCountry"><span class="field-name">Country:</span></label><br>
                             <div class="col-sm-10">
                                 <select class="form-control" id="productLabel_lstCountry" name="productLabel_lstCountry" ng-model="productLabel.lstCountry">
-                                    <option value="">Select a Country</option>
+                                    <option value="">Select Country</option>
                                     <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                             </div>
@@ -646,7 +644,7 @@
                     <div ng-show="productLabel.lstCountry==1"><label for="productLabel_lstProvince"><span class="field-name">Province:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="productLabel_lstProvince" name="productLabel_lstProvinces" ng-model="productLabel.lstProvince">
-                                <option value="">Select a Province</option>
+                                <option value="">Select Province</option>
                                 <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -654,7 +652,7 @@
                     <div ng-show="productLabel.lstCountry==2"><label for="productLabel_lstState"><span class="field-name">State:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="productLabel_lstState" name="productLabel_lstState" ng-model="productLabel.lstState">
-                                <option value="">Select a State</option>
+                                <option value="">Select State</option>
                                 <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -679,7 +677,7 @@
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Email:</span></label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="Email" maxlength="50"/>
+                                <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="email@example.com" maxlength="50"/>
                             </div>
                 </div>
             </div>
@@ -700,12 +698,11 @@
                 </div>
             </div>
         </div>
-        </fieldset>
+       
     </div>
 
-    <div id="whereGotPrdct">
-        <fieldset>
-            <legend id="section6">Where you got the product - Section 6</legend>
+    <div id="whereGotPrdct">        
+            <div id="section6"><h2>Where you got the product - Section 6</h2></div>
             <p><small>If you are not the manufacturer or importer, you must notify the person from whom you received the product, of this incident, within 2 days. CCPSA 14(2).</small></p>
 
             <div class="row">
@@ -764,7 +761,7 @@
 	                <div class="form-group"><label for="whereGotPrdct_lstCountry"><span class="field-name">Country:</span></label><br>
 	                            <div class="col-sm-10">
 	                                <select class="form-control" id="whereGotPrdct_lstCountry" name="whereGotPrdct_lstCountry" ng-model="whereGotPrdct.lstCountry">
-	                                    <option value="">Select a Country</option>
+	                                    <option value="">Select Country</option>
 	                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                                </select>
 	                            </div>
@@ -787,7 +784,7 @@
                     <div ng-show="whereGotPrdct.lstCountry==1"><label for="whereGotPrdct_lstProvince"><span class="field-name">Province:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="whereGotPrdct_lstProvince" name="whereGotPrdct_lstProvinces" ng-model="whereGotPrdct.lstProvince">
-                                <option value="">Select a Province</option>
+                                <option value="">Select Province</option>
                                 <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -795,7 +792,7 @@
                     <div ng-show="whereGotPrdct.lstCountry==2"><label for="whereGotPrdct_lstState"><span class="field-name">State:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState" ng-model="whereGotPrdct.lstState">
-                                <option value="">Select a State</option>
+                                <option value="">Select State</option>
                                 <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                         </div>
@@ -837,7 +834,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Email:</span></label><br>
                                 <div class="col-sm-10">
-                                    <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="Email" maxlength="50"/>
+                                    <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="email@example.com" maxlength="50"/>
                                 </div>
                     </div>
                 </div>
@@ -922,13 +919,12 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </fieldset>
+            </div>       
     </div>
 
     <div id="measure">
-        <fieldset>
-            <legend><h2>Measures and other products - Section 7</h2></legend>
+        
+            <h2>Measures and other products - Section 7</h2>
              <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">In your opinion, are corrective measures required?</span></label><br>
                     <div class="col-sm-10">
                         <select class="form-control" id="measure_correctiveMeasureRquiredFlg" name="measure_correctiveMeasureRquiredFlg" ng-model="measure.correctiveMeasureRquiredFlg">
@@ -958,13 +954,12 @@
                             </div>
                     </div>
                 </div>
-          </div>
-        </fieldset>
+          </div>        
     </div>
 
     <div id="document">
-        <fieldset>
-            <legend><h2>Documents and Pictures - Section 8</h2></legend>
+        
+            <h2>Documents and Pictures - Section 8</h2>
             <p><small>Add any additional information in your control regarding the incident.</small></p>
             <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
             <p><small>To add multiple documents at one time, click on browse button and when in document dialogue box highlight each document using shift key</small></p>
@@ -1010,13 +1005,12 @@
                     </div>
                     <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
                 </div>
-            </div>
-        </fieldset>
+            </div>        
     </div>
 
     <div id="admin">
-        <fieldset>
-            <legend><h2>Administrative Information - Section 9</h2></legend>
+       
+            <h2>Administrative Information - Section 9</h2>
 
             <p>Health Canada invites you to  <a href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" title="Subscribe to our consumer product safety newsletter. (external link)">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p>
 
@@ -1088,8 +1082,8 @@
                             <div class="pull-right">
                                 <div class="form-group">
                                     <div class="col-sm-10">
-                                        <label for="form_formIdentifier"><span class="field-name">Form Identifier:</span></label>
-                                        <input type="text" id="form_formIdentifier" name="form_formIdentifier" value="CPS-SPC-0003.08" ng-model="form.formIdentifier" ng-readonly="true"><br>
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
+                                        <input type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0003.08" readonly="readonly"><br>
                                     </div>
                                 </div>
                              </div>
@@ -1099,23 +1093,24 @@
                             <div class="col-md-3 pull-left">
                                 <div class="col-sm-10">
                                              <label for="form_caseNo"><span class="field-name">Case Number:</span></label>
-                                             <input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly/>
+                                             <input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly="readonly">
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
                                              <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly/>
+                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>
-                        </div>
+                        </div> 
+                        <input type="hidden" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0003.08">
                         <input type="hidden" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
                         <input type="hidden" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
                         <input type="hidden" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
                         <input type="hidden" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
                         <input type="hidden" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51604">
                         <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">
-        </fieldset>
+        
     </div>
 
         <div id="submit">
