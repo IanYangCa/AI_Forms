@@ -1,5 +1,4 @@
-var formApp = angular.module('hcFormApp', ['angularFileUpload']);
-
+var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 formApp.config( [
           '$compileProvider',
           function( $compileProvider )
@@ -20,112 +19,109 @@ formApp.directive('onFinishRender', function ($timeout) {
     	}
     }
 });
-
-formApp.directive('documentMessage', function() {
-	  return {
-		link: function(scope, elem, attrs){  
-			scope.DuplicationMsg_en = '******Duplicate file found.  File(s) have not been uploaded*****';
-			scope.MimeTypeNotAcceptMsg_en = '******Mimetype is not accepted.  *****';
-			scope.TotalFileSizeMaxExceedMsg_en = '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****';
-			scope.SingleFileSizeMaxExceedMsg_en ='****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****';
-			scope.FileUploadSuccessMsg_en='************File upload successful***********';
-			
-			scope.DuplicationMsg_fr = '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)';
-			scope.MimeTypeNotAcceptMsg_fr = '******Type de fichier non accepté.  *****(fr)';
-			scope.TotalFileSizeMaxExceedMsg_fr = '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)';
-			scope.FileUploadSuccessMsg_fr='************Fichier téléchargé avec succès***********(fr)';
-			scope.SingleFileSizeMaxExceedMsg_fr ='****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo   ****(fr)';
-
-			scope.numFileUploadMsg_en ='Number of uploaded files: ';
-			scope.totalFileSizeUploadMsg_en='Total file size of uploaded files: ';
-			scope.maximumFileSizeMsg_en='(Maximum file size: 100MB)';
-			scope.rejectedFilesMsg_en='Rejected Files: ';
-			
-			scope.numFileUploadMsg_fr ='Nombre de fichiers téléchargés :(fr)';
-			scope.totalFileSizeUploadMsg_fr='Taille des fichiers téléchargés :(fr)';
-			scope.maximumFileSizeMsg_fr='(Taille maximale permise 100 Mo)(fr)';
-			scope.rejectedFilesMsg_fr='Fichiers rejetés : (fr)';
-		  
-		    var language = $( "html" ).attr("lang");
+formApp.directive('commonMessageDisplay', function() {
+return {	
+restrict: 'A',
+controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
+	{
+		var language = $( "html" ).attr("lang"); 		
+		$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
 			if(language=='en')
 			{
-				scope.DuplicationMsg = scope.DuplicationMsg_en;
-				scope.MimeTypeNotAcceptMsg = scope.MimeTypeNotAcceptMsg_en;
-				scope.TotalFileSizeMaxExceedMsg = scope.TotalFileSizeMaxExceedMsg_en;
-				scope.SingleFileSizeMaxExceedMsg =scope.SingleFileSizeMaxExceedMsg_en;
-				scope.FileUploadSuccessMsg=scope.FileUploadSuccessMsg_en;
+				$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
+				$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
+				$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
+				$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
+				$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
 				
-				scope.numFileUploadMsg =scope.numFileUploadMsg_en;
-				scope.totalFileSizeUploadMsg=scope.totalFileSizeUploadMsg_en;
-				scope.maximumFileSizeMsg=scope.maximumFileSizeMsg_en;
-				scope.rejectedFilesMsg=scope.rejectedFilesMsg_en;
+				$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
+				$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
+				$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
+				$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
+				$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
+				
+				$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
+				$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
+				$scope.lstStates=commonCtrlDropDownListValues.lstStates;
+				$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
+				$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
+			
 			}
-			else if(language=='fr')
+			else if (language=='fr')
 			{
-				scope.DuplicationMsg = scope.DuplicationMsg_fr;
-				scope.MimeTypeNotAcceptMsg = scope.MimeTypeNotAcceptMsg_fr;
-				scope.TotalFileSizeMaxExceedMsg = scope.TotalFileSizeMaxExceedMsg_fr;
-				scope.SingleFileSizeMaxExceedMsg =scope.SingleFileSizeMaxExceedMsg_fr;
-				scope.FileUploadSuccessMsg=scope.FileUploadSuccessMsg_fr;
-					
-				scope.numFileUploadMsg =scope.numFileUploadMsg_fr;
-				scope.totalFileSizeUploadMsg=scope.totalFileSizeUploadMsg_fr;
-				scope.maximumFileSizeMsg=scope.maximumFileSizeMsg_fr;
-				scope.rejectedFilesMsg=scope.rejectedFilesMsg_fr;
+				$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
+				$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
+				$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
+				$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
+				$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
+				
+				$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
+				$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
+				$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
+				$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
+				$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
+				
+				$scope.lstCountries=commonCtrlDropDownListValues.lstCountriesF;
+				$scope.lstProvinces=commonCtrlDropDownListValues.lstProvincesF;
+				$scope.lstStates=commonCtrlDropDownListValues.lstStatesF;  
+				$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptionsF;
+				$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRangeF;
+				
 
 			}
-		}
-		  
-	  };
-	});
-
-
-formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload) {
-
-    $scope.storeDocument = function (files) {
-  	 
-    	if (files && files.length) {
-    		$scope.filesRejected.splice(1);
-    	  	$scope.fileSuccessMessage={'successMessage':''};
-    		$(files).each(function () {
-    			$scope.fileCheckingError.splice(1); 
-    			var reader = new FileReader();
-    			var filename=this.name;
-    			var size = this.size;
-    			var type=this.type;		      	    
-    			$scope.checkDuplicateFiles(filename);
-    			$scope.checkMimeType(filename);
-    			$scope.checkTotalSize(size,filename);
-    			//Process file and store as dataURL into documents array
-    			if($scope.fileCheckingError.length==1)
-    			{
-    				//Use fileReader to load the file and store into documents array
-    				reader.onload = function(e)
-    				{
-    					$scope.checkDuplicateFilesDataURL(e);
-    					if($scope.fileCheckingError.length==1)				        		
-    					{	
-    						$scope.totalFileSize.size=$scope.totalFileSize.size+ size;
-    						$scope.fileSuccessMessage.successMessage=$scope.FileUploadSuccessMsg;
-    						//$scope.apply is used to display the new uploaded file immediately 
-    						$scope.$apply(function () {	$scope.documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });});
-    					}
-			        	else
-			        	{				        		
-			        		$scope.$apply(function() {$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
-			        	}
-    				}
-    				//Use fileReader to read as a dataURL
-    				reader.readAsDataURL(this);
-    			}
-		        else
-		        {
-		        	$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
-		        }	        
-    	    });
-        } 
-    };
-    
+   		}
+	};
+});
+formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',function ($scope,$upload,commonCtrlMethods) {
+	$scope.storeDocument = function (files) {	
+	if (files && files.length) 
+	{ 		      	    
+		$scope.filesRejected.splice(1);
+		$scope.fileSuccessMessage={'successMessage':''};
+	    $(files).each(function () {	     			
+		    var reader = new FileReader();
+			var filename=this.name;
+			var size = this.size;
+			var type=this.type;
+			var isMatch=false;		
+			var errorMessage="";	    
+			$scope.fileCheckingError.splice(1); 
+			isMatch =commonCtrlMethods.checkDuplicateFiles(filename,$scope.documents);
+			errorMessage=$scope.duplicationMsg;
+			if(isMatch)
+			{
+				$scope.fileCheckingError.push({'errorMessage':errorMessage});
+			};   
+			isMatch = commonCtrlMethods.checkMimeType(filename,$scope.fileExtensionList);
+			errorMessage=$scope.mimeTypeNotAcceptMsg;
+			if(isMatch)
+			{
+				$scope.fileCheckingError.push({'errorMessage':errorMessage});
+			};			
+			var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,$scope.totalFileSize,$scope.fileCheckingError,$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg);
+			if(isSizeMaxExceed==1)
+			{
+				$scope.fileCheckingError.push({'errorMessage':$scope.singleFileSizeMaxExceedMsg});
+			}
+			else if(isSizeMaxExceed==2)
+			{
+				$scope.fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
+			};					      		
+			//Process file and store as dataURL into documents array
+			if($scope.fileCheckingError.length==1)
+			{	
+				//Use fileReader to load the file and store into documents array
+				$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
+				//Use fileReader to read as a dataURL
+				reader.readAsDataURL(this); 
+			}
+			else
+			{				        	
+				$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+			}
+		});
+	} 
+};
     // Start: handle adding/removing affected persons.
     $scope.affectedPersons = [
         {'incidentExperiencedDate': '', 'catGenderId': '', 'ageRange': '', 'ageYrs': '', 'ageMths': '', 'catIncidentTypeId': '', 'catInjuryTypeId': '', 'catTreatmentTypeId': '', 'catBodyPartId': ''}];
@@ -156,102 +152,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     // End: handle adding/removing affected persons.   
     
     
-    //Check if there are any duplicate files based on dataURL
-    $scope.checkDuplicateFilesDataURL = function(e)
-    {
-  	    var isMatch=false;
-    	angular.forEach($scope.documents, function(value, key) {
-    		if(value.fileDataUrl==e.target.result)
-	      	   	{			  
-	      	   		
-	      	   		return isMatch=true;			      	   		
-	      	   	}
-	      	});
-			if(isMatch)
-	    	{
-	    		$scope.fileCheckingError.push({'errorMessage':$scope.DuplicationMsg});
-	    	}
-    }
-     
-    //Check if there are any duplicate files based on filename
-    $scope.checkDuplicateFiles = function(filename)
-    {
-  	    var isMatch=false;
-    	angular.forEach($scope.documents, function(value, key) {
-    		if(value.fileName==filename)
-	      	   	{		      	   		
-	      	   		return isMatch=true;			      	   		
-	      	   	}
-	      	});
-			if(isMatch)
-	    	{
-	    		$scope.fileCheckingError.push({'errorMessage':$scope.DuplicationMsg});
-	    	}
-    }
-    //Check if the file extension is accepted	
-    $scope.checkMimeType = function(filename)
-    {	
-	    var	isMatch=false;
-	    angular.forEach($scope.fileExtensionList, function(value, key) {
-  	  		if(filename!='')
-  	  		{
-	  	  		var extArr = value.ext.split(",");
-	  	  		var index = filename.indexOf('.');
-	  	  		var filenameExt = filename.slice(index+1);
-	  	  		$(extArr).each(function()
-	  	  		{
-	  	  			if(filenameExt.toUpperCase()==(this))
-	  	  			{	  			
-						return isMatch=true;	
-	  	  			}
-	  	  		});
-	  	  	
-  	  		}
-		});
-  	  	if(isMatch)
-  	    {  	  		
-	    	$scope.fileCheckingError.push({'errorMessage':$scope.MimeTypeNotAcceptMsg});
-  	    }
-    }
-    //Check if total size of all uploaded files exceeds 100MB or single file size exceeds 6MB
-    $scope.checkTotalSize = function(size,filename)
-    {
-    	
-	    if($scope.totalFileSize.size+ size>100000000 || size>6000000)
-      	{  	    	
-	    	if(size>6000000)
-	    	{
-	    		$scope.fileCheckingError.push({'errorMessage':	$scope.SingleFileSizeMaxExceedMsg});
-	    	}
-	    	else
-	    	{
-	    		$scope.fileCheckingError.push({'errorMessage':	$scope.TotalFileSizeMaxExceedMsg});
-	    	}
-      	}
-    }
-    
-	$scope.fileCheckingError= [{'errorMessage':''}];
-	$scope.fileSuccessMessage={'successMessage':''};
-	$scope.totalFileSize={'size':0};
-	$scope.filesRejected=[{'filename':''}];
-	$scope.documents = [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];      
-	$scope.fileExtensionList=[
-	    {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
-	    {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
-	    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
-	    {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
-	    {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
-	    {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
-	    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH}'
-	    	 }];
-	
-	        
+    // Start: handle adding/removing documents  
+    $scope.fileCheckingError=[{'errorMessage':''}];
+    $scope.fileSuccessMessage={'successMessage':''};
+    $scope.totalFileSize={'size':0};
+    $scope.filesRejected=[{'filename':''}];
+    $scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];   
+    $scope.processFile = function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected)
+    {    	
+    	//Use fileReader to load the file and store into documents array
+        reader.onload = function(e)
+        {
+        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
+        	var errorMessage =duplicationMsg; 
+        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
+        	if(fileCheckingError.length==1)				        		
+	      	{	
+        		totalFileSize.size=totalFileSize.size+ size;
+        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
+        		//$scope.apply is used to display the new uploaded file immediately 					        		
+        		$scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });})
+	      	}
+        	else
+        	{				        		
+        		$scope.$apply(function() {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
+			}
+	    }    	
+    }    
     $scope.addDocument = function () {
-    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});              
+    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
     };
-
     $scope.deleteDocument = function (index){    	 
-     	$scope.fileCheckingError.splice(1);
+    	$scope.fileCheckingError.splice(1);
     	$scope.filesRejected.splice(1); 
     	$scope.fileSuccessMessage={'successMessage':''};
         var totalFileSizeTemp =$scope.totalFileSize.size;
@@ -260,7 +192,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
         $scope.totalFileSize.size =totalFileSizeNew;
       	if($scope.totalFileSize.size>100000000)
 	    {
-	      	$scope.fileCheckingError.push({'errorMessage':'****Maximum size limit has occured.  File(s) have not been uploaded.****.'});
+	      	$scope.fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
 	      	 $scope.totalFileSize.size =totalFileSizeTemp;
 	    }
         $scope.documents.splice(index, 1);
@@ -883,182 +815,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', function ($scope, $upload
     {"id": "531067", "name": "Réponse a une déficience"},                
     {"id": "531068", "name": "Soumission"}
   ];
-  
-
-  //all forms
-   $scope.lstCountries = [
-        {"id": "1", "name": "Canada"},                
-        {"id": "2", "name": "United States"},
-        {"id": "3", "name": "Other"}
-   ];
-                   
-   $scope.lstCountriesF = [
-         {"id": "1", "name": "Canada"},                
-         {"id": "2", "name": "États-Unis"},
-         {"id": "3", "name": "Autre"}
-   ];
-                   
-   $scope.lstProvinces= [
-          {"id": "Alberta", "name": "Alberta"},                
-          {"id": "British Columbia", "name": "British Columbia"},
-          {"id": "Manitoba", "name": "Manitoba"},
-          {"id": "New Brunswick", "name": "New Brunswick"},
-          {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador"},
-          {"id": "Northwest Territories", "name": "Northwest Territories"},
-          {"id": "Nova Scotia", "name": "Nova Scotia"},
-          {"id": "Nunavut", "name": "Nunavut"},
-          {"id": "Ontario", "name": "Ontario"},
-          {"id": "Prince Edward Island", "name": "Prince Edward Island"},
-          {"id": "Quebec", "name": "Quebec"},
-          {"id": "Saskatchewan", "name": "Saskatchewan"},           
-          {"id": "Yukon", "name": "Yukon"}
-   ];
-                   
-   $scope.lstProvincesF= [
-         {"id": "Alberta", "name": "Alberta"},                
-         {"id": "Colombie-Britannique", "name": "Colombie-Britannique"},
-         {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard"},
-         {"id": "Manitoba", "name": "Manitoba"},
-         {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick"},
-         {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse"},
-         {"id": "Nunavut", "name": "Nunavut"},          
-         {"id": "Ontario", "name": "Ontario"},
-         {"id": "Québec", "name": "Québec"},
-         {"id": "Saskatchewan", "name": "Saskatchewan"},
-         {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador"},
-         {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest"},                   
-         {"id": "Yukon", "name": "Yukon"}
-    ];       
-
-    $scope.lstStates= [
-         {"id": "Alabama", "name": "Alabama"},                
-         {"id": "Alaska", "name": "Alaska"},
-         {"id": "Arizona", "name": "Arizona"},
-         {"id": "Arkansas", "name": "Arkansas"},
-         {"id": "California", "name": "California"},
-         {"id": "Colorado", "name": "Colorado"},
-         {"id": "Connecticut", "name": "Connecticut"},
-         {"id": "Delaware", "name": "Delaware"},
-         {"id": "Florida", "name": "Florida"},
-         {"id": "Georgia", "name": "Georgia"},
-         {"id": "Hawaii", "name": "Hawaii"},
-         {"id": "Idaho", "name": "Idaho"},
-         {"id": "Illinois", "name": "Illinois"},           
-         {"id": "Indiana", "name": "Indiana"},
-         {"id": "Iowa", "name": "Iowa"},
-         {"id": "Kansas", "name": "Kansas"},
-         {"id": "Kentucky", "name": "Kentucky"},
-         {"id": "Louisiana", "name": "Louisiana"},
-         {"id": "Maine", "name": "Maine"},
-         {"id": "Maryland", "name": "Maryland"},
-         {"id": "Massachusetts", "name": "Massachusetts"},
-         {"id": "Michigan", "name": "Michigan"},
-         {"id": "Minnesota", "name": "Minnesota"},
-         {"id": "Mississippi", "name": "Mississippi"},
-         {"id": "Missouri", "name": "Missouri"},
-         {"id": "Montana", "name": "Montana"},
-         {"id": "Nebraska", "name": "Nebraska"},
-         {"id": "Nevada", "name": "Nevada"},
-         {"id": "New Hampshire", "name": "New Hampshire"},
-         {"id": "New Jersey", "name": "New Jersey"},           
-         {"id": "New Mexico", "name": "New Mexico"},
-         {"id": "New York", "name": "New York"},
-         {"id": "North Carolina", "name": "North Carolina"},
-         {"id": "North Dakota", "name": "North Dakota"},
-         {"id": "Ohio", "name": "Ohio"},
-         {"id": "Oklahoma", "name": "Oklahoma"},
-         {"id": "Oregon", "name": "Oregon"},
-         {"id": "Pennsylvania", "name": "Pennsylvania"},
-         {"id": "Rhode Island", "name": "Rhode Island"},
-         {"id": "South Carolina", "name": "South Carolina"},
-         {"id": "South Dakota", "name": "South Dakota"},
-         {"id": "Tennessee", "name": "Tennessee"},
-         {"id": "Texas", "name": "Texas"},
-         {"id": "Utah", "name": "Utah"},
-         {"id": "Vermont", "name": "Vermont"},
-         {"id": "Virginia", "name": "Virginia"},
-         {"id": "Washington", "name": "Washington"},
-         {"id": "West Virginia", "name": "West Virginia"},
-         {"id": "Wisconsin", "name": "Wisconsin"},
-         {"id": "Wyoming", "name": "Wyoming"}
-   ];
-                   		
-    $scope.lstStatesF= [
-          {"id": "Alabama", "name": "Alabama"},                
-          {"id": "Alaska", "name": "Alaska"},
-          {"id": "Arizona", "name": "Arizona"},
-          {"id": "Arkansas", "name": "Arkansas"},
-          {"id": "Californie", "name": "Californie"},
-          {"id": "Caroline du Nord", "name": "Caroline du Nord"},
-          {"id": "Caroline du Sud", "name": "Caroline du Sud"},
-          {"id": "Colorado", "name": "Colorado"},
-          {"id": "Connecticut", "name": "Connecticut"},
-          {"id": "Dakota du Nord", "name": "Dakota du Nord"},
-          {"id": "Dakota du Sud", "name": "Dakota du Sud"},
-          {"id": "Delaware", "name": "Delaware"},
-          {"id": "Floride", "name": "Floride"},           
-          {"id": "Géorgie", "name": "Géorgie"},
-          {"id": "Hawaï", "name": "Hawaï"},
-          {"id": "Idaho", "name": "Idaho"},
-          {"id": "Illinois", "name": "Illinois"},
-          {"id": "Indiana", "name": "Indiana"},
-          {"id": "Iowa", "name": "Iowa"},
-          {"id": "Kansas", "name": "Kansas"},
-          {"id": "Kentucky", "name": "Kentucky"},
-          {"id": "Louisiane", "name": "Louisiane"},
-          {"id": "Maine", "name": "Maine"},
-          {"id": "Maryland", "name": "Maryland"},
-          {"id": "Massachusetts", "name": "Massachusetts"},
-          {"id": "Michigan", "name": "Michigan"},
-          {"id": "Minnesota", "name": "Minnesota"},
-          {"id": "Mississippi", "name": "Mississippi"}, 
-          {"id": "Missouri", "name": "Missouri"},
-          {"id": "Montana", "name": "Montana"},
-          {"id": "Nebraska", "name": "Nebraska"},
-          {"id": "Nevada", "name": "Nevada"},           
-          {"id": "New Hampshire", "name": "New Hampshire"},
-          {"id": "New Jersey", "name": "New Jersey"},
-          {"id": "New York", "name": "New York"},
-          {"id": "Nouveau-Mexique", "name": "Nouveau-Mexique"},
-          {"id": "Ohio", "name": "Ohio"},
-          {"id": "Oklahoma", "name": "Oklahoma"},
-          {"id": "Oregon", "name": "Oregon"},
-          {"id": "Pennsylvanie", "name": "Pennsylvanie"},
-          {"id": "Rhode Island", "name": "Rhode Island"},
-          {"id": "Tennessee", "name": "Tennessee"},
-          {"id": "Texas", "name": "Texas"},
-          {"id": "Utah", "name": "Utah"},
-          {"id": "Vermont", "name": "Vermont"},
-          {"id": "Virginie", "name": "Virginie"},
-          {"id": "Virginie-Occidentale", "name": "Virginie-Occidentale"},
-          {"id": "Washington", "name": "Washington"},
-          {"id": "Wisconsin", "name": "Wisconsin"},
-          {"id": "Wyoming", "name": "Wyoming"}
-   ];
-
-    $scope.lstSubmitOptions= [
-       {"id": "1", "name": "Burn to CD/DVD and submit by post."},                
-       {"id": "2", "name": "Print and submit by post."},   
-       {"id": "0", "name": "Submit online."}
-      ];
-    
-    $scope.lstSubmitOptionsF= [
-      {"id": "1", "name": "Gravez-le sur un CD/DVD et envoyez-le par courrier."},                
-      {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
-      {"id": "0", "name": "Soumettez-le en ligne."}
-    ];
-    
-    $scope.lstAgeRange= [
-      {"id": "1", "name": "2 years old and less"},                
-      {"id": "2", "name": "More than 2 years old"}
-    ];
-    
-    $scope.lstAgeRangeF= [
-      {"id": "1", "name": "2 ans et moins"},                
-      {"id": "2", "name": "Plus de 2 ans"}
-    ];
-
-    $scope.exportModel = function () {
+  $scope.exportModel = function () {
         var formData = {};
         formData.report = $scope.report;
         formData.submitter = $scope.submitter;
