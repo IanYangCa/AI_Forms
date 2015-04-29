@@ -32,7 +32,8 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
-<script src="js/hcFormCtrl.js"></script>
+<script src="js/commonCtrl.js"></script>
+<script src="js/industryCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
 <!--<script src="js/angular-aria.min.js"></script>
@@ -62,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="en" href="home-en.html">English</a></li>
+            <li><a lang="en" href="DEV-CPS-SPC-004-008.html">English</a></li>
           </ul>
         </div>
       </div>
@@ -139,7 +140,7 @@
     <p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p>
 
 
-  <div class="wb-frmvld" document-message>
+  <div class="wb-frmvld" common-message-display>
     <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
         autocomplete="off">
 
@@ -192,9 +193,7 @@
             <a href="#section6" title="Si vous transmettez cette déclaration à Santé Canada sans en modifier le contenu, rendez-vous à l'Endroit où vous avez obtenu le produit - Section 6. (lien interne)" >rendez-vous à l'Endroit où vous avez obtenu le produit - Section 6.</a>
          </p>
     </div>
-
-    <div class="submitter">
-        
+    <div class="submitter">        
          <h2>Auteur du rapport - Section 2</h2>
         <div class="row">
             <div class="col-md-6 pull-left">
@@ -337,7 +336,6 @@
                 </div>
             </div>
         </div>
-
         <div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>
         <div class="form-group"><label for="submitter_catPrivacyNoticeCbiId" class="required"><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes sont des
             		renseignements commerciaux confidentiels sur la base de la définition de l'article 2 de la<em>Loi canadienne sur la sécurité des produits de consommation</em> (LCSPC). Sélectionnez Oui ou Non.</span></label><br>
@@ -371,9 +369,7 @@
                 <p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
         </div>        
     </div>
-
-    <div id="incident">
-        
+    <div id="incident">        
             <h2>Incident - Section 3</h2>
             <div id="person">
             <p><small>Vous pouvez rapporter jusqu'à 10 personnes affectées. Veuillez entrer en premier la personne la plus affectée.</small></p>
@@ -504,9 +500,7 @@
                 </div>
             </div>
     </div>
-
-    <div id="product">
-        
+    <div id="product">        
             <h2>Produit de consommation - Section 4</h2>
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -579,7 +573,6 @@
                 </div>
             </div>        
     </div>
-
     <div id="productLabel">
         
         <h2>Étiquette ou emballage - Section 5</h2>
@@ -698,7 +691,6 @@
             </div>
         </div>       
     </div>
-
     <div id="whereGotPrdct">        
             <div id="section6"><h2>Endroit où vous avez obtenu le produit - Section 6</h2></div>
             <p><small>Si vous n'êtes pas le fabriquant ou importateur, vous devez informer la personne de qui vous avez obtenu le produit de cet incident les deux jours suivants.
@@ -920,9 +912,7 @@
                 </div>
             </div>       
     </div>
-
-    <div id="measure">
-        
+    <div id="measure">        
             <h2>Mesures et d'autres produits - Section 7</h2>
              <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">Selon vous, des mesures correctives doivent-elles être apportées?</span></label><br>
                     <div class="col-sm-10">
@@ -955,9 +945,7 @@
                 </div>
           </div>        
     </div>
-
-    <div id="document">
-        
+    <div id="document">        
             <h2>Documents et photographies - Section 8</h2>          
             <p><small>Ajouter toute information supplémentaire sous votre contrôle sur l'incident.</small></p>
             <p><small>N’utilisez qu’un sous-formulaire par pièce jointe. Cliquez sur le bouton Parcourir pour chercher un fichier que vous désirez joindre au formulaire. Un message apparaîtra si le nom de votre fichier
@@ -967,8 +955,8 @@
 
             <div class="panel panel-primary">
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
-                <div class="panel-body">
-                    <div class="form-group"><label for="document_file"><span class="field-name">Nom de ficher :</span></label> <br>
+                <div class="panel-body">                
+                    <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                            	<span class="field-name">{{numFileUploadMsg}} {{documents.length-1}}</span><br>

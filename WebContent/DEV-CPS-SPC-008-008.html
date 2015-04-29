@@ -65,7 +65,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-CPS-SPC-008-008.html">English</a></li>
+            <li><a lang="fr" href="DEV-CPS-SPC-007-008.html">English</a></li>
           </ul>
         </div>
       </div>
@@ -144,7 +144,7 @@
    	<p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p>
    
   
- <div class="wb-frmvld" document-message>
+ <div class="wb-frmvld" common-message-display>
   	<form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
    		autocomplete="off">  		
    	  
@@ -169,7 +169,7 @@
 					
 				</div>					
 				<div class="col-md-9 pull-right">					
-					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier">Nº de cosmétique : (nombre d'un à sept chiffres)</label><br>
+					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique : (nombre d'un à sept chiffres)</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"          			
             				placeholder="ex.0002654" maxlength="7"/></div>
         			</div>					
@@ -196,7 +196,7 @@
 		    		</div>
 		    	</div>
 		    </div>
-		    <div role="note">
+		    <div>
 			    <p><small>Veuillez utiliser un sous-formulaire par nom de produit. Cliquez sur le bouton Ajouter un autre nom pour ajouter le nom d’un produit. Cliquez sur le bouton Enlever pour enlever un nom de
 				produit. Un sous-formulaire est déjà fourni. La section, Autres noms du produit, est présente pour les variations de couleur, les traductions alternatives, ou les marques multiples.</small></p>
 			</div>
@@ -601,7 +601,7 @@
 		   		<div class="col-md-6 pull-left">  
 					 <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel :</span><br> Un courriel OU Nº de téléphone est obligatoire</label><br>					
 		    			<div class="col-sm-10">
-		    				<input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="Courriel" maxlength="50"/>
+		    				<input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
 		    			</div>
 		    		</div>
 		    	</div>
@@ -641,7 +641,7 @@
 									<label for="contact_sameAsNotifier"><input type="checkbox" name="contact_sameAsNotifier" value="518073" id="contact_sameAsNotifier" ng-model="contact.sameAsNotifier" />&#160;&#160;Même que le déclarant</label>
 								</div>
 						</div>
-						<div class="col-md-6 pull-left"> 
+						<div class="col-md-6 pull-right"> 
 							<div class="form-group"><label for="contact_catContactContextId"> <span class="field-name">Type de personne-ressource :</span></label><br>
 				    					<div class="col-sm-10">
 				    						<select class="form-control" id="contact_catContactContextId" name="contact_catContactContextId" ng-model="contact.catContactContextId"/>
@@ -765,7 +765,7 @@
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="contact_email"><span class="field-name">Courriel :</span><br> Un courriel OU Nº de téléphone est obligatoire</label><br>					
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="email" id="contact_email" name="contact_email" ng-model="contact.email" placeholder="Courriel" maxlength="50"/>
+				    				<input class="form-control" type="email" id="contact_email" name="contact_email" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50"/>
 				    			</div>
 				    		</div>
 				    	</div>

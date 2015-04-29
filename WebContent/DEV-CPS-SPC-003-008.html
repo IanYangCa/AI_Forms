@@ -32,8 +32,8 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
-<script src="js/hcFormCtrl.js"></script>
 <script src="js/commonCtrl.js"></script>
+<script src="js/industryCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
 <!--<script src="js/angular-aria.min.js"></script>
@@ -195,7 +195,6 @@
             <a href="#section6" title="You want to report to Health Canada with no changes to the content of the report, go to Where you got the product - Section 6. (internal link)" >Where you got the product - Section 6.</a>
         </p>
     </div>
-
     <div class="submitter">       
          <h2>Who is reporting - Section 2</h2>
         <div class="row">
@@ -285,7 +284,6 @@
                                     <textarea class="form-control" id="submitter_website" name="submitter_website" ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
                     </div>
-
             </div>
         </div>
         <div class="row">
@@ -339,7 +337,6 @@
                 </div>
             </div>
         </div>
-
         <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
         <div class="form-group"><label for="submitter_catPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
             basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). Select Yes or No.</span></label><br>
@@ -359,7 +356,6 @@
                         </select>
                     </div>
         </div>
-
         <div class="form-group">
                 <p><small>Under the CCPSA manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
                 information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
@@ -370,10 +366,8 @@
                 you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
                 Reporting System" (HC PPU 088).</small></p>
                 <p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>
-        </div>
-        
+        </div>        
     </div>
-
     <div id="incident">
         
             <h2>Incident - Section 3</h2>
@@ -506,9 +500,7 @@
                 </div>
             </div>
     </div>
-
-    <div id="product">
-       
+    <div id="product">       
             <h2>Product - Section 4</h2>
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -581,9 +573,7 @@
                 </div>
             </div>       
     </div>
-
-    <div id="productLabel">
-       
+    <div id="productLabel">       
         <h2>Manufacturer from the product label or package - Section 5</h2>
         <div class="row">
             <div class="col-md-6 pull-left">
@@ -698,10 +688,8 @@
                             </div>
                 </div>
             </div>
-        </div>
-       
+        </div>       
     </div>
-
     <div id="whereGotPrdct">        
             <div id="section6"><h2>Where you got the product - Section 6</h2></div>
             <p><small>If you are not the manufacturer or importer, you must notify the person from whom you received the product, of this incident, within 2 days. CCPSA 14(2).</small></p>
@@ -811,8 +799,7 @@
 	                                <div class="col-sm-10">
 	                                    <textarea class="form-control" id="whereGotPrdct_website" name="whereGotPrdct_website" ng-model="whereGotPrdct.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
 	                                </div>
-	                    </div>
-	
+	                    </div>	
 	            </div>
         	</div>
             <div class="row">
@@ -922,9 +909,7 @@
                 </div>
             </div>       
     </div>
-
-    <div id="measure">
-        
+    <div id="measure">        
             <h2>Measures and other products - Section 7</h2>
              <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">In your opinion, are corrective measures required?</span></label><br>
                     <div class="col-sm-10">
@@ -956,10 +941,8 @@
                     </div>
                 </div>
           </div>        
-    </div>
-
-    <div id="document">
-        
+     </div>
+     <div id="document">        
             <h2>Documents and Pictures - Section 8</h2>
             <p><small>Add any additional information in your control regarding the incident.</small></p>
             <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
@@ -992,7 +975,7 @@
                                 <div class="col-sm-10">
                                 	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Select Document Type</option>
-                                        <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
+                                        <option ng-repeat="obj in lstDocumentTypesCosme" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -1007,12 +990,9 @@
                     <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
                 </div>
             </div>        
-    </div>
-
-    <div id="admin">
-       
+    </div> 
+    <div id="admin">       
             <h2>Administrative Information - Section 9</h2>
-
             <p>Health Canada invites you to  <a href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" title="Subscribe to our consumer product safety newsletter. (external link)">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p>
 
                     <div class="form-group">

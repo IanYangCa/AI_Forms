@@ -90,11 +90,11 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
 					
-					$scope.lstCountries=commonCtrlDropDownListValues.lstCountriesF;
-					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvincesF;
-					$scope.lstStates=commonCtrlDropDownListValues.lstStatesF;  
-					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptionsF;
-					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRangeF;
+					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
+					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
+					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
+					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
+					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
 					
 
 				}

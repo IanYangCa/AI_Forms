@@ -155,27 +155,23 @@
    				<div class="col-md-3 pull-left">		
     		 		<div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Report Type:</span></label>
     							<div class="col-sm-10">
-    							  <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" required/>
+    							  <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId"  ng-change="setHiddenSubtype(report.catReportTypeId,form)" required/>
     							  	<option value="">Select Report Type</option>
 		  							<option ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>									  						 			
 								  </select>
-								</div>
-								<!-- if report type = "Discontinue Sale" then form_catCaseCategorySubtypeId" = 51680
-								if report type = "Amendment" then form_catCaseCategorySubtypeId" = 51679
-								if report type = "New" then form_catCaseCategorySubtypeId" = 51678 -->
+								</div>							
 							<input type="hidden" id="submission_catCaseSubtypeId" ng-model="form.catCaseSubtypeId">
 					</div>
 				</div>					
 				<div class="col-md-9 pull-right">					
-					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier">Cosmetic Number: (one to seven-digit number)</label><br>
+					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Cosmetic Number: (one to seven-digit number)</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"         			
             				placeholder="ex.0002654" maxlength="7"/></div>
         			</div>					
    				</div>
      		</div>	     
     </div>
-   	<div id="product"> 
-   		
+   	<div id="product">    		
    			<h2>Product - Section 2</h2>
    			<div class="row">
 	   			<div class="col-md-6 pull-left">
@@ -195,7 +191,7 @@
 		    		</div>
 		    	</div>
 		    </div>
-		    <div role="note">
+		    <div>
 			    <p><small>Use one sub-form per product name. Click on the Add Another Name button to add each additional product name. Click on the Remove button to remove a product name. One sub-form is
 					already provided. Other product names are shade/colour variations, alternate language translations or multiple brandings.</small></p>
 			</div>
@@ -637,7 +633,7 @@
 									<label for="contact_sameAsNotifier_{{$index}}"><input type="checkbox" name="contact_sameAsNotifier" value="518073" id="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" />&#160;&#160;Same as Notifier</label>
 								</div>
 						</div>
-						<div class="col-md-6 pull-left"> 
+						<div class="col-md-6 pull-right"> 
 							<div class="form-group"><label for="contact_catContactContextId_{{$index}}"><span class="field-name">Contact Type:</span></label><br>
 				    					<div class="col-sm-10">
 				    						<select class="form-control" id="contact_catContactContextId_{{$index}}" name="contact_catContactContextId" ng-model="contact.catContactContextId"/>
@@ -788,8 +784,7 @@
         				<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>           			  			
         			</div>
         	 </div>		 
-   </div>
-        
+   </div>        
    <div id="ingredient">   		
    		  <h2>Product ingredients - Section 5</h2>
    			<p>Enter ingredients in accordance with the Guide for Completing Cosmetic Notification Forms. Use the International Nomenclature of Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible.
@@ -869,7 +864,8 @@
 						    	</div>
 					    	</div>
 					    </div>				    					    
-				    </div>
+				    </div>				    
+					<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
 		    		<div ng-show="{{ingredients.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteIngredient($index)">Remove Ingredient # {{$index + 1}}
             	 	</button></div>
 			   	</div>			   	
