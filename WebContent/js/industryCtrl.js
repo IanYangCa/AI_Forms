@@ -224,7 +224,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
     
     $scope.personCount = $scope.affectedPersons.length;
     
-    $scope.incident = {};
+    $scope.submission = {};
     $scope.saveFirstIncidenType = function(obj) {
     	$scope.incident.catCaseSubtypeId = obj;
     }
