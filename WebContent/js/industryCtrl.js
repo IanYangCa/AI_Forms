@@ -1,14 +1,13 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.config([
-          '$compileProvider',
-          function( $compileProvider )
-          {  
-        	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
-          }
-      ]);
+	'$compileProvider',
+	function($compileProvider) {  
+		$compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+	}
+]);
 
-// Detect change when the select drop down menu is chosen using cursor keys
+// Detect change when the select drop down menu is chosen using cursor keys.
 formApp.directive("select", function() {
     return {
       restrict: "E",
@@ -20,11 +19,10 @@ formApp.directive("select", function() {
         }
         element.bind("keyup", function() {
           element.triggerHandler("change");
-        })       
+        })
       }
    }
 });
-
 
 formApp.directive('onFinishRender', function ($timeout) {
     return {
@@ -40,14 +38,12 @@ formApp.directive('onFinishRender', function ($timeout) {
 });
 
 formApp.directive('commonMessageDisplay', function() {
-	return {	
+	return {
 	restrict: 'A',
-	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
-		{
-			var language = $( "html" ).attr("lang");			
-			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
-				if(language=='en')
-				{
+	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) {
+			var language = $( "html" ).attr("lang");
+			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
+				if(language=='en') {
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
@@ -67,7 +63,7 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
 				
 				}
-				else if (language=='fr')				{
+				else if (language=='fr') {
 					
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
@@ -86,8 +82,6 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
-					
-
 				}
 	   		}
 		};
@@ -95,7 +89,7 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMethods', function ($scope, $upload, $filter,commonCtrlMethods) {
-	// Initialization.
+	// Create objects on the scope in order to define properties.
 	$scope.submission = {};
 	
 	$scope.storeDocument = function (files) {		   	 
@@ -204,11 +198,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
     
     //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
-    $scope.affectedPersons = [
-        {'incidentExperiencedDate': '', 'catGenderId': '', 'ageRange': '', 'ageYrs': '', 'ageMths': '', 'catIncidentTypeId': '', 'catInjuryTypeId': '', 'catTreatmentTypeId': '', 'catBodyPartId': ''}];
+    $scope.affectedPersons = [{}];
     
     $scope.addAffectedPerson = function () {
-    	$scope.affectedPersons.push({'incidentExperiencedDate': '', 'catGenderId': '', 'ageRange': '', 'ageYrs': '', 'ageMths': '', 'catIncidentTypeId': '', 'catInjuryTypeId': '', 'catTreatmentTypeId': '', 'catBodyPartId': ''});
+    	$scope.affectedPersons.push({});
         $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
     };
     
@@ -245,17 +238,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
     //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
-    $scope.lstReportTypes = [                           
+    $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
         {"id": "52387", "name": "Update"}
     ];  
                           
-    $scope.lstReportTypesF = [                           
+    $scope.lstReportTypesF = [
         {"id": "52386", "name": "Nouveau"},
         {"id": "52387", "name": "Mise à jour"}
     ];
    
-    $scope.lstProductTypes = [                           
+    $scope.lstProductTypes = [
            {"id": "52180", "name": "Asbestos"},
            {"id": "52181", "name": "Booster Seat"},
            {"id": "52182", "name": "Candle"},
@@ -295,7 +288,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
            {"id": "52216", "name": "Other-Not On This List"}		
     ];
     
-    $scope.lstProductTypesF = [ 
+    $scope.lstProductTypesF = [
            {"id": "52208", "name": "Alarme  ou  détecteur de fumée  ou  d'incendie"},                    
            {"id": "52203", "name": "Allumettes"},
            {"id": "52180", "name": "Amiante"},
@@ -333,7 +326,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
            {"id": "52212", "name": "Textile"},
            {"id": "52189", "name": "Vêtements de nuit pour enfants"},
            {"id": "52216", "name": "Autres - pas sur cette liste"}		
-        ];
+    ];
       
     $scope.lstSex= [
          {"id": "52392", "name": "Female"},                
@@ -390,7 +383,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
         {"id": "52149", "name": "Strangulation"},
         {"id": "511051", "name": "Suffocation"},
         {"id": "52158", "name": "Other/Not Stated"}
-      ];
+    ];
 
     $scope.lstInjuryF= [
        {"id": "52135", "name": "Aucune blessure"},      

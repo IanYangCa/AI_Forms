@@ -267,7 +267,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			// A specialized version of populateObjectProperty just to
 			// handle populating the hidden country field by the other country field.
 			// This method needs to consider the value of the lstCountry field.
-		    // Note: valueFrom, valueTo are strings in the form of "object.property".
+		    // Note: all passed parameters are strings in the form of "object.property".
 		    populateCounty: function(lstCountry, otherCountry, hiddenCountry, scope) {
 		    	var lstCountryArray = lstCountry.split('.');
 		        var otherCountryArray = otherCountry.split('.');
