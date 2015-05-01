@@ -314,7 +314,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		        }
 			},
 			//Data Export Functions
-			exportAngularModel: function(sections, exclusions, scope) {
+			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var arrayLength;
 				if(!!sections) {
@@ -326,13 +326,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				if(!!exclusions) {
 					arrayLength = exclusions.length;
 					for (var i = 0; i < arrayLength; i++) {
-						formData[exclusions[i]].delete();
+						var targetSection = exclusions[i].section;
+						var targetField = exclusions[i].field;
+						var section = formData[targetSection];
+						delete section[targetField];
 					}
 				}
 
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(formData);
-				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package>" + xmlDoc + "</package>";
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				alert(xmlDoc);
 				return xmlDoc;
 			},

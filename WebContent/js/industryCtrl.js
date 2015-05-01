@@ -624,6 +624,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 
         alert("Gigantor!!");
 
+        var nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
+
             var xmlDoc = commonCtrlMethods.exportAngularModel([
                 'report',
                 'submission',
@@ -633,9 +635,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
                 'product',
                 'productLabel',
                 'whereGotPrdct',
-                'corrective',
+                'measure',
                 'admin'
-            ],null,$scope);
+            ],[
+                //{'section': 'affectedPersons',  'field': '$$hashKey'},
+                {'section': 'submitter', 'field': 'lstCountry'},
+                {'section': 'submitter', 'field': 'otherCountry'},
+                {'section': 'submitter', 'field': 'lstProvince'},
+                {'section': 'submitter', 'field': 'lstState'},
+                {'section': 'submitter', 'field': 'region'},
+                {'section': 'productLabel', 'field': 'lstCountry'},
+                {'section': 'productLabel', 'field': 'otherCountry'},
+                {'section': 'productLabel', 'field': 'lstProvince'},
+                {'section': 'productLabel', 'field': 'lstState'},
+                {'section': 'productLabel', 'field': 'region'},
+                {'section': 'whereGotPrdct', 'field': 'lstCountry'},
+                {'section': 'whereGotPrdct', 'field': 'otherCountry'},
+                {'section': 'whereGotPrdct', 'field': 'lstProvince'},
+                {'section': 'whereGotPrdct', 'field': 'lstState'},
+                {'section': 'whereGotPrdct', 'field': 'region'}
+                ],nameSpace, $scope);
             alert(xmlDoc);
 
     };
