@@ -239,7 +239,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 	    	$scope.fileCheckingError.splice(1);
 	    	$scope.filesRejected.splice(1); 
 	    	$scope.fileSuccessMessage={'successMessage':''};
-	    }  
+	    };
 	    // End: handle adding/removing documents. 
  
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
@@ -403,7 +403,9 @@ $scope.otherProducts = [ {'name':''}];
        {"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
     ];
 
-   $scope.exportModel = function () {
+   $scope.exportFormModel = function()
+   {
+
 	   var xmlDoc = exportAngularModel([
 		   'report',
 		   'submitter',
