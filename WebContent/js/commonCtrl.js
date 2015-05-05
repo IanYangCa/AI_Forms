@@ -337,7 +337,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var xmlDoc = x2js.json2xml_str(formData);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
-				//var serviceEndPoint = 'http://10.224.4.20:8086/cosmetic/service/substance/findSubstance';
+				//var serviceEndPoint = 'http://10.224.4.20:8082/external/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
