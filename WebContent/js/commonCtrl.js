@@ -314,16 +314,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		        }
 			},
 			//Data Export Functions
-			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
+			exportAngularModel: function(sections, exclusions, nameSpace, scope, http) {
 				var formData = {};
 				var arrayLength;
-				if(!!sections) {
+				if (!!sections) {
 					arrayLength = sections.length;
 					for (var i = 0; i < arrayLength; i++) {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
-				if(!!exclusions) {
+				if (!!exclusions) {
 					arrayLength = exclusions.length;
 					for (var i = 0; i < arrayLength; i++) {
 						var targetSection = exclusions[i].section;
@@ -337,13 +337,61 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var xmlDoc = x2js.json2xml_str(formData);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				alert(xmlDoc);
-				return xmlDoc;
-			},
-			submitFormData: function (serviceEndPoint) {
+				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
+				//var serviceEndPoint = 'http://10.224.4.20:8086/cosmetic/service/substance/findSubstance';
 				alert("Submit request to end point: " + serviceEndPoint);
-			}
+				var boundary = '--13758877493679251113282846'
 
-		};
+				var formData = boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="formid"\r\n';
+				formData += '\r\n';
+				formData += 'CPS-SPC-003-008\r\n';
+
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += 'xmlDoc\r\n';
+				formData += '\r\n';
+
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="attachments"; filename="spud.txt"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += 'I am a SPUD!\r\n';
+				formData += '\r\n';
+
+				formData += boundary + '--';
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+					var caseNo = data.caseNumber;
+					var submissionNo = data.submissionNumber;
+					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					scope.form = form;
+					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+					//var indexNew = this.map['index'];
+					//var language = this.map['language'];
+					//$scope.setIngredientsFromCosmeticValidation(indexNew,data,language);
+				}).error(function (data, status, headers, config, scope) {
+					alert("Form submission failed! " + status);
+					//var indexNew = this.map['index'];
+					//var language = this.map['language'];
+					//$scope.setIngredientsFromCosmeticValidation(indexNew,data,language);
+				});
+			}
+		}
 });
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {

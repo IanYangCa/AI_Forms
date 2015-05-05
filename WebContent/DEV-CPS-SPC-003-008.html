@@ -1114,17 +1114,17 @@
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
                                              <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
+                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>
                         </div> 
-                        <input type="hidden" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0003.08">
-                        <input type="hidden" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
-                        <input type="hidden" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
-                        <input type="hidden" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
-                        <input type="hidden" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
-                        <input type="hidden" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51604">
-                        <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0003.08">
+                        <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
+                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
+                        <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
+                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
+                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51604">
+                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">
         
     </div>
 
