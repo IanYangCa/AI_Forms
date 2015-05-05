@@ -88,8 +88,8 @@ formApp.directive('commonMessageDisplay', function() {
 	});
 
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMethods', function ($scope, $upload, $filter,commonCtrlMethods) {
-	// Create objects on the scope in order to define properties.
+formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+	// Initialization.
 	$scope.submission = {};
 	
 	$scope.storeDocument = function (files) {		   	 
@@ -615,11 +615,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportModel = function () {
 
-        alert("Gigantor!!");
-
         var nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
 
             var xmlDoc = commonCtrlMethods.exportAngularModel([
+                'form',
                 'report',
                 'submission',
                 'submitter',
@@ -631,7 +630,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
                 'measure',
                 'admin'
             ],[
-                //{'section': 'affectedPersons',  'field': '$$hashKey'},
+                {'section': 'affectedPersons',  'field': '$$hashKey'},
                 {'section': 'submitter', 'field': 'lstCountry'},
                 {'section': 'submitter', 'field': 'otherCountry'},
                 {'section': 'submitter', 'field': 'lstProvince'},
@@ -647,7 +646,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
                 {'section': 'whereGotPrdct', 'field': 'lstProvince'},
                 {'section': 'whereGotPrdct', 'field': 'lstState'},
                 {'section': 'whereGotPrdct', 'field': 'region'}
-                ],nameSpace, $scope);
+                ],nameSpace, $scope, $http);
             alert(xmlDoc);
 
     };
