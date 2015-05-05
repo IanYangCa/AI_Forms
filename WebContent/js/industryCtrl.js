@@ -618,6 +618,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         var nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
 
             var xmlDoc = commonCtrlMethods.exportAngularModel([
+                'form',
                 'report',
                 'submission',
                 'submitter',
@@ -629,7 +630,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 'measure',
                 'admin'
             ],[
-                //{'section': 'affectedPersons',  'field': '$$hashKey'},
+                {'section': 'affectedPersons',  'field': '$$hashKey'},
                 {'section': 'submitter', 'field': 'lstCountry'},
                 {'section': 'submitter', 'field': 'otherCountry'},
                 {'section': 'submitter', 'field': 'lstProvince'},
