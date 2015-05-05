@@ -336,10 +336,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(formData);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				alert(xmlDoc);
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
 				//var serviceEndPoint = 'http://10.224.4.20:8086/cosmetic/service/substance/findSubstance';
-				alert("Submit request to end point: " + serviceEndPoint);
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
@@ -351,7 +349,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
 				formData += 'Content-Type: application/octet-stream\r\n';
 				formData += '\r\n';
-				formData += 'xmlDoc\r\n';
+				formData += xmlDoc + '\r\n';
 				formData += '\r\n';
 
 				formData += boundary + '\r\n';
