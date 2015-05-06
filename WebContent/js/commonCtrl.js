@@ -330,8 +330,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						var targetField = exclusions[i].field;
 						if(!!targetSection) {
 							var section = formData[targetSection];
-							if (!!section[targetField]) {
-								delete section[targetField];
+							if(!!section) {
+								if (!!section[targetField]) {
+									delete section[targetField];
+								}
 							}
 						}
 					}
