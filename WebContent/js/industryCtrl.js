@@ -55,6 +55,8 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
+					$scope.documentType = commonCtrlLabels.documentType_en;
+					$scope.title = commonCtrlLabels.title_en;
 					
 					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
 					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
@@ -76,6 +78,8 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
+					$scope.documentType = commonCtrlLabels.documentType_fr;
+					$scope.title = commonCtrlLabels.title_fr;
 					
 					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
 					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
@@ -92,112 +96,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	// Initialization.
 	$scope.submission = {};
 	
-	$scope.storeDocument = function (files) {		   	 
-		if (files && files.length) 
-		{ 		      	    
-			$scope.filesRejected.splice(1);
-			$scope.fileSuccessMessage={'successMessage':''};
-		    $(files).each(function () {	     			
-			    var reader = new FileReader();
-				var filename=this.name;
-				var size = this.size;
-				var type=this.type;
-				var isMatch=false;		
-				var errorMessage="";	    
-				$scope.fileCheckingError.splice(1); 
-				isMatch =commonCtrlMethods.checkDuplicateFiles(filename,$scope.documents);
-				errorMessage=$scope.duplicationMsg;
-				if(isMatch)
-				{
-					$scope.fileCheckingError.push({'errorMessage':errorMessage});
-				};   
-				isMatch = commonCtrlMethods.checkMimeType(filename,$scope.fileExtensionList);
-				errorMessage=$scope.mimeTypeNotAcceptMsg;
-				if(isMatch)
-				{
-					$scope.fileCheckingError.push({'errorMessage':errorMessage});
-				};			
-				var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,$scope.totalFileSize,$scope.fileCheckingError,$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg);
-				if(isSizeMaxExceed==1)
-				{
-					$scope.fileCheckingError.push({'errorMessage':$scope.singleFileSizeMaxExceedMsg});
-				}
-				else if(isSizeMaxExceed==2)
-				{
-					$scope.fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-				};					      		
-				//Process file and store as dataURL into documents array
-				if($scope.fileCheckingError.length==1)
-				{	
-					//Use fileReader to load the file and store into documents array
-					$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
-					//Use fileReader to read as a dataURL
-					reader.readAsDataURL(this); 
-				}
-				else
-				{				        	
-					$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
-				}
-			});
-		} 
-	};
-	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-    $scope.fileCheckingError=[{'errorMessage':''}];
-    $scope.fileSuccessMessage={'successMessage':''};
-    $scope.totalFileSize={'size':0};
-    $scope.filesRejected=[{'filename':''}];
-    $scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];   
-    $scope.processFile = function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected)
-    {    	
-    	//Use fileReader to load the file and store into documents array
-        reader.onload = function(e)
-        {
-        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
-        	var errorMessage =duplicationMsg; 
-        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
-        	if(fileCheckingError.length==1)				        		
-	      	{	
-        		totalFileSize.size=totalFileSize.size+ size;
-        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-        		//$scope.apply is used to display the new uploaded file immediately 					        		
-        		$scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });})
-	      	}
-        	else
-        	{				        		
-        		$scope.$apply(function() {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
-			}
-	    }    	
-    }    
-    $scope.addDocument = function () {
-    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
-    };
-    $scope.deleteDocument = function (index){    	 
-    	$scope.fileCheckingError.splice(1);
-    	$scope.filesRejected.splice(1); 
-    	$scope.fileSuccessMessage={'successMessage':''};
-        var totalFileSizeTemp =$scope.totalFileSize.size;
-        var currentSelectedFileSize = $scope.documents[index].fileSize;
-        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
-        $scope.totalFileSize.size =totalFileSizeNew;
-      	if($scope.totalFileSize.size>100000000)
-	    {
-	      	fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-	      	$scope.totalFileSize.size =totalFileSizeTemp;
-	    }
-        $scope.documents.splice(index, 1);
-    };    
-    $scope.deleteAllDocuments = function()
-    {  
-    	$scope.documents.splice(1);
-    	$scope.totalFileSize.size= 0;
-    	$scope.fileCheckingError.splice(1);
-    	$scope.filesRejected.splice(1); 
-    	$scope.fileSuccessMessage={'successMessage':''};
-    }  
-	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-    
-    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
+		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+		//the messages are properly set based on language. 
+	
+		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents,commonCtrlMethods,$scope);};
+		// Start: handle adding/removing documents  
+		$scope.fileCheckingError=[{'errorMessage':''}];
+		$scope.fileSuccessMessage={'successMessage':''};
+		$scope.totalFileSize={'size':0};
+		$scope.filesRejected=[{'filename':''}];
+		$scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];
+		$scope.addDocument = function () {commonCtrlMethods.addDocument($scope.documents);};
+		$scope.deleteDocument = function (index){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		// End: handle adding/removing documents.
+    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+ //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
     $scope.affectedPersons = [{}];
     
     $scope.addAffectedPerson = function () {
