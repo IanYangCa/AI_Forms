@@ -174,6 +174,121 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		return {
+			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
+					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,documents,commonCtrlMethods,scope) {	
+				if (files && files.length) 
+				{ 		      	    
+					filesRejected.splice(1);
+					fileSuccessMessage={'successMessage':''};
+				    $(files).each(function () {	     			
+					    var reader = new FileReader();
+						var filename=this.name;
+						var size = this.size;
+						var type=this.type;
+						var isMatch=false;		
+						var errorMessage="";	    
+						fileCheckingError.splice(1);
+						
+						//Check for duplicate files
+						isMatch =commonCtrlMethods.checkDuplicateFiles(filename,documents);
+						errorMessage=duplicationMsg;
+						if(isMatch)
+						{
+							//stores a list of file error messages
+							fileCheckingError.push({'errorMessage':errorMessage});
+						};
+						//Check for mimetype 
+						isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
+						errorMessage=mimeTypeNotAcceptMsg;
+						if(isMatch)
+						{
+							//stores a list of file error messages
+							fileCheckingError.push({'errorMessage':errorMessage});
+						};
+						//Check for single file size and total file size of alll uploaded files
+						var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize,fileCheckingError);
+						if(isSizeMaxExceed==1)
+						{
+							//stores a list of file error messages
+							fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
+						}
+						else if(isSizeMaxExceed==2)
+						{
+							//stores a list of file error messages
+							fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
+						};					      		
+						//Process file and store as dataURL into documents array
+						if(fileCheckingError.length==1)
+						{	
+							//Use fileReader to load the file and store into documents array
+							//$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
+							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope);
+							//Use fileReader to read as a dataURL
+							reader.readAsDataURL(this); 
+							//scope.$apply();
+							
+						}
+						else
+						{	
+							//Stores a list of rejected files
+							filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+						}
+					});
+				} 
+			},
+			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope)
+			{    	
+			    	//Use fileReader to load the file and store into documents array
+			        reader.onload = function(e)
+			        {
+			        	//Check for duplicate files based on data url.  This will compare file content
+			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
+			        	var errorMessage =duplicationMsg; 
+			        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
+			        	if(fileCheckingError.length==1)				        		
+				      	{	
+			        		totalFileSize.size=totalFileSize.size+ size;
+			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
+			        		scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });});
+			        		
+				      	}
+			        	else
+			        	{	
+			        		//Stores a list of rejected files
+			        		scope.$apply(function () {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});;});			        		
+						}
+				    }    	
+			},
+			//Add document to document array
+			addDocument : function (documents) {
+			  	documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
+			},
+			//Delete document from document array
+			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,totalFileSizeMaxExceedMsg){    	 
+			    	fileCheckingError.splice(1);
+			    	filesRejected.splice(1); 
+			    	fileSuccessMessage={'successMessage':''};
+			        var totalFileSizeTemp =totalFileSize.size;
+			        var currentSelectedFileSize = documents[index].fileSize;
+			        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
+			        totalFileSize.size =totalFileSizeNew;
+			      	if(totalFileSize.size>100000000)
+				    {
+				      	fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
+				      	 totalFileSize.size =totalFileSizeTemp;
+				    }
+			        documents.splice(index, 1);
+			},
+			//delete all documents from the docuemnt array
+			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
+			{  
+			    	documents.splice(1);
+			    	totalFileSize.size= 0;
+			    	fileCheckingError.splice(1);
+			    	filesRejected.splice(1); 
+			    	fileSuccessMessage={'successMessage':''};
+			},
+			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
 			{
 				var isMatch=false;
@@ -186,6 +301,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			    });
 				return isMatch;
 			},
+			//check for duplicate files based on filename
 			checkDuplicateFiles: function(filename,documents)
 			{
 			    var isMatch=false;
@@ -197,6 +313,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			    });
 				return isMatch;
 			},
+			//Check for mimetype based on existing list of not accepted mime types
 			checkMimeType:function(filename,fileExtensionList)
 			{	
 				var isMatch=false;
@@ -218,6 +335,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				});		  
 				return isMatch;
 			},
+			//Check for single file and total size of all uploade files.
 			checkTotalSize:function(size,filename,totalFileSize)
 			{
 				//To specify that the file size of single file is greater than 6 mb set numResult to 1
@@ -413,12 +531,16 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		maximumFileSizeMsg_en:'(Maximum file size: 100MB)',
 		rejectedFilesMsg_en:'Rejected Files: ',
 		fileNameMsg_en:'Filename',
+		documentType_en:'Document Type:',
+		title_en:'Title:',
 
 		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :(fr)',
 		totalFileSizeUploadMsg_fr:'Taille des fichiers téléchargés :(fr)',
 		maximumFileSizeMsg_fr:'(Taille maximale permise 100 Mo)(fr)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : (fr)',
-		fileNameMsg_fr:'Nom de fichier(fr)'
+		fileNameMsg_fr:'Nom de fichier(fr)',
+		documentType_fr:'Type de document : (fr)',
+		title_fr:'Titre:(fr)',
 	};
 });
 
