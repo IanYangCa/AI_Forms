@@ -1272,16 +1272,9 @@
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="./js/wet-boew.min.js"></script>
 <script>
-    $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-        $.validator.addMethod('required_group', function(value, element) {
-            var $module = $(element).parents();
-            return $module.find('.required_group:filled').length;
-        }, 'Please fill out either telephone or email or both.');
-
-        $.validator.addClassRules('required_group', {
-            'required_group': true
-        });
-    });
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+    validateGroup('required_group', 'Please fill out either telephone or email or both.');
+});
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]-->
