@@ -29,7 +29,7 @@
 
 
 <![endif]-->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/jquery.validate.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/additional-methods.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
@@ -65,7 +65,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="en" href="DEV-CPS-SPC-004-008.html">English</a></li>
+            <li><a lang="en" href="DEV-CPS-SPC-003-008.html">English</a></li>
           </ul>
         </div>
       </div>
@@ -368,7 +368,7 @@
         </div>
 
         <div class="form-group">
-                <p><small>La LCSPC oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
+                <p><small>La <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
                 L’information ainsi recueillie doit servir au travail d’évaluation et de réduction des risques pour la santé ou la sécurité humaine associés aux produits de consommation. Le non-respect de la LCSPC
                 peut entraîner des poursuites.</small></p>
                 <p><small>Une partie de l’information à fournir peut constituer des renseignements personnels au sens de la <em>Loi sur la protection des renseignements personnels</em>. Celle qui est demandée dans le présent rapport
@@ -715,7 +715,7 @@
     <div id="whereGotPrdct">        
             <div id="section6"><h2>Endroit où vous avez obtenu le produit - Section 6</h2></div>
             <p><small>Si vous n'êtes pas le fabriquant ou importateur, vous devez informer la personne de qui vous avez obtenu le produit de cet incident les deux jours suivants.
-                LCSPC paragraphe 14(2).</small></p>
+                <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> paragraphe 14(2).</small></p>
 
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -1124,13 +1124,13 @@
                                 </div>
                             </div>
                         </div>
-                        <input type="hidden" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0004.08">
-                        <input type="hidden" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
-                        <input type="hidden" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
-                        <input type="hidden" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
-                        <input type="hidden" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
-                        <input type="hidden" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51604">
-                        <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">       
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0004.08'" value="CPS-SPC-0004.08">
+                        <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">
+                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" ng-init="form.formKey='HCFORM'" value="HCFORM">
+                        <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
+                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
+                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51604" value="51604">
+                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">       
     </div>
 
         <div id="submit">
