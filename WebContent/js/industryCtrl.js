@@ -93,9 +93,6 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-	// Initialization.
-	$scope.submission = {};
-	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 		//the messages are properly set based on language. 
@@ -114,26 +111,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 		// End: handle adding/removing documents.
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
- //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
-    $scope.affectedPersons = [{}];
+
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};	
+    $scope.incident.affectedPersons = [{}];
+    $scope.incident.totalAffectedPersons = {size:0};
     
     $scope.addAffectedPerson = function () {
-    	$scope.affectedPersons.push({});
-        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
+    	$scope.incident.affectedPersons.push({});
+        $scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.length;
     };
     
-    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    $scope.deleteAffectedPerson = function (index) {
+        $scope.incident.affectedPersons.splice(index, 1);
+        $scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.length;
+    };
+    
+    // Comment out. Seems useless now.
+    //$scope.personCount = $scope.incident.affectedPersons.length;
+    
+    $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
-
-    $scope.deleteAffectedPerson = function (index) {
-        $scope.affectedPersons.splice(index, 1);
-        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
-    };
-    
-    $scope.totalAffectedPersons = {size:0};
-    
-    $scope.personCount = $scope.affectedPersons.length;
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------

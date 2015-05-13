@@ -38,16 +38,14 @@
 <script src="js/industryCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
-<!--<script src="js/angular-aria.min.js"></script>
-
-<script src="./js/jquery-2.1.1.min.js"></script>
+<!--<script src="js/angular-aria.min.js"></script>-->
 <noscript>
 <link rel="stylesheet" href="./css/noscript.min.css" />
 </noscript>
 <script>dataLayer1 = [];</script>
 </head>
 
-<body vocab="http://schema.org/" typeof="WebPage">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
 <!-- Google Tag Manager -->
 <noscript>
 <iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
@@ -143,7 +141,7 @@
 
 
   <div class="wb-frmvld" common-message-display>
-    <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
+    <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8"
         autocomplete="off">
 
     <div class="report">        
@@ -389,7 +387,7 @@
             <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire
             est déjà fourni.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in affectedPersons" on-finish-render="ngRepeatFinished">
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons" on-finish-render="ngRepeatFinished">
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                 <div class="panel-body">
                         <div class="row">
@@ -481,13 +479,13 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
+                    <div ng-show="{{incident.affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
                     </button></div>
               </div>
             </div>
             <div>
                 <div class="form-group">
-                    <div ng-show="totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+                    <div ng-show="incident.totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
                     </button></div>
                 </div>
             </div>
