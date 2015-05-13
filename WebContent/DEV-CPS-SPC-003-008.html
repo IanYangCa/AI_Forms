@@ -414,7 +414,8 @@
                              <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label><br>
                                      <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" ng-model="affectedPerson.ageRange">
+                                        <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
+                                                ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
                                                 <option value="">Select Age Range</option>
                                                  <option ng-repeat="obj in lstAgeRange" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -424,12 +425,14 @@
                              <div class="col-md-6 pull-right">
                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Age (months):</span></label><br>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24"/>
+                                        <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
+                                               ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24"/>
                                     </div>
                                 </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label><br>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" ng-model="affectedPerson.ageYrs" placeholder="Age (years)" min="3" max="150"/>
+                                        <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                               ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Age (years)" min="3" max="150"/>
                                     </div>
                                 </div>
                              </div>

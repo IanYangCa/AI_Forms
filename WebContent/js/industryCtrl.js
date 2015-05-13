@@ -127,6 +127,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         $scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.length;
     };
     
+    $scope.resetAgeInMonthsAndYears = function (index) {
+    	$scope.incident.affectedPersons[index].ageYrs = '';
+    	$scope.incident.affectedPersons[index].ageMths = '';
+    }
+    
+    $scope.populateAgeInMonths = function (value, index) {
+		$scope.incident.affectedPersons[index].ageMths = value * 12;
+	};
+    
     // Comment out. Seems useless now.
     //$scope.personCount = $scope.incident.affectedPersons.length;
     
