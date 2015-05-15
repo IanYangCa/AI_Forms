@@ -93,6 +93,19 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+    $scope.populateCaseNumber = function (value) {
+    	if ((value != null) && (value == 52387)) {
+    		// Report type: "Update".
+    		$scope.report.caseNo = $scope.form.caseNo;
+    	} else {
+    		// Report type: "New".
+    		$scope.report.caseNo = "";
+    	}
+	};
+	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 		//the messages are properly set based on language. 

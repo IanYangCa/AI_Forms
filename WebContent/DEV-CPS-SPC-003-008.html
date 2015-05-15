@@ -154,7 +154,8 @@
                         <div class="col-sm-10">
                             <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" 
                                     ng-model="report.catReportTypeId" 
-                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypes" required>
+                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
+                                    ng-change="populateCaseNumber(report.catReportTypeId)" required>
                                 <option value="">Select Report Type</option>
                             </select></div>
                     </div>
