@@ -151,20 +151,21 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Type de rapport :</span></label>
                         <div class="col-sm-10">
-                            <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" required>
+                            <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" 
+                                    ng-model="report.catReportTypeId" 
+                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" required>
                                 <option value="">Sélectionnez un type de rapport</option>
-                                <option ng-repeat="obj in lstReportTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                     </div>
-                    <div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report.caseNo"><span class="field-name">Nº de cas :</span></label><br>
+                    <div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas :</span></label><br>
                         <div class="col-sm-10">
-                            <input class="form-control" id="report.caseNo" name="report.caseNo" ng-model="report.caseNo" type="text"
+                            <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
                                    placeholder="ex.2014-000001" maxlength="11"/></div>
                     </div>
                     <div class="form-group"><label for="report_regulatoryIdentifier"><span class="field-name">Nº interne :</span></label>
                         <div class="col-sm-10">
                             <input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text" 
-                                   placeholder="Internal Number" maxlength="11" data-rule-digits="true"/></div>
+                                   placeholder="Nº interne :" maxlength="11"/></div>
                     </div>
                     <div class="form-group"><label for="report_catProductSourceTypeId"><span class="field-name">Type de produit :</span></label><br>
                         <div class="col-sm-10">
@@ -1279,6 +1280,8 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateGroup('required_group', 'Please fill out either telephone or email or both.-FR');
+	    
+    validateCaseNumber('report_caseNo', 'Please fill in the correct format of the case number, ex. 2014-0000001.-FR');
 });
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->

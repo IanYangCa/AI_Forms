@@ -166,7 +166,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
         {"id": "52387", "name": "Update"}
-    ];  
+    ];
+    
+    // Set the default value to the report type.
+	$scope.report = {};
+	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
                           
     $scope.lstReportTypesF = [
         {"id": "52386", "name": "Nouveau"},
@@ -578,3 +582,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);
+
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
+		});
+	});
+}
