@@ -1278,9 +1278,9 @@
 <script src="./js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'Please fill out either telephone or email or both.');
+    validateGroup('required_group', 'An email or telephone is required.');
     
-    validateCaseNumber('report_caseNo', 'Please fill in the correct format of the case number, ex. 2014-0000001.');
+    validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
 });
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->
