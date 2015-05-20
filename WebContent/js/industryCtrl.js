@@ -127,17 +127,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
 	$scope.incident = {};	
-    $scope.incident.affectedPersons = [{}];
-    $scope.incident.totalAffectedPersons = {size:0};
+    $scope.incident.affectedPersons = [{order: 0}];
+    $scope.incident.totalAffectedPersons = {size: 1};
     
     $scope.addAffectedPerson = function () {
-    	$scope.incident.affectedPersons.push({});
-        $scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.length;
+    	var currentIndex = $scope.incident.affectedPersons.length;
+    	$scope.incident.affectedPersons.push({order:currentIndex});
+        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
     };
     
     $scope.deleteAffectedPerson = function (index) {
         $scope.incident.affectedPersons.splice(index, 1);
-        $scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.length;
+        
+        var index, currentSize = $scope.incident.affectedPersons.length;
+        for (index = 0; index < currentSize; index++) {
+        	$scope.incident.affectedPersons[index].order = index;
+        }
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
     };
     
     $scope.resetAgeInMonthsAndYears = function (index) {
