@@ -93,47 +93,74 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-	// Initialization.
-	$scope.submission = {};
+	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+    $scope.populateCaseNumber = function (value) {
+    	if ((value != null) && (value == 52387)) {
+    		// Report type: "Update".
+    		$scope.report.caseNo = $scope.form.caseNo;
+    	} else {
+    		// Report type: "New".
+    		$scope.report.caseNo = "";
+    	}
+	};
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-		//the messages are properly set based on language. 
-	
+		//the messages are properly set based on language.  
 		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents,commonCtrlMethods,$scope);};
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
 		// Start: handle adding/removing documents  
 		$scope.fileCheckingError=[{'errorMessage':''}];
 		$scope.fileSuccessMessage={'successMessage':''};
 		$scope.totalFileSize={'size':0};
 		$scope.filesRejected=[{'filename':''}];
-		$scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];
-		$scope.addDocument = function () {commonCtrlMethods.addDocument($scope.documents);};
-		$scope.deleteDocument = function (index){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents,$scope.totalFileSizeMaxExceedMsg);}
-		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 		// End: handle adding/removing documents.
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
- //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
-    $scope.affectedPersons = [{}];
+
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};	
+    $scope.incident.affectedPersons = [{order: 0}];
+    $scope.incident.totalAffectedPersons = {size: 1};
     
     $scope.addAffectedPerson = function () {
-    	$scope.affectedPersons.push({});
-        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
+    	var currentIndex = $scope.incident.affectedPersons.length;
+    	$scope.incident.affectedPersons.push({order:currentIndex});
+        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
     };
     
-    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    $scope.deleteAffectedPerson = function (index) {
+        $scope.incident.affectedPersons.splice(index, 1);
+        
+        var index, currentSize = $scope.incident.affectedPersons.length;
+        for (index = 0; index < currentSize; index++) {
+        	$scope.incident.affectedPersons[index].order = index;
+        }
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
+    };
+    
+    $scope.resetAgeInMonthsAndYears = function (index) {
+    	$scope.incident.affectedPersons[index].ageYrs = '';
+    	$scope.incident.affectedPersons[index].ageMths = '';
+    }
+    
+    $scope.populateAgeInMonths = function (value, index) {
+		$scope.incident.affectedPersons[index].ageMths = value * 12;
+	};
+    
+    // Comment out. Seems useless now.
+    //$scope.personCount = $scope.incident.affectedPersons.length;
+    
+    $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
-
-    $scope.deleteAffectedPerson = function (index) {
-        $scope.affectedPersons.splice(index, 1);
-        $scope.totalAffectedPersons.size = $scope.affectedPersons.length;
-    };
-    
-    $scope.totalAffectedPersons = {size:0};
-    
-    $scope.personCount = $scope.affectedPersons.length;
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -158,7 +185,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
         {"id": "52387", "name": "Update"}
-    ];  
+    ];
+    
+    // Set the default value to the report type.
+	$scope.report = {};
+	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
                           
     $scope.lstReportTypesF = [
         {"id": "52386", "name": "Nouveau"},
@@ -545,7 +576,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 'productLabel',
                 'whereGotPrdct',
                 'measure',
-                'admin'
+                 'documents',
+                'admin',
+               
             ],[
                 {'section': 'affectedPersons',  'field': '$$hashKey'},
                 {'section': 'submitter', 'field': 'lstCountry'},
@@ -570,3 +603,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);
+
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
+		});
+	});
+}

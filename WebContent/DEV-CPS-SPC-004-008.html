@@ -29,7 +29,7 @@
 
 
 <![endif]-->
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/jquery.validate.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/additional-methods.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
@@ -38,16 +38,14 @@
 <script src="js/industryCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
-<!--<script src="js/angular-aria.min.js"></script>
-
-<script src="./js/jquery-2.1.1.min.js"></script>
+<!--<script src="js/angular-aria.min.js"></script>-->
 <noscript>
 <link rel="stylesheet" href="./css/noscript.min.css" />
 </noscript>
 <script>dataLayer1 = [];</script>
 </head>
 
-<body vocab="http://schema.org/" typeof="WebPage">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
 <!-- Google Tag Manager -->
 <noscript>
 <iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
@@ -65,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="en" href="DEV-CPS-SPC-004-008.html">English</a></li>
+            <li><a lang="en" href="DEV-CPS-SPC-003-008.html">English</a></li>
           </ul>
         </div>
       </div>
@@ -143,7 +141,7 @@
 
 
   <div class="wb-frmvld" common-message-display>
-    <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8"
+    <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8"
         autocomplete="off">
 
     <div class="report">        
@@ -153,19 +151,22 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Type de rapport :</span></label>
                         <div class="col-sm-10">
-                            <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" required>
+                            <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" 
+                                    ng-model="report.catReportTypeId" 
+                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
+                                    ng-change="populateCaseNumber(report.catReportTypeId)" required>
                                 <option value="">Sélectionnez un type de rapport</option>
-                                <option ng-repeat="obj in lstReportTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                     </div>
-                    <div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report.caseNo"><span class="field-name">Nº de cas :</span></label><br>
+                    <div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas :</span></label><br>
                         <div class="col-sm-10">
-                            <input class="form-control" id="report.caseNo" name="report.caseNo" ng-model="report.caseNo" type="text"
-                            placeholder="ex.2014-000001" maxlength="11"/></div>
+                            <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
+                                   placeholder="ex.2014-000001" maxlength="11"/></div>
                     </div>
                     <div class="form-group"><label for="report_regulatoryIdentifier"><span class="field-name">Nº interne :</span></label>
                         <div class="col-sm-10">
-                            <input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text" placeholder="Internal Number" maxlength="11"/></div>
+                            <input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text" 
+                                   placeholder="Nº interne :" maxlength="11"/></div>
                     </div>
                     <div class="form-group"><label for="report_catProductSourceTypeId"><span class="field-name">Type de produit :</span></label><br>
                         <div class="col-sm-10">
@@ -368,7 +369,7 @@
         </div>
 
         <div class="form-group">
-                <p><small>La LCSPC oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
+                <p><small>La <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
                 L’information ainsi recueillie doit servir au travail d’évaluation et de réduction des risques pour la santé ou la sécurité humaine associés aux produits de consommation. Le non-respect de la LCSPC
                 peut entraîner des poursuites.</small></p>
                 <p><small>Une partie de l’information à fournir peut constituer des renseignements personnels au sens de la <em>Loi sur la protection des renseignements personnels</em>. Celle qui est demandée dans le présent rapport
@@ -389,14 +390,15 @@
             <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire
             est déjà fourni.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in affectedPersons" on-finish-render="ngRepeatFinished">
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons" on-finish-render="ngRepeatFinished">
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                 <div class="panel-body">
+                        <input type="hidden" id="affectedPerson_order_{{$index}}" ng-model="affectedPerson.order" value=""/>
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" ng-model="affectedPerson.incidentExperiencedDate" type="date" placeholder="aaaa-mm-jj" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" required />
+                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" ng-model="affectedPerson.incidentExperiencedDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" required />
                                     </div>
                                 </div>
                             </div>
@@ -415,7 +417,8 @@
                              <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Barème d'âge :</span></label><br>
                                      <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" ng-model="affectedPerson.ageRange">
+                                        <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
+                                                ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
                                                 <option value="">Sélectionnez un barème d'âge</option>
                                                  <option ng-repeat="obj in lstAgeRangeF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -425,12 +428,14 @@
                              <div class="col-md-6 pull-right">
                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Âge (mois) :</span></label><br>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" placeholder="Âge (mois)" min="1" max="24"/>
+                                        <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
+                                               ng-model="affectedPerson.ageMths" placeholder="Âge (mois)" min="1" max="24"/>
                                     </div>
                                 </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années) :</span></label><br>
                                     <div class="col-sm-10">
-                                        <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" ng-model="affectedPerson.ageYrs" placeholder="Âge (années)" min="3" max="150"/>
+                                        <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                               ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Âge (années)" min="3" max="150"/>
                                     </div>
                                 </div>
                              </div>
@@ -444,7 +449,7 @@
                                                 <option value="">Sélectionnez un type d'incident</option>
                                                 <option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
-                                        <input ng-if="$first" type="hidden" id="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" value="">
+                                        <input ng-if="$first" type="hidden" id="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" value=""/>
                                     </div>
                                 </div>
                              </div>
@@ -481,13 +486,13 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
+                    <div ng-show="{{incident.affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
                     </button></div>
               </div>
             </div>
             <div>
                 <div class="form-group">
-                    <div ng-show="totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+                    <div ng-show="incident.totalAffectedPersons.size < 10"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
                     </button></div>
                 </div>
             </div>
@@ -574,12 +579,12 @@
             </div>
              <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product.description" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) :</span></label><br>
+                    <div class="form-group"><label for="product_description" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) :</span></label><br>
                         <div class="col-sm-10">
                             <div class="pull-left"><small>Caractères restants : <span>{{1500-product.description.length}}</span></small></div>
                         </div>
                         <div class="col-sm-10">
-                            <textarea class="form-control" id="product.description" name="product.description" ng-model="product.description" required placeholder="Description du produit" rows="5" cols="40" maxlength="1500"></textarea>
+                            <textarea class="form-control" id="product_description" name="product_description" ng-model="product.description" required placeholder="Description du produit" rows="5" cols="40" maxlength="1500"></textarea>
                         </div>
                     </div>
                 </div>
@@ -715,7 +720,7 @@
     <div id="whereGotPrdct">        
             <div id="section6"><h2>Endroit où vous avez obtenu le produit - Section 6</h2></div>
             <p><small>Si vous n'êtes pas le fabriquant ou importateur, vous devez informer la personne de qui vous avez obtenu le produit de cet incident les deux jours suivants.
-                LCSPC paragraphe 14(2).</small></p>
+                <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> paragraphe 14(2).</small></p>
 
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -988,7 +993,7 @@
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                           	<span class="field-name">{{numFileUploadMsg}} {{documents.length-1}}</span><br>
+                           	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} Mo {{maximumFileSizeMsg}}</span><br>
                             <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
                             <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
@@ -996,34 +1001,34 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">Nom de ficher :</span></label><br>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
-                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
+                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} Mo)</span>  </div>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">Type de document :</span></label><br>
+                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
                                 	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
+                                        <option ng-repeat="obj in lstDocumentTypesCosmeF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">Titre :</span></label><br>
+                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">{{title}}</span></label><br>
                                 <div class="col-sm-10">
-                                    <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Titre" rows="1" cols="20" maxlength="255"></textarea>
+                                    <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255"></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index)">Enlever document {{$index}}</button></div>
-                        </div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Enlever document {{$index +1}}</button></div>
+                        </div>                        
                     </div>
-                    <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
                 </div>
-            </div>       
-    </div>
+            </div>        
+    </div>  
 
     <div id="admin">
             <h2>Renseignements administratifs - Section 9</h2>
@@ -1124,13 +1129,13 @@
                                 </div>
                             </div>
                         </div>
-                        <input type="hidden" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0004.08">
-                        <input type="hidden" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
-                        <input type="hidden" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
-                        <input type="hidden" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
-                        <input type="hidden" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
-                        <input type="hidden" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51604">
-                        <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">       
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0004.08'" value="CPS-SPC-0004.08">
+                        <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">
+                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" ng-init="form.formKey='HCFORM'" value="HCFORM">
+                        <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
+                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
+                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51604" value="51604">
+                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">       
     </div>
 
         <div id="submit">
@@ -1276,7 +1281,9 @@
 <script src="./js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	validateGroup('required_group', 'Please fill out either telephone or email or both.-FR');
+	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
+	    
+    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
 });
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->
