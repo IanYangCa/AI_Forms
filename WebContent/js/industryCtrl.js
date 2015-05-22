@@ -108,20 +108,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-		//the messages are properly set based on language. 
-	
+		//the messages are properly set based on language.  
 		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents,commonCtrlMethods,$scope);};
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
 		// Start: handle adding/removing documents  
 		$scope.fileCheckingError=[{'errorMessage':''}];
 		$scope.fileSuccessMessage={'successMessage':''};
 		$scope.totalFileSize={'size':0};
 		$scope.filesRejected=[{'filename':''}];
-		$scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];
-		$scope.addDocument = function () {commonCtrlMethods.addDocument($scope.documents);};
-		$scope.deleteDocument = function (index){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents,$scope.totalFileSizeMaxExceedMsg);}
-		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 		// End: handle adding/removing documents.
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
@@ -577,7 +576,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 'productLabel',
                 'whereGotPrdct',
                 'measure',
-                'admin'
+                 'documents',
+                'admin',
+               
             ],[
                 {'section': 'affectedPersons',  'field': '$$hashKey'},
                 {'section': 'submitter', 'field': 'lstCountry'},

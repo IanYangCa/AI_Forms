@@ -179,6 +179,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				if (files && files.length) 
 				{ 		      	    
 					filesRejected.splice(1);
+					fileCheckingError.splice(1);
 					fileSuccessMessage={'successMessage':''};
 				    $(files).each(function () {	     			
 					    var reader = new FileReader();
@@ -249,28 +250,25 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				      	{	
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-			        		scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });});
-			        		
+				        	//var document={'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size };
+							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size })});
+
 				      	}
 			        	else
 			        	{	
 			        		//Stores a list of rejected files
-			        		scope.$apply(function () {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});;});			        		
+			        		scope.$apply(function () {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});});			        		
 						}
 				    }    	
 			},
-			//Add document to document array
-			addDocument : function (documents) {
-			  	documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
-			},
 			//Delete document from document array
-			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,totalFileSizeMaxExceedMsg){    	 
+			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
 			    	fileSuccessMessage={'successMessage':''};
 			        var totalFileSizeTemp =totalFileSize.size;
-			        var currentSelectedFileSize = documents[index].fileSize;
-			        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
+			        var totalFileSizeNew= totalFileSizeTemp - selectedFileSize;
 			        totalFileSize.size =totalFileSizeNew;
 			      	if(totalFileSize.size>100000000)
 				    {
@@ -282,7 +280,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			//delete all documents from the docuemnt array
 			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
 			{  
-			    	documents.splice(1);
+				angular.forEach(documents, function(value, key) 
+				{						   	
+					documents.splice(key);						    
+				 });
 			    	totalFileSize.size= 0;
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
@@ -340,8 +341,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			{
 				//To specify that the file size of single file is greater than 6 mb set numResult to 1
 				//To specify that the file size of the total files uploaded is greater than 100mb set numResult to 2
-				var isSizeExceeded =false; 
-				
+				var isSizeExceeded =false; 				
 				if(size>6000000)
 				{
 					return 1;
@@ -416,12 +416,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},
 			// Reset related fields when the lstCountry field changes.
 		    // Note: all passed parameters are strings in the form of "a.b.c"  (length is unknown).
-		    resetCountryRelatedFields: function(otherCountryPath, lstProvincePath, lstStatePath, regionPath, hiddenProvinceRegionPath, scope) {
+		    resetCountryRelatedFields: function(otherCountryPath, lstProvincePath, lstStatePath, regionPath, hiddenProvinceRegionPath, scope) {				
 		    	this.setLowestLevelObjectProperty(scope, otherCountryPath, '');
 		    	this.setLowestLevelObjectProperty(scope, lstProvincePath, '');
 		    	this.setLowestLevelObjectProperty(scope, lstStatePath, '');
 		    	this.setLowestLevelObjectProperty(scope, regionPath, '');
 		    	this.setLowestLevelObjectProperty(scope, hiddenProvinceRegionPath, '');
+			},
+			resetCountryRelatedFieldsNgRepeatSection: function (contact) {
+				 contact.otherCountry ="";
+				 contact.lstProvince="";
+				 contact.lstState="";
+				 contact.region="";
+				 contact.hiddenProvinceRegion="";
 			},
 			//Data Export Functions
 			exportAngularModel: function(sections, exclusions, nameSpace, scope, http) {
@@ -450,10 +457,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}
 
 				var x2js = new X2JS();
-				var xmlDoc = x2js.json2xml_str(formData);
+				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
-				//var serviceEndPoint = 'http://10.224.4.20:8082/external/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';

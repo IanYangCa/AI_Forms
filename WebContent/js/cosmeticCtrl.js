@@ -1,3 +1,4 @@
+
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.config( [
@@ -53,6 +54,7 @@ formApp.directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
+		
 			var language = $( "html" ).attr("lang"); 		
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
 				if(language=='en')
@@ -68,13 +70,14 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
+					$scope.documentType = commonCtrlLabels.documentType_en;
+					$scope.title = commonCtrlLabels.title_en;
 					
 					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
 					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
-					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
-				
+					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;				
 				}
 				else if (language=='fr')
 				{
@@ -89,20 +92,23 @@ formApp.directive('commonMessageDisplay', function() {
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
+					$scope.documentType = commonCtrlLabels.documentType_fr;
+					$scope.title = commonCtrlLabels.title_fr;
 					
 					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
 					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
-					
-
 				}
 	   		}
 		};
 	});
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMethods', function ($scope, $upload, $filter,commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter,$http,commonCtrlMethods) {
+
+
+	
 		//update the upper and lower limit range values based on  selected value from the range code drop down menu
 		$scope.rangeChange = function(ingredient,range)
 		{
@@ -112,197 +118,124 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 				ingredient.lowerlimit=parseFloat(ingredientVar.lower);
 				ingredient.upperlimit=parseFloat(ingredientVar.upper);
 			}
+			
 		}
+		$scope.setHiddenSubtype = function(id, submission)
+		{	
+			if(id=="520052")
+			{
+				submission.catCaseSubtypeId="51680";
+			}
+			else if(id=="520051")
+			{
+				submission.catCaseSubtypeId="51679";
+			}
+			else if(id=="520050")
+			{
+				submission.catCaseSubtypeId="51678";
+			}
+		}
+
 		$scope.sameNotifierChange=function(index,submitter,contact)
 		{
 			if(contact.sameAsNotifier)
-				{
-				$scope.contacts[index].catContactContextId=submitter.catContactContextId;			
-				$scope.contacts[index].organizationName=submitter.organizationName;
-				$scope.contacts[index].address=submitter.address;
-				$scope.contacts[index].city=submitter.city;
-				$scope.contacts[index].postalCode=submitter.postalCode;
-				$scope.contacts[index].lstCountry=submitter.lstCountry;
-				$scope.contacts[index].otherCountry=submitter.otherCountry;
-				$scope.contacts[index].country=submitter.country;
-				$scope.contacts[index].lstProvince=submitter.lstProvince;
-				$scope.contacts[index].lstState=submitter.lstState;				
-				$scope.contacts[index].region=submitter.region;
-				$scope.contacts[index].provinceRegion=submitter.provinceRegion;
-				$scope.contacts[index].website=submitter.website;
-				$scope.contacts[index].personName=submitter.personName;
-				$scope.contacts[index].titleWithinOrganization=submitter.titleWithinOrganization;
-				$scope.contacts[index].email=submitter.email;
-				$scope.contacts[index].telephoneNumber=submitter.telephoneNumber;
-				$scope.contacts[index].faxNumber=submitter.faxNumber;
-			}		
+			{
+				contact.catContactContextId=submitter.catContactContextId;			
+				contact.organizationName=submitter.organizationName;
+				contact.address=submitter.address;
+				contact.city=submitter.city;
+				contact.postalCode=submitter.postalCode;
+				contact.lstCountry=submitter.lstCountry;
+				contact.otherCountry=submitter.otherCountry;
+				contact.country=submitter.country;
+				contact.lstProvince=submitter.lstProvince;
+				contact.lstState=submitter.lstState;
+				contact.region=submitter.region;
+				contact.provinceRegion=submitter.provinceRegion;
+				contact.website=submitter.website;
+				contact.personName=submitter.personName;
+				contact.titleWithinOrganization=submitter.titleWithinOrganization;
+				contact.email=submitter.email;
+				contact.telephoneNumber=submitter.telephoneNumber;
+				contact.faxNumber=submitter.faxNumber;
+			}
+		
 		}
-		$scope.storeDocument = function (files) {		   	 
-			if (files && files.length) 
-			{ 		      	    
-				$scope.filesRejected.splice(1);
-				$scope.fileSuccessMessage={'successMessage':''};
-			    $(files).each(function () {	     			
-				    var reader = new FileReader();
-					var filename=this.name;
-					var size = this.size;
-					var type=this.type;
-					var isMatch=false;		
-					var errorMessage="";	    
-					$scope.fileCheckingError.splice(1); 
-					isMatch =commonCtrlMethods.checkDuplicateFiles(filename,$scope.documents);
-					errorMessage=$scope.duplicationMsg;
-					if(isMatch)
-					{
-						$scope.fileCheckingError.push({'errorMessage':errorMessage});
-					};   
-					isMatch = commonCtrlMethods.checkMimeType(filename,$scope.fileExtensionList);
-					errorMessage=$scope.mimeTypeNotAcceptMsg;
-					if(isMatch)
-					{
-						$scope.fileCheckingError.push({'errorMessage':errorMessage});
-					};			
-					var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,$scope.totalFileSize,$scope.fileCheckingError,$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg);
-					if(isSizeMaxExceed==1)
-					{
-						$scope.fileCheckingError.push({'errorMessage':$scope.singleFileSizeMaxExceedMsg});
-					}
-					else if(isSizeMaxExceed==2)
-					{
-						$scope.fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-					};					      		
-					//Process file and store as dataURL into documents array
-					if($scope.fileCheckingError.length==1)
-					{	
-						//Use fileReader to load the file and store into documents array
-						$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
-						//Use fileReader to read as a dataURL
-						reader.readAsDataURL(this); 
-					}
-					else
-					{				        	
-						$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
-					}
-				});
-			} 
-		};
-		//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-		 // Start: handle adding/removing documents  
-	    $scope.fileCheckingError=[{'errorMessage':''}];
-	    $scope.fileSuccessMessage={'successMessage':''};
-	    $scope.totalFileSize={'size':0};
-	    $scope.filesRejected=[{'filename':''}];
-	    $scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];   
-	    $scope.processFile = function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected)
-	    {    	
-	    	//Use fileReader to load the file and store into documents array
-	        reader.onload = function(e)
-	        {
-	        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
-	        	var errorMessage =duplicationMsg; 
-	        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
-	        	if(fileCheckingError.length==1)				        		
-		      	{	
-	        		totalFileSize.size=totalFileSize.size+ size;
-	        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-	        		//$scope.apply is used to display the new uploaded file immediately 					        		
-	        		$scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });})
-		      	}
-	        	else
-	        	{				        		
-	        		$scope.$apply(function() {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
-				}
-		    }    	
-	    }    
-	    $scope.addDocument = function () {
-	    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
-	    };
-	    $scope.deleteDocument = function (index){    	 
-	    	$scope.fileCheckingError.splice(1);
-	    	$scope.filesRejected.splice(1); 
-	    	$scope.fileSuccessMessage={'successMessage':''};
-	        var totalFileSizeTemp =$scope.totalFileSize.size;
-	        var currentSelectedFileSize = $scope.documents[index].fileSize;
-	        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
-	        $scope.totalFileSize.size =totalFileSizeNew;
-	      	if($scope.totalFileSize.size>100000000)
-		    {
-		      	fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-		      	$scope.totalFileSize.size =totalFileSizeTemp;
-		    }
-	        $scope.documents.splice(index, 1);
-	    };    
-	    $scope.deleteAllDocuments = function()
-	    {  
-	    	$scope.documents.splice(1);
-	    	$scope.totalFileSize.size= 0;
-	    	$scope.fileCheckingError.splice(1);
-	    	$scope.filesRejected.splice(1); 
-	    	$scope.fileSuccessMessage={'successMessage':''};
-	    };
-	    // End: handle adding/removing documents. 
- 
-    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-    
+
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+		//the messages are properly set based on language.  
+		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		// Start: handle adding/removing documents  
+		$scope.fileCheckingError=[{'errorMessage':''}];
+		$scope.fileSuccessMessage={'successMessage':''};
+		$scope.totalFileSize={'size':0};
+		$scope.filesRejected=[{'filename':''}];
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		// End: handle adding/removing documents.
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+   
     //----------------------------START PRODUCTS---------------------------------------------------------------------------
-    
-$scope.otherProducts = [ {'name':''}];
-    
-    $scope.addOtherProduct = function () {
-        $scope.otherProducts.push({'name': ''});        
-    };
-    
-    $scope.deleteOtherProduct = function (index) {
-        $scope.otherProducts.splice(index, 1);       
-    };
+		$scope.product={};
+		$scope.product.otherProducts={};
+		$scope.product.otherProducts.otherProduct=[];
+		$scope.addOtherProduct = function () {
+    	$scope.product.otherProducts.otherProduct.push({});
+		};    
+		$scope.deleteOtherProduct = function (index) {
+			$scope.product.otherProducts.otherProduct.splice(index,1);
+		};
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
-     
+   	
     //----------------------------START CONTACTS---------------------------------------------------------------------------
-    
-   $scope.contacts = [ {'sameAsNotifier':'', 'catContactContextId':'', 'organizationName':'', 'address':'', 'city':'', 'postalCode':'', 'lstCountry':'', 'otherCountry':'', 'country':'', 
-    				'lstProvince':'', 'lstState':'', 'region':'', 'provinceRegion':'', 'website':'', 'personName':'', 'titleWithinOrganization':'', 'email':'', 'telephoneNumber':'', 'faxNumber':''}]; 
-    
+    $scope.contacts={};
+    $scope.contacts.contact=[];
     $scope.addContact = function () {
-        $scope.contacts.push({'sameAsNotifier':'', 'catContactContextId':'', 'organizationName':'', 'address':'', 'city':'', 'postalCode':'', 'lstCountry':'', 'otherCountry':'', 'country':'', 
-			'lstProvince':'', 'lstState':'', 'region':'', 'provinceRegion':'', 'website':'', 'personName':'', 'titleWithinOrganization':'', 'email':'', 'telephoneNumber':'', 'faxNumber':''});        
-    };
-    
-    $scope.deleteContact = function (index) {
-        $scope.contacts.splice(index, 1);       
-    };
+	$scope.contacts.contact.push({});	
+	};   
+	 $scope.deleteContact = function (index) {
+		 $scope.contacts.contact.splice(index, 1);       
+	};
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
 
     //----------------------------START INGREDIENTS---------------------------------------------------------------------------
-    $scope.ingredients = [{}];
-    
+    $scope.ingredients = {};
+    $scope.ingredients.ingredient=[];
     $scope.addIngredient = function () {
-        $scope.ingredients.push({'ingredientName': '', 'range': '', 'lowerlimit': '', 'upperlimit': '', 'mayContain': '', 'constantResultText': '', 'note': ''});        
-    };
-    
+    var ingredient = {};
+       $scope.ingredients.ingredient.push({});
+    };    
     $scope.deleteIngredient = function (index) {
-        $scope.ingredients.splice(index, 1);       
+        $scope.ingredients.ingredient.splice(index, 1);       
     };
     //Call ajax sending selected ingredient name
     //Retrieve and set the returned values to the specific fields
-    $scope.searchIngredient = function(index)
+    $scope.searchIngredient = function(name,index)
     {
-        var language = $( "html" ).attr("lang");		
-    	var name="water";
-   		$scope.callAjax(name,index,language);   		
-    }; 
+        var language = $( "html" ).attr("lang");
+		if(name!="" && name!=undefined)
+		{
+			 $scope.callAjax(name,index,language);  
+		}
+    };
     //Ajax call
     $scope.callAjax = function(name,index,language)
     {
     	var map = {};
-    	map['index']=index;
     	map['language']=language;
+    	map['index']=index;
 		 $.ajax({
 	         url: 'http://10.224.4.20:8086/cosmetic/service/substance/findSubstance',
 	         async: true,
 	         type:'GET',
 	         map:map,
 	         headers: {}, 
-	         data: JSON.stringify({ name: "water"}),
+	         data: JSON.stringify({ name: name}),
 	         dataType: 'json',
 	         success: $scope.ajaxSuccess,
 	         error: $scope.ajaxError	
@@ -311,18 +244,18 @@ $scope.otherProducts = [ {'name':''}];
     //Ajax success method
     $scope.ajaxSuccess = function(data, status, headers, config,map)
     {
-    	 var indexNew = this.map['index'];
     	 var language = this.map['language'];
-         $scope.setIngredientsFromCosmeticValidation(indexNew,data,language);
+    	 var index = this.map['index'];
+         $scope.setIngredientsFromCosmeticValidation(data,index,language);
     };  
     //Ajax error method
     $scope.ajaxError = function(xhr, ajaxOptions, thrownError)
     {  
-    	//alert(xhr.toString() + thrownError + ajaxOptions);
+    	console.log("error log" + xhr.toString() + thrownError + ajaxOptions);
     };
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
-    $scope.setIngredientsFromCosmeticValidation = function(indexNew,data,language)
-    {
+    $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
+    { 
         var conditionText="";
 		if(language=='en')
 		{
@@ -332,21 +265,197 @@ $scope.otherProducts = [ {'name':''}];
 		{
 			conditionText = data.conditions.text.fr;
 		}
-    	$scope.$apply(function() {    	
-    		$scope.ingredients[indexNew].validationId=data.conditions.type;
-    		$scope.ingredients[indexNew].constantResultText = data.conditions.id;
-    		$scope.ingredients[indexNew].note=conditionText;
-    	});
-    	
+    	$scope.$apply(function() {    		
+    		angular.forEach($scope.ingredients.ingredient, function(value, key) 
+    		{
+    		    if(key==index)
+    		    {	
+    		    	  value.catIngredientValidationId=data.conditions.type;
+    		    	  value.registryConditionIdentE = data.conditions.id;
+    		    	  value.registryConditionIdentF = data.conditions.id;
+    		    	  value.conditionTextE=conditionText;
+    		    	  value.conditionTextF=conditionText;
+    		    	  value.externalIdentifier = "";//data.substance.id     				    	        
+    		    }
+    		});
+    	});    	
     };
   //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
+	
+  //----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
+    $scope.product.area={};
+    $scope.product.prdctForm={};
+    $scope.product.prdctFunction={};
+	$scope.product.area.catProductCategoryId=[];
+	$scope.product.prdctForm.catProductCategoryId=[];
+	$scope.product.prdctFunction.catProductCategoryId=[];
+ 
+	 $scope.addCategoryForXml = function(object,productObjectCat)
+	  {	 	 
+	 	 $scope.addCategory(object,productObjectCat);
+	  }
+		
+	  $scope.addCategory=function(object,productObjectCat)
+	    {
+	    	 angular.forEach(object, function(value, key) 
+	 		{
+	 		    if(value.isSelected)
+	 		    {	
+	 		    	productObjectCat.push(value.value);
+	 		    }
+	 		});	
+	    }
+	
+	 //Note the values in this array are stored in a alphabetical order based on english values
+    $scope.areaProducts=[
+		 {'text':'body','value':'520059', 'isSelected':true},
+		 {'text':'eye','value':'520060', 'isSelected':true},
+		 {'text':'face','value':'520061', 'isSelected':false},
+		 {'text':'genital','value':'520065', 'isSelected':false},
+		 {'text':'hair','value':'520066', 'isSelected':false},
+		 {'text':'lips','value':'520064', 'isSelected':false},
+		 {'text':'nails','value':'520062', 'isSelected':false},
+		 {'text':'oral cavity','value':'520063', 'isSelected':false}];
+    //Note the values in this array are stored in a alphabetical order based on french values
+    $scope.areaProductsF=[
+		{'text':'Cavité buccale','value':'520063', 'isSelected':true},
+		{'text':'Cheveux','value':'520066', 'isSelected':false},
+		{'text':'Corps','value':'520059', 'isSelected':false},
+		{'text':'Lèvres','value':'520064', 'isSelected':false},
+		{'text':'Ongles','value':'520062', 'isSelected':false},
+		{'text':'Organes génitaux','value':'520065', 'isSelected':false},
+		{'text':'Visage','value':'520061', 'isSelected':false},
+		{'text':'Yeux','value':'520060', 'isSelected':false}];
+     
+	 //Note the values in this array are stored in a alphabetical order based on english values
+		 $scope.formProducts=[
+		 {'text':'aerosol','value':'519058', 'isSelected':true},
+		 {'text':'foam','value':'519059','isSelected':true},
+		 {'text':'nonOil','value':'519061', 'isSelected':false},
+		 {'text':'oil','value':'519060', 'isSelected':false},
+		 {'text':'suspension','value':'519062', 'isSelected':false},
+		 {'text':'cream','value':'519063', 'isSelected':false},
+		 {'text':'gel','value':'519064', 'isSelected':false},
+		 {'text':'lotion','value':'519065', 'isSelected':false},
+		 {'text':'ointment','value':'519066', 'isSelected':false},
+		 {'text':'cake','value':'519070', 'isSelected':false},
+		 {'text':'granule','value':'519067', 'isSelected':false},
+		 {'text':'pwdrLoose','value':'519068', 'isSelected':false},
+		 {'text':'pwdrPress','value':'519069', 'isSelected':false},
+		 {'text':'kit','value':'519071', 'isSelected':false}];
+		 //Note the values in this array are stored in a alphabetical order based on french values
+		 $scope.formProductsF=[
+		 {'text':'Aérosol','value':'519058', 'isSelected':false},
+		 {'text':'Barre - solide','value':'519070', 'isSelected':false},
+		 {'text':'Crème semi-solide','value':'519063', 'isSelected':false},
+		 {'text':'Gel semi-solide','value':'519064', 'isSelected':false},
+		 {'text':'Granules solides','value':'519067', 'isSelected':false},
+		 {'text':'Huile','value':'519060', 'isSelected':false},
+		 {'text':'Liquide non huileux','value':'519061', 'isSelected':false},
+		 {'text':'Lotion semi-solide','value':'519065', 'isSelected':false},	
+		 {'text':'Mousse','value':'519059', 'isSelected':false},
+		 {'text':'Onguent / baume semi-solide','value':'519066', 'isSelected':false},
+		 {'text':'Poudre solide - libre','value':'519068', 'isSelected':false},
+		 {'text':'Poudre solide - pressée','value':'519069', 'isSelected':false},
+		 {'text':'Suspension liquide','value':'519062', 'isSelected':false},
+		 {'text':'Trousse - Consultez le guide','value':'519071', 'isSelected':false}];
+
+	 //Note the values in this array are stored in a alphabetical order based on english values
+	 $scope.functionProducts=[
+		 {'text':'adhesive','value':'518073', 'isSelected':true},
+		 {'text':'adhsvRemov','value':'518074', 'isSelected':true},
+		 {'text':'deodorant','value':'518075', 'isSelected':false},
+		 {'text':'bath','value':'518077', 'isSelected':false},	  
+		 {'text':'bleach','value':'518077', 'isSelected':false},
+		 {'text':'brthFresh','value':'518078', 'isSelected':false},
+		 {'text':'cleanser','value':'518079', 'isSelected':false},
+		 {'text':'conditioner','value':'518083', 'isSelected':false},
+		 {'text':'depilator','value':'518084', 'isSelected':false},
+		 {'text':'douche','value':'518085', 'isSelected':false},
+		 {'text':'epilator','value':'518086', 'isSelected':false},
+		 {'text':'exfoChem','value':'518087', 'isSelected':false},
+		 {'text':'exfoMec','value':'518088', 'isSelected':false},
+		 {'text':'fragrance','value':'518097','isSelected':false},
+		 {'text':'hairClrPerm','value':'518080', 'isSelected':false},
+		 {'text':'hairClrTemp','value':'518081', 'isSelected':false},
+		 {'text':'hairRemoval','value':'518089', 'isSelected':false},
+		 {'text':'Lubricant','value':'518090', 'isSelected':false},
+		 {'text':'mkUpNonPerm','value':'518091', 'isSelected':false},
+		 {'text':'mkUpPerm','value':'518092', 'isSelected':false},
+		 {'text':'mkUpRemove','value':'518093', 'isSelected':false},
+		 {'text':'massage','value':'518094', 'isSelected':false},
+		 {'text':'moisturizer','value':'518095', 'isSelected':false},
+		 {'text':'mouthWash','value':'518096', 'isSelected':false},
+		 {'text':'polish','value':'518098', 'isSelected':false},
+		 {'text':'polishRemover','value':'518099', 'isSelected':false},
+		 {'text':'shampoo','value':'518050', 'isSelected':false},
+		 {'text':'shaving','value':'519051', 'isSelected':false},
+		 {'text':'straightWav','value':'519052', 'isSelected':false},
+		 {'text':'styling','value':'519053', 'isSelected':false},
+		 {'text':'sunlessTan','value':'519054', 'isSelected':false},
+		 {'text':'toothpaste','value':'519056', 'isSelected':false},
+		 {'text':'toothWhtnr','value':'519055', 'isSelected':false}];
+	 //Note the values in this array are stored in a alphabetical order based on french values
+	 $scope.functionProductsF=[
+	   {'text':'Adhésif','value':'518073', 'isSelected':false},
+	   {'text':'Antisudorifique / désodorisant','value':'518075', 'isSelected':false},
+	   {'text':'Colorant capillaire - permanent','value':'518080', 'isSelected':false},
+	   {'text':'Colorant capillaire - temporaire','value':'518081', 'isSelected':false},
+	   {'text':'Décolorant','value':'518077', 'isSelected':false},
+	   {'text':'Démaquillant','value':'518093', 'isSelected':false},
+	   {'text':'Dentifrice sans fluorure','value':'519056', 'isSelected':false},
+	   {'text':'Dépilatoire','value':'518084', 'isSelected':false},
+	   {'text':"Dissolvant d'adhésif",'value':'518074', 'isSelected':false},
+	   {'text':'Dissolvant de vernis','value':'518099', 'isSelected':false},
+	   {'text':'Douche vaginale','value':'518085', 'isSelected':false},	 
+	   {'text':'Exfoliant - chimique','value':'518087', 'isSelected':false},
+	   {'text':'Exfoliant - mécanique','value':'518088', 'isSelected':false},
+	   {'text':'Hydratant','value':'518095', 'isSelected':false},
+	   {'text':'Lubrifiant (sans spermicide, ne pas <br> utiliser avec un préservatif)','value':'518090', 'isSelected':false},
+	   {'text':'Maquillage (permanent) / encre de tatouage','value':'518092', 'isSelected':false},
+	   {'text':'Maquillage (temporaire)','value':'518091', 'isSelected':false},
+	   {'text':'Nettoyant','value':'518079', 'isSelected':false},
+	   {'text':'Produit autobronzant (sans FPS)','value':'519054', 'isSelected':false},
+	   {'text':'Produit coiffant','value':'519053', 'isSelected':false},
+	   {'text':'Produit de bain','value':'518077', 'isSelected':false},	                 		
+	   {'text':'Produit de blanchiment des dents','value':'519055', 'isSelected':false},
+	   {'text':'Produits de défrisage et de mise en plis (permanent/semi-permanent)','value':'519052', 'isSelected':false},
+	   {'text':'Produit de massage','value':'518094', 'isSelected':false},
+	   {'text':'Produit de parfum','value':'518097', 'isSelected':false},
+	   {'text':'Produit de rasage','value':'519051', 'isSelected':false},
+	   {'text':'Produit épilatoire','value':'518086', 'isSelected':false},
+	   {'text':"Rafraîchisseur d'haleine",'value':'518078', 'isSelected':false},
+	   {'text':'Revitalisant','value':'518083', 'isSelected':false},
+	   {'text':'Rince-bouche','value':'518096', 'isSelected':false},
+	   {'text':'Shampooing','value':'518050', 'isSelected':false},
+	   {'text':'hairRemoval','value':'518089', 'isSelected':false},
+	   {'text':'Vernis','value':'518098', 'isSelected':false}];
+
+     //----------------------------end PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
+	
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };	
+	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (contact) {
+		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(contact);
+    };
+	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
 //Cosmetic lists
   $scope.lstNotificationTypes= [
 	{"id": "520050", "name": "New"},
     {"id": "520051", "name": "Amendment"},                
-    {"id": "520052", "name": "Discontinue Sale"}
-    
+    {"id": "520052", "name": "Discontinue Sale"}    
   ];
   
   $scope.lstNotificationTypesF= [
@@ -402,22 +511,75 @@ $scope.otherProducts = [ {'name':''}];
        {"id": "6", "name": "6 = 0.1%-0.3%", "lower": "0.1","upper":"0.3"}, 
        {"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
     ];
+    
+    $scope.lstRangeF=[
+	 {"id": "1", "name": "1 = 30%-100%", "lowerf": "30", "upper":"100"},                
+	 {"id": "2", "name": "2 = 10%-30%", "lowerf": "10", "upper":"30"},                
+	 {"id": "3", "name": "3 = 3%-10%", "lowerf": "3", "upper":"10"}, 
+	 {"id": "4", "name": "4 = 1%-3%", "lowerf": "1", "upper":"3"}, 
+	 {"id": "5", "name": "5 = 0.3%-1%", "lowerf": "0.3","upper":"1"}, 
+	 {"id": "6", "name": "6 = 0.1%-0.3%", "lowerf": "0.1","upper":"0.3"}, 
+	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
+  ];
 
-   $scope.exportFormModel = function()
-   {
-
-	   var xmlDoc = exportAngularModel([
-		   'report',
-		   'submitter',
-		   'affectedPersons',
-		   'incident',
-		   'product',
-		   'productlbl',
-		   'wheregotprdct',
-		   'corrective',
-		   'admin'
-	   ],null);
-        alert(xmlDoc);
+ 
+    
+  //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
+    $scope.exportModel = function () {
+    	 var language = $( "html" ).attr("lang");
+    	 var nameSpace="";
+    	 var areaObject;
+    	 var formObject;
+    	 var functionObject;
+     	 
+    	 if(language=="en")
+    	 {
+    		 nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
+    		 areaObject=$scope.areaProducts;
+        	 formObject=$scope.formProducts;
+        	 functionObject=$scope.functionProducts;    		 
+    	 }
+    	 else if(language="fr")
+    	 {
+    		 nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
+    		 areaObject=$scope.areaProductsF;
+        	 formObject=$scope.formProductsF;
+        	 functionObject=$scope.functionProductsF;
+    	 }
+    	 //Check ingredient categories for any checked checkboxes
+    	 
+    	 //Empty previous values from array in order to store the new values.
+    	 $scope.product.area.catProductCategoryId=[];
+    	 $scope.product.prdctForm.catProductCategoryId=[];
+    	 $scope.product.prdctFunction.catProductCategoryId=[];
+    	 
+    	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
+    	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
+    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
+    	 
+            var xmlDoc = commonCtrlMethods.exportAngularModel([
+                'form',
+                'report',
+                'submission',
+                'submitter',
+                'product',
+                'contacts',
+                'ingredients',
+                'documents',
+                'admin'
+            ],[
+                {'section': 'submitter', 'field': 'lstCountry'},
+                {'section': 'submitter', 'field': 'otherCountry'},
+                {'section': 'submitter', 'field': 'lstProvince'},
+                {'section': 'submitter', 'field': 'lstState'},
+                {'section': 'contacts', 'field': 'region'},
+                {'section': 'contacts', 'field': 'lstCountry'},
+                {'section': 'contacts', 'field': 'otherCountry'},
+                {'section': 'contact.contact', 'field': 'lstProvince'},
+                {'section': 'contacts', 'field': 'lstState'},
+                {'section': 'contacts', 'field': 'region'},                
+                {'section': 'document', 'field': 'fileDataUrl'}               
+                ],nameSpace, $scope, $http); 
     };
-
+    //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);

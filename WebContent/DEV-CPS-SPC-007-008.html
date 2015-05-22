@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
-<!--<![endif]-->
-<head>
+<!--<![endif]--><head>
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
 		wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -32,6 +31,8 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="http://jqueryvalidation.org/files/dist/jquery.validate.min.js"></script>
+<script src="http://jqueryvalidation.org/files/dist/additional-methods.min.js"></script>
 <script src="js/commonCtrl.js"></script>
 <script src="js/cosmeticCtrl.js"></script>
 
@@ -49,6 +50,7 @@
 
 <body vocab="http://schema.org/" typeof="WebPage">
 <!-- Google Tag Manager -->
+
 <noscript>
 <iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
@@ -155,12 +157,12 @@
    				<div class="col-md-3 pull-left">		
     		 		<div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Report Type:</span></label>
     							<div class="col-sm-10">
-    							  <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId"  ng-change="setHiddenSubtype(report.catReportTypeId,form)" required/>
+    							  <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId"  ng-change="setHiddenSubtype(report.catReportTypeId,submission)" required/>
     							  	<option value="">Select Report Type</option>
 		  							<option ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>									  						 			
 								  </select>
 								</div>							
-							<input type="hidden" id="submission_catCaseSubtypeId" ng-model="form.catCaseSubtypeId">
+							<input type="hidden" id="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId">
 					</div>
 				</div>					
 				<div class="col-md-9 pull-right">					
@@ -196,22 +198,22 @@
 					already provided. Other product names are shade/colour variations, alternate language translations or multiple brandings.</small></p>
 			</div>
 			<div id="otherProductName">
-	    		<div class="panel panel-primary" ng-repeat="otherProduct in otherProducts">		   			
+	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct">	
 		   			<div class="panel-heading"><h3 class="panel-title">Other Product Name {{$index + 1}} </h3></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Other Product Name:</span></label><br>					
 			    			<div class="col-sm-10">
 			    				<textarea class="form-control" id="otherProduct_name" name="otherProduct_name" ng-model="otherProduct.name" required placeholder="Other Product Name" rows="1" cols="40" maxlength="100"/>
-				    			</textarea>
+				    			</textarea>				    			
 			    			</div>
 			    		</div>
-			    		<div ng-show="{{otherProducts.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteOtherProduct($index)">Remove Name # {{$index + 1}}
+			    		<div ng-show="{{product.otherProducts.otherProduct.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteOtherProduct($index)">Remove Name # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
 				 </div>
 				 <div>
 		   			<div class="form-group">
-	        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Add Another Name</button>           			  			
+	        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct(otherProduct.name)">Add Another Name</button>           			  			
 	        		</div>
 	       		</div> 
 	       	</div>
@@ -228,260 +230,45 @@
 		   			</div>
 		   		</div>
 		   	</div>		
-       	<div id="area">   
+       	<div id="areafuncform">   
 	    	<br>
 	    	<p>The 3 sub-sections of the Product, Area of Application, Function and Form, have multiple check boxes. Choose the most appropriate check box for each sub-section. If more than one box is
 					appropriate for a sub-section, choose all boxes that apply.</p> 		
     	 <div class="row">
-    		<div class="col-lg-4 col-md-6">
-   		   	
+			 <div class="col-lg-4 col-md-6">
     			<fieldset>
-					<legend>Area of application:</legend>			
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_body"><input type="checkbox" name="productArea" value="520059" ng-model="area.catProductCategoryId.body" 
-					 id="area_catProductCategoryId_body"/>&#160;&#160;Body</label>					
-				</div>
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_eye"><input type="checkbox" name="productArea" value="520060" ng-model="area.catProductCategoryId.eye" 
-					 id="area_catProductCategoryId_eye" />&#160;&#160;Eye</label>
-				</div>
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_face"><input type="checkbox" name="productArea" value="520061" ng-model="area.catProductCategoryId.face" 
-					 id="area_catProductCategoryId_face" />&#160;&#160;Face</label>
-				</div>
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_genital"><input type="checkbox" name="productArea" value="520065" ng-model="area.catProductCategoryId.genital" 
-					 id="area_catProductCategoryId_genital" />&#160;&#160;Genital</label>
-				</div>
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_hair"><input type="checkbox" name="productArea" value="520066" ng-model="area.catProductCategoryId.hair"
-					 id="area_catProductCategoryId_hair" />&#160;&#160;Hair</label>
-				</div>
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_lips"><input type="checkbox" name="productArea" value="520064" ng-model="area.catProductCategoryId.lips" 
-					 id="area_catProductCategoryId_lips" />&#160;&#160;Lips</label>
-				</div>
-				<div class="checkbox">
-						<label for="area_catProductCategoryId_nails"><input type="checkbox" name="productArea" value="520062" ng-model="area.catProductCategoryId.nails" 
-						 id="area_catProductCategoryId_nails" />&#160;&#160;Nails</label>
-				</div>	
-				<div class="checkbox">
-					<label for="area_catProductCategoryId_oral"><input type="checkbox" name="productArea" value="520063" ng-model="area.catProductCategoryId.oral" 
-					 id="area_catProductCategoryId_oral" />&#160;&#160;Oral Cavity</label>
+					<legend>Area of application:</legend>		
+			
+				<div ng-repeat ="areaProduct in areaProducts" >					
+					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
+					<label for="product_area_catProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
 				</div>
 				</fieldset>
-			</div>
+			</div>	
 			<div class="col-lg-4 col-md-6">
 				<fieldset>
 					<legend>Form of Product:</legend>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_aerosol"><input type="checkbox" name="productForm" value="519058" ng-model="prdctForm.catProductCategoryId.aerosol"
-						id="prdctForm_catProductCategoryId_aerosol" />&#160;&#160;Aerosol</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_foam"><input type="checkbox" name="productForm" value="519059" ng-model="prdctForm.catProductCategoryId.foam"
-						id="prdctForm_catProductCategoryId_foam" />&#160;&#160;Foam</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_nonOil"><input type="checkbox" name="productForm" value="519061" ng-model="prdctForm.catProductCategoryId.nonOil"
-						id="prdctForm_catProductCategoryId_nonOil" />&#160;&#160;Liquid Non-Oily</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_oil"><input type="checkbox" name="productForm" value="519060" ng-model="prdctForm.catProductCategoryId.oil"
-						id="prdctForm_catProductCategoryId_oil" />&#160;&#160;Liquid Oil</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_suspension"><input type="checkbox" name="productForm" value="519062" ng-model="prdctForm.catProductCategoryId.suspension"
-						id="prdctForm_catProductCategoryId_suspension" />&#160;&#160;Liquid Suspension</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_cream"><input type="checkbox" name="productForm" value="519063" ng-model="prdctForm.catProductCategoryId.cream"
-						id="prdctForm_catProductCategoryId_cream" />&#160;&#160;Semi-solid Cream</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_gel"><input type="checkbox" name="productForm" value="519064" ng-model="prdctForm.catProductCategoryId.gel" 
-						id="prdctForm_catProductCategoryId_gel" />&#160;&#160;Semi-solid Gel</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_lotion"><input type="checkbox" name="productForm" value="519065"  ng-model="prdctForm.catProductCategoryId.lotion"
-						id="prdctForm_catProductCategoryId_lotion" />&#160;&#160;Semi-solid Lotion</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_ointment"><input type="checkbox" name="productForm" value="519066" ng-model="prdctForm.catProductCategoryId.ointment"
-						id="prdctForm_catProductCategoryId_ointment" />&#160;&#160;Semi-solid Ointment/Balm</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_cake"><input type="checkbox" name="productForm" value="519070" ng-model="prdctForm.catProductCategoryId.cake"
-						id="prdctForm_catProductCategoryId_cake" />&#160;&#160;Solid-Cake</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_granule"><input type="checkbox" name="productForm" value="519067" ng-model="prdctForm.catProductCategoryId.granule"
-						id="prdctForm_catProductCategoryId_granule" />&#160;&#160;Solid Granules</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_pwdrLoose"><input type="checkbox" name="productForm" value="519068" ng-model="prdctForm.catProductCategoryId.pwdrLoose"
-						id="prdctForm_catProductCategoryId_pwdrLoose" />&#160;&#160;Solid Powder - Loose</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_pwdrPress"><input type="checkbox" name="productForm" value="519069" ng-model="prdctForm.catProductCategoryId.pwdrPress"
-						id="prdctForm_catProductCategoryId_pwdrPress" />&#160;&#160;Solid Powder - Pressed</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctForm_catProductCategoryId_kit"><input type="checkbox" name="productForm" value="519071" ng-model="prdctForm.catProductCategoryId.kit"
-						id="prdctForm_catProductCategoryId_kit" />&#160;&#160;Kit - See Guide</label>
+					<div ng-repeat ="formProduct in formProducts" >
+						<input type="checkbox" name="product_prdctForm_catProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{$index}}" />
+						<label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
 					</div>
 				</fieldset>	
 			</div>
-		    <div class="col-lg-4 col-md-6"> 
-			 	<legend>Function of Product:</legend>   				
-				<fieldset>										
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_adhesive"><input type="checkbox" name="productFunction" value="518073" ng-model="prdctFunction.catProductCategoryId.adhesive" 
-						id="prdctFunction_catProductCategoryId_adhesive" />&#160;&#160;Adhesive</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_adhsvRemov"><input type="checkbox" name="productFunction" value="518074" ng-model="prdctFunction.catProductCategoryId.adhsvRemov" 
-						id="prdctFunction_catProductCategoryId_adhsvRemov" />&#160;&#160;Adhesive Remover</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_deodorant"><input type="checkbox" name="productFunction" value="518075" ng-model="prdctFunction.catProductCategoryId.deodorant" 
-						id="prdctFunction_catProductCategoryId_deodorant" />&#160;&#160;Antiperspirant/Deodorant</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_bath"><input type="checkbox" name="productFunction" value="518077" ng-model="prdctFunction.catProductCategoryId.bath" 
-						id="prdctFunction_catProductCategoryId_bath" />&#160;&#160;Bath Product</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_bleach"><input type="checkbox" name="productFunction" value="518077" ng-model="prdctFunction.catProductCategoryId.bleach" 
-						id="prdctFunction_catProductCategoryId_bleach" />&#160;&#160;Bleach</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_brthFresh"><input type="checkbox" name="productFunction" value="518078" ng-model="prdctFunction.catProductCategoryId.brthFresh" 
-						id="prdctFunction_catProductCategoryId_brthFresh" />&#160;&#160;Breath Freshener</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_cleanser"><input type="checkbox" name="productFunction" value="518079" ng-model="prdctFunction.catProductCategoryId.cleanser"
-						id="prdctFunction_catProductCategoryId_cleanser" />&#160;&#160;Cleanser</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_conditioner"><input type="checkbox" name="productFunction" value="518083" ng-model="prdctFunction.catProductCategoryId.conditioner"
-						id="prdctFunction_catProductCategoryId_conditioner" />&#160;&#160;Conditioner</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_depilator"><input type="checkbox" name="productFunction" value="518084" ng-model="prdctFunction.catProductCategoryId.depilator"
-						id="prdctFunction_catProductCategoryId_depilator" />&#160;&#160;Depilator</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_douche"><input type="checkbox" name="productFunction" value="518085" ng-model="prdctFunction.catProductCategoryId.douche"
-						id="prdctFunction_catProductCategoryId_douche" />&#160;&#160;Douche</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_epilator"><input type="checkbox" name="productFunction" value="518086" ng-model="prdctFunction.catProductCategoryId.epilator"
-						id="prdctFunction_catProductCategoryId_epilator" />&#160;&#160;Epilator</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_exfoChem"><input type="checkbox" name="productFunction" value="518087" ng-model="prdctFunction.catProductCategoryId.exfoChem"
-						id="prdctFunction_catProductCategoryId_exfoChem" />&#160;&#160;Exfoliant - Chemical</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_exfoMec"><input type="checkbox" name="productFunction" value="518088" ng-model="prdctFunction.catProductCategoryId.exfoMec"
-						id="prdctFunction_catProductCategoryId_exfoMec" />&#160;&#160;Exfoliant - Mechanical</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_fragrance"><input type="checkbox" name="productFunction" value="518097" ng-model="prdctFunction.catProductCategoryId.fragrance"
-						id="prdctFunction_catProductCategoryId_fragrance" />&#160;&#160;Fragrance Product</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_hairClrPerm"><input type="checkbox" name="productFunction" value="518080" ng-model="prdctFunction.catProductCategoryId.hairClrPerm"
-						id="prdctFunction_catProductCategoryId_hairClrPerm" />&#160;&#160;Hair Colour - Permanent</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_hairClrTemp"><input type="checkbox" name="productFunction" value="518081" ng-model="prdctFunction.catProductCategoryId.hairClrTemp"
-						id="prdctFunction_catProductCategoryId_hairClrTemp" />&#160;&#160;Hair Colour - Temporary</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_hairRemoval"><input type="checkbox" name="productFunction" value="518089" ng-model="prdctFunction.catProductCategoryId.hairRemoval"
-						id="prdctFunction_catProductCategoryId_hairRemoval" />&#160;&#160;Hair Removal After-care</label>
+		    <div class="col-lg-4 col-md-6"> 			 					
+				<fieldset>
+					<legend>Function of Product:</legend>   	
+					<div  ng-repeat ="functionProduct in functionProducts" >
+						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
+						<label for="product_prdctFunction_catProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
 					</div>
 				</fieldset>
 			</div>
-			<div class="col-lg-4 col-md-6">				
-				<legend>Function of Product:</legend>
-				<fieldset>
-				
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_Lubricant"><input type="checkbox" name="productFunction" value="518090" ng-model="prdctFunction.catProductCategoryId.Lubricant"
-						id="prdctFunction_catProductCategoryId_Lubricant" />&#160;&#160;Lubricant (non-spermicidal,<br> not for use with condoms)</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_mkUpNonPerm"><input type="checkbox" name="productFunction" value="518091" ng-model="prdctFunction.catProductCategoryId.mkUpNonPerm"
-						id="prdctFunction_catProductCategoryId_mkUpNonPerm" />&#160;&#160;Make-Up (non-permanent)</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_mkUpPerm"><input type="checkbox" name="productFunction" value="518092" ng-model="prdctFunction.catProductCategoryId.mkUpPerm"
-						id="prdctFunction_catProductCategoryId_mkUpPerm" />&#160;&#160;Make-Up (permanent)/Tattoo Ink</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_mkUpRemove"><input type="checkbox" name="productFunction" value="518093" ng-model="prdctFunction.catProductCategoryId.mkUpRemove"
-						id="prdctFunction_catProductCategoryId_mkUpRemove" />&#160;&#160;Make-up Remover</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_massage"><input type="checkbox" name="productFunction" value="518094" ng-model="prdctFunction.catProductCategoryId.massage"
-						id="prdctFunction_catProductCategoryId_massage" />&#160;&#160;Massage Product</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_moisturizer"><input type="checkbox" name="productFunction" value="518095" ng-model="prdctFunction.catProductCategoryId.moisturizer"
-						id="prdctFunction_catProductCategoryId_moisturizer" />&#160;&#160;Moisturizer</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_mouthWash"><input type="checkbox" name="productFunction" value="518096" ng-model="prdctFunction.catProductCategoryId.mouthWash"
-						id="prdctFunction_catProductCategoryId_mouthWash" />&#160;&#160;Mouth Wash</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_polish"><input type="checkbox" name="productFunction" value="518098" ng-model="prdctFunction.catProductCategoryId.polish"
-						id="prdctFunction_catProductCategoryId_polish" />&#160;&#160;Polish</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_polishRemover"><input type="checkbox" name="productFunction" value="518099" ng-model="prdctFunction.catProductCategoryId.polishRemover"
-						id="prdctFunction_catProductCategoryId_polishRemover" />&#160;&#160;Polish Remover</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_shampoo"><input type="checkbox" name="productFunction" value="519050" ng-model="prdctFunction.catProductCategoryId.shampoo"
-						id="prdctFunction_catProductCategoryId_shampoo" />&#160;&#160;Shampoo</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_shaving"><input type="checkbox" name="productFunction" value="519051" ng-model="prdctFunction.catProductCategoryId.shaving"
-						id="prdctFunction_catProductCategoryId_shaving" />&#160;&#160;Shaving Product</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_straightWav"><input type="checkbox" name="productFunction" value="519052" ng-model="prdctFunction.catProductCategoryId.straightWav"
-						id="prdctFunction_catProductCategoryId_straightWav" />&#160;&#160;Straightening, Waving and Curling Products (permanent/semi-permanent)</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_styling"><input type="checkbox" name="productFunction" value="519053" ng-model="prdctFunction.catProductCategoryId.styling"
-						id="prdctFunction_catProductCategoryId_styling" />&#160;&#160;Styling Product</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_sunlessTan"><input type="checkbox" name="productFunction" value="519054" ng-model="prdctFunction.catProductCategoryId.sunlessTan"
-						id="prdctFunction_catProductCategoryId_sunlessTan" />&#160;&#160;Sunless Tanning Product (non-SPF)</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_toothpaste"><input type="checkbox" name="productFunction" value="519056" ng-model="prdctFunction.catProductCategoryId.toothpaste"
-						id="prdctFunction_catProductCategoryId_toothpaste" />&#160;&#160;Toothpaste - Non-Fluorinated</label>
-					</div>
-					<div class="checkbox">
-						<label for="prdctFunction_catProductCategoryId_toothWhtnr"><input type="checkbox" name="productFunction" value="519055" ng-model="prdctFunction.catProductCategoryId.toothWhtnr"
-						id="prdctFunction_catProductCategoryId_toothWhtnr" />&#160;&#160;Tooth Whitener</label>
-					</div>
-					</fieldset>
-			</div>
 		</div> 			
      </div>   			
-   	</div>
-   
+   	</div>   
     <div class="submitter">
     	 <h2>Notifier - Section 3</h2>
-    	  <input type="hidden" id="submitter_catContactContextId" ng-model="submitter.catContactContextId" value="51753">
+    	  <input type="hidden" id="submitter_catContactContextId" ng-model="submitter.catContactContextId" ng-init="submitter.catContactContextId='51753'" value="51753">
     		
 	       <div class="row">
 	            <div class="col-md-6 pull-left">
@@ -515,56 +302,64 @@
 	                </div>
 	            </div>
        		</div>
-		    <div class="row">
-	            <div class="col-md-6 pull-left">
-	                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country:</span></label><br>
-	                            <div class="col-sm-10">
-	                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry">
-	                                    <option value="">Select a Country</option>
-	                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-	                                </select>
-	                            </div>
-	                </div>
-	            </div>
-	            <div class="col-md-6 pull-right">
-	                <div class="form-group">
-	                         <div ng-show="submitter.lstCountry==3"><label for="submitter_otherCountry"><span class="field-name">Other Country:</span></label><br>
-	                            <div class="col-sm-10">
-	                                <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" placeholder="Country" rows="1" cols="30" maxlength="50"/></textarea>
-	                            </div>
-	                         </div>
-	                </div>
-	            </div>
-	            <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
-        	</div>
-			<div class="row">
-	            <div class="col-md-6 pull-left">
-	                 <div class="form-group">
-	                    <div ng-show="submitter.lstCountry==1"><label for="submitter_lstProvince"><span class="field-name">Province:</span></label><br>
-	                        <div class="col-sm-10">
-	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince">
-	                                <option value="">Select a Province</option>
-	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
-	                        </div>
-	                    </div>
-	                    <div ng-show="submitter.lstCountry==2"><label for="submitter_lstState"><span class="field-name">State:</span></label><br>
-	                        <div class="col-sm-10">
-	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState">
-	                                <option value="">Select a State</option>
-	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
-	                        </div>
-	                    </div>
-	                    <div ng-show="submitter.lstCountry==3"><label for="submitter_region"><span class="field-name">Region:</span></label><br>
-	                        <div class="col-sm-10">
-	                            <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
-	                        </div>
-	                    </div>                    
-	               </div>
-	               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
-	            </div>
-	            <div class="col-md-6 pull-right">
+ <div class="row">
+            <div class="col-md-6 pull-left">
+                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country:</span></label><br>
+                            <div class="col-sm-10">
+                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
+                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+                                    <option value="">Select Country</option>
+                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                            </div>
+                </div>
+            </div>
+            <div class="col-md-6 pull-right">
+                <div class="form-group">
+                         <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country:</span></label><br>
+                            <div class="col-sm-10">
+                                <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
+                                          ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
+                                          placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>
+                            </div>
+                         </div>
+                </div>
+            </div>
+            <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+        </div>
+	 <div class="row">
+            <div class="col-md-6 pull-left">
+                 <div class="form-group">
+                    <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province:</span></label><br>
+                        <div class="col-sm-10">
+                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" ng-model="submitter.lstProvince" 
+                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+                                <option value="">Select Province</option>
+                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State:</span></label><br>
+                        <div class="col-sm-10">
+                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
+                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+                                <option value="">Select State</option>
+                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region:</span></label><br>
+                        <div class="col-sm-10">
+                            <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
+                                      ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
+                                      placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
+                        </div>
+                    </div>                    
+               </div>
+               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+            </div>
+             <div class="col-md-6 pull-right">
 	                    <div class="form-group"><label for="submitter_website"><span class="field-name">Website:</span></label><br>
 	                                <div class="col-sm-10">
 	                                    <textarea class="form-control" id="submitter_website" name="submitter_website" ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
@@ -572,7 +367,7 @@
 	                    </div>
 	
 	            </div>
-         	</div>
+      </div>
 	   		<div class="row">
 		   		<div class="col-md-6 pull-left">	
 		   			    <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Contact Person: (first name and last name)</span></label><br>
@@ -590,20 +385,23 @@
 		    	</div>
 		    </div>
 		    <div class="row">
-		   		<div class="col-md-6 pull-left">  
-					 <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
+		   		
+		   		 <div class="col-md-6 left">
+                <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
+                                <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
                             </div>
-                	</div>
-		    	</div>
-		    	<div class="col-md-6 pull-right">	    		
-					<div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
+                </div>
+            </div>
+            <div class="col-md-6 pull-right">
+                <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
                             <div class="col-sm-10">
-                                <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+                                <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                             </div>
-                	</div>	    		    		
-		    	</div>
+                </div>
+           
+            
+        	</div>
 		    </div>
 		     <div class="row">
 		   		<div class="col-md-6 pull-left">
@@ -616,7 +414,7 @@
 	    	</div>			 
    		
    	</div>
-   	<div class="contact"> 
+ 	<div class="contact"> 
     		<h2>Manufacturing and distribution - Section 4</h2>
     		
     		<div>
@@ -624,13 +422,13 @@
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
     		</div>
     		
-    		<div class="panel panel-primary" ng-repeat="contact in contacts">	   			
+    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact">	   			
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 		    		<div class="row">
 				   		<div class="col-md-6 pull-left">							
-								<div class="checkbox col-sm-10" >
-									<label for="contact_sameAsNotifier_{{$index}}"><input type="checkbox" name="contact_sameAsNotifier" value="518073" id="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" />&#160;&#160;Same as Notifier</label>
+								<div class="checkbox col-sm-10" >									
+									<input type="checkbox" name="contact_sameAsNotifier_{{$index}}"  id="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
 								</div>
 						</div>
 						<div class="col-md-6 pull-right"> 
@@ -676,55 +474,67 @@
 			                </div>
 			            </div>
 		       		</div>
-				    <div class="row">
-			        	<div class="col-md-6 pull-left">
-			                <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country:</span></label><br>
-			                            <div class="col-sm-10">
-			                                <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry" ng-model="contact.lstCountry">
-			                                    <option value="">Select Country</option>
-			                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-			                                </select>
-			                            </div>
-			                </div>
-			            </div>
-			            <div class="col-md-6 pull-right">
-			                <div class="form-group">
-			                         <div ng-show="contact.lstCountry==3"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Other Country:</span></label><br>
-			                            <div class="col-sm-10">
-			                                <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry" ng-model="contact.otherCountry" placeholder="Country" rows="1" cols="30" maxlength="50"/></textarea>
-			                            </div>
-			                         </div>
-			                </div>
-			            </div>
-			            <input type="hidden" id="contact_country_{{$index}}" ng-model="contact.country" value="">
-		        	</div>
-					<div class="row">
-			        	<div class="col-md-6 pull-left">
-			              	<div class="form-group">
-			                    <div ng-show="contact.lstCountry==1"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province:</span></label><br>
-			                        <div class="col-sm-10">
-			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince" ng-model="contactr.lstProvince">
-			                                <option value="">Select Province</option>
-			                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
-			                            </select>
-			                        </div>
-			                    </div>
-			                    <div ng-show="contact.lstCountry==2"><label for="contact_lstState_{{$index}}"><span class="field-name">State:</span></label><br>
-			                        <div class="col-sm-10">
-			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState" ng-model="contact.lstState">
-			                                <option value="">Select State</option>
-			                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
-			                            </select>
-			                        </div>
-			                    </div>
-			                    <div ng-show="contact.lstCountry==3"><label for="contact_region_{{$index}}"><span class="field-name">Region:</span></label><br>
-			                        <div class="col-sm-10">
-			                            <textarea class="form-control" id="contact_region_{{$index}}" name="contact_region" ng-model="contact.region" placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
-			                        </div>
-			                    </div>                    
-			               	</div>
-			               	<input type="hidden" id="contact_provinceRegion_{{$index}}" ng-model="contact.provinceRegion" value="">
-			            </div>
+        <div class="row">
+            <div class="col-md-6 pull-left">
+                <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Country:</span></label><br>
+                            <div class="col-sm-10">
+                            <!--    <select class="form-control" id="contact_lstCountry" name="contact_lstCountry" ng-model="contact.lstCountry" 
+                                        ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
+                                                   resetCountryRelatedFields('contact.otherCountry', 'contact.lstProvince', 'contact.lstState', 'contact.region', 'contact.provinceRegion')">-->
+                                                    <select class="form-control" id="contact_lstCountry" name="contact_lstCountry" ng-model="contact.lstCountry" 
+                                        ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
+                                                   resetCountryRelatedFieldsNgRepeatSection(contact)">
+                                    <option value="">Select Country</option>
+                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                            </div>
+                </div>
+            </div>
+            <div class="col-md-6 pull-right">
+                <div class="form-group">
+                         <div ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry"><span class="field-name">Other Country:</span></label><br>
+                            <div class="col-sm-10">
+                                <textarea class="form-control" id="contact_otherCountry" name="contact_otherCountry" ng-model="contact.otherCountry" 
+                                          ng-change="populateCounty('contact.lstCountry', 'contact.otherCountry', 'contact.country')" 
+                                          placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>
+                            </div>
+                         </div>
+                </div>
+            </div>
+            <input type="hidden" id="contact_country" ng-model="contact.country" value="">
+        </div>
+					 <div class="row">
+            <div class="col-md-6 pull-left">
+                 <div class="form-group">
+                    <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince"><span class="field-name">Province:</span></label><br>
+                        <div class="col-sm-10">
+                            <select class="form-control" id="contact_lstProvince" name="contact_lstProvinces" ng-model="contact.lstProvince" 
+                                    ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
+                                <option value="">Select Province</option>
+                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState"><span class="field-name">State:</span></label><br>
+                        <div class="col-sm-10">
+                            <select class="form-control" id="contact_lstState" name="contact_lstState" ng-model="contact.lstState" 
+                                    ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
+                                <option value="">Select State</option>
+                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div ng-show="contact.lstCountry=='Other'"><label for="contact_region"><span class="field-name">Region:</span></label><br>
+                        <div class="col-sm-10">
+                            <textarea class="form-control" id="contact_region" name="contact_region" ng-model="contact.region" 
+                                      ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion')" 
+                                      placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
+                        </div>
+                    </div>                    
+               </div>
+               <input type="hidden" id="contact_provinceRegion" ng-model="contact.provinceRegion" value="">
+            </div>
+         
 			            <div class="col-md-6 pull-right">
 			                    <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website:</span></label><br>
 			                          <div class="col-sm-10">
@@ -751,17 +561,19 @@
 				    	</div>
 				    </div>
 				    <div class="row">
-				   		<div class="col-md-6 pull-left">  
+				   		
+				    	
+				    	<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
 		                            <div class="col-sm-10">
-		                                <input class="form-control" type="email" id="contact_email_{{$index}}" name="contact_email" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
+		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
 		                            </div>
 		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">	    		
 							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
 		                            <div class="col-sm-10">
-		                                <input class="form-control" type="tel" id="contact_telephoneNumber_{{$index}}" name="contact_telephoneNumber" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+		                                <input class="form-control required_group"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 		                            </div>
 		                	</div>	    		    		
 				    	</div>
@@ -775,7 +587,7 @@
 		               	 	</div>	    		
 				    	</div>	    	
 			    	</div>			
-			    	<div ng-show="{{contacts.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteContact($index)">Remove Contact # {{$index + 1}}</button>       	 	           	 	
+			    	<div ng-show="{{contacts.contact.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteContact($index)">Remove Contact # {{$index + 1}}</button>       	 	           	 	
             	 			</div>			    	
 			    </div>
 			  </div> 	
@@ -784,7 +596,7 @@
         				<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>           			  			
         			</div>
         	 </div>		 
-   </div>        
+   </div>     
    <div id="ingredient">   		
    		  <h2>Product ingredients - Section 5</h2>
    			<p>Enter ingredients in accordance with the Guide for Completing Cosmetic Notification Forms. Use the International Nomenclature of Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible.
@@ -793,32 +605,31 @@
 			Ingredient button. Any condition that applies to the ingredient will appear in Note: field that follows.</p>
 			<p>Enter the lower (<abbr title="Lower Concentration Level">LL</abbr>) and upper (<abbr title="Upper Concentration Level">UL</abbr>) concentration limits of the ingredient OR select a range code from the drop-down list. If you select a range code, the upper and lower limits will be
 			automatically entered. Check May Contain if ingredient is variable.</p>
-   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients">		   			
+   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient" >		   			
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}} </h3></div>
 	   			<div class="panel-body">	   				 	   				 		
 			   		<div class="row">
 			   			<div class="col-md-6 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName" class="required"><span class="field-name">Name:</span></label><br>					
 				    			<div class="col-sm-10">
-				    				<textarea class="form-control" id="ingredient_ingredientName" name="ingredient_ingredientName" ng-model="ingredient.ingredientName" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
+				    				<textarea class="form-control" id="ingredient_ingredientName" name="ingredient_ingredientName" ng-model="ingredient.name" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
 				    		</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right"> 	
-				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient($index)">Search Ingredient
+				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.name,$index)">Search Ingredient
 		            	 		</button>
 		            	 	</div>
 		            	</div>
             	 	</div>
             	 	 <div class="row">
 				   		<div class="col-md-6 pull-left">  
-							 <div class="form-group"><label for="ingredient_range"><span class="field-name">Range Code:</span></label>
+							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range"><span class="field-name">Range Code:</span></label>
     							<div class="col-sm-10">
     							  <select class="form-control" id="ingredient_range" name="ingredient_range" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated"/>
     							  	<option value="">Select Range Code</option> 
-    							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>							  
-  									   									  						 			
+    							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
 								</div>
 					</div>
@@ -826,7 +637,7 @@
 				    	<div class="col-md-6 pull-right">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit" class="required"><span class="field-name">Lower Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="number" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" placeholder="Lower Limit%" required min="0" max="100" step=".01" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" placeholder="Lower Limit%" required min="0" max="100" step=".01" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
 				    			</div>
 		   					</div>				    		    		
 				    	</div>
@@ -835,12 +646,12 @@
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_upperlimit" class="required"><span class="field-name">Upper Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="number" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" placeholder="Upper Limit%" required min="0" max="100" step=".01" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" placeholder="Upper Limit%" required min="0" max="100" step=".01" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
 				    			</div>
 		   					</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">				    		
-								<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">May Contain:</span></label><br>
+								<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">May contain:</span></label><br>
 									<div class="col-sm-10">
 										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain" name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
 									</div>
@@ -850,23 +661,23 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left"> 				    	
-						    <div class="form-group"><label for="ingredient_constantResultText"><span class="field-name">Search Result Constant:</span></label><br>					
+						    <div class="form-group"><label for="ingredient_registryConditionIdentE"><span class="field-name">Search Result Constant:</span></label><br>					
 						    		<div class="col-sm-10"> 
-						    			<input class="form-control" type="text" id="ingredient_constantResultText" name="ingredient_constantResultText" ng-model="ingredient.constantResultText" readonly="readonly"/>
+						    			 <input class="form-control" type="text" id="ingredient_registryConditionIdentE" name="ingredient_registryConditionIdentE" ng-model="ingredient.registryConditionIdentE" readonly="readonly"/>
 						    		</div> 
 					    	</div>
 					    </div>
 					    <div class="col-md-6 pull-right"> 				    	
-						    <div class="form-group"><label for="ingredient_note"><span class="field-name">Note:</span></label><br>					
+						    <div class="form-group"><label for="ingredient_conditionTextE"><span class="field-name">Note:</span></label><br>					
 						    	<div class="col-sm-10">    						
-						    		<textarea class="form-control" id="ingredient_note" name="ingredient_note" ng-model="ingredient.note" readonly="readonly"/>
-						    		</textarea>
+						    		 <textarea class="form-control" id="ingredient_conditionTextE" name="ingredient_conditionTextE" ng-model="ingredient.conditionTextE" readonly="readonly"/></textarea>
+						    	
 						    	</div>
 					    	</div>
 					    </div>				    					    
 				    </div>				    
 					<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
-		    		<div ng-show="{{ingredients.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteIngredient($index)">Remove Ingredient # {{$index + 1}}
+		    		<div ng-show="{{ingredients.ingredient.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteIngredient($index)">Remove Ingredient # {{$index + 1}}
             	 	</button></div>
 			   	</div>			   	
 			 </div>
@@ -875,8 +686,8 @@
         			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Add an Ingredient</button>           			  			
         		</div>
        		</div>
-   </div>  
-   <div id="document">        
+   </div>    
+   <div id="document">
             <h2>Documents and Pictures - Section 8</h2>
             <p><small>Add any additional information in your control regarding the incident.</small></p>
             <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
@@ -889,7 +700,7 @@
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                           	<span class="field-name">{{numFileUploadMsg}} {{documents.length-1}}</span><br>
+                           	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
                             <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
                             <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
@@ -897,15 +708,15 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">Filename:</span></label><br>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
                                    <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">Document Type:</span></label><br>
+                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
                                 	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Select Document Type</option>
@@ -913,22 +724,23 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">Title:</span></label><br>
+                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">{{title}}</span></label><br>
                                 <div class="col-sm-10">
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255"></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index)">Remove Document {{$index}}</button></div>
-                        </div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Remove Document {{$index +1}}</button></div>
+                        </div>                        
                     </div>
-                    <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+               
                 </div>
             </div>        
-    </div>    
+    </div>  
    	<div id="admin">  	 	
    			<h2>Submitting the cosmetic notification form - Section 7</h2>
-   		 
-   			 		<input type="hidden" id="admin_submitOption" ng-model="admin.submitOption" value="0">   	  		   
+   		                      <input type="text" style="display: none;" id="admin_submitOption" name="admin.submitOption" ng-model="admin.submitOption" ng-init="admin.submitOption='0'" value="0">
+  		   
 		  		    <p>	To submit online follow these steps:<br><br>
 						Before you begin, ensure your internet connection is active.<br>
 						<ol>
@@ -954,8 +766,7 @@
 						It is recommended to keep a copy for your own records.<br>
 						Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
 					</p>		
-
-		  		      	</div>
+      	</div>
 		  		      	<div class="row">
                             <div class="pull-right">
                                 <div class="form-group">
@@ -981,21 +792,19 @@
                                 </div>
                             </div>
                         </div> 
-                        <input type="hidden" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" value="CPS-SPC-0007.08">
-                        <input type="hidden" id="form_formLang" name="form_formLang" ng-model="form.formLang" value="en">
-                        <input type="hidden" id="form_formKey" name="form_formKey" ng-model="form.formKey" value="HCFORM">
-                        <input type="hidden" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" value="DEV">
-                        <input type="hidden" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" value="1">
-                        <input type="hidden" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" value="51609">
-                        <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="1">  		      	
-	
-	 </div>	  	
-  	
+                        
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0007.08'" value="CPS-SPC-0007.08">
+                        <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">
+                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" ng-init="form.formKey='HCFORM'" value="HCFORM">
+                        <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
+                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
+                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51609" value="51609">
+                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
 	 <div id="submit">			
 			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
 	 </div> 
 	 <div id="exporttest">
-            <button class="btn btn-primary mrgn-tp-md pull-right" ng-click="exportFormModel()" type="button">
+            <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
       </div>		
@@ -1113,9 +922,31 @@
   </div>
 </footer>
 <!--[if gte IE 9 | !IE ]><!--> 
--<!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>--> 
+<!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>--> 
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> 
 <script src="./js/wet-boew.min.js"></script> 
+
+<script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+    $.validator.addMethod('required_group', function(value, element) {
+        var $module = $(element).parents();
+        return $module.find('.required_group:filled').length;
+    }, 'Please fill out either telephone or email or both.');
+
+    $.validator.addClassRules('required_group', {
+        'required_group': true
+    });
+});
+
+$('#ingredient_upperlimit').on('keydown', function (e) {
+    // $('.log').html(e.type + ' : ' + e.which);
+ 	alert("gotcha");
+ });
+ $( "#ingredient_upperlimit" ).keyup(function() {
+ 	alert( "Handler for .keyup() called." );
+ 	});
+
+</script>
 <!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]--> 
 <!--[if lt IE 9]>

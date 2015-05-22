@@ -993,7 +993,7 @@
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                           	<span class="field-name">{{numFileUploadMsg}} {{documents.length-1}}</span><br>
+                           	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} Mo {{maximumFileSizeMsg}}</span><br>
                             <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
                             <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
@@ -1001,34 +1001,34 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">Nom de ficher :</span></label><br>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
-                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
+                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} Mo)</span>  </div>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">Type de document :</span></label><br>
+                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
                                 	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
+                                        <option ng-repeat="obj in lstDocumentTypesCosmeF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">Titre :</span></label><br>
+                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">{{title}}</span></label><br>
                                 <div class="col-sm-10">
-                                    <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Titre" rows="1" cols="20" maxlength="255"></textarea>
+                                    <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255"></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index)">Enlever document {{$index}}</button></div>
-                        </div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Enlever document {{$index +1}}</button></div>
+                        </div>                        
                     </div>
-                    <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
                 </div>
-            </div>       
-    </div>
+            </div>        
+    </div>  
 
     <div id="admin">
             <h2>Renseignements administratifs - Section 9</h2>
