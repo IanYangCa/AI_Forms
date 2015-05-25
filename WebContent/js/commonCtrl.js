@@ -178,88 +178,110 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,documents,commonCtrlMethods,scope) {	
 				if (files && files.length) 
 				{ 		      	    
+					//store list of rejcted files
 					filesRejected.splice(1);
+					//store list of error messages for rejected files
 					fileCheckingError.splice(1);
+					//store success message
 					fileSuccessMessage={'successMessage':''};
 				    $(files).each(function () {	     			
-					    var reader = new FileReader();
-						var filename=this.name;
-						var size = this.size;
-						var type=this.type;
-						var isMatch=false;		
-						var errorMessage="";	    
-						fileCheckingError.splice(1);
+							var reader = new FileReader();
+							var filename=this.name;
+							var size = this.size;
+							var type=this.type;
+							var isMatch=false;		
+							var errorMessage="";
+						var	isFileRejected=false;
+							fileCheckingError.splice(1);
+							//Check for duplicate files
+							isMatch =commonCtrlMethods.checkDuplicateFiles(filename,documents);
+							errorMessage=duplicationMsg;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							};
+							//Check for mimetype 
+							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
+							errorMessage=mimeTypeNotAcceptMsg;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
+							//Check for single file size and total file size of alll uploaded files
+							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize);
+							if(isSizeMaxExceed==1)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
+							else if(isSizeMaxExceed==2)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
 						
-						//Check for duplicate files
-						isMatch =commonCtrlMethods.checkDuplicateFiles(filename,documents);
-						errorMessage=duplicationMsg;
-						if(isMatch)
-						{
-							//stores a list of file error messages
-							fileCheckingError.push({'errorMessage':errorMessage});
-						};
-						//Check for mimetype 
-						isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
-						errorMessage=mimeTypeNotAcceptMsg;
-						if(isMatch)
-						{
-							//stores a list of file error messages
-							fileCheckingError.push({'errorMessage':errorMessage});
-						};
-						//Check for single file size and total file size of alll uploaded files
-						var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize,fileCheckingError);
-						if(isSizeMaxExceed==1)
-						{
-							//stores a list of file error messages
-							fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
-						}
-						else if(isSizeMaxExceed==2)
-						{
-							//stores a list of file error messages
-							fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
-						};					      		
+						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
 						//Process file and store as dataURL into documents array
-						if(fileCheckingError.length==1)
+						if(!isFileRejected)
 						{	
 							//Use fileReader to load the file and store into documents array
-							//$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
 							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope);
 							//Use fileReader to read as a dataURL
 							reader.readAsDataURL(this); 
-							//scope.$apply();
-							
-						}
-						else
-						{	
-							//Stores a list of rejected files
-							filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
 						}
 					});
+					
 				} 
 			},
 			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope)
 			{    	
+			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
 			        reader.onload = function(e)
 			        {
 			        	//Check for duplicate files based on data url.  This will compare file content
 			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
 			        	var errorMessage =duplicationMsg; 
-			        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
-			        	if(fileCheckingError.length==1)				        		
+			        	if(isMatch)
+						{
+							fileCheckingError.push({'errorMessage':errorMessage});
+							filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+						}  
+
+						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+						if(!isFileRejected)
 				      	{	
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-				        	//var document={'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size };
 							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size })});
-
 				      	}
 			        	else
 			        	{	
 			        		//Stores a list of rejected files
-			        		scope.$apply(function () {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});});			        		
+			        		scope.$apply(function () {filesRejected;});			        		
 						}
 				    }    	
+			},
+			//Store list of rejected filenames
+			storeRejectedFilenames: function (filesRejected,filename,size)
+			{
+				var isFileRejectedBool=false;
+			//angular array for rejected files
+						angular.forEach(filesRejected, function(value, key) 
+						{						   	
+							if(value.filename==filename+ ' (' +size/1000+ 'KB)')
+							{
+								return isFileRejectedBool=true;
+							}
+						 });	
+						return isFileRejectedBool;
+						//end 
 			},
 			//Delete document from document array
 			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
@@ -501,14 +523,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
 					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
-					//var indexNew = this.map['index'];
-					//var language = this.map['language'];
-					//$scope.setIngredientsFromCosmeticValidation(indexNew,data,language);
 				}).error(function (data, status, headers, config, scope) {
 					alert("Form submission failed! " + status);
-					//var indexNew = this.map['index'];
-					//var language = this.map['language'];
-					//$scope.setIngredientsFromCosmeticValidation(indexNew,data,language);
 				});
 			}
 		}

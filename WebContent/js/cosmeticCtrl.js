@@ -308,8 +308,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	
 	 //Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
-		 {'text':'body','value':'520059', 'isSelected':true},
-		 {'text':'eye','value':'520060', 'isSelected':true},
+		 {'text':'body','value':'520059', 'isSelected':false},
+		 {'text':'eye','value':'520060', 'isSelected':false},
 		 {'text':'face','value':'520061', 'isSelected':false},
 		 {'text':'genital','value':'520065', 'isSelected':false},
 		 {'text':'hair','value':'520066', 'isSelected':false},
@@ -318,7 +318,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		 {'text':'oral cavity','value':'520063', 'isSelected':false}];
     //Note the values in this array are stored in a alphabetical order based on french values
     $scope.areaProductsF=[
-		{'text':'Cavité buccale','value':'520063', 'isSelected':true},
+		{'text':'Cavité buccale','value':'520063', 'isSelected':false},
 		{'text':'Cheveux','value':'520066', 'isSelected':false},
 		{'text':'Corps','value':'520059', 'isSelected':false},
 		{'text':'Lèvres','value':'520064', 'isSelected':false},
@@ -328,21 +328,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		{'text':'Yeux','value':'520060', 'isSelected':false}];
      
 	 //Note the values in this array are stored in a alphabetical order based on english values
-		 $scope.formProducts=[
-		 {'text':'aerosol','value':'519058', 'isSelected':true},
-		 {'text':'foam','value':'519059','isSelected':true},
+ $scope.formProducts=[
+		 {'text':'aerosol','value':'519058', 'isSelected':false},
+		 {'text':'cake','value':'519070', 'isSelected':false},
+		 {'text':'cream','value':'519063', 'isSelected':false},
+		 {'text':'foam','value':'519059','isSelected':false},
+		 {'text':'gel','value':'519064', 'isSelected':false},
+		 {'text':'granule','value':'519067', 'isSelected':false},
+		 {'text':'kit','value':'519071', 'isSelected':false},
+		 {'text':'lotion','value':'519065', 'isSelected':false},
 		 {'text':'nonOil','value':'519061', 'isSelected':false},
 		 {'text':'oil','value':'519060', 'isSelected':false},
-		 {'text':'suspension','value':'519062', 'isSelected':false},
-		 {'text':'cream','value':'519063', 'isSelected':false},
-		 {'text':'gel','value':'519064', 'isSelected':false},
-		 {'text':'lotion','value':'519065', 'isSelected':false},
 		 {'text':'ointment','value':'519066', 'isSelected':false},
-		 {'text':'cake','value':'519070', 'isSelected':false},
-		 {'text':'granule','value':'519067', 'isSelected':false},
 		 {'text':'pwdrLoose','value':'519068', 'isSelected':false},
 		 {'text':'pwdrPress','value':'519069', 'isSelected':false},
-		 {'text':'kit','value':'519071', 'isSelected':false}];
+		 {'text':'suspension','value':'519062', 'isSelected':false}];
+			
 		 //Note the values in this array are stored in a alphabetical order based on french values
 		 $scope.formProductsF=[
 		 {'text':'Aérosol','value':'519058', 'isSelected':false},
@@ -362,14 +363,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
-		 {'text':'adhesive','value':'518073', 'isSelected':true},
-		 {'text':'adhsvRemov','value':'518074', 'isSelected':true},
-		 {'text':'deodorant','value':'518075', 'isSelected':false},
+		 {'text':'adhesive','value':'518073', 'isSelected':false},
+		 {'text':'adhsvRemov','value':'518074', 'isSelected':false},
 		 {'text':'bath','value':'518077', 'isSelected':false},	  
 		 {'text':'bleach','value':'518077', 'isSelected':false},
 		 {'text':'brthFresh','value':'518078', 'isSelected':false},
 		 {'text':'cleanser','value':'518079', 'isSelected':false},
 		 {'text':'conditioner','value':'518083', 'isSelected':false},
+		 {'text':'deodorant','value':'518075', 'isSelected':false},
 		 {'text':'depilator','value':'518084', 'isSelected':false},
 		 {'text':'douche','value':'518085', 'isSelected':false},
 		 {'text':'epilator','value':'518086', 'isSelected':false},
@@ -411,7 +412,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	   {'text':'Exfoliant - chimique','value':'518087', 'isSelected':false},
 	   {'text':'Exfoliant - mécanique','value':'518088', 'isSelected':false},
 	   {'text':'Hydratant','value':'518095', 'isSelected':false},
-	   {'text':'Lubrifiant (sans spermicide, ne pas <br> utiliser avec un préservatif)','value':'518090', 'isSelected':false},
+	   {'text':'Lubrifiant (sans spermicide, ne pas utiliser avec un préservatif)','value':'518090', 'isSelected':false},
 	   {'text':'Maquillage (permanent) / encre de tatouage','value':'518092', 'isSelected':false},
 	   {'text':'Maquillage (temporaire)','value':'518091', 'isSelected':false},
 	   {'text':'Nettoyant','value':'518079', 'isSelected':false},

@@ -231,38 +231,72 @@
 		   			</div>
 		   		</div>
 		   	</div>		
-       	<div id="areafuncform">   
+ 	<div id="areafuncform">   
 	    	<br>
 	    	<p>Les 3 sous-sections du produit, soit Zone d'application, Fonction et Forme, contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée, pour chaque sous-section. Si plus d'un
 				choix est approprié pour une sous-section, veuillez choisir tous ceux qui s'appliquent.</p> 		
     	 <div class="row">
-    		<div class="col-lg-4 col-md-6">
-   		   	
+			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>Zone d'application :</legend>		
 			
-				<div ng-repeat ="areaProduct in areaProductsF" >
-				<input type="checkbox" name="product_area_catProductCategoryId_{{index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{index}}"/>
-					<label for="areaProduct.id">&#160;&#160;{{areaProduct.text}}</label>
+				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2">					
+					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
+					<label for="product_area_catProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
 				</div>
-				
 				</fieldset>
-			</div>
-			<div class="col-lg-4 col-md-6">
-				<fieldset>
-					<legend>Forme du produit :</legend>
-					<div ng-repeat ="formProduct in formProductsF" >
-						<input type="checkbox" name="product_prdctForm_catProductCategoryId_{{index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{index}}" />
-						<label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
-					</div>
-				</fieldset>	
-			</div>
-		    <div class="col-lg-4 col-md-6"> 			 					
+			</div>	
+			 <div class="col-lg-4 col-md-6">
+    			<fieldset>
+					<legend>Zone d'application :</legend>		
+			
+				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2">					
+					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
+					<label for="product_area_catProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+				</div>
+				</fieldset>
+			</div>	
+         </div>
+          <div class="row">  
+                <div class="col-lg-4 col-md-6">
+                    <fieldset>
+                        <legend>Forme du produit :</legend>
+                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index<formProducts.length/2">
+                      
+                            <input type="checkbox" name="product_prdctForm_catProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{$index}}" />
+                            <label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                        </div>
+                    </fieldset>	
+                </div>
+                 <div class="col-lg-4 col-md-6">
+                    <fieldset>
+                        <legend>Forme du produit :</legend>
+                       
+                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2">
+                       
+                            <input type="checkbox" name="product_prdctForm_catProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{$index}}" />
+                            <label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                        </div>
+                    </fieldset>	
+                </div>
+           </div>
+           <div class="row">  
+          
+                <div class="col-lg-4 col-md-6"> 			 					
+                    <fieldset>
+                        <legend>Fonction du produit:</legend>   	
+                        <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2">
+                            <input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
+                            <label for="product_prdctFunction_catProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-lg-4 col-md-6"> 			 					
 				<fieldset>
 					<legend>Fonction du produit:</legend>   	
-					<div ng-repeat ="functionProduct in functionProductsF" >
-						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{index}}" />
-						<label for="functionProduct.id">&#160;&#160;{{functionProduct.text}}</label>
+					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2">
+						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
+						<label for="product_prdctFunction_catProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
 					</div>
 				</fieldset>
 			</div>
@@ -644,7 +678,7 @@
 				    	<div class="col-md-6 pull-right">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit" class="required"><span class="field-name">Niveau de concentration inférieure % :</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" placeholder="Niveau de concentration inférieure" required min="0" max="100" step=".01" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" placeholder="Niveau de concentration inférieure" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
 				    			</div>
 		   					</div>				    		    		
 				    	</div>
@@ -653,7 +687,7 @@
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_upperlimit" class="required"><span class="field-name">Niveau de concentration supérieure % :</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" placeholder="Niveau de concentration supérieure" required min="0" max="100" step=".01" title="Niveau de concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" placeholder="Niveau de concentration supérieure" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Niveau de concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
 				    			</div>
 		   					</div>
 				    	</div>

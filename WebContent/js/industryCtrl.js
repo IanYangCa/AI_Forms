@@ -383,7 +383,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     ];
       
     $scope.lstBodyPart= [
-       {"id": "51581", "name": "25-50% of body"},                
+       {"id": "51581", "name": "25-50% of body"},
        {"id": "51582", "name": "All parts of the body"},
        {"id": "51583", "name": "Ankle"},
        {"id": "51584", "name": "Arm"},
@@ -392,44 +392,44 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        {"id": "51587", "name": "Eyeball"},
        {"id": "51588", "name": "Face (including eyelid, eye area and nose)"},
        {"id": "51589", "name": "Finger"},
-       {"id": "51590", "name": "Foot"},                
+       {"id": "51590", "name": "Foot"},
        {"id": "51591", "name": "Hand"},
        {"id": "51592", "name": "Internal (use with aspiration and ingestion)"},
        {"id": "51593", "name": "Knee"},
        {"id": "51594", "name": "Leg"},
        {"id": "51595", "name": "Mouth"},
        {"id": "51596", "name": "Neck"},
-       {"id": "51597", "name": "Not Recorded"},
        {"id": "51598", "name": "Pubic Region"},
-       {"id": "51599", "name": "Shoulder (including clavicle, collarbone)"},                
+       {"id": "51599", "name": "Shoulder (including clavicle, collarbone)"},
        {"id": "51600", "name": "Toe"},
        {"id": "51601", "name": "Trunk"},
-       {"id": "51602", "name": "Wrist"}    
+       {"id": "51602", "name": "Wrist"},
+       {"id": "51597", "name": "Not Recorded"}
     ];
 
     $scope.lstBodyPartF= [
-       {"id": "51581", "name": "25-50% Du corps"},                
+       {"id": "51581", "name": "25-50% Du corps"},
        {"id": "51582", "name": "Toutes les parties du corps"},
        {"id": "51584", "name": "Bras"},
-       {"id": "51595", "name": "Bouche"},      
+       {"id": "51595", "name": "Bouche"},
        {"id": "51583", "name": "Cheville"},
        {"id": "51596", "name": "Cou"},
        {"id": "51586", "name": "Coude"},
        {"id": "51589", "name": "Doigt"},
-       {"id": "51599", "name": "Épaule (y compris la clavicule)"}, 
+       {"id": "51599", "name": "Épaule (y compris la clavicule)"},
        {"id": "51593", "name": "Genou"},
        {"id": "51587", "name": "Globe oculaire"},
        {"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)"},
        {"id": "51594", "name": "Jambe"},
        {"id": "51591", "name": "Main"},
        {"id": "51585", "name": "Oreille"},
-       {"id": "51600", "name": "Orteil"},       
+       {"id": "51600", "name": "Orteil"},
        {"id": "51590", "name": "Pied"},
-       {"id": "51602", "name": "Poignet"}, 
+       {"id": "51602", "name": "Poignet"},
        {"id": "51598", "name": "Région pubienne"},
        {"id": "51601", "name": "Tronc"},
        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
-       {"id": "51597", "name": "Pas enregistré"} 
+       {"id": "51597", "name": "Pas enregistré"}
     ];
     
     $scope.lstDocumentTypes= [
