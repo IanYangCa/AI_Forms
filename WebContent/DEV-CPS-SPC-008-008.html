@@ -248,7 +248,7 @@
 			</div>	
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
-					<legend>Zone d'application :</legend>		
+					<legend>&nbsp;</legend>		
 			
 				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2">					
 					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
@@ -270,7 +270,7 @@
                 </div>
                  <div class="col-lg-4 col-md-6">
                     <fieldset>
-                        <legend>Forme du produit :</legend>
+                        <legend>&nbsp;</legend>
                        
                         <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2">
                        
@@ -293,7 +293,7 @@
                 </div>
                 <div class="col-lg-4 col-md-6"> 			 					
 				<fieldset>
-					<legend>Fonction du produit:</legend>   	
+					<legend>&nbsp;</legend>   	
 					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2">
 						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
 						<label for="product_prdctFunction_catProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
