@@ -292,7 +292,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			        var totalFileSizeTemp =totalFileSize.size;
 			        var totalFileSizeNew= totalFileSizeTemp - selectedFileSize;
 			        totalFileSize.size =totalFileSizeNew;
-			      	if(totalFileSize.size>100000000)
+			      	if(totalFileSize.size>70000000)
 				    {
 				      	fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
 				      	 totalFileSize.size =totalFileSizeTemp;
@@ -550,7 +550,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 	return{	
 		numFileUploadMsg_en :'Number of uploaded files: ',
 		totalFileSizeUploadMsg_en:'Total file size of uploaded files: ',
-		maximumFileSizeMsg_en:'(Maximum file size: 100MB)',
+		maximumFileSizeMsg_en:'(Maximum file size: 70MB)',
 		rejectedFilesMsg_en:'Rejected Files: ',
 		fileNameMsg_en:'Filename',
 		documentType_en:'Document Type:',

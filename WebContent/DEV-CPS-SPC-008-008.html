@@ -287,7 +287,7 @@
                         <legend>Fonction du produit:</legend>   	
                         <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2">
                             <input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
-                            <label for="product_prdctFunction_catProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
+                            <label for="product_prdctFunction_catProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
                         </div>
                     </fieldset>
                 </div>
@@ -296,7 +296,7 @@
 					<legend>Fonction du produit:</legend>   	
 					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2">
 						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
-						<label for="product_prdctFunction_catProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
+						<label for="product_prdctFunction_catProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
 					</div>
 				</fieldset>
 			</div>
