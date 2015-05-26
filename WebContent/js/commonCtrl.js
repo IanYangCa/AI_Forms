@@ -474,8 +474,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				 contact.region="";
 				 contact.hiddenProvinceRegion="";
 			},
+
 			//Data Export Functions
-			exportAngularModel: function(sections, exclusions, nameSpace, scope, http) {
+			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
+				//var xmlDoc = commonCtrlMethods.exportAngularModel(sections, exclusions, nameSpace, scope);
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -503,6 +505,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
 
@@ -548,6 +551,92 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}).error(function (data, status, headers, config, scope) {
 					alert("Form submission failed! " + status);
 				});
+			},
+
+			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = scope[sections[i]];
+					}
+				}
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var targetSection = exclusions[i].section;
+						var targetField = exclusions[i].field;
+						if(!!targetSection) {
+							var section = formData[targetSection];
+							if(!!section) {
+								if (!!section[targetField]) {
+									delete section[targetField];
+								}
+							}
+						}
+					}
+				}
+
+				var x2js = new X2JS();
+				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				scope.exportLink = "data:application/octet-stream;base64," + btoa(xmlDoc);
+			},
+
+			formDataImport: function(scope) {
+				var fileControl = document.getElementById("loadfile");
+				var file = fileControl.files[0];
+				if(!!file) {
+					var reader = new FileReader();
+					reader.onload = function() {
+						var content = reader.result;
+						var x2js = new X2JS();
+						var jsonDoc = x2js.xml_str2json(content);
+						for(var name in jsonDoc.package) {
+							alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
+							scope[name] = jsonDoc.package[name];
+						}
+					}
+					reader.onerror = function() {
+						alert("Unable to read data file");
+					}
+					reader.readAsText(file);
+				} else {
+					alert("No data file selected!");
+				}
+				alert("Attempt to import!");
+			},
+
+			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = scope[sections[i]];
+					}
+				}
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var targetSection = exclusions[i].section;
+						var targetField = exclusions[i].field;
+						if(!!targetSection) {
+							var section = formData[targetSection];
+							if(!!section) {
+								if (!!section[targetField]) {
+									delete section[targetField];
+								}
+							}
+						}
+					}
+				}
+
+				var x2js = new X2JS();
+				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				return xmlDoc;
 			}
 		}
 });

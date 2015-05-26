@@ -593,54 +593,60 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.exportSections = [
+            'form',
+            'report',
+            'submission',
+            'submitter',
+            'incident',
+            'affectedPersons',
+            'product',
+            'productLabel',
+            'whereGotPrdct',
+            'measure',
+            'documents',
+            'admin'
+        ];
+
+    $scope.exportExclusions = [
+        {'section': 'affectedPersons',  'field': '$$hashKey'},
+        {'section': 'submitter', 'field': 'lstCountry'},
+        {'section': 'submitter', 'field': 'otherCountry'},
+        {'section': 'submitter', 'field': 'lstProvince'},
+        {'section': 'submitter', 'field': 'lstState'},
+        {'section': 'submitter', 'field': 'region'},
+        {'section': 'productLabel', 'field': 'lstCountry'},
+        {'section': 'productLabel', 'field': 'otherCountry'},
+        {'section': 'productLabel', 'field': 'lstProvince'},
+        {'section': 'productLabel', 'field': 'lstState'},
+        {'section': 'productLabel', 'field': 'region'},
+        {'section': 'whereGotPrdct', 'field': 'lstCountry'},
+        {'section': 'whereGotPrdct', 'field': 'otherCountry'},
+        {'section': 'whereGotPrdct', 'field': 'lstProvince'},
+        {'section': 'whereGotPrdct', 'field': 'lstState'},
+        {'section': 'whereGotPrdct', 'field': 'region'}
+    ];
+
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
+
+    $scope.formDataChange = function() {
+        commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+            $scope.exportExclusions,
+            $scope.nameSpace, $scope)
+    };
+
+    $scope.importFormData = function() {
+        commonCtrlMethods.formDataImport($scope);
+    };
+
     $scope.exportModel = function () {
-    	var language = $( "html" ).attr("lang");
-    	var nameSpace= "";
-   	 	var reportPurposeObject;
-   	 	
-   	 	if (language == "en") {
-		 	nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
-		 	reportPurposeObject = $scope.reportPurposes;	 
-	 	} else {
-	 		nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
-	 		reportPurposeObject = $scope.reportPurposesF;
-	 	}
- 	
-   	 	// Empty previous values from array in order to store the new values.
-	 	$scope.report.reportPurpose.catPurposeId = [];
-	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);    	
-    	
-	    var xmlDoc = commonCtrlMethods.exportAngularModel([
-                'form',
-                'report',
-                'submission',
-                'submitter',
-                'incident',
-                'product',
-                'productLabel',
-                'whereGotPrdct',
-                'measure',
-                'documents',
-                'admin'
-            ],[
-                {'section': 'submitter', 'field': 'lstCountry'},
-                {'section': 'submitter', 'field': 'otherCountry'},
-                {'section': 'submitter', 'field': 'lstProvince'},
-                {'section': 'submitter', 'field': 'lstState'},
-                {'section': 'submitter', 'field': 'region'},
-                {'section': 'productLabel', 'field': 'lstCountry'},
-                {'section': 'productLabel', 'field': 'otherCountry'},
-                {'section': 'productLabel', 'field': 'lstProvince'},
-                {'section': 'productLabel', 'field': 'lstState'},
-                {'section': 'productLabel', 'field': 'region'},
-                {'section': 'whereGotPrdct', 'field': 'lstCountry'},
-                {'section': 'whereGotPrdct', 'field': 'otherCountry'},
-                {'section': 'whereGotPrdct', 'field': 'lstProvince'},
-                {'section': 'whereGotPrdct', 'field': 'lstState'},
-                {'section': 'whereGotPrdct', 'field': 'region'}
-            ],nameSpace, $scope, $http);
-            //alert(xmlDoc);
-            //console.log(xmlDoc);
+
+            var xmlDoc = commonCtrlMethods.submitFormData(
+                $scope.exportSections,
+                $scope.exportExclusions,
+                $scope.nameSpace, $scope, $http);
+            alert(xmlDoc);
+
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     

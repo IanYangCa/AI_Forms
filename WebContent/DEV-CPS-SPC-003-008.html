@@ -1150,37 +1150,52 @@
     </div>
 
         <div id="submit">
-            <input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
+            <input type="submit" value="Proceed to Submit" class="pull-right">
         </div>
         <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
         </div>
+        <br><br><br>
 
+        <div>
+            <div id="saveData">
+                <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()" class="mrgn-tp-md pull-right">Save Form Data</a>
+            </div>
+        </div>
+        <br><br><br>
+        <div>
+            <div id="loadData">
+                <input type="file" id="loadfile" class="pull-right"/>
+                <button ng-click="importFormData()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
+                    Import Form Data
+                </button>
+            </div>
+        </div>
     </form>
+  </div>
 
-</div>
-<div></div>
-<br><br><br>
-<div class="row pagedetails">
-    <div class="col-sm-5 col-xs-12 datemod">
-      <dl id="wb-dtmd">
-        <dt>Date modified:&#32;</dt>
-        <dd>
-          <time property="dateModified">2014-02-19</time>
-        </dd>
-      </dl>
+    <div></div>
+    <br><br><br>
+    <div class="row pagedetails">
+        <div class="col-sm-5 col-xs-12 datemod">
+            <dl id="wb-dtmd">
+                <dt>Date modified:&#32;</dt>
+                <dd>
+                    <time property="dateModified">2014-02-19</time>
+                </dd>
+            </dl>
+        </div>
+        <div class="clear visible-xs"></div>
+        <div class="col-sm-4 col-xs-6">
+            <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
+        </div>
+        <div class="col-sm-3 col-xs-6 text-right">
+            <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
+        </div>
+        <div class="clear visible-xs"></div>
     </div>
-    <div class="clear visible-xs"></div>
-    <div class="col-sm-4 col-xs-6">
-        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
-    </div>
-    <div class="col-sm-3 col-xs-6 text-right">
-        <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
-    </div>
-    <div class="clear visible-xs"></div>
-</div>
 
 </main>
 
