@@ -1,3 +1,13 @@
 input[type="file"]  {
     color: white!important;
 }
+
+fieldset.checkboxFieldset legend {
+    font-weight: bold;
+    font-size: 98%;
+}
+
+fieldset.checkboxFieldset div label {
+    font-weight: normal;
+/*     font-size: 85%; */
+}

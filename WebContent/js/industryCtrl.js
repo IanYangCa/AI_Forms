@@ -93,108 +93,28 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
-	// when the report type is "Update".
-	// Reset it when the report type is "New".
-    $scope.populateCaseNumber = function (value) {
-    	if ((value != null) && (value == 52387)) {
-    		// Report type: "Update".
-    		$scope.report.caseNo = $scope.form.caseNo;
-    	} else {
-    		// Report type: "New".
-    		$scope.report.caseNo = "";
-    	}
-	};
-	
-	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-		//the messages are properly set based on language.  
-		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
-		// Start: handle adding/removing documents  
-		$scope.fileCheckingError=[{'errorMessage':''}];
-		$scope.fileSuccessMessage={'successMessage':''};
-		$scope.totalFileSize={'size':0};
-		$scope.filesRejected=[{'filename':''}];
-		$scope.documents={};
-		$scope.documents.document=[];
-		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
-		// End: handle adding/removing documents.
-    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-
-    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
-	$scope.incident = {};	
-    $scope.incident.affectedPersons = [{order: 0}];
-    $scope.incident.totalAffectedPersons = {size: 1};
-    
-    $scope.addAffectedPerson = function () {
-    	var currentIndex = $scope.incident.affectedPersons.length;
-    	$scope.incident.affectedPersons.push({order:currentIndex});
-        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
-    };
-    
-    $scope.deleteAffectedPerson = function (index) {
-        $scope.incident.affectedPersons.splice(index, 1);
-        
-        var index, currentSize = $scope.incident.affectedPersons.length;
-        for (index = 0; index < currentSize; index++) {
-        	$scope.incident.affectedPersons[index].order = index;
-        }
-        
-        $scope.incident.totalAffectedPersons.size = currentSize;
-    };
-    
-    $scope.resetAgeInMonthsAndYears = function (index) {
-    	$scope.incident.affectedPersons[index].ageYrs = '';
-    	$scope.incident.affectedPersons[index].ageMths = '';
-    }
-    
-    $scope.populateAgeInMonths = function (value, index) {
-		$scope.incident.affectedPersons[index].ageMths = value * 12;
-	};
-    
-    // Comment out. Seems useless now.
-    //$scope.personCount = $scope.incident.affectedPersons.length;
-    
-    $scope.$on('ngRepeatFinished', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    });
-    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
-    
-    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
-    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-    };
-    
-    $scope.populateObjectProperty= function (valueFrom, valueTo) {
-    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-    };
-    
-    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
-    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-    };
-    
-    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
-    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-    };
-	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    
-    //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+	//----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
         {"id": "52387", "name": "Update"}
     ];
     
-    // Set the default value to the report type.
-	$scope.report = {};
-	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
-                          
     $scope.lstReportTypesF = [
         {"id": "52386", "name": "Nouveau"},
         {"id": "52387", "name": "Mise à jour"}
     ];
+    
+    // Note the values in this array are stored in a alphabetical order based on english values
+    $scope.reportPurposes = [
+	    {"text":"14(2) - Information regarding incident (Section 7 not required)", 		"value":"518073", "isSelected":false},
+        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)", 			"value":"518074", "isSelected":false},
+        {"text":"Notification - evaluated as not an incident", 							"value":"518075", "isSelected":false}];
+	
+    // Note the values in this array are stored in a alphabetical order based on french values
+	$scope.reportPurposesF = [
+	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", 	"value":"518073", "isSelected":false},
+	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 		"value":"518074", "isSelected":false},
+	    {"text":"Déclaration - non-considéré comme un incident", 									"value":"518075", "isSelected":false}];
    
     $scope.lstProductTypes = [
            {"id": "52180", "name": "Asbestos"},
@@ -559,28 +479,149 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        {"id": "1187", "name": "Autre"}
     ];
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+    
+    //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+    $scope.report = {};
+    
+	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+    $scope.populateCaseNumber = function (value) {
+    	if ((value != null) && (value == 52387)) {
+    		// Report type: "Update".
+    		$scope.report.caseNo = $scope.form.caseNo;
+    	} else {
+    		// Report type: "New".
+    		$scope.report.caseNo = "";
+    	}
+	};
+	
+	// Set the default value to the report type.
+	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
+	
+	// Need to do this to manually save the ids of the checkboxes to the model.
+	$scope.report.reportPurpose = {};
+	$scope.report.reportPurpose.catPurposeId = [];
+	
+	$scope.addCategoryForXml = function(object, objectCat) {	 	 
+		$scope.addCategory(object, objectCat);
+	}
+		
+	$scope.addCategory = function(object, objectCat) {
+		angular.forEach(object, function(value, key) {
+			if (value.isSelected) {	
+				objectCat.push(value.value);
+			}
+    	});	
+    }
+	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+	
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+		//the messages are properly set based on language.  
+		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		// Start: handle adding/removing documents  
+		$scope.fileCheckingError=[{'errorMessage':''}];
+		$scope.fileSuccessMessage={'successMessage':''};
+		$scope.totalFileSize={'size':0};
+		$scope.filesRejected=[{'filename':''}];
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		// End: handle adding/removing documents.
+    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};	
+    $scope.incident.affectedPersons = [{order: 0}];
+    $scope.incident.totalAffectedPersons = {size: 1};
+    
+    $scope.addAffectedPerson = function () {
+    	var currentIndex = $scope.incident.affectedPersons.length;
+    	$scope.incident.affectedPersons.push({order:currentIndex});
+        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
+    };
+    
+    $scope.deleteAffectedPerson = function (index) {
+        $scope.incident.affectedPersons.splice(index, 1);
+        
+        var index, currentSize = $scope.incident.affectedPersons.length;
+        for (index = 0; index < currentSize; index++) {
+        	$scope.incident.affectedPersons[index].order = index;
+        }
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
+    };
+    
+    $scope.resetAgeInMonthsAndYears = function (index) {
+    	$scope.incident.affectedPersons[index].ageYrs = '';
+    	$scope.incident.affectedPersons[index].ageMths = '';
+    }
+    
+    $scope.populateAgeInMonths = function (value, index) {
+		$scope.incident.affectedPersons[index].ageMths = value * 12;
+	};
+    
+    // Comment out. Seems useless now.
+    //$scope.personCount = $scope.incident.affectedPersons.length;
+    
+    $scope.$on('ngRepeatFinished', function() {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    });
+    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };
+    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };
+	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+    
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportModel = function () {
-
-        var nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
-
-            var xmlDoc = commonCtrlMethods.exportAngularModel([
+    	var language = $( "html" ).attr("lang");
+    	var nameSpace= "";
+   	 	var reportPurposeObject;
+   	 	
+   	 	if (language == "en") {
+		 	nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
+		 	reportPurposeObject = $scope.reportPurposes;	 
+	 	} else {
+	 		nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
+	 		reportPurposeObject = $scope.reportPurposesF;
+	 	}
+ 	
+   	 	// Empty previous values from array in order to store the new values.
+	 	$scope.report.reportPurpose.catPurposeId = [];
+	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);    	
+    	
+	    var xmlDoc = commonCtrlMethods.exportAngularModel([
                 'form',
                 'report',
                 'submission',
                 'submitter',
                 'incident',
-                'affectedPersons',
                 'product',
                 'productLabel',
                 'whereGotPrdct',
                 'measure',
-                 'documents',
-                'admin',
-               
+                'documents',
+                'admin'
             ],[
-                {'section': 'affectedPersons',  'field': '$$hashKey'},
                 {'section': 'submitter', 'field': 'lstCountry'},
                 {'section': 'submitter', 'field': 'otherCountry'},
                 {'section': 'submitter', 'field': 'lstProvince'},
@@ -596,13 +637,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 {'section': 'whereGotPrdct', 'field': 'lstProvince'},
                 {'section': 'whereGotPrdct', 'field': 'lstState'},
                 {'section': 'whereGotPrdct', 'field': 'region'}
-                ],nameSpace, $scope, $http);
-            alert(xmlDoc);
-
+            ],nameSpace, $scope, $http);
+            //alert(xmlDoc);
+            //console.log(xmlDoc);
     };
-
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-  }]);
+    
+}]);
 
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 

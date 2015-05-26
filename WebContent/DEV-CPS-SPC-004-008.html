@@ -177,17 +177,13 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label><span class="field-name">Objet du rapport :</span></label>
-                        <div class="checkbox col-sm-10" >
-                            <label for="report_purpose_incident"><input type="checkbox" name="purposeReport" value="518073" id="report_purpose_incident" ng-model="report.purpose.incident" />&#160;&#160;14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</label>
+                    <fieldset class="checkboxFieldset">
+                        <legend><span class="field-name">Purpose of Report:</span></legend>
+                        <div ng-repeat ="reportPurpose in reportPurposesF">                 
+                            <input type="checkbox" name="report_purpose" id="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"/>
+                            <label for="report_purpose{{$index}}">{{reportPurpose.text}}</label>
                         </div>
-                        <div class="checkbox col-sm-10">
-                            <label for="report_purpose_manufacturer"><input type="checkbox" name="purposeReport" value="518074" id="report_purpose_manufacturer" ng-model="report.purpose.manufacturer"/>&#160;&#160;14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)</label>
-                        </div>
-                        <div class="checkbox col-sm-10">
-                            <label for="report_purpose_notification"><input type="checkbox" name="purposeReport" value="518075" id="report_purpose_notification" ng-model="report.purpose.notification"/>&#160;&#160;Déclaration - non-considéré comme un incident</label>
-                        </div>
-                    </div>
+                   </fieldset>
                 </div>
             </div>
         
