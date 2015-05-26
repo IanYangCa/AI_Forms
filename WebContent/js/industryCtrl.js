@@ -535,34 +535,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
     //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
-	$scope.incident = {};	
-    $scope.incident.affectedPersons = [{order: 0}];
+	$scope.incident = {};
+	$scope.incident.affectedPersons = {};
+    $scope.incident.affectedPersons.affectedPerson = [{order: 0}];
     $scope.incident.totalAffectedPersons = {size: 1};
     
     $scope.addAffectedPerson = function () {
-    	var currentIndex = $scope.incident.affectedPersons.length;
-    	$scope.incident.affectedPersons.push({order:currentIndex});
+    	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
+    	$scope.incident.affectedPersons.affectedPerson.push({order:currentIndex});
         $scope.incident.totalAffectedPersons.size = currentIndex + 1;
     };
     
     $scope.deleteAffectedPerson = function (index) {
-        $scope.incident.affectedPersons.splice(index, 1);
+        $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
         
         var index, currentSize = $scope.incident.affectedPersons.length;
         for (index = 0; index < currentSize; index++) {
-        	$scope.incident.affectedPersons[index].order = index;
+        	$scope.incident.affectedPersons.affectedPerson.order = index;
         }
         
         $scope.incident.totalAffectedPersons.size = currentSize;
     };
     
     $scope.resetAgeInMonthsAndYears = function (index) {
-    	$scope.incident.affectedPersons[index].ageYrs = '';
-    	$scope.incident.affectedPersons[index].ageMths = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
     }
     
     $scope.populateAgeInMonths = function (value, index) {
-		$scope.incident.affectedPersons[index].ageMths = value * 12;
+		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
     
     // Comment out. Seems useless now.

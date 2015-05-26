@@ -387,7 +387,7 @@
             <p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
 
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons" on-finish-render="ngRepeatFinished">
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render="ngRepeatFinished">
                 <div class="panel-heading"><h3 class="panel-title">Affected Person {{$index + 1}} </h3></div>
                 <div class="panel-body">
                         <input type="hidden" id="affectedPerson_order_{{$index}}" ng-model="affectedPerson.order" value=""/>
@@ -483,7 +483,7 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{incident.affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Remove Person # {{$index + 1}}
+                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Remove Person # {{$index + 1}}
                     </button></div>
               </div>
             </div>
