@@ -1,18 +1,44 @@
 angular.module('commonCtrl', []);
+
+// This is a fix to the issue of WET4 datapicker: 
+// if you use the calendar to pick a date, the UI input will be populated, but 
+// the angular model will not be updated.
+angular.module('commonCtrl').directive('hcformDatepicker', function ($parse) {
+    return function (scope, element, attrs) {
+        var ngModel = $parse(attrs.ngModel);
+        
+        $(function() {
+	        element.bind(
+	        	"blur",
+		        function() {
+	        		var thisElementVal = element.val();
+	        		var currentElement = angular.element("#" + element.attr("id"));
+	                var currentScope = currentElement.scope();
+	                
+	                currentScope.$apply(function(){         
+	                    var newDate = new Date(thisElementVal);
+	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                    ngModel.assign(currentScope, convertedDate);
+	                });
+		        }
+		    );
+        });
+    }
+});
  
 angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function () {
 	
-	return{		 
+	return {		 
 		lstCountries : [
 	      {"id": "Canada", "name": "Canada"},                
 	      {"id": "United States", "name": "United States"},
 	      {"id": "Other", "name": "Other"}
-	    ],	    
+	    ], 
 		lstCountriesF : [
 			{"id": "Canada", "name": "Canada"},                
 			{"id": "États-Unis", "name": "États-Unis"},
 			{"id": "Autre", "name": "Autre"}
-		],
+		], 
 		lstProvinces : [
 	      {"id": "Alberta", "name": "Alberta"},                
 	      {"id": "British Columbia", "name": "British Columbia"},
@@ -27,7 +53,7 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Quebec", "name": "Quebec"},
 	      {"id": "Saskatchewan", "name": "Saskatchewan"},           
 	      {"id": "Yukon", "name": "Yukon"}
-	    ],
+	    ], 
       	lstProvincesF : [
 	     {"id": "Alberta", "name": "Alberta"},                
 	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique"},
@@ -94,8 +120,7 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "West Virginia", "name": "West Virginia"},
 	      {"id": "Wisconsin", "name": "Wisconsin"},
 	      {"id": "Wyoming", "name": "Wyoming"}
-      ],
-                		
+      ], 
       lstStatesF : [
        {"id": "Alabama", "name": "Alabama"},                
        {"id": "Alaska", "name": "Alaska"},
@@ -147,24 +172,21 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Washington", "name": "Washington"},
        {"id": "Wisconsin", "name": "Wisconsin"},
        {"id": "Wyoming", "name": "Wyoming"}
-       ],
-
+       ], 
 	 	lstSubmitOptions : [
 	    {"id": "1", "name": "Burn to CD/DVD and submit by post."},                
 	    {"id": "2", "name": "Print and submit by post."},   
 	    {"id": "0", "name": "Submit online."}
-	   ],
- 
+	   ], 
 	   lstSubmitOptionsF : [
 	   {"id": "1", "name": "Gravez-le sur un CD/DVD et envoyez-le par courrier."},                
 	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
 	   {"id": "0", "name": "Soumettez-le en ligne."}
-	   ],
-	
+	   ], 
 	   lstAgeRange: [
 	   {"id": "1", "name": "2 years old and less"},                
 	   {"id": "2", "name": "More than 2 years old"}
-	    ],                
+	    ], 
 	   lstAgeRangeF:[
 	   {"id": "1", "name": "2 ans et moins"},                
 	   {"id": "2", "name": "Plus de 2 ans"}

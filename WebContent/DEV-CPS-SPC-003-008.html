@@ -395,7 +395,9 @@
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" ng-model="affectedPerson.incidentExperiencedDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" required />
+                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" 
+                                               ng-model="affectedPerson.incidentExperiencedDate" hcform-datepicker 
+                                               type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" required />
                                     </div>
                                 </div>
                             </div>
@@ -724,7 +726,9 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">When was the product acquired? (may be approximate): </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                             <div class="col-sm-10">
-                                                <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" ng-model="whereGotPrdct.acquiredProductDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                                <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" 
+                                   					   ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker 
+                                   					   type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                                             </div>
                      </div>
                 </div>
@@ -898,14 +902,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Production / Importation began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" ng-model="whereGotPrdct.productionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" 
+                                ng-model="whereGotPrdct.productionBeginDate" hcform-datepicker
+                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Production / Importation ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" ng-model="whereGotPrdct.productionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" 
+                                ng-model="whereGotPrdct.productionEndDate" hcform-datepicker 
+                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
@@ -914,14 +922,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Distribution began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" ng-model="whereGotPrdct.distributionBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" 
+                                ng-model="whereGotPrdct.distributionBeginDate" hcform-datepicker 
+                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Distribution ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" ng-model="whereGotPrdct.distributionEndDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" 
+                                ng-model="whereGotPrdct.distributionEndDate" hcform-datepicker 
+                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
@@ -930,14 +942,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Retail Sale began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" ng-model="whereGotPrdct.retailSaleBeginDate" type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" 
+                                ng-model="whereGotPrdct.retailSaleBeginDate" hcform-datepicker 
+                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Retail Sale ended:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                         <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" ng-model="whereGotPrdct.retailSaleEndDate" type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" 
+                                ng-model="whereGotPrdct.retailSaleEndDate" hcform-datepicker 
+                                type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
                         </div>
                     </div>
                 </div>
