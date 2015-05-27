@@ -774,4 +774,4 @@ window.onbeforeunload = function (event) {
         event.returnValue = message;
     }
     return message;
-};}
+};
