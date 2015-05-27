@@ -1152,25 +1152,25 @@
         <div id="submit">
             <input type="submit" value="Proceed to Submit" class="pull-right">
         </div>
-        <div id="exporttest">
-            <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
-                Export Test
-            </button>
-        </div>
         <br><br><br>
 
-        <div>
-            <div id="saveData">
-                <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()" class="mrgn-tp-md pull-right">Save Form Data</a>
-            </div>
-        </div>
-        <br><br><br>
-        <div>
-            <div id="loadData">
-                <input type="file" id="loadfile" class="pull-right"/>
-                <button ng-click="importFormData()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
-                    Import Form Data
-                </button>
+        <div class="panel panel-primary">
+            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+            <div class="panel-body"/>
+                <div>
+                    <div id="saveData">
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    </div>
+                </div>
+                <br><br><br>
+                <div>
+                    <div id="loadData">
+                        <input type="file" id="loadfile"/>
+                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                            Import Form Data
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </form>

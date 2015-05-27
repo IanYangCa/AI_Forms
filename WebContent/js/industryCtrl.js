@@ -93,6 +93,103 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+
+    $scope.$on('$locationChangeStart', function( event ) {
+        var answer = confirm("Are you sure you want to leave this page?")
+        if (!answer) {
+            event.preventDefault();
+        }
+    });
+
+	// Populate the case number field with the value in the "form.caseNo" field (if there is any)
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+    $scope.populateCaseNumber = function (value) {
+    	if ((value != null) && (value == 52387)) {
+    		// Report type: "Update".
+    		$scope.report.caseNo = $scope.form.caseNo;
+    	} else {
+    		// Report type: "New".
+    		$scope.report.caseNo = "";
+    	}
+	};
+	
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+		//the messages are properly set based on language.  
+		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		// Start: handle adding/removing documents  
+		$scope.fileCheckingError=[{'errorMessage':''}];
+		$scope.fileSuccessMessage={'successMessage':''};
+		$scope.totalFileSize={'size':0};
+		$scope.filesRejected=[{'filename':''}];
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		// End: handle adding/removing documents.
+    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};	
+    $scope.incident.affectedPersons = [{order: 0}];
+    $scope.incident.totalAffectedPersons = {size: 1};
+    
+    $scope.addAffectedPerson = function () {
+    	var currentIndex = $scope.incident.affectedPersons.length;
+    	$scope.incident.affectedPersons.push({order:currentIndex});
+        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
+    };
+    
+    $scope.deleteAffectedPerson = function (index) {
+        $scope.incident.affectedPersons.splice(index, 1);
+        
+        var index, currentSize = $scope.incident.affectedPersons.length;
+        for (index = 0; index < currentSize; index++) {
+        	$scope.incident.affectedPersons[index].order = index;
+        }
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
+    };
+    
+    $scope.resetAgeInMonthsAndYears = function (index) {
+    	$scope.incident.affectedPersons[index].ageYrs = '';
+    	$scope.incident.affectedPersons[index].ageMths = '';
+    }
+    
+    $scope.populateAgeInMonths = function (value, index) {
+		$scope.incident.affectedPersons[index].ageMths = value * 12;
+	};
+    
+    // Comment out. Seems useless now.
+    //$scope.personCount = $scope.incident.affectedPersons.length;
+    
+    $scope.$on('ngRepeatFinished', function() {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    });
+    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };
+    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };
+	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    
+    //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
 	//----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
@@ -667,3 +764,14 @@ function validateCaseNumber(caseNoId, errorMessage) {
 		});
 	});
 }
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};}

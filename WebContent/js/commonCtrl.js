@@ -594,9 +594,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						var x2js = new X2JS();
 						var jsonDoc = x2js.xml_str2json(content);
 						for(var name in jsonDoc.package) {
-							alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
+							//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
 							scope[name] = jsonDoc.package[name];
 						}
+						alert("Form data loaded from file");
 					}
 					reader.onerror = function() {
 						alert("Unable to read data file");
@@ -605,7 +606,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				} else {
 					alert("No data file selected!");
 				}
-				alert("Attempt to import!");
 			},
 
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
