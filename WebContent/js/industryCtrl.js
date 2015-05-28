@@ -606,7 +606,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
             'submission',
             'submitter',
             'incident',
-            'affectedPersons',
             'product',
             'productLabel',
             'whereGotPrdct',
@@ -635,11 +634,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     ];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
 
     $scope.formDataChange = function() {
-        commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
-            $scope.exportExclusions,
-            $scope.nameSpace, $scope)
+    	var language = $( "html" ).attr("lang");
+    	var nameSpace= "";
+   	 	var reportPurposeObject;
+   	 	
+   	 	if (language == "en") {
+		 	nameSpace = $scope.nameSpace;
+		 	reportPurposeObject = $scope.reportPurposes;
+	 	} else {
+	 		nameSpace = $scope.nameSpaceF;
+	 		reportPurposeObject = $scope.reportPurposesF;
+	 	}
+ 	
+   	 	// Empty previous values from array in order to store the new values.
+	 	$scope.report.reportPurpose.catPurposeId = [];
+	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);
+        
+	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+	    									$scope.exportExclusions,
+	    									$scope.nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -647,13 +663,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.exportModel = function () {
-
-            var xmlDoc = commonCtrlMethods.submitFormData(
-                $scope.exportSections,
-                $scope.exportExclusions,
-                $scope.nameSpace, $scope, $http);
-            alert(xmlDoc);
-
+        var xmlDoc = commonCtrlMethods.submitFormData(
+        				$scope.exportSections,
+        				$scope.exportExclusions,
+        				$scope.nameSpace, $scope, $http);
+        //alert(xmlDoc);
+        //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     
