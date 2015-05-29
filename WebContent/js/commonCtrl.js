@@ -707,3 +707,19 @@ function validateGroup(groupClassName, errorMessage) {
         });
     });
 }
+
+//JQuery validation function.
+//Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+//YYYY-xxxxxx, ex. 2014-000001.
+function validateCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
+		});
+	});
+}
