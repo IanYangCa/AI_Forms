@@ -655,7 +655,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
-	    									$scope.nameSpace, $scope)
+	    									nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -663,10 +663,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.exportModel = function () {
+        var language = $( "html" ).attr("lang");
+        var nameSpace = "";
+        if (language == "en") {
+            nameSpace = $scope.nameSpace;
+        } else {
+            nameSpace = $scope.nameSpaceF;
+        }
         var xmlDoc = commonCtrlMethods.submitFormData(
         				$scope.exportSections,
         				$scope.exportExclusions,
-        				$scope.nameSpace, $scope, $http);
+        				nameSpace, $scope, $http);
         //alert(xmlDoc);
         //console.log(xmlDoc);
     };
