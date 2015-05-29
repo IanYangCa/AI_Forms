@@ -111,18 +111,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52387", "name": "Mise à jour"}
     ];
     
-    // Note the values in this array are stored in a alphabetical order based on english values
-    $scope.reportPurposes = [
-	    {"text":"14(2) - Information regarding incident (Section 7 not required)", 		"value":"518073", "isSelected":false},
-        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)", 			"value":"518074", "isSelected":false},
-        {"text":"Notification - evaluated as not an incident", 							"value":"518075", "isSelected":false}];
-	
-    // Note the values in this array are stored in a alphabetical order based on french values
-	$scope.reportPurposesF = [
-	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", 	"value":"518073", "isSelected":false},
-	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 		"value":"518074", "isSelected":false},
-	    {"text":"Déclaration - non-considéré comme un incident", 									"value":"518075", "isSelected":false}];
-   
     $scope.lstProductTypes = [
         {"id": "52180", "name": "Asbestos"},
         {"id": "52181", "name": "Booster Seat"},
@@ -202,14 +190,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52189", "name": "Vêtements de nuit pour enfants"},
         {"id": "52216", "name": "Autres - pas sur cette liste"}		
     ];
-      
+    
     $scope.lstSex = [
         {"id": "52392", "name": "Female"},
         {"id": "52393", "name": "Male"}
     ];
     
     $scope.lstSexF = [
-        {"id": "52392", "name": "Femme"},                
+        {"id": "52392", "name": "Femme"},
         {"id": "52393", "name": "Homme"}
     ];
     
@@ -281,7 +269,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52147", "name": "Perçage, perforation, pénétration"},
         {"id": "511051", "name": "Suffocation"},
         {"id": "52158", "name": "Autre, non spécifié"}
-    ];   
+    ];
     
     $scope.lstTreatment = [
         {"id": "52299", "name": "None"},
@@ -308,7 +296,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52307", "name": "Autre"},
         {"id": "52308", "name": "Inconnu"}
     ];
-      
+    
     $scope.lstBodyPart = [
         {"id": "51581", "name": "25-50% of body"},
         {"id": "51582", "name": "All parts of the body"},
@@ -380,8 +368,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52087", "name": "Test data"},
         {"id": "52088", "name": "Transport Information"},
         {"id": "52089", "name": "Other"}
-   ];
-                          
+    ];
+    
     $scope.lstDocumentTypesF = [
         {"id": "52023", "name": "Correspondance"},
         {"id": "52087", "name": "Données d'essai"},
@@ -403,21 +391,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52057", "name": "Rapport d'incident - Industrie"},
         {"id": "52069", "name": "Spécifications du produit"},
         {"id": "52089", "name": "Autre"}
-    ];    
+    ];
     
     $scope.lstReleaseInfo = [
         {"id": "52131", "name": "Yes"},
         {"id": "52132", "name": "No"},
         {"id": "52133", "name": "Not Assessed"}
-    ]; 
-                       
+    ];
+    
     $scope.lstReleaseInfoF = [
         {"id": "52131", "name": "Oui"},
         {"id": "52132", "name": "Non"},
         {"id": "52133", "name": "Non évaluée"}
     ];
    
-    //Industry
+    // Industry
+    
+    // Note the values in this array are stored in a alphabetical order based on english values
+    $scope.reportPurposes = [
+	    {"text":"14(2) - Information regarding incident (Section 7 not required)", 		"value":"518073", "isSelected":false},
+        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)", 			"value":"518074", "isSelected":false},
+        {"text":"Notification - evaluated as not an incident", 							"value":"518075", "isSelected":false}
+    ];
+	
+    // Note the values in this array are stored in a alphabetical order based on french values
+	$scope.reportPurposesF = [
+	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", 	"value":"518073", "isSelected":false},
+	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 		"value":"518074", "isSelected":false},
+	    {"text":"Déclaration - non-considéré comme un incident", 									"value":"518075", "isSelected":false}
+	];
     
     $scope.lstProductFromWhom = [
         {"id": "52431", "name": "Distributor"},
@@ -459,7 +461,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "51751", "name": "Manufacturer"},
         {"id": "51747", "name": "Retailer"}
     ];
-                       
+    
     $scope.lstReporterTypeF = [
         {"id": "51747", "name": "Détaillant"},
         {"id": "51748", "name": "Distributeur"},
@@ -523,23 +525,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-		//the messages are properly set based on language.  
-		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
-		// Start: handle adding/removing documents  
-		$scope.fileCheckingError=[{'errorMessage':''}];
-		$scope.fileSuccessMessage={'successMessage':''};
-		$scope.totalFileSize={'size':0};
-		$scope.filesRejected=[{'filename':''}];
-		$scope.documents={};
-		$scope.documents.document=[];
-		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
-		// End: handle adding/removing documents.
+	// Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+	//       the messages are properly set based on language.  
+	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+	
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	// End: handle adding/removing documents.
+	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-
+    
     //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
 	$scope.incident = {};
 	$scope.incident.affectedPersons = {};
@@ -571,9 +575,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.populateAgeInMonths = function (value, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
-    
-    // Comment out. Seems useless now.
-    //$scope.personCount = $scope.incident.affectedPersons.length;
     
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
