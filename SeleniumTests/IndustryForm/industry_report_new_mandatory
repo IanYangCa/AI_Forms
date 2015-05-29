@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>industry_rachel</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">industry_rachel</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=submitter_catContactContextId</td>
+	<td>label=Importer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jane Doe</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>222-222-5555</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_catPrivacyNoticeCbiId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_catPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>pause</td>
+	<td>1000</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>css=span.glyphicon.glyphicon-calendar</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>css=time</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_catIncidentTypeId_0</td>
+	<td>label=Serious Injury</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_catInjuryTypeId_0</td>
+	<td>label=No Injury</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_catTreatmentTypeId_0</td>
+	<td>label=First Aid</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_description</td>
+	<td>Bad incident.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Product ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_description</td>
+	<td>This is the product description.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Submit online.</td>
+</tr>
+</tbody></table>
+</body>
+</html>
