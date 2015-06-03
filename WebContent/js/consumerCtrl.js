@@ -89,12 +89,12 @@ formApp.directive('commonMessageDisplay', function() {
 
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-//	 $scope.$on('$locationChangeStart', function( event ) {
-//	        var answer = confirm("Are you sure you want to leave this page?")
-//	        if (!answer) {
-//	            event.preventDefault();
-//	        }
-//	    });
+	 $scope.$on('$locationChangeStart', function( event ) {
+	        var answer = confirm("Are you sure you want to leave this page?")
+	        if (!answer) {
+	            event.preventDefault();
+	        }
+	    });
 	
     //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     $scope.lstReportTypes = [
@@ -106,7 +106,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52386", "name": "Nouveau"},
         {"id": "52387", "name": "Mise à jour"}
     ];
-	
+    
     $scope.lstProductTypes = [
         {"id": "52180", "name": "Asbestos"},
         {"id": "52181", "name": "Booster Seat"},
@@ -412,7 +412,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "51759", "name": "My friend / neighbour / co-worker"},
         {"id": "51760", "name": "Professional relationship (client, student, patient)"},
         {"id": "51761", "name": "No relationship"}
-    ];    
+    ];
     
     $scope.lstRelationshipTypesF = [
         {"id": "51754", "name": "Personne elle-même"},
@@ -465,13 +465,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52429", "name": "Yes - Retailer"}
     ];
     
-    $scope.lstIncidentReportedToF= [
+    $scope.lstIncidentReportedToF = [
         {"id": "52427", "name": "Non"},
         {"id": "52428", "name": "Oui - fabricant"},
         {"id": "52429", "name": "Oui - détaillant"}
     ];
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
-	
+    
     //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
     $scope.report = {};
     
@@ -486,15 +486,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     		// Report type: "New".
     		$scope.report.caseNo = "";
     	}
-    };
-    
-    // Set the default value to the report type.	
-	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;	
+	};
+	
+	// Set the default value to the report type.
+	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
-
+	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	// Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-	//       the messages are properly set based on language. 
+	//       the messages are properly set based on language.  
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents,commonCtrlMethods,$scope);};
@@ -510,28 +510,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 	// End: handle adding/removing documents.
 	
-	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-	
-    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------    
+    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+    
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
 	$scope.incident = {};
 	$scope.incident.affectedPersons = {};
-    $scope.incident.affectedPersons.affectedPerson = [{order: 0}];
+    $scope.incident.affectedPersons.affectedPerson = [{}];
     $scope.incident.totalAffectedPersons = {size: 1};
     
     $scope.addAffectedPerson = function () {
     	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-    	$scope.incident.affectedPersons.affectedPerson.push({order:currentIndex});
+    	$scope.incident.affectedPersons.affectedPerson.push({});
         $scope.incident.totalAffectedPersons.size = currentIndex + 1;
     };
     
     $scope.deleteAffectedPerson = function (index) {
         $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-        
-        var index, currentSize = $scope.incident.affectedPersons.length;
-        for (index = 0; index < currentSize; index++) {
-        	$scope.incident.affectedPersons.affectedPerson.order = index;
-        }
-        
+        var currentSize = $scope.incident.affectedPersons.length;
         $scope.incident.totalAffectedPersons.size = currentSize;
     };
     
@@ -547,8 +542,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
-   //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
-  
+    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
@@ -565,44 +560,89 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };
-	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.exportSections = [
+            'form',
+            'report',
+            'submission',
+            'submitter',
+            'incident',
+            'product',
+            'productLabel',
+            'whereGotPrdct',
+            'documents',
+            'admin'
+        ];
+
+    $scope.exportExclusions = [
+        {'section': 'affectedPersons',  'field': '$$hashKey'},
+        {'section': 'submitter', 'field': 'lstCountry'},
+        {'section': 'submitter', 'field': 'otherCountry'},
+        {'section': 'submitter', 'field': 'lstProvince'},
+        {'section': 'submitter', 'field': 'lstState'},
+        {'section': 'submitter', 'field': 'region'},
+        {'section': 'productLabel', 'field': 'lstCountry'},
+        {'section': 'productLabel', 'field': 'otherCountry'},
+        {'section': 'productLabel', 'field': 'lstProvince'},
+        {'section': 'productLabel', 'field': 'lstState'},
+        {'section': 'productLabel', 'field': 'region'},
+        {'section': 'whereGotPrdct', 'field': 'lstCountry'},
+        {'section': 'whereGotPrdct', 'field': 'otherCountry'},
+        {'section': 'whereGotPrdct', 'field': 'lstProvince'},
+        {'section': 'whereGotPrdct', 'field': 'lstState'},
+        {'section': 'whereGotPrdct', 'field': 'region'}
+    ];
+
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-001-008";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-002-008";
+
+    $scope.formDataChange = function() {
+    	var language = $( "html" ).attr("lang");
+    	var nameSpace= "";
+   	 	
+   	 	if (language == "en") {
+		 	nameSpace = $scope.nameSpace;
+	 	} else {
+	 		nameSpace = $scope.nameSpaceF;
+	 	}
+        
+	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+	    									$scope.exportExclusions,
+	    									nameSpace, $scope)
+    };
+
+    $scope.importFormData = function() {
+        commonCtrlMethods.formDataImport($scope);
+    };
+
     $scope.exportModel = function () {
-
-     var nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-001-008";
-
-         var xmlDoc = commonCtrlMethods.exportAngularModel([
-             'form',
-             'report',
-             'submission',
-             'submitter',
-             'incident',             
-             'product',
-             'productLabel',
-             'whereGotPrdct',             
-             'admin'
-         ],[
-             {'section': 'incident.affectedPersons',  'field': '$$hashKey'},
-             {'section': 'submitter', 'field': 'lstCountry'},
-             {'section': 'submitter', 'field': 'otherCountry'},
-             {'section': 'submitter', 'field': 'lstProvince'},
-             {'section': 'submitter', 'field': 'lstState'},
-             {'section': 'submitter', 'field': 'region'},
-             {'section': 'productLabel', 'field': 'lstCountry'},
-             {'section': 'productLabel', 'field': 'otherCountry'},
-             {'section': 'productLabel', 'field': 'lstProvince'},
-             {'section': 'productLabel', 'field': 'lstState'},
-             {'section': 'productLabel', 'field': 'region'},
-             {'section': 'whereGotPrdct', 'field': 'lstCountry'},
-             {'section': 'whereGotPrdct', 'field': 'otherCountry'},
-             {'section': 'whereGotPrdct', 'field': 'lstProvince'},
-             {'section': 'whereGotPrdct', 'field': 'lstState'},
-             {'section': 'whereGotPrdct', 'field': 'region'}
-             ],nameSpace, $scope, $http);
-         //alert(xmlDoc);
-         //console.log(xmlDoc);
+        var language = $( "html" ).attr("lang");
+        var nameSpace = "";
+        if (language == "en") {
+            nameSpace = $scope.nameSpace;
+        } else {
+            nameSpace = $scope.nameSpaceF;
+        }
+        var xmlDoc = commonCtrlMethods.submitFormData(
+        				$scope.exportSections,
+        				$scope.exportExclusions,
+        				nameSpace, $scope, $http);
+        //alert(xmlDoc);
+        //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     
 }]);
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};
