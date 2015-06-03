@@ -185,7 +185,7 @@
                 <div class="form-group"><label for="submitter_catReltnshpAffctdPrsnId"><span class="field-name">Relationship to injured / involved person:</span></label>
                     <div class="col-sm-10">
                         <select class="form-control" id="submitter_catReltnshpAffctdPrsnId" name="submitter_catReltnshpAffctdPrsnId" ng-model="submitter.catReltnshpAffctdPrsnId"/>
-                                <option value="">Select Relationship to person</option> 
+                                <option value="">Select Relationship to person</option>
                                 <option ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
                     </div>
@@ -341,7 +341,6 @@
             <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render="ngRepeatFinished">
                 <div class="panel-heading"><h3 class="panel-title">Affected Person {{$index + 1}} </h3></div>
                 <div class="panel-body">
-                        <input type="hidden" id="affectedPerson_order_{{$index}}" ng-model="affectedPerson.order" value=""/>
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
@@ -827,7 +826,7 @@
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                            <span class="field-name">{{numFileUploadMsg}} {{documents.length-1}}</span><br>
+                            <span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
                             <span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
                             <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
                             <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
@@ -835,15 +834,15 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents" ng-show="{{documents.length > 1}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index}}:</h3></div>
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index+1}}:</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">Filename:</span></label><br>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
                                    <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>    <span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">Document Type:</span></label><br>
+                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
                                     <select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Select Document Type</option>
@@ -851,15 +850,15 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">Title:</span></label><br>
+                            <div class="form-group" ><label for="document_fileTitle"><span class="field-name">{{title}}</span></label><br>
                                 <div class="col-sm-10">
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255"></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.length > 1}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index)">Remove Document {{$index}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Remove Document {{$index+1}}</button></div>
                         </div>
                     </div>
-                    <div ><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
                 </div>
             </div>        
     </div>
@@ -870,11 +869,11 @@
                         <div class="col-md-6 pull-left">
                             <div class="form-group">
                                             <label for="admin_catHowAwareIncdtId"><span class="field-name">How did you become aware of Consumer Product Incident Reports?</span>
-                                        </label><br>  
+                                        </label><br>
                                         <div class="col-sm-10">
                                           <select class="form-control" id="admin_catHowAwareIncdtId" name="admin_catHowAwareIncdtId" ng-model="admin.catHowAwareIncdtId"/>
                                             <option value="">Select How did you become aware</option>
-                                            <option ng-repeat="obj in lstAwarePrograms" value="{{obj.id}}">{{obj.name}}</option>                                                    
+                                            <option ng-repeat="obj in lstAwarePrograms" value="{{obj.id}}">{{obj.name}}</option>
                                           </select>
                                         </div>
                             </div>
@@ -920,7 +919,7 @@
                                 Address Locator: 4909A<br>
                             <p>
                         </div>
-                        <div  ng-show="admin.submitOption==0">                          
+                        <div  ng-show="admin.submitOption==0">
                                 <p> To submit online follow these steps:<br><br>
                                     Before you begin, ensure your internet connection is active.<br>
                                     <ol>
@@ -980,32 +979,55 @@
                         <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51605" value="51605">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 
     </div>
-    
-    <div id="submit">
-            <input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
-    </div>
-    <div id="exporttest">
-            <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
-                Export Test
-            </button>
-    </div>
-  </form>
 
-</div>
+        <div id="submit">
+            <input type="submit" value="Proceed to Submit" class="pull-right">
+        </div>
+        <br><br><br>
 
-<div></div>
-<br><br><br>
-<div class="row pagedetails">
-    <div class="col-xs-6 datemod">
-      <dl id="wb-dtmd">
-        <dt>Date modified:&#32;</dt>
-        <dd>
-          <time property="dateModified">2014-02-19</time>
-        </dd>
-      </dl>
+        <div class="panel panel-primary">
+            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+            <div class="panel-body"/>
+                <div>
+                    <div id="saveData">
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    </div>
+                </div>
+                <br><br><br>
+                <div>
+                    <div id="loadData">
+                        <input type="file" id="loadfile"/>
+                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                            Import Form Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+  </div>
+
+    <div></div>
+    <br><br><br>
+    <div class="row pagedetails">
+        <div class="col-sm-5 col-xs-12 datemod">
+            <dl id="wb-dtmd">
+                <dt>Date modified:&#32;</dt>
+                <dd>
+                    <time property="dateModified">2014-02-19</time>
+                </dd>
+            </dl>
+        </div>
+        <div class="clear visible-xs"></div>
+        <div class="col-sm-4 col-xs-6">
+            <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
+        </div>
+        <div class="col-sm-3 col-xs-6 text-right">
+            <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
+        </div>
+        <div class="clear visible-xs"></div>
     </div>
-    <div class="col-xs-6 text-right"> <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a> </div>
- </div>
+
 </main>
 
 <aside class="gc-nttvs container">
