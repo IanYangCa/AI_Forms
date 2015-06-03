@@ -144,7 +144,7 @@
     <form class="form-horizontal" role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8"
         autocomplete="off">
 
-    <div class="report">        
+    <div class="report">
             <h2>Rapport - Section 1</h2>
             <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
             <div class="row">
@@ -177,17 +177,13 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label><span class="field-name">Objet du rapport :</span></label>
-                        <div class="checkbox col-sm-10" >
-                            <label for="report_purpose_incident"><input type="checkbox" name="purposeReport" value="518073" id="report_purpose_incident" ng-model="report.purpose.incident" />&#160;&#160;14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</label>
+                    <fieldset class="checkboxFieldset">
+                        <legend><span class="field-name">Purpose of Report:</span></legend>
+                        <div ng-repeat ="reportPurpose in reportPurposesF">
+                            <input type="checkbox" name="report_purpose" id="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"/>
+                            <label for="report_purpose{{$index}}">{{reportPurpose.text}}</label>
                         </div>
-                        <div class="checkbox col-sm-10">
-                            <label for="report_purpose_manufacturer"><input type="checkbox" name="purposeReport" value="518074" id="report_purpose_manufacturer" ng-model="report.purpose.manufacturer"/>&#160;&#160;14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)</label>
-                        </div>
-                        <div class="checkbox col-sm-10">
-                            <label for="report_purpose_notification"><input type="checkbox" name="purposeReport" value="518075" id="report_purpose_notification" ng-model="report.purpose.notification"/>&#160;&#160;Déclaration - non-considéré comme un incident</label>
-                        </div>
-                    </div>
+                   </fieldset>
                 </div>
             </div>
         
@@ -250,7 +246,7 @@
                             <div class="col-sm-10">
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Pays" rows="1" cols="30" maxlength="50"/></textarea>
+                                          placeholder="Pays" rows="1" cols="30" maxlength="50"></textarea>
                             </div>
                          </div>
                 </div>
@@ -390,15 +386,16 @@
             <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire
             est déjà fourni.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons" on-finish-render="ngRepeatFinished">
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render="ngRepeatFinished">
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                 <div class="panel-body">
-                        <input type="hidden" id="affectedPerson_order_{{$index}}" ng-model="affectedPerson.order" value=""/>
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                                     <div class="col-sm-10">
-                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" ng-model="affectedPerson.incidentExperiencedDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" required />
+                                        <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" 
+                                               ng-model="affectedPerson.incidentExperiencedDate" hcform-datepicker 
+                                               type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" required />
                                     </div>
                                 </div>
                             </div>
@@ -464,7 +461,7 @@
                                 </div>
                               </div>
                         </div>
-                         <div class="row">
+                        <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_catTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement :</span></label><br>
                                     <div class="col-sm-10">
@@ -486,7 +483,7 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{incident.affectedPersons.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
+                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteAffectedPerson($index)">Enlever personne # {{$index + 1}}
                     </button></div>
               </div>
             </div>
@@ -597,14 +594,14 @@
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Nom de l'entreprise (figurant sur l'étiquette) :</span></label><br>
                             <div class="col-sm-10">
-                                <textarea class="form-control" id="productLabel_organizationName" name="productLabel_organizationName" ng-model="productLabel.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"/></textarea>
+                                <textarea class="form-control" id="productLabel_organizationName" name="productLabel_organizationName" ng-model="productLabel.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                             </div>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="productLabel_address"><span class="field-name">Adresse (numéro et rue) :</span></label><br>
                             <div class="col-sm-10">
-                                <textarea class="form-control" id="productLabel_address" name="productLabel_address" ng-model="productLabel.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"/></textarea>
+                                <textarea class="form-control" id="productLabel_address" name="productLabel_address" ng-model="productLabel.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
                             </div>
                 </div>
             </div>
@@ -644,7 +641,7 @@
                             <div class="col-sm-10">
                                 <textarea class="form-control" id="productLabel_otherCountry" name="productLabel_otherCountry" ng-model="productLabel.otherCountry" 
                                           ng-change="populateCounty('productLabel.lstCountry', 'productLabel.otherCountry', 'productLabel.country')" 
-                                          placeholder="Autre pays" rows="1" cols="30" maxlength="50"/></textarea>
+                                          placeholder="Autre pays" rows="1" cols="30" maxlength="50"></textarea>
                             </div>
                          </div>
                 </div>
@@ -717,7 +714,7 @@
         </div>
     </div>
 
-    <div id="whereGotPrdct">        
+    <div id="whereGotPrdct">
             <div id="section6"><h2>Endroit où vous avez obtenu le produit - Section 6</h2></div>
             <p><small>Si vous n'êtes pas le fabriquant ou importateur, vous devez informer la personne de qui vous avez obtenu le produit de cet incident les deux jours suivants.
                 <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> paragraphe 14(2).</small></p>
@@ -726,7 +723,9 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">À quelle date avez-vous obtenu le produit? (approximative, s'il y a lieu) : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                                             <div class="col-sm-10">
-                                                <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" ng-model="whereGotPrdct.acquiredProductDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                                <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" 
+                                                       ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker 
+                                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                                             </div>
                      </div>
                 </div>
@@ -900,14 +899,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Début production ou Début importation :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" ng-model="whereGotPrdct.productionBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" 
+                                       ng-model="whereGotPrdct.productionBeginDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Fin production ou Fin importation : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" ng-model="whereGotPrdct.productionEndDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" 
+                                       ng-model="whereGotPrdct.productionEndDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
@@ -916,14 +919,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Début distribution :  </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" ng-model="whereGotPrdct.distributionBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" 
+                                       ng-model="whereGotPrdct.distributionBeginDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Fin distribution : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" ng-model="whereGotPrdct.distributionEndDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" 
+                                       ng-model="whereGotPrdct.distributionEndDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
@@ -932,14 +939,18 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Début vente : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                             <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" ng-model="whereGotPrdct.retailSaleBeginDate" type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" 
+                                       ng-model="whereGotPrdct.retailSaleBeginDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                             </div>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Fin vente : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                         <div class="col-sm-10">
-                                <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" ng-model="whereGotPrdct.retailSaleEndDate" type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+                                <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" 
+                                       ng-model="whereGotPrdct.retailSaleEndDate" hcform-datepicker 
+                                       type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
                         </div>
                     </div>
                 </div>
@@ -1023,12 +1034,12 @@
                                 </div>
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Enlever document {{$index +1}}</button></div>
-                        </div>                        
+                        </div>
                     </div>
                     <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
                 </div>
             </div>        
-    </div>  
+    </div>
 
     <div id="admin">
             <h2>Renseignements administratifs - Section 9</h2>
@@ -1075,7 +1086,7 @@
                                 Indice de l'adresse : 4909A<br>
                             <p>
                         </div>
-                        <div  ng-show="admin.submitOption==0">						
+                        <div  ng-show="admin.submitOption==0">
 								
 							<p>	Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
 								Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
@@ -1139,37 +1150,52 @@
     </div>
 
         <div id="submit">
-            <input type="submit" value="Procéder à la soumission" class="btn btn-primary mrgn-tp-md pull-right">
+            <input type="submit" value="Procéder à la soumission" class="pull-right">
         </div>
-        <div id="exporttest">
-            <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
-                Test d'exportation des données
-            </button>
-        </div>
+        <br><br><br>
 
+        <div class="panel panel-primary">
+            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+            <div class="panel-body"/>
+                <div>
+                    <div id="saveData">
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format) - FR</a>
+                    </div>
+                </div>
+                <br><br><br>
+                <div>
+                    <div id="loadData">
+                        <input type="file" id="loadfile"/>
+                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                            Import Form Data - FR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </form>
+</div>
 
-</div>
-<div></div>
-<br><br><br>
-<div class="row pagedetails">
-    <div class="col-sm-5 col-xs-12 datemod">
-      <dl id="wb-dtmd">
-        <dt>Date modified:&#32;</dt>
-        <dd>
-          <time property="dateModified">2014-02-19</time>
-        </dd>
-      </dl>
-    </div>
-    <div class="clear visible-xs"></div>
-    <div class="col-sm-4 col-xs-6">
-        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
-    </div>
-    <div class="col-sm-3 col-xs-6 text-right">
-        <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
-    </div>
-    <div class="clear visible-xs"></div>
-</div>
+	<div></div>
+	<br><br><br>
+	<div class="row pagedetails">
+	    <div class="col-sm-5 col-xs-12 datemod">
+	      <dl id="wb-dtmd">
+	        <dt>Date modified:&#32;</dt>
+	        <dd>
+	          <time property="dateModified">2014-02-19</time>
+	        </dd>
+	      </dl>
+	    </div>
+	    <div class="clear visible-xs"></div>
+	    <div class="col-sm-4 col-xs-6">
+	        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
+	    </div>
+	    <div class="col-sm-3 col-xs-6 text-right">
+	        <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
+	    </div>
+	    <div class="clear visible-xs"></div>
+	</div>
 
 </main>
 
