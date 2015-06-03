@@ -168,7 +168,7 @@
 				<div class="col-md-9 pull-right">					
 					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Cosmetic Number: (one to seven-digit number)</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"         			
-            				placeholder="ex.0002654" maxlength="7"/></div>
+            				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/></div>
         			</div>					
    				</div>
      		</div>	     
@@ -213,7 +213,7 @@
 				 </div>
 				 <div>
 		   			<div class="form-group">
-	        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct(otherProduct.name)">Add Another Name</button>           			  			
+	        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Add Another Name</button>           			  			
 	        		</div>
 	       		</div> 
 	       	</div>
@@ -454,12 +454,12 @@
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
     		</div>
     		
-    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact">	   			
+    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact">	
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 		    		<div class="row">
 				   		<div class="col-md-6 pull-left">							
-								<div class="checkbox col-sm-10" >									
+								<div class="col-sm-10" >									
 									<input type="checkbox" name="contact_sameAsNotifier_{{$index}}"  id="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
 								</div>
 						</div>
@@ -510,12 +510,9 @@
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Country:</span></label><br>
                             <div class="col-sm-10">
-                            <!--    <select class="form-control" id="contact_lstCountry" name="contact_lstCountry" ng-model="contact.lstCountry" 
-                                        ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
-                                                   resetCountryRelatedFields('contact.otherCountry', 'contact.lstProvince', 'contact.lstState', 'contact.region', 'contact.provinceRegion')">-->
-                                                    <select class="form-control" id="contact_lstCountry" name="contact_lstCountry" ng-model="contact.lstCountry" 
-                                        ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
-                                                   resetCountryRelatedFieldsNgRepeatSection(contact)">
+                                    <select class="form-control" id="contact_lstCountry" name="contact_lstCountry" ng-model="contact.lstCountry" 
+                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
+                                                   resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')">
                                     <option value="">Select Country</option>
                                     <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
@@ -527,7 +524,7 @@
                          <div ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry"><span class="field-name">Other Country:</span></label><br>
                             <div class="col-sm-10">
                                 <textarea class="form-control" id="contact_otherCountry" name="contact_otherCountry" ng-model="contact.otherCountry" 
-                                          ng-change="populateCounty('contact.lstCountry', 'contact.otherCountry', 'contact.country')" 
+                                          ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.otherCountry)" 
                                           placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>
                             </div>
                          </div>
@@ -541,7 +538,7 @@
                     <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince"><span class="field-name">Province:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="contact_lstProvince" name="contact_lstProvinces" ng-model="contact.lstProvince" 
-                                    ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
+                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)">
                                 <option value="">Select Province</option>
                                 <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
@@ -550,7 +547,7 @@
                     <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState"><span class="field-name">State:</span></label><br>
                         <div class="col-sm-10">
                             <select class="form-control" id="contact_lstState" name="contact_lstState" ng-model="contact.lstState" 
-                                    ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
+                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)">
                                 <option value="">Select State</option>
                                 <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
@@ -559,7 +556,7 @@
                     <div ng-show="contact.lstCountry=='Other'"><label for="contact_region"><span class="field-name">Region:</span></label><br>
                         <div class="col-sm-10">
                             <textarea class="form-control" id="contact_region" name="contact_region" ng-model="contact.region" 
-                                      ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion')" 
+                                      ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region)" 
                                       placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
                         </div>
                     </div>                    
@@ -619,7 +616,7 @@
 		               	 	</div>	    		
 				    	</div>	    	
 			    	</div>			
-			    	<div ng-show="{{contacts.contact.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteContact($index)">Remove Contact # {{$index + 1}}</button>       	 	           	 	
+			    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteContact($index)">Remove Contact # {{$index + 1}}</button>       	 	           	 	
             	 			</div>			    	
 			    </div>
 			  </div> 	
@@ -669,7 +666,7 @@
 				    	<div class="col-md-6 pull-right">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit" class="required"><span class="field-name">Lower Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
 				    			</div>
 		   					</div>				    		    		
 				    	</div>
@@ -678,7 +675,7 @@
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_upperlimit" class="required"><span class="field-name">Upper Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" placeholder="Upper Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
 				    			</div>
 		   					</div>
 				    	</div>
@@ -709,7 +706,7 @@
 					    </div>				    					    
 				    </div>				    
 					<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
-		    		<div ng-show="{{ingredients.ingredient.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteIngredient($index)">Remove Ingredient # {{$index + 1}}
+		    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteIngredient($index)">Remove Ingredient # {{$index + 1}}
             	 	</button></div>
 			   	</div>			   	
 			 </div>
@@ -740,7 +737,7 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}" on-finish-render="ngRepeatFinished">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
@@ -839,7 +836,27 @@
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
-      </div>		
+      </div>
+      <br><br><br>
+       <div class="panel panel-primary">
+            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+            <div class="panel-body"/>
+                <div>
+                    <div id="saveData">
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    </div>
+                </div>
+                <br><br><br>
+                <div>
+                    <div id="loadData">
+                        <input type="file" id="loadfile"/>
+                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                            Import Form Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>		
   </form> 
 </div>
 <div></div>

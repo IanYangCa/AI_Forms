@@ -106,8 +106,16 @@ formApp.directive('commonMessageDisplay', function() {
 	});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter,$http,commonCtrlMethods) {
-
-
+	 $scope.$on('$locationChangeStart', function( event ) {
+	        var answer = confirm("Are you sure you want to leave this page?")
+	        if (!answer) {
+	            event.preventDefault();
+	        }
+	    });
+    
+    $scope.$on('ngRepeatFinished', function() {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    });
 	
 		//update the upper and lower limit range values based on  selected value from the range code drop down menu
 		$scope.rangeChange = function(ingredient,range)
@@ -159,6 +167,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 				contact.telephoneNumber=submitter.telephoneNumber;
 				contact.faxNumber=submitter.faxNumber;
 			}
+			else
+			{
+				contact.catContactContextId="";			
+				contact.organizationName="";	
+				contact.address="";	
+				contact.city="";	
+				contact.postalCode="";	
+				contact.lstCountry="";	
+				contact.otherCountry="";	
+				contact.country="";	
+				contact.lstProvince="";	
+				contact.lstState="";	
+				contact.region="";	
+				contact.provinceRegion="";	
+				contact.website="";	
+				contact.personName="";	
+				contact.titleWithinOrganization="";	
+				contact.email="";	
+				contact.telephoneNumber="";	
+				contact.faxNumber="";	
+			}
 		
 		}
 
@@ -194,7 +223,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
    	
     //----------------------------START CONTACTS---------------------------------------------------------------------------
     $scope.contacts={};
-    $scope.contacts.contact=[];
+    $scope.contacts.contact=[{}];
     $scope.addContact = function () {
 	$scope.contacts.contact.push({});	
 	};   
@@ -205,9 +234,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     //----------------------------START INGREDIENTS---------------------------------------------------------------------------
     $scope.ingredients = {};
-    $scope.ingredients.ingredient=[];
+    $scope.ingredients.ingredient=[{}];
     $scope.addIngredient = function () {
-    var ingredient = {};
        $scope.ingredients.ingredient.push({});
     };    
     $scope.deleteIngredient = function (index) {
@@ -215,6 +243,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
     //Call ajax sending selected ingredient name
     //Retrieve and set the returned values to the specific fields
+    $scope.searchIngredientAll = function()
+    {
+    	var mapIngredientLst = {};
+    	
+    	angular.forEach($scope.ingredients.ingredient, function(value, key) 
+        		{
+    		if(value.name!="")
+    		{
+    			mapIngredientLst[key] = value.name;
+    		}
+
+        		});
+    }
+    
     $scope.searchIngredient = function(name,index)
     {
         var language = $( "html" ).attr("lang");
@@ -230,7 +272,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-	         url: 'http://10.224.4.20:8086/cosmetic/service/substance/findSubstance',
+	         url: 'http://10.224.4.21:8086/cosmetic/service/substance/findSubstance',
 	         async: true,
 	         type:'GET',
 	         map:map,
@@ -280,6 +322,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     		});
     	});    	
     };
+    //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
+    //the selected value shown in the ingredient range code menu
+    $scope.resetRangeDropDownMenu = function(ingredient)
+    {
+    	ingredient.range="";
+    }
   //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
   //----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
@@ -447,10 +495,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };	
-	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (contact) {
-		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(contact);
+	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
+		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,fieldsToEmpty);
     };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) 	
+    { 
+    	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,fieldsToPopulate,fieldValueToAdd);
+    };
+   
+
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    
+    $scope.lstCountryFieldsToEmpty=[
+    {"name": "otherCountry"},
+    {"name": "lstProvince"},
+    {"name": "lstState"},
+    {"name": "region"},
+    {"name": "hiddenProvinceRegion"}
+    ];
     
 //Cosmetic lists
   $scope.lstNotificationTypes= [
@@ -524,6 +586,77 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
   ];
 
  
+  //Start of import function-------------------------------------------------------------------------------------------------------
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
+
+    $scope.formDataChange = function() {
+   	 var language = $( "html" ).attr("lang");
+	 var nameSpace="";
+	 var areaObject;
+	 var formObject;
+	 var functionObject;
+ 	 
+	 if(language=="en")
+	 {
+		 nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
+		 areaObject=$scope.areaProducts;
+    	 formObject=$scope.formProducts;
+    	 functionObject=$scope.functionProducts;    		 
+	 }
+	 else if(language="fr")
+	 {
+		 nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
+		 areaObject=$scope.areaProductsF;
+    	 formObject=$scope.formProductsF;
+    	 functionObject=$scope.functionProductsF;
+	 }
+	 //Check ingredient categories for any checked checkboxes
+	 
+	 //Empty previous values from array in order to store the new values.
+	 $scope.product.area.catProductCategoryId=[];
+	 $scope.product.prdctForm.catProductCategoryId=[];
+	 $scope.product.prdctFunction.catProductCategoryId=[];
+	 
+	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
+	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
+	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
+        
+	    commonCtrlMethods.updateFormSaveUrl([
+	                                         'form',
+	                                         'report',
+	                                         'submission',
+	                                         'submitter',
+	                                         'product',
+	                                         'contacts',
+	                                         'ingredients',
+	                                         'documents',
+	                                         'admin'
+	                                     ],[
+	                       				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
+	                       				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+	                       				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
+	                       				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+	                       				 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}                
+	                                     ],nameSpace, $scope)
+    };
+
+    $scope.importFormData = function() {
+		var checkBoxArrays = 
+			[ {'section': 'product.area', 'fields': {'name':'catProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
+			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
+			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
+		var contactArrays = 
+			[ {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}],'fieldValueToAdd':{'name':'country'}},
+			  {'section': 'contacts.contact', 'fields': [{'name':'lstProvince'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
+			  {'section': 'contacts.contact', 'fields': [{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
+			  {'section': 'submitter', 'fields': [{'name':'lstCountry'}],'fieldValueToAdd':{'name':'country'}},
+			  {'section': 'submitter', 'fields': [{'name':'lstProvince'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
+			  {'section': 'submitter', 'fields': [{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}}];
+	
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays,contactArrays);
+    };
+    //end of import function
     
   //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
     $scope.exportModel = function () {
@@ -569,18 +702,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 'documents',
                 'admin'
             ],[
-                {'section': 'submitter', 'field': 'lstCountry'},
-                {'section': 'submitter', 'field': 'otherCountry'},
-                {'section': 'submitter', 'field': 'lstProvince'},
-                {'section': 'submitter', 'field': 'lstState'},
-                {'section': 'contacts', 'field': 'region'},
-                {'section': 'contacts', 'field': 'lstCountry'},
-                {'section': 'contacts', 'field': 'otherCountry'},
-                {'section': 'contact.contact', 'field': 'lstProvince'},
-                {'section': 'contacts', 'field': 'lstState'},
-                {'section': 'contacts', 'field': 'region'},                
-                {'section': 'document', 'field': 'fileDataUrl'}               
-                ],nameSpace, $scope, $http); 
+				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
+				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
+				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+				 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}               
+				 ],nameSpace, $scope,$http);         
+
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};
