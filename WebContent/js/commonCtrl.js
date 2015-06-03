@@ -487,7 +487,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					counter++;
 				 });
 			},
-			
 			populateObjectPropertyNgRepeatSection:function(sectionLst,scope,index,fieldsToPopulate,fieldValueToAdd)
 			{
 				var sectionsArr = sectionLst.split(".");
@@ -508,10 +507,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					counter++
 				 });
 			},	
-			
-		
 			//Data Export Functions
-			exportAngularModel: function(sections, exclusions, nameSpace, scope, http) {
+			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
+				//var xmlDoc = commonCtrlMethods.exportAngularModel(sections, exclusions, nameSpace, scope);
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -556,15 +554,38 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += xmlDoc + '\r\n';
 				formData += '\r\n';
 
-				alert(formData);
-				
-//				var x2js = new X2JS();
-//				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
-//				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-//				return xmlDoc;
-//			}
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="attachments"; filename="spud.txt"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += 'I am a SPUD!\r\n';
+				formData += '\r\n';
 
+				formData += boundary + '--';
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+					var caseNo = data.caseNumber;
+					var submissionNo = data.submissionNumber;
+					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					scope.form = form;
+					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+				}).error(function (data, status, headers, config, scope) {
+					alert("Form submission failed! " + status);
+				});
 			},
+			
 updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var arrayLength;
@@ -659,32 +680,14 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 						var content = reader.result;
 						var x2js = new X2JS();
 						var jsonDoc = x2js.xml_str2json(content);
-						
-						for(var name in jsonDoc.package) {	
-							
-							if(name=='contacts')
-							{ 
-								$(jsonDoc.package[name]).each(function()
-										{								
-										var  something = scope[name];
-										var yahoo = something['contact'];
-										yahoo['website'] = "funny";
-										alert("bbb" + scope[name].contact.website);
-										});
-							}
-							else
-							{
-								scope[name] = jsonDoc.package[name];
-							}
-							
-							console.log("blah" +  JSON.stringify(jsonDoc.package[name]));
-							console.log("blah11" +  scope[name]);
-						
-						}					
+						for(var name in jsonDoc.package) {
+							//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
+							scope[name] = jsonDoc.package[name];
+						}
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						scope.$apply();
 						alert("Form data loaded from file");
-					}					
+					}
 					reader.onerror = function() {
 						alert("Unable to read data file");
 					}
@@ -693,6 +696,39 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 					alert("No data file selected!");
 				}
 			},
+			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = angular.copy(scope[sections[i]]);
+					}
+				}
+				//working remove excluded tags
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var fields = exclusions[i].fields;
+						var sectionLst = exclusions[i].section;
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section= formData[sectionsArr[0]];
+					 	var subSection;
+					 	var counter=0;
+						//Retrieve reference to last secton in section string
+					 	section =this.retrieveLastSectionInSectionList(sectionsArr,section);
+					 	//Retrieve list of fields to remove
+					 	this.removeFieldsFromSection(section,fields);
+					}
+				}
+			
+
+				var x2js = new X2JS();
+				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				return xmlDoc;
+			
+			}
 		}
 });
 

@@ -115,9 +115,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
-    	$("#removeDoc").trigger( "wb-init.wb-overlay" );
-		
-		alert("gotcah");
     });
 	
 		//update the upper and lower limit range values based on  selected value from the range code drop down menu
