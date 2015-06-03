@@ -439,12 +439,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "52390", "name": "Yes"},
         {"id": "52391", "name": "No"}
     ];
-
+	
     $scope.lstcbiClaimF = [
         {"id": "52390", "name": "Oui"},
         {"id": "52391", "name": "Non"}
     ]; 
-
+	
     $scope.lstCorrectiveMeasure = [
         {"id": "52394", "name": "Yes"},
         {"id": "52395", "name": "No"}
@@ -468,8 +468,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "51751", "name": "Fabricant"},
         {"id": "51749", "name": "Importateur"}
     ];
-          
-    $scope.lstHowAwares= [
+    
+    $scope.lstHowAwares = [
         {"id": "1182", "name": "Direct Experience"},
         {"id": "1183", "name": "Consumer Report"},
         {"id": "1184", "name": "Trade Report"},
@@ -477,8 +477,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
         {"id": "1186", "name": "Health Canada Notice"},
         {"id": "1187", "name": "Other"}
     ];
-   
-    $scope.lstHowAwaresF= [
+    
+    $scope.lstHowAwaresF = [
         {"id": "1186", "name": "Avis de Santé Canada"},
         {"id": "1182", "name": "Expérience directe"}, 
         {"id": "1185", "name": "Essais internes"},
