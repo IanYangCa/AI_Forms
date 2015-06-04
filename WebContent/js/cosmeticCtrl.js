@@ -587,6 +587,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
  
   //Start of import function-------------------------------------------------------------------------------------------------------
+    $scope.exportSections = [
+                             'form',
+                             'report',
+                             'submission',
+                             'submitter',
+                             'product',
+                             'contacts',
+                             'ingredients',
+                             'documents',
+                             'admin'
+                         ];
+
+                     $scope.exportExclusions = [
+       	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
+       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
+       	                  {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+       	                 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}                
+       	                 ];    
+    
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
 
@@ -621,24 +641,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
 	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
 	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
-        
-	    commonCtrlMethods.updateFormSaveUrl([
-	                                         'form',
-	                                         'report',
-	                                         'submission',
-	                                         'submitter',
-	                                         'product',
-	                                         'contacts',
-	                                         'ingredients',
-	                                         'documents',
-	                                         'admin'
-	                                     ],[
-	                       				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
-	                       				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-	                       				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
-	                       				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-	                       				 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}                
-	                                     ],nameSpace, $scope)
+
+	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+				$scope.exportExclusions,
+				nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -648,6 +654,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+
     };
     //end of import function
     
@@ -683,23 +690,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
     	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
     	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
-    	 
-            var xmlDoc = commonCtrlMethods.exportAngularModel([
-                'form',
-                'report',
-                'submission',
-                'submitter',
-                'product',
-                'contacts',
-                'ingredients',
-                'documents',
-                'admin'
-            ],[
-				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-				 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}               
-				 ],nameSpace, $scope,$http);         
-
+ 
+		   var xmlDoc = commonCtrlMethods.submitFormData(
+	   				$scope.exportSections,
+	   				$scope.exportExclusions,
+	   				nameSpace, $scope, $http);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);
