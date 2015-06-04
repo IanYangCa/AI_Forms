@@ -646,15 +646,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 			[ {'section': 'product.area', 'fields': {'name':'catProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
 			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
 			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
-		var contactArrays = 
-			[ {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}],'fieldValueToAdd':{'name':'country'}},
-			  {'section': 'contacts.contact', 'fields': [{'name':'lstProvince'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
-			  {'section': 'contacts.contact', 'fields': [{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
-			  {'section': 'submitter', 'fields': [{'name':'lstCountry'}],'fieldValueToAdd':{'name':'country'}},
-			  {'section': 'submitter', 'fields': [{'name':'lstProvince'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}},
-			  {'section': 'submitter', 'fields': [{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}],'fieldValueToAdd':{'name':'provinceRegion'}}];
 	
-        commonCtrlMethods.formDataImport($scope,checkBoxArrays,contactArrays);
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
     //end of import function
     
@@ -702,10 +695,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                 'documents',
                 'admin'
             ],[
-				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
-				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
-				 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+				 {'section': 'submitter', 'fields': [{'name':'lstCountry'},{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+				 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}               
 				 ],nameSpace, $scope,$http);         
 
