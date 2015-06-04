@@ -668,7 +668,7 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				
 			},
 			
-			formDataImport: function(scope,checkBoxArrays,contactArrays) {
+			formDataImport: function(scope,checkBoxArrays) {
 				
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
