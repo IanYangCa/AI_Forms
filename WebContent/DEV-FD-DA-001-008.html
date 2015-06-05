@@ -207,7 +207,7 @@
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Address (number and street):</span></label><br>
                                 <div class="col-sm-10">
-                                    <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" required placeholder="Address" rows="1" cols="60" maxlength="100" /></textarea>
+                                    <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" required placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
                                 </div>
                     </div>
                 </div>
@@ -216,7 +216,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">City:</span></label><br>
                                 <div class="col-sm-10">
-                                    <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" required placeholder="City" rows="1" cols="60" maxlength="50" /></textarea>
+                                    <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" required placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
                     </div>
                 </div>
@@ -246,8 +246,8 @@
                              <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country:</span></label><br>
                                 <div class="col-sm-10">
                                     <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
-                                          ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
-                                          placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
+                                              ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
+                                              placeholder="Other Country" rows="1" cols="30" maxlength="50">
                                     </textarea>
                                 </div>
                              </div>
@@ -344,7 +344,7 @@
                 <p>Use one sub-form per contact. If same as Section 2, please leave blank. Click on the Add Contact button to add each additional contacts. Click on the Remove button to remove a contact. One subform
                     is already provided.</p>
             </div>
-            <div class="panel panel-primary" ng-repeat="contact in contacts">
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact">
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
                 <div class="panel-body">
                     <div class="row">
@@ -395,9 +395,9 @@
                         <div class="col-md-6 pull-left">
                             <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country:</span></label><br>
                                         <div class="col-sm-10">
-                                            <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry"
-                                                     ng-change="populateObjectProperty('contact.lstCountry', 'contact.country');
-                                                     resetCountryRelatedFieldsNgRepeatSection(contact)">
+                                            <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
+                                                     ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
+                                                                resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
                                                 <option value="">Select Country</option>
                                                 <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                             </select>
@@ -408,23 +408,23 @@
                             <div class="form-group">
                                  <div ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Other Country:</span></label><br>
                                     <div class="col-sm-10">
-                                        <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry"
-                                              ng-change="populateCounty('contact.lstCountry', 'contact.otherCountry', 'contact.country')"
-                                              placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
+                                        <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
+                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry)" 
+                                                  placeholder="Other Country" rows="1" cols="30" maxlength="50">
                                         </textarea>
                                     </div>
                                  </div>
                             </div>
                         </div>
-                        <input type="hidden" id="contact_country_{{$index}}" name="contact_country_{{$index}}" ng-model="contact.country" value="">
+                        <input type="hidden" id="contact_country_{{$index}}" ng-model="contact.country" value="">
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
                             <div class="form-group">
                                 <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province:</span></label><br>
                                     <div class="col-sm-10">
-                                        <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}" ng-model="contact.lstProvince"
-                                                 ng-change="populateObjectProperty('contact.lstProvince', 'contact.provinceRegion')">
+                                        <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}" ng-model="contact.lstProvince" 
+                                                ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)">
                                             <option value="">Select Province</option>
                                             <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -432,8 +432,8 @@
                                 </div>
                                 <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState_{{$index}}"><span class="field-name">State:</span></label><br>
                                     <div class="col-sm-10">
-                                       <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState"
-                                                ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
+                                       <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
+                                               ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)">
                                             <option value="">Select State</option>
                                             <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -441,9 +441,9 @@
                                 </div>
                                 <div ng-show="contact.lstCountry=='Other'"><label for="contact_region_{{$index}}"><span class="field-name">Region:</span></label><br>
                                     <div class="col-sm-10">
-                                        <textarea class="form-control" id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region"
-                                              ng-change="populateObjectProperty('contact.region', 'contact.provinceRegion')"
-                                              placeholder="Region" rows="1" cols="30" maxlength="50">
+                                        <textarea class="form-control" id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region" 
+                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.region)" 
+                                                  placeholder="Region" rows="1" cols="30" maxlength="50">
                                         </textarea>
                                     </div>
                                 </div>
@@ -682,18 +682,38 @@
 
     </div>
 
-        <div id="submit">
-            <input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
+         <div id="submit">
+            <input type="submit" value="Proceed to Submit" class="pull-right">
         </div>
         <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
         </div>
+        <br><br><br>
 
+        <div class="panel panel-primary">
+            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+            <div class="panel-body">
+                <div>
+                    <div id="saveData">
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    </div>
+                </div>
+                <br><br><br>
+                <div>
+                    <div id="loadData">
+                        <input type="file" id="loadfile"/>
+                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                            Import Form Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </form>
+  </div>
 
-</div>
 <div></div>
 <br><br><br>
 <div class="row pagedetails">
