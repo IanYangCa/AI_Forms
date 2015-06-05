@@ -586,8 +586,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}]}];
 
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-001-008";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-002-008";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0002.08";
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
