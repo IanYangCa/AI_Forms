@@ -25,6 +25,30 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse) {
         });
     }
 });
+
+angular.module('commonCtrl').directive('hcformDropDown', function ($parse) {
+	alert("bot here");
+    return function (scope, element, attrs) {
+        var ngModel = $parse(attrs.ngModel);
+        
+        $(function() {
+	        element.bind(
+	        	"blur",
+		        function() {
+	        		var thisElementVal = element.val();
+	        		var currentElement = angular.element("#" + element.attr("id"));
+	                var currentScope = currentElement.scope();
+	                alert("ha");
+	                currentScope.$apply(function(){         
+	                  //  var newDate = new Date(thisElementVal);
+	                 //   var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                 //   ngModel.assign(currentScope, convertedDate);
+	                });
+		        }
+		    );
+        });
+    }
+});
  
 angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function () {
 	
@@ -562,28 +586,29 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += '\r\n';
 
 				formData += boundary + '--';
+				alert(formData);
 
-				http({
-					method: 'POST',
-					url: serviceEndPoint,
-					headers: {
-						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
-						'Content-Length': formData.length
-
-					},
-					data: formData,
-					transformRequest: function (data) {
-						return data;
-					}
-				}).success(function (data, status, headers, config) {
-					var caseNo = data.caseNumber;
-					var submissionNo = data.submissionNumber;
-					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
-					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
-				}).error(function (data, status, headers, config, scope) {
-					alert("Form submission failed! " + status);
-				});
+//				http({
+//					method: 'POST',
+//					url: serviceEndPoint,
+//					headers: {
+//						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+//						'Content-Length': formData.length
+//
+//					},
+//					data: formData,
+//					transformRequest: function (data) {
+//						return data;
+//					}
+//				}).success(function (data, status, headers, config) {
+//					var caseNo = data.caseNumber;
+//					var submissionNo = data.submissionNumber;
+//					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+//					scope.form = form;
+//					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+//				}).error(function (data, status, headers, config, scope) {
+//					alert("Form submission failed! " + status);
+//				});
 			},
 			
 updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -682,7 +707,21 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 						var jsonDoc = x2js.xml_str2json(content);
 						for(var name in jsonDoc.package) {
 							//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
-							scope[name] = jsonDoc.package[name];
+							if(name=='contacts')
+							{
+								alert("here  I go" + jsonDoc.package[name].contact.length);
+								
+								//{"contact":[{"website":"ss"}]};//={"contact":[{"website":"ss"}]}//scope[name].contact;
+							}
+							else
+							{
+								scope[name] = jsonDoc.package[name];
+								alert("nnn" +scope[name].length);
+								alert("name" + name);
+							}
+							
+						
+							console.log("scope" + JSON.stringify(jsonDoc.package[name]));
 						}
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						scope.$apply();

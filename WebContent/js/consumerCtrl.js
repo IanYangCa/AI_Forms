@@ -567,40 +567,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-    $scope.exportSections = [
-            'form',
-            'report',
-            'submission',
-            'submitter',
-            'incident',
-            'product',
-            'productLabel',
-            'whereGotPrdct',
-            'documents',
-            'admin'
+    $scope.exportSections = ['form',
+                             'report',
+                             'submission',
+                             'submitter',
+                             'incident',
+                             'product',
+                             'productLabel',
+                             'whereGotPrdct',
+                             'documents',
+                             'admin'
         ];
 
-    $scope.exportExclusions = [
-        {'section': 'affectedPersons',  'field': '$$hashKey'},
-        {'section': 'submitter', 'field': 'lstCountry'},
-        {'section': 'submitter', 'field': 'otherCountry'},
-        {'section': 'submitter', 'field': 'lstProvince'},
-        {'section': 'submitter', 'field': 'lstState'},
-        {'section': 'submitter', 'field': 'region'},
-        {'section': 'productLabel', 'field': 'lstCountry'},
-        {'section': 'productLabel', 'field': 'otherCountry'},
-        {'section': 'productLabel', 'field': 'lstProvince'},
-        {'section': 'productLabel', 'field': 'lstState'},
-        {'section': 'productLabel', 'field': 'region'},
-        {'section': 'whereGotPrdct', 'field': 'lstCountry'},
-        {'section': 'whereGotPrdct', 'field': 'otherCountry'},
-        {'section': 'whereGotPrdct', 'field': 'lstProvince'},
-        {'section': 'whereGotPrdct', 'field': 'lstState'},
-        {'section': 'whereGotPrdct', 'field': 'region'}
-    ];
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+              				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+              				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}]}];
 
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-001-008";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-002-008";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0002.08";
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
@@ -624,16 +611,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.exportModel = function () {
         var language = $( "html" ).attr("lang");
         var nameSpace = "";
+        
         if (language == "en") {
             nameSpace = $scope.nameSpace;
         } else {
             nameSpace = $scope.nameSpaceF;
         }
-        var xmlDoc = commonCtrlMethods.submitFormData(
-        				$scope.exportSections,
-        				$scope.exportExclusions,
-        				nameSpace, $scope, $http);
-        //alert(xmlDoc);
+        
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+        				                              $scope.exportExclusions,
+        				                              nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------

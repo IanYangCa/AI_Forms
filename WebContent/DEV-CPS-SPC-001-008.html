@@ -542,6 +542,8 @@
 
     <div id="productLabel">
         <h2>Manufacturer from the product label or package - Section 5</h2>
+        <input type="text" style="display: none;" id="productLabel_catContactContextId" name="productLabel_catContactContextId" ng-model="productLabel.catContactContextId" 
+               ng-init="productLabel.catContactContextId='1'" value="1">
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
@@ -980,14 +982,19 @@
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 
     </div>
 
-        <div id="submit">
+         <div id="submit">
             <input type="submit" value="Proceed to Submit" class="pull-right">
         </div>
+<!--         <div id="exporttest"> -->
+<!--             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button"> -->
+<!--                 Export Test -->
+<!--             </button> -->
+<!--         </div> -->
         <br><br><br>
 
         <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body"/>
+            <div class="panel-body">
                 <div>
                     <div id="saveData">
                         <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
