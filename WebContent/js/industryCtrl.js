@@ -595,34 +595,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-    $scope.exportSections = [
-            'form',
-            'report',
-            'submission',
-            'submitter',
-            'incident',
-            'product',
-            'productLabel',
-            'whereGotPrdct',
-            'measure',
-            'documents',
-            'admin'
-        ];
-     
-        $scope.exportExclusions = [
-              {'section': 'submitter', 'fields': [{'name':'lstCountry'},
-                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-              {'section': 'productLabel', 'fields': [{'name':'lstCountry'},
-                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-              {'section': 'whereGotPrdct', 'fields': [{'name':'lstCountry'},
-                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-              {'section': 'incident.affectedPersons.affectedPerson', 'fields': [{'name':'ageYrs'},{'name':'ageRange'},
-                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-              {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}                
-        ];  
+    $scope.exportSections = ['form',
+                             'report',
+                             'submission',
+                             'submitter',
+                             'incident',
+                             'product',
+                             'productLabel',
+                             'whereGotPrdct',
+                             'measure',
+                             'documents',
+                             'admin'];
 
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+              				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+              				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}]}];
+    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0004.08";
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
@@ -647,31 +640,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.importFormData = function() {
+    	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'catPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
     	
-    	var checkBoxArrays = 
-			[ {'section': 'report.reportPurpose', 'fields': {'name':'catPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF':'reportPurposesF'}
-			 ];	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
 
     $scope.exportModel = function () {
         var language = $( "html" ).attr("lang");
-        var nameSpace = "";
-        if (language == "en") {
-            nameSpace = $scope.nameSpace;
-            reportPurposeObject = $scope.reportPurposes;
-        } else {
-            nameSpace = $scope.nameSpaceF;
-            reportPurposeObject = $scope.reportPurposesF;
-        }
-     // Empty previous values from array in order to store the new values.
+        var nameSpace= "";
+   	 	var reportPurposeObject;
+   	 	
+   	 	if (language == "en") {
+		 	nameSpace = $scope.nameSpace;
+		 	reportPurposeObject = $scope.reportPurposes;
+	 	} else {
+	 		nameSpace = $scope.nameSpaceF;
+	 		reportPurposeObject = $scope.reportPurposesF;
+	 	}
+ 	
+   	 	// Empty previous values from array in order to store the new values.
 	 	$scope.report.reportPurpose.catPurposeId = [];
 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);
-        var xmlDoc = commonCtrlMethods.submitFormData(
-        				$scope.exportSections,
-        				$scope.exportExclusions,
-        				nameSpace, $scope, $http);
-        //alert(xmlDoc);
+	    
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+        											  $scope.exportExclusions,
+        											  nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
