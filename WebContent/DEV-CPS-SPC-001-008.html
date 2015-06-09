@@ -166,9 +166,9 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="report_catProductSourceTypeId"><span class="field-name">Product Type:</span></label><br>
+                    <div class="form-group"><label for="report_catProductTypeId"><span class="field-name">Product Type:</span></label><br>
                         <div class="col-sm-10">
-                        <select class="form-control" id="report_catProductSourceTypeId" name="report_catProductSourceTypeId" ng-model="report.catProductSourceTypeId"/>
+                        <select class="form-control" id="report_catProductTypeId" name="report_catProductTypeId" ng-model="report.catProductTypeId"/>
                             <option value="">Select Product Type</option>
                             <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
                         </select></div>
@@ -321,8 +321,8 @@
         </div>
         <div class="form-group">
             <p><small>Provision of the information requested on this form is voluntary.</small></p>
-            <p><small>The personal information requested in this report is collected under the authority of the <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation
-            to consumer product safety, including monitoring product safety trends.
+            <p><small>The personal information requested in this submission is collected under the authority of the <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation
+            promotion and preservation of health, including monitoring trends.
             Failure to provide the personal information requested may affect Health Canada's ability to meet this purpose.</small></p>
             <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em>
             gives you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch
@@ -454,12 +454,12 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="incident_description" class="required"><span class="field-name">Describe the Incident:</span></label><br>
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the Incident:</span></label><br>
                         <div class="col-sm-10">
-                            <p><small>Characters remaining: <span>{{2000-incident.description.length}}</span></small></p>
+                            <p><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></p>
                         </div>
                         <div class="col-sm-10">
-                            <textarea class="form-control" id="incident_description" name="incident_description" ng-model="incident.description" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="40" maxlength="2000"></textarea>
+                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="40" maxlength="2000"></textarea>
                         </div>
                     </div>
                 </div>
@@ -528,12 +528,12 @@
             </div>
              <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_description" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span></label><br>
+                    <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span></label><br>
                         <div class="col-sm-10">
-                            <div class="pull-left"><small>Characters remaining: <span>{{1500-product.description.length}}</span></small></div>
+                            <div class="pull-left"><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></div>
                         </div>
                         <div class="col-sm-10">
-                            <textarea class="form-control" id="product_description" name="product_description" ng-model="product.description" required placeholder="Product description" rows="5" cols="40" maxlength="1500"></textarea>
+                            <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="40" maxlength="1500"></textarea>
                         </div>
                     </div>
                 </div>
@@ -543,7 +543,7 @@
     <div id="productLabel">
         <h2>Manufacturer from the product label or package - Section 5</h2>
         <input type="text" style="display: none;" id="productLabel_catContactContextId" name="productLabel_catContactContextId" ng-model="productLabel.catContactContextId" 
-               ng-init="productLabel.catContactContextId='1'" value="1">
+               ng-init="productLabel.catContactContextId='51765'" value="51765">
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
@@ -975,7 +975,6 @@
                         </div>
                         <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0001.08'" value="CPS-SPC-0001.08">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">
-                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" ng-init="form.formKey='HCFORM'" value="HCFORM">
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
                         <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51605" value="51605">

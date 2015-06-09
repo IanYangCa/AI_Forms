@@ -28,12 +28,12 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=report_regulatoryIdentifier</td>
+	<td>id=report_submitterFileNumber</td>
 	<td>123456</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_catProductSourceTypeId</td>
+	<td>id=report_catProductTypeId</td>
 	<td>label=Booster Seat</td>
 </tr>
 <tr>
@@ -158,7 +158,7 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=incident_description</td>
+	<td>id=incident_incidentDescription</td>
 	<td>Why is pinching available on the consumer form but not the Industry Form?</td>
 </tr>
 <tr>
@@ -198,7 +198,7 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_description</td>
+	<td>id=product_productDescription</td>
 	<td>Lifts your bottom so you can be higher in your seat</td>
 </tr>
 <tr>
