@@ -177,9 +177,9 @@
    			<h2>Product - Section 2</h2>
    			<div class="row">
 	   			<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_notifierRef"><span class="field-name">Notifier's Reference:</span></label><br>					
+		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Notifier's Reference:</span></label><br>					
 		    				<div class="col-sm-10">	
-		    						<textarea class="form-control" id="product_notifierRef" name="product_notifierRef" ng-model="product.notifierRef" placeholder="Notifier's Reference" rows="1" cols="40" maxlength="100"/>
+		    						<textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Notifier's Reference" rows="1" cols="40" maxlength="100"/>
 			    					</textarea>
 			    			</div>	
 		    		</div>
@@ -219,12 +219,12 @@
 	       	</div>
        		<div class="row">
 	   			<div class="col-md-6 pull-left">
-	    			<div class="form-group"><label for="product.description" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span></label><br>
+	    			<div class="form-group"><label for="product.productDescription" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span></label><br>
 		    			<div class="col-sm-10">
-		   					<div class="pull-left"><small>Characters remaining: <span>{{1500-product.description.length}}</span></small></div>    
+		   					<div class="pull-left"><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></div>    
 		   				</div>
 		    			<div class="col-sm-10">
-		    				<textarea class="form-control" id="product.description" name="product.description" ng-model="product.description" required placeholder="Product description" rows="5" cols="40" maxlength="1500"/>
+		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="40" maxlength="1500"/>
 		    				</textarea>
 						</div>
 		   			</div>
@@ -824,7 +824,6 @@
                         
                         <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0007.08'" value="CPS-SPC-0007.08">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">
-                        <input type="text" style="display: none;" id="form_formKey" name="form_formKey" ng-model="form.formKey" ng-init="form.formKey='HCFORM'" value="HCFORM">
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
                         <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51609" value="51609">

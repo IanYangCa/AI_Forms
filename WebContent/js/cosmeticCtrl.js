@@ -1,13 +1,6 @@
 
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-formApp.config( [
-          '$compileProvider',
-          function( $compileProvider )
-          {  
-        	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
-          }
-      ]);
 formApp.filter('getIngredientRangeById', function() {
 	  return function(input, id) {	    
 	    var len=input.length;
@@ -18,91 +11,6 @@ formApp.filter('getIngredientRangeById', function() {
 	    }
 	    return null;
 	  }
-	});
-//--- Detect change when the select drop down menu is chosen using cursor keys
-formApp.directive("select", function() {
-    return {
-      restrict: "E",
-      require: "?ngModel",
-      scope: false,
-      link: function (scope, element, attrs, ngModel) {
-        if (!ngModel) {
-          return;
-        }
-        element.bind("keyup", function() {
-          element.triggerHandler("change");
-        })       
-      }
-   }
-});
-
-formApp.directive('onFinishRender', function ($timeout) {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {
-    		if (scope.$last === true) {
-    			$timeout(function () {
-    				scope.$emit('ngRepeatFinished');
-    			});
-    		}
-    	}
-    }
-});
-
-formApp.directive('commonMessageDisplay', function() {
-	return {	
-	restrict: 'A',
-	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
-		{
-		
-			var language = $( "html" ).attr("lang"); 		
-			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
-				if(language=='en')
-				{
-					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
-					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
-					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
-					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
-					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
-					
-					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
-					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
-					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
-					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
-					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
-					$scope.documentType = commonCtrlLabels.documentType_en;
-					$scope.title = commonCtrlLabels.title_en;
-					
-					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
-					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
-					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
-					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
-					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;				
-				}
-				else if (language=='fr')
-				{
-					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
-					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
-					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
-					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
-					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
-					
-					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
-					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
-					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
-					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
-					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
-					$scope.documentType = commonCtrlLabels.documentType_fr;
-					$scope.title = commonCtrlLabels.title_fr;
-					
-					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
-					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
-					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
-					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
-					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
-				}
-	   		}
-		};
 	});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter,$http,commonCtrlMethods) {
@@ -496,11 +404,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };	
 	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
-		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,fieldsToEmpty);
+		 var parentIndex=null;
+		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,null,fieldsToEmpty);
     };
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) 	
-    { 
-    	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,fieldsToPopulate,fieldValueToAdd);
+    { alert("got in here" + index);
+    	var parentIndex=null;
+    	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
    
 
@@ -619,14 +529,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
  	 
 	 if(language=="en")
 	 {
-		 nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
+		 nameSpace = $scope.nameSpace;
 		 areaObject=$scope.areaProducts;
     	 formObject=$scope.formProducts;
     	 functionObject=$scope.functionProducts;    		 
 	 }
 	 else if(language="fr")
 	 {
-		 nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
+		 nameSpace = $scope.nameSpaceF;
 		 areaObject=$scope.areaProductsF;
     	 formObject=$scope.formProductsF;
     	 functionObject=$scope.functionProductsF;
@@ -668,14 +578,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
      	 
     	 if(language=="en")
     	 {
-    		 nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
+    		 nameSpace = $scope.nameSpace;
     		 areaObject=$scope.areaProducts;
         	 formObject=$scope.formProducts;
         	 functionObject=$scope.functionProducts;    		 
     	 }
     	 else if(language="fr")
     	 {
-    		 nameSpace = "http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
+    		 nameSpace = $scope.nameSpace;
     		 areaObject=$scope.areaProductsF;
         	 formObject=$scope.formProductsF;
         	 functionObject=$scope.functionProductsF;

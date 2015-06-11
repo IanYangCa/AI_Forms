@@ -26,8 +26,99 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse) {
     }
 });
 
+angular.module('commonCtrl').directive('commonMessageDisplay', function() {
+	return {	
+	restrict: 'A',
+	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
+		{
+		
+			var language = $( "html" ).attr("lang"); 		
+			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
+				if(language=='en')
+				{
+					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
+					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
+					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
+					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
+					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
+					
+					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
+					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
+					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
+					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
+					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
+					$scope.documentType = commonCtrlLabels.documentType_en;
+					$scope.title = commonCtrlLabels.title_en;
+					
+					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
+					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
+					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
+					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
+					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;				
+				}
+				else if (language=='fr')
+				{
+					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
+					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
+					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
+					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
+					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
+					
+					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
+					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
+					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
+					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
+					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
+					$scope.documentType = commonCtrlLabels.documentType_fr;
+					$scope.title = commonCtrlLabels.title_fr;
+					
+					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
+					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
+					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
+					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
+					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
+				}
+	   		}
+		};
+	});
+angular.module('commonCtrl').config( [
+                 '$compileProvider',
+                 function( $compileProvider )
+                 {  
+               	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+                 }
+             ]);
+
+       //--- Detect change when the select drop down menu is chosen using cursor keys
+angular.module('commonCtrl').directive("select", function() {
+           return {
+             restrict: "E",
+             require: "?ngModel",
+             scope: false,
+             link: function (scope, element, attrs, ngModel) {
+               if (!ngModel) {
+                 return;
+               }
+               element.bind("keyup", function() {
+                 element.triggerHandler("change");
+               })       
+             }
+          }
+       });
+angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinished');
+    			});
+    		}
+    	}
+    }
+});
 angular.module('commonCtrl').directive('hcformDropDown', function ($parse) {
-	alert("bot here");
+
     return function (scope, element, attrs) {
         var ngModel = $parse(attrs.ngModel);
         
@@ -38,7 +129,7 @@ angular.module('commonCtrl').directive('hcformDropDown', function ($parse) {
 	        		var thisElementVal = element.val();
 	        		var currentElement = angular.element("#" + element.attr("id"));
 	                var currentScope = currentElement.scope();
-	                alert("ha");
+	          
 	                currentScope.$apply(function(){         
 	                  //  var newDate = new Date(thisElementVal);
 	                 //   var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
@@ -491,49 +582,44 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		    	this.setLowestLevelObjectProperty(scope, regionPath, '');
 		    	this.setLowestLevelObjectProperty(scope, hiddenProvinceRegionPath, '');
 			},
-			resetCountryRelatedFieldsNgRepeatSection: function (sectionLst,scope,index, fieldsToEmpty) 
+			resetCountryRelatedFieldsNgRepeatSection: function (sectionLst,scope,index,parentIndex, fieldsToEmpty) 
 			{
 				var sectionsArr = sectionLst.split("."); 
 				var fieldsToEmptyArr = fieldsToEmpty.split(".");
 				var section= scope[sectionsArr[0]];
-				var counter=0;				
-				section =this.retrieveLastSectionInSectionList(sectionsArr,section);				
+				var counter=0;
+				sectionsArr[0]="";
+				section =this.retrieveLastSectionInSectionList(sectionsArr,section, index, parentIndex);				
 				$(section).each(function()
 				 {
-					var outerThis = this;
-					if(counter==index)
-					{ 
+					var outerThis = this;					 
 						$(fieldsToEmptyArr).each(function()
 						{
 							outerThis[this]="";
 						});
-					}
-					counter++;
 				 });
-			},
-			populateObjectPropertyNgRepeatSection:function(sectionLst,scope,index,fieldsToPopulate,fieldValueToAdd)
+			},		
+			populateObjectPropertyNgRepeatSection:function(sectionLst,scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd)
 			{
 				var sectionsArr = sectionLst.split(".");
 				var fieldsToPopulateArr = fieldsToPopulate.split(".");
+				var counter=0;	
 				var section= scope[sectionsArr[0]];
-				var counter=0;				
-				section =this.retrieveLastSectionInSectionList(sectionsArr,section);
+				sectionsArr[0]="";		
+				section =this.retrieveLastSectionInSectionList(sectionsArr,section, index, parentIndex);
+				//Removes the fields from the found single section object
 				$(section).each(function()
 				 {
 					var outerThis = this;
-					if(counter==index)
-					{ 
 						$(fieldsToPopulateArr).each(function()
 						{
 							outerThis[this]=fieldValueToAdd;
 						});
-					}					
-					counter++
 				 });
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
-				//var xmlDoc = commonCtrlMethods.exportAngularModel(sections, exclusions, nameSpace, scope);
+				alert("ha in export" + sections);
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -542,6 +628,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = angular.copy(scope[sections[i]]);
 					}
 				}
+				alert("ha in export11" + sections);
 				//working remove excluded tags
 				if (!!exclusions) {
 					arrayLength = exclusions.length;
@@ -550,15 +637,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						var sectionLst = exclusions[i].section;
 					 	var sectionsArr = sectionLst.split('.');
 					 	var section= formData[sectionsArr[0]];
-					 	var subSection;
-					 	var counter=0;
-						//Retrieve reference to last secton in section string
-					 	section =this.retrieveLastSectionInSectionList(sectionsArr,section);
-						//Retrieve list of fields to remove
-					 	this.removeFieldsFromSection(section,fields);
+					 	//Retrieve reference to last secton in section string
+					 	sectionsArr[0]="";	
+					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
 				}
-
+				alert("ha in export22" + sections);
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
@@ -577,15 +661,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += '\r\n';
 				formData += xmlDoc + '\r\n';
 				formData += '\r\n';
-
-				formData += boundary + '\r\n';
-				formData += 'Content-Disposition: form-data; name="attachments"; filename="spud.txt"\r\n';
-				formData += 'Content-Type: application/octet-stream\r\n';
-				formData += '\r\n';
-				formData += 'I am a SPUD!\r\n';
-				formData += '\r\n';
-
-				formData += boundary + '--';
 				alert(formData);
 
 //				http({
@@ -611,7 +686,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 //				});
 			},
 			
-updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
+			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -626,32 +701,117 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				scope.exportLink = "data:application/octet-stream;base64," + btoa(xmlDoc);
 			},
-			retrieveLastSectionInSectionList:function(sectionsArr,section)
+			//Retrieves the selected section object
+			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
 			{
-				var counter=0;
-				//Retrieve reference to last secton in section string
+				var indexArray =[];
+				if(parentIndex!=undefined && index!=undefined)
+				{	
+				indexArray.push(index);	
+				indexArray.push(parentIndex);							
+				}
+				else if(parentIndex==undefined && index!=undefined)
+				{
+					indexArray.push(index);					
+				}
+				var indexStr;
+				var i=0;
 				$(sectionsArr).each(function()
-		  		{
-					if(counter!=0)
+				{	
+					if(this!=undefined && this!="")
 					{
-		  				subSection = section[this];
+					 	subSection = section[this];
 						section = subSection;
+						if($.isArray(section))
+						{	
+							var counter=0;
+							indexStr = indexArray.pop();							
+							//retrieve the index to find specific array object							
+							$(section).each(function()
+							{
+								if(counter==indexStr)
+								{								
+									 section=this;
+								}
+								counter++;
+							});
+						}							
+					}		
+				});
+				return section;
+			},
+			retrieveLastSectionInSectionListExport:function(sectionsArr,section, fields)
+			{
+				//only used to access other methods
+				var accessMethodThis = this; 
+				
+				var arrayLength = sectionsArr.length;
+				var counter=1;	
+				var tempStorage = [];
+				var tempStorage1=[];
+				var isArray=false;
+				$(sectionsArr).each(function()
+				{					
+					if(this!=undefined && this!="")
+					{
+						var outerThis = this;
+						if(!isArray)
+						{alert("thisq" + this + "sectionq" + section[this].length);	
+							subSection = section[this];
+							
+							section=subSection;
+						}
+						else
+						{		alert("this" + this + "section" + section.length);
+							
+							$(section).each(function()
+							{							
+								if(counter==arrayLength)
+								{
+									accessMethodThis.removeFieldsFromSection(this[outerThis],fields);
+								}
+								else
+								{ 
+									var somet = this[outerThis];
+									section.splice(0,1);
+									section.push(somet);
+									alert("length " +section.length);
+									
+								}
+							});
+						}
+						if($.isArray(section) && counter!=arrayLength)
+						{	
+							$(section).each(function()
+							{	alert("this" + this + "section" + section.length);
+								
+								var temp=this;
+								section.pop();
+								section.push(temp);
+								
+							});	
+							isArray=true;
+						}			
+					}	
+					if(counter==arrayLength || arrayLength==1)
+					{
+						accessMethodThis.removeFieldsFromSection(section,fields);
 					}
-					counter++;
-		  		});
-					return section;
+					counter++
+				});
+				//return section;
 			},
 			removeFieldsFromSection: function(section,fields)
 			{
 				$(section).each(function()						
-						{
-							var outerThis = this; 						
-							//Remove fields from the scope object
-							$(fields).each(function()
-							{
-								delete outerThis[this.name];
-							});
-						});	
+				{
+					var outerThis = this; 					
+					//Remove fields from the scope object
+					$(fields).each(function()
+					{
+						delete outerThis[this.name];
+					});
+				});	
 			},
 			updateCheckBoxValue: function(scope, checkBoxArrays)
 			{				
@@ -667,8 +827,8 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 						 	var sectionsArr = sectionLst.split('.');
 						 	var section= scope[sectionsArr[0]];
 						 	var subSection;
-
-						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section);
+						 	sectionsArr[0]="";	
+						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
 							//Retrieve list of fields to updated (set is isSelected to true)				
 							//Retrieve reference to checkbox and set isSelected to true
 								var listProductIngredient ={};
@@ -689,8 +849,7 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 										});
 								});
 						}
-					}
-				
+					}				
 			},
 			
 			formDataImport: function(scope,checkBoxArrays) {
@@ -706,18 +865,14 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 						var x2js = new X2JS();
 						var jsonDoc = x2js.xml_str2json(content);
 						for(var name in jsonDoc.package) {
-							//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
 							if(name=='contacts')
 							{
 								alert("here  I go" + jsonDoc.package[name].contact.length);
-								
 								//{"contact":[{"website":"ss"}]};//={"contact":[{"website":"ss"}]}//scope[name].contact;
 							}
 							else
 							{
 								scope[name] = jsonDoc.package[name];
-								alert("nnn" +scope[name].length);
-								alert("name" + name);
 							}
 							
 						
@@ -755,7 +910,8 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 					 	var subSection;
 					 	var counter=0;
 						//Retrieve reference to last secton in section string
-					 	section =this.retrieveLastSectionInSectionList(sectionsArr,section);
+					 	sectionsArr[0]="";					 	
+					 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null, null);
 					 	//Retrieve list of fields to remove
 					 	this.removeFieldsFromSection(section,fields);
 					}
