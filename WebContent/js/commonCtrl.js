@@ -599,7 +599,7 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				scope.exportLink = "data:application/octet-stream;base64," + btoa(xmlDoc);
+				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
 			},
 			retrieveLastSectionInSectionList:function(sectionsArr,section)
 			{
@@ -677,16 +677,18 @@ updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				if(!!file) {
 					var reader = new FileReader();
 					reader.onload = function() {
-						var content = reader.result;
-						var x2js = new X2JS();
-						var jsonDoc = x2js.xml_str2json(content);
-						for(var name in jsonDoc.package) {
-							//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
-							scope[name] = jsonDoc.package[name];
-						}
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-						scope.$apply();
-						alert("Form data loaded from file");
+						scope.$apply(function () {
+							var content = reader.result;
+							var x2js = new X2JS();
+							var jsonDoc = x2js.xml_str2json(content);
+							for (var name in jsonDoc.package) {
+								//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
+								scope[name] = jsonDoc.package[name];
+							}
+							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+
+							alert("Form data loaded from file");
+						})
 					}
 					reader.onerror = function() {
 						alert("Unable to read data file");
