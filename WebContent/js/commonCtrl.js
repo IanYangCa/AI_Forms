@@ -692,7 +692,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				scope.exportLink = "data:application/octet-stream;base64," + btoa(xmlDoc);
+				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -996,4 +996,5 @@ function validateCaseNumber(caseNoId, errorMessage) {
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
 	});
+
 }
