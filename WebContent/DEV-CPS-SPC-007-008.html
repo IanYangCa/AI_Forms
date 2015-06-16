@@ -184,6 +184,26 @@
 			    			</div>	
 		    		</div>
 		    	</div>
+		    	<!-- new stuff ----------------------------------------------------->
+		    	<div class="col-md-6 pull-left">
+		   			<div class="form-group"><label for="product_newText"><span class="field-name">Product new text</span></label><br>					
+		    				<div class="col-sm-10">	
+		    						<textarea class="form-control" id="product_newText" name="product_newText" ng-model="product.newText" placeholder="product new text" rows="1" cols="40" maxlength="100"/>
+			    					</textarea>
+			    			</div>	
+		    		</div>
+		    	</div>
+		    	<div class="form-group"><label for="product_catPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
+            basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). Select Yes or No.</span></label><br>
+                    <div class="col-sm-10">
+                        <select class="form-control" id="product_catPrivacyNoticeCbiId" name="product_catPrivacyNoticeCbiId" ng-model="product.catPrivacyNoticeCbiId" required>
+                                <option value="">Select a value</option>
+                                <option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>
+                        </select>
+                    </div>
+        </div>
+		    	
+		    	<!-- end of new stuff ----------------------------------------------------->
 		    	<div class="col-md-6 pull-left">
 		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Primary Product Brand and Name:</span></label><br>					
 		    					<div class="col-sm-10">
@@ -639,24 +659,24 @@
 	   			<div class="panel-body">	   				 	   				 		
 			   		<div class="row">
 			   			<div class="col-md-6 pull-left"> 
-					   		<div class="form-group"><label for="ingredient_ingredientName" class="required"><span class="field-name">Name:</span></label><br>					
+					   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Name:</span></label><br>					
 				    			<div class="col-sm-10">
-				    				<textarea class="form-control" id="ingredient_ingredientName" name="ingredient_ingredientName" ng-model="ingredient.name" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
+				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName" ng-model="ingredient.ingredientName" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
 				    		</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right"> 	
-				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.name,$index)">Search Ingredient
+				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Search Ingredient
 		            	 		</button>
 		            	 	</div>
 		            	</div>
             	 	</div>
             	 	 <div class="row">
 				   		<div class="col-md-6 pull-left">  
-							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range"><span class="field-name">Range Code:</span></label>
+							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code:</span></label>
     							<div class="col-sm-10">
-    							  <select class="form-control" id="ingredient_range" name="ingredient_range" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated"/>
+    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated"/>
     							  	<option value="">Select Range Code</option> 
     							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
@@ -664,25 +684,25 @@
 					</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">	    		
-							<div class="form-group"><label for="ingredient_lowerlimit" class="required"><span class="field-name">Lower Limit%:</span></label><br>
+							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
 				    			</div>
 		   					</div>				    		    		
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">  
-							 <div class="form-group"><label for="ingredient_upperlimit" class="required"><span class="field-name">Upper Limit%:</span></label><br>
+							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_upperlimit" name="ingredient_upperlimit" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
 				    			</div>
 		   					</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">				    		
-								<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">May contain:</span></label><br>
+								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May contain:</span></label><br>
 									<div class="col-sm-10">
-										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain" name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
+										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain_{{$index}}" lower-limit name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
 									</div>
 								</div>
 								  		
@@ -690,16 +710,16 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left"> 				    	
-						    <div class="form-group"><label for="ingredient_registryConditionIdentE"><span class="field-name">Search Result Constant:</span></label><br>					
+						    <div class="form-group"><label for="ingredient_catIngredientValidationIdStr_{{$index}}"><span class="field-name">Search Result Constant:</span></label><br>					
 						    		<div class="col-sm-10"> 
-						    			 <input class="form-control" type="text" id="ingredient_registryConditionIdentE" name="ingredient_registryConditionIdentE" ng-model="ingredient.registryConditionIdentE" readonly="readonly"/>
+						    			 <input class="form-control" type="text" id="ingredient_catIngredientValidationIdStr_{{$index}}" name="ingredient_catIngredientValidationIdStr" ng-model="ingredient.catIngredientValidationIdStr" readonly="readonly"/>
 						    		</div> 
 					    	</div>
 					    </div>
 					    <div class="col-md-6 pull-right"> 				    	
-						    <div class="form-group"><label for="ingredient_conditionTextE"><span class="field-name">Note:</span></label><br>					
+						    <div class="form-group"><label for="ingredient_conditionTextE_{{$index}}"><span class="field-name">Note:</span></label><br>					
 						    	<div class="col-sm-10">    						
-						    		 <textarea class="form-control" id="ingredient_conditionTextE" name="ingredient_conditionTextE" ng-model="ingredient.conditionTextE" readonly="readonly"/></textarea>
+						    		 <textarea class="form-control" id="ingredient_conditionTextE_{{$index}}" name="ingredient_conditionTextE" ng-model="ingredient.conditionTextE" readonly="readonly"/></textarea>
 						    	
 						    	</div>
 					    	</div>
@@ -761,7 +781,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Remove Document {{$index +1}}</button></div>
                         </div>                        
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button"  class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Remove All</button></div>
                
                 </div>
             </div>        
@@ -839,7 +859,7 @@
       <br><br><br>
        <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body"/>
+            <div class="panel-body">
                 <div>
                     <div id="saveData">
                         <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>

@@ -1038,7 +1038,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Enlever document {{$index +1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Enlever tout</button></div>
                 </div>
             </div>        
     </div>

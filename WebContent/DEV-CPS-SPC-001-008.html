@@ -310,10 +310,10 @@
         </div>
         
         <div><h3>Privacy Notice</h3></div>
-        <div class="form-group"><label for="submitter_releaseInfoId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+        <div class="form-group"><label for="submitter_catPersonalInfoReleaseId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
                safety and/or to the supplier of the product so that they may evaluate this incident. Select Yes or No.</span></label>
                 <div class="col-sm-10">
-                    <select class="form-control" id="submitter_releaseInfoId" name="submitter_releaseInfoId" ng-model="submitter.releaseInfoId" required/>
+                    <select class="form-control" id="submitter_catPersonalInfoReleaseId" name="submitter_catPersonalInfoReleaseId" ng-model="submitter.catPersonalInfoReleaseId" required/>
                             <option value="">Select a value</option>
                             <option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
                     </select> 
@@ -860,7 +860,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Remove Document {{$index+1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Remove All</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Remove All</button></div>
                 </div>
             </div>        
     </div>
@@ -984,11 +984,11 @@
          <div id="submit">
             <input type="submit" value="Proceed to Submit" class="pull-right">
         </div>
-<!--         <div id="exporttest"> -->
-<!--             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button"> -->
-<!--                 Export Test -->
-<!--             </button> -->
-<!--         </div> -->
+         <div id="exporttest">
+             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button"> 
+                 Export Test 
+             </button> 
+         </div> 
         <br><br><br>
 
         <div class="panel panel-primary">

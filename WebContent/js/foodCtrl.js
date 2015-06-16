@@ -173,7 +173,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
-                               {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}];
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/FD-DA-0002.08";

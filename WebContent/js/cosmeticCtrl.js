@@ -1,6 +1,38 @@
 
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+formApp.directive('lowerLimit', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {
+ 	         var thisElementVal = ele.val();
+	         ele.trigger("focus");
+	         $("#ingredient_upperlimit").focus(); 
+	         $("#ingredient_lowerlimit").focus();
+	         $("#ingredient_upperlimit").focus();  
+	      });
+	    }
+	  }
+	});
+
+formApp.directive('upperLimit', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {   
+	         var thisElementVal = ele.val();
+	        ele.trigger("focus");
+	         $("#ingredient_lowerlimit").focus();
+	         $("#ingredient_upperlimit").focus();  
+	         $("#ingredient_lowerlimit").focus();
+
+	      });
+	    }
+	  }
+	});
+
+
 formApp.filter('getIngredientRangeById', function() {
 	  return function(input, id) {	    
 	    var len=input.length;
@@ -20,7 +52,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	            event.preventDefault();
 	        }
 	    });
-    
+
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
@@ -207,29 +239,64 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
     { 
         var conditionText="";
+        var catIngredientValidationIds;
 		if(language=='en')
 		{
 			conditionText = data.conditions.text.en;
+			catIngredientValidationIds=$scope.catIngredientValidationIdsE;
 		}
 		else if(language=="fr")
 		{
 			conditionText = data.conditions.text.fr;
+			catIngredientValidationIds=$scope.catIngredientValidationIdsF;
 		}
     	$scope.$apply(function() {    		
     		angular.forEach($scope.ingredients.ingredient, function(value, key) 
     		{
     		    if(key==index)
     		    {	
-    		    	  value.catIngredientValidationId=data.conditions.type;
-    		    	  value.registryConditionIdentE = data.conditions.id;
-    		    	  value.registryConditionIdentF = data.conditions.id;
-    		    	  value.conditionTextE=conditionText;
-    		    	  value.conditionTextF=conditionText;
-    		    	  value.externalIdentifier = "";//data.substance.id     				    	        
+    		    	var catIngredId = $scope.mapStringToId(data.conditions.type,catIngredientValidationIds);
+    		    		value.catIngredientValidationId=catIngredId;
+    		    		value.catIngredientValidationIdStr=data.conditions.type;
+    		    		value.registryConditionIdentE = data.conditions.id;
+    		    		value.registryConditionIdentF = data.conditions.id;
+    		    		value.conditionTextE=conditionText;
+    		    		value.conditionTextF=conditionText;
+    		    		value.externalIdentifier = "";   				    	        
     		    }
     		});
     	});    	
     };
+    $scope.catIngredientValidationIdsE=[
+                 	 {"id": "1", "catId": "520053","name": "Not_found"},                
+                 	 {"id": "2", "catId": "520054","name": "Unknown"},                
+                 	 {"id": "3", "catId": "520056","name": "Restricted"}, 
+                 	 {"id": "4", "catId": "520057","name": "Known"}, 
+                 	 {"id": "5", "catId": "520055","name": "Prohibited"}, 
+                 	 {"id": "6", "catId": "520068","name": "validation_service_unavailable"} 
+                   ];
+    $scope.catIngredientValidationIdsF=[
+                                   	 {"id": "1", "catId": "520053","name": "Non_Trouvé"},                
+                                   	 {"id": "2", "catId": "520054","name": "Inconnu"},                
+                                   	 {"id": "3", "catId": "520056","name": "Restreint"}, 
+                                   	 {"id": "4", "catId": "520057","name": "Connu"}, 
+                                   	 {"id": "5", "catId": "520055","name": "Interdit"}, 
+                                   	 {"id": "6", "catId": "520068","name": "service_non_disponible"} 
+                                     ];
+    //Map the current text value to the id
+    $scope.mapStringToId = function (valueStr,catIngredientValidationIds)
+    {
+    	var catIdVal;
+    	 angular.forEach(catIngredientValidationIds, function(value, key) 
+    		 		{
+    		 		    if(value.name.toUpperCase() == valueStr.toUpperCase())    		 		    	
+    		 		    {	
+    		 		    	catIdVal=value.catId;
+    		 		    	return catIdVal;
+    		 		    }
+    		 		});	
+    	return catIdVal;
+    },
     //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
     //the selected value shown in the ingredient range code menu
     $scope.resetRangeDropDownMenu = function(ingredient)
@@ -408,7 +475,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,null,fieldsToEmpty);
     };
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) 	
-    { alert("got in here" + index);
+    { 
     	var parentIndex=null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
@@ -495,6 +562,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
   ];
 
+    ///TEST ------------------------------------------------------------
+    $scope.lstcbiClaim = [
+                          {"id": "52390", "name": "Yes"},
+                          {"id": "52391", "name": "No"}
+                      ];
+    
+    ///end of testing 
  
   //Start of import function-------------------------------------------------------------------------------------------------------
     $scope.exportSections = [
@@ -514,7 +588,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
        	                  {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'documents.document','fields': [{'name':'fileDataUrl'}]}                
+       	               {'section': 'ingredients.ingredient', 'fields': [{'name':'catIngredientValidationIdStr'}]}, 
+       	        	//TESTINg --------------------
+       				  {'section': 'product', 'fields': [{'name':'catPrivacyNoticeCbiId'},{'name':'newText'}]},
+       				  //----------------------------end of testing
+       	               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}               
        	                 ];    
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
@@ -560,8 +638,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.importFormData = function() {
 		var checkBoxArrays = 
 			[ {'section': 'product.area', 'fields': {'name':'catProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
-			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
-			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
+			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},			
+			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 
@@ -599,7 +677,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	 
     	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
     	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
-    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
+    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId); 
+    	 
+    	///TEST ------------------------------------------------------------
+    	 alert("here I go" + $scope.product.catPrivacyNoticeCbiId +  $scope.product.newText);
+    	 
+    	 $scope.product.categories={};
+    	 $scope.product.categories.category=[{}];
+    	 $scope.product.categories.category.push({"name":"product_catPrivacyNoticeCbiId","id":$scope.product.catPrivacyNoticeCbiId});
+    	 $scope.product.categories.category.push({"name":"product_newText","id":$scope.product.catPrivacyNoticeCbiId});
+    	// $scope.product.categories.category.name.push("newText");
+    //	 $scope.product.categories.category.id.push($scope.product.newText);
+    	//	$scope.product.categories.catProductCategoryId.push($scope.product.catPrivacyNoticeCbiId);
+    	//	$scope.product.categories.catProductCategoryId.push($scope.product.catPrivacyNoticeCbiId);
+    //		$scope.product.categories.catProductCategoryId.push($scope.product.newText);
+    	    	 
+    	 ///end of testing
  
 		   var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,

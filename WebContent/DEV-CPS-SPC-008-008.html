@@ -699,9 +699,9 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left"> 				    	
-						    <div class="form-group"><label for="ingredient_registryConditionIdentF"><span class="field-name">Résultat de recherche :</span></label><br>					
+						    <div class="form-group"><label for="ingredient_catIngredientValidationIdStr"><span class="field-name">Résultat de recherche :</span></label><br>					
 						    		<div class="col-sm-10"> 
-						    			 <input class="form-control" type="text" id="ingredient_registryConditionIdentF" name="ingredient_registryConditionIdentF" ng-model="ingredient.registryConditionIdentF" readonly="readonly"/>
+						    			 <input class="form-control" type="text" id="ingredient_catIngredientValidationIdStr" name="ingredient_catIngredientValidationIdStr" ng-model="ingredient.catIngredientValidationIdStr" readonly="readonly"/>
 						    		</div> 
 					    	</div>
 					    </div>
@@ -771,7 +771,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Enlever document {{$index +1}}</button></div>
                         </div>                        
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteAllDocuments()">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Enlever tout</button></div>
                 </div>
             </div>        
     </div>  
@@ -848,7 +848,7 @@
       <br><br><br>
        <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body"/>
+            <div class="panel-body">
                 <div>
                     <div id="saveData">
                         <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>

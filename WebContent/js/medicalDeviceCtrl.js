@@ -89,8 +89,6 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      $scope.addOrganization = function (index) {
     	 
     	$scope.devices.device[index].organizations.organization.push({});    
-    	alert("bbbb" + $scope.devices.device[index].organizations.length);
-    	alert("bbbb" + $scope.devices.device[index].organizations.organization.length);
      }; 
 
      $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
@@ -215,10 +213,10 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      $scope.reportPurposes = [
  	    {"text":"Preliminary report for incident occurring IN Canada per Medical  \n Device Regulations paragraph 60.(1)(a)(i) (10-day)", "value":"1", "isSelected":false},
         {"text":"Preliminary report for incident occurring IN Canada per  \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 60.(1)(a)(i) (30-day)","value":"518074", "isSelected":false},
-        {"text":"Preliminary report for incident   \n occurring OUTSIDE of Canada per   \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 60.(1)(b)","value":"518075", "isSelected":false},
-        {"text":"Final report per   \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 61.(1)","value":"518075", "isSelected":false},
+        {"text":"Preliminary report for incident   \n occurring OUTSIDE of Canada per   \n &lt;abbr title='Medical Device Regulations'&gt;MDR&lt;/abbr&gt; paragraph 60.(1)(b)","value":"518075", "isSelected":false},
+        {"text":"Final report per   \n  <abbr title='Medical Device Regulations'>MDR </abbr> paragraph 61.(1)","value":"518075", "isSelected":false},
         {"text":"Incident report per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 77 \n (for devices authorized under Special Access)","value":"518075", "isSelected":false},
-        {"text":"Voluntary reporting of an incident", "isSelected":false}
+        {"text":"Voluntary reporting of an incident", "value":"","isSelected":false}
         ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
@@ -347,8 +345,8 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      ];	
      
      $scope.lstWeightOptions= [
-        {"id": "1", "name": "Kilograms"},                
-        {"id": "2", "name": "Pounds"}
+        {"id": "1", "name": "Kg"},                
+        {"id": "2", "name": "Lbs"}
      ];
   
      $scope.lstWeightOptionsF= [
@@ -425,7 +423,7 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
         {"id": "2", "name": "Non"}
      ];
     
-     $scope.lstDeviceOptions= [
+     $scope.lstDeviceStatus= [
         {"id": "1", "name": "Investigation Testing"},
         {"id": "2", "name": "Licensed"},
         {"id": "3", "name": "Not Applicable"},
@@ -434,7 +432,7 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
         {"id": "4", "name": "Unknown"}
      ]; 
     
-     $scope.lstDeviceOptionsF= [
+     $scope.lstDeviceStatusF= [
         {"id": "1", "name": "Essais expérimentaux"},
         {"id": "2", "name": "Homologué"},
         {"id": "3", "name": "Non applicable"},
@@ -456,12 +454,12 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
                     	     'documents',
                     	     'admin'];
 
-     $scope.exportExclusions = [//{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                              // {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
-                               // {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
-                              //  {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
+     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
+                               {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-               				   // {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
+               				    {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-DM-0001-08";

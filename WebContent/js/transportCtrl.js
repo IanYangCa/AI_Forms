@@ -1,208 +1,25 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-formApp.config( [
-          '$compileProvider',
-          function( $compileProvider )
-          {  
-        	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
-          }
-      ]);
-
-//--- Detect change when the select drop down menu is chosen using cursor keys
-formApp.directive("select", function() {
-    return {
-      restrict: "E",
-      require: "?ngModel",
-      scope: false,
-      link: function (scope, element, attrs, ngModel) {
-        if (!ngModel) {
-          return;
-        }
-        element.bind("keyup", function() {
-          element.triggerHandler("change");
-        })       
-      }
-   }
-});
-
-
-formApp.directive('onFinishRender', function ($timeout) {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {
-    		if (scope.$last === true) {
-    			$timeout(function () {
-    				scope.$emit('ngRepeatFinished');
-    			});
-    		}
-    	}
-    }
-});
-
-formApp.directive('commonMessageDisplay', function() {
-	return {	
-	restrict: 'A',
-	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
-		{
-			var language = $( "html" ).attr("lang");			
-			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
-				if(language=='en')
-				{
-					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
-					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
-					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
-					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
-					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
-					
-					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
-					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
-					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
-					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
-					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
-					
-					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
-					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
-					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
-					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
-					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
-				
-				}
-				else if (language=='fr')				{
-					
-					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
-					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
-					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
-					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
-					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
-					
-					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
-					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
-					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
-					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
-					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
-					
-					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
-					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
-					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
-					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
-					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
-					
-
-				}
-	   		}
-		};
-	});
-
-
-formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMethods', function ($scope, $upload, $filter,commonCtrlMethods) {
-	$scope.storeDocument = function (files) {		   	 
-		if (files && files.length) 
-		{ 		      	    
-			$scope.filesRejected.splice(1);
-			$scope.fileSuccessMessage={'successMessage':''};
-		    $(files).each(function () {	     			
-			    var reader = new FileReader();
-				var filename=this.name;
-				var size = this.size;
-				var type=this.type;
-				var isMatch=false;		
-				var errorMessage="";	    
-				$scope.fileCheckingError.splice(1); 
-				isMatch =commonCtrlMethods.checkDuplicateFiles(filename,$scope.documents);
-				errorMessage=$scope.duplicationMsg;
-				if(isMatch)
-				{
-					$scope.fileCheckingError.push({'errorMessage':errorMessage});
-				};   
-				isMatch = commonCtrlMethods.checkMimeType(filename,$scope.fileExtensionList);
-				errorMessage=$scope.mimeTypeNotAcceptMsg;
-				if(isMatch)
-				{
-					$scope.fileCheckingError.push({'errorMessage':errorMessage});
-				};			
-				var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,$scope.totalFileSize,$scope.fileCheckingError,$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg);
-				if(isSizeMaxExceed==1)
-				{
-					$scope.fileCheckingError.push({'errorMessage':$scope.singleFileSizeMaxExceedMsg});
-				}
-				else if(isSizeMaxExceed==2)
-				{
-					$scope.fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-				};					      		
-				//Process file and store as dataURL into documents array
-				if($scope.fileCheckingError.length==1)
-				{	
-					//Use fileReader to load the file and store into documents array
-					$scope.processFile(commonCtrlMethods,reader,filename,size,$scope.documents,$scope.duplicationMsg,$scope.fileCheckingError,$scope.totalFileSize,$scope.fileSuccessMessage,$scope.fileUploadSuccessMsg,$scope.filesRejected)
-					//Use fileReader to read as a dataURL
-					reader.readAsDataURL(this); 
-				}
-				else
-				{				        	
-					$scope.filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
-				}
-			});
-		} 
-	};
+formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-	 // Start: handle adding/removing documents  
-    $scope.fileCheckingError=[{'errorMessage':''}];
-    $scope.fileSuccessMessage={'successMessage':''};
-    $scope.totalFileSize={'size':0};
-    $scope.filesRejected=[{'filename':''}];
-    $scope.documents= [ {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''}];   
-    $scope.processFile = function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected)
-    {    	
-    	//Use fileReader to load the file and store into documents array
-        reader.onload = function(e)
-        {
-        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
-        	var errorMessage =duplicationMsg; 
-        	if(isMatch){fileCheckingError.push({'errorMessage':errorMessage});};        	
-        	if(fileCheckingError.length==1)				        		
-	      	{	
-        		totalFileSize.size=totalFileSize.size+ size;
-        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-        		//$scope.apply is used to display the new uploaded file immediately 					        		
-        		$scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size });})
-	      	}
-        	else
-        	{				        		
-        		$scope.$apply(function() {filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});	});
-			}
-	    }    	
-    }    
-    $scope.addDocument = function () {
-    	$scope.documents.push( {'fileName':'', 'fileDataUrl':'', 'fileType': '', 'fileTitle': '','fileSize':''});       
-    };
-    $scope.deleteDocument = function (index){    	 
-    	$scope.fileCheckingError.splice(1);
-    	$scope.filesRejected.splice(1); 
-    	$scope.fileSuccessMessage={'successMessage':''};
-        var totalFileSizeTemp =$scope.totalFileSize.size;
-        var currentSelectedFileSize = $scope.documents[index].fileSize;
-        var totalFileSizeNew= totalFileSizeTemp - currentSelectedFileSize;
-        $scope.totalFileSize.size =totalFileSizeNew;
-      	if($scope.totalFileSize.size>100000000)
-	    {
-	      	fileCheckingError.push({'errorMessage':$scope.totalFileSizeMaxExceedMsg});
-	      	$scope.totalFileSize.size =totalFileSizeTemp;
-	    }
-        $scope.documents.splice(index, 1);
-    };    
-    $scope.deleteAllDocuments = function()
-    {  
-    	$scope.documents.splice(1);
-    	$scope.totalFileSize.size= 0;
-    	$scope.fileCheckingError.splice(1);
-    	$scope.filesRejected.splice(1); 
-    	$scope.fileSuccessMessage={'successMessage':''};
-    }  
-    // End: handle adding/removing documents. 
+	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+	//the messages are properly set based on language.  
+	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	// End: handle adding/removing documents.
+//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
-  //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-  
-  //----------------------------START OF CALLING COMMON FUNCTIONS----------------------------------------------------------
+	 //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
     };
@@ -218,7 +35,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };
-  //----------------------------END OF CALLING COMMON FUNCTIONS----------------------------------------------------------------
+	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
   //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
     $scope.lstPrograms= [
@@ -309,31 +126,90 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','commonCtrlMetho
 //     
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-      $scope.exportModel = function () {
+   //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+     $scope.exportSections = ['form',
+                              'report',
+                              'submission',
+                              'submitter',                                   
+                              'documents',
+                              'admin'
+         ];
 
-          var nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-001-008";
+     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
-              var xmlDoc = commonCtrlMethods.exportAngularModel([
-                  'form',
-                  'report',
-                  'submission',
-                  'submitter',                                   
-                  'admin'
-              ],[                  
-                  {'section': 'submitter', 'field': 'lstCountry'},
-                  {'section': 'submitter', 'field': 'otherCountry'},
-                  {'section': 'submitter', 'field': 'lstProvince'},
-                  {'section': 'submitter', 'field': 'lstState'},
-                  {'section': 'submitter', 'field': 'region'}                  
-                  ],nameSpace, $scope, $http);
-              alert(xmlDoc);
+     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-001-008";
+     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/HCT-TSC-002-008";
 
-      };
+     $scope.formDataChange = function() {
+     	var language = $( "html" ).attr("lang");
+     	var nameSpace= "";
+    	 	
+    	 	if (language == "en") {
+ 		 	nameSpace = $scope.nameSpace;
+ 	 	} else {
+ 	 		nameSpace = $scope.nameSpaceF;
+ 	 	}
+         
+ 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+ 	    									$scope.exportExclusions,
+ 	    									nameSpace, $scope)
+     };
 
-      //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+     $scope.importFormData = function() {
+         commonCtrlMethods.formDataImport($scope);
+     };
+
+     $scope.exportModel = function () {
+         var language = $( "html" ).attr("lang");
+         var nameSpace = "";
+         
+         if (language == "en") {
+             nameSpace = $scope.nameSpace;
+         } else {
+             nameSpace = $scope.nameSpaceF;
+         }
+         
+         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+         				                              $scope.exportExclusions,
+         				                              nameSpace, $scope, $http);
+         //console.log(xmlDoc);
+     };
+     $scope.exportModel = function () {
+     	 var language = $( "html" ).attr("lang");
+     	 var nameSpace="";
+     	 var areaObject;
+     	 var formObject;
+     	 var functionObject;
+      	 
+     	 if(language=="en")
+     	 {
+     		 nameSpace = $scope.nameSpace;     				 
+     	 }
+     	 else if(language="fr")
+     	 {
+     		 nameSpace = $scope.nameSpace;     		
+     	 }
+ 		   var xmlDoc = commonCtrlMethods.submitFormData(
+ 	   				$scope.exportSections,
+ 	   				$scope.exportExclusions,
+ 	   				nameSpace, $scope, $http);
+     };
+ 
+     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+     
  }]);
 
+ window.onbeforeunload = function (event) {
+     var message = 'Sure you want to leave?';
+     if (typeof event == 'undefined') {
+         event = window.event;
+     }
+     if (event) {
+         event.returnValue = message;
+     }
+     return message;
+ };
 //JQuery validation function.
 //Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 //YYYY-xxxxxx, ex. 2014-000001.

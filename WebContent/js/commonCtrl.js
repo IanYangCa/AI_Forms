@@ -3,7 +3,7 @@ angular.module('commonCtrl', []);
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
 // the angular model will not be updated.
-angular.module('commonCtrl').directive('hcformDatepicker', function ($parse) {
+angular.module('commonCtrl').directive('hcformDatepicker', function ($parse,$filter) {
     return function (scope, element, attrs) {
         var ngModel = $parse(attrs.ngModel);
         
@@ -15,10 +15,9 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse) {
 	        		var currentElement = angular.element("#" + element.attr("id"));
 	                var currentScope = currentElement.scope();
 	                
-	                currentScope.$apply(function(){         
+	                currentScope.$apply(function(){   
 	                    var newDate = new Date(thisElementVal);
-	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-	                    ngModel.assign(currentScope, convertedDate);
+	                    ngModel.assign(currentScope,newDate.toISOString().substring(0, 10));
 	                });
 		        }
 		    );
@@ -117,29 +116,23 @@ angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
     	}
     }
 });
-angular.module('commonCtrl').directive('hcformDropDown', function ($parse) {
 
-    return function (scope, element, attrs) {
-        var ngModel = $parse(attrs.ngModel);
-        
-        $(function() {
-	        element.bind(
-	        	"blur",
-		        function() {
-	        		var thisElementVal = element.val();
-	        		var currentElement = angular.element("#" + element.attr("id"));
-	                var currentScope = currentElement.scope();
-	          
-	                currentScope.$apply(function(){         
-	                  //  var newDate = new Date(thisElementVal);
-	                 //   var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-	                 //   ngModel.assign(currentScope, convertedDate);
-	                });
-		        }
-		    );
-        });
-    }
-});
+angular.module('commonCtrl').directive('ngConfirmBox', [
+                                 function() {
+                                   return {
+                                     link: function(scope, element, attr) {
+                                       var msg = "Are you sure?";
+                                       var clickAction = attr.confirmClick;
+                                       element.bind('click', function(event) {
+                                         if (window.confirm(msg)) {
+                                           scope.$eval(clickAction);
+                                           scope.$apply();                                           
+                                         }
+                                       });
+                                     }
+                                   };
+                                 }
+                               ]);
  
 angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function () {
 	
@@ -619,7 +612,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
-				alert("ha in export" + sections);
+				alert("here");
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -628,7 +621,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = angular.copy(scope[sections[i]]);
 					}
 				}
-				alert("ha in export11" + sections);
 				//working remove excluded tags
 				if (!!exclusions) {
 					arrayLength = exclusions.length;
@@ -638,11 +630,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					 	var sectionsArr = sectionLst.split('.');
 					 	var section= formData[sectionsArr[0]];
 					 	//Retrieve reference to last secton in section string
-					 	sectionsArr[0]="";	
+					 	sectionsArr[0]="";
+						//sectionsArr.slice(0,1);
+						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
 				}
-				alert("ha in export22" + sections);
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
@@ -743,27 +736,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			retrieveLastSectionInSectionListExport:function(sectionsArr,section, fields)
 			{
 				//only used to access other methods
-				var accessMethodThis = this; 
-				
+				var accessMethodThis = this; 				
 				var arrayLength = sectionsArr.length;
 				var counter=1;	
-				var tempStorage = [];
-				var tempStorage1=[];
 				var isArray=false;
+				var tempVar;
+				var tempArray1;
+				var subSection;
 				$(sectionsArr).each(function()
 				{					
 					if(this!=undefined && this!="")
 					{
 						var outerThis = this;
 						if(!isArray)
-						{alert("thisq" + this + "sectionq" + section[this].length);	
+						{
 							subSection = section[this];
-							
 							section=subSection;
 						}
 						else
-						{		alert("this" + this + "section" + section.length);
-							
+						{		
+							 tempArray1=[];
 							$(section).each(function()
 							{							
 								if(counter==arrayLength)
@@ -772,24 +764,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 								}
 								else
 								{ 
-									var somet = this[outerThis];
-									section.splice(0,1);
-									section.push(somet);
-									alert("length " +section.length);
-									
-								}
+									tempVar = this[outerThis];
+									tempArray1.push(tempVar);
+								}								
 							});
+							section=tempArray1;
 						}
 						if($.isArray(section) && counter!=arrayLength)
-						{	
+						{	tempArray1=[];
 							$(section).each(function()
-							{	alert("this" + this + "section" + section.length);
-								
-								var temp=this;
-								section.pop();
-								section.push(temp);
-								
+							{	
+								tempVar=this;								
+								tempArray1.push(tempVar);
 							});	
+							section=tempArray1;
 							isArray=true;
 						}			
 					}	
