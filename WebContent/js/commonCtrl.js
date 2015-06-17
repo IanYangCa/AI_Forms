@@ -655,6 +655,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += 'Content-Type: application/octet-stream\r\n';
 				formData += '\r\n';
 				formData += xmlDoc + '\r\n';
+				var documents = scope.documents.document;
+				for(var i = 0; i < documents.length; i++) {
+					var document = documents[i];
+					formData += boundary + '\r\n';
+					formData += 'Content-Disposition: attachment; filename="' + document.fileName + '"\r\n';
+					formData += 'Content-Type: application/octet-stream\r\n';
+					formData += 'Content-Transfer-Encoding: BASE64\r\n';
+					formData += '\r\n';
+					formData += document.fileDataUrl.substring(37)  + '\r\n';
+				}
 				formData += '\r\n';
 				alert(formData);
 
@@ -859,7 +869,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 							for (var name in jsonDoc.package) {
 								//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
 								scope[name] = jsonDoc.package[name];
-						}
+							}
+						})
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						scope.$apply();
 						alert("Form data loaded from file");
