@@ -184,26 +184,6 @@
 			    			</div>	
 		    		</div>
 		    	</div>
-		    	<!-- new stuff ----------------------------------------------------->
-		    	<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_newText"><span class="field-name">Product new text</span></label><br>					
-		    				<div class="col-sm-10">	
-		    						<textarea class="form-control" id="product_newText" name="product_newText" ng-model="product.newText" placeholder="product new text" rows="1" cols="40" maxlength="100"/>
-			    					</textarea>
-			    			</div>	
-		    		</div>
-		    	</div>
-		    	<div class="form-group"><label for="product_catPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
-            basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). Select Yes or No.</span></label><br>
-                    <div class="col-sm-10">
-                        <select class="form-control" id="product_catPrivacyNoticeCbiId" name="product_catPrivacyNoticeCbiId" ng-model="product.catPrivacyNoticeCbiId" required>
-                                <option value="">Select a value</option>
-                                <option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>
-                        </select>
-                    </div>
-        </div>
-		    	
-		    	<!-- end of new stuff ----------------------------------------------------->
 		    	<div class="col-md-6 pull-left">
 		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Primary Product Brand and Name:</span></label><br>					
 		    					<div class="col-sm-10">
@@ -1006,13 +986,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     });
 });
 
-$('#ingredient_upperlimit').on('keydown', function (e) {
-    // $('.log').html(e.type + ' : ' + e.which);
- 	alert("gotcha");
- });
- $( "#ingredient_upperlimit" ).keyup(function() {
- 	alert( "Handler for .keyup() called." );
- 	});
 
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->

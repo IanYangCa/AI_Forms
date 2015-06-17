@@ -52,7 +52,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	            event.preventDefault();
 	        }
 	    });
-
+    
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
@@ -562,13 +562,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
   ];
 
-    ///TEST ------------------------------------------------------------
-    $scope.lstcbiClaim = [
-                          {"id": "52390", "name": "Yes"},
-                          {"id": "52391", "name": "No"}
-                      ];
-    
-    ///end of testing 
  
   //Start of import function-------------------------------------------------------------------------------------------------------
     $scope.exportSections = [
@@ -589,14 +582,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
        	                  {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	               {'section': 'ingredients.ingredient', 'fields': [{'name':'catIngredientValidationIdStr'}]}, 
-       	        	//TESTINg --------------------
-       				  {'section': 'product', 'fields': [{'name':'catPrivacyNoticeCbiId'},{'name':'newText'}]},
-       				  //----------------------------end of testing
        	               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}               
        	                 ];    
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-003-008";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-004-008";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
+    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
 
     $scope.formDataChange = function() {
    	 var language = $( "html" ).attr("lang");
@@ -638,8 +628,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.importFormData = function() {
 		var checkBoxArrays = 
 			[ {'section': 'product.area', 'fields': {'name':'catProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
-			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},			
-			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];
+			  {'section': 'product.prdctForm', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
+			  {'section': 'product.prdctFunction', 'fields': {'name':'catProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 
@@ -677,22 +667,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	 
     	 $scope.addCategoryForXml(areaObject,$scope.product.area.catProductCategoryId);
     	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.catProductCategoryId);
-    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId); 
-    	 
-    	///TEST ------------------------------------------------------------
-    	 alert("here I go" + $scope.product.catPrivacyNoticeCbiId +  $scope.product.newText);
-    	 
-    	 $scope.product.categories={};
-    	 $scope.product.categories.category=[{}];
-    	 $scope.product.categories.category.push({"name":"product_catPrivacyNoticeCbiId","id":$scope.product.catPrivacyNoticeCbiId});
-    	 $scope.product.categories.category.push({"name":"product_newText","id":$scope.product.catPrivacyNoticeCbiId});
-    	// $scope.product.categories.category.name.push("newText");
-    //	 $scope.product.categories.category.id.push($scope.product.newText);
-    	//	$scope.product.categories.catProductCategoryId.push($scope.product.catPrivacyNoticeCbiId);
-    	//	$scope.product.categories.catProductCategoryId.push($scope.product.catPrivacyNoticeCbiId);
-    //		$scope.product.categories.catProductCategoryId.push($scope.product.newText);
-    	    	 
-    	 ///end of testing
+    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.catProductCategoryId);  
  
 		   var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,
