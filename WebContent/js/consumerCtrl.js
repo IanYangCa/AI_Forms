@@ -387,13 +387,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
     $scope.report = {};
     
-	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
 	// when the report type is "Update".
 	// Reset it when the report type is "New".
     $scope.populateCaseNumber = function (value) {
     	if ((value != null) && (value == 52387)) {
     		// Report type: "Update".
-    		$scope.report.caseNo = $scope.form.caseNo;
+    		$scope.report.caseNo = $scope.form.assignCaseNo;  
     	} else {
     		// Report type: "New".
     		$scope.report.caseNo = "";
@@ -401,7 +401,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	};
 	
 	// Set the default value to the report type.
-	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
+	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------

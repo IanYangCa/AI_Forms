@@ -13,12 +13,12 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
-	<td>id=submission_catCaseTypeId</td>
+	<td>id=submission_lkpCaseTypeId</td>
 	<td>label=Food Additives</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.submission_catCaseSubtypeId[1]</td>
+	<td>document.hcform.submission_lkpCaseSubtypeId[1]</td>
 	<td>label=New Food Additive</td>
 </tr>
 <tr>
@@ -83,7 +83,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=contact_catContactContextId_0</td>
+	<td>id=contact_lkpContactContextId_0</td>
 	<td>label=Consumer</td>
 </tr>
 <tr>
@@ -153,7 +153,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=contact_catContactContextId_1</td>
+	<td>id=contact_lkpContactContextId_1</td>
 	<td>label=Consultant</td>
 </tr>
 <tr>
@@ -223,7 +223,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=product_catProductTypeId</td>
+	<td>id=product_lkpProductTypeId</td>
 	<td>label=Product</td>
 </tr>
 <tr>

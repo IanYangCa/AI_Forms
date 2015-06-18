@@ -156,18 +156,18 @@
    	  		
    	  		<div class="row">
    				<div class="col-md-3 pull-left">		
-    		 		<div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Type de déclaration :</span></label>
+    		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de déclaration :</span></label>
     							<div class="col-sm-10">
-    							  <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" ng-change="setHiddenSubtype(report.catReportTypeId,submission)" required/>
+    							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenSubtype(report.lkpReportTypeId,submission)" required/>
     							  	<option value="">Sélectionnez un type de déclaration</option>
 		  							<option ng-repeat="obj in lstNotificationTypesF" value="{{obj.id}}">{{obj.name}}</option>
   								</select>
 								</div>
-							<input type="hidden" id="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId">
+							<input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">
 					</div>					
 				</div>					
 				<div class="col-md-9 pull-right">					
-					<div class="form-group" ng-show="report.catReportTypeId==520051 || report.catReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique : (nombre d'un à sept chiffres)</span></label><br>
+					<div class="form-group" ng-show="report.lkpReportTypeId==520051 || report.lkpReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique : (nombre d'un à sept chiffres)</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"          			
             				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/></div>
         			</div>					
@@ -241,8 +241,8 @@
 					<legend>Zone d'application :</legend>		
 			
 				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2">					
-					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
-					<label for="product_area_catProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
 				</div>
 				</fieldset>
 			</div>	
@@ -251,8 +251,8 @@
 					<legend>&nbsp;</legend>		
 			
 				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2">					
-					<input type="checkbox" name="product_area_catProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_catProductCategoryId_{{$index}}" />
-					<label for="product_area_catProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
+					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
 				</div>
 				</fieldset>
 			</div>	
@@ -263,8 +263,8 @@
                         <legend>Forme du produit :</legend>
                         <div ng-repeat ="formProduct in formProductsF" ng-if="$index<formProducts.length/2">
                       
-                            <input type="checkbox" name="product_prdctForm_catProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
                         </div>
                     </fieldset>	
                 </div>
@@ -274,8 +274,8 @@
                        
                         <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2">
                        
-                            <input type="checkbox" name="product_prdctForm_catProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_catProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_catProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
                         </div>
                     </fieldset>	
                 </div>
@@ -286,8 +286,8 @@
                     <fieldset>
                         <legend>Fonction du produit:</legend>   	
                         <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2">
-                            <input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
-                            <label for="product_prdctFunction_catProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
+                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
+                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
                         </div>
                     </fieldset>
                 </div>
@@ -295,8 +295,8 @@
 				<fieldset>
 					<legend>&nbsp;</legend>   	
 					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2">
-						<input type="checkbox" name="product_prdctFunction_catProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_catProductCategoryId_{{$index}}"  />
-						<label for="product_prdctFunction_catProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
+						<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
+						<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
 					</div>
 				</fieldset>
 			</div>
@@ -305,7 +305,7 @@
    	</div>   
     <div class="submitter">    	
       	 <h2>Déclarant - Section 3</h2>
-    	  <input type="hidden" id="submitter_catContactContextId" ng-model="submitter.catContactContextId" ng-init="submitter.catContactContextId='51753'" value="51753">
+    	  <input type="hidden" id="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51753'" value="51753">
      		
 	      <div class="row">
 		   		<div class="col-md-6 pull-left">     		
@@ -471,9 +471,9 @@
 								</div>
 						</div>
 						<div class="col-md-6 pull-right"> 
-							<div class="form-group"><label for="contact_catContactContextId_{{$index}}"> <span class="field-name">Type de personne-ressource :</span></label><br>
+							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"> <span class="field-name">Type de personne-ressource :</span></label><br>
 				    					<div class="col-sm-10">
-				    						<select class="form-control" id="contact_catContactContextId_{{$index}}" name="contact_catContactContextId" ng-model="contact.catContactContextId"/>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId" ng-model="contact.lkpContactContextId"/>
 				  									<option value="">Sélectionnez un type de personne-ressource</option>
 				  									<option ng-repeat="obj in lstContactTypesF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 											</select>
@@ -699,9 +699,9 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left"> 				    	
-						    <div class="form-group"><label for="ingredient_catIngredientValidationIdStr"><span class="field-name">Résultat de recherche :</span></label><br>					
+						    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr"><span class="field-name">Résultat de recherche :</span></label><br>					
 						    		<div class="col-sm-10"> 
-						    			 <input class="form-control" type="text" id="ingredient_catIngredientValidationIdStr" name="ingredient_catIngredientValidationIdStr" ng-model="ingredient.catIngredientValidationIdStr" readonly="readonly"/>
+						    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr" name="ingredient_lkpIngredientValidationIdStr" ng-model="ingredient.lkpIngredientValidationIdStr" readonly="readonly"/>
 						    		</div> 
 					    	</div>
 					    </div>
@@ -819,8 +819,8 @@
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
                                 <div class="col-sm-10">
-                                             <label for="form_caseNo"><span class="field-name">Nº de cas :</span></label>
-                                             <input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly="readonly"/>
+                                             <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
+                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">
@@ -835,7 +835,7 @@
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">                        
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
-                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51609" value="51609">
+                        <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=51609" value="51609">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
 	 <div id="submit">			
 			<input type="submit" value="Procéder à la soumission" class="btn btn-primary mrgn-tp-md pull-right">

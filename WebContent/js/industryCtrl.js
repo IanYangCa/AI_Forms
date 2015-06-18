@@ -399,13 +399,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
     $scope.report = {};
     
-	// Populate the case number field with the value in the "form.caseNo" field (if there is any) 
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
 	// when the report type is "Update".
 	// Reset it when the report type is "New".
     $scope.populateCaseNumber = function (value) {
     	if ((value != null) && (value == 52387)) {
     		// Report type: "Update".
-    		$scope.report.caseNo = $scope.form.caseNo;
+    		$scope.report.caseNo = $scope.form.assignCaseNo;
     	} else {
     		// Report type: "New".
     		$scope.report.caseNo = "";
@@ -413,11 +413,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	};
 	
 	// Set the default value to the report type.
-	$scope.report.catReportTypeId = $scope.lstReportTypes[0].id;
+	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
 	
 	// Need to do this to manually save the ids of the checkboxes to the model.
 	$scope.report.reportPurpose = {};
-	$scope.report.reportPurpose.catPurposeId = [];
+	$scope.report.reportPurpose.lkpPurposeId = [];
 	
 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
 		$scope.addCategory(object, objectCat);
@@ -539,8 +539,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 	}
  	
    	 	// Empty previous values from array in order to store the new values.
-	 	$scope.report.reportPurpose.catPurposeId = [];
-	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);
+	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
         
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
@@ -548,7 +548,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.importFormData = function() {
-    	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'catPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
+    	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
     	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
@@ -567,8 +567,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 	}
  	
    	 	// Empty previous values from array in order to store the new values.
-	 	$scope.report.reportPurpose.catPurposeId = [];
-	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.catPurposeId);
+	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
 	    
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,

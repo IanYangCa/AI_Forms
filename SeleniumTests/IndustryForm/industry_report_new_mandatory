@@ -13,7 +13,7 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catContactContextId</td>
+	<td>id=submitter_lkpContactContextId</td>
 	<td>label=Importer</td>
 </tr>
 <tr>
@@ -28,12 +28,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPrivacyNoticeCbiId</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPersonalInfoReleaseId</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -53,17 +53,17 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_0</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
 	<td>label=Serious Injury</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_0</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
 	<td>label=No Injury</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_0</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
 	<td>label=First Aid</td>
 </tr>
 <tr>
