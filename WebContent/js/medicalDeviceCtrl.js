@@ -70,12 +70,12 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
    
     $scope.devices = {};
     
-    $scope.devices.device=[{'organizations':{'organization':[{}]}}];
+    $scope.devices.device=[{'organizations':{'organization':[{}]},'manufacturers':{'manufacturer':[{}]}}];
 	//$scope.devices.device=[];
 	$scope.devices.device.organizations={};
 	$scope.devices.device.organizations.organization=[{}];
     $scope.addDevice = function () {
-	  $scope.devices.device.push({'organizations':{'organization':[{}]}});
+	  $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturers':{'manufacturer':[{}]}});
 	  //$scope.devices.device[0].pushorganizations.push({'organization':{}});
      };    
          
@@ -96,10 +96,28 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      });
      
      $scope.deleteOrganization = function (index,parentIndex) {
-        $scope.devices.device[parentIndex].organizations.splice(index, 1);       
+        $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);       
      };   
       
      //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
+     
+ //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+     $scope.devices.device.manufacturers={};
+ 	$scope.devices.device.manufacturers.manufacturer=[{}];
+     $scope.addManufacturer = function (index) {
+    	 
+    	$scope.devices.device[index].manufacturers.manufacturer.push({});    
+     }; 
+
+     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+     	$("input[type=date]").trigger("wb-init.wb-date");
+     });
+     
+     $scope.deleteManufacturer = function (index,parentIndex) {
+        $scope.devices.device[parentIndex].manufacturers.manufacturer.splice(index, 1);       
+     };   
+      
+     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
      //----------------------------END OF DEVICES---------------------------------------------------------------------------
      
@@ -131,7 +149,7 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
     	 if(submitterType==2)
     	 {
-    		 if($scope.complainant.length>0)
+    		 if($scope.complainant!=undefined && $scope.complainant.length>0)
     		 {
     			 $scope.complainant.catContactContextId = '';
         		 $scope.complainant.personName = '';
@@ -155,7 +173,7 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
         	     $scope.investigation.predictedFinalDate = '';    	
     		 } 
     	 }
-    	 else if(submitterType==4)
+    	 else if($scope.devices!=undefined && $scope.devices[0]!=undefined && submitterType==4)
     	 {
     		 $scope.devices[0].oganizations[0].catContactContextId="3";
     	 }
@@ -459,7 +477,8 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-               				    {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
+                                {'section': 'devices.device.manufacturers.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-DM-0001-08";
@@ -494,7 +513,8 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      };
 
      
-     $scope.exportModel = function () {   	 
+     $scope.exportModel = function () {   
+    	 alert("hhddd");
     	var language = $( "html" ).attr("lang");
         var nameSpace= "";
      	var reportPurposeObject;     	 	

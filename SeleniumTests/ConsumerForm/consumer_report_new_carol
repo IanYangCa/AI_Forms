@@ -18,12 +18,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_catProductTypeId</td>
+	<td>id=report_lkpProductTypeId</td>
 	<td>label=Asbestos</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catReltnshpAffctdPrsnId</td>
+	<td>id=submitter_lkpReltnshpAffctdPrsnId</td>
 	<td>label=Self</td>
 </tr>
 <tr>
@@ -88,7 +88,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catGenderId_0</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
 	<td>label=Female</td>
 </tr>
 <tr>
@@ -103,22 +103,22 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_0</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
 	<td>label=Product Defect</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_0</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
 	<td>label=Strain / Sprain</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_0</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
 	<td>label=First Aid</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catBodyPartId_0</td>
+	<td>id=affectedPerson_lkpBodyPartId_0</td>
 	<td>label=Leg</td>
 </tr>
 <tr>
@@ -233,7 +233,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=whereGotPrdct_catContactContextId</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
 	<td>label=Purchased New</td>
 </tr>
 <tr>
@@ -293,12 +293,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=admin_catHowAwareIncdtId</td>
+	<td>id=admin_lkpHowAwareIncdtId</td>
 	<td>label=Health Canada Website</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=admin_catReportedIncidentId</td>
+	<td>id=admin_lkpReportedIncidentId</td>
 	<td>label=Yes - Manufacturer</td>
 </tr>
 <tr>

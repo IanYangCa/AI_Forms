@@ -150,24 +150,24 @@
    	 		<p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
    	  		<div class="row">
    				<div class="col-md-6 pull-left">
-    			  	<div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Type de rapport :</span></label>
+    			  	<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport :</span></label>
     					<div class="col-sm-10">
-	    					<select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" 
-		                            ng-model="report.catReportTypeId" 
+	    					<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
+		                            ng-model="report.lkpReportTypeId" 
 		                            ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-		                            ng-change="populateCaseNumber(report.catReportTypeId)" required>
+		                            ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
 		                            <option value="">Sélectionnez un type de rapport</option>
 		                     </select></div>
 					</div>
-					<div class="form-group" ng-show="report.catReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas :</span></label><br>
+					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas :</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
             				placeholder="ex.2014-000001" maxlength="11"/></div>
         			</div>
 				</div>
 				<div class="col-md-6 pull-right">
-					<div class="form-group"><label for="report_catProductTypeId"><span class="field-name">Type de produit :</span></label><br>
+					<div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Type de produit :</span></label><br>
     					<div class="col-sm-10">
-    					<select class="form-control" id="report_catProductTypeId" name="report_catProductTypeId" ng-model="report.catProductTypeId"/>
+    					<select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId"/>
     						<option value="">Sélectionnez un type de produit</option>
   							<option ng-repeat="obj in lstProductTypesF" value="{{obj.id}}">{{obj.name}}</option>
   						</select></div>
@@ -181,15 +181,15 @@
      	  <h2>Auteur du rapport - Section 2</h2>
       	  <div class="row">
            	  <div class="col-md-6 pull-left">
-           		  <div class="form-group"><label for="submitter_catReltnshpAffctdPrsnId"><span class="field-name">Lien avec la personne blessée ou impliquée:</span></label>
+           		  <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Lien avec la personne blessée ou impliquée:</span></label>
     				  <div class="col-sm-10">
-    					   <select class="form-control" id="submitter_catReltnshpAffctdPrsnId" name="submitter_catReltnshpAffctdPrsnId" ng-model="submitter.catReltnshpAffctdPrsnId"/>
+    					   <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId"/>
     							<option value="">Sélectionnez un lien avec personne impliquée</option>
     							<option ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
 						   </select>
 					  </div>
 				  </div> 
-           		  <input type="text" style="display: none;" id="submitter_catContactContextId" name="submitter_catContactContextId" ng-model="submitter_catContactContextId" ng-init="submitter.catContactContextId='51746'" value="51746">
+           		  <input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter_lkpContactContextId" ng-init="submitter.lkpContactContextId='51746'" value="51746">
           	  </div>
       	  </div>
       	  <div class="row">
@@ -309,10 +309,10 @@
 		    </div>
 		    
 		   <div><h3>Énoncé de confidentialité</h3></div>
-		    <div class="form-group"><label for="submitter_catPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
+		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident. Sélectionnez Oui ou Non. *</span></label>
 		    		<div class="col-sm-10">
-		    			<select class="form-control" id="submitter_catPersonalInfoReleaseId" name="submitter_catPersonalInfoReleaseId" ng-model="submitter.catPersonalInfoReleaseId" required/>
+		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required/>
 		  						<option value="">Sélectionnez une valeur</option>
 		  						<option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
 		  				</select>
@@ -351,9 +351,9 @@
                                 </div>
                             </div>
                             <div class="col-md-6 pull-right">
-                                <div class="form-group"><label for="affectedPerson_catGenderId_{{$index}}"><span class="field-name">Sexe :</span></label><br>
+                                <div class="form-group"><label for="affectedPerson_lkpGenderId_{{$index}}"><span class="field-name">Sexe :</span></label><br>
                                      <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_catGenderId_{{$index}}" name="affectedPerson_catGenderId_{{$index}}" ng-model="affectedPerson.catGenderId">
+                                        <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}" ng-model="affectedPerson.lkpGenderId">
                                                 <option value="">Sélectionnez le sexe</option>
                                                 <option ng-repeat="obj in lstSexF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -390,21 +390,21 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_catIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident :</span></label><br>
+                                <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident :</span></label><br>
                                     <div class="col-sm-10">
-                                         <select class="form-control" id="affectedPerson_catIncidentTypeId_{{$index}}" name="affectedPerson_catIncidentTypeId_{{$index}}" ng-model="affectedPerson.catIncidentTypeId"
-                                                 ng-change="populateObjectPropertyByValue(affectedPerson.catIncidentTypeId, 'submission.catCaseSubtypeId')" required>
+                                         <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
+                                                 ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId')" required>
                                                 <option value="">Sélectionnez un type d'incident</option>
                                                 <option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
-                                        <input ng-if="$first" type="hidden" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" value="">
+                                        <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value="">
                                     </div>
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                <div class="form-group"><label for="affectedPerson_catInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure :</span></label><br>
+                                <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure :</span></label><br>
                                     <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_catInjuryTypeId_{{$index}}" name="affectedPerson_catInjuryTypeId_{{$index}}" ng-model="affectedPerson.catInjuryTypeId" required>
+                                        <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
                                                 <option value="">Sélectionnez le type de blessure</option>
                                                 <option ng-repeat="obj in lstInjuryF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -414,9 +414,9 @@
                         </div>
                          <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_catTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement :</span></label><br>
+                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement :</span></label><br>
                                     <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_catTreatmentTypeId_{{$index}}" name="affectedPerson_catTreatmentTypeId_{{$index}}" ng-model="affectedPerson.catTreatmentTypeId" required>
+                                        <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
                                                 <option value="">Sélectionnez un traitement</option>
                                                 <option ng-repeat="obj in lstTreatmentF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -424,9 +424,9 @@
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                <div class="form-group"><label for="affectedPerson_catBodyPartId_{{$index}}"><span class="field-name">Partie du corps :</span></label><br>
+                                <div class="form-group"><label for="affectedPerson_lkpBodyPartId_{{$index}}"><span class="field-name">Partie du corps :</span></label><br>
                                     <div class="col-sm-10">
-                                        <select class="form-control" id="affectedPerson_catBodyPartId_{{$index}}" name="affectedPerson_catBodyPartId_{{$index}}" ng-model="affectedPerson.catBodyPartId">
+                                        <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}" ng-model="affectedPerson.lkpBodyPartId">
                                                 <option value="">Sélectionnez une partie du corps</option>
                                                 <option ng-repeat="obj in lstBodyPartF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -542,8 +542,8 @@
 
     <div id="productLabel">
         <h2>Étiquette ou emballage - Section 5</h2>
-        <input type="text" style="display: none;" id="productLabel_catContactContextId" name="productLabel_catContactContextId" ng-model="productLabel.catContactContextId" 
-               ng-init="productLabel.catContactContextId='51765'" value="51765">
+        <input type="text" style="display: none;" id="productLabel_lkpContactContextId" name="productLabel_lkpContactContextId" ng-model="productLabel.lkpContactContextId" 
+               ng-init="productLabel.lkpContactContextId='51765'" value="51765">
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Nom de l'entreprise (figurant sur l'étiquette) :</span></label><br>
@@ -680,9 +680,9 @@
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_catContactContextId"><span class="field-name">Comment avez-vous obtenu le produit? :</span></label><br>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">Comment avez-vous obtenu le produit? :</span></label><br>
                                 <div class="col-sm-10">
-                                    <select class="form-control" id="whereGotPrdct_catContactContextId" name="whereGotPrdct_catContactContextId" ng-model="whereGotPrdct.catContactContextId">
+                                    <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                             <option value="">Sélectionnez de qui avez-vous obtenu le produit</option>
                                             <option ng-repeat="obj in lstPrdctFrmWhmConsumerF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
@@ -870,10 +870,10 @@
    		 	   	<div class="row">
    						<div class="col-md-6 pull-left">
 				    		<div class="form-group">
-				    						<label for="admin_catHowAwareIncdtId"><span class="field-name">Comment avez-vous appris l’existence de ce programme?</span>
+				    						<label for="admin_lkpHowAwareIncdtId"><span class="field-name">Comment avez-vous appris l’existence de ce programme?</span>
 										</label><br>
 				    					<div class="col-sm-10">
-				    					  <select class="form-control" id="admin_catHowAwareIncdtId" name="admin_catHowAwareIncdtId" ng-model="admin.catHowAwareIncdtId"/>
+				    					  <select class="form-control" id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId" ng-model="admin.lkpHowAwareIncdtId"/>
 				    						<option value="">Sélectionnez comment vous avez appris l'existence de ce programme</option>
 				  							<option ng-repeat="obj in lstAwareProgramsF" value="{{obj.id}}">{{obj.name}}</option>
 				  						  </select>
@@ -882,10 +882,10 @@
 				  		 </div>
 				  		 <div class="col-md-6 pull-right">
 				  		    <div class="form-group">
-				   						<label for="admin_catReportedIncidentId"><span class="field-name">Avez-vous signalé l’incident au fabricant ou au détaillant?</span>
+				   						<label for="admin_lkpReportedIncidentId"><span class="field-name">Avez-vous signalé l’incident au fabricant ou au détaillant?</span>
 										</label><br>
 				    					<div class="col-sm-10">
-				    					  <select class="form-control" id="admin_catReportedIncidentId" name="admin_catReportedIncidentId" ng-model="admin.catReportedIncidentId"/>
+				    					  <select class="form-control" id="admin_lkpReportedIncidentId" name="admin_lkpReportedIncidentId" ng-model="admin.lkpReportedIncidentId"/>
 				    						<option value="">Sélectionnez si l'incident a été signalé</option>
 				  							<option ng-repeat="obj in lstIncidentReportedToF" value="{{obj.id}}">{{obj.name}}</option>
 				  						  </select>
@@ -967,8 +967,8 @@
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
                                 <div class="col-sm-10">
-                                             <label for="form_caseNo"><span class="field-name">Nº de cas :</span></label>
-                                             <input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly="readonly"/>
+                                             <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
+                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">
@@ -983,7 +983,7 @@
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="form_consumerIndustryType" name="form_consumerIndustryType" ng-model="form.consumerIndustryType" ng-init="form.consumerIndustryType='51746'" value="51746">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
-                        <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=51605" value="51605">
+                        <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=51605" value="51605">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 				  		        
 	 </div>
 

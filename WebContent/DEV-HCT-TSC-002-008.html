@@ -163,7 +163,7 @@
 					 
 				</div>
 				<div class="col-md-6 pull-right">
-					<input type="text" style="display: none;" id="report_catReportTypeId" name="report_catReportTypeId" ng-model="report.catReportTypeId" ng-init="report.catReportTypeId='52387'" value="52387">
+					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas :</span></label><br>
             			<div class="col-sm-10"><input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
             				required  placeholder="ex.2014-000001" maxlength="11"/></div>
@@ -175,7 +175,7 @@
       <h2>Auteur de la soumission - Section 2</h2>     		
       <div class="row">
            <div class="col-md-6 pull-left">
-             	<input type="text" style="display: none;" id="submitter_catContactContextId" name="submitter_catContactContextId" ng-model="submitter.catContactContextId" ng-init="submitter.catContactContextId='51752'" value="51752">
+             	<input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51752'" value="51752">
     			<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Nom de l'entreprise<br> (dénomination sociale officielle – pas d'abréviations) :</span></label><br>					
 	    				<div class="col-sm-10">
 	    						<textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"/></textarea>
@@ -302,20 +302,20 @@
             </div>        
         </div>   		
     	<div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>
-		<div class="form-group"><label for="submitter_catPrivacyNoticeCbiId" ><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes
+		<div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes
 				sont des renseignements commerciaux confidentiels. Sélectionnez Oui ou Non.</span></label>
 		    		<div class="col-sm-10">
-		    			<select class="form-control" id="submitter_catPrivacyNoticeCbiId" name="submitter_catPrivacyNoticeCbiId" ng-model="submitter.catPrivacyNoticeCbiId" />
+		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" />
 		  						<option value="">Sélectionnez une valeur</option>		  						
 		  						<option ng-repeat="obj in lstcbiClaimF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 					</div>
 		</div>	
 		   
-		<div class="form-group"><label for="submitter_catPersonalInfoReleaseId"> <span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
+		<div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"> <span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident. Sélectionnez Oui ou Non.</span></label>
 		    		<div class="col-sm-10">
-		    			<select class="form-control" id="submitter_catPersonalInfoReleaseId" name="submitter_catPersonalInfoReleaseId" ng-model="submitter.catPersonalInfoReleaseId"/>
+		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
 		  						<option value="">Sélectionnez une valeur</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
@@ -427,8 +427,8 @@
 			  		<p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
 			  		<div class="col-md-3 pull-left">
 			  		      <div class="col-sm-10">	
-				  		     	<label for="form_caseNo"><span class="field-name">Nº de cas :</span></label>  
-				    			<input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly="readonly"/>
+				  		     	<label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>  
+				    			<input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
 				    	 </div> 
 				    </div>
 			  		<div class="col-md-9 pull-right">				  		      	
@@ -441,8 +441,8 @@
 		  		<input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='HCT-TSC-0002.08'" value="HCT-TSC-0002.08">
                 <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">               
                 <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
-                <input type="text" style="display: none;" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" ng-init="submission.catCaseTypeId=535062" value="535062">
-                <input type="text" style="display: none;" id="submission_catCaseSubTypeId" name="submission_catCaseSubTypeId" ng-model="submission.catCaseSubTypeId" ng-init="submission.catCaseSubTypeId=535063" value="535063">
+                <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=535062" value="535062">
+                <input type="text" style="display: none;" id="submission_lkpCaseSubTypeId" name="submission_lkpCaseSubTypeId" ng-model="submission.lkpCaseSubTypeId" ng-init="submission.lkpCaseSubTypeId=535063" value="535063">
                 <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
 		  		      	           
 		 </div>

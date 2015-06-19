@@ -13,12 +13,12 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
-	<td>id=report_catProductTypeId</td>
+	<td>id=report_lkpProductTypeId</td>
 	<td>label=Carpet</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catReltnshpAffctdPrsnId</td>
+	<td>id=submitter_lkpReltnshpAffctdPrsnId</td>
 	<td>label=My friend / neighbour / co-worker</td>
 </tr>
 <tr>
@@ -68,7 +68,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_releaseInfoId</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -78,7 +78,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catGenderId_0</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
 	<td>label=Male</td>
 </tr>
 <tr>
@@ -93,22 +93,22 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_0</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
 	<td>label=Serious Injury</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_0</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
 	<td>label=No Injury</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_0</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
 	<td>label=First Aid</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catBodyPartId_0</td>
+	<td>id=affectedPerson_lkpBodyPartId_0</td>
 	<td>label=25-50% of body</td>
 </tr>
 <tr>
@@ -128,7 +128,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catGenderId_1</td>
+	<td>id=affectedPerson_lkpGenderId_1</td>
 	<td>label=Female</td>
 </tr>
 <tr>
@@ -143,22 +143,22 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_1</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_1</td>
 	<td>label=Product Defect</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_1</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_1</td>
 	<td>label=Dislocation</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_1</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_1</td>
 	<td>label=Hospital-Other</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catBodyPartId_1</td>
+	<td>id=affectedPerson_lkpBodyPartId_1</td>
 	<td>label=Eyeball</td>
 </tr>
 <tr>
@@ -178,7 +178,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catGenderId_2</td>
+	<td>id=affectedPerson_lkpGenderId_2</td>
 	<td>label=Male</td>
 </tr>
 <tr>
@@ -193,22 +193,22 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_2</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_2</td>
 	<td>label=Incorrect/Insufficient Information</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_2</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_2</td>
 	<td>label=Electric Shock</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_2</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_2</td>
 	<td>label=Hospital-Emergency Room</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catBodyPartId_2</td>
+	<td>id=affectedPerson_lkpBodyPartId_2</td>
 	<td>label=Neck</td>
 </tr>
 <tr>
@@ -318,7 +318,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=whereGotPrdct_catContactContextId</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
 	<td>label=Purchased New</td>
 </tr>
 <tr>
@@ -378,12 +378,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=admin_catHowAwareIncdtId</td>
+	<td>id=admin_lkpHowAwareIncdtId</td>
 	<td>label=Health Canada Website</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=admin_catReportedIncidentId</td>
+	<td>id=admin_lkpReportedIncidentId</td>
 	<td>label=Yes - Manufacturer</td>
 </tr>
 <tr>

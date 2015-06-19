@@ -33,7 +33,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_catProductTypeId</td>
+	<td>id=report_lkpProductTypeId</td>
 	<td>label=Booster Seat</td>
 </tr>
 <tr>
@@ -73,7 +73,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catContactContextId</td>
+	<td>id=submitter_lkpContactContextId</td>
 	<td>label=Retailer</td>
 </tr>
 <tr>
@@ -103,12 +103,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPrivacyNoticeCbiId</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPersonalInfoReleaseId</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -118,7 +118,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catGenderId_0</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
 	<td>label=Male</td>
 </tr>
 <tr>
@@ -133,22 +133,22 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catIncidentTypeId_0</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
 	<td>label=Other</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catInjuryTypeId_0</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
 	<td>label=Other/Not Stated</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catTreatmentTypeId_0</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
 	<td>label=None</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_catBodyPartId_0</td>
+	<td>id=affectedPerson_lkpBodyPartId_0</td>
 	<td>label=25-50% of body</td>
 </tr>
 <tr>
@@ -258,7 +258,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=whereGotPrdct_catContactContextId</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
 	<td>label=Manufacturer</td>
 </tr>
 <tr>
@@ -378,7 +378,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=admin_catHowAwareIncdtId</td>
+	<td>id=admin_lkpHowAwareIncdtId</td>
 	<td>label=Direct Experience</td>
 </tr>
 <tr>

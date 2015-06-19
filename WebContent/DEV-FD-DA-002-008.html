@@ -149,41 +149,41 @@
             <p>Veuillez choisir le type d'aliment et le sous-type d'aliment. Si vous ne connaissez pas le sous-type d'aliment, veuillez choisir selon le meilleur de vos connaissances.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submission_catCaseTypeId" class="required"><span class="field-name">Type d'aliment :</span></label>
+                    <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type d'aliment :</span></label>
                         <div class="col-sm-10">
-                            <select class="form-control" id="submission_catCaseTypeId" name="submission_catCaseTypeId" ng-model="submission.catCaseTypeId" required>
+                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Sélectionnez un type d'aliment</option>
                                 <option ng-repeat="obj in lstFoodTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submission_catCaseSubtypeId" class="required"><span class="field-name">Sous-type d'aliment :</span></label>
-                          <div ng-show="submission.catCaseTypeId==NULL">
-                            <select class="form-control" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" required>
+                    <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type d'aliment :</span></label>
+                          <div ng-show="submission.lkpCaseTypeId==NULL">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
                             </select>
                           </div>
-                          <div ng-show="submission.catCaseTypeId==527061">
-                            <select class="form-control" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" required>
+                          <div ng-show="submission.lkpCaseTypeId==527061">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesAdditiveF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.catCaseTypeId==531125">
-                            <select class="form-control" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" required>
+                         <div ng-show="submission.lkpCaseTypeId==531125">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesFormulaF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.catCaseTypeId==531124">
-                            <select class="form-control" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" required>
+                         <div ng-show="submission.lkpCaseTypeId==531124">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesNovelFdF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
-                         <div ng-show="submission.catCaseTypeId==531057">
-                            <select class="form-control" id="submission_catCaseSubtypeId" name="submission_catCaseSubtypeId" ng-model="submission.catCaseSubtypeId" required>
+                         <div ng-show="submission.lkpCaseTypeId==531057">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
                                 <option ng-repeat="obj in lstFdSubTypesSuppFdF" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
@@ -195,7 +195,7 @@
     
     <div class="submitter">
          <h2>Requérant - Section 2</h2>
-         <input type="text" style="display: none;" id="submitter_catContactContextId" name="submitter_catContactContextId" ng-model="submitter.catContactContextId" ng-init="submitter.catContactContextId=531062" value="531062">
+         <input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId=531062" value="531062">
 
            <div class="row">
                 <div class="col-md-6 pull-left">
@@ -351,9 +351,9 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_catContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous? :</span></label><br>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous? :</span></label><br>
                                 <div class="col-sm-10">
-                                        <select class="form-control" id="contact_catContactContextId_{{$index}}" name="contact_catContactContextId_{{$index}}" ng-model="contact.catContactContextId"/>
+                                        <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
                                                 <option value="">Sélectionnez qui vous êtes</option>
                                                 <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -516,10 +516,10 @@
            <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est généralement considéré comme étant une substance, une préparation pour nourisson un
             produit; un nouveau produit est un produit.</small></p>
 
-            <div class="form-group"><label for="product_catProductTypeId" class="required"><span class="field-name">Type de demande :</span></label><br>
+            <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Type de demande :</span></label><br>
                 <div class="col-sm-10">
-                    <select class="form-control" id="product_catProductTypeId" name="product_catProductTypeId" ng-model="product.catProductTypeId"
-                            ng-change="populateObjectPropertyByValue(product.catProductTypeId, 'submission.subjectDefId')" required/>
+                    <select class="form-control" id="product_lkpProductTypeId" name="product_lkpProductTypeId" ng-model="product.lkpProductTypeId"
+                            ng-change="populateObjectPropertyByValue(product.lkpProductTypeId, 'submission.subjectDefId')" required/>
                             <option value="">Sélectionnez un type de demande</option>
                             <option ng-repeat="obj in lstSubjectTypesF" value="{{obj.id}}">{{obj.name}}</option>
                     </select>
@@ -668,8 +668,8 @@
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
                                 <div class="col-sm-10">
-                                             <label for="form_caseNo"><span class="field-name">Nº de cas :</span></label>
-                                             <input class="form-control" type="text" id="form_caseNo" name="form_caseNo" ng-model="form.caseNo" value="" readonly="readonly"/>
+                                             <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
+                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">

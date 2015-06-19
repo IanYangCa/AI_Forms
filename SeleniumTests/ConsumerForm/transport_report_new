@@ -78,12 +78,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPrivacyNoticeCbiId</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
 	<td>label=Oui</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_catPersonalInfoReleaseId</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
 <tr>

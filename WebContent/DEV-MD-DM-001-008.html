@@ -151,7 +151,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_catReportTypeId" class="required"><span class="field-name">Report Type:</span></label>
                         <div class="col-sm-10">
-                            <select class="form-control" id="report_catReportTypeId" name="report_catReportTypeId" 
+                            <select class="form-control" id="report_catReportTypeId" drop-down-value-change name="report_catReportTypeId" 
                                     ng-model="report.catReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
                                     ng-change="populateCaseNumber(report.catReportTypeId)" required>
@@ -866,12 +866,13 @@
 							   </div>
 		                   </div>           
 	                  </div>                
-                 </div>   
+                 </div>
+                  <div ng-show="submitter.catContactContextId=='3'">   
                  <h3>Manufacturer/Importer of the device</h3>    		
 		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
-                 <div ng-show="submitter.catContactContextId=='3'">
-        			<div class="panel panel-primary">  
-        			  <div class="panel-heading"><h3 class="panel-title">Manufacturer</h3></div>    	
+                
+        			<div class="panel panel-primary" ng-repeat="manfacturer in device.manufacturers.manufacturer">  
+        			  <div class="panel-heading"><h3 class="panel-title">Manufacturer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_catContactContextId" name="manufacturer_catContactContextId" ng-model="manufacturer_catContactContextId" ng-init="manufacturer_catContactContextId='4'" value="4">
@@ -918,8 +919,8 @@
 					                 <div class="form-group"><label for="manufacturer_lstCountry"><span class="field-name">Country:</span></label><br>
 					                     <div class="col-sm-10">
 					                          <select class="form-control" id="manufacturer_lstCountry" name="manufacturer_lstCountry" ng-model="manufacturer.lstCountry" 
-                                    				  ng-change="populateObjectProperty('manufacturer.lstCountry', 'manufacturer.country');
-                                                   	  resetCountryRelatedFieldsNgRepeatSection(manufacturer)">
+                                    				 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'country',manufacturer.lstCountry);
+                                                   resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
 	                                    			  <option value="">Select Country</option>
 	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
@@ -933,7 +934,7 @@
 					                       <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry"><span class="field-name">Other Country:</span></label><br>
 					                            <div class="col-sm-10">
 					                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" ng-model="manufacturer.otherCountry" 
-                                          					ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
+                                          					ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'country',manufacturer.otherCountry)" 
                                           					placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
                                           			</textarea>
 					                            </div>
@@ -946,7 +947,7 @@
 					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince"><span class="field-name">Province:</span></label><br>
 					                            <div class="col-sm-10">
 					                                 <select class="form-control" id="manufacturer_lstProvince" name="manufacturer_lstProvince" ng-model="manufacturer.lstProvince" 
-	                                    					 ng-change="populateObjectProperty('manufacturer.lstProvince', 'manufacturer.provinceRegion')">
+	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'provinceRegion',manufacturer.lstProvince)">
 	                                						<option value="">Select Province</option>
 	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					</select>
@@ -955,7 +956,7 @@
 					                    <div ng-show="manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState"><span class="field-name">State:</span></label><br>
 					                         <div class="col-sm-10">
 					                              <select class="form-control" id="manufacturer_lstState" name="manufacturer_lstState" ng-model="manufacturer.lstState" 
-	                                    				  ng-change="populateObjectProperty('manufacturer.lstState', 'manufacturer.provinceRegion')">
+	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'provinceRegion',manufacturer.lstState)">
 	                                					  <option value="">Select State</option>
 	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				  </select>
@@ -964,7 +965,7 @@
 					                    <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_region"><span class="field-name">Region:</span></label><br>
 					                         <div class="col-sm-10">
 					                              <textarea class="form-control" id="manufacturer_region" name="manufacturer_region" ng-model="manufacturer.region" 
-	                                     		  			ng-change="populateObjectProperty('manufacturer.region', 'manufacturer.provinceRegion')" 
+	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturers.manufacturer',$index,sectionIndex,'provinceRegion',manufacturer.region)"  
 	                                      		  			placeholder="Region" rows="1" cols="30" maxlength="50">
 	                                    		  </textarea>
 					                         </div>
@@ -1042,10 +1043,21 @@
 				                        </div>
 				                    </div>
 						   		</div>
-						   	</div>						  			   		  	   		   		  
-			   		  </div>
-			   		</div>
-			   	 </div>
+						   	</div>	
+						   		 <div class="col-sm-10">			        		             			  			
+			        	       	<div ng-show="{{device.manufacturers.manufacturer.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteManufacturer($index,$parent.$index)">Remove Manufacturer # {{$index + 1}}</button></div>
+				        	  	</div>
+				     	   </div>					  			   		  	   		   		  
+			   		  </div>			   		
+				   		<div class="row">
+					   	 <div class="form-group">
+					   		  <div class="col-sm-10">
+				        		   <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addManufacturer($index)">Add Manufacturer</button>          			  			
+				        	      
+					        	  </div>
+					          </div>
+				         </div>	
+			         </div>	
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
@@ -1228,11 +1240,10 @@
 						   		</div>
 						   	</div>
 						   <div class="col-sm-10">			        		             			  			
-			        	       	<div ng-show="{{device.organizations.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteOrganization($index,$parent.$index)">Remove Organization # {{$index + 1}}</button>
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" ng-click="deleteOrganization($index,$parent.$index)">Remove Organization # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
-			   		  </div>
-			   		
+			   		  </div>			   		
 			   	 </div>
 			   	 <div class="row">
 				   	 <div class="form-group">
@@ -1243,8 +1254,7 @@
 				          </div>
 			         </div>		 
           		</div>
-          	</div> 
-        </div>          
+          	</div>                
         <div class="form-group">
 				<div class="col-sm-10">
 	        		<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>

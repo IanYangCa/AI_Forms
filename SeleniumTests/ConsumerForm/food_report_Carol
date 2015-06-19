@@ -18,12 +18,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submission_catCaseTypeId</td>
+	<td>id=submission_lkpCaseTypeId</td>
 	<td>label=Food Additives</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.submission_catCaseSubtypeId[1]</td>
+	<td>document.hcform.submission_lkpCaseSubtypeId[1]</td>
 	<td>label=New Food Additive</td>
 </tr>
 <tr>
@@ -88,7 +88,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=contact_catContactContextId_0</td>
+	<td>id=contact_lkpContactContextId_0</td>
 	<td>label=Manufacturer</td>
 </tr>
 <tr>
@@ -153,7 +153,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=product_catProductTypeId</td>
+	<td>id=product_lkpProductTypeId</td>
 	<td>label=Product</td>
 </tr>
 <tr>
@@ -178,7 +178,7 @@
 </tr>
 <tr>
 	<td>assertAlert</td>
-	<td>--13758877493679251113282846<br />Content-Disposition: form-data; name=&quot;formid&quot;<br /><br />CPS-SPC-003-008<br />--13758877493679251113282846<br />Content-Disposition: form-data; name=&quot;report&quot;; filename=&quot;report&quot;<br />Content-Type: application/octet-stream<br /><br />&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;package xmlns=&quot;http://www.hc-sc.gc.ca/schema/FD-DA-0001.08&quot;&gt;&lt;form&gt;&lt;formIdentifier&gt;FD-DA-0001.08&lt;/formIdentifier&gt;&lt;formLang&gt;en&lt;/formLang&gt;&lt;formEnvironment&gt;DEV&lt;/formEnvironment&gt;&lt;/form&gt;&lt;report/&gt;&lt;submission&gt;&lt;prgrmId&gt;2&lt;/prgrmId&gt;&lt;catCaseTypeId&gt;527061&lt;/catCaseTypeId&gt;&lt;catCaseSubtypeId&gt;531056&lt;/catCaseSubtypeId&gt;&lt;subjectDefId&gt;1&lt;/subjectDefId&gt;&lt;/submission&gt;&lt;submitter&gt;&lt;catContactContextId&gt;531062&lt;/catContactContextId&gt;&lt;organizationName&gt;businesss name&lt;/organizationName&gt;&lt;address&gt;address&lt;/address&gt;&lt;city&gt;city&lt;/city&gt;&lt;postalCode&gt;123 456&lt;/postalCode&gt;&lt;country&gt;Canada&lt;/country&gt;&lt;provinceRegion&gt;British Columbia&lt;/provinceRegion&gt;&lt;website&gt;website&lt;/website&gt;&lt;personName&gt;wally man&lt;/personName&gt;&lt;titleWithinOrganization&gt;supervisor&lt;/titleWithinOrganization&gt;&lt;email&gt;wal@man.coj&lt;/email&gt;&lt;telephoneNumber&gt;613-999-8888&lt;/telephoneNumber&gt;&lt;faxNumber&gt;613-999-8888&lt;/faxNumber&gt;&lt;/submitter&gt;&lt;contacts&gt;&lt;contact&gt;&lt;catContactContextId&gt;51751&lt;/catContactContextId&gt;&lt;organizationName&gt;manufacturer&lt;/organizationName&gt;&lt;address&gt;address&lt;/address&gt;&lt;city&gt;ottawa&lt;/city&gt;&lt;postalCode&gt;k13 3,5&lt;/postalCode&gt;&lt;country&gt;Canada&lt;/country&gt;&lt;provinceRegion&gt;British Columbia&lt;/provinceRegion&gt;&lt;website&gt;man.com&lt;/website&gt;&lt;personName&gt;Jane doe&lt;/personName&gt;&lt;titleWithinOrganization&gt;supervisor&lt;/titleWithinOrganization&gt;&lt;email&gt;jane@doe.com&lt;/email&gt;&lt;telephoneNumber&gt;613-999-8888&lt;/telephoneNumber&gt;&lt;faxNumber&gt;613-999-8888&lt;/faxNumber&gt;&lt;/contact&gt;&lt;/contacts&gt;&lt;product&gt;&lt;catProductTypeId&gt;1&lt;/catProductTypeId&gt;&lt;productBrandName&gt;product name&lt;/productBrandName&gt;&lt;productDescription&gt;product summary&lt;/productDescription&gt;&lt;/product&gt;&lt;documents&gt;&lt;document/&gt;&lt;/documents&gt;&lt;admin/&gt;&lt;/package&gt;<br /><br /></td>
+	<td>--13758877493679251113282846<br />Content-Disposition: form-data; name=&quot;formid&quot;<br /><br />CPS-SPC-003-008<br />--13758877493679251113282846<br />Content-Disposition: form-data; name=&quot;report&quot;; filename=&quot;report&quot;<br />Content-Type: application/octet-stream<br /><br />&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;package xmlns=&quot;http://www.hc-sc.gc.ca/schema/FD-DA-0001.08&quot;&gt;&lt;form&gt;&lt;formIdentifier&gt;FD-DA-0001.08&lt;/formIdentifier&gt;&lt;formLang&gt;en&lt;/formLang&gt;&lt;formEnvironment&gt;DEV&lt;/formEnvironment&gt;&lt;/form&gt;&lt;report/&gt;&lt;submission&gt;&lt;prgrmId&gt;2&lt;/prgrmId&gt;&lt;lkpCaseTypeId&gt;527061&lt;/lkpCaseTypeId&gt;&lt;lkpCaseSubtypeId&gt;531056&lt;/lkpCaseSubtypeId&gt;&lt;subjectDefId&gt;1&lt;/subjectDefId&gt;&lt;/submission&gt;&lt;submitter&gt;&lt;lkpContactContextId&gt;531062&lt;/lkpContactContextId&gt;&lt;organizationName&gt;businesss name&lt;/organizationName&gt;&lt;address&gt;address&lt;/address&gt;&lt;city&gt;city&lt;/city&gt;&lt;postalCode&gt;123 456&lt;/postalCode&gt;&lt;country&gt;Canada&lt;/country&gt;&lt;provinceRegion&gt;British Columbia&lt;/provinceRegion&gt;&lt;website&gt;website&lt;/website&gt;&lt;personName&gt;wally man&lt;/personName&gt;&lt;titleWithinOrganization&gt;supervisor&lt;/titleWithinOrganization&gt;&lt;email&gt;wal@man.coj&lt;/email&gt;&lt;telephoneNumber&gt;613-999-8888&lt;/telephoneNumber&gt;&lt;faxNumber&gt;613-999-8888&lt;/faxNumber&gt;&lt;/submitter&gt;&lt;contacts&gt;&lt;contact&gt;&lt;lkpContactContextId&gt;51751&lt;/lkpContactContextId&gt;&lt;organizationName&gt;manufacturer&lt;/organizationName&gt;&lt;address&gt;address&lt;/address&gt;&lt;city&gt;ottawa&lt;/city&gt;&lt;postalCode&gt;k13 3,5&lt;/postalCode&gt;&lt;country&gt;Canada&lt;/country&gt;&lt;provinceRegion&gt;British Columbia&lt;/provinceRegion&gt;&lt;website&gt;man.com&lt;/website&gt;&lt;personName&gt;Jane doe&lt;/personName&gt;&lt;titleWithinOrganization&gt;supervisor&lt;/titleWithinOrganization&gt;&lt;email&gt;jane@doe.com&lt;/email&gt;&lt;telephoneNumber&gt;613-999-8888&lt;/telephoneNumber&gt;&lt;faxNumber&gt;613-999-8888&lt;/faxNumber&gt;&lt;/contact&gt;&lt;/contacts&gt;&lt;product&gt;&lt;lkpProductTypeId&gt;1&lt;/lkpProductTypeId&gt;&lt;productBrandName&gt;product name&lt;/productBrandName&gt;&lt;productDescription&gt;product summary&lt;/productDescription&gt;&lt;/product&gt;&lt;documents&gt;&lt;document/&gt;&lt;/documents&gt;&lt;admin/&gt;&lt;/package&gt;<br /><br /></td>
 	<td></td>
 </tr>
 <tr>
