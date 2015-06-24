@@ -1,32 +1,4 @@
 angular.module('commonCtrl', []);
-angular.module('commonCtrl').directive('stringToNumber', function () {
-	  return {
-	    require: 'ngModel',
-	    link: function(scope, element, attrs, ngModel) {
-	      ngModel.$parsers.push(function(value) {
-	        return '' + value;
-	      });
-	      ngModel.$formatters.push(function(value) {
-	        return parseFloat(value, 10);
-	      });
-	    }
-	  };
-	});
-
-
-//Watch for changes in the drop down menu
-angular.module('commonCtrl').directive('dropDownValueChange', function() {
-	  return {
-	    require: 'ngModel',
-	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();
-	       //  if(thisElementVal!=ss)
-	       alert("element value"); 
-	      });
-	    }
-	  }
-	});
 
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
