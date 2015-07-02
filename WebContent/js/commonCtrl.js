@@ -117,17 +117,27 @@ angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
     }
 });
 
+//Open a confirm dialogue box.  Call the window.confirm method to format the confirm box and to add button
+//This method will capture the clicking action of the "okay" button to activate the delete method.
+//The default cancel button from the confirm  box will be use to cancel the box.
 angular.module('commonCtrl').directive('ngConfirmBox', [
                                  function() {
                                    return {
                                      link: function(scope, element, attr) {
-                                       var msg = "Are you sure?";
+                                    	 scope.okayButtonClicked=false;
+                                       var msg = "Are you sure you want to delete?";
                                        var clickAction = attr.confirmClick;
                                        element.bind('click', function(event) {
-                                         if (window.confirm(msg)) {
-                                           scope.$eval(clickAction);
-                                           scope.$apply();                                           
-                                         }
+                                    	   //Format window.confirm pop up box
+                                    	   window.confirm(msg);
+                                    	   //Check if the okay button from the dialog box has been clicked
+                                    	   //If clicked set buttonClicked status to true
+                                    	   $("#okayBtn").click(function()
+                                    	   {
+                                    		   scope.$eval(clickAction);
+                                               scope.$apply();
+                                               return false;
+                                    	   });
                                        });
                                      }
                                    };
@@ -1020,3 +1030,79 @@ function validateCaseNumber(caseNoId, errorMessage) {
 	});
 
 }
+
+//Format window.alert pop up box
+window.alert= function (msg) {
+	createCustomAlert(msg);		
+    return msg;
+};
+//Format window.confirm pop up box
+window.confirm= function (msg) {
+	createCustomConfirm(msg);	 
+    return msg;
+};
+
+function createCustomAlert(txt) {
+	d = document;
+	var TITLE="MESSAGE  ";
+	var BUTTON_TEXT_CANCEL = "okay";	
+	if(d.getElementById("dialoxBox")) return;
+
+	mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+	mObj.id = "dialoxBox";
+	mObj.style.height = d.documentElement.scrollHeight + "px";
+	alertObj = mObj.appendChild(d.createElement("div"));
+	alertObj.id = "boxMsg";
+	if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+	alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+	alertObj.style.visiblity="visible";
+	h1 = alertObj.appendChild(d.createElement("h1"));
+	h1.appendChild(d.createTextNode(TITLE));
+	msg = alertObj.appendChild(d.createElement("p"));	
+	msg.innerHTML = txt;
+	btn = alertObj.appendChild(d.createElement("a"));
+	btn.id = "cancelCloseBtn";
+	btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+	btn.href = "#";
+	btn.focus();
+	btn.onclick = function() { removeCustomAlert(); return false};
+	alertObj.style.display = "block";
+};
+
+function createCustomConfirm(txt) {
+d = document;
+var TITLE="MESSAGE";
+var BUTTON_TEXT_CANCEL = "cancel";
+var BUTTON_TEXT_OKAY="okay";
+if(d.getElementById("dialoxBox")) return;
+
+mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+mObj.id = "dialoxBox";
+mObj.style.height = d.documentElement.scrollHeight + "px";
+alertObj = mObj.appendChild(d.createElement("div"));
+alertObj.id = "boxMsg";
+if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+alertObj.style.visiblity="visible";
+h1 = alertObj.appendChild(d.createElement("h1"));
+h1.appendChild(d.createTextNode(TITLE));
+msg = alertObj.appendChild(d.createElement("p"));	
+msg.innerHTML = txt;
+btn = alertObj.appendChild(d.createElement("a"));
+btn.id = "okayBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_OKAY));
+btn.href = "#";
+btn.focus();
+//Important to close 
+btn.onclick = function() { removeCustomAlert();};
+btn = alertObj.appendChild(d.createElement("a"));
+btn.id = "cancelCloseBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+btn.href = "#";
+btn.focus();
+btn.onclick = function() {removeCustomAlert();return false}; 
+alertObj.style.display = "block";
+};
+function removeCustomAlert() {
+document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
+};

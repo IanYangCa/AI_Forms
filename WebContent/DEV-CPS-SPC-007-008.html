@@ -239,18 +239,18 @@
     			<fieldset>
 					<legend>Area of application:</legend>		
 			
-				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index<areaProducts.length/2">					
+				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index<areaProducts.length/2" format-txt-to-html-area-product>					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
-					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<label for="product_area_lkpProductCategoryId_{{$index}}"></label>
 				</div>
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index>=areaProducts.length/2">					
+				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index>=areaProducts.length/2" format-txt-to-html-area-product>					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
-					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<label for="product_area_lkpProductCategoryId_{{$index}}"></label>
 				</div>
 				</fieldset>
 			</div>	
@@ -259,18 +259,18 @@
                 <div class="col-lg-4 col-md-6">
                     <fieldset>
                         <legend>Form of Product:</legend>
-                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2">                      
+                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" format-txt-to-html-form-product>                      
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>	
                 </div>
                  <div class="col-lg-4 col-md-6">
                     <fieldset>
                         <legend>&nbsp;</legend>                       
-                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2">                       
+                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" format-txt-to-html-form-product>                       
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>	
                 </div>
@@ -280,18 +280,18 @@
                 <div class="col-lg-4 col-md-6"> 			 					
                     <fieldset>
                         <legend>Function of Product:</legend>   	
-                        <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2">
+                        <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2" format-txt-to-html-function-product>
                             <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
-                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
+                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>
                 </div>
                 <div class="col-lg-4 col-md-6"> 			 					
 				<fieldset>
 					<legend>&nbsp;</legend>   	
-					<div  ng-repeat ="functionProduct in functionProducts" ng-if="$index>=functionProducts.length/2">
+					<div  ng-repeat ="functionProduct in functionProducts" ng-if="$index>=functionProducts.length/2" format-txt-to-html-function-product>
 						<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
-						<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}">&#160;&#160;{{functionProduct.text}}</label>
+						<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}"></label>
 					</div>
 				</fieldset>
 			</div>
@@ -644,7 +644,7 @@
 				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName" ng-model="ingredient.ingredientName" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
-				    		</div>
+				    		</div>				    	
 				    	</div>
 				    	<div class="col-md-6 pull-right"> 	
 				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Search Ingredient
@@ -661,9 +661,11 @@
     							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
 								</div>
-					</div>
-				    	</div>
-				    	<div class="col-md-6 pull-right">	    		
+							</div>
+					 	</div>
+					 </div>					
+				     <div class="row">
+				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Limit%:</span></label><br>
 				    			<div class="col-sm-10">
 				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
@@ -671,7 +673,7 @@
 		   					</div>				    		    		
 				    	</div>
 				    </div>
-				    <div class="row">
+				      <div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Limit%:</span></label><br>
 				    			<div class="col-sm-10">
@@ -679,7 +681,9 @@
 				    			</div>
 		   					</div>
 				    	</div>
-				    	<div class="col-md-6 pull-right">				    		
+				    </div>
+				      <div class="row">
+				    	<div class="col-md-6 pull-left">				    		
 								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May contain:</span></label><br>
 									<div class="col-sm-10">
 										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain_{{$index}}" lower-limit name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
@@ -687,17 +691,19 @@
 								</div>
 								  		
 						</div>
-				    </div>
-				    <div class="row">
+					</div>
+					 <div class="row">	
 				    	<div class="col-md-6 pull-left"> 				    	
-						    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span class="field-name">Search Result Constant:</span></label><br>					
+						    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span class="field-name">Ingredient Status:</span></label><br>					
 						    		<div class="col-sm-10"> 
 						    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr" ng-model="ingredient.lkpIngredientValidationIdStr" readonly="readonly"/>
 						    		</div> 
 					    	</div>
 					    </div>
-					    <div class="col-md-6 pull-right"> 				    	
-						    <div class="form-group"><label for="ingredient_conditionTextE_{{$index}}"><span class="field-name">Note:</span></label><br>					
+					</div>
+					    <div class="row"> 
+					    <div class="col-md-6 pull-left"> 				    	
+						    <div class="form-group"><label for="ingredient_conditionTextE_{{$index}}"><span class="field-name">Condition of use:</span></label><br>					
 						    	<div class="col-sm-10">    						
 						    		 <textarea class="form-control" id="ingredient_conditionTextE_{{$index}}" name="ingredient_conditionTextE" ng-model="ingredient.conditionTextE" readonly="readonly"/></textarea>
 						    	
@@ -831,11 +837,11 @@
 	 <div id="submit">			
 			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
 	 </div> 
-	 <div id="exporttest">
+<!-- 	 <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
-      </div>
+      </div>-->
       <br><br><br>
        <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>

@@ -1,5 +1,15 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
-
+//Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
+formApp.directive('formatTxtToHtmlReportPurpose', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {  
+    		
+    			element.append(scope.reportPurpose.text);
+    			
+    	}
+    }
+});
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
 	 $scope.$on('$locationChangeStart', function( event ) {
 	        var answer = confirm("Are you sure you want to leave this page?")
@@ -475,8 +485,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
     }
     
-    $scope.populateAgeInMonths = function (value, index) {
-		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
+    $scope.populateAgeInMonths = function (ageYrsValue, index) {
+		$scope.incident.affectedPersons.affectedPerson[index].ageMths = ageYrsValue * 12;
 	};
     
     $scope.$on('ngRepeatFinished', function() {
@@ -520,7 +530,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
-              				 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0004.08";

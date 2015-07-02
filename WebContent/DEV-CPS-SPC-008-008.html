@@ -240,9 +240,9 @@
     			<fieldset>
 					<legend>Zone d'application :</legend>		
 			
-				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2">					
+				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2" format-txt-to-html-area-product>					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
-					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<label for="product_area_lkpProductCategoryId_{{$index}}"></label>
 				</div>
 				</fieldset>
 			</div>	
@@ -250,9 +250,9 @@
     			<fieldset>
 					<legend>&nbsp;</legend>		
 			
-				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2">					
+				<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2" format-txt-to-html-area-product>					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
-					<label for="product_area_lkpProductCategoryId_{{$index}}">&#160;&#160;{{areaProduct.text}}</label>
+					<label for="product_area_lkpProductCategoryId_{{$index}}"></label>
 				</div>
 				</fieldset>
 			</div>	
@@ -261,10 +261,10 @@
                 <div class="col-lg-4 col-md-6">
                     <fieldset>
                         <legend>Forme du produit :</legend>
-                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index<formProducts.length/2">
+                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index<formProducts.length/2" format-txt-to-html-form-product>
                       
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>	
                 </div>
@@ -272,10 +272,10 @@
                     <fieldset>
                         <legend>&nbsp;</legend>
                        
-                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2">
+                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2" format-txt-to-html-form-product>
                        
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}">&#160;&#160;{{formProduct.text}}</label>
+                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>	
                 </div>
@@ -285,18 +285,18 @@
                 <div class="col-lg-4 col-md-6"> 			 					
                     <fieldset>
                         <legend>Fonction du produit:</legend>   	
-                        <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2">
+                        <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2" format-txt-to-html-function-product>
                             <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
-                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
+                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}"></label>
                         </div>
                     </fieldset>
                 </div>
                 <div class="col-lg-4 col-md-6"> 			 					
 				<fieldset>
 					<legend>&nbsp;</legend>   	
-					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2">
+					<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2" format-txt-to-html-function-product>
 						<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
-						<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" style="white-space: pre;">&#160;&#160;{{functionProduct.text}}</label>
+						<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}"></label>
 					</div>
 				</fieldset>
 			</div>
@@ -670,9 +670,11 @@
     							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
 								</div>
-					</div>
+							</div>
 				    	</div>
-				    	<div class="col-md-6 pull-right">	    		
+				    </div>	
+				    <div class="row">
+				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit" class="required"><span class="field-name">Niveau de concentration inférieure % :</span></label><br>
 				    			<div class="col-sm-10">
 				    				<input class="form-control" type="text" id="ingredient_lowerlimit" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration inférieure" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
@@ -688,7 +690,9 @@
 				    			</div>
 		   					</div>
 				    	</div>
-				    	<div class="col-md-6 pull-right">				    		
+				    </div>
+				    <div class="row">	
+				    	<div class="col-md-6 pull-left">				    		
 								<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">Peut contenir :</span></label><br>
 									<div class="col-sm-10">
 										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain" name="ingredient_mayContain" ng-model="ingredient.mayContain" title="Peut contenir : Cochez si l’ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques"  />&#160;&#160;Peut contenir</label>
@@ -705,7 +709,9 @@
 						    		</div> 
 					    	</div>
 					    </div>
-					    <div class="col-md-6 pull-right"> 				    	
+					</div>
+					 <div class="row">
+					    <div class="col-md-6 pull-left"> 				    	
 						    <div class="form-group"><label for="ingredient_conditionTextF"><span class="field-name">Note :</span></label><br>					
 						    	<div class="col-sm-10">    						
 						    		 <textarea class="form-control" id="ingredient_conditionTextF" name="ingredient_conditionTextF" ng-model="ingredient.conditionTextF" readonly="readonly"/></textarea>
@@ -840,11 +846,11 @@
 	 <div id="submit">			
 			<input type="submit" value="Procéder à la soumission" class="btn btn-primary mrgn-tp-md pull-right">
 	 </div> 
-	 <div id="exporttest">
+	<!--  <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Test d'exportation des données
             </button>
-      </div>
+      </div>-->
       <br><br><br>
        <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
@@ -1007,13 +1013,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     });
 });
 
-$('#ingredient_upperlimit').on('keydown', function (e) {
-    // $('.log').html(e.type + ' : ' + e.which);
- 	alert("gotcha");
- });
- $( "#ingredient_upperlimit" ).keyup(function() {
- 	alert( "Handler for .keyup() called." );
- 	});
 
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->

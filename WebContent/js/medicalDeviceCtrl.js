@@ -1,4 +1,16 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
+//Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
+formApp.directive('formatTxtToHtmlReportPurpose', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    				element.append(scope.reportPurpose.text);
+    	}
+    }
+});
+
+
 formApp.directive('setRequiredStatus', [
      function() {
       return {
@@ -150,7 +162,8 @@ formApp.directive('checkReportType', function() {
 					{
 						
 						msg = reportPurposeWarningMessage[0].name;
-						window.confirm(msg);
+						window.alert(msg);
+						
 					}					
 					//set the field "predicted date of final" to be shown when reporter type is final
 					$scope.setNgShow=1;
@@ -161,7 +174,8 @@ formApp.directive('checkReportType', function() {
 			{
 				
 				msg = reportPurposeWarningMessage[1].name;
-				window.confirm(msg);
+				window.alert(msg);
+			
 				//set the field "predicted date of final" to be hidden when reporter type is not final
 				$scope.setNgShow=0;
 			}
@@ -173,7 +187,7 @@ formApp.directive('checkReportType', function() {
 					{
 						
 						msg = reportPurposeWarningMessage[2].name;
-						window.confirm(msg);
+						window.alert(msg);
 						continue;
 					}
 					else if(arrayIdsMap[i] == "4")
@@ -184,7 +198,7 @@ formApp.directive('checkReportType', function() {
 					{
 					
 						msg = reportPurposeWarningMessage[3].name;
-						window.confirm(msg);
+						window.alert(msg);
 						continue;
 					}
 					else if(arrayIdsMap[i] != "4")
@@ -292,7 +306,7 @@ formApp.directive('checkReportType', function() {
 	$scope.populateAgeInYears = function(value,index)
 	{
 		$scope.incident.affectedPersons.affectedPerson[index].ageYrs = value / 12;
-		alert("ddd" + $scope.incident.affectedPersons.affectedPerson[index].ageYrs);
+		
 	};    
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
@@ -457,17 +471,11 @@ formApp.directive('checkReportType', function() {
 	  //----------------------------START OF LIST------------------------------------------------------------------------------
  	// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
-// 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). \n <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(i) ", "value":"518073", "isSelected":false},
-//        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). \n <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(ii) ","value":"518074", "isSelected":false},
-//        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. \n <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(b)","value":"518075", "isSelected":false},
-//        {"id":"4","text":"Final report. <abbr title='Medical Device Regulations'>MDR </abbr> 61.(1)","value":"518075", "isSelected":false},
-//        {"id":"5","text":"Incident report for devices authorized under special Access. \n <abbr title='Medical Device Regulations'>MDR</abbr> 77","value":"518077", "isSelected":false},
-//        {"id":"6","text":"Voluntary report", "value":"518078","isSelected":false}
- 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). MDR 60.(1)(a)(i) ", "value":"518073", "isSelected":false},
-        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). MDR 60.(1)(a)(ii) ","value":"518074", "isSelected":false},
-        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. MDR 60.(1)(b)","value":"518075", "isSelected":false},
-        {"id":"4","text":"Final report. MDR 61.(1)","value":"518075", "isSelected":false},
-        {"id":"5","text":"Incident report for devices authorized under special Access. MDR 77","value":"518077", "isSelected":false},
+ 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ", "value":"518073", "isSelected":false},
+        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ","value":"518074", "isSelected":false},
+        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)","value":"518075", "isSelected":false},
+        {"id":"4","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)","value":"518075", "isSelected":false},
+        {"id":"5","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77","value":"518077", "isSelected":false},
         {"id":"6","text":"Voluntary report", "value":"518078","isSelected":false}
 
         ];

@@ -447,8 +447,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
     }
     
-    $scope.populateAgeInMonths = function (value, index) {
-		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
+    $scope.populateAgeInMonths = function (ageYrsValue, index) {
+		$scope.incident.affectedPersons.affectedPerson[index].ageMths = ageYrsValue * 12;
 	};
     
     $scope.$on('ngRepeatFinished', function() {
@@ -492,7 +492,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
-              				 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]}];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0002.08";

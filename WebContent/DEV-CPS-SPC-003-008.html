@@ -180,9 +180,9 @@
             	<div class="col-md-6 pull-right">
                     <fieldset class="checkboxFieldset">
                         <legend><span class="field-name">Purpose of Report:</span></legend>
-                        <div ng-repeat ="reportPurpose in reportPurposes">
+                        <div ng-repeat ="reportPurpose in reportPurposes" format-txt-to-html-report-purpose>
                             <input type="checkbox" name="report_purpose" id="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"/>
-                            <label for="report_purpose{{$index}}">{{reportPurpose.text}}</label>
+                            <label for="report_purpose{{$index}}"></label>
                         </div>
             	   </fieldset>
                 </div>

@@ -1,6 +1,29 @@
 
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
-
+formApp.directive('formatTxtToHtmlAreaProduct', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) { 
+    			 element.append(scope.areaProduct.text);
+    	}
+    }
+});
+formApp.directive('formatTxtToHtmlFormProduct', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) { 
+    			element.append(scope.formProduct.text);
+    	}
+    }
+});
+formApp.directive('formatTxtToHtmlFunctionProduct', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {     		
+    			element.append(scope.functionProduct.text);    				
+    	}
+    }
+});
 formApp.directive('lowerLimit', function() {
 	  return {
 	    require: 'ngModel',
@@ -332,9 +355,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 //Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
 		 {'text':'body','value':'520059', 'isSelected':false},
-		 {'text':'eye','value':'520060', 'isSelected':false},
+		 {'text':'eyes','value':'520060', 'isSelected':false},
 		 {'text':'face','value':'520061', 'isSelected':false},
-		 {'text':'genital','value':'520065', 'isSelected':false},
+		 {'text':'genitals','value':'520065', 'isSelected':false},
 		 {'text':'hair','value':'520066', 'isSelected':false},
 		 {'text':'lips','value':'520064', 'isSelected':false},
 		 {'text':'nails','value':'520062', 'isSelected':false},
@@ -353,19 +376,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 //Note the values in this array are stored in a alphabetical order based on english values
  $scope.formProducts=[
 		 {'text':'aerosol','value':'519058', 'isSelected':false},
-		 {'text':'cake','value':'519070', 'isSelected':false},
-		 {'text':'cream','value':'519063', 'isSelected':false},
 		 {'text':'foam','value':'519059','isSelected':false},
-		 {'text':'gel','value':'519064', 'isSelected':false},
-		 {'text':'granule','value':'519067', 'isSelected':false},
-		 {'text':'kit','value':'519071', 'isSelected':false},
-		 {'text':'lotion','value':'519065', 'isSelected':false},
-		 {'text':'nonOil','value':'519061', 'isSelected':false},
-		 {'text':'oil','value':'519060', 'isSelected':false},
-		 {'text':'ointment','value':'519066', 'isSelected':false},
-		 {'text':'pwdrLoose','value':'519068', 'isSelected':false},
-		 {'text':'pwdrPress','value':'519069', 'isSelected':false},
-		 {'text':'suspension','value':'519062', 'isSelected':false}];
+		 {'text':'liquid non-oily','value':'519061', 'isSelected':false},
+		 {'text':'liquid oil','value':'519060', 'isSelected':false},
+		 {'text':'liquid suspension','value':'519062', 'isSelected':false},
+		 {'text':'semi-solid cream','value':'519063', 'isSelected':false},		
+		 {'text':'semi-solid gel','value':'519064', 'isSelected':false},
+		 {'text':'semi-solid lotion','value':'519065', 'isSelected':false},
+		 {'text':'semi-solid ointment/balm','value':'519066', 'isSelected':false},
+		 {'text':'semi-cake','value':'519070', 'isSelected':false},
+		 {'text':'solid granules','value':'519067', 'isSelected':false},
+		 {'text':'solid powder - loose','value':'519068', 'isSelected':false},
+		 {'text':'solid powder - pressed','value':'519069', 'isSelected':false},
+		 {'text':'kit- see guide','value':'519071', 'isSelected':false}];		
 			
 		 //Note the values in this array are stored in a alphabetical order based on french values
 		 $scope.formProductsF=[
@@ -387,38 +410,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
 		 {'text':'adhesive','value':'518073', 'isSelected':false},
-		 {'text':'adhsvRemov','value':'518074', 'isSelected':false},
-		 {'text':'bath','value':'518077', 'isSelected':false},	  
+		 {'text':'adhesive remover','value':'518074', 'isSelected':false},
+		 {'text':'bath product','value':'518077', 'isSelected':false},	  
 		 {'text':'bleach','value':'518077', 'isSelected':false},
-		 {'text':'brthFresh','value':'518078', 'isSelected':false},
+		 {'text':'breath Freshener','value':'518078', 'isSelected':false},
 		 {'text':'cleanser','value':'518079', 'isSelected':false},
 		 {'text':'conditioner','value':'518083', 'isSelected':false},
 		 {'text':'deodorant','value':'518075', 'isSelected':false},
 		 {'text':'depilator','value':'518084', 'isSelected':false},
 		 {'text':'douche','value':'518085', 'isSelected':false},
 		 {'text':'epilator','value':'518086', 'isSelected':false},
-		 {'text':'exfoChem','value':'518087', 'isSelected':false},
-		 {'text':'exfoMec','value':'518088', 'isSelected':false},
-		 {'text':'fragrance','value':'518097','isSelected':false},
-		 {'text':'hairClrPerm','value':'518080', 'isSelected':false},
-		 {'text':'hairClrTemp','value':'518081', 'isSelected':false},
-		 {'text':'hairRemoval','value':'518089', 'isSelected':false},
-		 {'text':'Lubricant','value':'518090', 'isSelected':false},
-		 {'text':'mkUpNonPerm','value':'518091', 'isSelected':false},
-		 {'text':'mkUpPerm','value':'518092', 'isSelected':false},
-		 {'text':'mkUpRemove','value':'518093', 'isSelected':false},
-		 {'text':'massage','value':'518094', 'isSelected':false},
+		 {'text':'exofoliant-chemical','value':'518087', 'isSelected':false},
+		 {'text':'exofoliant-mechanical','value':'518088', 'isSelected':false},
+		 {'text':'fragrance product','value':'518097','isSelected':false},
+		 {'text':'hair colour - permanent','value':'518080', 'isSelected':false},
+		 {'text':'hair colour - temporary','value':'518081', 'isSelected':false},
+		 {'text':'hair removal after-care','value':'518089', 'isSelected':false},
+		 {'text':'Lubricant (non-spermicidal, not for use with condoms)','value':'518090', 'isSelected':false},
+		 {'text':'make-up (non-permanent)','value':'518091', 'isSelected':false},
+		 {'text':'make-up (permanent)/Tattoo Ink','value':'518092', 'isSelected':false},
+		 {'text':'mmake-up remover','value':'518093', 'isSelected':false},
+		 {'text':'massage product','value':'518094', 'isSelected':false},
 		 {'text':'moisturizer','value':'518095', 'isSelected':false},
-		 {'text':'mouthWash','value':'518096', 'isSelected':false},
+		 {'text':'mouth wash','value':'518096', 'isSelected':false},
 		 {'text':'polish','value':'518098', 'isSelected':false},
-		 {'text':'polishRemover','value':'518099', 'isSelected':false},
+		 {'text':'polish remover','value':'518099', 'isSelected':false},
 		 {'text':'shampoo','value':'518050', 'isSelected':false},
-		 {'text':'shaving','value':'519051', 'isSelected':false},
-		 {'text':'straightWav','value':'519052', 'isSelected':false},
-		 {'text':'styling','value':'519053', 'isSelected':false},
-		 {'text':'sunlessTan','value':'519054', 'isSelected':false},
-		 {'text':'toothpaste','value':'519056', 'isSelected':false},
-		 {'text':'toothWhtnr','value':'519055', 'isSelected':false}];
+		 {'text':'shaving product','value':'519051', 'isSelected':false},
+		 {'text':'straightening, waving and curling products (permanent/semi-permanent)','value':'519052', 'isSelected':false},
+		 {'text':'styling product','value':'519053', 'isSelected':false},
+		 {'text':'sunless tanning product (non-SPF)','value':'519054', 'isSelected':false},
+		 {'text':'toothpaste - non-fluorinated','value':'519056', 'isSelected':false},
+		 {'text':'tooth whitener','value':'519055', 'isSelected':false}];
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
 	   {'text':'Adhésif','value':'518073', 'isSelected':false},

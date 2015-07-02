@@ -173,18 +173,18 @@
     			<fieldset>
 					<legend>Report Purpose:</legend>		
 			
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" check-report-purpose>					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)"/>
-					<label for="report_purpose{{$index}}">&#160;&#160;{{reportPurpose.text}}</label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" check-report-purpose format-txt-to-html-report-purpose>					
+					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
+					<label id="report_purpose_label" for="report_purpose{{$index}}"></label>
 				</div>
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" check-report-purpose>					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)"/>
-					<label for="report_purpose{{$index}}" >&#160;&#160;{{reportPurpose.text}}</label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" check-report-purpose format-txt-to-html-report-purpose>					
+				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
+					<label id="report_purpose_label" for="report_purpose{{$index}}" > </label>
 				</div>
 				</fieldset>
 			</div>	
@@ -1049,7 +1049,7 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
-                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization">
+                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -1246,12 +1246,13 @@
 			         </div>		 
           		</div>
           	</div>                
-        <div class="form-group">
+       
+    </div>  
+       <div class="form-group" on-finish-render="ngRepeatFinished">
 				<div class="col-sm-10">
 	        		<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 	        	</div>
-	    </div>   
-    </div>            
+	    </div>           
     <div id="investigation">
     	 <div ng-show="submitter.lkpContactContextId==1 || submitter.lkpContactContextId==3 || submitter.lkpContactContextId==4">      
             <h2>Investigation and Corrective Actions</h2>            
@@ -1291,7 +1292,7 @@
                 <div class="col-md-6 pull-right" ng-show="setNgShow==1">
                      <div class="form-group"><label for="investigation_predictedFinalDate"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                         <div class="col-sm-10">
-                                <input class="form-control" id="investigation_predictedFinalDate" name="whereGotPrdct_retailSaleEndDate" 
+                                <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
                         </div>
                     </div>
