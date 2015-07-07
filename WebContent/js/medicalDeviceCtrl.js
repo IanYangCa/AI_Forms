@@ -6,27 +6,61 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     	restrict: 'A',
     	link: function (scope, element, attr) {
     				element.append(scope.reportPurpose.text);
+    			//	$("input[type=checkbox]").prop("checked", true);
     	}
     }
 });
 
-
+//Set the default value for required status property 
 formApp.directive('setRequiredStatus', [
      function() {
       return {
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
-            	 $("#investigation_investigativeActionsTimeline").prop("required", true);
+            	 $("#investigation_investigativeActionsTimeline").prop("required", false);
+            	// $("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
             	 //fields default to not mandatory for manufacturer
             	 $("#manufacturer_lkpContactContextId").prop("required", false);
             	 $("#manufacturer_organizationName").prop("required", false);
             	 $("#manufacturer_organizationIdentifier").prop("required", false);
             	 $("#manufacturer_personName").prop("required", false);
             	 $("#manufacturer_telephoneNumber").prop("required", false);
+            	 $("#incident_otherCountry").prop("required",false);
              }
            };
         }
     ]);
+
+//watch for changes in the incident country drop down menu.  
+//If selection is 'other' make the 'other country" field mandatory
+formApp.directive('checkCountry', function(){
+	 return {
+		    require: 'ngModel',
+		    link: function(scope, ele, attrs, c) {
+		      scope.$watch(attrs.ngModel, function() {
+			    	  var countryValue = ele.val();
+		    	   var language = $( "html" ).attr("lang");
+			      	var lstCountriesObject;     	 	
+			      	if (language == "en") 
+					{
+			      		lstCountriesObject = scope.lstCountries;
+			   	 	} 
+					else 
+					{	   	 		
+						lstCountriesObject = scope.lstCountriesF;
+			   	 	}
+			   	 	angular.forEach(lstCountriesObject,function(val,key)
+			 			{
+			 				if(val.id==countryValue)
+			 				{
+			 					$("#incident_otherCountry").prop("required",true);
+			 					$("label[for='incident_otherCountry']").toggleClass("required");
+			 				}
+			 			});
+		      });
+		    }
+		  }
+		});
 //Watch for changes in the drop down menu for who is reporting on medical form
 formApp.directive('checkReporterType', function() {
 	  return {
@@ -34,7 +68,7 @@ formApp.directive('checkReporterType', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
 	         var thisElementVal = ele.val();	
-
+	        
 	         //agent
 	         if(thisElementVal==1)
 	         {
@@ -44,10 +78,15 @@ formApp.directive('checkReporterType', function() {
 	        		this.manufacturer={};
 	   			});
 				 $("#manufacturer_lkpContactContextId").prop("required", false);
+				 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
             	 $("#manufacturer_organizationName").prop("required", false);
+            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
             	 $("#manufacturer_organizationIdentifier").prop("required", false);
+            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
             	 $("#manufacturer_personName").prop("required", false);
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
+            	 $("label[for='manufacturer_personName']").toggleClass("required");
+            	 $("#manufacturer_telephoneNumber").prop("required", false);     
+            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	         }
 	         //health care provider
 	         else if (thisElementVal==2)
@@ -55,24 +94,36 @@ formApp.directive('checkReporterType', function() {
 				 scope.complainant={};
 				 scope.investigation={};
 				 scope.submitter.onBehalfManufacturer="";
+				 scope.submitter.organizationIdentifier="";
 				 $(scope.devices.device).each(function()
 	   			{
 	        		this.manufacturer={};
 	   			});
 				 $("#manufacturer_lkpContactContextId").prop("required", false);
+				 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
             	 $("#manufacturer_organizationName").prop("required", false);
+            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
             	 $("#manufacturer_organizationIdentifier").prop("required", false);
+            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
             	 $("#manufacturer_personName").prop("required", false);
+            	 $("label[for='manufacturer_personName']").toggleClass("required");
             	 $("#manufacturer_telephoneNumber").prop("required", false);
+            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
+            	
 	         }
 			//importer
 	         else if(thisElementVal==3)
 	    	 {
 	        	 $("#manufacturer_lkpContactContextId").prop("required", true);
+	        	 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
             	 $("#manufacturer_organizationName").prop("required", true);
+            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
             	 $("#manufacturer_organizationIdentifier").prop("required", true);
+            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
             	 $("#manufacturer_personName").prop("required", true);
+            	 $("label[for='manufacturer_personName']").toggleClass("required");
             	 $("#manufacturer_telephoneNumber").prop("required", true);
+            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	    	 }
 	         //manufacturer
 	         else if(thisElementVal==4)
@@ -83,10 +134,15 @@ formApp.directive('checkReporterType', function() {
 	        		this.manufacturer={};
 	   			});
 			 $("#manufacturer_lkpContactContextId").prop("required", false);
+			 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
         	 $("#manufacturer_organizationName").prop("required", false);
+        	 $("label[for='manufacturer_organizationName']").toggleClass("required");
         	 $("#manufacturer_organizationIdentifier").prop("required", false);
+        	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
         	 $("#manufacturer_personName").prop("required", false);
+        	 $("label[for='manufacturer_personName']").toggleClass("required");
         	 $("#manufacturer_telephoneNumber").prop("required", false);
+        	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	         }
 	      });
 	    }
@@ -109,7 +165,7 @@ formApp.directive('checkReportType', function() {
 			else 
 			{	   	 		
 	   	 		reportPurposeObject = scope.reportPurposesF;
-	   	 	} 
+	   	 	} 	      	
 	      	var reportTypeId= scope.report.lkpReportTypeId;
 	      	if(reportTypeId=="52386" || reportTypeId=="52387")
 	         {
@@ -124,8 +180,8 @@ formApp.directive('checkReportType', function() {
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
 	
 		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+		
 		$scope.setNgShow=0;
-
                           
 		$scope.checkBoxIsMatch = function(reportPurposeObject,reportTypeId)
 		{
@@ -146,12 +202,13 @@ formApp.directive('checkReportType', function() {
 			{
 				if(val.isSelected)
 				{
-					arrayIdsMap.push(val.id);		
+					arrayIdsMap.push(val.id);	
+					
 				}
 			});
 
-				//Rule: 4 on its own is not valid 
-				//Rule: selecting more than 3 checkboxes is not allowed
+			//Rule: 4 on its own is not valid 
+			//Rule: selecting more than 3 checkboxes is not allowed
 			var msg ="";
 			var isMatch=false;
 			if(arrayIdsMap.length==1)
@@ -210,7 +267,6 @@ formApp.directive('checkReportType', function() {
 				}
 				//set the field "predicted date of final" to be hidden when reporter type is not final
 				$scope.setNgShow=0;
-				
 			}	
 		}
 		//Method to check report purpose value and the report type value.
@@ -233,21 +289,22 @@ formApp.directive('checkReportType', function() {
 	
 			if(reportTypeId=="52386" || reportTypeId=="52387")
 			{			
-				$scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
-																   
+				$scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);																   
 			}
 			//if report purpose is "voluntary report"
 			if(reportPurpose.id=="6" && reportPurpose.isSelected)
 			{
-				$("#investigation_investigativeActionsTimeline").prop("required", false);				
+				$("#investigation_investigativeActionsTimeline").prop("required", false);						
 			}
 			else
 			{
 				$("#investigation_investigativeActionsTimeline").prop("required", true);
+				$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
 			}
 		}
 		
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+	
 		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 		$scope.populateCaseNumber = function (value) {
 		if($scope.device!=undefined)
@@ -303,11 +360,7 @@ formApp.directive('checkReportType', function() {
     $scope.populateAgeInMonths = function (value, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
-	$scope.populateAgeInYears = function(value,index)
-	{
-		$scope.incident.affectedPersons.affectedPerson[index].ageYrs = value / 12;
-		
-	};    
+	   
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
@@ -427,6 +480,9 @@ formApp.directive('checkReportType', function() {
     };
 
     //----------------------------END OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
+ 
+    //----------------------------START OF LIST------------------------------------------------------------------------------
+    
     $scope.lstReporterTypeMessages = [                           
          { "id": "1", "name": "Warning: This is not acceptable just 4"},
          { "id": "2", "name": "Combination is not allowed more than 2 selected"},
@@ -448,28 +504,27 @@ formApp.directive('checkReportType', function() {
         {"id": "52386", "name": "Nouveau"},
         {"id": "52387", "name": "Mise à jour"}
      ];
-     
+   
      $scope.report = {};
- 	// Set the default value to the report type.
- 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
- 	
- 	// Need to do this to manually save the ids of the checkboxes to the model.
- 	$scope.report.reportPurpose = {};
- 	$scope.report.reportPurpose.lkpPurposeId = [];
- 	
- 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-		$scope.addCategory(object, objectCat);
-	}
-		
-	$scope.addCategory = function(object, objectCat) {
-		angular.forEach(object, function(value, key) {
-			if (value.isSelected) {	
-				objectCat.push(value.value);
-			}
-    	});	
-    }
-	  //----------------------------START OF LIST------------------------------------------------------------------------------
- 	// Note the values in this array are stored in a alphabetical order based on english values
+	 	// Set the default value to the report type.
+	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	 	
+	 	// Need to do this to manually save the ids of the checkboxes to the model.
+	 	$scope.report.reportPurpose = {};
+	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	 	
+	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
+			$scope.addCategory(object, objectCat);
+		}
+			
+		$scope.addCategory = function(object, objectCat) {
+			angular.forEach(object, function(value, key) {
+				if (value.isSelected) {	
+					objectCat.push(value.value);
+				}
+	    	});	
+	    }
+		// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
  	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ", "value":"518073", "isSelected":false},
         {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ","value":"518074", "isSelected":false},
@@ -720,7 +775,6 @@ formApp.directive('checkReportType', function() {
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                          //      {'section': 'devices.device.manufacturers.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}

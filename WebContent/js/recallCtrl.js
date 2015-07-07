@@ -1,5 +1,131 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+
+//Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
+formApp.directive('formatTxtToHtmlReportPurpose', function () {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    				element.append(scope.reportPurpose.text);
+    				
+    	}
+    }
+});
+
+formApp.directive('setRequiredStatus', [
+     function() {
+      return {
+             link: function(scope, element, attr) {
+            	 //field defaults to mandatory
+            	 $("#investigation_investigativeActionsTimeline").prop("required", true);
+            	 //fields default to not mandatory for manufacturer
+            	 $("#manufacturer_lkpContactContextId").prop("required", false);
+            	 $("#manufacturer_organizationName").prop("required", false);
+            	 $("#manufacturer_organizationIdentifier").prop("required", false);
+            	 $("#manufacturer_personName").prop("required", false);
+            	 $("#manufacturer_telephoneNumber").prop("required", false);
+            	
+             }
+           };
+        }
+    ]);
+
+
+//Watch for changes in the drop down menu for who is reporting on medical form
+formApp.directive('checkReporterType', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {
+	         var thisElementVal = ele.val();	
+	        
+	         //agent
+	         if(thisElementVal==1)
+	         {
+				 scope.submitter.onBehalfManufacturer="";
+				 $(scope.devices.device).each(function()
+	   			{
+	        		this.manufacturer={};
+	   			});
+				 $("#manufacturer_lkpContactContextId").prop("required", false);
+            	 $("#manufacturer_organizationName").prop("required", false);
+            	 $("#manufacturer_organizationIdentifier").prop("required", false);
+            	 $("#manufacturer_personName").prop("required", false);
+            	 $("#manufacturer_telephoneNumber").prop("required", false);
+	         }
+	         //health care provider
+	         else if (thisElementVal==2)
+	         {
+				 scope.investigation={};
+				 scope.submitter.onBehalfManufacturer="";
+				 scope.submitter.lkpContactContextId="";
+				 $(scope.devices.device).each(function()
+	   			{
+	        		this.manufacturer={};
+	   			});
+				 $("#manufacturer_lkpContactContextId").prop("required", false);
+            	 $("#manufacturer_organizationName").prop("required", false);
+            	 $("#manufacturer_organizationIdentifier").prop("required", false);
+            	 $("#manufacturer_personName").prop("required", false);
+            	 $("#manufacturer_telephoneNumber").prop("required", false);
+	         }
+			//importer
+	         else if(thisElementVal==3)
+	    	 {
+	        	 $("#manufacturer_lkpContactContextId").prop("required", true);
+            	 $("#manufacturer_organizationName").prop("required", true);
+            	 $("#manufacturer_organizationIdentifier").prop("required", true);
+            	 $("#manufacturer_personName").prop("required", true);
+            	 $("#manufacturer_telephoneNumber").prop("required", true);
+	    	 }
+	         //manufacturer
+	         else if(thisElementVal==4)
+	         {
+			 scope.submitter.onBehalfManufacturer="";
+			 $(scope.devices.device).each(function()
+	   			{
+	        		this.manufacturer={};
+	   			});
+			 $("#manufacturer_lkpContactContextId").prop("required", false);
+        	 $("#manufacturer_organizationName").prop("required", false);
+        	 $("#manufacturer_organizationIdentifier").prop("required", false);
+        	 $("#manufacturer_personName").prop("required", false);
+        	 $("#manufacturer_telephoneNumber").prop("required", false);
+	         }
+	      });
+	    }
+	  }
+	});
+
+//Watch for changes in the drop down menu value for report type 
+formApp.directive('checkReportType', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {
+	         var thisElementVal = ele.val();
+	         var language = $( "html" ).attr("lang");
+	      	var reportPurposeObject;     	 	
+	      	if (language == "en") 
+			{
+	   		 	reportPurposeObject = scope.reportPurposes;
+	   	 	} 
+			else 
+			{	   	 		
+	   	 		reportPurposeObject = scope.reportPurposesF;
+	   	 	} 
+	      	
+	      	var reportTypeId= scope.report.lkpReportTypeId;
+	      	if(reportTypeId=="52386" || reportTypeId=="52387")
+	         {
+				scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
+	         }
+	         
+	      });
+	    }
+	  }
+	});
+
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
 		
 		$scope.populateCaseNumber = function (value) {
@@ -15,7 +141,90 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 		}
 	    	
 	};
+	
+	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 
+	
+	$scope.setNgShow=0;
+
+    
+	$scope.checkBoxIsMatch = function(reportPurposeObject,reportTypeId)
+	{
+		  var language = $( "html" ).attr("lang");
+	      	var reportPurposeWarningMessage;     	 	
+	      	if (language == "en") 
+			{
+	      		reportPurposeWarningMessage = $scope.lstReporterTypeMessages;
+	   	 	} 
+			else 
+			{	   	 		
+				reportPurposeWarningMessage = $scope.lstReporterTypeMessagesF;
+	   	 	}
+
+		var arrayIdsMap = [];
+    	
+		angular.forEach(reportPurposeObject,function(val,key)
+		{
+			if(val.isSelected)
+			{
+				arrayIdsMap.push(val.id);	
+				
+			}
+		});
+		//Rule: 1 on its own is not valid 			
+		var msg ="";
+		var isMatch=false;
+		if(arrayIdsMap.length==1)
+		{
+			if(arrayIdsMap[0]=="2")
+			{			
+				//Rule: report purpose number 2 is not valid on its own when report type is new
+				if(reportTypeId!="52387")
+				{	
+					msg = reportPurposeWarningMessage[0].name;
+					window.alert(msg);
+				}					
+				//set the field "actualRecallCompletnDate" to be shown when report purpose is reporting results of recall 
+				$scope.setNgShow=1;
+			}
+			else if(arrayIdsMap[0]=="1")
+			{
+				//set the field "actualRecallCompletnDate" to be shown when report purpose is reporting results of recall 
+				$scope.setNgShow=0;
+			}
+		}
+		else
+		{
+			$scope.setNgShow=0;
+		}
+	}
+	//Method to check report purpose value and the report type value.
+	//If the report type value is "new" and the report purpose value is "final" then display a warning message
+	$scope.checkReportPurposeValue = function(reportPurpose,reportTypeId)
+	{
+		//if report type is "new"
+         var language = $( "html" ).attr("lang");
+         var nameSpace= "";
+      	var reportPurposeObject;  
+		
+      	if (language == "en") 
+		{
+   		 	reportPurposeObject = $scope.reportPurposes;
+   	 	} 
+		else 
+		{	   	 		
+   	 		reportPurposeObject = $scope.reportPurposesF;
+   	 	} 
+
+		if(reportTypeId=="52386" || reportTypeId=="52387")
+		{			
+			$scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
+															   
+		}	
+	}
+
+	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
+	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
@@ -33,42 +242,7 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 	// End: handle adding/removing documents.
 //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-  
-	   //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
-	$scope.incident = {};
-	$scope.incident.affectedPersons = {};
-    $scope.incident.affectedPersons.affectedPerson = [{}];
-    $scope.incident.totalAffectedPersons = {size: 1};
-    
-    $scope.addAffectedPerson = function () {
-    	
-    	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-    	
-    	$scope.incident.affectedPersons.affectedPerson.push({});
-        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
-    };
-    
-    $scope.deleteAffectedPerson = function (index) {
-        $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-        var currentSize = $scope.incident.affectedPersons.length;
-        $scope.incident.totalAffectedPersons.size = currentSize;
-    };
-    
-    $scope.resetAgeInMonthsAndYears = function (index) {
-    	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
-    	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
-    }
-    
-    $scope.populateAgeInMonths = function (value, index) {
-		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
-	};
-    
-    $scope.$on('ngRepeatFinished', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    });
-    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
-    
-         
+       
      //----------------------------START OF DEVICES---------------------------------------------------------------------------    
      // Start: handle adding/removing devices.
     
@@ -141,7 +315,12 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
  
      //----------------------------START OF LIST------------------------------------------------------------------------------
-     
+     $scope.lstReporterTypeMessages = [                           
+           { "id": "1", "name": "Combination is not allowed"}
+     ];  
+     $scope.lstReporterTypeMessagesF = [                           
+           {"id": "1", "name": "Combination pas acceptable"}
+     ];
      $scope.lstReportTypes = [                           
         {"id": "52386", "name": "New"},
         {"id": "52387", "name": "Update"}
@@ -152,25 +331,25 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
         {"id": "52387", "name": "Mise à jour"}
      ];
      
-     $scope.report = {};
- 	// Set the default value to the report type.
- 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
- 	
- 	// Need to do this to manually save the ids of the checkboxes to the model.
- 	$scope.report.reportPurpose = {};
- 	$scope.report.reportPurpose.lkpPurposeId = [];
- 	
- 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-		$scope.addCategory(object, objectCat);
-	}
-		
-	$scope.addCategory = function(object, objectCat) {
-		angular.forEach(object, function(value, key) {
-			if (value.isSelected) {	
-				objectCat.push(value.value);
-			}
-    	});	
-    }
+	  $scope.report = {};
+	 	// Set the default value to the report type.
+	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	 	
+	 	// Need to do this to manually save the ids of the checkboxes to the model.
+	 	$scope.report.reportPurpose = {};
+	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	 	
+	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
+			$scope.addCategory(object, objectCat);
+		}
+			
+		$scope.addCategory = function(object, objectCat) {
+			angular.forEach(object, function(value, key) {
+				if (value.isSelected) {	
+					objectCat.push(value.value);
+				}
+	    	});	
+	    }
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
@@ -323,7 +502,6 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
                                {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
-                               {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                           //      {'section': 'devices.device.manufacturers.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
