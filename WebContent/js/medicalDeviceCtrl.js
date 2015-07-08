@@ -775,18 +775,16 @@ formApp.directive('checkReportType', function() {
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-DM-0001-08";     
+     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001-08";     
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");
      	var nameSpace= "";
     	 	var reportPurposeObject;
     	 	
-    	 	if (language == "en") {
- 		 	nameSpace = $scope.nameSpace;
+    	 	if (language == "en") { 		 	
  		 	reportPurposeObject = $scope.reportPurposes;
- 	 	} else {
- 	 		nameSpace = $scope.nameSpaceF;
+ 	 	} else { 	 		
  	 		reportPurposeObject = $scope.reportPurposesF;
  	 	}
   	
