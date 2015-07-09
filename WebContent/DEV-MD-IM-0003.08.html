@@ -173,18 +173,18 @@
     			<fieldset>
 					<legend class="required">Report Purpose:</legend>		
 			
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" format-txt-to-html-report-purpose>					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)"/>
-					<label for="report_purpose{{$index}}"></label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
+					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" format-txt-to-html-report-purpose>					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)"/>
-					<label for="report_purpose{{$index}}" ></label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
+				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>	
@@ -197,7 +197,7 @@
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Reporter Type:</span></label>
                         <div class="col-sm-10">
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-reporter-type drop-down-value-change required>
+                                	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-report-type drop-down-value-change required>
                                    	<option value="">Select Reporter Type</option>
                                     <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
@@ -542,9 +542,9 @@
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="manufacturer_lkpContactContextId" ng-init="manufacturer_lkpContactContextId='4'" value="4">
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="manufacturer_manufacturerName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
+									 <div class="form-group"><label for="manufacturer_organizationName_{{$parent.$index}}{{$index}}"  class="required"><span class="field-name required">Business Name (Full legal name - no abbreviations):</span></label><br>
 					                     <div class="col-sm-10">
-					                          <textarea class="form-control" id="manufacturer_organizationName_{{$parent.$index}}{{$index}}" name="manufacturer_organizationName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
+					                          <textarea class="form-control" id="manufacturer_organizationName_{{$parent.$index}}{{$index}}" name="manufacturer_organizationName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.organizationName"  set-required-status required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
 					                     </div>
 					                </div>
 								</div>
@@ -558,16 +558,16 @@
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_address_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Address: (number and street)</span></label><br>
+					                 <div class="form-group"><label for="manufacturer_address_{{$parent.$index}}{{$index}}"class="required" ><span class="field-name">Address: (number and street)</span></label><br>
 					                      <div class="col-sm-10">
-					                           <textarea class="form-control" id="manufacturer_address_{{$parent.$index}}{{$index}}" name="manufacturer_address_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
+					                           <textarea class="form-control" id="manufacturer_address_{{$parent.$index}}{{$index}}" name="manufacturer_address_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100" set-required-status required></textarea>
 					                      </div>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_city_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">City:</span></label><br>
 					                      <div class="col-sm-10">
-					                           <textarea class="form-control" id="manufacturer_city_{{$parent.$index}}{{$index}}" name="manufacturer_city_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
+					                           <textarea class="form-control" id="manufacturer_city_{{$parent.$index}}{{$index}}" name="manufacturer_city_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50" set-required-status required></textarea>
 					                      </div>
 					                 </div>
 					            </div>
@@ -585,7 +585,7 @@
 					                     <div class="col-sm-10">
 					                          <select class="form-control" id="manufacturer_lstCountry_{{$parent.$index}}{{$index}}" name="manufacturer_lstCountry_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lstCountry" 
                                     				 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
-                                                   resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+                                                   resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')" set-required-status required>
 	                                    			  <option value="">Select Country</option>
 	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
@@ -607,7 +607,7 @@
 					                       <div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Province:</span></label><br>
 					                            <div class="col-sm-10">
 					                                 <select class="form-control" id="manufacturer_lstProvince_{{$parent.$index}}{{$index}}" name="manufacturer_lstProvince_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)">
+	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)" set-required-status required>
 	                                						<option value="">Select Province</option>
 	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
@@ -616,7 +616,7 @@
 					                      <div ng-show="device.manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">State:</span></label><br>
 					                           <div class="col-sm-10">
 					                                <select class="form-control" id="manufacturer_lstState_{{$parent.$index}}{{$index}}" name="manufacturer_lstState_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)">
+	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)" set-required-status required>
 	                                					  <option value="">Select State</option>
 	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				    </select>
@@ -627,7 +627,7 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
-					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Region:</span></label><br>
+					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$parent.$index}}{{$index}}" class="required" ><span class="field-name">Region:</span></label><br>
 					                         <div class="col-sm-10">
 					                              <textarea class="form-control" id="manufacturer_region_{{$parent.$index}}{{$index}}" name="manufacturer_region_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.region" 
 	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region)"  
@@ -643,7 +643,7 @@
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Name: (first name and last name)</span></label><br>
 						                  <div class="col-sm-10">
-						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$parent.$index}}{{$index}}" name="manufacturer_personName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.personName"  required placeholder="Name" maxlength="50"></textarea>
+						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$parent.$index}}{{$index}}" name="manufacturer_personName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.personName"  set-required-status required placeholder="Name" maxlength="50"></textarea>
 						                   </div>
 						             </div>				            
 								</div>
@@ -666,7 +666,7 @@
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Telephone: (area code and telephone number)</span><br></label><br>
 				                            <div class="col-sm-10">
-				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" set-required-status required/>
 				                            </div>
 				                	</div>	    		    		
 						    	</div>

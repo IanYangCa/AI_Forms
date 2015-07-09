@@ -152,20 +152,21 @@ formApp.directive('checkReporterType', function() {
 //Watch for changes in the drop down menu value for report type 
 formApp.directive('checkReportType', function() {
 	  return {
+		
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();
-	         var language = $( "html" ).attr("lang");
-	      	var reportPurposeObject;     	 	
-	      	if (language == "en") 
-			{
-	   		 	reportPurposeObject = scope.reportPurposes;
-	   	 	} 
-			else 
-			{	   	 		
-	   	 		reportPurposeObject = scope.reportPurposesF;
-	   	 	} 	      	
+	    	  var language = $( "html" ).attr("lang");
+		      	var reportPurposeObject;     	 	
+		      	if (language == "en") 
+				{
+		   		 	reportPurposeObject = scope.reportPurposes;
+		   	 	} 
+				else 
+				{	   	 		
+		   	 		reportPurposeObject = scope.reportPurposesF;
+		   	 	} 	      
+
 	      	var reportTypeId= scope.report.lkpReportTypeId;
 	      	if(reportTypeId=="52386" || reportTypeId=="52387")
 	         {
@@ -175,6 +176,38 @@ formApp.directive('checkReportType', function() {
 	      });
 	    }
 	  }
+	});
+//Watch for changes in the report purpose checkboxes -if the checkbox of voluntary is selcted then field investigationActionsTimeLine is not required
+//and required for all other combinations
+//=checkBoxList is the reportPurposes returned
+formApp.directive('checkBoxList', function() {
+	  return {
+	    scope: {
+	      list: '=checkBoxList',
+	    },
+	    require: 'ngModel',
+	    link: function(scope, elem, attrs) {
+	    	 elem.bind('click', function () {
+	    		     var isMatch=false;	    		 
+	    		     angular.forEach(scope.list,function(val,key)
+	    		 			{
+	    		 				if(val.isSelected && val.id=='6')
+	    		 				{ 
+	    		 					isMatch=true;	    		 					    		 					
+	    		 				}
+	    		 			});	    		     
+	    		        if (isMatch) {
+	    		        
+	    		        	$("#investigation_investigativeActionsTimeline").prop("required", false);		
+	    		        } 
+	    		        else
+	    		        {
+	    		        	$("#investigation_investigativeActionsTimeline").prop("required", true);
+	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
+	    		        }
+	           });
+	    }
+	  };
 	});
 
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
@@ -268,39 +301,6 @@ formApp.directive('checkReportType', function() {
 				//set the field "predicted date of final" to be hidden when reporter type is not final
 				$scope.setNgShow=0;
 			}	
-		}
-		//Method to check report purpose value and the report type value.
-		//If the report type value is "new" and the report purpose value is "final" then display a warning message
-		$scope.checkReportPurposeValue = function(reportPurpose,reportTypeId)
-		{
-			//if report type is "new"
-	         var language = $( "html" ).attr("lang");
-	         var nameSpace= "";
-	      	var reportPurposeObject;  
-			
-	      	if (language == "en") 
-			{
-	   		 	reportPurposeObject = $scope.reportPurposes;
-	   	 	} 
-			else 
-			{	   	 		
-	   	 		reportPurposeObject = $scope.reportPurposesF;
-	   	 	} 
-	
-			if(reportTypeId=="52386" || reportTypeId=="52387")
-			{			
-				$scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);																   
-			}
-			//if report purpose is "voluntary report"
-			if(reportPurpose.id=="6" && reportPurpose.isSelected)
-			{
-				$("#investigation_investigativeActionsTimeline").prop("required", false);						
-			}
-			else
-			{
-				$("#investigation_investigativeActionsTimeline").prop("required", true);
-				$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
-			}
 		}
 		
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
@@ -452,10 +452,6 @@ formApp.directive('checkReportType', function() {
         	     $scope.investigation.correctiveMeasureExplanation = '';
         	     $scope.investigation.predictedFinalDate = '';    	
     		 } 
-    	 }
-    	 else if($scope.devices!=undefined && $scope.devices[0]!=undefined && submitterType==4)
-    	 {
-    		 $scope.devices[0].oganizations[0].lkpContactContextId="3";
     	 }
      }
    //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
@@ -780,8 +776,8 @@ formApp.directive('checkReportType', function() {
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-DM-0001-08";
-     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-DM-0002-08";
+     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
+     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");

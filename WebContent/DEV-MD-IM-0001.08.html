@@ -173,18 +173,18 @@
     			<fieldset>
 					<legend>Report Purpose:</legend>		
 			
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2"   format-txt-to-html-report-purpose>					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
-					<label id="report_purpose_label" for="report_purpose{{$index}}"></label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2">					
+					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list='reportPurposes'/>
+					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2"  format-txt-to-html-report-purpose>					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
-					<label id="report_purpose_label" for="report_purpose{{$index}}" > </label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2">					
+				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list='reportPurposes'/>
+					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
 				</div>
 				</fieldset>
 			</div>	

@@ -6,12 +6,13 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     return {
     	restrict: 'A',
     	link: function (scope, element, attr) {
+    		
     				element.append(scope.reportPurpose.text);
     				
     	}
     }
 });
-
+//set the default value for required status property for certain fields
 formApp.directive('setRequiredStatus', [
      function() {
       return {
@@ -19,13 +20,15 @@ formApp.directive('setRequiredStatus', [
             	 //field defaults to mandatory
             	 $("#investigation_investigativeActionsTimeline").prop("required", true);
             	 //fields default to not mandatory for manufacturer
-            	 $("#manufacturer_lkpContactContextId").prop("required", false);
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
-            	
-             }
+             	 $("input[name^='manufacturer_organizationName']").prop("required", false);         	
+            	 $("input[name^='manufacturer_personName']").prop("required", false);
+            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);
+            	 $("input[name^='manufacturer_address']").prop("required", false); 
+            	 $("input[name^='manufacturer_city']").prop("required", false); 
+            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);  
+            	 $("input[name^='manufacturer_lstState']").prop("required", false);  
+            	 $("input[name^='manufacturer_lstCountry']").prop("required", false);              	
+            	}
            };
         }
     ]);
@@ -47,11 +50,16 @@ formApp.directive('checkReporterType', function() {
 	   			{
 	        		this.manufacturer={};
 	   			});
-				 $("#manufacturer_lkpContactContextId").prop("required", false);
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
+
+            	 $("input[name^='manufacturer_organizationName']").prop("required", false);            	           	
+            	 $("input[name^='manufacturer_personName']").prop("required", false);            
+            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);            
+            	 $("input[name^='manufacturer_address']").prop("required", false);             
+            	 $("input[name^='manufacturer_city']").prop("required", false);             	
+            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);             	
+            	 $("input[name^='manufacturer_lstState']").prop("required", false);             	
+            	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
+            	
 	         }
 	         //health care provider
 	         else if (thisElementVal==2)
@@ -63,20 +71,29 @@ formApp.directive('checkReporterType', function() {
 	   			{
 	        		this.manufacturer={};
 	   			});
-				 $("#manufacturer_lkpContactContextId").prop("required", false);
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
+
+            	 $("input[name^='manufacturer_organizationName']").prop("required", false);            	
+                 $("input[name^='manufacturer_personName']").prop("required", false);            	
+            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);            	
+            	 $("input[name^='manufacturer_address']").prop("required", false);            	
+            	 $("input[name^='manufacturer_city']").prop("required", false);             	
+            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);             	
+            	 $("input[name^='manufacturer_lstState']").prop("required", false);             
+            	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
+            
 	         }
 			//importer
 	         else if(thisElementVal==3)
 	    	 {
-	        	 $("#manufacturer_lkpContactContextId").prop("required", true);
-            	 $("#manufacturer_organizationName").prop("required", true);
-            	 $("#manufacturer_organizationIdentifier").prop("required", true);
-            	 $("#manufacturer_personName").prop("required", true);
-            	 $("#manufacturer_telephoneNumber").prop("required", true);
+
+        	 $("input[name^='manufacturer_organizationName']").prop("required", true);        	
+        	 $("input[name^='manufacturer_personName']").prop("required", true);        	
+        	 $("input[name^='manufacturer_telephoneNumber']").prop("required", true);        	
+        	 $("input[name^='manufacturer_address']").prop("required", true);         	
+        	 $("input[name^='manufacturer_city']").prop("required", true);         	
+        	 $("input[name^='manufacturer_lstProvince']").prop("required", true);         	
+        	 $("input[name^='manufacturer_lstState']").prop("required", true);         
+        	 $("input[name^='manufacturer_lstCountry']").prop("required", true);         	
 	    	 }
 	         //manufacturer
 	         else if(thisElementVal==4)
@@ -86,11 +103,16 @@ formApp.directive('checkReporterType', function() {
 	   			{
 	        		this.manufacturer={};
 	   			});
-			 $("#manufacturer_lkpContactContextId").prop("required", false);
-        	 $("#manufacturer_organizationName").prop("required", false);
-        	 $("#manufacturer_organizationIdentifier").prop("required", false);
-        	 $("#manufacturer_personName").prop("required", false);
-        	 $("#manufacturer_telephoneNumber").prop("required", false);
+
+        	 $("input[name^='manufacturer_organizationName']").prop("required", false);        
+        	 $("input[name^='manufacturer_personName']").prop("required", false);    
+        	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
+        	 $("input[name^='manufacturer_address']").prop("required", false);         	
+        	 $("input[name^='manufacturer_city']").prop("required", false);         	
+        	 $("input[name^='manufacturer_lstProvince']").prop("required", false);         	
+        	 $("input[name^='manufacturer_lstState']").prop("required", false);         	
+        	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
+        
 	         }
 	      });
 	    }
@@ -100,21 +122,21 @@ formApp.directive('checkReporterType', function() {
 //Watch for changes in the drop down menu value for report type 
 formApp.directive('checkReportType', function() {
 	  return {
+		
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();
-	         var language = $( "html" ).attr("lang");
-	      	var reportPurposeObject;     	 	
-	      	if (language == "en") 
-			{
-	   		 	reportPurposeObject = scope.reportPurposes;
-	   	 	} 
-			else 
-			{	   	 		
-	   	 		reportPurposeObject = scope.reportPurposesF;
-	   	 	} 
-	      	
+	    	  var language = $( "html" ).attr("lang");
+		      	var reportPurposeObject;     	 	
+		      	if (language == "en") 
+				{
+		   		 	reportPurposeObject = scope.reportPurposes;
+		   	 	} 
+				else 
+				{	   	 		
+		   	 		reportPurposeObject = scope.reportPurposesF;
+		   	 	} 	      
+
 	      	var reportTypeId= scope.report.lkpReportTypeId;
 	      	if(reportTypeId=="52386" || reportTypeId=="52387")
 	         {
@@ -146,8 +168,6 @@ formApp.directive('checkReportType', function() {
 
 	
 	$scope.setNgShow=0;
-
-    
 	$scope.checkBoxIsMatch = function(reportPurposeObject,reportTypeId)
 	{
 		  var language = $( "html" ).attr("lang");
@@ -197,30 +217,6 @@ formApp.directive('checkReportType', function() {
 		{
 			$scope.setNgShow=0;
 		}
-	}
-	//Method to check report purpose value and the report type value.
-	//If the report type value is "new" and the report purpose value is "final" then display a warning message
-	$scope.checkReportPurposeValue = function(reportPurpose,reportTypeId)
-	{
-		//if report type is "new"
-         var language = $( "html" ).attr("lang");
-         var nameSpace= "";
-      	var reportPurposeObject;  
-		
-      	if (language == "en") 
-		{
-   		 	reportPurposeObject = $scope.reportPurposes;
-   	 	} 
-		else 
-		{	   	 		
-   	 		reportPurposeObject = $scope.reportPurposesF;
-   	 	} 
-
-		if(reportTypeId=="52386" || reportTypeId=="52387")
-		{			
-			$scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
-															   
-		}	
 	}
 
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
@@ -509,8 +505,8 @@ formApp.directive('checkReportType', function() {
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-DM-0001-08";
-     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-DM-0002-08";
+     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
+     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");

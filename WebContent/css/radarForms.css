@@ -89,3 +89,6 @@ fieldset.checkboxFieldset div label {
 	border-radius: 3px;
 	text-decoration:none;
 }
+label.alignCheckboxLabel{
+  display: inline;
+}
