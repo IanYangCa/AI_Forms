@@ -851,7 +851,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 											var outerThis = this;										
 											$(catProductCategoryId).each(function()
 											{ 
-												if(outerThis.value ==this)
+												if(outerThis.id==this)
 												{
 													outerThis.isSelected=true;
 												}

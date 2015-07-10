@@ -174,7 +174,7 @@
 					<legend class="required">Report Purpose:</legend>		
 			
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -183,7 +183,7 @@
     			<fieldset>
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -197,7 +197,7 @@
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Reporter Type:</span></label>
                         <div class="col-sm-10">
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-report-type drop-down-value-change required>
+                                	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-reporter-type required>
                                    	<option value="">Select Reporter Type</option>
                                     <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
                               </select>

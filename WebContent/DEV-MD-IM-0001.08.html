@@ -63,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-DM-002-008.html">Français</a></li>
+            <li><a lang="fr" href="DEV-MD-IM-0002-008.html">Français</a></li>
           </ul>
         </div>
       </div>
@@ -136,7 +136,7 @@
 	 </div>
 </div>	
 <main role="main" property="mainContentOfPage" class="container">
-  	<h1 property="name" id="wb-cont">Medical Device - Mandatory Form</h1>
+  	<h1 property="name" id="wb-cont">Medical Device Incident Report Form</h1>
     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p>
 
 
@@ -174,7 +174,7 @@
 					<legend>Report Purpose:</legend>		
 			
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2">					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list='reportPurposes'/>
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -183,7 +183,7 @@
     			<fieldset>
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2">					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list='reportPurposes'/>
+				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
 				</div>
 				</fieldset>
@@ -214,7 +214,7 @@
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group" ng-hide="submitter.lkpContactContextId=='2'"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
+                   <div class="form-group" ng-hide="submitter.lkpContactContextId=='538274'"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
                         <div class="col-sm-10">
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true"/>
                         </div>                            
@@ -222,7 +222,7 @@
             </div>
             <div class="col-md-6 pull-right">
                  <div class="form-group">
-                	  <div ng-show="submitter.lkpContactContextId=='3'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Are you designated to report on behalf of manufacturer as per paragraph 61.1 of Medical Device Regulations?: </span></label><br>
+                	  <div ng-show="submitter.lkpContactContextId=='51749'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Are you designated to report on behalf of manufacturer as per paragraph 61.1 of Medical Device Regulations?: </span></label><br>
 	                       <div class="col-sm-10">
 	                            <select class="form-control" id="submitter_onBehalfManufacturer" name="submitter_onBehalfManufacturer" ng-model="submitter.onBehalfManufacturer">
 	                                    <option value="">Select a value</option>
@@ -332,16 +332,16 @@
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone: (area code and telephone number)</span><br> A Telephone Number OR Email is mandatory, both is preferred</label><br>
+                   <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone: (area code and telephone number)</span></label><br>
                         <div class="col-sm-10">
-                             <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50"/>
                         </div>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
+                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span></label><br>
                       <div class="col-sm-10">
-                           <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
+                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
                       </div>
                  </div>
               </div>
@@ -378,7 +378,7 @@
          </div>        
     </div>
     <div class="complainant">
-       <div ng-show="submitter.lkpContactContextId==1 || submitter.lkpContactContextId==3 || submitter.lkpContactContextId==4">    
+       <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">    
          <h2>Who informed you of the incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
@@ -557,13 +557,15 @@
                             		</select>
 		                       </div>	                           
 		                  </div>
-		                      <div ng-show="incident.lstCountry=='Other'"><label for="incident_region"><span class="field-name">Region:</span></label><br>
+		                      <div ng-show="incident.lstCountry=='Other'">
+		                      <div class="form-group"><label for="incident_region"><span class="field-name">Region:</span></label><br>
                        				 <div class="col-sm-10">
                             			<textarea class="form-control" id="incident_region" name="incident_region" ng-model="incident.region" 
                                       ng-change="populateObjectProperty('incident.region', 'incident.provinceRegion')" 
                                       placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
                         			</div>
-                    			</div> 
+                    			</div>
+                    		</div> 
 		             </div>
 		             <div class="col-md-6 pull-right">
 		                  <div class="form-group">
@@ -735,16 +737,16 @@
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNoAssigned_{{$index}}"><span class="field-name">Health Canada Case Number:</span></label><br>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_CaseNo_{{$index}}"><span class="field-name">Health Canada Case Number:</span></label><br>
 		                       <div class="col-sm-10">
-		                            <input class="form-control" id="device_caseNoAssigned_{{$index}}" name="device_caseNoAssigned" ng-model="device.caseNoAssigned" type="text"
+		                            <input class="form-control" id="device_CaseNo_{{$index}}" name="device_CaseNo" ng-model="device.CaseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                       </div>
 		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386">                                        		
-		                    		<label for="device_caseNo_{{$index}}"><span class="field-name">Case Number: (assigned by Health Canada when you submit)</span></label><br>
+		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
+		                    		<label for="device_assigncaseNo_{{$index}}"><span class="field-name">Case Number: (assigned by Health Canada when you submit)</span></label><br>
 		                    		<div class="col-sm-10">
-		                                 <input class="form-control" type="text" number_format id="device_caseNo" name="device_caseNo" ng-model="device.caseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" number_format id="device_assigncaseNo" name="device_assigncaseNo" ng-model="device.assigncaseNo" value="" readonly="readonly">
 		                            </div>
 		                   </div>
                      </div>
@@ -877,7 +879,7 @@
 		                   </div>           
 	                  </div>                
                  </div>
-                  <div ng-show="submitter.lkpContactContextId=='3'">   
+                  <div ng-show="submitter.lkpContactContextId=='51749'">   
                  <h3>Manufacturer/Importer of the device</h3>    		
 		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
                 
@@ -949,11 +951,6 @@
                                           			</textarea>
 					                            </div>
 					                       </div>
-					                </div>
-					                <input type="hidden" id="manufacturer_country_{{$parent.$index}}{{$index}}" name="manufacturer_country_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.country" value="">
-					            </div>
-					            <div class="col-md-6 pull-right">
-					                 <div class="form-group">
 					                       <div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province:</span></label><br>
 					                            <div class="col-sm-10">
 					                                 <select class="form-control" id="manufacturer_lstProvince_{{$parent.$index}}{{$index}}" name="manufacturer_lstProvince_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lstProvince" 
@@ -972,6 +969,10 @@
 	                            				  </select>
 					                         </div>
 					                    </div>
+					              </div>
+					              <input type="hidden" id="manufacturer_country_{{$parent.$index}}{{$index}}" name="manufacturer_country_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.country" value="">
+					              <div class="col-md-6 pull-right">
+					                 <div class="form-group">
 					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region:</span></label><br>
 					                         <div class="col-sm-10">
 					                              <textarea class="form-control" id="manufacturer_region_{{$parent.$index}}{{$index}}" name="manufacturer_region_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.region" 
@@ -1057,6 +1058,7 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
+			     </div>
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
@@ -1262,7 +1264,7 @@
 	        	</div>
 	    </div>           
     <div id="investigation">
-    	 <div ng-show="submitter.lkpContactContextId==1 || submitter.lkpContactContextId==3 || submitter.lkpContactContextId==4">      
+    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">      
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -1301,7 +1303,7 @@
                      <div class="form-group"><label for="investigation_predictedFinalDate"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                         <div class="col-sm-10">
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
-                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
+                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>
                         </div>
                     </div>
                 </div>
@@ -1610,7 +1612,6 @@
 <script src="./js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'Please fill out either telephone or email or both.');
     validateDeviceCaseNumber('number_format', 'Wrong format for this field. Use this format: ex. 2014-000001.');
 });
 </script>

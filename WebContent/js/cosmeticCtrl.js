@@ -4,7 +4,9 @@ formApp.directive('formatTxtToHtmlAreaProduct', function () {
     return {
     	restrict: 'A',
     	link: function (scope, element, attr) { 
-    			 element.append(scope.areaProduct.text);
+
+    			 element.append(scope.areaProduct.text);	 
+
     	}
     }
 });
@@ -12,15 +14,15 @@ formApp.directive('formatTxtToHtmlFormProduct', function () {
     return {
     	restrict: 'A',
     	link: function (scope, element, attr) { 
-    			element.append(scope.formProduct.text);
+    			 element.append(scope.formProduct.text); 	
     	}
     }
 });
 formApp.directive('formatTxtToHtmlFunctionProduct', function () {
     return {
     	restrict: 'A',
-    	link: function (scope, element, attr) {     		
-    			element.append(scope.functionProduct.text);    				
+    	link: function (scope, element, attr) { 
+    			 element.append(scope.functionProduct.text); 
     	}
     }
 });
@@ -75,7 +77,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	            event.preventDefault();
 	        }
 	    });
-    
+  
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
@@ -347,136 +349,136 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 		{
 	 		    if(value.isSelected)
 	 		    {	
-	 		    	productObjectCat.push(value.value);
+	 		    	productObjectCat.push(value.id);
 	 		    }
 	 		});	
 	    }
 	
 	 //Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
-		 {'text':'body','value':'520059', 'isSelected':false},
-		 {'text':'eyes','value':'520060', 'isSelected':false},
-		 {'text':'face','value':'520061', 'isSelected':false},
-		 {'text':'genitals','value':'520065', 'isSelected':false},
-		 {'text':'hair','value':'520066', 'isSelected':false},
-		 {'text':'lips','value':'520064', 'isSelected':false},
-		 {'text':'nails','value':'520062', 'isSelected':false},
-		 {'text':'oral cavity','value':'520063', 'isSelected':false}];
+		 {'text':'body','id':'520059', 'isSelected':false},
+		 {'text':'eyes','id':'520060', 'isSelected':false},
+		 {'text':'face','id':'520061', 'isSelected':false},
+		 {'text':'genitals','id':'520065', 'isSelected':false},
+		 {'text':'hair','id':'520066', 'isSelected':false},
+		 {'text':'lips','id':'520064', 'isSelected':false},
+		 {'text':'nails','id':'520062', 'isSelected':false},
+		 {'text':'oral cavity','id':'520063', 'isSelected':false}];
     //Note the values in this array are stored in a alphabetical order based on french values
     $scope.areaProductsF=[
-		{'text':'Cavité buccale','value':'520063', 'isSelected':false},
-		{'text':'Cheveux','value':'520066', 'isSelected':false},
-		{'text':'Corps','value':'520059', 'isSelected':false},
-		{'text':'Lèvres','value':'520064', 'isSelected':false},
-		{'text':'Ongles','value':'520062', 'isSelected':false},
-		{'text':'Organes génitaux','value':'520065', 'isSelected':false},
-		{'text':'Visage','value':'520061', 'isSelected':false},
-		{'text':'Yeux','value':'520060', 'isSelected':false}];
+		{'text':'Cavité buccale','id':'520063', 'isSelected':false},
+		{'text':'Cheveux','id':'520066', 'isSelected':false},
+		{'text':'Corps','id':'520059', 'isSelected':false},
+		{'text':'Lèvres','id':'520064', 'isSelected':false},
+		{'text':'Ongles','id':'520062', 'isSelected':false},
+		{'text':'Organes génitaux','id':'520065', 'isSelected':false},
+		{'text':'Visage','id':'520061', 'isSelected':false},
+		{'text':'Yeux','id':'520060', 'isSelected':false}];
      
 	 //Note the values in this array are stored in a alphabetical order based on english values
  $scope.formProducts=[
-		 {'text':'aerosol','value':'519058', 'isSelected':false},
-		 {'text':'foam','value':'519059','isSelected':false},
-		 {'text':'liquid non-oily','value':'519061', 'isSelected':false},
-		 {'text':'liquid oil','value':'519060', 'isSelected':false},
-		 {'text':'liquid suspension','value':'519062', 'isSelected':false},
-		 {'text':'semi-solid cream','value':'519063', 'isSelected':false},		
-		 {'text':'semi-solid gel','value':'519064', 'isSelected':false},
-		 {'text':'semi-solid lotion','value':'519065', 'isSelected':false},
-		 {'text':'semi-solid ointment/balm','value':'519066', 'isSelected':false},
-		 {'text':'semi-cake','value':'519070', 'isSelected':false},
-		 {'text':'solid granules','value':'519067', 'isSelected':false},
-		 {'text':'solid powder - loose','value':'519068', 'isSelected':false},
-		 {'text':'solid powder - pressed','value':'519069', 'isSelected':false},
-		 {'text':'kit- see guide','value':'519071', 'isSelected':false}];		
+		 {'text':'aerosol','id':'519058', 'isSelected':false},
+		 {'text':'foam','id':'519059','isSelected':false},
+		 {'text':'liquid non-oily','id':'519061', 'isSelected':false},
+		 {'text':'liquid oil','id':'519060', 'isSelected':false},
+		 {'text':'liquid suspension','id':'519062', 'isSelected':false},
+		 {'text':'semi-solid cream','id':'519063', 'isSelected':false},		
+		 {'text':'semi-solid gel','id':'519064', 'isSelected':false},
+		 {'text':'semi-solid lotion','id':'519065', 'isSelected':false},
+		 {'text':'semi-solid ointment/balm','id':'519066', 'isSelected':false},
+		 {'text':'semi-cake','id':'519070', 'isSelected':false},
+		 {'text':'solid granules','id':'519067', 'isSelected':false},
+		 {'text':'solid powder - loose','id':'519068', 'isSelected':false},
+		 {'text':'solid powder - pressed','id':'519069', 'isSelected':false},
+		 {'text':'kit- see guide','id':'519071', 'isSelected':false}];		
 			
 		 //Note the values in this array are stored in a alphabetical order based on french values
 		 $scope.formProductsF=[
-		 {'text':'Aérosol','value':'519058', 'isSelected':false},
-		 {'text':'Barre - solide','value':'519070', 'isSelected':false},
-		 {'text':'Crème semi-solide','value':'519063', 'isSelected':false},
-		 {'text':'Gel semi-solide','value':'519064', 'isSelected':false},
-		 {'text':'Granules solides','value':'519067', 'isSelected':false},
-		 {'text':'Huile','value':'519060', 'isSelected':false},
-		 {'text':'Liquide non huileux','value':'519061', 'isSelected':false},
-		 {'text':'Lotion semi-solide','value':'519065', 'isSelected':false},	
-		 {'text':'Mousse','value':'519059', 'isSelected':false},
-		 {'text':'Onguent / baume semi-solide','value':'519066', 'isSelected':false},
-		 {'text':'Poudre solide - libre','value':'519068', 'isSelected':false},
-		 {'text':'Poudre solide - pressée','value':'519069', 'isSelected':false},
-		 {'text':'Suspension liquide','value':'519062', 'isSelected':false},
-		 {'text':'Trousse - Consultez le guide','value':'519071', 'isSelected':false}];
+		 {'text':'Aérosol','id':'519058', 'isSelected':false},
+		 {'text':'Barre - solide','id':'519070', 'isSelected':false},
+		 {'text':'Crème semi-solide','id':'519063', 'isSelected':false},
+		 {'text':'Gel semi-solide','id':'519064', 'isSelected':false},
+		 {'text':'Granules solides','id':'519067', 'isSelected':false},
+		 {'text':'Huile','id':'519060', 'isSelected':false},
+		 {'text':'Liquide non huileux','id':'519061', 'isSelected':false},
+		 {'text':'Lotion semi-solide','id':'519065', 'isSelected':false},	
+		 {'text':'Mousse','id':'519059', 'isSelected':false},
+		 {'text':'Onguent / baume semi-solide','id':'519066', 'isSelected':false},
+		 {'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
+		 {'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
+		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
+		 {'text':'Trousse - Consultez le guide','id':'519071', 'isSelected':false}];
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
-		 {'text':'adhesive','value':'518073', 'isSelected':false},
-		 {'text':'adhesive remover','value':'518074', 'isSelected':false},
-		 {'text':'bath product','value':'518077', 'isSelected':false},	  
-		 {'text':'bleach','value':'518077', 'isSelected':false},
-		 {'text':'breath Freshener','value':'518078', 'isSelected':false},
-		 {'text':'cleanser','value':'518079', 'isSelected':false},
-		 {'text':'conditioner','value':'518083', 'isSelected':false},
-		 {'text':'deodorant','value':'518075', 'isSelected':false},
-		 {'text':'depilator','value':'518084', 'isSelected':false},
-		 {'text':'douche','value':'518085', 'isSelected':false},
-		 {'text':'epilator','value':'518086', 'isSelected':false},
-		 {'text':'exofoliant-chemical','value':'518087', 'isSelected':false},
-		 {'text':'exofoliant-mechanical','value':'518088', 'isSelected':false},
-		 {'text':'fragrance product','value':'518097','isSelected':false},
-		 {'text':'hair colour - permanent','value':'518080', 'isSelected':false},
-		 {'text':'hair colour - temporary','value':'518081', 'isSelected':false},
-		 {'text':'hair removal after-care','value':'518089', 'isSelected':false},
-		 {'text':'Lubricant (non-spermicidal, not for use with condoms)','value':'518090', 'isSelected':false},
-		 {'text':'make-up (non-permanent)','value':'518091', 'isSelected':false},
-		 {'text':'make-up (permanent)/Tattoo Ink','value':'518092', 'isSelected':false},
-		 {'text':'mmake-up remover','value':'518093', 'isSelected':false},
-		 {'text':'massage product','value':'518094', 'isSelected':false},
-		 {'text':'moisturizer','value':'518095', 'isSelected':false},
-		 {'text':'mouth wash','value':'518096', 'isSelected':false},
-		 {'text':'polish','value':'518098', 'isSelected':false},
-		 {'text':'polish remover','value':'518099', 'isSelected':false},
-		 {'text':'shampoo','value':'518050', 'isSelected':false},
-		 {'text':'shaving product','value':'519051', 'isSelected':false},
-		 {'text':'straightening, waving and curling products (permanent/semi-permanent)','value':'519052', 'isSelected':false},
-		 {'text':'styling product','value':'519053', 'isSelected':false},
-		 {'text':'sunless tanning product (non-SPF)','value':'519054', 'isSelected':false},
-		 {'text':'toothpaste - non-fluorinated','value':'519056', 'isSelected':false},
-		 {'text':'tooth whitener','value':'519055', 'isSelected':false}];
+		 {'text':'adhesive','id':'518073', 'isSelected':false},
+		 {'text':'adhesive remover','id':'518074', 'isSelected':false},
+		 {'text':'bath product','id':'518077', 'isSelected':false},	  
+		 {'text':'bleach','id':'518077', 'isSelected':false},
+		 {'text':'breath Freshener','id':'518078', 'isSelected':false},
+		 {'text':'cleanser','id':'518079', 'isSelected':false},
+		 {'text':'conditioner','id':'518083', 'isSelected':false},
+		 {'text':'deodorant','id':'518075', 'isSelected':false},
+		 {'text':'depilator','id':'518084', 'isSelected':false},
+		 {'text':'douche','id':'518085', 'isSelected':false},
+		 {'text':'epilator','id':'518086', 'isSelected':false},
+		 {'text':'exofoliant-chemical','id':'518087', 'isSelected':false},
+		 {'text':'exofoliant-mechanical','id':'518088', 'isSelected':false},
+		 {'text':'fragrance product','id':'518097','isSelected':false},
+		 {'text':'hair colour - permanent','id':'518080', 'isSelected':false},
+		 {'text':'hair colour - temporary','id':'518081', 'isSelected':false},
+		 {'text':'hair removal after-care','id':'518089', 'isSelected':false},
+		 {'text':'Lubricant (non-spermicidal, not for use with condoms)','id':'518090', 'isSelected':false},
+		 {'text':'make-up (non-permanent)','id':'518091', 'isSelected':false},
+		 {'text':'make-up (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
+		 {'text':'mmake-up remover','id':'518093', 'isSelected':false},
+		 {'text':'massage product','id':'518094', 'isSelected':false},
+		 {'text':'moisturizer','id':'518095', 'isSelected':false},
+		 {'text':'mouth wash','id':'518096', 'isSelected':false},
+		 {'text':'polish','id':'518098', 'isSelected':false},
+		 {'text':'polish remover','id':'518099', 'isSelected':false},
+		 {'text':'shampoo','id':'518050', 'isSelected':false},
+		 {'text':'shaving product','id':'519051', 'isSelected':false},
+		 {'text':'straightening, waving and curling products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
+		 {'text':'styling product','id':'519053', 'isSelected':false},
+		 {'text':'sunless tanning product (non-SPF)','id':'519054', 'isSelected':false},
+		 {'text':'toothpaste - non-fluorinated','id':'519056', 'isSelected':false},
+		 {'text':'tooth whitener','id':'519055', 'isSelected':false}];
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
-	   {'text':'Adhésif','value':'518073', 'isSelected':false},
-	   {'text':'Antisudorifique / désodorisant','value':'518075', 'isSelected':false},
-	   {'text':'Colorant capillaire - permanent','value':'518080', 'isSelected':false},
-	   {'text':'Colorant capillaire - temporaire','value':'518081', 'isSelected':false},
-	   {'text':'Décolorant','value':'518077', 'isSelected':false},
-	   {'text':'Démaquillant','value':'518093', 'isSelected':false},
-	   {'text':'Dentifrice sans fluorure','value':'519056', 'isSelected':false},
-	   {'text':'Dépilatoire','value':'518084', 'isSelected':false},
-	   {'text':"Dissolvant d'adhésif",'value':'518074', 'isSelected':false},
-	   {'text':'Dissolvant de vernis','value':'518099', 'isSelected':false},
-	   {'text':'Douche vaginale','value':'518085', 'isSelected':false},	 
-	   {'text':'Exfoliant - chimique','value':'518087', 'isSelected':false},
-	   {'text':'Exfoliant - mécanique','value':'518088', 'isSelected':false},
-	   {'text':'Hydratant','value':'518095', 'isSelected':false},
-	   {'text':'Lubrifiant (sans spermicide, ne pas \n utiliser avec un préservatif)','value':'518090', 'isSelected':false},
-	   {'text':'Maquillage (permanent) / \n encre de tatouage','value':'518092', 'isSelected':false},
-	   {'text':'Maquillage (temporaire)','value':'518091', 'isSelected':false},
-	   {'text':'Nettoyant','value':'518079', 'isSelected':false},
-	   {'text':'Produit autobronzant (sans FPS)','value':'519054', 'isSelected':false},
-	   {'text':'Produit coiffant','value':'519053', 'isSelected':false},
-	   {'text':'Produit de bain','value':'518077', 'isSelected':false},	                 		
-	   {'text':'Produit de blanchiment des dents','value':'519055', 'isSelected':false},
-	   {'text':'Produits de défrisage et de mise \n en plis  (permanent/semi-permanent)','value':'519052', 'isSelected':false},
-	   {'text':'Produit de massage','value':'518094', 'isSelected':false},
-	   {'text':'Produit de parfum','value':'518097', 'isSelected':false},
-	   {'text':'Produit de rasage','value':'519051', 'isSelected':false},
-	   {'text':'Produit épilatoire','value':'518086', 'isSelected':false},
-	   {'text':"Rafraîchisseur d'haleine",'value':'518078', 'isSelected':false},
-	   {'text':'Revitalisant','value':'518083', 'isSelected':false},
-	   {'text':'Rince-bouche','value':'518096', 'isSelected':false},
-	   {'text':'Shampooing','value':'518050', 'isSelected':false},
-	   {'text':'hairRemoval','value':'518089', 'isSelected':false},
-	   {'text':'Vernis','value':'518098', 'isSelected':false}];
+	   {'text':'Adhésif','id':'518073', 'isSelected':false},
+	   {'text':'Antisudorifique / désodorisant','id':'518075', 'isSelected':false},
+	   {'text':'Colorant capillaire - permanent','id':'518080', 'isSelected':false},
+	   {'text':'Colorant capillaire - temporaire','id':'518081', 'isSelected':false},
+	   {'text':'Décolorant','id':'518077', 'isSelected':false},
+	   {'text':'Démaquillant','id':'518093', 'isSelected':false},
+	   {'text':'Dentifrice sans fluorure','id':'519056', 'isSelected':false},
+	   {'text':'Dépilatoire','id':'518084', 'isSelected':false},
+	   {'text':"Dissolvant d'adhésif",'id':'518074', 'isSelected':false},
+	   {'text':'Dissolvant de vernis','id':'518099', 'isSelected':false},
+	   {'text':'Douche vaginale','id':'518085', 'isSelected':false},	 
+	   {'text':'Exfoliant - chimique','id':'518087', 'isSelected':false},
+	   {'text':'Exfoliant - mécanique','id':'518088', 'isSelected':false},
+	   {'text':'Hydratant','id':'518095', 'isSelected':false},
+	   {'text':'Lubrifiant (sans spermicide, ne pas \n utiliser avec un préservatif)','id':'518090', 'isSelected':false},
+	   {'text':'Maquillage (permanent) / \n encre de tatouage','id':'518092', 'isSelected':false},
+	   {'text':'Maquillage (temporaire)','id':'518091', 'isSelected':false},
+	   {'text':'Nettoyant','id':'518079', 'isSelected':false},
+	   {'text':'Produit autobronzant (sans FPS)','id':'519054', 'isSelected':false},
+	   {'text':'Produit coiffant','id':'519053', 'isSelected':false},
+	   {'text':'Produit de bain','id':'518077', 'isSelected':false},	                 		
+	   {'text':'Produit de blanchiment des dents','id':'519055', 'isSelected':false},
+	   {'text':'Produits de défrisage et de mise \n en plis  (permanent/semi-permanent)','id':'519052', 'isSelected':false},
+	   {'text':'Produit de massage','id':'518094', 'isSelected':false},
+	   {'text':'Produit de parfum','id':'518097', 'isSelected':false},
+	   {'text':'Produit de rasage','id':'519051', 'isSelected':false},
+	   {'text':'Produit épilatoire','id':'518086', 'isSelected':false},
+	   {'text':"Rafraîchisseur d'haleine",'id':'518078', 'isSelected':false},
+	   {'text':'Revitalisant','id':'518083', 'isSelected':false},
+	   {'text':'Rince-bouche','id':'518096', 'isSelected':false},
+	   {'text':'Shampooing','id':'518050', 'isSelected':false},
+	   {'text':'hairRemoval','id':'518089', 'isSelected':false},
+	   {'text':'Vernis','id':'518098', 'isSelected':false}];
 
      //----------------------------end PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 	

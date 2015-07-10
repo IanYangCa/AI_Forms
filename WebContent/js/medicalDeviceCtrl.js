@@ -6,7 +6,7 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     	restrict: 'A',
     	link: function (scope, element, attr) {
     				element.append(scope.reportPurpose.text);
-    			//	$("input[type=checkbox]").prop("checked", true);
+    		
     	}
     }
 });
@@ -18,7 +18,6 @@ formApp.directive('setRequiredStatus', [
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
             	 $("#investigation_investigativeActionsTimeline").prop("required", false);
-            	// $("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
             	 //fields default to not mandatory for manufacturer
             	 $("#manufacturer_lkpContactContextId").prop("required", false);
             	 $("#manufacturer_organizationName").prop("required", false);
@@ -67,10 +66,10 @@ formApp.directive('checkReporterType', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();	
+		         var thisElementVal = ele.val();	
 	        
 	         //agent
-	         if(thisElementVal==1)
+	         if(thisElementVal==538276)
 	         {
 				 scope.submitter.onBehalfManufacturer="";
 				 $(scope.devices.device).each(function()
@@ -89,7 +88,7 @@ formApp.directive('checkReporterType', function() {
             	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	         }
 	         //health care provider
-	         else if (thisElementVal==2)
+	         else if (thisElementVal==538274)
 	         {
 				 scope.complainant={};
 				 scope.investigation={};
@@ -112,7 +111,7 @@ formApp.directive('checkReporterType', function() {
             	
 	         }
 			//importer
-	         else if(thisElementVal==3)
+	         else if(thisElementVal==51749)
 	    	 {
 	        	 $("#manufacturer_lkpContactContextId").prop("required", true);
 	        	 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
@@ -126,7 +125,7 @@ formApp.directive('checkReporterType', function() {
             	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	    	 }
 	         //manufacturer
-	         else if(thisElementVal==4)
+	         else if(thisElementVal==51751)
 	         { 
 			 scope.submitter.onBehalfManufacturer="";
 			 $(scope.devices.device).each(function()
@@ -168,7 +167,7 @@ formApp.directive('checkReportType', function() {
 		   	 	} 	      
 
 	      	var reportTypeId= scope.report.lkpReportTypeId;
-	      	if(reportTypeId=="52386" || reportTypeId=="52387")
+	      	if(reportTypeId=="545600" || reportTypeId=="545601")
 	         {
 				scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
 	         }
@@ -182,29 +181,60 @@ formApp.directive('checkReportType', function() {
 //=checkBoxList is the reportPurposes returned
 formApp.directive('checkBoxList', function() {
 	  return {
-	    scope: {
-	      list: '=checkBoxList',
-	    },
 	    require: 'ngModel',
 	    link: function(scope, elem, attrs) {
-	    	 elem.bind('click', function () {
-	    		     var isMatch=false;	    		 
-	    		     angular.forEach(scope.list,function(val,key)
+	    	
+	    	 elem.bind('click', function () {	
+	    		
+	    		     var isMatch=false;	  
+	    		     var language = $( "html" ).attr("lang");
+	 		      	var reportPurposeObject;     	 	
+	 		      	if (language == "en") 
+	 				{
+	 		   		 	reportPurposeObject = scope.reportPurposes;
+	 		   	 	} 
+	 				else 
+	 				{	   	 		
+	 		   	 		reportPurposeObject = scope.reportPurposesF;
+	 		   	 	} 
+	 		      	var reporterTypeId='1'; //scope.submitter.lkpContactContextId;
+	 		      
+	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{
-	    		 				if(val.isSelected && val.id=='6')
-	    		 				{ 
-	    		 					isMatch=true;	    		 					    		 					
+	    		    	 //Rule if report type is health care provider and the report purpose is voluntary (6) then show the field date of fiinal
+	    		    		
+	    		 				 if(reporterTypeId!='538274')
+	    		 				{
+	    		 					//alert("here in final" +reporterTypeId); 
+	    	    					if(val.isSelected && val.id=='4')
+	    	    					{alert("here in final");
+	    	    						$("#investigation_investigativeActionsTimeline").prop("required", true);
+		    		 					("label[for='investigation_investigativeActionsTimeline']").toggleClass("required"); 
+		    	    		        	$("#investigation_predictedFinalDate").prop("required", true);
+		    	    		        	$("label[for='investigation_predictedFinalDate']").toggleClass("required"); 
+		    		 					//set the field "predicted date of final" to be hidden when reporter type is final
+		    							scope.setNgShow=0;
+	    	    					}
+	    	    					else if(val.isSelected && val.id=='6')
+	    	    					{alert("here in voluntary");
+	    	    						$("#investigation_investigativeActionsTimeline").prop("required", false);
+		    	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
+		    	    					$("#investigation_predictedFinalDate").prop("required", false);
+		    	    					$("label[for='investigation_predictedFinalDate']").toggleClass("required");
+		    	    					scope.setNgShow=1;	
+	    	    					}
+	    	    					else
+	    	    					{alert("here else where");
+	    	    						$("#investigation_investigativeActionsTimeline").prop("required", true);
+		    	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
+		    	    					$("#investigation_predictedFinalDate").prop("required", true);
+		    	    					$("label[for='investigation_predictedFinalDate']").toggleClass("required");
+		    	    					scope.setNgShow=1;	
+	    	    					}	
 	    		 				}
-	    		 			});	    		     
-	    		        if (isMatch) {
-	    		        
-	    		        	$("#investigation_investigativeActionsTimeline").prop("required", false);		
-	    		        } 
-	    		        else
-	    		        {
-	    		        	$("#investigation_investigativeActionsTimeline").prop("required", true);
-	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
-	    		        }
+	    		 				
+	    		 				
+	    		 			});	 
 	           });
 	    }
 	  };
@@ -246,7 +276,7 @@ formApp.directive('checkBoxList', function() {
 			var isMatch=false;
 			if(arrayIdsMap.length==1)
 			{
-				if(arrayIdsMap[0]=="4" || arrayIdsMap.length>2)
+				if(arrayIdsMap[0]=="4")
 				{
 					if(reportTypeId!="52387")
 					{
@@ -255,8 +285,7 @@ formApp.directive('checkBoxList', function() {
 						window.alert(msg);
 						
 					}					
-					//set the field "predicted date of final" to be shown when reporter type is final
-					$scope.setNgShow=1;
+					
 				}
 					
 			}
@@ -266,8 +295,7 @@ formApp.directive('checkBoxList', function() {
 				msg = reportPurposeWarningMessage[1].name;
 				window.alert(msg);
 			
-				//set the field "predicted date of final" to be hidden when reporter type is not final
-				$scope.setNgShow=0;
+				
 			}
 			else
 			{
@@ -278,28 +306,35 @@ formApp.directive('checkBoxList', function() {
 						
 						msg = reportPurposeWarningMessage[2].name;
 						window.alert(msg);
+												
 						continue;
+						//set the field "predicted date of final" to be hidden when reporter type is not final
+						
 					}
 					else if(arrayIdsMap[i] == "4")
 					{
+						
 						continue;
+						
 					}
 					else if(isMatch)
 					{
 					
 						msg = reportPurposeWarningMessage[3].name;
 						window.alert(msg);
+					
 						continue;
 					}
 					else if(arrayIdsMap[i] != "4")
 					{
 						isMatch=true; 
+					
+						
 					}
 						
 					
 				}
-				//set the field "predicted date of final" to be hidden when reporter type is not final
-				$scope.setNgShow=0;
+				
 			}	
 		}
 		
@@ -427,7 +462,7 @@ formApp.directive('checkBoxList', function() {
    //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
      //if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
      $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
-    	 if(submitterType==2)
+    	 if(submitterType==538274)
     	 {
     		 if($scope.complainant!=undefined && $scope.complainant.length>0)
     		 {
@@ -492,13 +527,13 @@ formApp.directive('checkBoxList', function() {
          {"id": "4", "name": "Combination pas acceptable"}
     ];
      $scope.lstReportTypes = [                           
-        {"id": "52386", "name": "New"},
-        {"id": "52387", "name": "Update"}
+        {"id": "545600", "name": "New"},
+        {"id": "545601", "name": "Update"}
      ];  
                           
      $scope.lstReportTypesF = [                           
-        {"id": "52386", "name": "Nouveau"},
-        {"id": "52387", "name": "Mise à jour"}
+        {"id": "545600", "name": "Nouveau"},
+        {"id": "545601", "name": "Mise à jour"}
      ];
    
      $scope.report = {};
@@ -515,76 +550,78 @@ formApp.directive('checkBoxList', function() {
 			
 		$scope.addCategory = function(object, objectCat) {
 			angular.forEach(object, function(value, key) {
+
 				if (value.isSelected) {	
-					objectCat.push(value.value);
+					
+					objectCat.push(value.id);
 				}
 	    	});	
 	    }
 		// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
- 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ", "value":"518073", "isSelected":false},
-        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ","value":"518074", "isSelected":false},
-        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)","value":"518075", "isSelected":false},
-        {"id":"4","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)","value":"518075", "isSelected":false},
-        {"id":"5","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77","value":"518077", "isSelected":false},
-        {"id":"6","text":"Voluntary report", "value":"518078","isSelected":false}
+ 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
+        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
+        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
+        {"id":"4","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
+        {"id":"5","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
+        {"id":"6","text":"Voluntary report", "isSelected":false}
 
         ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
-		{"id":"1","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)", "value":"1", "isSelected":false},
-		{"id":"2","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)","value":"518074", "isSelected":false},
-		{"id":"3","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)","value":"518075", "isSelected":false},
-		{"id":"4","text":"Rapport final conformément au paragraphe 61.(1)","value":"518075", "isSelected":false},
-		{"id":"5","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)","value":"518075", "isSelected":false},
-		{"id":"6","text":"Rapportage volontaire d'un incident","value":"55555", "isSelected":false}
+		{"id":"1","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
+		{"id":"2","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
+		{"id":"3","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
+		{"id":"4","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
+		{"id":"5","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
+		{"id":"6","text":"Rapportage volontaire d'un incident", "isSelected":false}
 		];
      
      $scope.lstReporterType= [
-        {"id": "1", "name": "Agent"},       
-        {"id": "2", "name": "Health Care Provider"},
-        {"id": "3", "name": "Importer"},
-        {"id": "4", "name": "Manufacturer"}
+        {"id": "538276", "name": "Agent"},       
+        {"id": "538274", "name": "Health Care Provider"},
+        {"id": "51749", "name": "Importer"},
+        {"id": "51751", "name": "Manufacturer"}
      ];
                               
      $scope.lstReporterTypeF= [
-        {"id": "1", "name": "Agent"},           
-        {"id": "4", "name": "Fabricant"},
-        {"id": "2", "name": "Fournisseur de soins de santé"},
-        {"id": "3", "name": "Importateur"}
+        {"id": "538276", "name": "Agent"},           
+        {"id": "51751", "name": "Fabricant"},
+        {"id": "538274", "name": "Fournisseur de soins de santé"},
+        {"id": "51749", "name": "Importateur"}
      ];
     
      $scope.lstOnBehalfManufacturer= [
-        {"id": "1", "name": "Yes"},                
+        {"id": "545597", "name": "Yes"},                
         {"id": "0", "name": "No"}
      ];
      
      $scope.lstOnBehalfManufacturerF= [
-        {"id": "1", "name": "Oui"},                
+        {"id": "545597", "name": "Oui"},                
         {"id": "0", "name": "Non"}
      ];
    
      $scope.lstComplainantType= [
-        {"id": "1", "name": "Consumer"},       
-        {"id": "2", "name": "Health Care Provider"},
-        {"id": "3", "name": "Other"}
+        {"id": "51746", "name": "Consumer"},       
+        {"id": "538274", "name": "Health Care Provider"},
+        {"id": "51769", "name": "Other"}
      ];
                                                   
      $scope.lstComplainantTypeF= [
-        {"id": "1", "name": "Consommateur"},       
-        {"id": "2", "name": "Fournisseur de soins de santé"},
-        {"id": "3", "name": "Autre"}
+        {"id": "51746", "name": "Consommateur"},       
+        {"id": "538274", "name": "Fournisseur de soins de santé"},
+        {"id": "51769", "name": "Autre"}
      ];
    
      $scope.lstOrganizationType= [
-        {"id": "1", "name": "Importer"},       
-        {"id": "2", "name": "Manufacturer"}
+        {"id": "51749", "name": "Importer"},       
+        {"id": "51751", "name": "Manufacturer"}
      ];
                                                                           
      $scope.lstOrganizationTypeF= [
-        {"id": "1", "name": "Fabricant"},       
-        {"id": "1", "name": "Importateur"}
+        {"id": "51751", "name": "Fabricant"},       
+        {"id": "51749", "name": "Importateur"}
      ];  
    
      $scope.lstWasReportedTo= [
@@ -598,32 +635,32 @@ formApp.directive('checkBoxList', function() {
      ]; 
    
      $scope.lstIncidentEnvironment= [
-        {"id": "1", "name": "Home"},
-        {"id": "2", "name": "Hospital"},
-        {"id": "3", "name": "Nursing Home"},
-        {"id": "4", "name": "Outpatient"},
-        {"id": "5", "name": "Long Term Care"},
-        {"id": "6", "name": "Unknown"}        
+        {"id": "545502", "name": "Home"},
+        {"id": "545503", "name": "Hospital"},
+        {"id": "545504", "name": "Nursing Home"},
+        {"id": "545505", "name": "Outpatient"},
+        {"id": "545507", "name": "Unreported"},
+        {"id": "545506", "name": "Unknown"}        
      ];
                                                                                                                          
      $scope.lstIncidentEnvironmentF= [
-        {"id": "2", "name": "Hôpital"},       
-        {"id": "1", "name": "Maison"},
-        {"id": "3", "name": "Maison de repos"},
-        {"id": "4", "name": "Service de consultation externe"},
-        {"id": "5", "name": "Soins de longue durée "},
-        {"id": "6", "name": "Inconnu"}        
+        {"id": "545502", "name": "Domicile"},
+        {"id": "545504", "name": "Foyer de soins infirmiers ou centre de soins de longue durée"},                              
+        {"id": "545503", "name": "Hôpital"},
+        {"id": "545505", "name": "Soins en clinique externe"},
+        {"id": "545507", "name": "Non déclaré"},
+        {"id": "545506", "name": "Inconnu"}        
      ];
    
    
      $scope.lstRelationshipToAffectedPrsn= [
-        {"id": "1", "name": "Health Care Provider"},                                  
+        {"id": "538274", "name": "Health Care Provider"},                                  
         {"id": "2", "name": "Patient"}, 
         {"id": "3", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
-        {"id": "1", "name": "Fournisseur de soins de santé"},                                  
+        {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
         {"id": "2", "name": "Patient"}, 
         {"id": "3", "name": "Autre"}
      ];
@@ -641,19 +678,19 @@ formApp.directive('checkBoxList', function() {
      ];
     
      $scope.lstIncidentType= [
-        {"id": "1", "name": "Death"},                
-        {"id": "2", "name": "Serious Injury"},
-        {"id": "3", "name": "Injury"},
-        {"id": "4", "name": "Potential for Death or Serious Injury"},         
-        {"id": "5", "name": "Unknown"}
+        {"id": "545583", "name": "Death"},                
+        {"id": "545584", "name": "Serious Injury"},
+        {"id": "545586", "name": "Injury"},
+        {"id": "545585", "name": "Potential for Death or Serious Injury"},         
+        {"id": "545587", "name": "Unknown"}
      ];
 
      $scope.lstIncidentTypeF= [
-        {"id": "1", "name": "Mort"},                
-        {"id": "2", "name": "Blessure grave"},
-        {"id": "3", "name": "Blessure"},
-        {"id": "4", "name": "Possibilité de mort our de blessure grave"},       
-        {"id": "5", "name": "Inconnu"}
+        {"id": "545583", "name": "Mort"},                
+        {"id": "545584", "name": "Blessure grave"},
+        {"id": "545586", "name": "Blessure"},
+        {"id": "545585", "name": "Possibilité de mort ou de blessure grave"},       
+        {"id": "545587", "name": "Inconnu"}
      ];	
      
      $scope.lstWeightOptions= [
@@ -666,25 +703,26 @@ formApp.directive('checkBoxList', function() {
         {"id": "2", "name": "Livres"}
      ];
 
+
      $scope.lstDocumentTypes= [
-        {"id": "1", "name": "Correspondence"},                
-        {"id": "2", "name": "Documents"},
-        {"id": "3", "name": "General"},
-        {"id": "4", "name": "Image"},
-        {"id": "5", "name": "Letter"},
+        {"id": "52023", "name": "Correspondence"},                
+        {"id": "538288", "name": "Documents"},
+        {"id": "538290", "name": "General"},
+        {"id": "538291", "name": "Image"},
+        {"id": "538292", "name": "Letter"},
         {"id": "6", "name": "Test data"},        
         {"id": "7", "name": "Other"}
      ];
    
      $scope.lstDocumentTypesF= [
-   	    {"id": "1", "name": "Correspondance"},
-        {"id": "2", "name": "Documents"},
+   	    {"id": "52023", "name": "Correspondance"},
+        {"id": "538288", "name": "Documents"},
         {"id": "6", "name": "Données d'essai"},  
-        {"id": "3", "name": "Général"},        
-        {"id": "4", "name": "Image"},
-        {"id": "5", "name": "Lettre"},        
+        {"id": "538290", "name": "Général"},        
+        {"id": "538291", "name": "Image"},
+        {"id": "538292", "name": "Lettre"},        
         {"id": "7", "name": "Autre"}
-     ];    
+     ];     
     
      $scope.lstReleaseInfo= [
         {"id": "52131", "name": "Yes"},
@@ -699,10 +737,10 @@ formApp.directive('checkBoxList', function() {
      ];   
   
      $scope.lstDeviceClassifications= [
-        {"id": "1", "name": "I"},
-        {"id": "2", "name": "II"},
-        {"id": "3", "name": "III"},
-        {"id": "4", "name": "IV"}
+        {"id": "545609", "name": "I"},
+        {"id": "545610", "name": "II"},
+        {"id": "545611", "name": "III"},
+        {"id": "545612", "name": "IV"}
      ];
      
      $scope.lstEmittingRadiation= [
@@ -736,21 +774,21 @@ formApp.directive('checkBoxList', function() {
      ];
     
      $scope.lstDeviceStatus= [
-        {"id": "1", "name": "Investigation Testing"},
-        {"id": "2", "name": "Licensed"},
-        {"id": "3", "name": "Not Applicable"},
-        {"id": "4", "name": "Not Approved"},
-        {"id": "4", "name": "Special Access"},
-        {"id": "4", "name": "Unknown"}
+        {"id": "545613", "name": "Class I Medical Device"},
+        {"id": "545614", "name": "Investigation Testing"},
+        {"id": "543877", "name": "Licensed"},       
+        {"id": "543878", "name": "Not Licensed"},
+        {"id": "538227", "name": "Special Access"},
+        {"id": "545615", "name": "Unknown"}
      ]; 
     
      $scope.lstDeviceStatusF= [
-        {"id": "1", "name": "Essais expérimentaux"},
-        {"id": "2", "name": "Homologué"},
-        {"id": "3", "name": "Non applicable"},
-        {"id": "4", "name": "Sans approbation"},
-        {"id": "4", "name": "Accès spécial"},
-        {"id": "4", "name": "Inconnu"}
+        {"id": "538227", "name": "Accès spécial"},
+        {"id": "545614", "name": "Essais expérimentaux"},       
+        {"id": "545613", "name": "Instrument médical de classe I"},
+        {"id": "543878", "name": "Non visé par la licence"},
+        {"id": "543877", "name": "Visé par la licence"},
+        {"id": "545615", "name": "Inconnu"}
      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------
@@ -777,18 +815,15 @@ formApp.directive('checkBoxList', function() {
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
-     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");
-     	var nameSpace= "";
+    
     	 	var reportPurposeObject;
     	 	
-    	 	if (language == "en") {
- 		 	nameSpace = $scope.nameSpace;
+    	 	if (language == "en") { 		 	
  		 	reportPurposeObject = $scope.reportPurposes;
- 	 	} else {
- 	 		nameSpace = $scope.nameSpaceF;
+ 	 	} else { 	 		
  	 		reportPurposeObject = $scope.reportPurposesF;
  	 	}
   	
@@ -798,12 +833,12 @@ formApp.directive('checkBoxList', function() {
          
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
- 	    									nameSpace, $scope)
+ 	    									$scope.nameSpace, $scope)
      };
 
      $scope.importFormData = function() {
      	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
-     	
+     	alert($scope.reportPurposes);
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
 
@@ -811,13 +846,13 @@ formApp.directive('checkBoxList', function() {
      $scope.exportModel = function () {   
     
     	var language = $( "html" ).attr("lang");
-        var nameSpace= "";
+ 
      	var reportPurposeObject;     	 	
      	if (language == "en") {
-  		 	nameSpace = $scope.nameSpace;
+ 
   		 	reportPurposeObject = $scope.reportPurposes;
   	 	} else {
-  	 		nameSpace = $scope.nameSpaceF;
+
   	 		reportPurposeObject = $scope.reportPurposesF;
   	 	}   	
      	// Empty previous values from array in order to store the new values.
@@ -826,7 +861,7 @@ formApp.directive('checkBoxList', function() {
 		//Method to set case subtype based on report type
 		$scope.setCaseSubType($scope.report.reportPurpose.lkpPurposeId);
 		
-        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, nameSpace, $scope, $http);
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
 	
 	

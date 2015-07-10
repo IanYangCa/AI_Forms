@@ -42,48 +42,8 @@ formApp.directive('checkReporterType', function() {
 	      scope.$watch(attrs.ngModel, function() {
 	         var thisElementVal = ele.val();	
 	        
-	         //agent
-	         if(thisElementVal==1)
-	         {
-				 scope.submitter.onBehalfManufacturer="";
-				 $(scope.devices.device).each(function()
-	   			{
-	        		this.manufacturer={};
-	   			});
-
-            	 $("input[name^='manufacturer_organizationName']").prop("required", false);            	           	
-            	 $("input[name^='manufacturer_personName']").prop("required", false);            
-            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);            
-            	 $("input[name^='manufacturer_address']").prop("required", false);             
-            	 $("input[name^='manufacturer_city']").prop("required", false);             	
-            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);             	
-            	 $("input[name^='manufacturer_lstState']").prop("required", false);             	
-            	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
-            	
-	         }
-	         //health care provider
-	         else if (thisElementVal==2)
-	         {
-				 scope.investigation={};
-				 scope.submitter.onBehalfManufacturer="";
-				 scope.submitter.lkpContactContextId="";
-				 $(scope.devices.device).each(function()
-	   			{
-	        		this.manufacturer={};
-	   			});
-
-            	 $("input[name^='manufacturer_organizationName']").prop("required", false);            	
-                 $("input[name^='manufacturer_personName']").prop("required", false);            	
-            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);            	
-            	 $("input[name^='manufacturer_address']").prop("required", false);            	
-            	 $("input[name^='manufacturer_city']").prop("required", false);             	
-            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);             	
-            	 $("input[name^='manufacturer_lstState']").prop("required", false);             
-            	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
-            
-	         }
-			//importer
-	         else if(thisElementVal==3)
+	      			//importer
+	         if(thisElementVal==3)
 	    	 {
 
         	 $("input[name^='manufacturer_organizationName']").prop("required", true);        	
@@ -96,7 +56,7 @@ formApp.directive('checkReporterType', function() {
         	 $("input[name^='manufacturer_lstCountry']").prop("required", true);         	
 	    	 }
 	         //manufacturer
-	         else if(thisElementVal==4)
+	         else if(thisElementVal==51751)
 	         {
 			 scope.submitter.onBehalfManufacturer="";
 			 $(scope.devices.device).each(function()
@@ -138,7 +98,7 @@ formApp.directive('checkReportType', function() {
 		   	 	} 	      
 
 	      	var reportTypeId= scope.report.lkpReportTypeId;
-	      	if(reportTypeId=="52386" || reportTypeId=="52387")
+	      	if(reportTypeId=="545600" || reportTypeId=="545601")
 	         {
 				scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
 	         }
@@ -149,21 +109,8 @@ formApp.directive('checkReportType', function() {
 	});
 
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
-		
-		$scope.populateCaseNumber = function (value) {
-		if($scope.device!=undefined)
-		{
-			if ((value != null) && (value == 52387)) {
-	    		// Report type: "Update".
-	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
-	    	} else {
-	    		// Report type: "New".
-	    		$scope.device.caseNoAssigned = "";
-	    	}
-		}
-	    	
-	};
 	
+		
 	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 
 	
@@ -220,7 +167,21 @@ formApp.directive('checkReportType', function() {
 	}
 
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
-	
+	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+		$scope.populateCaseNumber = function (value) {
+		if($scope.device!=undefined)
+		{
+			if ((value != null) && (value == 52387)) {
+	    		// Report type: "Update".
+	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
+	    	} else {
+	    		// Report type: "New".
+	    		$scope.device.caseNoAssigned = "";
+	    	}
+		}
+	    	
+	};
+	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
@@ -318,13 +279,13 @@ formApp.directive('checkReportType', function() {
            {"id": "1", "name": "Combination pas acceptable"}
      ];
      $scope.lstReportTypes = [                           
-        {"id": "52386", "name": "New"},
-        {"id": "52387", "name": "Update"}
+        {"id": "545600", "name": "New"},
+        {"id": "545601", "name": "Update"}
      ];  
                           
      $scope.lstReportTypesF = [                           
-        {"id": "52386", "name": "Nouveau"},
-        {"id": "52387", "name": "Mise à jour"}
+        {"id": "545600", "name": "Nouveau"},
+        {"id": "545601", "name": "Mise à jour"}
      ];
      
 	  $scope.report = {};
@@ -360,42 +321,42 @@ formApp.directive('checkReportType', function() {
 	];
      
      $scope.lstReporterType= [        
-        {"id": "3", "name": "Importer"},
-        {"id": "4", "name": "Manufacturer"}
+        {"id": "51749", "name": "Importer"},
+        {"id": "51751", "name": "Manufacturer"}
      ];
                               
      $scope.lstReporterTypeF= [                
-        {"id": "4", "name": "Fabricant"},       
-        {"id": "3", "name": "Importateur"}
+        {"id": "51751", "name": "Fabricant"},       
+        {"id": "51749", "name": "Importateur"}
      ];
     
      $scope.lstOnBehalfManufacturer= [
-        {"id": "1", "name": "Yes"},                
+        {"id": "545597", "name": "Yes"},                
         {"id": "0", "name": "No"}
      ];
      
      $scope.lstOnBehalfManufacturerF= [
-        {"id": "1", "name": "Oui"},                
+        {"id": "545597", "name": "Oui"},                
         {"id": "0", "name": "Non"}
      ];   
     
      $scope.lstOrganizationType= [
-        {"id": "1", "name": "Importer"},       
-        {"id": "2", "name": "Manufacturer"}
+        {"id": "51749", "name": "Importer"},       
+        {"id": "51751", "name": "Manufacturer"}
      ];
                                                                           
      $scope.lstOrganizationTypeF= [
-        {"id": "1", "name": "Fabricant"},       
-        {"id": "1", "name": "Importateur"}
+        {"id": "51751", "name": "Fabricant"},       
+        {"id": "51749", "name": "Importateur"}
      ];  
    
     
      $scope.lstDocumentTypes= [
-        {"id": "1", "name": "Correspondence"},                
-        {"id": "2", "name": "Documents"},
-        {"id": "3", "name": "General"},
-        {"id": "4", "name": "Image"},
-        {"id": "5", "name": "Letter"},
+        {"id": "52023", "name": "Correspondence"},                
+        {"id": "538288", "name": "Documents"},
+        {"id": "538290", "name": "General"},
+        {"id": "538291", "name": "Image"},
+        {"id": "538292", "name": "Letter"},
         {"id": "8", "name": "Recall Communication"},
         {"id": "9", "name": "Recall Report"},
         {"id": "10", "name": "Risk Evaluation report"},
@@ -404,12 +365,12 @@ formApp.directive('checkReportType', function() {
      ];
    
      $scope.lstDocumentTypesF= [
-   	    {"id": "1", "name": "Correspondance"},
-        {"id": "2", "name": "Documents"},
+   	    {"id": "52023", "name": "Correspondance"},
+        {"id": "5382882", "name": "Documents"},
         {"id": "6", "name": "Données d'essai"},  
-        {"id": "3", "name": "Général"},        
-        {"id": "4", "name": "Image"},
-        {"id": "5", "name": "Lettre"},
+        {"id": "538290", "name": "Général"},        
+        {"id": "538291", "name": "Image"},
+        {"id": "538292", "name": "Lettre"},
         {"id": "8", "name": "Recall Communication"},
         {"id": "9", "name": "Recall Report"},
         {"id": "10", "name": "Risk Evaluation report"},
@@ -429,10 +390,10 @@ formApp.directive('checkReportType', function() {
      ];   
   
      $scope.lstDeviceClassifications= [
-        {"id": "1", "name": "I"},
-        {"id": "2", "name": "II"},
-        {"id": "3", "name": "III"},
-        {"id": "4", "name": "IV"}
+        {"id": "545609", "name": "I"},
+        {"id": "545610", "name": "II"},
+        {"id": "545611", "name": "III"},
+        {"id": "545612", "name": "IV"}
      ];
      
      $scope.lstEmittingRadiation= [
@@ -466,21 +427,21 @@ formApp.directive('checkReportType', function() {
      ];
     
      $scope.lstDeviceStatus= [
-        {"id": "1", "name": "Investigation Testing"},
-        {"id": "2", "name": "Licensed"},
+        {"id": "545614", "name": "Investigation Testing"},
+        {"id": "543877", "name": "Licensed"},
         {"id": "3", "name": "Not Applicable"},
         {"id": "4", "name": "Not Approved"},
-        {"id": "4", "name": "Special Access"},
-        {"id": "4", "name": "Unknown"}
+        {"id": "538227", "name": "Special Access"},
+        {"id": "545615", "name": "Unknown"}
      ]; 
     
      $scope.lstDeviceStatusF= [
-        {"id": "1", "name": "Essais expérimentaux"},
+        {"id": "545614", "name": "Essais expérimentaux"},
         {"id": "2", "name": "Homologué"},
         {"id": "3", "name": "Non applicable"},
         {"id": "4", "name": "Sans approbation"},
-        {"id": "4", "name": "Accès spécial"},
-        {"id": "4", "name": "Inconnu"}
+        {"id": "538227", "name": "Accès spécial"},
+        {"id": "545615", "name": "Inconnu"}
      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------
@@ -506,18 +467,16 @@ formApp.directive('checkReportType', function() {
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
-     $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
+
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");
-     	var nameSpace= "";
+ 
     	 	var reportPurposeObject;
     	 	
     	 	if (language == "en") {
- 		 	nameSpace = $scope.nameSpace;
  		 	reportPurposeObject = $scope.reportPurposes;
  	 	} else {
- 	 		nameSpace = $scope.nameSpaceF;
  	 		reportPurposeObject = $scope.reportPurposesF;
  	 	}
   	
@@ -527,7 +486,7 @@ formApp.directive('checkReportType', function() {
          
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
- 	    									nameSpace, $scope)
+ 	    									$scope.nameSpace, $scope)
      };
 
      $scope.importFormData = function() {
@@ -540,13 +499,10 @@ formApp.directive('checkReportType', function() {
      $scope.exportModel = function () {   
     
     	var language = $( "html" ).attr("lang");
-        var nameSpace= "";
      	var reportPurposeObject;     	 	
-     	if (language == "en") {
-  		 	nameSpace = $scope.nameSpace;
+     	if (language == "en") { 
   		 	reportPurposeObject = $scope.reportPurposes;
-  	 	} else {
-  	 		nameSpace = $scope.nameSpaceF;
+  	 	} else {  
   	 		reportPurposeObject = $scope.reportPurposesF;
   	 	}   	
      	// Empty previous values from array in order to store the new values.
@@ -554,7 +510,7 @@ formApp.directive('checkReportType', function() {
   	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
 		
 		
-        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, nameSpace, $scope, $http);
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
 	
 	
