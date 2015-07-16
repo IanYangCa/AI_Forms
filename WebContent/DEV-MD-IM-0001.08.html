@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
-<!--<![endif]-->
-<head>
+<!--<![endif]--><head>
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
         wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -47,6 +46,7 @@
 
 <body vocab="http://schema.org/" typeof="WebPage">
 <!-- Google Tag Manager -->
+
 <noscript>
 <iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
@@ -171,10 +171,10 @@
              <div class="row">
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
-					<legend>Report Purpose:</legend>		
+					<legend class="required">Report Purpose:</legend>		
 			
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2">					
-					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list/>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}"   checked check-report-type check-box-list class="required_group "/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -182,9 +182,9 @@
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2">					
-				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list/>
-					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
+				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
+				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}"   checked check-report-type check-box-list class="required_group"/>
+					<label class="alignCheckboxLabel required_group" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
 				</div>
 				</fieldset>
 			</div>	
@@ -1268,7 +1268,7 @@
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline:</span></label><br>
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline" class="required"><span class="field-name">Investigative actions and timeline:</span></label><br>
                             <div class="col-sm-10">
                                 <div class="pull-left"><small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small></div>
                             </div>
@@ -1299,11 +1299,11 @@
                             </div>
                     </div>
                 </div>
-                <div class="col-md-6 pull-right" ng-show="setNgShow==1">
-                     <div class="form-group"><label for="investigation_predictedFinalDate"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                <div class="col-md-6 pull-right" ng-show="showHideSection.showSection==1">
+                     <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                         <div class="col-sm-10">
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
-                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>
+                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" set-required-status required/>
                         </div>
                     </div>
                 </div>
@@ -1339,7 +1339,7 @@
                                    <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
                                 </div>
                             </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
+                            <div class="form-group" ><label for="document_fileType"><span class="field-name ">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
                                 	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
                                         <option value="">Select Document Type</option>
@@ -1352,8 +1352,7 @@
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255"></textarea>
                                 </div>
                             </div>
-                          <!--   <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" ng-click="deleteDocument($index,document.fileSize)">Remove Document {{$index +1}}</button></div>-->
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box>Remove Document {{$index +1}}</button></div>
+                                <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box>Remove Document {{$index +1}}</button></div>
 
                         </div>                        
                     </div>
@@ -1451,11 +1450,11 @@
         <div id="submit">
             <input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
         </div>
-        <div id="exporttest">
+      <!--   <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
-        </div>
+        </div>-->
          <br><br><br>
           <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
@@ -1613,7 +1612,9 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+    validateGroup('required_group', 'Select a checkbox');
 });
+
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]-->

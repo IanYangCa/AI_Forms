@@ -17,7 +17,8 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse,$fil
 	                
 	                currentScope.$apply(function(){   
 	                    var newDate = new Date(thisElementVal);
-	                    ngModel.assign(currentScope,newDate.toISOString().substring(0, 10));
+	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                    ngModel.assign(currentScope, convertedDate);
 	                });
 		        }
 		    );
@@ -1004,12 +1005,13 @@ function reverseArrays(target) {
 // JQuery validation function.
 // Validate that at least field in a group is required.
 function validateGroup(groupClassName, errorMessage) {
-	$("." + groupClassName).each(function () {
+
+	$("." + groupClassName).each(function () {	
         $(this).rules('add', {
             require_from_group: [1, "." + groupClassName],
             messages: {
                 require_from_group: errorMessage
-            }
+            }        	
         });
     });
 }
@@ -1032,21 +1034,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 }
 
 
-//Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
-//YYYY-xxxxxx, ex. 2014-000001.
-function validateCaseNumber(caseNoId, errorMessage) {
-	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
-	    return this.optional(element) || regexpr.test(value);
-	}, errorMessage);
-	
-	$("#" + caseNoId).each(function () {
-		$(this).rules('add', {
-			required: true,
-			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
-		});
-	});
 
-}
 
 //Format window.alert pop up box
 window.alert= function (msg) {

@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
-<!--<![endif]-->
-<head>
+<!--<![endif]--><head>
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
         wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -47,6 +46,7 @@
 
 <body vocab="http://schema.org/" typeof="WebPage">
 <!-- Google Tag Manager -->
+
 <noscript>
 <iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
 </noscript>
@@ -174,7 +174,7 @@
 					<legend class="required">Report Purpose:</legend>		
 			
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
-					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type class="required_group"/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -183,7 +183,7 @@
     			<fieldset>
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
-				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type/>
+				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type class="required_group"/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
@@ -222,7 +222,7 @@
             </div>
             <div class="col-md-6 pull-right">
                  <div class="form-group">
-                	  <div ng-show="submitter.lkpContactContextId=='3'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Are you designated to report on behalf of manufacturer as per paragraph 61.1 of Medical Device Regulations?: </span></label><br>
+                	  <div ng-show="submitter.lkpContactContextId=='51749'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Are you designated to report on behalf of manufacturer as per paragraph 61.1 of Medical Device Regulations?: </span></label><br>
 	                       <div class="col-sm-10">
 	                            <select class="form-control" id="submitter_onBehalfManufacturer" name="submitter_onBehalfManufacturer" ng-model="submitter.onBehalfManufacturer">
 	                                    <option value="">Select a value</option>
@@ -532,7 +532,7 @@
 		                  </div>
 	                 </div>	            
 				 </fieldset>                 
-                 <div ng-show="submitter.lkpContactContextId=='3'">   
+                 <div ng-show="submitter.lkpContactContextId=='51749'">   
                  <h3>Manufacturer/Importer of the device</h3>    		
 		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
                 
@@ -886,7 +886,7 @@
                 </div>
            </div>
            <div class="row">
-                <div class="col-md-6 pull-left" ng-show="setNgShow==1">
+                <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Recall Completion Date:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                         <div class="col-sm-10">
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
@@ -908,6 +908,8 @@
                 <div class="panel-body">
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                         <div class="col-sm-10" >
+                        <section>
+	
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                            	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
@@ -923,11 +925,18 @@
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
                                    <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
-                                </div>
-                            </div>
-                            <div class="form-group" ><label for="document_fileType"><span class="field-name">{{documentType}}</span></label><br>
-                                <div class="col-sm-10">
-                                	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType"/>                                    
+                                </div>                                
+                            </div>                         
+                            <div class="form-group" ><label for="document_fileType_{{index}}"><span class="field-name">{{documentType}}</span></label><br>
+                                <div class="col-sm-10">                              
+                                   <details id="detailsDocType" ng-show="showDocumentTypeMessage!='' && showDocumentTypeMessage!='0' && documentTypeMessage!=''" class="alert alert-info" id="alert-info-en" open="open">
+								<summary class="h3">
+									<h3>Reminder!</h3>
+								</summary>
+								<p></p>
+							</details>
+						</section>
+                                	<select class="form-control" id="document_fileType_{{index}}" name="document_fileType_{{index}}" ng-model="document.fileType" check-document-type/>                                    
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
@@ -1038,11 +1047,11 @@
         <div id="submit">
             <input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
         </div>
-        <div id="exporttest">
+     <!--    <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
             </button>
-        </div>
+        </div>-->
          <br><br><br>
           <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
@@ -1199,7 +1208,7 @@
 <script src="./js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'Please fill out either telephone or email or both.');
+    validateGroup('required_group', 'select a checkbox');
     validateDeviceCaseNumber('number_format', 'Wrong format for this field. Use this format: ex. 2014-000001.');
 });
 </script>

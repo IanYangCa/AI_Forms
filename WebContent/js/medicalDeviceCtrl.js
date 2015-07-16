@@ -25,6 +25,10 @@ formApp.directive('setRequiredStatus', [
             	 $("#manufacturer_personName").prop("required", false);
             	 $("#manufacturer_telephoneNumber").prop("required", false);
             	 $("#incident_otherCountry").prop("required",false);
+				 $("#investigation_predictedFinalDate").prop("required", false);
+				 $("#investigation_investigativeActionsTimeline").prop("required", false);
+				
+				
              }
            };
         }
@@ -39,7 +43,7 @@ formApp.directive('checkCountry', function(){
 		      scope.$watch(attrs.ngModel, function() {
 			    	  var countryValue = ele.val();
 		    	   var language = $( "html" ).attr("lang");
-			      	var lstCountriesObject;     	 	
+			      	var lstCountriesObject;  
 			      	if (language == "en") 
 					{
 			      		lstCountriesObject = scope.lstCountries;
@@ -52,8 +56,11 @@ formApp.directive('checkCountry', function(){
 			 			{
 			 				if(val.id==countryValue)
 			 				{
-			 					$("#incident_otherCountry").prop("required",true);
-			 					$("label[for='incident_otherCountry']").toggleClass("required");
+								$("#incident_otherCountry").prop("required",true);
+								if(!$("label[for='incident_otherCountry']").hasClass( "required" ))
+								{
+									$("label[for='incident_otherCountry']").addClass("required");
+								}
 			 				}
 			 			});
 		      });
@@ -61,13 +68,14 @@ formApp.directive('checkCountry', function(){
 		  }
 		});
 //Watch for changes in the drop down menu for who is reporting on medical form
+//Hide, show or empty section information based on reporter type drop menu selection
 formApp.directive('checkReporterType', function() {
 	  return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
 		         var thisElementVal = ele.val();	
-	        
+ 
 	         //agent
 	         if(thisElementVal==538276)
 	         {
@@ -76,16 +84,6 @@ formApp.directive('checkReporterType', function() {
 	   			{
 	        		this.manufacturer={};
 	   			});
-				 $("#manufacturer_lkpContactContextId").prop("required", false);
-				 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("label[for='manufacturer_personName']").toggleClass("required");
-            	 $("#manufacturer_telephoneNumber").prop("required", false);     
-            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	         }
 	         //health care provider
 	         else if (thisElementVal==538274)
@@ -94,35 +92,42 @@ formApp.directive('checkReporterType', function() {
 				 scope.investigation={};
 				 scope.submitter.onBehalfManufacturer="";
 				 scope.submitter.organizationIdentifier="";
+				 scope.investigation.predictedFinalDate ="";
+				 scope.investigation.investigativeActionsTimeline="";
 				 $(scope.devices.device).each(function()
 	   			{
 	        		this.manufacturer={};
 	   			});
-				 $("#manufacturer_lkpContactContextId").prop("required", false);
-				 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("label[for='manufacturer_personName']").toggleClass("required");
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
-            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
-            	
+
 	         }
 			//importer
 	         else if(thisElementVal==51749)
 	    	 {
-	        	 $("#manufacturer_lkpContactContextId").prop("required", true);
-	        	 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
-            	 $("#manufacturer_organizationName").prop("required", true);
-            	 $("label[for='manufacturer_organizationName']").toggleClass("required");
+	        	 $("#manufacturer_lkpContactContextId").prop("required", true);	        	
+            	 $("#manufacturer_organizationName").prop("required", true);  
             	 $("#manufacturer_organizationIdentifier").prop("required", true);
-            	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
             	 $("#manufacturer_personName").prop("required", true);
-            	 $("label[for='manufacturer_personName']").toggleClass("required");
             	 $("#manufacturer_telephoneNumber").prop("required", true);
-            	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
+				  if(!$("label[for='manufacturer_lkpContactContextId']").hasClass( "required" ))
+				  {
+					 $("label[for='manufacturer_lkpContactContextId']").addClass("required");
+				 }
+				 if(!$("label[for='manufacturer_organizationName']").hasClass( "required" ))
+				 {
+					 $("label[for='manufacturer_organizationName']").addClass("required");
+				 }
+				  if(! $("#manufacturer_organizationIdentifier").hasClass( "required" ))
+				 {
+					  $("#manufacturer_organizationIdentifier").addClass("required");
+				 }
+				 if( !$("label[for='manufacturer_personName']").hasClass( "required" ))
+				 {
+					  $("label[for='manufacturer_personName']").addClass("required");
+				 }
+				 if(!$("label[for='manufacturer_telephoneNumber']").hasClass( "required" ))
+				 {
+					 $("label[for='manufacturer_telephoneNumber']").addClass("required");
+				 }
 	    	 }
 	         //manufacturer
 	         else if(thisElementVal==51751)
@@ -132,16 +137,6 @@ formApp.directive('checkReporterType', function() {
 	   			{
 	        		this.manufacturer={};
 	   			});
-			 $("#manufacturer_lkpContactContextId").prop("required", false);
-			 $("label[for='manufacturer_lkpContactContextId']").toggleClass("required");
-        	 $("#manufacturer_organizationName").prop("required", false);
-        	 $("label[for='manufacturer_organizationName']").toggleClass("required");
-        	 $("#manufacturer_organizationIdentifier").prop("required", false);
-        	 $("label[for='manufacturer_organizationIdentifier']").toggleClass("required");
-        	 $("#manufacturer_personName").prop("required", false);
-        	 $("label[for='manufacturer_personName']").toggleClass("required");
-        	 $("#manufacturer_telephoneNumber").prop("required", false);
-        	 $("label[for='manufacturer_telephoneNumber']").toggleClass("required");
 	         }
 	      });
 	    }
@@ -149,6 +144,7 @@ formApp.directive('checkReporterType', function() {
 	});
 
 //Watch for changes in the drop down menu value for report type 
+//Disable or enable report purpose checkboxes based on checkbox selection combination and report type
 formApp.directive('checkReportType', function() {
 	  return {
 		
@@ -156,7 +152,9 @@ formApp.directive('checkReportType', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
 	    	  var language = $( "html" ).attr("lang");
-		      	var reportPurposeObject;     	 	
+			  var arrayIdsMap = [];
+		      var reportPurposeObject;  
+				var isShowFinalDateField = false;
 		      	if (language == "en") 
 				{
 		   		 	reportPurposeObject = scope.reportPurposes;
@@ -164,27 +162,214 @@ formApp.directive('checkReportType', function() {
 				else 
 				{	   	 		
 		   	 		reportPurposeObject = scope.reportPurposesF;
-		   	 	} 	      
-
+		   	 	} 	
 	      	var reportTypeId= scope.report.lkpReportTypeId;
 	      	if(reportTypeId=="545600" || reportTypeId=="545601")
 	         {
-				scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
-	         }
+			//Add all selected checkbox ids into the array
+			angular.forEach(reportPurposeObject,function(val,key)
+			{
+				if(val.isSelected)
+				{
+					arrayIdsMap.push(val.id);	
+				}
+			});
+			if(arrayIdsMap.length==1)
+			{
+				//final report
+				if(arrayIdsMap[0]=="545654")
+				{
+						if(reportTypeId!="545601")
+						{
+							 $("input[name='report_purpose_4']").prop("disabled", true);
+							 $("input[name='report_purpose_5']").prop("disabled", true);
+							 $("input[name='report_purpose_6']").prop("disabled", true);
+							 $("input[name='report_purpose_0']").prop("disabled", true);
+							$("input[name='report_purpose_1']").prop("disabled", true);
+							$("input[name='report_purpose_2']").prop("disabled", true);
+							
+						}		
+						else
+						{
+							 $("input[name='report_purpose_0']").prop("disabled", false);
+							$("input[name='report_purpose_1']").prop("disabled", false);
+							$("input[name='report_purpose_2']").prop("disabled", false);
+							 $("input[name='report_purpose_4']").prop("disabled", true);
+							 $("input[name='report_purpose_5']").prop("disabled", true);
+							 $("input[name='report_purpose_6']").prop("disabled", true);
+						}	
+				}	
+				// incident report 
+				else if(arrayIdsMap[0] == "545655")
+				{
+					$("input[name='report_purpose_0']").prop("disabled", true);
+					$("input[name='report_purpose_1']").prop("disabled", true);
+					$("input[name='report_purpose_2']").prop("disabled", true);
+					$("input[name='report_purpose_3']").prop("disabled", true);
+					$("input[name='report_purpose_5']").prop("disabled", true);
+				 	$("input[name='report_purpose_6']").prop("disabled", true);
+				 	isShowFinalDateField=true;
+				}
+				//voluntary report
+				else if(arrayIdsMap[0] == "545656")
+				{
+					 $("input[name='report_purpose_0']").prop("disabled", true);
+					 $("input[name='report_purpose_1']").prop("disabled", true);
+					 $("input[name='report_purpose_2']").prop("disabled", true);
+					 $("input[name='report_purpose_3']").prop("disabled", true);
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_6']").prop("disabled", true);
+					 isShowFinalDateField=true;
+				}
+				//prelim 10-day
+				else if(arrayIdsMap[0] == "545651"  )
+				{
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 $("input[name='report_purpose_6']").prop("disabled", true);
+					 $("input[name='report_purpose_1']").prop("disabled", false);
+				 	$("input[name='report_purpose_2']").prop("disabled", false);
+				 	$("input[name='report_purpose_3']").prop("disabled", false);
+					isShowFinalDateField=true;
+				}
+				else if(arrayIdsMap[0] == "545652" )
+				{
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 $("input[name='report_purpose_6']").prop("disabled", true);					 
+					 $("input[name='report_purpose_0']").prop("disabled", false);
+				 	$("input[name='report_purpose_2']").prop("disabled", false);
+				 	$("input[name='report_purpose_3']").prop("disabled", false);
+					isShowFinalDateField=true;
+				}
+				else if(arrayIdsMap[0] == "545653"  )
+				{
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 $("input[name='report_purpose_6']").prop("disabled", true);
+					 $("input[name='report_purpose_0']").prop("disabled", false);
+				 	$("input[name='report_purpose_1']").prop("disabled", false);
+				 	$("input[name='report_purpose_3']").prop("disabled", false);
+							isShowFinalDateField=true;
+				}
+				else if(arrayIdsMap[0] =="545654" )
+				{
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 $("input[name='report_purpose_6']").prop("disabled", true);
+					$("input[name='report_purpose_0']").prop("disabled", false);
+				 	$("input[name='report_purpose_1']").prop("disabled", false);
+				 	$("input[name='report_purpose_2']").prop("disabled", false);
+					
+				}				
+				//CMDSNet
+				else if(arrayIdsMap[0]=="545657")
+				{
+					 $("input[name='report_purpose_0']").prop("disabled", true);
+					 $("input[name='report_purpose_1']").prop("disabled", true);
+					 $("input[name='report_purpose_2']").prop("disabled", true);
+					 $("input[name='report_purpose_3']").prop("disabled", true);
+					 $("input[name='report_purpose_4']").prop("disabled", true);
+					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 isShowFinalDateField=true;
+				}
+			}
+			else if (arrayIdsMap.length==0)
+			{
+				 $("input[name='report_purpose_0']").prop("disabled", false);
+				 $("input[name='report_purpose_1']").prop("disabled", false);
+				 $("input[name='report_purpose_2']").prop("disabled", false);
+				 if(reportTypeId=="545600")
+				 {
+					 $("input[name='report_purpose_3']").prop("disabled", true);
+				 }
+				 else
+				 {
+					 $("input[name='report_purpose_3']").prop("disabled", false);
+				 }
+				 
+				 $("input[name='report_purpose_4']").prop("disabled", false);
+				 $("input[name='report_purpose_5']").prop("disabled", false);
+				 $("input[name='report_purpose_6']").prop("disabled", false);
+				 $("input[name='report_purpose_7']").prop("disabled", false);
+			}
+			else
+			{
+				if(arrayIdsMap.indexOf("545651")>-1)
+				{
+					if(arrayIdsMap.indexOf("545652")>-1)
+					{						isShowFinalDateField=true; 
+						 $("input[name='report_purpose_2']").prop("disabled", true);
+						 $("input[name='report_purpose_3']").prop("disabled", true);
+						  $("input[name='report_purpose_0']").prop("disabled", false);
+						 $("input[name='report_purpose_1']").prop("disabled", false);
+					}
+					else if(arrayIdsMap.indexOf("545653")>-1)
+					{isShowFinalDateField=true;
+						 $("input[name='report_purpose_1']").prop("disabled", true);						
+						 $("input[name='report_purpose_3']").prop("disabled", true);
+						  $("input[name='report_purpose_0']").prop("disabled", false);						
+						 $("input[name='report_purpose_2']").prop("disabled", false);
+					}
+					else if(arrayIdsMap.indexOf("545654")>-1)
+					{
+						 $("input[name='report_purpose_1']").prop("disabled", true);
+						 $("input[name='report_purpose_2']").prop("disabled", true);
+						 $("input[name='report_purpose_0']").prop("disabled", false);
+						 $("input[name='report_purpose_3']").prop("disabled", false);
+					}
+				}
+				else if(arrayIdsMap.indexOf("545652")>-1)
+				{
+					if(arrayIdsMap.indexOf("545653")>-1)
+					{isShowFinalDateField=true;
+						 $("input[name='report_purpose_0']").prop("disabled", true);						
+						 $("input[name='report_purpose_3']").prop("disabled", true);
+						 $("input[name='report_purpose_1']").prop("disabled", false);						
+						 $("input[name='report_purpose_2']").prop("disabled", false);
+					}
+					else if(arrayIdsMap.indexOf("545654")>-1)
+					{
+						 $("input[name='report_purpose_0']").prop("disabled", true);						
+						 $("input[name='report_purpose_2']").prop("disabled", true);
+						  $("input[name='report_purpose_1']").prop("disabled", false);						
+						 $("input[name='report_purpose_3']").prop("disabled", false);
+					}					
+				}
+				else if(arrayIdsMap.indexOf("545653")>-1)
+				{
+					if(arrayIdsMap.indexOf("545654")>-1)
+					{
+						 $("input[name='report_purpose_0']").prop("disabled", true);
+						 $("input[name='report_purpose_1']").prop("disabled", true);
+						  $("input[name='report_purpose_2']").prop("disabled", false);
+						 $("input[name='report_purpose_3']").prop("disabled", false);	
+					}
+				}
+			}	
+			//Display the investigation final date field if checkbox 545654 (final) has not been selected
+			if(isShowFinalDateField)
+			{
+				scope.showHideSection.showSection=1;
+			}
+			else
+			{
+				scope.showHideSection.showSection=0;
+			}
+         }
 	         
 	      });
 	    }
 	  }
 	});
-//Watch for changes in the report purpose checkboxes -if the checkbox of voluntary is selcted then field investigationActionsTimeLine is not required
-//and required for all other combinations
-//=checkBoxList is the reportPurposes returned
+//Watch for changes in the report purpose checkboxes 
+//if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
+//The investigationPredictedFinalDate is shown if the report purpose checkbox of final is not selected.
 formApp.directive('checkBoxList', function() {
 	  return {
 	    require: 'ngModel',
 	    link: function(scope, elem, attrs) {
-	    	
-	    	 elem.bind('click', function () {	
+	    		scope.$watch(attrs.ngModel, function() {
 	    		
 	    		     var isMatch=false;	  
 	    		     var language = $( "html" ).attr("lang");
@@ -197,44 +382,60 @@ formApp.directive('checkBoxList', function() {
 	 				{	   	 		
 	 		   	 		reportPurposeObject = scope.reportPurposesF;
 	 		   	 	} 
-	 		      	var reporterTypeId='1'; //scope.submitter.lkpContactContextId;
-	 		      
+	 		      	var reporterTypeId='';
+	 		      	if(scope.submitter!=undefined)
+	 		      	{
+	 		      	  reporterTypeId=scope.submitter.lkpContactContextId;
+	 		      	}
+	 		     
+	 		     var isMatch6=false;
+				 var isMatch4=false;
+				
 	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{
-	    		    	 //Rule if report type is health care provider and the report purpose is voluntary (6) then show the field date of fiinal
-	    		    		
-	    		 				 if(reporterTypeId!='538274')
+								//If the reporter type is not health care provider
+  	    		 				 if(reporterTypeId!='538274')
 	    		 				{
-	    		 					//alert("here in final" +reporterTypeId); 
-	    	    					if(val.isSelected && val.id=='4')
-	    	    					{alert("here in final");
-	    	    						$("#investigation_investigativeActionsTimeline").prop("required", true);
-		    		 					("label[for='investigation_investigativeActionsTimeline']").toggleClass("required"); 
-		    	    		        	$("#investigation_predictedFinalDate").prop("required", true);
-		    	    		        	$("label[for='investigation_predictedFinalDate']").toggleClass("required"); 
-		    		 					//set the field "predicted date of final" to be hidden when reporter type is final
-		    							scope.setNgShow=0;
+									//If the checkbox selected is voluntary report
+	    	    					if(val.isSelected && val.id=='545656')
+	    	    					{
+										isMatch6=true;
+
 	    	    					}
-	    	    					else if(val.isSelected && val.id=='6')
-	    	    					{alert("here in voluntary");
-	    	    						$("#investigation_investigativeActionsTimeline").prop("required", false);
-		    	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
-		    	    					$("#investigation_predictedFinalDate").prop("required", false);
-		    	    					$("label[for='investigation_predictedFinalDate']").toggleClass("required");
-		    	    					scope.setNgShow=1;	
-	    	    					}
-	    	    					else
-	    	    					{alert("here else where");
-	    	    						$("#investigation_investigativeActionsTimeline").prop("required", true);
-		    	    					$("label[for='investigation_investigativeActionsTimeline']").toggleClass("required");
-		    	    					$("#investigation_predictedFinalDate").prop("required", true);
-		    	    					$("label[for='investigation_predictedFinalDate']").toggleClass("required");
-		    	    					scope.setNgShow=1;	
-	    	    					}	
+									//if the checkbox selected is final report
+									if(val.isSelected && val.id=='545654')
+									{
+										isMatch4=true;
+									}
 	    		 				}
-	    		 				
-	    		 				
-	    		 			});	 
+							});	
+								if(isMatch6)
+								{
+										$("#investigation_investigativeActionsTimeline").prop("required", false);
+		    	    					$("#investigation_predictedFinalDate").prop("required", false);
+										if($("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+										 {
+											 $("label[for='investigation_predictedFinalDate']").removeClass("required");
+										 }
+										 if($("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 {
+											 $("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
+										 }
+								}
+								else
+								{
+									$("#investigation_investigativeActionsTimeline").prop("required", true);
+		    	    					$("#investigation_predictedFinalDate").prop("required", true);
+										if(!$("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+										 {
+											 $("label[for='investigation_predictedFinalDate']").addClass("required");
+										 }
+										 if(!$("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 {
+											 $("label[for='investigation_investigativeActionsTimeline']").addClass("required");
+										 }
+								}
+	    		 			
 	           });
 	    }
 	  };
@@ -244,100 +445,8 @@ formApp.directive('checkBoxList', function() {
 	
 		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 		
-		$scope.setNgShow=0;
-                          
-		$scope.checkBoxIsMatch = function(reportPurposeObject,reportTypeId)
-		{
-			  var language = $( "html" ).attr("lang");
-		      	var reportPurposeWarningMessage;     	 	
-		      	if (language == "en") 
-				{
-		      		reportPurposeWarningMessage = $scope.lstReporterTypeMessages;
-		   	 	} 
-				else 
-				{	   	 		
-					reportPurposeWarningMessage = $scope.lstReporterTypeMessagesF;
-		   	 	}
-
-			var arrayIdsMap = [];
-	    	
-			angular.forEach(reportPurposeObject,function(val,key)
-			{
-				if(val.isSelected)
-				{
-					arrayIdsMap.push(val.id);	
-					
-				}
-			});
-
-			//Rule: 4 on its own is not valid 
-			//Rule: selecting more than 3 checkboxes is not allowed
-			var msg ="";
-			var isMatch=false;
-			if(arrayIdsMap.length==1)
-			{
-				if(arrayIdsMap[0]=="4")
-				{
-					if(reportTypeId!="52387")
-					{
-						
-						msg = reportPurposeWarningMessage[0].name;
-						window.alert(msg);
-						
-					}					
-					
-				}
-					
-			}
-			else if (arrayIdsMap.length>2)
-			{
-				
-				msg = reportPurposeWarningMessage[1].name;
-				window.alert(msg);
+		$scope.showHideSection={'showSection':0};
 			
-				
-			}
-			else
-			{
-				for(var i=0; i<arrayIdsMap.length;i++)
-				{
-					if(arrayIdsMap[i] == "5" || arrayIdsMap[i]=="6") 
-					{
-						
-						msg = reportPurposeWarningMessage[2].name;
-						window.alert(msg);
-												
-						continue;
-						//set the field "predicted date of final" to be hidden when reporter type is not final
-						
-					}
-					else if(arrayIdsMap[i] == "4")
-					{
-						
-						continue;
-						
-					}
-					else if(isMatch)
-					{
-					
-						msg = reportPurposeWarningMessage[3].name;
-						window.alert(msg);
-					
-						continue;
-					}
-					else if(arrayIdsMap[i] != "4")
-					{
-						isMatch=true; 
-					
-						
-					}
-						
-					
-				}
-				
-			}	
-		}
-		
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
 		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
@@ -499,13 +608,13 @@ formApp.directive('checkBoxList', function() {
 
 			 angular.forEach($scope.reportPurposes, function(val, key) 
 			 {
-				 if(objectArray.length==1 && objectArray[0]==val.value)
+				 if(objectArray.length==1 && objectArray[0]=="545656")
 				 {
 					 $scope.submission.lkpCaseSubTypeId=objectArray[0];
 				 }
-				 else if(val.id=="4")
+				 else 
 				 {
-					 $scope.submission.lkpCaseSubTypeId=val.value;
+					 $scope.submission.lkpCaseSubTypeId="";
 				 }
 		 });		
     };
@@ -513,20 +622,7 @@ formApp.directive('checkBoxList', function() {
     //----------------------------END OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
  
     //----------------------------START OF LIST------------------------------------------------------------------------------
-    
-    $scope.lstReporterTypeMessages = [                           
-         { "id": "1", "name": "Warning: This is not acceptable just 4"},
-         { "id": "2", "name": "Combination is not allowed more than 2 selected"},
-         { "id": "3", "name": "Combination is not again 5 and 6"},
-         { "id": "4", "name": "Combination is not allowed"}
-    ];  
-    $scope.lstReporterTypeMessagesF = [                           
-         {"id": "1", "name": "Attention: cette combination n'est pas acceptable juste 4"},
-         {"id": "2", "name": "Attention plus de 2 a choisi"},
-         {"id": "3", "name": "Attention encore 5 and 6"},
-         {"id": "4", "name": "Combination pas acceptable"}
-    ];
-     $scope.lstReportTypes = [                           
+      $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
      ];  
@@ -559,23 +655,24 @@ formApp.directive('checkBoxList', function() {
 	    }
 		// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
- 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
-        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
-        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
-        {"id":"4","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
-        {"id":"5","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
-        {"id":"6","text":"Voluntary report", "isSelected":false}
-
+ 	    {"id":"545651","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
+        {"id":"545652","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
+        {"id":"545653","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
+        {"id":"545654","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
+        {"id":"545655","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
+        {"id":"545656","text":"Voluntary report", "isSelected":false},
+        {"id":"545657","text":"CMDSNet", "isSelected":false}
         ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
-		{"id":"1","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
-		{"id":"2","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
-		{"id":"3","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
-		{"id":"4","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
-		{"id":"5","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
-		{"id":"6","text":"Rapportage volontaire d'un incident", "isSelected":false}
+		{"id":"545651","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
+		{"id":"545652","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
+		{"id":"545653","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
+		{"id":"545654","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
+		{"id":"545655","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
+		{"id":"545656","text":"Rapportage volontaire d'un incident", "isSelected":false},
+		{"id":"545657","text":"CMDSNet", "isSelected":false}
 		];
      
      $scope.lstReporterType= [
@@ -841,7 +938,6 @@ formApp.directive('checkBoxList', function() {
      	alert($scope.reportPurposes);
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
-
      
      $scope.exportModel = function () {   
     
@@ -882,6 +978,8 @@ formApp.directive('checkBoxList', function() {
 			});
 		});
 	}
+	
+	
 	
 	window.onbeforeunload = function (event) {
 	    var message = 'Sure you want to leave?';

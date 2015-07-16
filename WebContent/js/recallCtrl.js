@@ -8,7 +8,6 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     	link: function (scope, element, attr) {
     		
     				element.append(scope.reportPurpose.text);
-    				
     	}
     }
 });
@@ -34,18 +33,84 @@ formApp.directive('setRequiredStatus', [
     ]);
 
 
+//Watch for changes in the drop down menu for document type
+//A message will appear above the drop down menu until a document with document type of "communication" and a document with document type of "risk evluation report" is
+formApp.directive('checkDocumentType', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {
+	    	  var isMatchCommunication=false;
+	    	  var isMatchRisk=false;
+	    	  var showDocumentTypeMessageObject="";
+	    	  var language;
+	    		if (language == "en") 
+				{
+	    			showDocumentTypeMessageObject = scope.showDocumentTypeMessage;
+		   	 	} 
+				else 
+				{	   	 		
+					showDocumentTypeMessageObject = scope.showDocumentTypeMessageF;
+		   	 	} 
+	    	 
+	    	  angular.forEach(scope.documents.document, function(value, key) {
+	    		 
+					if (value.fileType=='8') {							
+						isMatchCommunication=true;
+					}
+					else if(value.fileType=='10')
+					{
+						isMatchRisk=true;
+					}
+		    	});
+	    	 
+	    	  if(isMatchCommunication && !isMatchRisk)
+	    	  {
+	    		  scope.showDocumentTypeMessage=1;
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[1].title);
+	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[1].name);
+	    	  }
+	    	  else if(!isMatchCommunication && isMatchRisk)
+	    	  {
+	    		  scope.showDocumentTypeMessage=1;
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[0].title);
+	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[0].name);
+	    	  }
+	    	  else if(isMatchCommunication && isMatchRisk)
+	    	  {
+	    		  scope.showDocumentTypeMessage=0;
+	    		  scope.documentTypMessage='';
+	    	  }
+	    	  else if(!isMatchCommunication && !isMatchRisk)
+	    	  { 
+	    		  scope.showDocumentTypeMessage=1;
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[2].title);
+	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[2].name);
+	    	  }
+	      });
+	    }
+	  }
+	});
+
 //Watch for changes in the drop down menu for who is reporting on medical form
 formApp.directive('checkReporterType', function() {
 	  return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();	
-	        
+	         var thisElementVal = ele.val();		      
 	      			//importer
-	         if(thisElementVal==3)
-	    	 {
-
+	         if(thisElementVal=='51749')
+	    	 { 
         	 $("input[name^='manufacturer_organizationName']").prop("required", true);        	
         	 $("input[name^='manufacturer_personName']").prop("required", true);        	
         	 $("input[name^='manufacturer_telephoneNumber']").prop("required", true);        	
@@ -56,14 +121,13 @@ formApp.directive('checkReporterType', function() {
         	 $("input[name^='manufacturer_lstCountry']").prop("required", true);         	
 	    	 }
 	         //manufacturer
-	         else if(thisElementVal==51751)
+	         else if(thisElementVal=='51751')
 	         {
 			 scope.submitter.onBehalfManufacturer="";
 			 $(scope.devices.device).each(function()
 	   			{
 	        		this.manufacturer={};
 	   			});
-
         	 $("input[name^='manufacturer_organizationName']").prop("required", false);        
         	 $("input[name^='manufacturer_personName']").prop("required", false);    
         	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
@@ -81,13 +145,13 @@ formApp.directive('checkReporterType', function() {
 
 //Watch for changes in the drop down menu value for report type 
 formApp.directive('checkReportType', function() {
-	  return {
-		
+	  return {		
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
 	    	  var language = $( "html" ).attr("lang");
-		      	var reportPurposeObject;     	 	
+		      	var reportPurposeObject;  
+				var arrayIdsMap=[];
 		      	if (language == "en") 
 				{
 		   		 	reportPurposeObject = scope.reportPurposes;
@@ -95,77 +159,84 @@ formApp.directive('checkReportType', function() {
 				else 
 				{	   	 		
 		   	 		reportPurposeObject = scope.reportPurposesF;
-		   	 	} 	      
-
+		   	 	} 
 	      	var reportTypeId= scope.report.lkpReportTypeId;
 	      	if(reportTypeId=="545600" || reportTypeId=="545601")
 	         {
-				scope.checkBoxIsMatch(reportPurposeObject,reportTypeId);
-	         }
-	         
+			
+				angular.forEach(reportPurposeObject,function(val,key)
+				{
+					if(val.isSelected)
+					{
+						arrayIdsMap.push(val.id);
+					}
+				});
+			//Rule: 1 on its own is not valid 			
+			var msg ="";
+			var isShowActualRecallCompletnDateField=false;
+			
+			if(arrayIdsMap.length==1)
+			{
+				if(arrayIdsMap[0]=="2")
+				{			 
+					//Rule: report purpose number 2 is not valid on its own when report type is new
+					if(reportTypeId!="545601")
+					{	
+						 
+						 $("input[name='report_purpose_0']").prop("disabled", true);
+					}
+					else
+					{
+						 $("input[name='report_purpose_0']").prop("disabled", false);
+					}
+					
+					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
+						isShowActualRecallCompletnDateField=true;
+				}
+				else if(arrayIdsMap[0]=="1")
+				{					 
+					 $("input[name='report_purpose_1']").prop("disabled", false);
+					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
+					isShowActualRecallCompletnDateField=false;
+				}
+			}
+			else if(arrayIdsMap.length==0)
+			{
+				 if(reportTypeId=="545600")
+				 {
+					 $("input[name='report_purpose_1']").prop("disabled", true);
+					 
+				 }
+				 else 
+				 {
+					 $("input[name='report_purpose_1']").prop("disabled", false);
+				 }			
+				//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
+				isShowActualRecallCompletnDateField=false;
+				
+			}
+
+		//Display the investigation final date field if checkbox 545654 (final) has not been selected
+		if(isShowActualRecallCompletnDateField)
+		{
+			scope.showHideSection.showSection=1;
+		}
+		else
+		{
+			scope.showHideSection.showSection=0;
+		}
+	 }       
 	      });
 	    }
+			
 	  }
 	});
 
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
 	
-		
-	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
-
 	
-	$scope.setNgShow=0;
-	$scope.checkBoxIsMatch = function(reportPurposeObject,reportTypeId)
-	{
-		  var language = $( "html" ).attr("lang");
-	      	var reportPurposeWarningMessage;     	 	
-	      	if (language == "en") 
-			{
-	      		reportPurposeWarningMessage = $scope.lstReporterTypeMessages;
-	   	 	} 
-			else 
-			{	   	 		
-				reportPurposeWarningMessage = $scope.lstReporterTypeMessagesF;
-	   	 	}
-
-		var arrayIdsMap = [];
-    	
-		angular.forEach(reportPurposeObject,function(val,key)
-		{
-			if(val.isSelected)
-			{
-				arrayIdsMap.push(val.id);	
-				
-			}
-		});
-		//Rule: 1 on its own is not valid 			
-		var msg ="";
-		var isMatch=false;
-		if(arrayIdsMap.length==1)
-		{
-			if(arrayIdsMap[0]=="2")
-			{			
-				//Rule: report purpose number 2 is not valid on its own when report type is new
-				if(reportTypeId!="52387")
-				{	
-					msg = reportPurposeWarningMessage[0].name;
-					window.alert(msg);
-				}					
-				//set the field "actualRecallCompletnDate" to be shown when report purpose is reporting results of recall 
-				$scope.setNgShow=1;
-			}
-			else if(arrayIdsMap[0]=="1")
-			{
-				//set the field "actualRecallCompletnDate" to be shown when report purpose is reporting results of recall 
-				$scope.setNgShow=0;
-			}
-		}
-		else
-		{
-			$scope.setNgShow=0;
-		}
-	}
-
+	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
+		$scope.showHideSection={'showSection':0};
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 		$scope.populateCaseNumber = function (value) {
@@ -197,6 +268,21 @@ formApp.directive('checkReportType', function() {
 	$scope.documents.document=[];
 	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	
+	  $scope.documentTypeMessagesArray = [                           
+	                           {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
+	                           {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
+	                           
+	                        ]; 
+	  $scope.documentTypeMessagesArrayF = [                           
+	       	                           {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
+	       	                           {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	       	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
+	       	                           
+	       	                        ];
+	  $scope.documentTypMessage="";
+	  $scope.showDocumentTypeMessage="";
 	// End: handle adding/removing documents.
 //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
        
@@ -272,12 +358,7 @@ formApp.directive('checkReportType', function() {
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
  
      //----------------------------START OF LIST------------------------------------------------------------------------------
-     $scope.lstReporterTypeMessages = [                           
-           { "id": "1", "name": "Combination is not allowed"}
-     ];  
-     $scope.lstReporterTypeMessagesF = [                           
-           {"id": "1", "name": "Combination pas acceptable"}
-     ];
+  
      $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
@@ -303,21 +384,22 @@ formApp.directive('checkReportType', function() {
 		$scope.addCategory = function(object, objectCat) {
 			angular.forEach(object, function(value, key) {
 				if (value.isSelected) {	
-					objectCat.push(value.value);
+					objectCat.push(value.id);
+					
 				}
 	    	});	
 	    }
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
- 	    {"id":"1","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "value":"1", "isSelected":false},
-        {"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ","value":"2", "isSelected":false}
+ 	    {"id":"1","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
+        {"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
      ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
-		{"id":"1","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64", "value":"1", "isSelected":false},
-		{"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","value":"2", "isSelected":false}
+		{"id":"1","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64","isSelected":false},
+		{"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","isSelected":false}
 	];
      
      $scope.lstReporterType= [        
