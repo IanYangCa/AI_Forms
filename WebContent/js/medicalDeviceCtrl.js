@@ -559,23 +559,24 @@ formApp.directive('checkBoxList', function() {
 	    }
 		// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
- 	    {"id":"1","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
-        {"id":"2","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
-        {"id":"3","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
-        {"id":"4","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
-        {"id":"5","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
-        {"id":"6","text":"Voluntary report", "isSelected":false}
-
+ 	    {"id":"545651","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
+        {"id":"545652","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
+        {"id":"545653","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
+        {"id":"545654","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
+        {"id":"545655","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
+        {"id":"545656","text":"Voluntary report", "isSelected":false},
+        {"id":"545657","text":"CMDSNet", "isSelected":false}
         ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
-		{"id":"1","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
-		{"id":"2","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
-		{"id":"3","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
-		{"id":"4","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
-		{"id":"5","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
-		{"id":"6","text":"Rapportage volontaire d'un incident", "isSelected":false}
+		{"id":"545651","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
+		{"id":"545652","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
+		{"id":"545653","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
+		{"id":"545654","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
+		{"id":"545655","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
+		{"id":"545656","text":"Rapport volontaire d'un incident", "isSelected":false},
+		{"id":"545657","text":"Rapport du réseau Sentinel canadien pour les matériels médicaux", "isSelected":false}
 		];
      
      $scope.lstReporterType= [
@@ -593,12 +594,12 @@ formApp.directive('checkBoxList', function() {
      ];
     
      $scope.lstOnBehalfManufacturer= [
-        {"id": "545597", "name": "Yes"},                
+        {"id": "1", "name": "Yes"},                
         {"id": "0", "name": "No"}
      ];
      
      $scope.lstOnBehalfManufacturerF= [
-        {"id": "545597", "name": "Oui"},                
+        {"id": "1", "name": "Oui"},                
         {"id": "0", "name": "Non"}
      ];
    
@@ -656,24 +657,24 @@ formApp.directive('checkBoxList', function() {
      $scope.lstRelationshipToAffectedPrsn= [
         {"id": "538274", "name": "Health Care Provider"},                                  
         {"id": "2", "name": "Patient"}, 
-        {"id": "3", "name": "Other"}
+        {"id": "51769", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
         {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
         {"id": "2", "name": "Patient"}, 
-        {"id": "3", "name": "Autre"}
+        {"id": "51769", "name": "Autre"}
      ];
   
      $scope.lstGender = [
-        {"id": "1", "name": "Female"},                
-        {"id": "2", "name": "Male"},
+        {"id": "52392", "name": "Female"},                
+        {"id": "52393", "name": "Male"},
         {"id": "3", "name": "Unknown"}
      ];
     
      $scope.lstGenderF= [
-        {"id": "1", "name": "Femme"},                
-        {"id": "2", "name": "Homme"},
+        {"id": "52392", "name": "Femme"},                
+        {"id": "52393", "name": "Homme"},
         {"id": "3", "name": "Inconnu"}
      ];
     
@@ -744,33 +745,83 @@ formApp.directive('checkBoxList', function() {
      ];
      
      $scope.lstEmittingRadiation= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
+        {"id": "545666", "name": "Yes"},
+        {"id": "545667", "name": "No"},
+        {"id": "545668", "name": "Unknown"}
      ]; 
                                             
      $scope.lstEmittingRadiationF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
+        {"id": "545666", "name": "Oui"},
+        {"id": "545667", "name": "Non"},
+        {"id": "545668", "name": "Inconnu"}
      ]; 
     
-     $scope.lstSingleUse= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
+     $scope.lstSingleUse= [        
+        {"id": "545556", "name": "Yes"},
+        {"id": "545569", "name": "No"},
+        {"id": "545570", "name": "Unknown"}
      ]; 
                                                                       
      $scope.lstSingleUseF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
+        {"id": "545556", "name": "Oui"},
+        {"id": "545569", "name": "Non"},
+        {"id": "545570", "name": "Inconnu"}
+     ];
+     
+     $scope.lstReprocessedSingleUseYes= [
+        {"id": "545558", "name": "Yes"},
+        {"id": "545557", "name": "No"},
+        {"id": "545568", "name": "Unknown"}
+     ]; 
+                                                                                                                     
+     $scope.lstReprocessedSingleUseYesF= [
+        {"id": "545558", "name": "Oui"},
+        {"id": "545557", "name": "Non"},
+        {"id": "545568", "name": "Inconnu"}
+     ];
+     
+     $scope.lstReprocessedSingleUseNo= [
+        {"id": "545658", "name": "Not applicable"}
+     ]; 
+                                                                                                                                                    
+     $scope.lstReprocessedSingleUseNoF= [
+        {"id": "545658", "name": "Pas applicable"}
+     ];
+     
+     $scope.lstReprocessedSingleUseUnknown= [
+        {"id": "545571", "name": "Yes"},
+        {"id": "545572", "name": "No"},
+        {"id": "545573", "name": "Unknown"}
+     ]; 
+                                                                                                                                                      
+     $scope.lstReprocessedSingleUseUnknownF= [
+        {"id": "545571", "name": "Oui"},
+        {"id": "545572", "name": "Non"},
+        {"id": "545573", "name": "Inconnu"}
      ];
     
+     $scope.lstReprocessedSingleUseNotReport= [
+        {"id": "545663", "name": "Yes"},
+        {"id": "545662", "name": "No"},
+        {"id": "545664", "name": "Unknown"}
+     ]; 
+                                                                                                                                                                                           
+     $scope.lstReprocessedSingleUseNotReportF= [
+        {"id": "545663", "name": "Oui"},
+        {"id": "545662", "name": "Non"},
+        {"id": "545664", "name": "Inconnu"}
+     ];
+     
      $scope.lstAvailableEvaluation= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
+        {"id": "545551", "name": "Yes"},
+        {"id": "545552", "name": "No"},
+        {"id": "545670", "name": "Unknown"}
      ]; 
                                                                                         
      $scope.lstAvailableEvaluationF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
+        {"id": "545551", "name": "Oui"},
+        {"id": "545552", "name": "Non"},
+        {"id": "545670", "name": "Inconnu"}
      ];
     
      $scope.lstDeviceStatus= [
@@ -808,10 +859,9 @@ formApp.directive('checkBoxList', function() {
                                {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
-                                {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
+                               {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
