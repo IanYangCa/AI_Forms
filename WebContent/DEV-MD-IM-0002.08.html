@@ -117,7 +117,6 @@
   </nav>
   <nav role="navigation" id="wb-bc" class="" property="breadcrumb">
      <h2 class="wb-inv">Vous êtes ici :</h2>
-  <nav role="navigation" id="wb-bc" class="" property="breadcrumb">
     <div class="container">
       <div class="row">
         <ol class="breadcrumb">
@@ -172,20 +171,19 @@
              <div class="row">
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
-					<legend>But du rapport :</legend>		
-			
-				<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index<reportPurposes.length/2"   format-txt-to-html-report-purpose>					
-					<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
-					<label id="report_purpose_label" for="report_purpose{{$index}}"></label>
+					<legend class="required">But du rapport :</legend>			
+				<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index<reportPurposes.length/2">					
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list class="required_group "/>
+					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}"  format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
     			<fieldset>
 					<legend>&nbsp;</legend>
-				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2"  format-txt-to-html-report-purpose>					
-				<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked ng-change="checkReportPurposeValue(reportPurpose,report.lkpReportTypeId)" />
-					<label id="report_purpose_label" for="report_purpose{{$index}}" > </label>
+				<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index>=reportPurposes.length/2">					
+				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}"   checked check-report-type check-box-list class="required_group"/>
+					<label class="alignCheckboxLabel required_group" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
 				</div>
 				</fieldset>
 			</div>	
@@ -629,8 +627,7 @@
               </div>
               <h3>Personnes affectées</h3>
               <p><small>Vous pouvez rapporter jusqu'à 10 personnes affectées. Veuillez entrer en premier la personne la plus affectée.</small></p>
-              <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire
-           	 		est déjà fourni.</small></p>
+              <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
               <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render="ngRepeatFinished">
                    <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                    <div class="panel-body">                   		
@@ -1303,7 +1300,7 @@
                             </div>
                     </div>
                 </div>
-                <div class="col-md-6 pull-right" ng-show="setNgShow==1">
+                <div class="col-md-6 pull-right" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Date prévue du rapport final :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
                         <div class="col-sm-10">
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
