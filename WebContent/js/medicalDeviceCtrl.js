@@ -1,6 +1,6 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-//Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
+// Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
 formApp.directive('formatTxtToHtmlReportPurpose', function () {
     return {
     	restrict: 'A',
@@ -11,7 +11,7 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     }
 });
 
-//Set the default value for required status property 
+// Set the default value for required status property 
 formApp.directive('setRequiredStatus', [
      function() {
       return {
@@ -27,15 +27,13 @@ formApp.directive('setRequiredStatus', [
             	 $("#incident_otherCountry").prop("required",false);
 				 $("#investigation_predictedFinalDate").prop("required", false);
 				 $("#investigation_investigativeActionsTimeline").prop("required", false);
-				
-				
              }
            };
         }
     ]);
 
-//watch for changes in the incident country drop down menu.  
-//If selection is 'other' make the 'other country" field mandatory
+// watch for changes in the incident country drop down menu.  
+// If selection is 'other' make the 'other country" field mandatory
 formApp.directive('checkCountry', function(){
 	 return {
 		    require: 'ngModel',
@@ -67,8 +65,9 @@ formApp.directive('checkCountry', function(){
 		    }
 		  }
 		});
-//Watch for changes in the drop down menu for who is reporting on medical form
-//Hide, show or empty section information based on reporter type drop menu selection
+
+// Watch for changes in the drop down menu for who is reporting on medical form
+// Hide, show or empty section information based on reporter type drop menu selection
 formApp.directive('checkReporterType', function() {
 	  return {
 	    require: 'ngModel',
@@ -100,7 +99,7 @@ formApp.directive('checkReporterType', function() {
 	   			});
 
 	         }
-			//importer
+			 //importer
 	         else if(thisElementVal==51749)
 	    	 {
 	        	 $("#manufacturer_lkpContactContextId").prop("required", true);	        	
@@ -143,8 +142,8 @@ formApp.directive('checkReporterType', function() {
 	  }
 	});
 
-//Watch for changes in the drop down menu value for report type 
-//Disable or enable report purpose checkboxes based on checkbox selection combination and report type
+// Watch for changes in the drop down menu value for report type 
+// Disable or enable report purpose checkboxes based on checkbox selection combination and report type
 formApp.directive('checkReportType', function() {
 	  return {
 		
@@ -362,9 +361,10 @@ formApp.directive('checkReportType', function() {
 	    }
 	  }
 	});
-//Watch for changes in the report purpose checkboxes 
-//if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
-//The investigationPredictedFinalDate is shown if the report purpose checkbox of final is not selected.
+
+// Watch for changes in the report purpose checkboxes 
+// if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
+// The investigationPredictedFinalDate is shown if the report purpose checkbox of final is not selected.
 formApp.directive('checkBoxList', function() {
 	  return {
 	    require: 'ngModel',
@@ -441,15 +441,12 @@ formApp.directive('checkBoxList', function() {
 	  };
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+	//----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+	$scope.showHideSection={'showSection':0};
+	//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
-		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
-		
-		$scope.showHideSection={'showSection':0};
-			
-		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
-	
-		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 		$scope.populateCaseNumber = function (value) {
 		if($scope.device!=undefined)
 		{
@@ -504,6 +501,13 @@ formApp.directive('checkBoxList', function() {
     $scope.populateAgeInMonths = function (value, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
+	$scope.resetWeightKgsLbs = function (index) {
+    	$scope.incident.affectedPersons.affectedPerson[index].weightKgs = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].weightLbs = '';
+    };
+    $scope.populateWeightKgs = function (weightLbsValue, index) {
+		$scope.incident.affectedPersons.affectedPerson[index].weightKgs = Number((weightLbsValue * 0.453592).toFixed(2));
+	}
 	   
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
@@ -519,58 +523,58 @@ formApp.directive('checkBoxList', function() {
 	$scope.devices.device.organizations.organization=[{}];
     $scope.addDevice = function () {
 	  $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturer':{}});
-     };  
+    };  
     $scope.deleteDevice = function (index) {
        $scope.devices.device.splice(index, 1);         
-     }; 
+    }; 
     
-     //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------     
-     $scope.addOrganization = function (index) {    	 
+    //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------     
+    $scope.addOrganization = function (index) {    	 
     	$scope.devices.device[index].organizations.organization.push({});    
-     }; 
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    }; 
+    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
      	$("input[type=date]").trigger("wb-init.wb-date");
-     });     
-     $scope.deleteOrganization = function (index,parentIndex) {
+    });     
+    $scope.deleteOrganization = function (index,parentIndex) {
         $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);       
-     };
-     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
+    };
+    //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
      
- //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-     $scope.devices.device.manufacturer={};
+    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+    $scope.devices.device.manufacturer={};
 
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
      	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
+    });
+    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
-     //----------------------------END OF DEVICES---------------------------------------------------------------------------
+    //----------------------------END OF DEVICES---------------------------------------------------------------------------
      
-     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
      	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-     };    
-     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
      	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-     };	
- 	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
+    };	
+ 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
  		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
-     };
-     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) 	
-     { 
+    };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) 	
+    { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
-     };
+    };
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
      
-   //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
-     //if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
-     $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
+    //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+    // if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
+    $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
     	 if(submitterType==538274)
     	 {
     		 if($scope.complainant!=undefined && $scope.complainant.length>0)
@@ -598,13 +602,13 @@ formApp.directive('checkBoxList', function() {
     		 } 
     	 }
      }
-   //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
      
-     //----------------------------START OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
      
-     // If the report type is voluntary then the subtype is voluntary
+    // If the report type is voluntary then the subtype is voluntary
 	// if the report type is not just voluntary but a list of values then subtype is mandatory
-	 $scope.setCaseSubType = function(objectArray) {
+	$scope.setCaseSubType = function(objectArray) {
 
 			 angular.forEach($scope.reportPurposes, function(val, key) 
 			 {
@@ -622,39 +626,38 @@ formApp.directive('checkBoxList', function() {
     //----------------------------END OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
  
     //----------------------------START OF LIST------------------------------------------------------------------------------
-      $scope.lstReportTypes = [                           
+    $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
-     ];  
+    ];  
                           
-     $scope.lstReportTypesF = [                           
+    $scope.lstReportTypesF = [                           
         {"id": "545600", "name": "Nouveau"},
         {"id": "545601", "name": "Mise à jour"}
-     ];
+    ];
    
-     $scope.report = {};
-	 	// Set the default value to the report type.
-	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
-	 	
-	 	// Need to do this to manually save the ids of the checkboxes to the model.
-	 	$scope.report.reportPurpose = {};
-	 	$scope.report.reportPurpose.lkpPurposeId = [];
-	 	
-	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-			$scope.addCategory(object, objectCat);
-		}
+    $scope.report = {};
+	// Set the default value to the report type.
+	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	
+	// Need to do this to manually save the ids of the checkboxes to the model.
+	$scope.report.reportPurpose = {};
+	$scope.report.reportPurpose.lkpPurposeId = [];
+	
+	$scope.addCategoryForXml = function(object, objectCat) {	 	 
+		$scope.addCategory(object, objectCat);
+	}
 			
-		$scope.addCategory = function(object, objectCat) {
-			angular.forEach(object, function(value, key) {
-
-				if (value.isSelected) {	
-					
-					objectCat.push(value.id);
-				}
-	    	});	
-	    }
-		// Note the values in this array are stored in a alphabetical order based on english values
-     $scope.reportPurposes = [
+	$scope.addCategory = function(object, objectCat) {
+		angular.forEach(object, function(value, key) {
+			if (value.isSelected) {	
+				objectCat.push(value.id);
+			}
+		});	
+	}
+	
+	// Note the values in this array are stored in a alphabetical order based on english values
+    $scope.reportPurposes = [
  	    {"id":"545651","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
         {"id":"545652","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
         {"id":"545653","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
@@ -662,7 +665,7 @@ formApp.directive('checkBoxList', function() {
         {"id":"545655","text":"Incident report for devices authorized under special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
         {"id":"545656","text":"Voluntary report", "isSelected":false},
         {"id":"545657","text":"CMDSNet", "isSelected":false}
-        ];
+    ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
@@ -673,135 +676,134 @@ formApp.directive('checkBoxList', function() {
 		{"id":"545655","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
 		{"id":"545656","text":"Rapportage volontaire d'un incident", "isSelected":false},
 		{"id":"545657","text":"CMDSNet", "isSelected":false}
-		];
+	];
      
-     $scope.lstReporterType= [
+    $scope.lstReporterType= [
         {"id": "538276", "name": "Agent"},       
         {"id": "538274", "name": "Health Care Provider"},
         {"id": "51749", "name": "Importer"},
         {"id": "51751", "name": "Manufacturer"}
-     ];
+    ];
                               
-     $scope.lstReporterTypeF= [
+    $scope.lstReporterTypeF= [
         {"id": "538276", "name": "Agent"},           
         {"id": "51751", "name": "Fabricant"},
         {"id": "538274", "name": "Fournisseur de soins de santé"},
         {"id": "51749", "name": "Importateur"}
-     ];
+    ];
     
-     $scope.lstOnBehalfManufacturer= [
+    $scope.lstOnBehalfManufacturer= [
         {"id": "1", "name": "Yes"},                
         {"id": "0", "name": "No"}
-     ];
+    ];
      
-     $scope.lstOnBehalfManufacturerF= [
+    $scope.lstOnBehalfManufacturerF= [
         {"id": "1", "name": "Oui"},                
         {"id": "0", "name": "Non"}
-     ];
+    ];
    
-     $scope.lstComplainantType= [
+    $scope.lstComplainantType= [
         {"id": "51746", "name": "Consumer"},       
         {"id": "538274", "name": "Health Care Provider"},
         {"id": "51769", "name": "Other"}
-     ];
+    ];
                                                   
-     $scope.lstComplainantTypeF= [
+    $scope.lstComplainantTypeF= [
         {"id": "51746", "name": "Consommateur"},       
         {"id": "538274", "name": "Fournisseur de soins de santé"},
         {"id": "51769", "name": "Autre"}
-     ];
+    ];
    
-     $scope.lstOrganizationType= [
+    $scope.lstOrganizationType= [
         {"id": "51749", "name": "Importer"},       
         {"id": "51751", "name": "Manufacturer"}
-     ];
+    ];
                                                                           
-     $scope.lstOrganizationTypeF= [
+    $scope.lstOrganizationTypeF= [
         {"id": "51751", "name": "Fabricant"},       
         {"id": "51749", "name": "Importateur"}
-     ];  
+    ];  
    
-     $scope.lstWasReportedTo= [
+    $scope.lstWasReportedTo= [
         {"id": "1", "name": "Yes"},       
         {"id": "0", "name": "No"}
-     ];
+    ];
                                                                                                    
-     $scope.lstWasReportedToF= [
+    $scope.lstWasReportedToF= [
         {"id": "1", "name": "Oui"},       
         {"id": "0", "name": "Non"}
-     ]; 
+    ]; 
    
-     $scope.lstIncidentEnvironment= [
+    $scope.lstIncidentEnvironment= [
         {"id": "545502", "name": "Home"},
         {"id": "545503", "name": "Hospital"},
         {"id": "545504", "name": "Nursing Home"},
         {"id": "545505", "name": "Outpatient"},
         {"id": "545507", "name": "Unreported"},
         {"id": "545506", "name": "Unknown"}        
-     ];
+    ];
                                                                                                                          
-     $scope.lstIncidentEnvironmentF= [
+    $scope.lstIncidentEnvironmentF= [
         {"id": "545502", "name": "Domicile"},
         {"id": "545504", "name": "Foyer de soins infirmiers ou centre de soins de longue durée"},                              
         {"id": "545503", "name": "Hôpital"},
         {"id": "545505", "name": "Soins en clinique externe"},
         {"id": "545507", "name": "Non déclaré"},
         {"id": "545506", "name": "Inconnu"}        
-     ];
+    ];   
    
-   
-     $scope.lstRelationshipToAffectedPrsn= [
+    $scope.lstRelationshipToAffectedPrsn= [
         {"id": "538274", "name": "Health Care Provider"},                                  
         {"id": "2", "name": "Patient"}, 
         {"id": "51769", "name": "Other"}
-     ];  
+    ];  
                                                   
-     $scope.lstRelationshipToAffectedPrsnF= [
+    $scope.lstRelationshipToAffectedPrsnF= [
         {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
         {"id": "2", "name": "Patient"}, 
         {"id": "51769", "name": "Autre"}
-     ];
+    ];
   
-     $scope.lstGender = [
+    $scope.lstGender = [
         {"id": "52392", "name": "Female"},                
         {"id": "52393", "name": "Male"},
         {"id": "3", "name": "Unknown"}
-     ];
+    ];
     
-     $scope.lstGenderF= [
+    $scope.lstGenderF= [
         {"id": "52392", "name": "Femme"},                
         {"id": "52393", "name": "Homme"},
         {"id": "3", "name": "Inconnu"}
-     ];
+    ];
     
-     $scope.lstIncidentType= [
+    $scope.lstIncidentType= [
         {"id": "545583", "name": "Death"},                
         {"id": "545584", "name": "Serious Injury"},
         {"id": "545586", "name": "Injury"},
         {"id": "545585", "name": "Potential for Death or Serious Injury"},         
         {"id": "545587", "name": "Unknown"}
-     ];
+    ];
 
-     $scope.lstIncidentTypeF= [
+    $scope.lstIncidentTypeF= [
         {"id": "545583", "name": "Mort"},                
         {"id": "545584", "name": "Blessure grave"},
         {"id": "545586", "name": "Blessure"},
         {"id": "545585", "name": "Possibilité de mort ou de blessure grave"},       
         {"id": "545587", "name": "Inconnu"}
-     ];	
+    ];	
      
-     $scope.lstWeightOptions= [
+    $scope.lstWeightOptions= [
         {"id": "1", "name": "Kg"},                
         {"id": "2", "name": "Lbs"}
-     ];
+    ];
   
-     $scope.lstWeightOptionsF= [
+    $scope.lstWeightOptionsF= [
         {"id": "1", "name": "Kilogrammes"},              
         {"id": "2", "name": "Livres"}
-     ];
+    ];
 
 
-     $scope.lstDocumentTypes= [
+    $scope.lstDocumentTypes= [
         {"id": "52023", "name": "Correspondence"},                
         {"id": "538288", "name": "Documents"},
         {"id": "538290", "name": "General"},
@@ -809,9 +811,9 @@ formApp.directive('checkBoxList', function() {
         {"id": "538292", "name": "Letter"},
         {"id": "6", "name": "Test data"},        
         {"id": "7", "name": "Other"}
-     ];
+    ];
    
-     $scope.lstDocumentTypesF= [
+    $scope.lstDocumentTypesF= [
    	    {"id": "52023", "name": "Correspondance"},
         {"id": "538288", "name": "Documents"},
         {"id": "6", "name": "Données d'essai"},  
@@ -819,50 +821,50 @@ formApp.directive('checkBoxList', function() {
         {"id": "538291", "name": "Image"},
         {"id": "538292", "name": "Lettre"},        
         {"id": "7", "name": "Autre"}
-     ];     
+    ];     
     
-     $scope.lstReleaseInfo= [
+    $scope.lstReleaseInfo= [
         {"id": "52131", "name": "Yes"},
         {"id": "52132", "name": "No"},
         {"id": "52133", "name": "Not Assessed"}
-     ]; 
+    ]; 
                         
-     $scope.lstReleaseInfoF= [
+    $scope.lstReleaseInfoF= [
         {"id": "52131", "name": "Oui"},
         {"id": "52132", "name": "Non"},
         {"id": "52133", "name": "Non évaluée"}
-     ];   
+    ];   
   
-     $scope.lstDeviceClassifications= [
+    $scope.lstDeviceClassifications= [
         {"id": "545609", "name": "I"},
         {"id": "545610", "name": "II"},
         {"id": "545611", "name": "III"},
         {"id": "545612", "name": "IV"}
-     ];
+    ];
      
-     $scope.lstEmittingRadiation= [
+    $scope.lstEmittingRadiation= [
       {"id": "545666", "name": "Yes"},
       {"id": "545667", "name": "No"},
       {"id": "545668", "name": "Unknown"}
-      ]; 
+     ]; 
                                             
-     $scope.lstEmittingRadiationF= [
+    $scope.lstEmittingRadiationF= [
       {"id": "545666", "name": "Oui"},
        {"id": "545667", "name": "Non"},
        {"id": "545668", "name": "Inconnu"}
-      ]; 
+     ]; 
     
-     $scope.lstSingleUse= [
+    $scope.lstSingleUse= [
         {"id": "1", "name": "Yes"},
         {"id": "2", "name": "No"}
-     ]; 
+    ]; 
                                                                       
-     $scope.lstSingleUseF= [
+    $scope.lstSingleUseF= [
         {"id": "1", "name": "Oui"},
         {"id": "2", "name": "Non"}
-     ];
+    ];
      
-     $scope.lstReprocessedSingleUseYes= [
+    $scope.lstReprocessedSingleUseYes= [
                                          {"id": "545558", "name": "Yes"},
                                          {"id": "545557", "name": "No"},
                                          {"id": "545568", "name": "Unknown"}
@@ -906,39 +908,39 @@ formApp.directive('checkBoxList', function() {
                                          {"id": "545664", "name": "Inconnu"}
                                       ];
     
-     $scope.lstAvailableEvaluation= [
+    $scope.lstAvailableEvaluation= [
                                      {"id": "545551", "name": "Yes"},
                                      {"id": "545552", "name": "No"},
                                      {"id": "545670", "name": "Unknown"}
-     ]; 
-                                                                                        
-     $scope.lstAvailableEvaluationF= [
+    ]; 
+                                                                                       
+    $scope.lstAvailableEvaluationF= [
                                       {"id": "545551", "name": "Oui"},
                                       {"id": "545552", "name": "Non"},
                                       {"id": "545670", "name": "Inconnu"}
-     ];
+    ];
     
-     $scope.lstDeviceStatus= [
+    $scope.lstDeviceStatus= [
                               {"id": "545613", "name": "Class I Medical Device"},
                               {"id": "545614", "name": "Investigation Testing"},
                               {"id": "543877", "name": "Licensed"},       
                               {"id": "543878", "name": "Not Licensed"},
                               {"id": "538227", "name": "Special Access"},
                               {"id": "545615", "name": "Unknown"}
-     ]; 
+    ]; 
     
-     $scope.lstDeviceStatusF= [
+    $scope.lstDeviceStatusF= [
                                {"id": "538227", "name": "Accès spécial"},
                                {"id": "545614", "name": "Essais expérimentaux"},       
                                {"id": "545613", "name": "Instrument médical de classe I"},
                                {"id": "543878", "name": "Non visé par la licence"},
                                {"id": "543877", "name": "Visé par la licence"},
                                {"id": "545615", "name": "Inconnu"}
-     ]; 
+    ]; 
     
-  //----------------------------END OF LIST------------------------------------------------------------------------------
+    //----------------------------END OF LIST------------------------------------------------------------------------------
      
-     $scope.exportSections = ['form',
+    $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
                     	     'submitter',
@@ -949,30 +951,28 @@ formApp.directive('checkBoxList', function() {
                     	     'documents',
                     	     'admin'];
 
-     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'weightOption'}, {'name': 'weightLbs'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
-                                {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
-                                ];
+                               {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
+                              ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");
-    
-    	 	var reportPurposeObject;
+    	var reportPurposeObject;
     	 	
-    	 	if (language == "en") { 		 	
+    	if (language == "en") { 		 	
  		 	reportPurposeObject = $scope.reportPurposes;
  	 	} else { 	 		
  	 		reportPurposeObject = $scope.reportPurposesF;
  	 	}
   	
-    	 	// Empty previous values from array in order to store the new values.
+    	// Empty previous values from array in order to store the new values.
  	 	$scope.report.reportPurpose.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
          
@@ -987,8 +987,7 @@ formApp.directive('checkBoxList', function() {
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
      
-     $scope.exportModel = function () {   
-    
+     $scope.exportModel = function () {
     	var language = $( "html" ).attr("lang");
  
      	var reportPurposeObject;     	 	
@@ -1007,36 +1006,32 @@ formApp.directive('checkBoxList', function() {
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
+}]);
 	
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateDeviceCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
 	
-  }]);
-	
-	// JQuery validation function.
-	// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
-	// YYYY-xxxxxx, ex. 2014-000001.
-	function validateDeviceCaseNumber(caseNoId, errorMessage) {
-		$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
-		    return this.optional(element) || regexpr.test(value);
-		}, errorMessage);
-		
-		$("#" + caseNoId).each(function () {
-			$(this).rules('add', {
-				required: true,
-				caseNoRegex: /^(19|20)\d{2}-\d{6}$/
-			});
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
-	}
-	
-	
-	
-	window.onbeforeunload = function (event) {
-	    var message = 'Sure you want to leave?';
-	    if (typeof event == 'undefined') {
-	        event = window.event;
-	    }
-	    if (event) {
-	        event.returnValue = message;
-	    }
-	    return message;
+	});
+}
 
-	};
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+
+};

@@ -658,7 +658,7 @@
                                   <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range:</span></label><br>
                                        <div class="col-sm-10">
                                            <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
-                                                 ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
+                                                   ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
                                                  <option value="">Select Age Range</option>
                                                  <option ng-repeat="obj in lstAgeRange" value="{{obj.id}}">{{obj.name}}</option>
                                            </select>
@@ -669,13 +669,13 @@
                                   <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Age (months):</span></label><br>
                                        <div class="col-sm-10">
                                            <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
-                                                ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24" ng-change ="populateAgeInYrs(affectedPerson.ageMths, $index)"/>
+                                                  ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24"/>
                                        </div>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label><br>
                                        <div class="col-sm-10">
                                             <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
-                                                  ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Age (years)" min="3" max="150"/>
+                                                    ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Age (years)" min="3" max="150"/>
                                       </div>
                                   </div>
                              </div>
@@ -684,7 +684,8 @@
                              <div class="col-md-6 pull-left">
                                   <div class="form-group"><label for="affectedPerson_weightOption_{{$index}}"><span class="field-name">Weight:</span></label><br>
                                        <div class="col-sm-10">
-                                            <select class="form-control" id="affectedPerson_weightOption_{{$index}}" name="affectedPerson_weightOption_{{$index}}" ng-model="affectedPerson.weightOption">
+                                            <select class="form-control" id="affectedPerson_weightOption_{{$index}}" name="affectedPerson_weightOption_{{$index}}" 
+                                                    ng-model="affectedPerson.weightOption" ng-change="resetWeightKgsLbs($index)">
                                                   <option value="">Select Weight Option</option>
                                                   <option ng-repeat="obj in lstWeightOptions" value="{{obj.id}}">{{obj.name}}</option>
                                             </select>
@@ -694,12 +695,14 @@
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kgs):</span></label><br>
                                        <div class="col-sm-10">
-                                            <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" ng-model="affectedPerson.weightKgs" placeholder="Weight ()"/>
+                                            <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
+                                                   ng-model="affectedPerson.weightKgs" placeholder="Weight (Kgs)"/>
                                        </div>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Weight (Lbs):</span></label><br>
                                        <div class="col-sm-10">
-                                            <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" ng-model="affectedPerson.weightLbs" placeholder="Weight (Lbs)"/>
+                                            <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
+                                                   ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" placeholder="Weight (Lbs)"/>
                                        </div>
                                  </div>
                              </div>
