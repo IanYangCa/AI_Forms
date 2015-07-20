@@ -633,7 +633,7 @@
                    <div class="panel-body">                   		
                    		<div class="row">
                             <div class="col-md-6 pull-left">
-                                 <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident?: </span></label>
+                                 <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident?</span></label>
                                       <div class="col-sm-10">
                                            <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" ng-model="affectedPerson.lkpReltnshipToIncidentId">
                                                 <option value="">Select Relationship to affected person</option>
@@ -643,7 +643,7 @@
                                  </div>
                             </div>
                             <div class="col-md-6 pull-right">
-                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident?:</span></label><br>
+                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident?</span></label><br>
                                       <div class="col-sm-10">
                                           <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
                                                 <option value="">Select How was the person affected</option>
@@ -766,7 +766,7 @@
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada):</span></label><br>
+	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification No. (assigned by Health Canada):</span></label><br>
 	                            <div class="col-sm-10">
 	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier" ng-model="device.regulatoryIdentifier" placeholder="Device Identification no." maxlength="50"/>
 	                            </div>
@@ -808,7 +808,7 @@
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number:</span></label><br>
+	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> Number:</span></label><br>
 	                            <div class="col-sm-10">
 	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature number" maxlength="60"/>
 	                            </div>
@@ -852,7 +852,7 @@
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device?:</span></label><br>
+	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device?</span></label><br>
 		                        <div class="col-sm-10">
 							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation"/>
 							  			  <option value="">Select Is Device Emitting Radiation</option>
@@ -862,7 +862,7 @@
 		                   </div>		                   
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device?:</span></label><br>
+	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device?</span></label><br>
 	                            <div class="col-sm-10">
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" ng-model="device.singleUse"/>
 							  			  <option value="">Select Is a single-use Device</option>
@@ -874,7 +874,7 @@
                  </div>
                  <div class="row">
 	            	  <div class="col-md-6 pull-left">                    
-		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed? :</span></label><br>
+		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed?</span></label><br>
 		                       <div class="col-sm-10">
 							        <div ng-show="device.singleUse==NULL">
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
