@@ -1,4 +1,4 @@
-﻿﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -168,26 +168,26 @@
                       </div>      
                  </div>               
             </div>
-             <div class="row">
-			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
+        <div class="row">
+			<div class="col-lg-4 col-md-6">
+    			<fieldset class="checkboxFieldset">
 					<legend class="required">Report Purpose:</legend>			
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
-					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}"   checked check-report-type check-box-list class="required_group "/>
+					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list class="required_group "/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>
-			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
+			<div class="col-lg-4 col-md-6">
+    			<fieldset class="checkboxFieldset">
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
-				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}"   checked check-report-type check-box-list class="required_group"/>
-					<label class="alignCheckboxLabel required_group" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose> </label>
+				    <input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list class="required_group"/>
+					<label class="alignCheckboxLabel required_group" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
 			</div>	
-         </div>            
+        </div>            
     </div>
     <div class="submitter">       
          <h2>Who is reporting</h2>
@@ -506,7 +506,7 @@
           	<div class="panel-body">
           		 <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                   	   <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">When did the incident occur?: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                   	   <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">When did the incident occur? </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                            <div class="col-sm-10">
 	                                 <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
 	                                      ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
@@ -526,7 +526,7 @@
 	            </div>
 	            <div class="row">
 	                 <div class="col-md-6 pull-left">
-	                   	  <div class="form-group"><label for="incident_lkpEnvironmentId"><span class="field-name"> Identify the type of environment where the incident occurred:</span></label><br>
+	                   	  <div class="form-group"><label for="incident_lkpEnvironmentId"><span class="field-name">Identify the type of environment where the incident occurred:</span></label><br>
 	                           <div class="col-sm-10">
 	                                <select class="form-control" id="incident_lkpEnvironmentId" name="incident_lkpEnvironmentId" ng-model="incident.lkpEnvironmentId">
 	                                       <option value="">Select Type of Environment</option>
@@ -536,7 +536,7 @@
 	                      </div>
 	                 </div>
 	                 <div class="col-md-6 pull-right">
-	                      <div class="form-group"><label for="incident_awareOfIncidentDate" class="required"><span class="field-name">When were you made aware of the incident?: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                      <div class="form-group"><label for="incident_awareOfIncidentDate" class="required"><span class="field-name">When were you made aware of the incident? </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                           <div class="col-sm-10">
 	                                <input class="form-control" id="incident_awareOfIncidentDate" name="incident_awareOfIncidentDate" 
 	                                     ng-model="incident.awareOfIncidentDate" required hcform-datepicker type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
@@ -633,7 +633,7 @@
                    <div class="panel-body">                   		
                    		<div class="row">
                             <div class="col-md-6 pull-left">
-                                 <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident?: </span></label>
+                                 <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident?</span></label>
                                       <div class="col-sm-10">
                                            <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" ng-model="affectedPerson.lkpReltnshipToIncidentId">
                                                 <option value="">Select Relationship to affected person</option>
@@ -643,7 +643,7 @@
                                  </div>
                             </div>
                             <div class="col-md-6 pull-right">
-                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident?:</span></label><br>
+                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident?</span></label><br>
                                       <div class="col-sm-10">
                                           <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
                                                 <option value="">Select How was the person affected</option>
@@ -763,10 +763,10 @@
 	                           </div>
 	                      </div>
                      </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada):</span></label><br>
+	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification No. (assigned by Health Canada):</span></label><br>
 	                            <div class="col-sm-10">
 	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier" ng-model="device.regulatoryIdentifier" placeholder="Device Identification no." maxlength="50"/>
 	                            </div>
@@ -779,8 +779,8 @@
 	                            </div>
 	                       </div>
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Canadian Device Risk Classification:</span></label><br>
 							    <div class="col-sm-10">
@@ -798,8 +798,8 @@
 	                            </div>
 	                       </div>
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number:</span></label><br>
 	                            <div class="col-sm-10">
@@ -808,14 +808,14 @@
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number:</span></label><br>
+	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> Number:</span></label><br>
 	                            <div class="col-sm-10">
 	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature number" maxlength="60"/>
 	                            </div>
 	                       </div>
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+               <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier:</span></label><br>
 		                        <div class="col-sm-10">
@@ -830,10 +830,10 @@
 	                            </div>
 	                       </div>
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	                  <div class="col-md-6 pull-left">                    
-		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either :</span></label><br>
+		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either:</span></label><br>
 		                        <div class="col-sm-10">
 							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required/>
 							  			   <option value="">Select Identify the involved Device</option>
@@ -849,21 +849,20 @@
 	                            </div>                    
 	                       </div> 
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device?:</span></label><br>
+	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device?</span></label><br>
 		                        <div class="col-sm-10">
 							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation"/>
 							  			  <option value="">Select Is Device Emitting Radiation</option>
 							  			  <option ng-repeat="obj in lstEmittingRadiation" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
 							   </div>
-		                   </div>   
-		                   
+		                   </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device?:</span></label><br>
+	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device?</span></label><br>
 	                            <div class="col-sm-10">
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" ng-model="device.singleUse"/>
 							  			  <option value="">Select Is a single-use Device</option>
@@ -872,10 +871,10 @@
 							    </div>
 	                       </div>    
 	                  </div>
-                 </div>
-                 <div class="row">
+                </div>
+                <div class="row">
 	            	  <div class="col-md-6 pull-left">                    
-		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed? :</span></label><br>
+		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed?</span></label><br>
 		                       <div class="col-sm-10">
 							        <div ng-show="device.singleUse==NULL">
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
@@ -910,7 +909,7 @@
 		                   </div>                      
 	                  </div>
 	                  <div class="col-md-6 pull-right">                    
-		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the device available for evaluation?:</span></label><br>
+		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the device available for evaluation?</span></label><br>
 		                       <div class="col-sm-10">
 							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg"/>
 							  			  <option value="">Select Available for evaluation</option>
@@ -919,8 +918,8 @@
 							   </div>
 		                   </div>           
 	                  </div>                
-                 </div>
-                  <div ng-show="submitter.lkpContactContextId=='51749'  || submitter.lkpContactContextId=='545597'">   
+                </div>
+                <div ng-show="submitter.lkpContactContextId=='51749' || submitter.lkpContactContextId=='545597'">   
                  <h3>Manufacturer/Importer of the device</h3>    		
 		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
                 
@@ -1011,7 +1010,7 @@
 					                         </div>
 					                    </div>
 					              </div>
-						</div>
+								</div>
 					              <input type="hidden" id="manufacturer_country_{{$parent.$index}}{{$index}}" name="manufacturer_country_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.country" value="">
 					              <div class="col-md-6 pull-right">
 					                 <div class="form-group">
@@ -1061,7 +1060,7 @@
 						    </div>
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
+					                    <div class="form-group"><label for="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?</span></label><br>
 					                        <div class="col-sm-10">
 					                            <select class="form-control" id="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lkpReportedIncidentId">
 					                                <option value="">Select Was it reported to this organization</option>
@@ -1071,7 +1070,7 @@
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                        <div class="col-sm-10">
 				                                <input class="form-control" id="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" name="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
@@ -1081,9 +1080,8 @@
 						   	</div>							   		
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
-			         </div>	
-			     </div>
-                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
+			    </div>
+                <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -1228,9 +1226,9 @@
 				                	</div>	    		    		
 						    	</div>
 						    </div>
- <div class="row">						   
+                            <div class="row">						   
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
+					                    <div class="form-group"><label for="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?</span></label><br>
 					                        <div class="col-sm-10">
 					                            <select class="form-control" id="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}" name="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpReportedIncidentId">
 					                                <option value="">Select Was it reported to this organization</option>
@@ -1240,7 +1238,7 @@
 					                    </div>						    		    	
 					    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                        <div class="col-sm-10">
 				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
@@ -1253,8 +1251,8 @@
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
-			   	 </div>
-			   	 <div class="row">
+			   	</div>
+			   	<div class="row">
 				   	 <div class="form-group">
 				   		  <div class="col-sm-10">
 			        		   <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Organization</button>           			  			
@@ -1262,14 +1260,15 @@
 				        	  </div>
 				          </div>
 			         </div>		 
-          		</div>
+          	    </div>
           	</div>       
-    </div>  
-       <div class="form-group">
+        </div>  
+        <div class="form-group">
 				<div class="col-sm-10">
 	        		<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 	        	</div>
-	    </div>           
+	    </div>
+	</div>    
     <div id="investigation">
     	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">      
             <h2>Investigation and Corrective Actions</h2>            
@@ -1482,10 +1481,7 @@
                 </div>
             </div>
         </div>
-        
-
     </form>
-
 </div>
 <div></div>
 <br><br><br>
@@ -1621,7 +1617,6 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     validateGroup('required_group', 'Select a checkbox');
 });
-
 </script>
 <!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]-->
