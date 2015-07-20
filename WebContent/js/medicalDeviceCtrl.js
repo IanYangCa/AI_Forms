@@ -641,8 +641,8 @@ formApp.directive('checkBoxList', function() {
 	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
 	 	
 	 	// Need to do this to manually save the ids of the checkboxes to the model.
-	 	$scope.report.reportPurpose = {};
-	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	 	$scope.report.reportPurposes = {};
+	 	$scope.report.reportPurposes.lkpPurposeId = [];
 	 	
 	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
 			$scope.addCategory(object, objectCat);
@@ -973,8 +973,8 @@ formApp.directive('checkBoxList', function() {
  	 	}
   	
     	 	// Empty previous values from array in order to store the new values.
- 	 	$scope.report.reportPurpose.lkpPurposeId = [];
- 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
+ 	 	$scope.report.reportPurposes.lkpPurposeId = [];
+ 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
         
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
@@ -982,7 +982,7 @@ formApp.directive('checkBoxList', function() {
      };
 
      $scope.importFormData = function() {
-     	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
+     	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
@@ -999,10 +999,10 @@ formApp.directive('checkBoxList', function() {
   	 		reportPurposeObject = $scope.reportPurposesF;
   	 	}   	
      	// Empty previous values from array in order to store the new values.
-  	 	$scope.report.reportPurpose.lkpPurposeId = [];
-  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
+  	 	$scope.report.reportPurposes.lkpPurposeId = [];
+  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 		//Method to set case subtype based on report type
-		$scope.setCaseSubType($scope.report.reportPurpose.lkpPurposeId);
+		$scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };

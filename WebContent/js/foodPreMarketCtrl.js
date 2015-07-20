@@ -163,7 +163,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
     //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
-             				 'report',
             				 'submission',
             				 'submitter',
             				 'contacts',           

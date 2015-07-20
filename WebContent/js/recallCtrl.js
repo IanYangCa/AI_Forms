@@ -405,8 +405,8 @@ formApp.directive('checkReportType', function() {
 	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
 	 	
 	 	// Need to do this to manually save the ids of the checkboxes to the model.
-	 	$scope.report.reportPurpose = {};
-	 	$scope.report.reportPurpose.lkpPurposeId = [];
+	 	$scope.report.reportPurposes = {};
+	 	$scope.report.reportPurposes.lkpPurposeId = [];
 	 	
 	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
 			$scope.addCategory(object, objectCat);
@@ -570,8 +570,8 @@ formApp.directive('checkReportType', function() {
                     	     'admin'];
 
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
-                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
+                             //  {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+                            //   {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                           //      {'section': 'devices.device.manufacturers.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
@@ -594,8 +594,8 @@ formApp.directive('checkReportType', function() {
  	 	}
   	
     	 	// Empty previous values from array in order to store the new values.
- 	 	$scope.report.reportPurpose.lkpPurposeId = [];
- 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
+ 	 	$scope.report.reportPurposes.lkpPurposeId = [];
+ 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
          
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
@@ -603,7 +603,7 @@ formApp.directive('checkReportType', function() {
      };
 
      $scope.importFormData = function() {
-     	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
+     	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
@@ -619,8 +619,8 @@ formApp.directive('checkReportType', function() {
   	 		reportPurposeObject = $scope.reportPurposesF;
   	 	}   	
      	// Empty previous values from array in order to store the new values.
-  	 	$scope.report.reportPurpose.lkpPurposeId = [];
-  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
+  	 	$scope.report.reportPurposes.lkpPurposeId = [];
+  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 		
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
