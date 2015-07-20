@@ -651,7 +651,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
-								xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
@@ -715,7 +715,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				
 				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
 			},
 			//Retrieves the selected section object
@@ -755,7 +754,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						}							
 					}		
 				});
-				
 				return section;
 			},
 			retrieveLastSectionInSectionListExport:function(sectionsArr,section, fields)
@@ -929,7 +927,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
-					xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				return xmlDoc;
 			
 			}

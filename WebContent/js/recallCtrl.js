@@ -63,7 +63,7 @@ formApp.directive('checkDocumentType', function() {
 						isMatchRisk=true;
 					}
 		    	});
-
+	    	 
 	    	  if(isMatchCommunication && !isMatchRisk)
 	    	  {
 	 				$(".detailsDocType").show();
@@ -410,13 +410,10 @@ formApp.directive('checkReportType', function() {
 	 	
 	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
 			$scope.addCategory(object, objectCat);
-	
 		}
 			
 		$scope.addCategory = function(object, objectCat) {
-			
 			angular.forEach(object, function(value, key) {
-											 
 				if (value.isSelected) {	
 					objectCat.push(value.id);
 					
@@ -627,7 +624,6 @@ formApp.directive('checkReportType', function() {
 		
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
-	
      };
 	
 	

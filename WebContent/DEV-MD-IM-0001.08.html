@@ -669,7 +669,7 @@
                                   <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Age (months):</span></label><br>
                                        <div class="col-sm-10">
                                            <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
-                                                ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24" ng-change ="populateAgeInYrs(affectedPerson.ageMths, $index)"/>
+                                                ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24"/>
                                        </div>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label><br>
