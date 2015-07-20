@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -684,7 +684,8 @@
                              <div class="col-md-6 pull-left">
                                   <div class="form-group"><label for="affectedPerson_weightOption_{{$index}}"><span class="field-name">Weight:</span></label><br>
                                        <div class="col-sm-10">
-                                            <select class="form-control" id="affectedPerson_weightOption_{{$index}}" name="affectedPerson_weightOption_{{$index}}" ng-model="affectedPerson.weightOption">
+                                            <select class="form-control" id="affectedPerson_weightOption_{{$index}}" name="affectedPerson_weightOption_{{$index}}" 
+                                            ng-model="affectedPerson.weightOption" ng-change="resetWeightKgsLbs($index)">
                                                   <option value="">Select Weight Option</option>
                                                   <option ng-repeat="obj in lstWeightOptions" value="{{obj.id}}">{{obj.name}}</option>
                                             </select>
@@ -694,12 +695,14 @@
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kgs):</span></label><br>
                                        <div class="col-sm-10">
-                                            <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" ng-model="affectedPerson.weightKgs" placeholder="Weight ()"/>
+                                            <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
+                                            ng-model="affectedPerson.weightKgs" placeholder="Weight (Kgs)"/>
                                        </div>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Weight (Lbs):</span></label><br>
                                        <div class="col-sm-10">
-                                            <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" ng-model="affectedPerson.weightLbs" placeholder="Weight (Lbs)"/>
+                                            <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
+                                           ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" placeholder="Weight (Lbs)"/>
                                        </div>
                                  </div>
                              </div>

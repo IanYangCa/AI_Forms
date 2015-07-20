@@ -27,8 +27,6 @@ formApp.directive('setRequiredStatus', [
             	 $("#incident_otherCountry").prop("required",false);
 				 $("#investigation_predictedFinalDate").prop("required", false);
 				 $("#investigation_investigativeActionsTimeline").prop("required", false);
-				
-				
              }
            };
         }
@@ -67,6 +65,7 @@ formApp.directive('checkCountry', function(){
 		    }
 		  }
 		});
+		
 //Watch for changes in the drop down menu for who is reporting on medical form
 //Hide, show or empty section information based on reporter type drop menu selection
 formApp.directive('checkReporterType', function() {
@@ -362,6 +361,7 @@ formApp.directive('checkReportType', function() {
 	    }
 	  }
 	});
+	
 //Watch for changes in the report purpose checkboxes 
 //if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
 //The investigationPredictedFinalDate is shown if the report purpose checkbox of final is not selected.
@@ -442,11 +442,8 @@ formApp.directive('checkBoxList', function() {
 	});
 
 	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-	
 		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
-		
 		$scope.showHideSection={'showSection':0};
-			
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
 		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
@@ -504,6 +501,13 @@ formApp.directive('checkBoxList', function() {
     $scope.populateAgeInMonths = function (value, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
+	$scope.resetWeightKgsLbs = function (index) {
+    	$scope.incident.affectedPersons.affectedPerson[index].weightKgs = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].weightLbs = '';
+    };
+    $scope.populateWeightKgs = function (weightLbsValue, index) {
+		$scope.incident.affectedPersons.affectedPerson[index].weightKgs = Number((weightLbsValue * 0.453592).toFixed(2));
+	}
 	   
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
@@ -646,7 +650,6 @@ formApp.directive('checkBoxList', function() {
 			
 		$scope.addCategory = function(object, objectCat) {
 			angular.forEach(object, function(value, key) {
-
 				if (value.isSelected) {	
 					
 					objectCat.push(value.id);
@@ -747,8 +750,7 @@ formApp.directive('checkBoxList', function() {
         {"id": "545505", "name": "Soins en clinique externe"},
         {"id": "545507", "name": "Non déclaré"},
         {"id": "545506", "name": "Inconnu"}        
-     ];
-   
+     ];   
    
      $scope.lstRelationshipToAffectedPrsn= [
         {"id": "538274", "name": "Health Care Provider"},                                  
@@ -955,16 +957,14 @@ formApp.directive('checkBoxList', function() {
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 
      $scope.formDataChange = function() {
-     	var language = $( "html" ).attr("lang");
-    
-    	 	var reportPurposeObject;
+     	var language = $( "html" ).attr("lang");    
+    	var reportPurposeObject;
     	 	
     	 	if (language == "en") { 		 	
  		 	reportPurposeObject = $scope.reportPurposes;
@@ -987,8 +987,7 @@ formApp.directive('checkBoxList', function() {
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
      
-     $scope.exportModel = function () {   
-    
+     $scope.exportModel = function () {    
     	var language = $( "html" ).attr("lang");
  
      	var reportPurposeObject;     	 	
@@ -1007,8 +1006,6 @@ formApp.directive('checkBoxList', function() {
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
-	
-	
   }]);
 	
 	// JQuery validation function.
@@ -1025,9 +1022,7 @@ formApp.directive('checkBoxList', function() {
 				caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 			});
 		});
-	}
-	
-	
+	}	
 	
 	window.onbeforeunload = function (event) {
 	    var message = 'Sure you want to leave?';
@@ -1039,4 +1034,4 @@ formApp.directive('checkBoxList', function() {
 	    }
 	    return message;
 
-	};
+};
