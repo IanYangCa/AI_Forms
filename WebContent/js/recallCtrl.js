@@ -46,11 +46,11 @@ formApp.directive('checkDocumentType', function() {
 	    	  var language;
 	    		if (language == "en") 
 				{
-	    			showDocumentTypeMessageObject = scope.showDocumentTypeMessage;
+	    			showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
 		   	 	} 
 				else 
 				{	   	 		
-					showDocumentTypeMessageObject = scope.showDocumentTypeMessageF;
+					showDocumentTypeMessageObject = scope.documentTypeMessagesArrayF;
 		   	 	} 
 	    	 
 	    	  angular.forEach(scope.documents.document, function(value, key) {
@@ -63,38 +63,37 @@ formApp.directive('checkDocumentType', function() {
 						isMatchRisk=true;
 					}
 		    	});
-	    	 
+
 	    	  if(isMatchCommunication && !isMatchRisk)
 	    	  {
-	    		  scope.showDocumentTypeMessage=1;
+	 				$(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[1].title);
-	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[1].name);
+	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[1].title);
+	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[1].name);
 	    	  }
 	    	  else if(!isMatchCommunication && isMatchRisk)
 	    	  {
-	    		  scope.showDocumentTypeMessage=1;
+	    		 $(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[0].title);
-	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[0].name);
+	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
+	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
 	    	  }
 	    	  else if(isMatchCommunication && isMatchRisk)
 	    	  {
-	    		  scope.showDocumentTypeMessage=0;
-	    		  scope.documentTypMessage='';
+				 $(".detailsDocType").hide();
 	    	  }
 	    	  else if(!isMatchCommunication && !isMatchRisk)
 	    	  { 
-	    		  scope.showDocumentTypeMessage=1;
+				  $(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $("#detailsDocType h3").html(scope.showDocumentTypeMessageObject[2].title);
-	    		  $("#detailsDocType p").html(scope.showDocumentTypeMessageObject[2].name);
+	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
+	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
 	    	  }
 	      });
 	    }
@@ -177,9 +176,9 @@ formApp.directive('checkReportType', function() {
 			
 			if(arrayIdsMap.length==1)
 			{
-				if(arrayIdsMap[0]=="2")
+				if(arrayIdsMap[0]=="545553")
 				{			 
-					//Rule: report purpose number 2 is not valid on its own when report type is new
+					//Rule: report purpose number 545553 is not valid on its own when report type is new
 					if(reportTypeId!="545601")
 					{	
 						 
@@ -193,7 +192,7 @@ formApp.directive('checkReportType', function() {
 					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
 						isShowActualRecallCompletnDateField=true;
 				}
-				else if(arrayIdsMap[0]=="1")
+				else if(arrayIdsMap[0]=="545554")
 				{					 
 					 $("input[name='report_purpose_1']").prop("disabled", false);
 					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
@@ -204,15 +203,47 @@ formApp.directive('checkReportType', function() {
 			{
 				 if(reportTypeId=="545600")
 				 {
+					 $("input[name='report_purpose_0']").prop("disabled", false);
 					 $("input[name='report_purpose_1']").prop("disabled", true);
 					 
 				 }
 				 else 
 				 {
+					 $("input[name='report_purpose_0']").prop("disabled", false);
 					 $("input[name='report_purpose_1']").prop("disabled", false);
 				 }			
 				//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 				isShowActualRecallCompletnDateField=false;
+				
+			}
+			else 
+			{
+				 if(reportTypeId=="545600")
+				 {
+					if(arrayIdsMap.indexOf("545554")>-1)
+					{	
+
+					 $("input[name='report_purpose_1']").prop("disabled", true);					
+					 }
+					 else(arrayIdsMap.indexOf("545553")>-1)
+					 {
+						 $("input[name='report_purpose_0']").prop("disabled", false);
+						 $("input[name='report_purpose_1']").prop("disabled", false);	
+						
+						
+					 }	
+				 }
+				 if(arrayIdsMap.indexOf("545554")>-1)
+				 {
+					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
+					isShowActualRecallCompletnDateField=true;
+				 }
+				 else
+				 {
+					 //Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
+					isShowActualRecallCompletnDateField=false;
+				 }
+					
 				
 			}
 
@@ -379,10 +410,13 @@ formApp.directive('checkReportType', function() {
 	 	
 	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
 			$scope.addCategory(object, objectCat);
+	
 		}
 			
 		$scope.addCategory = function(object, objectCat) {
+			
 			angular.forEach(object, function(value, key) {
+											 
 				if (value.isSelected) {	
 					objectCat.push(value.id);
 					
@@ -392,14 +426,14 @@ formApp.directive('checkReportType', function() {
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
- 	    {"id":"1","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
-        {"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
+ 	    {"id":"545554","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
+        {"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
      ];
  	
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
-		{"id":"1","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64","isSelected":false},
-		{"id":"2","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","isSelected":false}
+		{"id":"545554","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64","isSelected":false},
+		{"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","isSelected":false}
 	];
      
      $scope.lstReporterType= [        
@@ -593,6 +627,7 @@ formApp.directive('checkReportType', function() {
 		
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
+	
      };
 	
 	

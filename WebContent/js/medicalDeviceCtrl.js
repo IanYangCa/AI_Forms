@@ -975,7 +975,7 @@ formApp.directive('checkBoxList', function() {
     	 	// Empty previous values from array in order to store the new values.
  	 	$scope.report.reportPurpose.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurpose.lkpPurposeId);
-         
+        
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
@@ -983,7 +983,7 @@ formApp.directive('checkBoxList', function() {
 
      $scope.importFormData = function() {
      	var checkBoxArrays = [{'section': 'report.reportPurpose', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
-     	alert($scope.reportPurposes);
+     	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
      

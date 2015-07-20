@@ -651,7 +651,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
-				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+								xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
 				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
@@ -715,6 +715,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var x2js = new X2JS();
 				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				
 				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
 			},
 			//Retrieves the selected section object
@@ -754,6 +755,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						}							
 					}		
 				});
+				
 				return section;
 			},
 			retrieveLastSectionInSectionListExport:function(sectionsArr,section, fields)
@@ -838,20 +840,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						 	var sectionsArr = sectionLst.split('.');
 						 	var section= scope[sectionsArr[0]];
 						 	var subSection;
-						 	sectionsArr[0]="";	
+						 	sectionsArr[0]="";
+							//Retrieve scope section based on section string e.g (report.reportPurpose)
 						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
 							//Retrieve list of fields to updated (set is isSelected to true)				
 							//Retrieve reference to checkbox and set isSelected to true
-								var listProductIngredient ={};
 								var scopeArray = scope[scopeArrayE];
 								$(fields).each(function()
 								{
-									var catProductCategoryId = section[this.name];	
+									var idList = section[this.name];	
 										$(scopeArray).each(function()
-										{	
-											var outerThis = this;										
-											$(catProductCategoryId).each(function()
-											{ 
+										{	 
+											var outerThis = this;	
+											//Loop through array of retreived list of selected ids
+											$(idList).each(function()
+											{
 												if(outerThis.id==this)
 												{
 													outerThis.isSelected=true;
@@ -926,7 +929,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
-				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+					xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 				return xmlDoc;
 			
 			}
