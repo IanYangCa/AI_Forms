@@ -612,13 +612,29 @@ formApp.directive('checkBoxList', function() {
 
 			 angular.forEach($scope.reportPurposes, function(val, key) 
 			 {
-				 if(objectArray.length==1 && objectArray[0]=="545656")
+				 
+				 if(objectArray.length==1)
 				 {
-					 $scope.submission.lkpCaseSubTypeId=objectArray[0];
-				 }
+					//voluntary 
+					 if(objectArray[0]=="545656")
+					 {
+						 $scope.submission.lkpCaseSubTypeId="545596";
+					 }
+					 //CMDSNet
+					 else if(objectArray[0]=="545657")
+					 {
+						 $scope.submission.lkpCaseSubTypeId="545591";
+					 }
+					 else 
+					 {
+						 //Mandatory
+						 $scope.submission.lkpCaseSubTypeId="545595";
+					 }					
+				 }				 
 				 else 
 				 {
-					 $scope.submission.lkpCaseSubTypeId="";
+					 //Mandatory
+					 $scope.submission.lkpCaseSubTypeId="545595";
 				 }
 		 });		
     };
@@ -957,6 +973,7 @@ formApp.directive('checkBoxList', function() {
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      
@@ -975,7 +992,7 @@ formApp.directive('checkBoxList', function() {
     	 	// Empty previous values from array in order to store the new values.
  	 	$scope.report.reportPurposes.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
-        
+ 	   $scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)

@@ -607,6 +607,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
        	                  {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	               {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'}]}, 
+       	            {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
        	               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}               
        	                 ];    
     

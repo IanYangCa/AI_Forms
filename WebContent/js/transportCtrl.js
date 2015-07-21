@@ -136,6 +136,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
          ];
 
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-001-008";
