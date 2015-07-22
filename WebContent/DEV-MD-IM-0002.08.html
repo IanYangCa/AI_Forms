@@ -784,7 +784,7 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Classification de risque canadienne de l'instrument :</span></label><br>
 							    <div class="col-sm-10">
-							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId" ng-model="device.lkpProductRegulatoryId"/>
+							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId" ng-model="device.lkpProductRegulatoryId">
 							  				<option value="">Sélectionnez une classification de risque</option>
 							  				<option ng-repeat="obj in lstDeviceClassificationsF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 									 </select>
@@ -835,7 +835,7 @@
 	                  <div class="col-md-6 pull-left">                    
 		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identifiez si l'instrument est : </span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required/>
+							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required>
 							  			   <option value="">Sélectionnez une identification pour l'instrument</option>
 							  			   <option ng-repeat="obj in lstDeviceStatusF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -854,7 +854,7 @@
 	                  <div class="col-md-6 pull-left">
 	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Est-ce que l'instrument est un dispositif émettant des radiations?</span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation"/>
+							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation">
 							  			  <option value="">Sélectionnez si émetteur de radiation</option>
 							  			  <option ng-repeat="obj in lstEmittingRadiationF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -864,7 +864,8 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Est-ce que l'instrument était un instrument à usage unique?</span></label><br>
 	                            <div class="col-sm-10">
-							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" ng-model="device.singleUse"/>
+							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" 
+							                 ng-model="device.singleUse" ng-change="resetDeviceReprocessedFlg($index)">
 							  			  <option value="">Sélectionnez si à usage unique</option>
 							  			  <option ng-repeat="obj in lstSingleUseF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
@@ -905,7 +906,7 @@
 	            	  <div class="col-md-6 pull-right">                    
 		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Est-ce que l'instrument est disponible pour une évaluation?</span></label><br>
 		                       <div class="col-sm-10">
-							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg"/>
+							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg">
 							  			  <option value="">Sélectionnez si disponible pour une évaluation</option>
 							  			  <option ng-repeat="obj in lstAvailableEvaluationF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
@@ -1081,7 +1082,7 @@
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"><span class="field-name">Choisissez fabricant ou importateur :</span></label><br>
 						    			  <div class="col-sm-10">
-						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId"/>
+						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId">
 						  							<option value="">Sélectionnez si fabricant ou importateur</option>
 						  							<option ng-repeat="obj in lstOrganizationTypeF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 											   </select>
@@ -1341,7 +1342,7 @@
                             </div>
                             <div class="form-group" ><label for="document_fileType" class="required"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
-                                	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType" required/>                                    
+                                	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType" required>                                    
                                         <option value="">Sélectionnez un type de document</option>
                                         <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
