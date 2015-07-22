@@ -611,26 +611,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}               
        	                 ];    
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-008-008";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";    
 
     $scope.formDataChange = function() {
-   	 var language = $( "html" ).attr("lang");
-	 var nameSpace="";
+   	 var language = $( "html" ).attr("lang");	 
 	 var areaObject;
 	 var formObject;
 	 var functionObject;
  	 
 	 if(language=="en")
 	 {
-		 nameSpace = $scope.nameSpace;
 		 areaObject=$scope.areaProducts;
     	 formObject=$scope.formProducts;
     	 functionObject=$scope.functionProducts;    		 
 	 }
 	 else if(language="fr")
 	 {
-		 nameSpace = $scope.nameSpaceF;
 		 areaObject=$scope.areaProductsF;
     	 formObject=$scope.formProductsF;
     	 functionObject=$scope.functionProductsF;
@@ -648,7 +644,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 				$scope.exportExclusions,
-				nameSpace, $scope)
+				$scope.nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -664,22 +660,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
   //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
     $scope.exportModel = function () {
-    	 var language = $( "html" ).attr("lang");
-    	 var nameSpace="";
+    	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
     	 var formObject;
     	 var functionObject;
      	 
     	 if(language=="en")
     	 {
-    		 nameSpace = $scope.nameSpace;
     		 areaObject=$scope.areaProducts;
         	 formObject=$scope.formProducts;
         	 functionObject=$scope.functionProducts;    		 
     	 }
-    	 else if(language="fr")
-    	 {
-    		 nameSpace = $scope.nameSpace;
+    	 else if(language="fr")    	 {
+    		 
     		 areaObject=$scope.areaProductsF;
         	 formObject=$scope.formProductsF;
         	 functionObject=$scope.functionProductsF;
@@ -698,7 +691,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		   var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,
 	   				$scope.exportExclusions,
-	   				nameSpace, $scope, $http);
+	   				$scope.nameSpace, $scope, $http);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
   }]);
