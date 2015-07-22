@@ -801,10 +801,10 @@ formApp.directive('checkBoxList', function() {
      ];
 
      $scope.lstIncidentTypeF= [
-        {"id": "545583", "name": "Mort"},                
+        {"id": "545583", "name": "Décès"},                
         {"id": "545584", "name": "Blessure grave"},
         {"id": "545586", "name": "Blessure"},
-        {"id": "545585", "name": "Possibilité de mort ou de blessure grave"},       
+        {"id": "545585", "name": "Possibilité de décès ou de blessure grave"},       
         {"id": "545587", "name": "Inconnu"}
      ];	
      
