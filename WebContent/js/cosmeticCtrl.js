@@ -331,12 +331,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
   //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
   //----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
-    $scope.product.area={};
-    $scope.product.prdctForm={};
-    $scope.product.prdctFunction={};
-	$scope.product.area.lkpProductCategoryId=[];
-	$scope.product.prdctForm.lkpProductCategoryId=[];
-	$scope.product.prdctFunction.lkpProductCategoryId=[];
+    $scope.product.areas={};
+    $scope.product.prdctForms={};
+    $scope.product.prdctFunctions={};
+	$scope.product.areas.lkpProductCategoryId=[];
+	$scope.product.prdctForms.lkpProductCategoryId=[];
+	$scope.product.prdctFunctions.lkpProductCategoryId=[];
  
 	 $scope.addCategoryForXml = function(object,productObjectCat)
 	  {	 	 
@@ -638,13 +638,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	 //Check ingredient categories for any checked checkboxes
 	 
 	 //Empty previous values from array in order to store the new values.
-	 $scope.product.area.lkpProductCategoryId=[];
-	 $scope.product.prdctForm.lkpProductCategoryId=[];
-	 $scope.product.prdctFunction.lkpProductCategoryId=[];
+	 $scope.product.areas.lkpProductCategoryId=[];
+	 $scope.product.prdctForms.lkpProductCategoryId=[];
+	 $scope.product.prdctFunctions.lkpProductCategoryId=[];
 	 
-	 $scope.addCategoryForXml(areaObject,$scope.product.area.lkpProductCategoryId);
-	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.lkpProductCategoryId);
-	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.lkpProductCategoryId);  
+	 $scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
+	 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
+	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
 
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 				$scope.exportExclusions,
@@ -653,9 +653,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     $scope.importFormData = function() {
 		var checkBoxArrays = 
-			[ {'section': 'product.area', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
-			  {'section': 'product.prdctForm', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
-			  {'section': 'product.prdctFunction', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
+			[ {'section': 'product.areas', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
+			  {'section': 'product.prdctForms', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
+			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 
@@ -687,13 +687,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	 //Check ingredient categories for any checked checkboxes
     	 
     	 //Empty previous values from array in order to store the new values.
-    	 $scope.product.area.lkpProductCategoryId=[];
-    	 $scope.product.prdctForm.lkpProductCategoryId=[];
-    	 $scope.product.prdctFunction.lkpProductCategoryId=[];
+    	 $scope.product.areas.lkpProductCategoryId=[];
+    	 $scope.product.prdctForms.lkpProductCategoryId=[];
+    	 $scope.product.prdctFunctions.lkpProductCategoryId=[];
     	 
-    	 $scope.addCategoryForXml(areaObject,$scope.product.area.lkpProductCategoryId);
-    	 $scope.addCategoryForXml(formObject,$scope.product.prdctForm.lkpProductCategoryId);
-    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunction.lkpProductCategoryId);  
+    	 $scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
+    	 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
+    	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
  
 		   var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,
