@@ -783,13 +783,13 @@ formApp.directive('checkBoxList', function() {
      $scope.lstGender = [
         {"id": "52392", "name": "Female"},                
         {"id": "52393", "name": "Male"},
-        {"id": "3", "name": "Unknown"}
+        {"id": "545671", "name": "Unknown"}
      ];
     
      $scope.lstGenderF= [
         {"id": "52392", "name": "Femme"},                
         {"id": "52393", "name": "Homme"},
-        {"id": "3", "name": "Inconnu"}
+        {"id": "545671", "name": "Inconnu"}
      ];
     
      $scope.lstIncidentType= [
@@ -825,18 +825,18 @@ formApp.directive('checkBoxList', function() {
         {"id": "538290", "name": "General"},
         {"id": "538291", "name": "Image"},
         {"id": "538292", "name": "Letter"},
-        {"id": "6", "name": "Test data"},        
-        {"id": "7", "name": "Other"}
+        {"id": "52087", "name": "Test data"},        
+        {"id": "52089", "name": "Other"}
      ];
    
      $scope.lstDocumentTypesF= [
    	    {"id": "52023", "name": "Correspondance"},
         {"id": "538288", "name": "Documents"},
-        {"id": "6", "name": "Données d'essai"},  
+        {"id": "52087", "name": "Données d'essai"},  
         {"id": "538290", "name": "Général"},        
         {"id": "538291", "name": "Image"},
         {"id": "538292", "name": "Lettre"},        
-        {"id": "7", "name": "Autre"}
+        {"id": "52089", "name": "Autre"}
      ];     
     
      $scope.lstReleaseInfo= [
@@ -857,6 +857,12 @@ formApp.directive('checkBoxList', function() {
         {"id": "545611", "name": "III"},
         {"id": "545612", "name": "IV"}
      ];
+     $scope.lstDeviceClassificationsF= [
+      {"id": "545609", "name": "I"},
+      {"id": "545610", "name": "II"},
+      {"id": "545611", "name": "III"},
+      {"id": "545612", "name": "IV"}
+      ];
      
      $scope.lstEmittingRadiation= [
       {"id": "545666", "name": "Yes"},
@@ -871,87 +877,89 @@ formApp.directive('checkBoxList', function() {
       ]; 
     
      $scope.lstSingleUse= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
-     ]; 
+        {"id": "545556", "name": "Yes"},
+        {"id": "545569", "name": "No"},
+        {"id": "545570", "name": "Unknown"}        
+      ]; 
                                                                       
      $scope.lstSingleUseF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
-     ];
+        {"id": "545556", "name": "Oui"},
+        {"id": "545569", "name": "Non"},
+        {"id": "545570", "name": "Inconnu"}
+      ];
      
-     $scope.lstReprocessedSingleUseYes= [
-                                         {"id": "545558", "name": "Yes"},
-                                         {"id": "545557", "name": "No"},
-                                         {"id": "545568", "name": "Unknown"}
-                                      ]; 
+      $scope.lstReprocessedSingleUseYes= [
+      {"id": "545558", "name": "Yes"},
+      {"id": "545557", "name": "No"},
+      {"id": "545568", "name": "Unknown"}
+      ]; 
                                                                                                                                                       
-                                      $scope.lstReprocessedSingleUseYesF= [
-                                         {"id": "545558", "name": "Oui"},
-                                         {"id": "545557", "name": "Non"},
-                                         {"id": "545568", "name": "Inconnu"}
-                                      ];
+      $scope.lstReprocessedSingleUseYesF= [
+      {"id": "545558", "name": "Oui"},
+      {"id": "545557", "name": "Non"},
+      {"id": "545568", "name": "Inconnu"}
+      ];
                                       
-                                      $scope.lstReprocessedSingleUseNo= [
-                                         {"id": "545658", "name": "Not applicable"}
-                                      ]; 
+      $scope.lstReprocessedSingleUseNo= [
+      {"id": "545658", "name": "Not applicable"}
+      ]; 
                                                                                                                                                                                      
-                                      $scope.lstReprocessedSingleUseNoF= [
-                                         {"id": "545658", "name": "Pas applicable"}
-                                      ];
+      $scope.lstReprocessedSingleUseNoF= [
+       {"id": "545658", "name": "Pas applicable"}
+      ];
                                       
-                                      $scope.lstReprocessedSingleUseUnknown= [
-                                         {"id": "545571", "name": "Yes"},
-                                         {"id": "545572", "name": "No"},
-                                         {"id": "545573", "name": "Unknown"}
-                                      ]; 
+      $scope.lstReprocessedSingleUseUnknown= [
+      {"id": "545571", "name": "Yes"},
+      {"id": "545572", "name": "No"},
+      {"id": "545573", "name": "Unknown"}
+      ]; 
                                                                                                                                                                                        
-                                      $scope.lstReprocessedSingleUseUnknownF= [
-                                         {"id": "545571", "name": "Oui"},
-                                         {"id": "545572", "name": "Non"},
-                                         {"id": "545573", "name": "Inconnu"}
-                                      ];
+      $scope.lstReprocessedSingleUseUnknownF= [
+      {"id": "545571", "name": "Oui"},
+      {"id": "545572", "name": "Non"},
+      {"id": "545573", "name": "Inconnu"}
+      ];
                                      
-                                      $scope.lstReprocessedSingleUseNotReport= [
-                                         {"id": "545663", "name": "Yes"},
-                                         {"id": "545662", "name": "No"},
-                                         {"id": "545664", "name": "Unknown"}
-                                      ]; 
+      $scope.lstReprocessedSingleUseNotReport= [
+      {"id": "545663", "name": "Yes"},
+      {"id": "545662", "name": "No"},
+      {"id": "545664", "name": "Unknown"}
+      ]; 
                                                                                                                                                                                                                             
-                                      $scope.lstReprocessedSingleUseNotReportF= [
-                                         {"id": "545663", "name": "Oui"},
-                                         {"id": "545662", "name": "Non"},
-                                         {"id": "545664", "name": "Inconnu"}
-                                      ];
+     $scope.lstReprocessedSingleUseNotReportF= [
+     {"id": "545663", "name": "Oui"},
+     {"id": "545662", "name": "Non"},
+     {"id": "545664", "name": "Inconnu"}
+      ];
     
      $scope.lstAvailableEvaluation= [
-                                     {"id": "545551", "name": "Yes"},
-                                     {"id": "545552", "name": "No"},
-                                     {"id": "545670", "name": "Unknown"}
+      {"id": "545551", "name": "Yes"},
+       {"id": "545552", "name": "No"},
+      {"id": "545670", "name": "Unknown"}
      ]; 
                                                                                         
      $scope.lstAvailableEvaluationF= [
-                                      {"id": "545551", "name": "Oui"},
-                                      {"id": "545552", "name": "Non"},
-                                      {"id": "545670", "name": "Inconnu"}
+       {"id": "545551", "name": "Oui"},
+       {"id": "545552", "name": "Non"},
+       {"id": "545670", "name": "Inconnu"}
      ];
     
      $scope.lstDeviceStatus= [
-                              {"id": "545613", "name": "Class I Medical Device"},
-                              {"id": "545614", "name": "Investigation Testing"},
-                              {"id": "543877", "name": "Licensed"},       
-                              {"id": "543878", "name": "Not Licensed"},
-                              {"id": "538227", "name": "Special Access"},
-                              {"id": "545615", "name": "Unknown"}
+      {"id": "545613", "name": "Class I Medical Device"},
+      {"id": "545614", "name": "Investigation Testing"},
+      {"id": "543877", "name": "Licensed"},       
+      {"id": "543878", "name": "Not Licensed"},
+      {"id": "538227", "name": "Special Access"},
+      {"id": "545615", "name": "Unknown"}
      ]; 
     
      $scope.lstDeviceStatusF= [
-                               {"id": "538227", "name": "Accès spécial"},
-                               {"id": "545614", "name": "Essais expérimentaux"},       
-                               {"id": "545613", "name": "Instrument médical de classe I"},
-                               {"id": "543878", "name": "Non visé par la licence"},
-                               {"id": "543877", "name": "Visé par la licence"},
-                               {"id": "545615", "name": "Inconnu"}
+      {"id": "538227", "name": "Accès spécial"},
+      {"id": "545614", "name": "Essais expérimentaux"},       
+      {"id": "545613", "name": "Instrument médical de classe I"},
+      {"id": "543878", "name": "Non visé par la licence"},
+      {"id": "543877", "name": "Visé par la licence"},
+      {"id": "545615", "name": "Inconnu"}
      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------

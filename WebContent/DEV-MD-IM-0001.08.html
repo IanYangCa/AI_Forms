@@ -876,7 +876,7 @@
 	            	  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed?</span></label><br>
 		                       <div class="col-sm-10">
-							        <div ng-show="device.singleUse==NULL">
+							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">							     
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
                                 			<option value="">Select Was the device reprocessed</option>
                             			</select>
@@ -898,13 +898,7 @@
                                 			<option value="">Select Was the device reprocessed</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseUnknown" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==545660">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
-                                			<option value="">Select Was the device reprocessed</option>
-                                			<option ng-repeat="obj in lstReprocessedSingleUseNotReport" value="{{obj.id}}">{{obj.name}}</option>
-                            			</select>
-                          			</div>
+                          			</div>                          			
 							   </div>
 		                   </div>                      
 	                  </div>
@@ -919,15 +913,13 @@
 		                   </div>           
 	                  </div>                
                  </div>
+                <h3>Manufacturer/Importer of the device</h3>
                   <div ng-show="submitter.lkpContactContextId=='51749'  || submitter.lkpContactContextId=='545597'">   
-                 <h3>Manufacturer/Importer of the device</h3>    		
-		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
-                
         			<div class="panel panel-primary" >  
         			  <div class="panel-heading"><h3 class="panel-title">Manufacturer</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="manufacturer_lkpContactContextId" ng-init="manufacturer_lkpContactContextId='4'" value="4" set-required-status required>
+			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lkpContactContextId" ng-init="device.manufacturer.lkpContactContextId='51751'" value="51751" set-required-status required>
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
 					                     <div class="col-sm-10">
@@ -987,7 +979,7 @@
 					                            <div class="col-sm-10">
 					                                <textarea class="form-control" id="manufacturer_otherCountry_{{$parent.$index}}{{$index}}" name="manufacturer_otherCountry_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry)" 
-                                          					placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
+                                          					placeholder="Other Country" rows="1" cols="30" maxlength="50">
                                           			</textarea>
 					                            </div>
 					                       </div>
@@ -1081,6 +1073,7 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
+			    <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
