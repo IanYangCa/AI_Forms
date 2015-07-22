@@ -303,14 +303,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
     $scope.lstReleaseInfo = [
         {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"},
-        {"id": "52133", "name": "Not Assessed"}
+        {"id": "52132", "name": "No"}
     ];
     
     $scope.lstReleaseInfoF = [
         {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"},
-        {"id": "52133", "name": "Non évaluée"}
+        {"id": "52132", "name": "Non"}
     ];
     
     // Consumer
@@ -496,21 +494,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]}];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/CPS-SPC-0002.08";
+   
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
-    	var nameSpace= "";
-   	 	
-   	 	if (language == "en") {
-		 	nameSpace = $scope.nameSpace;
-	 	} else {
-	 		nameSpace = $scope.nameSpaceF;
-	 	}
+    	
         
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
-	    									nameSpace, $scope)
+	    									$scope.nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -518,18 +510,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.exportModel = function () {
-        var language = $( "html" ).attr("lang");
-        var nameSpace = "";
-        
-        if (language == "en") {
-            nameSpace = $scope.nameSpace;
-        } else {
-            nameSpace = $scope.nameSpaceF;
-        }
+        var language = $( "html" ).attr("lang");       
         
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         				                              $scope.exportExclusions,
-        				                              nameSpace, $scope, $http);
+        				                              $scope.nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
