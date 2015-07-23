@@ -1,0 +1,40 @@
+apply plugin: 'java'
+apply plugin: 'project-report'
+apply plugin: 'eclipse-wtp'
+
+sourceCompatibility = 1.7
+targetCompatibility = 1.7
+
+    group = 'hc.radar.forms'
+    version = '8.0.0-SNAPSHOT'
+
+    tasks.withType(Jar) {
+        manifest {
+            attributes.putAt("hc-radar-name", project.group + ":" + project.name)
+            attributes.putAt("hc-radar-version", version)
+            attributes.putAt("hc-radar-branch", System.getenv("GIT_BRANCH") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-commit", System.getenv("GIT_COMMIT") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-build", System.getenv("BUILD_NUMBER") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-date", new Date().format("yy/MM/dd kk:mm"))
+        }
+    }
+
+    configurations.all {
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+    }
+
+    compileJava.options.encoding = 'UTF-8'
+    javadoc.options.encoding = "UTF-8"
+
+    test {
+        useJUnit()
+        exclude 'hc/**'
+        outputs.upToDateWhen { false }
+    }
+
+    repositories {
+        maven {
+            url "http://jenkins/artifactory/repo/"
+        }
+    }
+

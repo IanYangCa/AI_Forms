@@ -1,0 +1,1121 @@
+angular.module('commonCtrl', []);
+
+// This is a fix to the issue of WET4 datapicker: 
+// if you use the calendar to pick a date, the UI input will be populated, but 
+// the angular model will not be updated.
+angular.module('commonCtrl').directive('hcformDatepicker', function ($parse,$filter) {
+    return function (scope, element, attrs) {
+        var ngModel = $parse(attrs.ngModel);
+        
+        $(function() {
+	        element.bind(
+	        	"blur",
+		        function() {
+	        		var thisElementVal = element.val();
+	        		var currentElement = angular.element("#" + element.attr("id"));
+	                var currentScope = currentElement.scope();
+	                
+	                currentScope.$apply(function(){   
+	                    var newDate = new Date(thisElementVal);
+	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                    ngModel.assign(currentScope, convertedDate);
+	                });
+		        }
+		    );
+        });
+    }
+});
+
+angular.module('commonCtrl').directive('commonMessageDisplay', function() {
+	return {	
+	restrict: 'A',
+	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
+		{
+		
+			var language = $( "html" ).attr("lang"); 		
+			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
+				if(language=='en')
+				{
+					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
+					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
+					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
+					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
+					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
+					
+					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
+					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
+					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
+					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
+					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
+					$scope.documentType = commonCtrlLabels.documentType_en;
+					$scope.title = commonCtrlLabels.title_en;
+					$scope.docTypeReminderMsg = commonCtrlLabels.docTypeReminderMsg_en;
+					
+					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
+					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
+					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
+					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
+					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
+				
+				}
+				else if (language=='fr')
+				{
+					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
+					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
+					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
+					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
+					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
+					
+					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
+					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
+					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
+					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
+					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
+					$scope.documentType = commonCtrlLabels.documentType_fr;
+					$scope.title = commonCtrlLabels.title_fr;
+					
+					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
+					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
+					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
+					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
+					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
+					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
+				}
+	   		}
+		};
+	});
+angular.module('commonCtrl').config( [
+                 '$compileProvider',
+                 function( $compileProvider )
+                 {  
+               	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+                 }
+             ]);
+
+       //--- Detect change when the select drop down menu is chosen using cursor keys
+angular.module('commonCtrl').directive("select", function() {
+           return {
+             restrict: "E",
+             require: "?ngModel",
+             scope: false,
+             link: function (scope, element, attrs, ngModel) {
+               if (!ngModel) {
+                 return;
+               }
+               element.bind("keyup", function() {
+                 element.triggerHandler("change");
+               })       
+             }
+          }
+       });
+angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinished');
+    			});
+    		}
+    	}
+    }
+});
+
+//Open a confirm dialogue box.  Call the window.confirm method to format the confirm box and to add button
+//This method will capture the clicking action of the "okay" button to activate the delete method.
+//The default cancel button from the confirm  box will be use to cancel the box.
+angular.module('commonCtrl').directive('ngConfirmBox', [
+                                 function() {
+                                   return {
+                                     link: function(scope, element, attr) {
+                                    	 scope.okayButtonClicked=false;
+                                       var msg = "Are you sure you want to delete?";
+                                       var clickAction = attr.confirmClick;
+                                       element.bind('click', function(event) {
+                                    	   //Format window.confirm pop up box
+                                    	   window.confirm(msg);
+                                    	   //Check if the okay button from the dialog box has been clicked
+                                    	   //If clicked set buttonClicked status to true
+                                    	   $("#okayBtn").click(function()
+                                    	   {
+                                    		   scope.$eval(clickAction);
+                                               scope.$apply();
+                                               return false;
+                                    	   });
+                                       });
+                                     }
+                                   };
+                                 }
+                               ]);
+ 
+angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function () {
+	
+	return {		 
+		lstCountries : [
+	      {"id": "Canada", "name": "Canada"},                
+	      {"id": "United States", "name": "United States"},
+	      {"id": "Other", "name": "Other"}
+	    ], 
+		lstCountriesF : [
+			{"id": "Canada", "name": "Canada"},                
+			{"id": "États-Unis", "name": "États-Unis"},
+			{"id": "Autre", "name": "Autre"}
+		], 
+		lstProvinces : [
+	      {"id": "Alberta", "name": "Alberta"},                
+	      {"id": "British Columbia", "name": "British Columbia"},
+	      {"id": "Manitoba", "name": "Manitoba"},
+	      {"id": "New Brunswick", "name": "New Brunswick"},
+	      {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador"},
+	      {"id": "Northwest Territories", "name": "Northwest Territories"},
+	      {"id": "Nova Scotia", "name": "Nova Scotia"},
+	      {"id": "Nunavut", "name": "Nunavut"},
+	      {"id": "Ontario", "name": "Ontario"},
+	      {"id": "Prince Edward Island", "name": "Prince Edward Island"},
+	      {"id": "Quebec", "name": "Quebec"},
+	      {"id": "Saskatchewan", "name": "Saskatchewan"},           
+	      {"id": "Yukon", "name": "Yukon"}
+	    ], 
+      	lstProvincesF : [
+	     {"id": "Alberta", "name": "Alberta"},                
+	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique"},
+	     {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard"},
+	     {"id": "Manitoba", "name": "Manitoba"},
+	     {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick"},
+	     {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse"},
+	     {"id": "Nunavut", "name": "Nunavut"},          
+	     {"id": "Ontario", "name": "Ontario"},
+	     {"id": "Québec", "name": "Québec"},
+	     {"id": "Saskatchewan", "name": "Saskatchewan"},
+	     {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador"},
+	     {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest"},                   
+	     {"id": "Yukon", "name": "Yukon"}
+	    ], 
+	    lstStates: [
+	      {"id": "Alabama", "name": "Alabama"},                
+	      {"id": "Alaska", "name": "Alaska"},
+	      {"id": "Arizona", "name": "Arizona"},
+	      {"id": "Arkansas", "name": "Arkansas"},
+	      {"id": "California", "name": "California"},
+	      {"id": "Colorado", "name": "Colorado"},
+	      {"id": "Connecticut", "name": "Connecticut"},
+	      {"id": "Delaware", "name": "Delaware"},
+	      {"id": "Florida", "name": "Florida"},
+	      {"id": "Georgia", "name": "Georgia"},
+	      {"id": "Hawaii", "name": "Hawaii"},
+	      {"id": "Idaho", "name": "Idaho"},
+	      {"id": "Illinois", "name": "Illinois"},           
+	      {"id": "Indiana", "name": "Indiana"},
+	      {"id": "Iowa", "name": "Iowa"},
+	      {"id": "Kansas", "name": "Kansas"},
+	      {"id": "Kentucky", "name": "Kentucky"},
+	      {"id": "Louisiana", "name": "Louisiana"},
+	      {"id": "Maine", "name": "Maine"},
+	      {"id": "Maryland", "name": "Maryland"},
+	      {"id": "Massachusetts", "name": "Massachusetts"},
+	      {"id": "Michigan", "name": "Michigan"},
+	      {"id": "Minnesota", "name": "Minnesota"},
+	      {"id": "Mississippi", "name": "Mississippi"},
+	      {"id": "Missouri", "name": "Missouri"},
+	      {"id": "Montana", "name": "Montana"},
+	      {"id": "Nebraska", "name": "Nebraska"},
+	      {"id": "Nevada", "name": "Nevada"},
+	      {"id": "New Hampshire", "name": "New Hampshire"},
+	      {"id": "New Jersey", "name": "New Jersey"},           
+	      {"id": "New Mexico", "name": "New Mexico"},
+	      {"id": "New York", "name": "New York"},
+	      {"id": "North Carolina", "name": "North Carolina"},
+	      {"id": "North Dakota", "name": "North Dakota"},
+	      {"id": "Ohio", "name": "Ohio"},
+	      {"id": "Oklahoma", "name": "Oklahoma"},
+	      {"id": "Oregon", "name": "Oregon"},
+	      {"id": "Pennsylvania", "name": "Pennsylvania"},
+	      {"id": "Rhode Island", "name": "Rhode Island"},
+	      {"id": "South Carolina", "name": "South Carolina"},
+	      {"id": "South Dakota", "name": "South Dakota"},
+	      {"id": "Tennessee", "name": "Tennessee"},
+	      {"id": "Texas", "name": "Texas"},
+	      {"id": "Utah", "name": "Utah"},
+	      {"id": "Vermont", "name": "Vermont"},
+	      {"id": "Virginia", "name": "Virginia"},
+	      {"id": "Washington", "name": "Washington"},
+	      {"id": "West Virginia", "name": "West Virginia"},
+	      {"id": "Wisconsin", "name": "Wisconsin"},
+	      {"id": "Wyoming", "name": "Wyoming"}
+      ], 
+      lstStatesF : [
+       {"id": "Alabama", "name": "Alabama"},                
+       {"id": "Alaska", "name": "Alaska"},
+       {"id": "Arizona", "name": "Arizona"},
+       {"id": "Arkansas", "name": "Arkansas"},
+       {"id": "Californie", "name": "Californie"},
+       {"id": "Caroline du Nord", "name": "Caroline du Nord"},
+       {"id": "Caroline du Sud", "name": "Caroline du Sud"},
+       {"id": "Colorado", "name": "Colorado"},
+       {"id": "Connecticut", "name": "Connecticut"},
+       {"id": "Dakota du Nord", "name": "Dakota du Nord"},
+       {"id": "Dakota du Sud", "name": "Dakota du Sud"},
+       {"id": "Delaware", "name": "Delaware"},
+       {"id": "Floride", "name": "Floride"},           
+       {"id": "Géorgie", "name": "Géorgie"},
+       {"id": "Hawaï", "name": "Hawaï"},
+       {"id": "Idaho", "name": "Idaho"},
+       {"id": "Illinois", "name": "Illinois"},
+       {"id": "Indiana", "name": "Indiana"},
+       {"id": "Iowa", "name": "Iowa"},
+       {"id": "Kansas", "name": "Kansas"},
+       {"id": "Kentucky", "name": "Kentucky"},
+       {"id": "Louisiane", "name": "Louisiane"},
+       {"id": "Maine", "name": "Maine"},
+       {"id": "Maryland", "name": "Maryland"},
+       {"id": "Massachusetts", "name": "Massachusetts"},
+       {"id": "Michigan", "name": "Michigan"},
+       {"id": "Minnesota", "name": "Minnesota"},
+       {"id": "Mississippi", "name": "Mississippi"}, 
+       {"id": "Missouri", "name": "Missouri"},
+       {"id": "Montana", "name": "Montana"},
+       {"id": "Nebraska", "name": "Nebraska"},
+       {"id": "Nevada", "name": "Nevada"},           
+       {"id": "New Hampshire", "name": "New Hampshire"},
+       {"id": "New Jersey", "name": "New Jersey"},
+       {"id": "New York", "name": "New York"},
+       {"id": "Nouveau-Mexique", "name": "Nouveau-Mexique"},
+       {"id": "Ohio", "name": "Ohio"},
+       {"id": "Oklahoma", "name": "Oklahoma"},
+       {"id": "Oregon", "name": "Oregon"},
+       {"id": "Pennsylvanie", "name": "Pennsylvanie"},
+       {"id": "Rhode Island", "name": "Rhode Island"},
+       {"id": "Tennessee", "name": "Tennessee"},
+       {"id": "Texas", "name": "Texas"},
+       {"id": "Utah", "name": "Utah"},
+       {"id": "Vermont", "name": "Vermont"},
+       {"id": "Virginie", "name": "Virginie"},
+       {"id": "Virginie-Occidentale", "name": "Virginie-Occidentale"},
+       {"id": "Washington", "name": "Washington"},
+       {"id": "Wisconsin", "name": "Wisconsin"},
+       {"id": "Wyoming", "name": "Wyoming"}
+       ], 
+	 	lstSubmitOptions : [
+	    {"id": "1", "name": "Burn to CD/DVD and submit by post."},                
+	    {"id": "2", "name": "Print and submit by post."},   
+	    {"id": "0", "name": "Submit online."}
+	   ], 
+	   lstSubmitOptionsF : [
+	   {"id": "1", "name": "Gravez-le sur un CD/DVD et envoyez-le par courrier."},                
+	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
+	   {"id": "0", "name": "Soumettez-le en ligne."}
+	   ], 
+	   lstAgeRange: [
+	   {"id": "1", "name": "2 years old and less"},                
+	   {"id": "2", "name": "More than 2 years old"}
+	    ], 
+	   lstAgeRangeF:[
+	   {"id": "1", "name": "2 ans et moins"},                
+	   {"id": "2", "name": "Plus de 2 ans"}
+	   ]
+	};
+});
+
+angular.module('commonCtrl').factory('commonCtrlMethods', function () {
+		return {
+			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
+					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,documents,commonCtrlMethods,scope) {	
+				if (files && files.length) 
+				{ 		      	    
+					//store list of rejcted files
+					filesRejected.splice(1);
+					//store list of error messages for rejected files
+					fileCheckingError.splice(1);
+					//store success message
+					fileSuccessMessage={'successMessage':''};
+				    $(files).each(function () {	     			
+							var reader = new FileReader();
+							var filename=this.name;
+							var size = this.size;
+							var type=this.type;
+							var isMatch=false;		
+							var errorMessage="";
+						var	isFileRejected=false;
+							fileCheckingError.splice(1);
+							//Check for duplicate files
+							isMatch =commonCtrlMethods.checkDuplicateFiles(filename,documents);
+							errorMessage=duplicationMsg;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							};
+							//Check for mimetype 
+							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
+							errorMessage=mimeTypeNotAcceptMsg;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
+							//Check for single file size and total file size of alll uploaded files
+							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize);
+							if(isSizeMaxExceed==1)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
+							else if(isSizeMaxExceed==2)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							}
+						
+						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+						//Process file and store as dataURL into documents array
+						if(!isFileRejected)
+						{	
+							//Use fileReader to load the file and store into documents array
+							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope);
+							//Use fileReader to read as a dataURL
+							reader.readAsDataURL(this); 
+						}
+					});
+					
+				} 
+			},
+			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope)
+			{    	
+			var isFileRejected=false;
+			    	//Use fileReader to load the file and store into documents array
+			        reader.onload = function(e)
+			        {
+			        	//Check for duplicate files based on data url.  This will compare file content
+			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
+			        	var errorMessage =duplicationMsg; 
+			        	if(isMatch)
+						{
+							fileCheckingError.push({'errorMessage':errorMessage});
+							filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+						}  
+
+						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+						if(!isFileRejected)
+				      	{	
+			        		totalFileSize.size=totalFileSize.size+ size;
+			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
+							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size })});
+				      	}
+			        	else
+			        	{	
+			        		//Stores a list of rejected files
+			        		scope.$apply(function () {filesRejected;});			        		
+						}
+				    }    	
+			},
+			//Store list of rejected filenames
+			storeRejectedFilenames: function (filesRejected,filename,size)
+			{
+				var isFileRejectedBool=false;
+			//angular array for rejected files
+						angular.forEach(filesRejected, function(value, key) 
+						{						   	
+							if(value.filename==filename+ ' (' +size/1000+ 'KB)')
+							{
+								return isFileRejectedBool=true;
+							}
+						 });	
+						return isFileRejectedBool;
+						//end 
+			},
+			//Delete document from document array
+			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			{    	 
+			    	fileCheckingError.splice(1);
+			    	filesRejected.splice(1); 
+			    	fileSuccessMessage={'successMessage':''};
+			        var totalFileSizeTemp =totalFileSize.size;
+			        var totalFileSizeNew= totalFileSizeTemp - selectedFileSize;
+			        totalFileSize.size =totalFileSizeNew;
+			      	if(totalFileSize.size>70000000)
+				    {
+				      	fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
+				      	 totalFileSize.size =totalFileSizeTemp;
+				    }
+			        documents.splice(index, 1);
+			},
+			//delete all documents from the docuemnt array
+			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
+			{  
+				angular.forEach(documents, function(value, key) 
+				{						   	
+					documents.splice(key);						    
+				 });
+			    	totalFileSize.size= 0;
+			    	fileCheckingError.splice(1);
+			    	filesRejected.splice(1); 
+			    	fileSuccessMessage={'successMessage':''};
+			},
+			//Check for duplicate files based on data url which compares file content
+			checkDuplicateFilesDataURL:function(e,documents)
+			{
+				var isMatch=false;
+				angular.forEach(documents, function(value, key) 
+				{
+				    if(value.fileDataUrl==e.target.result)
+				    {	
+				       	return isMatch=true;
+				    }
+			    });
+				return isMatch;
+			},
+			//check for duplicate files based on filename
+			checkDuplicateFiles: function(filename,documents)
+			{
+			    var isMatch=false;
+				angular.forEach(documents, function(value, key) {
+				    if(value.fileName==filename)
+				    {		      	   		
+				    	return isMatch=true;
+					}
+			    });
+				return isMatch;
+			},
+			//Check for mimetype based on existing list of not accepted mime types
+			checkMimeType:function(filename,fileExtensionList)
+			{	
+				var isMatch=false;
+				angular.forEach(fileExtensionList, function(value, key) 
+				{
+			  		if(filename!='')
+			  		{
+				  		var extArr = value.ext.split(",");
+				  		var index = filename.indexOf('.');
+				  		var filenameExt = filename.slice(index+1);
+				  		$(extArr).each(function()
+				  		{
+				  			if(filenameExt.toUpperCase()==(this))
+				  			{	  			
+							return isMatch=true;
+				  			}
+				  		});
+			  		}
+				});		  
+				return isMatch;
+			},
+			//Check for single file and total size of all uploade files.
+			checkTotalSize:function(size,filename,totalFileSize)
+			{
+				//To specify that the file size of single file is greater than 6 mb set numResult to 1
+				//To specify that the file size of the total files uploaded is greater than 100mb set numResult to 2
+				var isSizeExceeded =false; 				
+				if(size>6000000)
+				{
+					return 1;
+				}
+				else if(totalFileSize.size+ size>100000000)
+				{
+					return 2;
+				}
+			},
+			// Help function that searches the object by the path, and return the property of the last level.
+			// Note: obj is a Javascript object, path is a string in the form of "a.b.c" (length is unknown).
+			getLowestLevelObjectProperty: function(obj, path) {
+				var arr  = path.split('.');
+				
+				if (typeof arr == "undefined" || arr == null)
+					return '';
+		    	
+		    	var runner = obj;
+		        for (var i = 0, max = arr.length-1; i < max; ++i ) {
+		           // Make sure the key exists.
+		           runner[arr[i]] = runner[arr[i]] || {};
+		           // Move one level deeper.
+		           runner = runner[arr[i]];
+		        }
+
+		        // Return the property in the last level.
+		        return runner[arr[arr.length-1]];
+			},
+			// Help function that searches the object by the path, and set the property of the last level by the passed value.
+			// Note: obj is a Javascript object, path is a string in the form of "a.b.c" (length is unknown).
+			setLowestLevelObjectProperty: function(obj, path, value) {
+				var arr  = path.split('.');
+				
+				if (typeof arr == "undefined" || arr == null)
+					return;
+		    	
+		    	var runner = obj;
+		        for (var i = 0, max = arr.length-1; i < max; ++i ) {
+		           // Make sure the key exists.
+		           runner[arr[i]] = runner[arr[i]] || {};
+		           // Move one level deeper.
+		           runner = runner[arr[i]];
+		        }
+
+		        // Set the value in the last level.
+		        runner[arr[arr.length-1]] = value;
+			},
+			// Handles populating the scope variable by the passing value.
+		    // Note: value is a primitive value, fieldToPath is the path string used to search the scope, and 
+			// in the form of "a.b.c"  (length is unknown).
+		    populateObjectPropertyByValue:function(value, fieldToPath, scope) {
+		    	this.setLowestLevelObjectProperty(scope, fieldToPath, value);
+		    },
+		    // Handles populating one scope variable by another scope variable.
+		    // Note: fieldFromPath, fieldToPath are path strings used to search the scope, and 
+		    // in the form of "a.b.c" (length is unknown).
+		    populateObjectProperty: function(fieldFromPath, fieldToPath, scope) {
+		    	var value = this.getLowestLevelObjectProperty(scope, fieldFromPath);
+		        this.setLowestLevelObjectProperty(scope, fieldToPath, value);
+			},
+			// A specialized version of populateObjectProperty just to
+			// handle populating the hidden country field by the other country field.
+			// This method needs to consider the value of the lstCountry field.
+		    // Note: all passed parameters are strings in the form of "a.b.c"  (length is unknown).
+		    populateCounty: function(lstCountryPath, otherCountryPath, hiddenCountryPath, scope) {
+		    	var lstCountryValue = this.getLowestLevelObjectProperty(scope, lstCountryPath);
+		    	var otherCountryValue = this.getLowestLevelObjectProperty(scope, otherCountryPath);
+		    	
+		    	if (lstCountryValue == 'Other' ||  lstCountryValue == 'Autre') {
+		    		this.setLowestLevelObjectProperty(scope, hiddenCountryPath, otherCountryValue);
+    			}
+			},
+			// Reset related fields when the lstCountry field changes.
+		    // Note: all passed parameters are strings in the form of "a.b.c"  (length is unknown).
+		    resetCountryRelatedFields: function(otherCountryPath, lstProvincePath, lstStatePath, regionPath, hiddenProvinceRegionPath, scope) {				
+		    	this.setLowestLevelObjectProperty(scope, otherCountryPath, '');
+		    	this.setLowestLevelObjectProperty(scope, lstProvincePath, '');
+		    	this.setLowestLevelObjectProperty(scope, lstStatePath, '');
+		    	this.setLowestLevelObjectProperty(scope, regionPath, '');
+		    	this.setLowestLevelObjectProperty(scope, hiddenProvinceRegionPath, '');
+			},
+			resetCountryRelatedFieldsNgRepeatSection: function (sectionLst,scope,index,parentIndex, fieldsToEmpty) 
+			{
+				var sectionsArr = sectionLst.split("."); 
+				var fieldsToEmptyArr = fieldsToEmpty.split(".");
+				var section= scope[sectionsArr[0]];
+				var counter=0;
+				sectionsArr[0]="";
+				section =this.retrieveLastSectionInSectionList(sectionsArr,section, index, parentIndex);				
+				$(section).each(function()
+				 {
+					var outerThis = this;					 
+						$(fieldsToEmptyArr).each(function()
+						{
+							outerThis[this]="";
+						});
+				 });
+			},		
+			populateObjectPropertyNgRepeatSection:function(sectionLst,scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd)
+			{
+				var sectionsArr = sectionLst.split(".");
+				var fieldsToPopulateArr = fieldsToPopulate.split(".");
+				var counter=0;	
+				var section= scope[sectionsArr[0]];
+				sectionsArr[0]="";		
+				section =this.retrieveLastSectionInSectionList(sectionsArr,section, index, parentIndex);
+				//Removes the fields from the found single section object
+				$(section).each(function()
+				 {
+					var outerThis = this;
+						$(fieldsToPopulateArr).each(function()
+						{
+							outerThis[this]=fieldValueToAdd;
+						});
+				 });
+			},	
+			//Data Export Functions
+			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
+	
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = angular.copy(scope[sections[i]]);
+					}
+				}
+				//working remove excluded tags
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var fields = exclusions[i].fields;
+						var sectionLst = exclusions[i].section;
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section= formData[sectionsArr[0]];
+					 	//Retrieve reference to last secton in section string
+					 	sectionsArr[0]="";
+						//sectionsArr.slice(0,1);
+						
+					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
+					}
+				}
+				var x2js = new X2JS();
+				var formDataCopy = angular.copy(formData);
+				reverseArrays(formDataCopy);
+				var xmlDoc = x2js.json2xml_str(formDataCopy);
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+
+				var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
+				var boundary = '--13758877493679251113282846'
+
+				var formData = boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="formid"\r\n';
+				formData += '\r\n';
+				formData += 'CPS-SPC-003-008\r\n';
+
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += xmlDoc + '\r\n';
+				var documents = scope.documents.document;
+				for(var i = 0; i < documents.length; i++) {
+					var document = documents[i];
+					formData += boundary + '\r\n';
+					formData += 'Content-Disposition: attachment; filename="' + document.fileName + '"\r\n';
+					formData += 'Content-Type: application/octet-stream\r\n';
+					formData += 'Content-Transfer-Encoding: BASE64\r\n';
+					formData += '\r\n';
+					formData += document.fileDataUrl.substring(37)  + '\r\n';
+				}
+				formData += '\r\n';
+				alert(formData);
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+					var caseNo = data.caseNumber;
+					var submissionNo = data.submissionNumber;
+					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					scope.form = form;
+					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+				}).error(function (data, status, headers, config, scope) {
+					alert("Form submission failed! " + status);
+				});
+			},
+			
+			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = scope[sections[i]];
+					}
+				}
+
+				var x2js = new X2JS();
+				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
+			},
+			//Retrieves the selected section object
+			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
+			{
+				var indexArray =[];
+				if(parentIndex!=undefined && index!=undefined)
+				{	
+				indexArray.push(index);	
+				indexArray.push(parentIndex);							
+				}
+				else if(parentIndex==undefined && index!=undefined)
+				{
+					indexArray.push(index);					
+				}
+				var indexStr;
+				var i=0;
+				$(sectionsArr).each(function()
+				{	
+					if(this!=undefined && this!="")
+					{
+					 	subSection = section[this];
+						section = subSection;
+						if($.isArray(section))
+						{	
+							var counter=0;
+							indexStr = indexArray.pop();							
+							//retrieve the index to find specific array object							
+							$(section).each(function()
+							{
+								if(counter==indexStr)
+								{								
+									 section=this;
+								}
+								counter++;
+							});
+						}							
+					}		
+				});
+				return section;
+			},
+			retrieveLastSectionInSectionListExport:function(sectionsArr,section, fields)
+			{
+				//only used to access other methods
+				var accessMethodThis = this; 				
+				var arrayLength = sectionsArr.length;
+				var counter=1;	
+				var isArray=false;
+				var tempVar;
+				var tempArray1;
+				var subSection;
+				$(sectionsArr).each(function()
+				{					
+					if(this!=undefined && this!="")
+					{
+						var outerThis = this;
+						if(!isArray)
+						{
+							subSection = section[this];
+							section=subSection;
+						}
+						else
+						{		
+							 tempArray1=[];
+							$(section).each(function()
+							{							
+								if(counter==arrayLength)
+								{
+									accessMethodThis.removeFieldsFromSection(this[outerThis],fields);
+								}
+								else
+								{ 
+									tempVar = this[outerThis];
+									tempArray1.push(tempVar);
+								}								
+							});
+							section=tempArray1;
+						}
+						if($.isArray(section) && counter!=arrayLength)
+						{	tempArray1=[];
+							$(section).each(function()
+							{	
+								tempVar=this;								
+								tempArray1.push(tempVar);
+							});	
+							section=tempArray1;
+							isArray=true;
+						}			
+					}	
+					if(counter==arrayLength || arrayLength==1)
+					{
+						accessMethodThis.removeFieldsFromSection(section,fields);
+					}
+					counter++
+				});
+				//return section;
+			},
+			removeFieldsFromSection: function(section,fields)
+			{
+				$(section).each(function()						
+				{
+					var outerThis = this; 					
+					//Remove fields from the scope object
+					$(fields).each(function()
+					{
+						delete outerThis[this.name];
+					});
+				});	
+			},
+			updateCheckBoxValue: function(scope, checkBoxArrays)
+			{				
+					if (!!checkBoxArrays) 
+					{			
+						var arrayLength = checkBoxArrays.length;
+						for (var i = 0; i < arrayLength; i++) {
+							var fields = checkBoxArrays[i].fields;
+							var sectionLst = checkBoxArrays[i].section;
+							var scopeArrayE = checkBoxArrays[i].scopeArrayE;
+							var scopeArrayF = checkBoxArrays[i].scopeArrayF;
+							
+						 	var sectionsArr = sectionLst.split('.');
+						 	var section= scope[sectionsArr[0]];
+						 	var subSection;
+						 	sectionsArr[0]="";
+							//Retrieve scope section based on section string e.g (report.reportPurpose)
+						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
+							//Retrieve list of fields to updated (set is isSelected to true)				
+							//Retrieve reference to checkbox and set isSelected to true
+								var scopeArray = scope[scopeArrayE];
+								$(fields).each(function()
+								{
+									var idList = section[this.name];	
+										$(scopeArray).each(function()
+										{	 
+											var outerThis = this;	
+											//Loop through array of retreived list of selected ids
+											$(idList).each(function()
+											{
+												if(outerThis.id==this)
+												{
+													outerThis.isSelected=true;
+												}
+											});
+										});
+								});
+						}
+					}				
+			},
+			
+			formDataImport: function(scope,checkBoxArrays) {
+				
+				var fileControl = document.getElementById("loadfile");
+				var file = fileControl.files[0];
+				var thisTemp = this;			
+
+				if(!!file) {
+					var reader = new FileReader();
+					reader.onload = function() {
+						scope.$apply(function () {
+							var content = reader.result;
+							var x2js = new X2JS();
+							var jsonDoc = x2js.xml_str2json(content);
+							reverseArrays(jsonDoc);
+							for (var name in jsonDoc.package) {
+								//alert(name + ':' + JSON.stringify(jsonDoc.package[name]));
+								scope[name] = jsonDoc.package[name];
+							}
+						})
+						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+						scope.$apply();
+						alert("Form data loaded from file");
+					}
+					reader.onerror = function() {
+						alert("Unable to read data file");
+					}
+					reader.readAsText(file);
+				} else {
+					alert("No data file selected!");
+				}
+			},
+			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
+				var formData = {};
+				var arrayLength;
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {
+						formData[sections[i]] = angular.copy(scope[sections[i]]);
+					}
+				}
+				//working remove excluded tags
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var fields = exclusions[i].fields;
+						var sectionLst = exclusions[i].section;
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section= formData[sectionsArr[0]];
+					 	var subSection;
+					 	var counter=0;
+						//Retrieve reference to last secton in section string
+					 	sectionsArr[0]="";					 	
+					 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null, null);
+					 	//Retrieve list of fields to remove
+					 	this.removeFieldsFromSection(section,fields);
+					}
+				}
+			
+
+				var x2js = new X2JS();
+				var formDataCopy = angular.copy(formData);
+				reverseArrays(formDataCopy);
+				var xmlDoc = x2js.json2xml_str(formDataCopy);
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+				return xmlDoc;
+			
+			}
+		}
+});
+
+angular.module('commonCtrl').factory('commonCtrlMessages', function () {
+	return{
+		duplicationMsg_en : '******Duplicate file found.  File(s) have not been uploaded*****',
+		mimeTypeNotAcceptMsg_en : '******Mimetype is not accepted.  *****',
+		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****',
+		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
+		fileUploadSuccessMsg_en:'************File upload successful***********',
+		
+		duplicationMsg_fr : '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)',
+		mimeTypeNotAcceptMsg_fr : '******Type de fichier non accepté.  *****(fr)',
+		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)',
+		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
+		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
+	};
+});
+	
+angular.module('commonCtrl').factory('commonCtrlLabels', function () {
+	return{	
+		numFileUploadMsg_en :'Number of uploaded files: ',
+		totalFileSizeUploadMsg_en:'Total file size of uploaded files: ',
+		maximumFileSizeMsg_en:'(Maximum file size: 70MB)',
+		rejectedFilesMsg_en:'Rejected Files: ',
+		fileNameMsg_en:'Filename',
+		documentType_en:'Document Type:',
+		title_en:'Title:',
+		docTypeReminderMsg_en:'Reminder',
+
+		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :',
+		totalFileSizeUploadMsg_fr:'Taille des fichiers téléchargés :',
+		maximumFileSizeMsg_fr:'(Taille maximale permise 70 Mo)',
+		rejectedFilesMsg_fr:'Fichiers rejetés : ',
+		fileNameMsg_fr:'Nom de fichier',
+		documentType_fr:'Type de document : ',
+		title_fr:'Titre:(fr)',
+		docTypeReminderMsg_fr:'Reminder'
+	};
+});
+
+angular.module('commonCtrl').factory('commonCtrlArrays', function () {
+	return{	
+   
+		fileExtensionList:[
+    {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
+    {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
+    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
+    {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
+    {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
+    {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
+    {'ext': 'TLZMA,UC2,UHA,UU,VOL,VSI,WBA,WIM,WOT,XEF,XEZ,XMCDZ,XPI,Z,ZO1,ZIP,ZIPX,ZOO,ZPI,ZZ,_B,BAT,EXE,SH}'
+    	 }]
+
+	};
+});
+
+function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===undefined){v.escapeMode=true;}v.attributePrefix=v.attributePrefix||"_";v.arrayAccessForm=v.arrayAccessForm||"none";v.emptyNodeForm=v.emptyNodeForm||"text";if(v.enableToStringFunc===undefined){v.enableToStringFunc=true;}v.arrayAccessFormPaths=v.arrayAccessFormPaths||[];if(v.skipEmptyTextNodesForObj===undefined){v.skipEmptyTextNodesForObj=true;}if(v.stripWhitespaces===undefined){v.stripWhitespaces=true;}v.datetimeAccessFormPaths=v.datetimeAccessFormPaths||[];}var g={ELEMENT_NODE:1,TEXT_NODE:3,CDATA_SECTION_NODE:4,COMMENT_NODE:8,DOCUMENT_NODE:9};function r(){function x(z){var y=String(z);if(y.length===1){y="0"+y;}return y;}if(typeof String.prototype.trim!=="function"){String.prototype.trim=function(){return this.replace(/^\s+|^\n+|(\s|\n)+$/g,"");};}if(typeof Date.prototype.toISOString!=="function"){Date.prototype.toISOString=function(){return this.getUTCFullYear()+"-"+x(this.getUTCMonth()+1)+"-"+x(this.getUTCDate())+"T"+x(this.getUTCHours())+":"+x(this.getUTCMinutes())+":"+x(this.getUTCSeconds())+"."+String((this.getUTCMilliseconds()/1000).toFixed(3)).slice(2,5)+"Z";};}}function t(x){var y=x.localName;if(y==null){y=x.baseName;}if(y==null||y==""){y=x.nodeName;}return y;}function o(x){return x.prefix;}function p(x){if(typeof(x)=="string"){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#x27;").replace(/\//g,"&#x2F;");}else{return x;}}function j(x){return x.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&#x2F;/g,"/");}function l(B,y,A){switch(v.arrayAccessForm){case"property":if(!(B[y] instanceof Array)){B[y+"_asArray"]=[B[y]];}else{B[y+"_asArray"]=B[y];}break;}if(!(B[y] instanceof Array)&&v.arrayAccessFormPaths.length>0){var x=0;for(;x<v.arrayAccessFormPaths.length;x++){var z=v.arrayAccessFormPaths[x];if(typeof z==="string"){if(z==A){break;}}else{if(z instanceof RegExp){if(z.test(A)){break;}}else{if(typeof z==="function"){if(z(B,y,A)){break;}}}}}if(x!=v.arrayAccessFormPaths.length){B[y]=[B[y]];}}}function a(C){var A=C.split(/[-T:+Z]/g);var B=new Date(A[0],A[1]-1,A[2]);var z=A[5].split(".");B.setHours(A[3],A[4],z[0]);if(z.length>1){B.setMilliseconds(z[1]);}if(A[6]&&A[7]){var y=A[6]*60+Number(A[7]);var x=/\d\d-\d\d:\d\d$/.test(C)?"-":"+";y=0+(x=="-"?-1*y:y);B.setMinutes(B.getMinutes()-y-B.getTimezoneOffset());}else{if(C.indexOf("Z",C.length-1)!==-1){B=new Date(Date.UTC(B.getFullYear(),B.getMonth(),B.getDate(),B.getHours(),B.getMinutes(),B.getSeconds(),B.getMilliseconds()));}}return B;}function n(A,y,z){if(v.datetimeAccessFormPaths.length>0){var B=z.split(".#")[0];var x=0;for(;x<v.datetimeAccessFormPaths.length;x++){var C=v.datetimeAccessFormPaths[x];if(typeof C==="string"){if(C==B){break;}}else{if(C instanceof RegExp){if(C.test(B)){break;}}else{if(typeof C==="function"){if(C(obj,y,B)){break;}}}}}if(x!=v.datetimeAccessFormPaths.length){return a(A);}else{return A;}}else{return A;}}function w(z,E){if(z.nodeType==g.DOCUMENT_NODE){var F=new Object;var x=z.childNodes;for(var G=0;G<x.length;G++){var y=x.item(G);if(y.nodeType==g.ELEMENT_NODE){var D=t(y);F[D]=w(y,D);}}return F;}else{if(z.nodeType==g.ELEMENT_NODE){var F=new Object;F.__cnt=0;var x=z.childNodes;for(var G=0;G<x.length;G++){var y=x.item(G);var D=t(y);if(y.nodeType!=g.COMMENT_NODE){F.__cnt++;if(F[D]==null){F[D]=w(y,E+"."+D);l(F,D,E+"."+D);}else{if(F[D]!=null){if(!(F[D] instanceof Array)){F[D]=[F[D]];l(F,D,E+"."+D);}}(F[D])[F[D].length]=w(y,E+"."+D);}}}for(var A=0;A<z.attributes.length;A++){var B=z.attributes.item(A);F.__cnt++;F[v.attributePrefix+B.name]=B.value;}var C=o(z);if(C!=null&&C!=""){F.__cnt++;F.__prefix=C;}if(F["#text"]!=null){F.__text=F["#text"];if(F.__text instanceof Array){F.__text=F.__text.join("\n");}if(v.escapeMode){F.__text=j(F.__text);}if(v.stripWhitespaces){F.__text=F.__text.trim();}delete F["#text"];if(v.arrayAccessForm=="property"){delete F["#text_asArray"];}F.__text=n(F.__text,D,E+"."+D);}if(F["#cdata-section"]!=null){F.__cdata=F["#cdata-section"];delete F["#cdata-section"];if(v.arrayAccessForm=="property"){delete F["#cdata-section_asArray"];}}if(F.__cnt==1&&F.__text!=null){F=F.__text;}else{if(F.__cnt==0&&v.emptyNodeForm=="text"){F="";}else{if(F.__cnt>1&&F.__text!=null&&v.skipEmptyTextNodesForObj){if((v.stripWhitespaces&&F.__text=="")||(F.__text.trim()=="")){delete F.__text;}}}}delete F.__cnt;if(v.enableToStringFunc&&(F.__text!=null||F.__cdata!=null)){F.toString=function(){return(this.__text!=null?this.__text:"")+(this.__cdata!=null?this.__cdata:"");};}return F;}else{if(z.nodeType==g.TEXT_NODE||z.nodeType==g.CDATA_SECTION_NODE){return z.nodeValue;}}}}function m(E,B,D,y){var A="<"+((E!=null&&E.__prefix!=null)?(E.__prefix+":"):"")+B;if(D!=null){for(var C=0;C<D.length;C++){var z=D[C];var x=E[z];if(v.escapeMode){x=p(x);}A+=" "+z.substr(v.attributePrefix.length)+"='"+x+"'";}}if(!y){A+=">";}else{A+="/>";}return A;}function i(y,x){return"</"+(y.__prefix!=null?(y.__prefix+":"):"")+x+">";}function s(y,x){return y.indexOf(x,y.length-x.length)!==-1;}function u(y,x){if((v.arrayAccessForm=="property"&&s(x.toString(),("_asArray")))||x.toString().indexOf(v.attributePrefix)==0||x.toString().indexOf("__")==0||(y[x] instanceof Function)){return true;}else{return false;}}function k(z){var y=0;if(z instanceof Object){for(var x in z){if(u(z,x)){continue;}y++;}}return y;}function b(z){var y=[];if(z instanceof Object){for(var x in z){if(x.toString().indexOf("__")==-1&&x.toString().indexOf(v.attributePrefix)==0){y.push(x);}}}return y;}function f(y){var x="";if(y.__cdata!=null){x+="<![CDATA["+y.__cdata+"]]>";}if(y.__text!=null){if(v.escapeMode){x+=p(y.__text);}else{x+=y.__text;}}return x;}function c(y){var x="";if(y instanceof Object){x+=f(y);}else{if(y!=null){if(v.escapeMode){x+=p(y);}else{x+=y;}}}return x;}function e(z,B,A){var x="";if(z.length==0){x+=m(z,B,A,true);}else{for(var y=0;y<z.length;y++){x+=m(z[y],B,b(z[y]),false);x+=d(z[y]);x+=i(z[y],B);}}return x;}function d(D){var x="";var B=k(D);if(B>0){for(var A in D){if(u(D,A)){continue;}var z=D[A];var C=b(z);if(z==null||z==undefined){x+=m(z,A,C,true);}else{if(z instanceof Object){if(z instanceof Array){x+=e(z,A,C);}else{if(z instanceof Date){x+=m(z,A,C,false);x+=z.toISOString();x+=i(z,A);}else{var y=k(z);if(y>0||z.__text!=null||z.__cdata!=null){x+=m(z,A,C,false);x+=d(z);x+=i(z,A);}else{x+=m(z,A,C,true);}}}}else{x+=m(z,A,C,false);x+=c(z);x+=i(z,A);}}}}x+=c(D);return x;}this.parseXmlString=function(z){var B=window.ActiveXObject||"ActiveXObject" in window;if(z===undefined){return null;}var A;if(window.DOMParser){var C=new window.DOMParser();var x=null;if(!B){try{x=C.parseFromString("INVALID","text/xml").childNodes[0].namespaceURI;}catch(y){x=null;}}try{A=C.parseFromString(z,"text/xml");if(x!=null&&A.getElementsByTagNameNS(x,"parsererror").length>0){A=null;}}catch(y){A=null;}}else{if(z.indexOf("<?")==0){z=z.substr(z.indexOf("?>")+2);}A=new ActiveXObject("Microsoft.XMLDOM");A.async="false";A.loadXML(z);}return A;};this.asArray=function(x){if(x instanceof Array){return x;}else{return[x];}};this.toXmlDateTime=function(x){if(x instanceof Date){return x.toISOString();}else{if(typeof(x)==="number"){return new Date(x).toISOString();}else{return null;}}};this.asDateTime=function(x){if(typeof(x)=="string"){return a(x);}else{return x;}};this.xml2json=function(x){return w(x);};this.xml_str2json=function(x){var y=this.parseXmlString(x);if(y!=null){return this.xml2json(y);}else{return null;}};this.json2xml_str=function(x){return d(x);};this.json2xml=function(y){var x=this.json2xml_str(y);return this.parseXmlString(x);};this.getVersion=function(){return q;};}
+
+function reverseArrays(target) {
+	if(target && target.children) {
+		if(target.children) {
+			for(var i=0 ; i < parent.children.length; i ++) {
+				var child = parent.children[i];
+				reverseArrays(child);
+				if(child instanceof Array) {
+					child.reverse();
+				}
+
+			}
+		}
+	}
+}
+
+// JQuery validation function.
+// Validate that at least field in a group is required.
+function validateGroup(groupClassName, errorMessage) {
+
+	$("." + groupClassName).each(function () {	
+        $(this).rules('add', {
+            require_from_group: [1, "." + groupClassName],
+            messages: {
+                require_from_group: errorMessage
+            }        	
+        });
+    });
+}
+
+//JQuery validation function.
+//Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+//YYYY-xxxxxx, ex. 2014-000001.
+function validateCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
+		});
+	});
+
+}
+
+
+
+
+//Format window.alert pop up box
+window.alert= function (msg) {
+	createCustomAlert(msg);		
+    return msg;
+};
+//Format window.confirm pop up box
+window.confirm= function (msg) {
+	createCustomConfirm(msg);	 
+    return msg;
+};
+
+function createCustomAlert(txt) {
+	d = document;
+	var TITLE="MESSAGE  ";
+	var BUTTON_TEXT_CANCEL = "okay";	
+	if(d.getElementById("dialoxBox")) return;
+
+	mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+	mObj.id = "dialoxBox";
+	mObj.style.height = d.documentElement.scrollHeight + "px";
+	alertObj = mObj.appendChild(d.createElement("div"));
+	alertObj.id = "boxMsg";
+	if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+	alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+	alertObj.style.visiblity="visible";
+	h1 = alertObj.appendChild(d.createElement("h1"));
+	h1.appendChild(d.createTextNode(TITLE));
+	msg = alertObj.appendChild(d.createElement("p"));	
+	msg.innerHTML = txt;
+	btn = alertObj.appendChild(d.createElement("a"));
+	btn.id = "cancelCloseBtn";
+	btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+	btn.href = "#";
+	btn.focus();
+	btn.onclick = function() { removeCustomAlert(); return false};
+	alertObj.style.display = "block";
+};
+
+function createCustomConfirm(txt) {
+d = document;
+var TITLE="MESSAGE";
+var BUTTON_TEXT_CANCEL = "cancel";
+var BUTTON_TEXT_OKAY="okay";
+if(d.getElementById("dialoxBox")) return;
+
+mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+mObj.id = "dialoxBox";
+mObj.style.height = d.documentElement.scrollHeight + "px";
+alertObj = mObj.appendChild(d.createElement("div"));
+alertObj.id = "boxMsg";
+if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+alertObj.style.visiblity="visible";
+h1 = alertObj.appendChild(d.createElement("h1"));
+h1.appendChild(d.createTextNode(TITLE));
+msg = alertObj.appendChild(d.createElement("p"));	
+msg.innerHTML = txt;
+btn = alertObj.appendChild(d.createElement("a"));
+btn.id = "okayBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_OKAY));
+btn.href = "#";
+btn.focus();
+//Important to close 
+btn.onclick = function() { removeCustomAlert();};
+btn = alertObj.appendChild(d.createElement("a"));
+btn.id = "cancelCloseBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+btn.href = "#";
+btn.focus();
+btn.onclick = function() {removeCustomAlert();return false}; 
+alertObj.style.display = "block";
+};
+function removeCustomAlert() {
+document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
+};
+
+

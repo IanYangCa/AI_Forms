@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Insert title here</title>
+</head>
+<body>
+<h1>RADAR XML Form Submit</h1>
+
+<form action="http://10.148.181.188:8081/external-server/services/rest/submitXMLForm" method="post" enctype="multipart/form-data">
+
+    <p>
+        Form ID : <input type="text" name="formid"> <br/>
+        Select report XML file     : <input type="file" name="report" size="50" /> <br/>
+        Select attachment file (1) : <input type="file" name="attachments" size="50" /> <br/>
+        Select attachment file (2) : <input type="file" name="attachments" size="50" />
+    </p>
+
+    <input type="submit" value="Submit" />
+</form>
+
+</body>
+</html>
