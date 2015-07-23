@@ -678,9 +678,9 @@
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to the manufacturer?:</span></label><br>
+                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to the manufacturer?:</span></label><br>
                                            <div class="col-sm-10">
-                                                <select class="form-control" id="manufacturer_incidentReported_{{$parent.$index}}{{$index}}" name="manufacturer_incidentReported_{{$parent.$index}}{{$index}}" ng-model="manufacturer.incidentReported"/>
+                                                <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="manufacturer.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -856,9 +856,9 @@
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
+                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
                                            <div class="col-sm-10">
-                                                <select class="form-control" id="organization_incidentReported_{{$parent.$index}}{{$index}}" name="organization_incidentReported_{{$parent.$index}}{{$index}}" ng-model="organization.incidentReported"/>
+                                                <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -1118,7 +1118,7 @@
                         <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=545590" value="545590">
                         <input type="text" style="display: none;" id="submission_lkpCaseSubTypeId" name="submission_lkpCaseSubypeId" ng-model="submission.lkpCaseSubypeId" ng-init="submission.lkpCaseSubypeId=545592" value="545592">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
-                        <input type="text" style="display: none;" id="submission_submissionTypeId" name="submission_submissionTypeId" ng-model="submission.submissionTypeId" ng-init="submission.submissionTypeId=1" value="1">  
+                        <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1" value="1">  
    </div>
 
         <div id="submit">
