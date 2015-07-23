@@ -671,16 +671,16 @@
 						    </div>						   
 					    	<div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
+                                      <div class="form-group"><label for="manufacturer_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
                                            <div class="col-sm-10">
-                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Fax" maxlength="50"/>
+                                                <input class="form-control" type="tel" id="manufacturer_faxNumber_{{$parent.$index}}{{$index}}" name="manufacturer_faxNumber_{{$parent.$index}}{{$index}}" ng-model="manufacturer.faxNumber" placeholder="Fax" maxlength="50"/>
                                            </div>
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpReportedIncidentId"><span class="field-name">Was the incident reported to the manufacturer?:</span></label><br>
+                                      <div class="form-group"><label for="manufacturer_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to the manufacturer?:</span></label><br>
                                            <div class="col-sm-10">
-                                                <select class="form-control" id="manufacturer_incidentReported" name="manufacturer_incidentReported" ng-model="manufacturer.incidentReported"/>
+                                                <select class="form-control" id="manufacturer_incidentReported_{{$parent.$index}}{{$index}}" name="manufacturer_incidentReported_{{$parent.$index}}{{$index}}" ng-model="manufacturer.incidentReported"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -690,9 +690,9 @@
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="manufacturer_reportedDate"><span class="field-name">Date reported to the manufacturer: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                                      <div class="form-group"><label for="manufacturer_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to the manufacturer: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                           				<div class="col-sm-10">
-	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
+	                                				<input class="form-control" id="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" name="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
 	                            			</div>
 	                      			 </div>
@@ -849,16 +849,16 @@
 						   </div>
 						   <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="organization_faxNumber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
+                                      <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
                                            <div class="col-sm-10">
-                                                <input class="form-control" type="tel" id="organization_faxNumber" name="organization_faxNumber" ng-model="organization.faxNumber" placeholder="Fax" maxlength="50"/>
+                                                <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Fax" maxlength="50"/>
                                            </div>
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpReportedIncidentId"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
+                                      <div class="form-group"><label for="organization_lkpReportedIncidentId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
                                            <div class="col-sm-10">
-                                                <select class="form-control" id="organization_incidentReported" name="organization_incidentReported" ng-model="organization.incidentReported"/>
+                                                <select class="form-control" id="organization_incidentReported_{{$parent.$index}}{{$index}}" name="organization_incidentReported_{{$parent.$index}}{{$index}}" ng-model="organization.incidentReported"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -868,9 +868,9 @@
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="organization_reportedDate"><span class="field-name">Date reported to this organization: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                                      <div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                           				<div class="col-sm-10">
-	                                				<input class="form-control" id="organization_reportedDate" name="organization_reportedDate" 
+	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
 	                            			</div>
 	                      			 </div>
