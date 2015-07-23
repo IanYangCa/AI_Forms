@@ -49,12 +49,14 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
 					$scope.documentType = commonCtrlLabels.documentType_en;
 					$scope.title = commonCtrlLabels.title_en;
+					$scope.docTypeReminderMsg = commonCtrlLabels.docTypeReminderMsg_en;
 					
 					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
 					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
-					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;				
+					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
+				
 				}
 				else if (language=='fr')
 				{
@@ -77,6 +79,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
+					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 				}
 	   		}
 		};
@@ -959,14 +962,16 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		fileNameMsg_en:'Filename',
 		documentType_en:'Document Type:',
 		title_en:'Title:',
+		docTypeReminderMsg_en:'Reminder',
 
-		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :(fr)',
-		totalFileSizeUploadMsg_fr:'Taille des fichiers téléchargés :(fr)',
-		maximumFileSizeMsg_fr:'(Taille maximale permise 70 Mo)(fr)',
-		rejectedFilesMsg_fr:'Fichiers rejetés : (fr)',
-		fileNameMsg_fr:'Nom de fichier(fr)',
-		documentType_fr:'Type de document : (fr)',
+		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :',
+		totalFileSizeUploadMsg_fr:'Taille des fichiers téléchargés :',
+		maximumFileSizeMsg_fr:'(Taille maximale permise 70 Mo)',
+		rejectedFilesMsg_fr:'Fichiers rejetés : ',
+		fileNameMsg_fr:'Nom de fichier',
+		documentType_fr:'Type de document : ',
 		title_fr:'Titre:(fr)',
+		docTypeReminderMsg_fr:'Reminder'
 	};
 });
 
