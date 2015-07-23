@@ -322,7 +322,7 @@
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title:</span></label><br>
+                 <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title :</span></label><br>
                             <div class="col-sm-10">
                                 <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
                             </div>
@@ -784,7 +784,7 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Canadian Device Risk Classification:</span></label><br>
 							    <div class="col-sm-10">
-							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId" ng-model="device.lkpProductRegulatoryId"/>
+							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId" ng-model="device.lkpProductRegulatoryId">
 							  				<option value="">Select Device Risk Classification</option>
 							  				<option ng-repeat="obj in lstDeviceClassifications" value="{{obj.id}}">{{obj.name}}</option>   						 			
 									 </select>
@@ -835,7 +835,7 @@
 	                  <div class="col-md-6 pull-left">                    
 		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either :</span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required/>
+							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required>
 							  			   <option value="">Select Identify the involved Device</option>
 							  			   <option ng-repeat="obj in lstDeviceStatus" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -854,7 +854,7 @@
 	                  <div class="col-md-6 pull-left">
 	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device?</span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation"/>
+							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation">
 							  			  <option value="">Select Is Device Emitting Radiation</option>
 							  			  <option ng-repeat="obj in lstEmittingRadiation" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -864,7 +864,8 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device?</span></label><br>
 	                            <div class="col-sm-10">
-							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" ng-model="device.singleUse"/>
+							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" 
+							                 ng-model="device.singleUse" ng-change="resetDeviceReprocessedFlg($index)">
 							  			  <option value="">Select Is a single-use Device</option>
 							  			  <option ng-repeat="obj in lstSingleUse" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
@@ -905,7 +906,7 @@
 	                  <div class="col-md-6 pull-right">                    
 		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the device available for evaluation?</span></label><br>
 		                       <div class="col-sm-10">
-							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg"/>
+							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg">
 							  			  <option value="">Select Available for evaluation</option>
 							  			  <option ng-repeat="obj in lstAvailableEvaluation" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
@@ -1081,7 +1082,7 @@
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"><span class="field-name">Select manufacturer or importer:</span></label><br>
 						    			  <div class="col-sm-10">
-						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId"/>
+						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId">
 						  							<option value="">Select manufacturer or importer</option>
 						  							<option ng-repeat="obj in lstOrganizationType" value="{{obj.id}}">{{obj.name}}</option>   						 			
 											   </select>
@@ -1196,7 +1197,7 @@
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
-									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title:</span></label><br>
+									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title :</span></label><br>
 				                          <div class="col-sm-10">
 				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
 				                          </div>
@@ -1340,7 +1341,7 @@
                             </div>
                             <div class="form-group" ><label for="document_fileType" class="required"><span class="field-name ">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
-                                	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType" required/>                                    
+                                	<select class="form-control" id="document_fileType" name="document_fileType" ng-model="document.fileType" required>                                    
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>

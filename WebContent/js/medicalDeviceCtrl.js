@@ -526,7 +526,10 @@ formApp.directive('checkBoxList', function() {
      };  
     $scope.deleteDevice = function (index) {
        $scope.devices.device.splice(index, 1);         
-     }; 
+     };
+    $scope.resetDeviceReprocessedFlg = function (index) {
+    	$scope.devices.device[index].reprocessedFlg = '';
+    };
     
      //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------     
      $scope.addOrganization = function (index) {    	 
@@ -841,14 +844,12 @@ formApp.directive('checkBoxList', function() {
     
      $scope.lstReleaseInfo= [
         {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"},
-        {"id": "52133", "name": "Not Assessed"}
+        {"id": "52132", "name": "No"}
      ]; 
                         
      $scope.lstReleaseInfoF= [
         {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"},
-        {"id": "52133", "name": "Non évaluée"}
+        {"id": "52132", "name": "Non"}
      ];   
   
      $scope.lstDeviceClassifications= [
@@ -979,9 +980,10 @@ formApp.directive('checkBoxList', function() {
                                {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'},{'name': 'weightOption'}, {'name': 'weightLbs'}]},
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
+                               {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
+                               {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      

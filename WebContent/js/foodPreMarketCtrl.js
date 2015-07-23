@@ -176,22 +176,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
-    $scope.nameSpaceF="http://www.hc-sc.gc.ca/schema/FD-DA-0002.08";
+    
 
     $scope.formDataChange = function() {
-    	var language = $( "html" ).attr("lang");
-    	var nameSpace= "";
+    	var language = $( "html" ).attr("lang");    	
    	 	var reportPurposeObject;
-   	 	
-   	 	if (language == "en") {
-		 	nameSpace = $scope.nameSpace;
-	 	} else {
-	 		nameSpace = $scope.nameSpaceF;
-	 	}
  	    
    	 	commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
-	    									nameSpace, $scope)
+	    									$scope.nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
@@ -199,19 +192,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.exportModel = function () {
-        var language = $( "html" ).attr("lang");
-        var nameSpace= "";
-   	 	var reportPurposeObject;
-   	 	
-   	 	if (language == "en") {
-		 	nameSpace = $scope.nameSpace;
-	 	} else {
-	 		nameSpace = $scope.nameSpaceF;
-	 	}
+        var language = $( "html" ).attr("lang");       
+   	 	var reportPurposeObject;   	 	
  	
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
-        											  nameSpace, $scope, $http);
+        											  $scope.nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------

@@ -55,10 +55,10 @@ formApp.directive('checkDocumentType', function() {
 	    	 
 	    	  angular.forEach(scope.documents.document, function(value, key) {
 	    		 
-					if (value.fileType=='8') {							
+					if (value.fileType=='545599') {							
 						isMatchCommunication=true;
 					}
-					else if(value.fileType=='10')
+					else if(value.fileType=='545598')
 					{
 						isMatchRisk=true;
 					}
@@ -305,13 +305,13 @@ formApp.directive('checkReportType', function() {
 	                           {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
 	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	                           
-	                        ]; 
+	  ]; 
 	  $scope.documentTypeMessagesArrayF = [                           
-	       	                           {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
-	       	                           {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
-	       	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
+	       	                   {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
+	       	                   {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	       	                   {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	       	                           
-	       	                        ];
+	  ];
 	  $scope.documentTypMessage="";
 	  $scope.showDocumentTypeMessage="";
 	// End: handle adding/removing documents.
@@ -435,12 +435,14 @@ formApp.directive('checkReportType', function() {
      
      $scope.lstReporterType= [        
         {"id": "51749", "name": "Importer"},
-        {"id": "51751", "name": "Manufacturer"}
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "545597", "name": "Importer as Manufacturer"}
      ];
                               
      $scope.lstReporterTypeF= [                
         {"id": "51751", "name": "Fabricant"},       
-        {"id": "51749", "name": "Importateur"}
+        {"id": "51749", "name": "Importateur"},
+        {"id": "545597", "name": "Importateur en tant que fabricant"}
      ];
     
      $scope.lstOnBehalfManufacturer= [
@@ -465,96 +467,54 @@ formApp.directive('checkReportType', function() {
    
     
      $scope.lstDocumentTypes= [
-        {"id": "52023", "name": "Correspondence"},                
-        {"id": "538288", "name": "Documents"},
-        {"id": "538290", "name": "General"},
-        {"id": "538291", "name": "Image"},
-        {"id": "538292", "name": "Letter"},
-        {"id": "8", "name": "Recall Communication"},
-        {"id": "9", "name": "Recall Report"},
-        {"id": "10", "name": "Risk Evaluation report"},
-        {"id": "6", "name": "Test data"},        
-        {"id": "7", "name": "Other"}
+        {"id": "545688", "name": "Consolidated Recall Report"},                
+        {"id": "545598", "name": "Recall Communication"},
+        {"id": "545689", "name": "Recall Distribution Information"},
+        {"id": "545599", "name": "Recall Risk Evaluation Report"},
+        {"id": "545690", "name": "Recall Strategy"}
      ];
    
      $scope.lstDocumentTypesF= [
-   	    {"id": "52023", "name": "Correspondance"},
-        {"id": "5382882", "name": "Documents"},
-        {"id": "6", "name": "Données d'essai"},  
-        {"id": "538290", "name": "Général"},        
-        {"id": "538291", "name": "Image"},
-        {"id": "538292", "name": "Lettre"},
-        {"id": "8", "name": "Recall Communication"},
-        {"id": "9", "name": "Recall Report"},
-        {"id": "10", "name": "Risk Evaluation report"},
-        {"id": "7", "name": "Autre"}
+	    {"id": "545598", "name": "Communication de rappel"},
+	    {"id": "545689", "name": "Information sur distribution du rappel"},
+   	    {"id": "545688", "name": "Rapport consolidé du rappel"},
+        {"id": "545599", "name": "Rapport d'évaluation des risques lié au rappel"},
+        {"id": "545690", "name": "Stratégie du rappel"}
      ];    
     
      $scope.lstReleaseInfo= [
         {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"},
-        {"id": "52133", "name": "Not Assessed"}
+        {"id": "52132", "name": "No"}
      ]; 
                         
      $scope.lstReleaseInfoF= [
         {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"},
-        {"id": "52133", "name": "Non évaluée"}
+        {"id": "52132", "name": "Non"}
      ];   
   
-     $scope.lstDeviceClassifications= [
-        {"id": "545609", "name": "I"},
-        {"id": "545610", "name": "II"},
-        {"id": "545611", "name": "III"},
-        {"id": "545612", "name": "IV"}
+      
+     $scope.lstHealthRiskClassification= [
+        {"id": "542168", "name": "Type I"},
+        {"id": "542169", "name": "Type II"},
+        {"id": "542170", "name": "Type III"},        
+        {"id": "545685", "name": "Unknown"}
+     ]; 
+    
+     $scope.lstHealthRiskClassificationF= [
+        {"id": "542168", "name": "Type I"},
+        {"id": "542169", "name": "Type II"},
+        {"id": "542170", "name": "Type III"},        
+        {"id": "545685", "name": "Inconnu"}
      ];
      
-     $scope.lstEmittingRadiation= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
+     $scope.lstIncidentReported= [
+        {"id": "545677", "name": "Yes"},
+        {"id": "545678", "name": "No"}
      ]; 
-                                            
-     $scope.lstEmittingRadiationF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
-     ]; 
-    
-     $scope.lstSingleUse= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
-     ]; 
-                                                                      
-     $scope.lstSingleUseF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
-     ];
-    
-     $scope.lstAvailableEvaluation= [
-        {"id": "1", "name": "Yes"},
-        {"id": "2", "name": "No"}
-     ]; 
-                                                                                        
-     $scope.lstAvailableEvaluationF= [
-        {"id": "1", "name": "Oui"},
-        {"id": "2", "name": "Non"}
-     ];
-    
-     $scope.lstDeviceStatus= [
-        {"id": "545614", "name": "Investigation Testing"},
-        {"id": "543877", "name": "Licensed"},
-        {"id": "3", "name": "Not Applicable"},
-        {"id": "4", "name": "Not Approved"},
-        {"id": "538227", "name": "Special Access"},
-        {"id": "545615", "name": "Unknown"}
-     ]; 
-    
-     $scope.lstDeviceStatusF= [
-        {"id": "545614", "name": "Essais expérimentaux"},
-        {"id": "2", "name": "Homologué"},
-        {"id": "3", "name": "Non applicable"},
-        {"id": "4", "name": "Sans approbation"},
-        {"id": "538227", "name": "Accès spécial"},
-        {"id": "545615", "name": "Inconnu"}
+                                      
+     $scope.lstIncidentReportedF= [
+        {"id": "545677", "name": "Oui"},
+        {"id": "545678", "name": "Non"}
      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------
@@ -570,9 +530,10 @@ formApp.directive('checkReportType', function() {
                     	     'admin'];
 
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                                {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
+                                {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
+                                {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}
                                 ];
      

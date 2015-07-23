@@ -531,11 +531,9 @@
 		                       </div>   
 		                  </div>
 	                 </div>	            
-				 </fieldset>                 
-                 <div ng-show="submitter.lkpContactContextId=='51749'">   
-                 <h3>Manufacturer/Importer of the device</h3>    		
-		    	 <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
-                
+				 </fieldset> 
+				 <h3>Manufacturer/Importer of the device</h3>                  
+                 <div ng-show="submitter.lkpContactContextId=='51749'">	
         			<div class="panel panel-primary" >  
         			  <div class="panel-heading"><h3 class="panel-title">Manufacturer</h3></div>    	
           	          <div class="panel-body">
@@ -671,10 +669,39 @@
 				                	</div>	    		    		
 						    	</div>
 						    </div>						   
-					    							   		
+					    	<div class="row">
+                                 <div class="col-md-6 pull-left">
+                                      <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
+                                           <div class="col-sm-10">
+                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Fax" maxlength="50"/>
+                                           </div>
+                                      </div>
+                                 </div>
+                           <div class="col-md-6 pull-right">
+                                      <div class="form-group"><label for="manufacturer_lkpReportedIncidentId"><span class="field-name">Was the incident reported to the manufacturer?:</span></label><br>
+                                           <div class="col-sm-10">
+                                                <select class="form-control" id="manufacturer_incidentReported" name="manufacturer_incidentReported" ng-model="manufacturer.incidentReported"/>
+                            	                    <option value="">Select Was the incident reported</option>
+                            	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
+                        						</select>
+                                          </div>
+                                      </div>
+                                </div>
+                           </div>
+                           <div class="row">
+                                 <div class="col-md-6 pull-left">
+                                      <div class="form-group"><label for="manufacturer_reportedDate"><span class="field-name">Date reported to the manufacturer: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                           				<div class="col-sm-10">
+	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
+	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
+	                            			</div>
+	                      			 </div>
+                                 </div>
+                           </div>      						   		
 				     	 </div>					  			   		  	   		   		  
 			   		  </div>
 			        </div>
+			       <p>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
@@ -820,6 +847,35 @@
 				                	</div>	    		    		
 						    	</div>
 						   </div>
+						   <div class="row">
+                                 <div class="col-md-6 pull-left">
+                                      <div class="form-group"><label for="organization_faxNumber"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
+                                           <div class="col-sm-10">
+                                                <input class="form-control" type="tel" id="organization_faxNumber" name="organization_faxNumber" ng-model="organization.faxNumber" placeholder="Fax" maxlength="50"/>
+                                           </div>
+                                      </div>
+                                 </div>
+                                 <div class="col-md-6 pull-right">
+                                      <div class="form-group"><label for="organization_lkpReportedIncidentId"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
+                                           <div class="col-sm-10">
+                                                <select class="form-control" id="organization_incidentReported" name="organization_incidentReported" ng-model="organization.incidentReported"/>
+                            	                    <option value="">Select Was the incident reported</option>
+                            	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
+                        						</select>
+                                          </div>
+                                      </div>
+                                </div>
+                           </div>
+                           <div class="row">
+                                 <div class="col-md-6 pull-left">
+                                      <div class="form-group"><label for="organization_reportedDate"><span class="field-name">Date reported to this organization: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                           				<div class="col-sm-10">
+	                                				<input class="form-control" id="organization_reportedDate" name="organization_reportedDate" 
+	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd" pattern="\d{4}\-\d{2}\-\d{2}" data-rule-dateISO="true" />
+	                            			</div>
+	                      			 </div>
+                                 </div>
+                           </div>    
 						   <div class="col-sm-10">			        		             			  			
 			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box>Remove Organization # {{$index + 1}}</button>
 				        	  	</div>
@@ -844,7 +900,29 @@
 	    </div>   
     </div>           
     <div id="investigation">    	      
-            <h2>Investigation and Corrective Actions</h2>            
+            <h2>Investigation and Corrective Actions</h2>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk:</span></label><br>
+                            <div class="col-sm-10">
+                                <div class="pull-left"><small>Characters remaining: <span>{{1500-investigation.incidentDescription.length}}</span></small></div>
+                            </div>
+                            <div class="col-sm-10">
+                                <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk" rows="5" cols="40" maxlength="1500" set-required-status required></textarea>
+                            </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification:</span></label><br>
+                         <div class="col-sm-10">
+                            <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
+                            	<option value="">Select Health Risk Classification</option>
+                            	<option ng-repeat="obj in lstHealthRiskClassification" value="{{obj.id}}">{{obj.name}}</option>
+                        	</select>
+                        </div>
+                    </div>
+                </div>
+            </div>             
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed Recall Strategy and Actions to Prevent Recurrence:</span></label><br>
@@ -852,7 +930,7 @@
                                 <div class="pull-left"><small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small></div>
                             </div>
                             <div class="col-sm-10">
-                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence" rows="5" cols="40" maxlength="1500" set-required-status required></textarea>
+                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence" rows="5" cols="40" maxlength="1500"></textarea>
                             </div>
                     </div>
                 </div>
@@ -1019,7 +1097,7 @@
                                 <div class="form-group">
                                     <div class="col-sm-10">
                                         <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
-                                        <input type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-DM-0003.08" readonly="readonly"><br>
+                                        <input type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0003.08" readonly="readonly"><br>
                                     </div>
                                 </div>
                              </div>
@@ -1033,13 +1111,14 @@
                                 </div>
                             </div>                            
                         </div>
-                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-DM-0003.08'" value="MD-DM-0003.08">
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-IM-0003.08'" value="MD-IM-0003.08">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">                        
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
-                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=4" value="4">
-                        <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=545590" value=" Medical Devices">
-                        <input type="text" style="display: none;" id="submission_lkpCaseSubTypeId" name="submission_lkpCaseSubypeId" ng-model="submission.lkpCaseSubypeId" ng-init="submission.lkpCaseSubypeId=545592" value=" Company Notification">
-                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 
+                        <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">
+                        <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=545590" value="545590">
+                        <input type="text" style="display: none;" id="submission_lkpCaseSubTypeId" name="submission_lkpCaseSubypeId" ng-model="submission.lkpCaseSubypeId" ng-init="submission.lkpCaseSubypeId=545592" value="545592">
+                        <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
+                        <input type="text" style="display: none;" id="submission_submissionTypeId" name="submission_submissionTypeId" ng-model="submission.submissionTypeId" ng-init="submission.submissionTypeId=1" value="1">  
    </div>
 
         <div id="submit">
