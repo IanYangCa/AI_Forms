@@ -491,7 +491,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
               				   {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
-              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]}];
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
    

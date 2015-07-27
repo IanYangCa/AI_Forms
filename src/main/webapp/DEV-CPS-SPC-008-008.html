@@ -650,6 +650,7 @@
 			   			<div class="col-md-6 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName" class="required"><span class="field-name">Nom :</span></label><br>					
 				    			<div class="col-sm-10">
+				    			 <div class="errorMessageClr"> {{ajaxIngredientSearchErrorMessage.errorMessage}}</div>
 				    				<textarea class="form-control" id="ingredient_ingredientName" name="ingredient_ingredientName" ng-model="ingredient.name" required placeholder="Nom de l'ingrédient" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
@@ -832,7 +833,7 @@
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
                                              <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly"/>
+                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>
                         </div> 

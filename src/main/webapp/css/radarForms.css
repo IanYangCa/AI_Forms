@@ -92,3 +92,6 @@ fieldset.checkboxFieldset div label {
 label.alignCheckboxLabel{
   display: inline;
 }
+.errorMessageClr{
+color:#FF0000;
+}

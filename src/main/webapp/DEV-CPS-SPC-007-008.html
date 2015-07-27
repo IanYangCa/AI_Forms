@@ -641,6 +641,7 @@
 			   			<div class="col-md-6 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Name:</span></label><br>					
 				    			<div class="col-sm-10">
+				    			 <div class="errorMessageClr"> {{ajaxIngredientSearchErrorMessage.errorMessage}}</div>
 				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName" ng-model="ingredient.ingredientName" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
@@ -668,7 +669,7 @@
 				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Limit%:</span></label><br>
 				    			<div class="col-sm-10">
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}"  name="ingredient_lowerlimit" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
 				    			</div>
 		   					</div>				    		    		
 				    	</div>
@@ -686,7 +687,7 @@
 				    	<div class="col-md-6 pull-left">				    		
 								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May contain:</span></label><br>
 									<div class="col-sm-10">
-										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain_{{$index}}" lower-limit name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
+										<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain_{{$index}}" upper-limit name="ingredient_mayContain" ng-model="ingredient.mayContain" title="May Contain: Ingredient is variable"  />&#160;&#160;May Contain</label>
 									</div>
 								</div>
 								  		
@@ -823,7 +824,7 @@
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
                                              <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly"/>
+                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>
                         </div> 

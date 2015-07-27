@@ -31,11 +31,11 @@ formApp.directive('lowerLimit', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
- 	         var thisElementVal = ele.val();
+ 	         var thisElementVal = ele.val(); 	       
 	         ele.trigger("focus");
 	         $("#ingredient_upperlimit").focus(); 
 	         $("#ingredient_lowerlimit").focus();
-	         $("#ingredient_upperlimit").focus();  
+	            $("#ingredient_upperlimit").focus(); 
 	      });
 	    }
 	  }
@@ -47,11 +47,10 @@ formApp.directive('upperLimit', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {   
 	         var thisElementVal = ele.val();
-	        ele.trigger("focus");
-	         $("#ingredient_lowerlimit").focus();
+	        ele.trigger("focus");	      
+	        $("#ingredient_lowerlimit").focus();
 	         $("#ingredient_upperlimit").focus();  
-	         $("#ingredient_lowerlimit").focus();
-
+	          $("#ingredient_lowerlimit").focus();
 	      });
 	    }
 	  }
@@ -198,10 +197,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
 
     //----------------------------START INGREDIENTS---------------------------------------------------------------------------
+	
+	//ajax error if no connection could be established with the cosmetic ingredient service
+	   
+    $scope.ajaxIngredientSearchErrorMessage={'errorMessage':''};
+      $scope.ingredientSearchErrorMessage= [
+    {"id": "1", "value": "Error connecting to the cosmetic validation service"},
+     {"id": "2", "value": "Please enter an ingredient name"}
+    ];
+ 
+        $scope.ingredientSearchErrorMessageF= [
+    {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
+    {"id": "2", "value": "Please enter an ingredient name (fr)"}
+    ];
+        
     $scope.ingredients = {};
-    $scope.ingredients.ingredient=[{}];
+    //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
+    //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
+    $scope.ingredients.ingredient=[{'lkpIngredientValidationId':'520068'}];
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({});
+       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068'});
     };    
     $scope.deleteIngredient = function (index) {
         $scope.ingredients.ingredient.splice(index, 1);       
@@ -218,17 +233,29 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     		{
     			mapIngredientLst[key] = value.name;
     		}
-
-        		});
+    	});
     }
     
     $scope.searchIngredient = function(name,index)
     {
         var language = $( "html" ).attr("lang");
+        $scope.ajaxIngredientSearchErrorMessage.errorMessage="";
 		if(name!="" && name!=undefined)
 		{
 			 $scope.callAjax(name,index,language);  
 		}
+		 else
+	        {
+	            if(language=="en")
+	            {
+	            $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessage[1].value;
+	            }
+	            else if(language=="fr")
+	            {
+	                $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
+	            }
+	            
+	        }
     };
     //Ajax call
     $scope.callAjax = function(name,index,language)
@@ -258,7 +285,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //Ajax error method
     $scope.ajaxError = function(xhr, ajaxOptions, thrownError)
     {  
-    	console.log("error log" + xhr.toString() + thrownError + ajaxOptions);
+    	 var language = this.map['language'];
+    	 var index = this.map['index'];
+         if(language=="en")
+         {
+             $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessage[0].value;
+         }
+         else if(language=="fr")
+         {
+             $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessageF[0].value;
+         }
+         
+         $scope.$apply(function() { 
+        	 $scope.ajaxIngredientSearchErrorMessage.errorMessage;
+        	 //If cosmetic validation service is not available and the form is submitted "not validated" value will be saved for ingredient
+        	 //validationId
+     		angular.forEach($scope.ingredients.ingredient, function(value, key) 
+     		{
+     		    if(key==index)
+     		    {	
+     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
+     		    	var lkpIngredId =$scope.lkpIngredientValidationIdsE[5].lkpId;     		    	
+     		    		value.lkpIngredientValidationId=lkpIngredId;
+     		    }
+     		});
+     	});    
     };
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
@@ -280,14 +331,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     		{
     		    if(key==index)
     		    {	
-    		    	var lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
+    		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
+    		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
+    		    	 lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
     		    		value.lkpIngredientValidationId=lkpIngredId;
     		    		value.lkpIngredientValidationIdStr=data.conditions.type;
     		    		value.registryConditionIdentE = data.conditions.id;
     		    		value.registryConditionIdentF = data.conditions.id;
     		    		value.conditionTextE=conditionText;
     		    		value.conditionTextF=conditionText;
-    		    		value.externalIdentifier = "";   				    	        
+    		    		value.externalIdentifier = data.id;   				    	        
     		    }
     		});
     	});    	
@@ -605,11 +658,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
-       	                  {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	               {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'}]}, 
-       	            {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
-       	               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}               
-       	                 ];    
+       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'}]}, 
+       	                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
+       	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+       	                 {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+       	                    
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";    
 
