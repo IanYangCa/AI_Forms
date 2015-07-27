@@ -117,14 +117,9 @@
 	<td>label=Yes</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-01</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -163,23 +158,13 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[5]</td>
+	<td>xpath=(//button[@type='button'])[2]</td>
 	<td></td>
 </tr>
 <tr>
-	<td>pause</td>
-	<td>1000</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#affectedPerson_incidentExperiencedDate_1-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w1d7 &gt; a &gt; time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_1</td>
+	<td>2015-05-02</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -218,28 +203,13 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[6]</td>
+	<td>xpath=(//button[@type='button'])[3]</td>
 	<td></td>
 </tr>
 <tr>
-	<td>pause</td>
-	<td>1000</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#affectedPerson_incidentExperiencedDate_2-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=button.cal-prvmnth.active</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w5d5 &gt; a &gt; time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_2</td>
+	<td>2015-05-03</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -377,24 +347,9 @@
 	<td>140-598-7880</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_acquiredProductDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=button.cal-prvmnth.active</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=button.cal-prvmnth.active</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w1d5 &gt; a &gt; time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_acquiredProductDate</td>
+	<td>2015-03-05</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -477,64 +432,34 @@
 	<td>Japan</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_productionBeginDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_productionBeginDate</td>
+	<td>2015-05-01</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_productionEndDate</td>
+	<td>2015-05-03</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_productionEndDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_distributionBeginDate</td>
+	<td>2015-05-02</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w2d1 &gt; a &gt; time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_distributionEndDate</td>
+	<td>2015-05-04</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_distributionBeginDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_retailSaleBeginDate</td>
+	<td>2015-05-05</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w1d7 &gt; a &gt; time</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_distributionEndDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w2d2 &gt; a &gt; time</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_retailSaleBeginDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>link=Tuesday May 5 2015</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_retailSaleEndDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>link=Saturday May 9 2015</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_retailSaleEndDate</td>
+	<td>2015-05-09</td>
 </tr>
 <tr>
 	<td>select</td>
