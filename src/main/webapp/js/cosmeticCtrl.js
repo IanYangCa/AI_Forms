@@ -33,9 +33,11 @@ formApp.directive('lowerLimit', function() {
 	      scope.$watch(attrs.ngModel, function() {
  	         var thisElementVal = ele.val(); 	       
 	         ele.trigger("focus");
-	         $("#ingredient_upperlimit").focus(); 
-	         $("#ingredient_lowerlimit").focus();
-	            $("#ingredient_upperlimit").focus(); 
+	       //  $("#ingredient_upperlimit").focus(); 
+	       //  $("#ingredient_lowerlimit").focus();
+	         //   $("#ingredient_upperlimit").click(); 
+	     //    $("#ingredient_lowerlimit").click(); 
+	     //    $("#ingredient_lowerlimit").valid();
 	      });
 	    }
 	  }
@@ -48,9 +50,10 @@ formApp.directive('upperLimit', function() {
 	      scope.$watch(attrs.ngModel, function() {   
 	         var thisElementVal = ele.val();
 	        ele.trigger("focus");	      
-	        $("#ingredient_lowerlimit").focus();
-	         $("#ingredient_upperlimit").focus();  
-	          $("#ingredient_lowerlimit").focus();
+	        //$("#ingredient_lowerlimit").focus();
+	        // $("#ingredient_upperlimit").focus();  
+	        //  $("#ingredient_lowerlimit").click();
+	       // $("#ingredient_upperlimit").submit();
 	      });
 	    }
 	  }

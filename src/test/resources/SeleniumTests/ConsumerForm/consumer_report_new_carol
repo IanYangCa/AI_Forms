@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">consumer_report_new_carol</td></tr>
 </thead><tbody>
 <tr>
-	<td>open</td>
-	<td>file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-001-008.html#incident_incidentDescription</td>
-	<td></td>
-</tr>
-<tr>
 	<td>select</td>
 	<td>id=report_lkpProductTypeId</td>
 	<td>label=Asbestos</td>
@@ -72,19 +67,9 @@
 	<td>613 986-0999</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_releaseInfoId</td>
-	<td>label=Yes</td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>css=#cal-wb-picker-w2d4 &gt; a &gt; time</td>
-	<td></td>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-01</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -222,14 +207,9 @@
 	<td>123</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>css=#whereGotPrdct_acquiredProductDate-picker-toggle &gt; span.glyphicon.glyphicon-calendar</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>link=Wednesday June 10 2015</td>
-	<td></td>
+	<td>type</td>
+	<td>id=whereGotPrdct_acquiredProductDate</td>
+	<td>2015-06-10</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -316,7 +296,6 @@
 	<td>here</td>
 	<td></td>
 </tr>
-
 </tbody></table>
 </body>
 </html>

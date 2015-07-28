@@ -138,7 +138,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
                				   	{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-001-008";
+     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08";
 
      $scope.formDataChange = function() {
      	var language = $( "html" ).attr("lang");

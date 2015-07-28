@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">transport_report_new</td></tr>
 </thead><tbody>
 <tr>
-	<td>open</td>
-	<td>file:///home/hcdev/ws/git/forms/WebContent/DEV-HCT-TSC-001-008.html#</td>
-	<td></td>
-</tr>
-<tr>
 	<td>select</td>
 	<td>id=submission_prgrmId</td>
 	<td>label=Consumer Product Safety</td>
@@ -34,7 +29,7 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_personName</td>
-	<td>jeff</td>
+	<td>Jeff</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -64,7 +59,7 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_postalCode</td>
-	<td>k13 m2m4</td>
+	<td>k13 m2m</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -79,24 +74,13 @@
 <tr>
 	<td>select</td>
 	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
-	<td>label=Oui</td>
+	<td>label=Yes</td>
 </tr>
 <tr>
 	<td>select</td>
 	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
-<tr>
-	<td>type</td>
-	<td>id=document_fileName</td>
-	<td>/home/hcdev/Desktop/DEV-HCT-TSC-0001.07_JUly24.pdf</td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>xpath=(//button[@type='button'])[3]</td>
-	<td></td>
-</tr>
-
 </tbody></table>
 </body>
 </html>

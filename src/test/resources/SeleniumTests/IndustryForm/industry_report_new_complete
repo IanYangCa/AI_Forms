@@ -152,11 +152,6 @@
 	<td></td>
 </tr>
 <tr>
-	<td>pause</td>
-	<td>1000</td>
-	<td></td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=affectedPerson_incidentExperiencedDate_1</td>
 	<td>2015-05-02</td>
@@ -199,11 +194,6 @@
 <tr>
 	<td>click</td>
 	<td>xpath=(//button[@type='button'])[3]</td>
-	<td></td>
-</tr>
-<tr>
-	<td>pause</td>
-	<td>1000</td>
 	<td></td>
 </tr>
 <tr>
