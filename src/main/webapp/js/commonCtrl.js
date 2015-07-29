@@ -682,6 +682,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					formData += document.fileDataUrl.substring(37)  + '\r\n';
 				}
 				formData += '\r\n';
+				
+				console.log(formData);
 				alert(formData);
 
 				http({

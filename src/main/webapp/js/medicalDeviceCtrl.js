@@ -621,23 +621,23 @@ formApp.directive('checkBoxList', function() {
 					//voluntary 
 					 if(objectArray[0]=="545656")
 					 {
-						 $scope.submission.lkpCaseSubTypeId="545596";
+						 $scope.submission.lkpCaseSubtypeId="545596";
 					 }
 					 //CMDSNet
 					 else if(objectArray[0]=="545657")
 					 {
-						 $scope.submission.lkpCaseSubTypeId="545591";
+						 $scope.submission.lkpCaseSubtypeId="545591";
 					 }
 					 else 
 					 {
 						 //Mandatory
-						 $scope.submission.lkpCaseSubTypeId="545595";
+						 $scope.submission.lkpCaseSubtypeId="545595";
 					 }					
 				 }				 
 				 else 
 				 {
 					 //Mandatory
-					 $scope.submission.lkpCaseSubTypeId="545595";
+					 $scope.submission.lkpCaseSubtypeId="545595";
 				 }
 		 });		
     };
