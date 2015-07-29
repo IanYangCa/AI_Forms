@@ -63,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-IM-0002-008.html">Français</a></li>
+            <li><a lang="fr" href="DEV-MD-IM-0002-08.html">Français</a></li>
           </ul>
         </div>
       </div>
@@ -1360,64 +1360,33 @@
             </div>        
     </div>
     <div id="admin">       
-            <h2>Administrative Information</h2>
-                    <div>How to submit your report</div>
-                    <div class="form-group">
-                        <label for="admin_submitOption" class="required"><span class="field-name">Submit Options:</span></label><br>
-                                <div class="col-sm-10">
-                                  <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
-                                    <option value="">Select Submit Option</option>
-                                    <option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option>
-                                  </select>
-                                </div>
-                    </div>
-                       <div  ng-show="admin.submitOption==1">
-                            <p> Mail/courier the CD/DVD to:<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Health Canada<br> 
-					   			Address Locator 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            </p>
-                        </div>
-                        <div  ng-show="admin.submitOption==2">
-                            <p> Mail/courier the printed report to:<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Health Canada<br> 
-					   			Address Locator 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            <p>
-                        </div>
-                        <div  ng-show="admin.submitOption==0">							
-								<p>	To submit online follow these steps:<br><br>
-									Before you begin, ensure your internet connection is active.<br>
-									<ol>
-										<li> Click the Proceed to Submit button.
-											<ul>  
-												<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
-												<li> A Case and a Submission Number will appear on your form.</li>
-											</ul>
-										</li>
-										<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
-											<ul>  
-												<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
-												<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
-											</ul>
-										</li>
-										<li>Use the Browse button to select your newly saved form and upload it.</li>
-										<li>Click on the Submit Form button.
-											<ul>  
-												<li> Once the confirmation is received, close the browser and the form.</li>												
-											</ul>
-										</li>
-									</ol>									
-									It is recommended to keep a copy for your own records.<br>
-									Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
-							</p>		  				
-		  		       </div>
+            <h2>Administrative Information</h2>                  
+                   	<p>	To submit online follow these steps:<br><br>
+						Before you begin, ensure your internet connection is active.<br>
+						<ol>
+							<li>Click the Proceed to Submit button.
+								<ul>  
+									<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
+									<li> A Case and a Submission Number will appear on your form.</li>
+								</ul>
+							</li>
+							<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
+								<ul>  
+									<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
+									<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
+								</ul>
+							</li>
+							<li>Use the Browse button to select your newly saved form and upload it.</li>
+							<li>Click on the Submit Form button.
+								<ul>  
+									<li> Once the confirmation is received, close the browser and the form.</li>												
+								</ul>
+							</li>
+						</ol>									
+						It is recommended to keep a copy for your own records.<br>
+						Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
+					 </p>		  				
+		  		      
                         <div class="row">
                             <div class="pull-right">
                                 <div class="form-group">
@@ -1437,7 +1406,7 @@
                                 </div>
                             </div>                            
                         </div>
-                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-DM-0001.08'" value="MD-DM-0001.08">
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-IM-0001.08'" value="MD-IM-0001.08">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">                        
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">

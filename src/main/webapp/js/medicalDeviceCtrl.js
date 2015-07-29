@@ -773,13 +773,13 @@ formApp.directive('checkBoxList', function() {
    
      $scope.lstRelationshipToAffectedPrsn= [
         {"id": "538274", "name": "Health Care Provider"},                                  
-        {"id": "2", "name": "Patient"}, 
+        {"id": "546604", "name": "Patient"}, 
         {"id": "51769", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
         {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
-        {"id": "2", "name": "Patient"}, 
+        {"id": "546604", "name": "Patient"}, 
         {"id": "51769", "name": "Autre"}
      ];
   
