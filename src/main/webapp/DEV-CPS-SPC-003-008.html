@@ -1156,12 +1156,14 @@
             <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
             <div class="panel-body">
                 <div>
+                    <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
                     <div id="saveData">
-                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                        <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                     </div>
                 </div>
                 <br><br><br>
                 <div>
+                    <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
                     <div id="loadData">
                         <input type="file" id="loadfile"/>
                         <button ng-click="importFormData()" class="btn btn-primary" type="button">

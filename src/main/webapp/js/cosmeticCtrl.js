@@ -31,13 +31,17 @@ formApp.directive('lowerLimit', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
- 	         var thisElementVal = ele.val(); 	       
-	         ele.trigger("focus");
-	       //  $("#ingredient_upperlimit").focus(); 
-	       //  $("#ingredient_lowerlimit").focus();
-	         //   $("#ingredient_upperlimit").click(); 
-	     //    $("#ingredient_lowerlimit").click(); 
-	     //    $("#ingredient_lowerlimit").valid();
+ 	         var thisElementVal = ele.val();
+ 	         if(thisElementVal!='')
+ 	         {
+ 	        	ele.trigger("focus"); 	        	
+ 	        	var idStr = ele.attr("id");
+ 	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
+ 	        	var range = idStr.replace("lowerlimit","range");
+ 	        	$("#" + lowerLimit).focus();
+ 	        	$("#" + range).focus();  
+ 	         }
+ 	        	   
 	      });
 	    }
 	  }
@@ -49,11 +53,15 @@ formApp.directive('upperLimit', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {   
 	         var thisElementVal = ele.val();
-	        ele.trigger("focus");	      
-	        //$("#ingredient_lowerlimit").focus();
-	        // $("#ingredient_upperlimit").focus();  
-	        //  $("#ingredient_lowerlimit").click();
-	       // $("#ingredient_upperlimit").submit();
+	         if(thisElementVal!='')
+ 	         {
+	        	 ele.trigger("focus");
+	 	        	var idStr = ele.attr("id");
+	 	        	var lowerLimit = idStr.replace("upperlimit","lowerlimit");
+	 	        	var range = idStr.replace("upperlimit","range");	 	        	 	        	
+	 	        	$("#" + lowerLimit).focus();
+	 	        	$("#" + range).focus();
+ 	         }
 	      });
 	    }
 	  }
