@@ -621,7 +621,8 @@
                             <div class="col-md-6 pull-left">
                                  <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident?</span></label>
                                       <div class="col-sm-10">
-                                           <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" ng-model="affectedPerson.lkpReltnshipToIncidentId">
+                                           <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" 
+                                                   ng-model="affectedPerson.lkpReltnshipToIncidentId" ng-change="resetAffectedPersonLkpIncidentTypeId($index)">
                                                 <option value="">Select Relationship to affected person</option>
                                                 <option ng-repeat="obj in lstRelationshipToAffectedPrsn" value="{{obj.id}}">{{obj.name}}</option>
                                            </select>
@@ -630,12 +631,29 @@
                             </div>
                             <div class="col-md-6 pull-right">
                                  <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident?</span></label><br>
-                                      <div class="col-sm-10">
-                                          <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='' || affectedPerson.lkpReltnshipToIncidentId==NULL">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
                                                 <option value="">Select How was the person affected</option>
-                                                <option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>
-                                          </select>
-                                      </div>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='546648'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
+                                                <option value="">Select How was the person affected</option>
+                                                <option ng-repeat="obj in lstLevelHarmOther" value="{{obj.id}}">{{obj.name}}</option>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='546604'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
+                                                <option value="">Select How was the person affected</option>
+                                                <option ng-repeat="obj in lstLevelHarmPatient" value="{{obj.id}}">{{obj.name}}</option>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='545642'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
+                                                <option value="">Select How was the person affected</option>
+                                                <option ng-repeat="obj in lstLevelHarmHCP" value="{{obj.id}}">{{obj.name}}</option>
+                                      	   </select>
+                                      </div> 
                                  </div>
                              </div>
                         </div>
