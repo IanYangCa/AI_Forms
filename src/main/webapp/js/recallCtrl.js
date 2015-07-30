@@ -108,7 +108,7 @@ formApp.directive('checkReporterType', function() {
 	      scope.$watch(attrs.ngModel, function() {
 	         var thisElementVal = ele.val();		      
 	      			//importer
-	         if(thisElementVal=='51749')
+	         if(thisElementVal=='51749' || thisElementVal=='545597')
 	    	 { 
         	 $("input[name^='manufacturer_organizationName']").prop("required", true);        	
         	 $("input[name^='manufacturer_personName']").prop("required", true);        	
@@ -122,11 +122,10 @@ formApp.directive('checkReporterType', function() {
 	         //manufacturer
 	         else if(thisElementVal=='51751')
 	         {
-			 scope.submitter.onBehalfManufacturer="";
-			 $(scope.devices.device).each(function()
-	   			{
+			// $(scope.devices.device).each(function()
+	   		//	{
 	        		this.manufacturer={};
-	   			});
+	   		//	});
         	 $("input[name^='manufacturer_organizationName']").prop("required", false);        
         	 $("input[name^='manufacturer_personName']").prop("required", false);    
         	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
@@ -323,11 +322,11 @@ formApp.directive('checkReportType', function() {
    
     $scope.devices = {};
     
-    $scope.devices.device=[{'organizations':{'organization':[{}]},'manufacturer':{}}];
+    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
 	$scope.devices.device.organizations={};
 	$scope.devices.device.organizations.organization=[{}];
     $scope.addDevice = function () {
-	  $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturer':{}});
+	  $scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
      };    
          
     $scope.deleteDevice = function (index) {
@@ -445,16 +444,6 @@ formApp.directive('checkReportType', function() {
         {"id": "545597", "name": "Importateur en tant que fabricant"}
      ];
     
-     $scope.lstOnBehalfManufacturer= [
-        {"id": "545597", "name": "Yes"},                
-        {"id": "0", "name": "No"}
-     ];
-     
-     $scope.lstOnBehalfManufacturerF= [
-        {"id": "545597", "name": "Oui"},                
-        {"id": "0", "name": "Non"}
-     ];   
-    
      $scope.lstOrganizationType= [
         {"id": "51749", "name": "Importer"},       
         {"id": "51751", "name": "Manufacturer"}
@@ -508,13 +497,23 @@ formApp.directive('checkReportType', function() {
      ];
      
      $scope.lstIncidentReported= [
-        {"id": "545677", "name": "Yes"},
-        {"id": "545678", "name": "No"}
+      {"id": "545677", "name": "Yes"},
+      {"id": "545678", "name": "No"}
+     ]; 
+                                                                           
+     $scope.lstIncidentReportedF= [
+      {"id": "545677", "name": "Oui"},
+      {"id": "545678", "name": "Non"}
+     ]; 
+     
+     $scope.lstIncidentReportedImporter= [
+        {"id": "545679", "name": "Yes"},
+        {"id": "545680", "name": "No"}
      ]; 
                                       
-     $scope.lstIncidentReportedF= [
-        {"id": "545677", "name": "Oui"},
-        {"id": "545678", "name": "Non"}
+     $scope.lstIncidentReportedImporter= [
+        {"id": "545679", "name": "Oui"},
+        {"id": "545680", "name": "Non"}
      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------

@@ -78,7 +78,6 @@ formApp.directive('checkReporterType', function() {
 	         //agent
 	         if(thisElementVal==538276)
 	         {
-				 scope.submitter.onBehalfManufacturer="";
 				 $(scope.devices.device).each(function()
 	   			{
 	        		this.manufacturer={};
@@ -89,7 +88,6 @@ formApp.directive('checkReporterType', function() {
 	         {
 				 scope.complainant={};
 				 scope.investigation={};
-				 scope.submitter.onBehalfManufacturer="";
 				 scope.submitter.organizationIdentifier="";
 				 scope.investigation.predictedFinalDate ="";
 				 scope.investigation.investigativeActionsTimeline="";
@@ -100,7 +98,7 @@ formApp.directive('checkReporterType', function() {
 
 	         }
 			//importer
-	         else if(thisElementVal==51749)
+	         else if(thisElementVal==51749 || thisElementVal==545597)
 	    	 {
 	        	 $("#manufacturer_lkpContactContextId").prop("required", true);	        	
             	 $("#manufacturer_organizationName").prop("required", true);  
@@ -131,7 +129,6 @@ formApp.directive('checkReporterType', function() {
 	         //manufacturer
 	         else if(thisElementVal==51751)
 	         { 
-			 scope.submitter.onBehalfManufacturer="";
 			 $(scope.devices.device).each(function()
 	   			{
 	        		this.manufacturer={};
@@ -701,26 +698,19 @@ formApp.directive('checkBoxList', function() {
         {"id": "538276", "name": "Agent"},       
         {"id": "538274", "name": "Health Care Provider"},
         {"id": "51749", "name": "Importer"},
-        {"id": "51751", "name": "Manufacturer"}
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "545597", "name": "Importer as Manufacturer"}
+        
      ];
                               
      $scope.lstReporterTypeF= [
         {"id": "538276", "name": "Agent"},           
         {"id": "51751", "name": "Fabricant"},
         {"id": "538274", "name": "Fournisseur de soins de santé"},
-        {"id": "51749", "name": "Importateur"}
+        {"id": "51749", "name": "Importateur"},
+        {"id": "545597", "name": "Importateur en tant que fabricant"}
      ];
-    
-     $scope.lstOnBehalfManufacturer= [
-        {"id": "1", "name": "Yes"},                
-        {"id": "0", "name": "No"}
-     ];
-     
-     $scope.lstOnBehalfManufacturerF= [
-        {"id": "1", "name": "Oui"},                
-        {"id": "0", "name": "Non"}
-     ];
-   
+       
      $scope.lstComplainantType= [
         {"id": "51746", "name": "Consumer"},       
         {"id": "538274", "name": "Health Care Provider"},
@@ -773,13 +763,13 @@ formApp.directive('checkBoxList', function() {
    
      $scope.lstRelationshipToAffectedPrsn= [
         {"id": "538274", "name": "Health Care Provider"},                                  
-        {"id": "2", "name": "Patient"}, 
+        {"id": "546604", "name": "Patient"}, 
         {"id": "51769", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
         {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
-        {"id": "2", "name": "Patient"}, 
+        {"id": "546604", "name": "Patient"}, 
         {"id": "51769", "name": "Autre"}
      ];
   

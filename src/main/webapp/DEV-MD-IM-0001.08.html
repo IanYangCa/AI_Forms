@@ -63,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-IM-0002-008.html">Français</a></li>
+            <li><a lang="fr" href="DEV-MD-IM-0002-08.html">Français</a></li>
           </ul>
         </div>
       </div>
@@ -211,24 +211,12 @@
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
+                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
                         <div class="col-sm-10">
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true"/>
                         </div>                            
                    </div>
-            </div>
-            <div class="col-md-6 pull-right">
-                 <div class="form-group">
-                	  <div ng-show="submitter.lkpContactContextId=='51749'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Are you designated to report on behalf of manufacturer as per paragraph 61.1 of Medical Device Regulations?: </span></label><br>
-	                       <div class="col-sm-10">
-	                            <select class="form-control" id="submitter_onBehalfManufacturer" name="submitter_onBehalfManufacturer" ng-model="submitter.onBehalfManufacturer">
-	                                    <option value="">Select a value</option>
-	                                    <option ng-repeat="obj in lstOnBehalfManufacturer" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
-	                       </div>
-	                  </div>   
-       			 </div>
-            </div>
+            </div>      
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">		
@@ -375,7 +363,7 @@
          </div>        
     </div>
     <div class="complainant">
-       <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">    
+       <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">    
          <h2>Who informed you of the incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
@@ -1262,7 +1250,7 @@
 	    </div>
 	</div>             
     <div id="investigation">
-    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">      
+    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -1360,38 +1348,7 @@
             </div>        
     </div>
     <div id="admin">       
-            <h2>Administrative Information</h2>
-                    <div>How to submit your report</div>
-                    <div class="form-group">
-                        <label for="admin_submitOption" class="required"><span class="field-name">Submit Options:</span></label><br>
-                                <div class="col-sm-10">
-                                  <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
-                                    <option value="">Select Submit Option</option>
-                                    <option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option>
-                                  </select>
-                                </div>
-                    </div>
-                       <div  ng-show="admin.submitOption==1">
-                            <p> Mail/courier the CD/DVD to:<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Health Canada<br> 
-					   			Address Locator 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            </p>
-                        </div>
-                        <div  ng-show="admin.submitOption==2">
-                            <p> Mail/courier the printed report to:<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Health Canada<br> 
-					   			Address Locator 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            <p>
-                        </div>
-                        <div  ng-show="admin.submitOption==0">							
+            <h2>Administrative Information</h2>	
 								<p>	To submit online follow these steps:<br><br>
 									Before you begin, ensure your internet connection is active.<br>
 									<ol>
@@ -1417,7 +1374,7 @@
 									It is recommended to keep a copy for your own records.<br>
 									Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
 							</p>		  				
-		  		       </div>
+		  		      
                         <div class="row">
                             <div class="pull-right">
                                 <div class="form-group">
@@ -1437,7 +1394,7 @@
                                 </div>
                             </div>                            
                         </div>
-                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-DM-0001.08'" value="MD-DM-0001.08">
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-IM-0001.08'" value="MD-IM-0001.08">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">                        
                         <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">

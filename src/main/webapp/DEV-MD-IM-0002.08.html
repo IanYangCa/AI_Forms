@@ -63,7 +63,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-IM-0001-008.html">English</a></li>
+            <li><a lang="fr" href="DEV-MD-IM-0001-08.html">English</a></li>
           </ul>
         </div>
       </div>
@@ -213,24 +213,12 @@
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751"><label for="submitter_organizationIdentifier"><span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada :</span></label><br>
+                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597""><label for="submitter_organizationIdentifier"><span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada :</span></label><br>
                         <div class="col-sm-10">
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº d’identification de l’établissement" maxlength="6" data-rule-digits="true"/>
                         </div>                            
                    </div>
-            </div>
-            <div class="col-md-6 pull-right">
-                 <div class="form-group">
-                	  <div ng-show="submitter.lkpContactContextId=='51749'"><label for="submitter_onBehalfManufacturer"><span class="field-name">Est-ce que vous êtes confiés de rapporter au nom du fabricant conformément au paragraphe 61.1?</span></label><br>
-	                       <div class="col-sm-10">
-	                            <select class="form-control" id="submitter_onBehalfManufacturer" name="submitter_onBehalfManufacturer" ng-model="submitter.onBehalfManufacturer">
-	                                    <option value="">Sélectionnez une valeur</option>
-	                                    <option ng-repeat="obj in lstOnBehalfManufacturerF" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
-	                       </div>
-	                  </div>   
-       			 </div>
-            </div>
+            </div>      
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">		
@@ -377,7 +365,7 @@
          </div>        
     </div>
     <div class="complainant">
-       <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">    
+       <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">    
          <h2>Qui vous a informé de l'incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
@@ -1264,7 +1252,7 @@
 		</div>
 	</div>           
     <div id="investigation">
-    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751">      
+    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
             <h2>Mesure d'enquête et échéanciers</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -1362,37 +1350,6 @@
     </div>
     <div id="admin">       
             <h2>Renseignements administratifs</h2>
-                    <div>Comment soumettre le rapport</div>
-                    <div class="form-group">
-                        <label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre :</span></label><br>
-                                <div class="col-sm-10">
-                                  <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
-                                    <option value="">Sélectionnez comment soumettre</option>
-                                    <option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
-                                  </select>
-                                </div>
-                    </div>
-                       <div  ng-show="admin.submitOption==1">
-                            <p> Envoyez-le CD/DVD par courrier ou messagerie à :<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Santé Canada,<br> 
-					   			Indice de l'adresse : 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            </p>
-                        </div>
-                        <div  ng-show="admin.submitOption==2">
-                            <p> Envoyez-le par courrier ou messagerie à :<br><br>
-                                Canada Vigilance - Medical Device Problem Reporting Program<br> 
-   								Marketed Health Products Directorate<br>
-					   			Santé Canada,<br> 
-					   			Indice de l'adresse : 0701E <br>
-					   			200 Tunney’s Pasture Driveway<br>
-					   			Ottawa (Ontario) K1A 0K9<br>
-                            <p>
-                        </div>
-                        <div  ng-show="admin.submitOption==0">
 								<p>	Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
 									Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
 									<ol>
@@ -1419,7 +1376,7 @@
 									S'il vous plaît noter que si vous choisissez de soumettre ce formulaire en ligne, Santé Canada ne garantit pas la sécurité de vos renseignements pendant qu'ils se déplacent
 									sur Internet.<br>
 								</p>
-		  		        </div>
+		  		      
                         <div class="row">
                             <div class="pull-right">
                                 <div class="form-group">
