@@ -462,7 +462,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 			                                                  $scope.totalFileSize,$scope.documents.document,
 			                                                  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
 			                                                  'subscribe_link');}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+			                                                                    $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'subscribe_link');}
 	// End: handle adding/removing documents.
 	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
