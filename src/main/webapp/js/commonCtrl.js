@@ -431,7 +431,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						//end 
 			},
 			//Delete document from document array
-			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			deleteDocument : function (index,scope,timeout,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
 			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
@@ -445,6 +445,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				      	 totalFileSize.size =totalFileSizeTemp;
 				    }
 			        documents.splice(index, 1);
+			        
+			        var currentNumberOfFiles = scope.documents.document.length;
+			        
+			        // Set focus on the appropriate element.
+			        // If the document block to be removed is in the middles of the documents section,
+			        // set focus on the first element of the next document block.
+			        // If the document block is at the end of the documents section, and
+			        // if there is no next document block, set focus on the subscribe link in the next section.
+			        // If only document block is left, set focus on the remove all documents button.
+			        if (index == currentNumberOfFiles) {
+			        	if (currentNumberOfFiles != 0) {
+				        	angular.element("#remove_all_documents").focus();
+			        	} else {
+			        		angular.element("#subscribe_link").focus();
+			        	}
+			        } else {
+			        	timeout(function () {
+			        		angular.element("#document_fileDataUrl_" + index).focus();
+						});
+			        }
 			},
 			//delete all documents from the docuemnt array
 			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
@@ -452,11 +472,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				angular.forEach(documents, function(value, key) 
 				{						   	
 					documents.splice(key);						    
-				 });
-			    	totalFileSize.size= 0;
-			    	fileCheckingError.splice(1);
-			    	filesRejected.splice(1); 
-			    	fileSuccessMessage={'successMessage':''};
+				});
+		    	totalFileSize.size= 0;
+		    	fileCheckingError.splice(1);
+		    	filesRejected.splice(1); 
+		    	fileSuccessMessage={'successMessage':''};
+		    	
+		    	// Set focus on the subscribe link in the next section.
+		    	angular.element("#subscribe_link").focus();
 			},
 			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
@@ -1124,25 +1147,31 @@ function createCustomAlert(txt) {
 };
 
 function createCustomConfirm(txt) {
-d = document;
-var TITLE="MESSAGE";
-var BUTTON_TEXT_CANCEL = "cancel";
-var BUTTON_TEXT_OKAY="okay";
-if(d.getElementById("dialoxBox")) return;
-
-mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
-mObj.id = "dialoxBox";
-mObj.style.height = d.documentElement.scrollHeight + "px";
-alertObj = mObj.appendChild(d.createElement("div"));
-alertObj.id = "boxMsg";
-if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
-alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
-alertObj.style.visiblity="visible";
-h1 = alertObj.appendChild(d.createElement("h1"));
-h1.appendChild(d.createTextNode(TITLE));
-msg = alertObj.appendChild(d.createElement("p"));	
-msg.innerHTML = txt;
-btn = alertObj.appendChild(d.createElement("a"));
+	d = document;
+	var TITLE="MESSAGE";
+	var BUTTON_TEXT_CANCEL = "cancel";
+	var BUTTON_TEXT_OKAY = "okay";
+	
+	if(d.getElementById("dialoxBox")) return;
+	
+	mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+	mObj.id = "dialoxBox";
+	mObj.style.height = d.documentElement.scrollHeight + "px";
+	
+	alertObj = mObj.appendChild(d.createElement("div"));
+	alertObj.id = "boxMsg";
+	
+	if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+	alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+	alertObj.style.visiblity="visible";
+	
+	h1 = alertObj.appendChild(d.createElement("h1"));
+	h1.appendChild(d.createTextNode(TITLE));
+	
+	msg = alertObj.appendChild(d.createElement("p"));	
+	msg.innerHTML = txt;
+	
+	btn = alertObj.appendChild(d.createElement("a"));
 btn.id = "okayBtn";
 btn.appendChild(d.createTextNode(BUTTON_TEXT_OKAY));
 btn.href = "#";
@@ -1150,15 +1179,14 @@ btn.focus();
 //Important to close 
 btn.onclick = function() { removeCustomAlert();};
 btn = alertObj.appendChild(d.createElement("a"));
-btn.id = "cancelCloseBtn";
-btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
-btn.href = "#";
-btn.focus();
-btn.onclick = function() {removeCustomAlert();return false}; 
-alertObj.style.display = "block";
+	btn.id = "cancelCloseBtn";
+	btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+	btn.href = "#";
+	btn.focus();
+	btn.onclick = function() {removeCustomAlert();return false};
+	alertObj.style.display = "block";
 };
+
 function removeCustomAlert() {
-document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
+	document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
 };
-
-
