@@ -505,6 +505,9 @@ formApp.directive('checkBoxList', function() {
     $scope.populateWeightKgs = function (weightLbsValue, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].weightKgs = Number((weightLbsValue * 0.453592).toFixed(2));
 	}
+    $scope.resetAffectedPersonLkpIncidentTypeId = function (index) {
+    	$scope.incident.affectedPersons.affectedPerson[index].lkpIncidentTypeId = '';
+    };
 	   
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
@@ -698,9 +701,8 @@ formApp.directive('checkBoxList', function() {
         {"id": "538276", "name": "Agent"},       
         {"id": "538274", "name": "Health Care Provider"},
         {"id": "51749", "name": "Importer"},
-        {"id": "51751", "name": "Manufacturer"},
-        {"id": "545597", "name": "Importer as Manufacturer"}
-        
+        {"id": "545597", "name": "Importer as Manufacturer"},
+        {"id": "51751", "name": "Manufacturer"}
      ];
                               
      $scope.lstReporterTypeF= [
@@ -762,15 +764,15 @@ formApp.directive('checkBoxList', function() {
      ];   
    
      $scope.lstRelationshipToAffectedPrsn= [
-        {"id": "538274", "name": "Health Care Provider"},                                  
+        {"id": "545642", "name": "Health Care Provider"},                                  
         {"id": "546604", "name": "Patient"}, 
-        {"id": "51769", "name": "Other"}
+        {"id": "546648", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
-        {"id": "538274", "name": "Fournisseur de soins de santé"},                                  
+        {"id": "545642", "name": "Fournisseur de soins de santé"},                                  
         {"id": "546604", "name": "Patient"}, 
-        {"id": "51769", "name": "Autre"}
+        {"id": "546648", "name": "Autre"}
      ];
   
      $scope.lstGender = [
@@ -785,20 +787,52 @@ formApp.directive('checkBoxList', function() {
         {"id": "545671", "name": "Inconnu"}
      ];
     
-     $scope.lstIncidentType= [
-        {"id": "545583", "name": "Death"},                
-        {"id": "545584", "name": "Serious Injury"},
-        {"id": "545586", "name": "Injury"},
-        {"id": "545585", "name": "Potential for Death or Serious Injury"},         
-        {"id": "545587", "name": "Unknown"}
+     $scope.lstLevelHarmHCP= [
+        {"id": "545643", "name": "Death"},                
+        {"id": "545646", "name": "Serious Injury"},
+        {"id": "545644", "name": "Injury"},
+        {"id": "545645", "name": "Potential for Death or Serious Injury"},         
+        {"id": "545647", "name": "Unknown"}
      ];
 
-     $scope.lstIncidentTypeF= [
-        {"id": "545583", "name": "Décès"},                
-        {"id": "545584", "name": "Blessure grave"},
-        {"id": "545586", "name": "Blessure"},
-        {"id": "545585", "name": "Possibilité de décès ou de blessure grave"},       
-        {"id": "545587", "name": "Inconnu"}
+     $scope.lstLevelHarmHCPF= [
+        {"id": "545643", "name": "Décès"},                
+        {"id": "545646", "name": "Blessure grave"},
+        {"id": "545644", "name": "Blessure"},
+        {"id": "545645", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "545647", "name": "Inconnu"}
+     ];	
+     
+     $scope.lstLevelHarmPatient= [
+        {"id": "546605", "name": "Death"},                
+        {"id": "546608", "name": "Serious Injury"},
+        {"id": "546606", "name": "Injury"},
+        {"id": "546607", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546609", "name": "Unknown"}
+     ];
+
+     $scope.lstLevelHarmPatientF= [
+        {"id": "546605", "name": "Décès"},                
+        {"id": "546608", "name": "Blessure grave"},
+        {"id": "546606", "name": "Blessure"},
+        {"id": "546607", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546609", "name": "Inconnu"}
+     ];
+     
+     $scope.lstLevelHarmOther= [
+        {"id": "545649", "name": "Death"},                
+        {"id": "546602", "name": "Serious Injury"},
+        {"id": "546600", "name": "Injury"},
+        {"id": "546601", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546603", "name": "Unknown"}
+     ];
+
+     $scope.lstLevelHarmOtherF= [
+        {"id": "545649", "name": "Décès"},                
+        {"id": "546602", "name": "Blessure grave"},
+        {"id": "546600", "name": "Blessure"},
+        {"id": "546601", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546603", "name": "Inconnu"}
      ];	
      
      $scope.lstWeightOptions= [
@@ -974,8 +1008,7 @@ formApp.directive('checkBoxList', function() {
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 

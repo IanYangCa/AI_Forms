@@ -515,6 +515,16 @@ formApp.directive('checkReportType', function() {
         {"id": "545679", "name": "Oui"},
         {"id": "545680", "name": "Non"}
      ]; 
+     
+     $scope.lstIncidentReportedManufacturer= [
+      {"id": "545679", "name": "Yes"},
+      {"id": "545680", "name": "No"}
+     ]; 
+                                                                        
+      $scope.lstIncidentReportedManufacturer= [
+       {"id": "545679", "name": "Oui"},
+       {"id": "545680", "name": "Non"}
+      ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------
      

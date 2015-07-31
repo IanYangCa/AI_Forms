@@ -132,7 +132,7 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
                                     	//alert("asdfdf"+ attr.ngConfirmBox);
                                  //   	 var testin =  $parse(attr.ngConfirmBox)(scope);
                                     	//element.html() will retrieve the text inbetween the button tags
-                                       var msg = "Are you sure you want to " +attr.ngConfirmBox+ (element.html()).toLowerCase()+ "?";
+                                       var msg = "Are you sure you want to delete?";// +attr.ngConfirmBox+ (element.html()).toLowerCase()+ "?";
                                        var clickAction = attr.confirmClick;
                                        element.bind('click', function(event) {
                                     	   //Format window.confirm pop up box

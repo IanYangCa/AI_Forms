@@ -514,7 +514,7 @@
                                            <div class="col-sm-10">
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
-                            	                    <option ng-repeat="obj in lstIncidentReported" value="{{obj.id}}">{{obj.name}}</option>
+                            	                    <option ng-repeat="obj in lstIncidentReportedManufacturer" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
                                           </div>
                                       </div>
@@ -711,21 +711,14 @@
 					            </div>
 						   </div>
 						   <div class="row">
-					        <!--      <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
-				                          <div class="col-sm-10">
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
-				                          </div>                            
-		               				 </div>
-					            </div>-->
-					            <div class="col-md-6 pull-right">
+					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="organization_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address: (number and street)</span></label><br>
 					                      <div class="col-sm-10">
 					                           <textarea class="form-control" id="organization_address_{{$parent.$index}}{{$index}}" name="organization_address_{{$parent.$index}}{{$index}}" ng-model="organization.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
 					                      </div>
 					                 </div>
 					            </div>
-					             <div class="col-md-6 pull-left">
+					             <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="organization_city_{{$parent.$index}}{{$index}}"><span class="field-name">City:</span></label><br>
 					                      <div class="col-sm-10">
 					                           <textarea class="form-control" id="organization_city_{{$parent.$index}}{{$index}}" name="organization_city_{{$parent.$index}}{{$index}}" ng-model="organization.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
@@ -734,9 +727,14 @@
 					            </div>
 		          		   </div>
 		          		   <div class="row">
-					           
-					         
-					            <div class="col-md-6 pull-left">
+					           <div class="col-md-6 pull-left">
+					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Postal Code:</span></label><br>
+					                      <div class="col-sm-10">
+					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Postal Code" maxlength="10"/>
+					                      </div>
+					                 </div>
+					            </div>
+					            <div class="col-md-6 pull-right">
 					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country:</span></label><br>
 					                     <div class="col-sm-10">
 					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}" ng-model="organization.lstCountry" 
@@ -748,7 +746,10 @@
 					                      </div>
 					                </div>
 					            </div>
-					             <div class="col-md-6 pull-right">
+					           
+				       	   </div>
+				       	   <div class="row">
+					        	<div class="col-md-6 pull-right">
 					              	  <div class="form-group">					                       
 					                       <div ng-show="organization.lstCountry=='Other'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region:</span></label><br>
 					                            <div class="col-sm-10">
@@ -760,11 +761,8 @@
 					                       </div>                    
 					               	</div>
 					               	<input type="hidden" id="organization_provinceRegion_{{$parent.$index}}{{$index}}" name="organization_provinceRegion_{{$parent.$index}}{{$index}}" ng-model="organization.provinceRegion" value="">
-					            </div>
-				       	   </div>
-				       	   <div class="row">
-					        	
-					            <div class="col-md-6 pull-left">
+					           </div>
+					        <div class="col-md-6 pull-left">
 					                <div class="form-group">
 					                         <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country:</span></label><br>
 					                              <div class="col-sm-10">
@@ -795,27 +793,18 @@
 					           </div>
 					           <input type="hidden" id="organization_country_{{$parent.$index}}{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
 				        	
-					             <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Postal Code:</span></label><br>
-					                      <div class="col-sm-10">
-					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Postal Code" maxlength="10"/>
-					                      </div>
-					                 </div>
-					            </div>	
+					           
 				        	</div>
-				        	<!-- <div class="row">
-					        					            
-				           </div>-->
 				           <div class="row">
 				             
-						   		<div class="col-md-6 pull-right">				   			 
+						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Name: (first name and last name)</span></label><br>
 						                  <div class="col-sm-10">
 						                       <textarea class="form-control" type="text" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Name" maxlength="50"></textarea>
 						                   </div>
 						             </div>				            
 								</div>
-								<div class="col-md-6 pull-left"> 	
+								<div class="col-md-6 pull-right"> 	
 									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title:</span></label><br>
 				                          <div class="col-sm-10">
 				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
@@ -824,6 +813,13 @@
 						    	</div>
 						    </div>
 						    <div class="row">
+						    <div class="col-md-6 pull-left">	    		
+									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone: (area code and telephone number)</span><br></label><br>
+				                            <div class="col-sm-10">
+				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+				                            </div>
+				                	</div>	    		    		
+						    	</div>
 						   		<div class="col-md-6 pull-right">  
 									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email: </span><br></label><br>
 				                            <div class="col-sm-10">
@@ -831,23 +827,17 @@
 				                            </div>
 				                	</div>
 						    	</div>
-						    	<div class="col-md-6 pull-left">	    		
-									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone: (area code and telephone number)</span><br></label><br>
-				                            <div class="col-sm-10">
-				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50"/>
-				                            </div>
-				                	</div>	    		    		
-						    	</div>
+						    	
 						   </div>
 						   <div class="row">
-                                 <div class="col-md-6 pull-right">
+                                 <div class="col-md-6 pull-left">
                                       <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Fax: (area code and fax number)</span> </label><br>
                                            <div class="col-sm-10">
                                                 <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Fax" maxlength="50"/>
                                            </div>
                                       </div>
                                  </div>
-                                 <div class="col-md-6 pull-left">
+                                 <div class="col-md-6 pull-right">
                                       <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label><br>
                                            <div class="col-sm-10">
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
@@ -869,7 +859,7 @@
                                  </div>
                            </div>    
 						   <div class="col-sm-10">			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box>Remove Organization # {{$index + 1}}</button>
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box>Remove Importer # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
