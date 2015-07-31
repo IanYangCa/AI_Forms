@@ -431,7 +431,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						//end 
 			},
 			//Delete document from document array
-			deleteDocument : function (index,scope,timeout,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			deleteDocument : function (index,scope,timeout,
+					                   fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg,
+					                   idOfFirstElementInNextSection)
 			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
@@ -458,7 +460,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			        	if (currentNumberOfFiles != 0) {
 				        	angular.element("#remove_all_documents").focus();
 			        	} else {
-			        		angular.element("#subscribe_link").focus();
+			        		angular.element("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {
 			        	timeout(function () {
