@@ -651,13 +651,13 @@
                                       	   </select>
                                       </div> 
                                       <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='545642'">
-                                          <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId">
                                                 <option value="">Sélectionnez comment était la personne</option>
                                                 <option ng-repeat="obj in lstLevelHarmHCP" value="{{obj.id}}">{{obj.name}}</option>
-                                          </select>
-                                      </div>
+                                      	   </select>
+                                      </div> 
                                  </div>
-                             </div>
+                             </div>                            
                         </div>
                         <div class="row">
                              <div class="col-md-6 pull-left">

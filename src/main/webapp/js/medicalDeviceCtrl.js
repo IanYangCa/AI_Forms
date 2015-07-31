@@ -508,7 +508,11 @@ formApp.directive('checkBoxList', function() {
     $scope.resetAffectedPersonLkpIncidentTypeId = function (index) {
     	$scope.incident.affectedPersons.affectedPerson[index].lkpIncidentTypeId = '';
     };
+<<<<<<< HEAD
 	   
+=======
+    
+>>>>>>> ac5f9f9bf08d1f737201abfbc8e006fd2804793a
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     });
@@ -793,6 +797,7 @@ formApp.directive('checkBoxList', function() {
         {"id": "545644", "name": "Injury"},
         {"id": "545645", "name": "Potential for Death or Serious Injury"},         
         {"id": "545647", "name": "Unknown"}
+<<<<<<< HEAD
      ];
 
      $scope.lstLevelHarmHCPF= [
@@ -833,7 +838,49 @@ formApp.directive('checkBoxList', function() {
         {"id": "546600", "name": "Blessure"},
         {"id": "546601", "name": "Possibilité de décès ou de blessure grave"},       
         {"id": "546603", "name": "Inconnu"}
+=======
+     ];
+
+     $scope.lstLevelHarmHCPF= [
+        {"id": "545643", "name": "Décès"},                
+        {"id": "545646", "name": "Blessure grave"},
+        {"id": "545644", "name": "Blessure"},
+        {"id": "545645", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "545647", "name": "Inconnu"}
+>>>>>>> ac5f9f9bf08d1f737201abfbc8e006fd2804793a
      ];	
+     
+     $scope.lstLevelHarmPatient= [
+        {"id": "546605", "name": "Death"},                
+        {"id": "546608", "name": "Serious Injury"},
+        {"id": "546606", "name": "Injury"},
+        {"id": "546607", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546609", "name": "Unknown"}
+     ];
+
+     $scope.lstLevelHarmPatientF= [
+        {"id": "546605", "name": "Décès"},                
+        {"id": "546608", "name": "Blessure grave"},
+        {"id": "546606", "name": "Blessure"},
+        {"id": "546607", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546609", "name": "Inconnu"}
+     ];
+     
+     $scope.lstLevelHarmOther= [
+        {"id": "545649", "name": "Death"},                
+        {"id": "546602", "name": "Serious Injury"},
+        {"id": "546600", "name": "Injury"},
+        {"id": "546601", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546603", "name": "Unknown"}
+     ];
+
+     $scope.lstLevelHarmOtherF= [
+        {"id": "545649", "name": "Décès"},                
+        {"id": "546602", "name": "Blessure grave"},
+        {"id": "546600", "name": "Blessure"},
+        {"id": "546601", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546603", "name": "Inconnu"}
+     ];
      
      $scope.lstWeightOptions= [
         {"id": "1", "name": "Kg"},                
@@ -1005,8 +1052,8 @@ formApp.directive('checkBoxList', function() {
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'},{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'complainant', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]}, 
                                {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
-                                {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
