@@ -1,6 +1,7 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	 $scope.$on('$locationChangeStart', function( event ) {
 	        var answer = confirm("Are you sure you want to leave this page?")
 	        if (!answer) {
@@ -416,8 +417,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(
+            						  index,$scope,$timeout,
+            						  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  $scope.totalFileSize,$scope.documents.document,
+            						  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  'admin_lkpHowAwareIncdtId');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'admin_lkpHowAwareIncdtId');}
 	// End: handle adding/removing documents.
 		
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
@@ -436,8 +444,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
     $scope.deleteAffectedPerson = function (index) {
         $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-        var currentSize = $scope.incident.affectedPersons.length;
+        var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
         $scope.incident.totalAffectedPersons.size = currentSize;
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
+        
+        // Set focus to the first element of the next affected person block.
+        // If there is no next block, set focus on the "Add a Person" button.
+        if (index == currentSize) {
+        	angular.element("#affectedPerson_addPerson").focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#affectedPerson_incidentExperiencedDate_" + index).focus();
+			});
+        }
     };
     
     $scope.resetAgeInMonthsAndYears = function (index) {
@@ -451,6 +471,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     
     $scope.$on('ngRepeatFinished', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added affected person block.
+    	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    	
+    	// Note if there is only one element, don't set focus 
+    	// because it is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#affectedPerson_incidentExperiencedDate_" + indexOfLastElement).focus();
+    	}
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
