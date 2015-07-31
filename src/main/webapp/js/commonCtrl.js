@@ -132,7 +132,7 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
                                     	//alert("asdfdf"+ attr.ngConfirmBox);
                                  //   	 var testin =  $parse(attr.ngConfirmBox)(scope);
                                     	//element.html() will retrieve the text inbetween the button tags
-                                       var msg = "Are you sure you want to delete?";// +attr.ngConfirmBox+ (element.html()).toLowerCase()+ "?";
+                                       var msg = "Are you sure you want to"+attr.ngConfirmBox+ (element.html()).toLowerCase()+ "?";
                                        var clickAction = attr.confirmClick;
                                        element.bind('click', function(event) {
                                     	   //Format window.confirm pop up box
@@ -431,7 +431,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						//end 
 			},
 			//Delete document from document array
-			deleteDocument : function (index,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			deleteDocument : function (index,scope,timeout,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
 			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
@@ -445,6 +445,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				      	 totalFileSize.size =totalFileSizeTemp;
 				    }
 			        documents.splice(index, 1);
+			        
+			        var currentNumberOfFiles = scope.documents.document.length;
+			        
+			        // Set focus on the appropriate element.
+			        // If the document block to be removed is in the middles of the documents section,
+			        // set focus on the first element of the next document block.
+			        // If the document block is at the end of the documents section, and
+			        // if there is no next document block, set focus on the subscribe link in the next section.
+			        // If only document block is left, set focus on the remove all documents button.
+			        if (index == currentNumberOfFiles) {
+			        	if (currentNumberOfFiles != 0) {
+				        	angular.element("#remove_all_documents").focus();
+			        	} else {
+			        		angular.element("#subscribe_link").focus();
+			        	}
+			        } else {
+			        	timeout(function () {
+			        		angular.element("#document_fileDataUrl_" + index).focus();
+						});
+			        }
 			},
 			//delete all documents from the docuemnt array
 			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
@@ -457,6 +477,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
 			    	fileSuccessMessage={'successMessage':''};
+		    	
+		    	// Set focus on the subscribe link in the next section.
+		    	angular.element("#subscribe_link").focus();
 			},
 			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
