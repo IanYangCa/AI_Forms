@@ -469,7 +469,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			        }
 			},
 			//delete all documents from the docuemnt array
-			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
+			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage,idOfFirstElementInNextSection)
 			{  
 				angular.forEach(documents, function(value, key) 
 				{						   	
@@ -481,7 +481,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		    	fileSuccessMessage={'successMessage':''};
 		    	
 		    	// Set focus on the subscribe link in the next section.
-		    	angular.element("#subscribe_link").focus();
+		    	angular.element("#" + idOfFirstElementInNextSection).focus();
 			},
 			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
