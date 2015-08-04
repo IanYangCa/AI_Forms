@@ -56,11 +56,11 @@ fieldset.checkboxFieldset div label {
 	margin-left:55px;
 }
 
-#boxMsg #cancelCloseBtn{
+#boxMsg #noBtn{
 	display:block;
 	float:right;
 	position:relative;
-	margin: 5px 10px 10px 5px;
+	margin: 15px 10px 10px 5px;
 	padding:7px;
 	border:0 none;
 	width:70px;
@@ -72,12 +72,12 @@ fieldset.checkboxFieldset div label {
 	border-radius: 3px;
 	text-decoration:none;
 }
-#boxMsg #okayBtn{
+#boxMsg #yesBtn{
 	display:block;
 	float:right;
 	position:relative;
 	/*margin:5px auto;*/
-	margin: 5px 10px 10px 5px;	
+	margin: 15px 10px 10px 5px;	
 	padding:7px;
 	border:0 none;
 	width:70px;
