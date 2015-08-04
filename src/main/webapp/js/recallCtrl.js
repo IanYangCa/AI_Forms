@@ -55,10 +55,10 @@ formApp.directive('checkDocumentType', function() {
 	    	 
 	    	  angular.forEach(scope.documents.document, function(value, key) {
 	    		 
-					if (value.fileType=='545599') {							
+					if (value.documentType=='545599') {							
 						isMatchCommunication=true;
 					}
-					else if(value.fileType=='545598')
+					else if(value.documentType=='545598')
 					{
 						isMatchRisk=true;
 					}

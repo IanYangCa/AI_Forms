@@ -483,7 +483,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				      	{	
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'fileType': '','fileTitle':'','fileSize':size })});
+							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'documentType': '','documentTitle':'','fileSize':size })});
 				      	}
 			        	else
 			        	{	
