@@ -551,6 +551,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				angular.forEach(documents, function(value, key) 
 				{						   	
 					documents.splice(key);						    
+
 				 });
 			    	totalFileSize.size= 0;
 			    	fileCheckingError.splice(1);
@@ -1274,8 +1275,7 @@ btn.focus();
 btn.onclick = function() {removeCustomAlert();return false}; 
 alertObj.style.display = "block";
 };
+
 function removeCustomAlert() {
-document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
+	document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
 };
-
-
