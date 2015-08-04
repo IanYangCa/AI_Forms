@@ -543,7 +543,7 @@ formApp.directive('checkReportType', function() {
                                 {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
+                                {'section': 'form', 'fields': [{'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";

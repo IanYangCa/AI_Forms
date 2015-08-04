@@ -178,7 +178,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
-                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
+                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
@@ -195,7 +195,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
 
     $scope.importFormData = function() {
-    	commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+    	commonCtrlMethods.formDataImport($scope);
     };
 
     $scope.exportModel = function () {
