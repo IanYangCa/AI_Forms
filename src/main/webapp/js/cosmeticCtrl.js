@@ -38,8 +38,8 @@ formApp.directive('lowerLimit', function() {
  	        	var idStr = ele.attr("id");
  	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
  	        	var range = idStr.replace("lowerlimit","range");
- 	        	$("#" + lowerLimit).focus();
- 	        	$("#" + range).focus();  
+ 	        	angular.element("#" + lowerLimit).focus();
+ 	        	angular.element("#" + range).focus();  
  	         }
  	        	   
 	      });
@@ -59,8 +59,8 @@ formApp.directive('upperLimit', function() {
 	 	        	var idStr = ele.attr("id");
 	 	        	var lowerLimit = idStr.replace("upperlimit","lowerlimit");
 	 	        	var range = idStr.replace("upperlimit","range");	 	        	 	        	
-	 	        	$("#" + lowerLimit).focus();
-	 	        	$("#" + range).focus();
+	 	        	angular.element("#" + lowerLimit).focus();
+	 	        	angular.element("#" + range).focus();
  	         }
 	      });
 	    }
@@ -250,7 +250,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     $scope.searchIngredient = function(name,index)
     {
         var language = $( "html" ).attr("lang");
-        $scope.ajaxIngredientSearchErrorMessage.errorMessage="";
+		var errorMessage ="";
 		if(name!="" && name!=undefined)
 		{
 			 $scope.callAjax(name,index,language);  
@@ -259,13 +259,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 	        {
 	            if(language=="en")
 	            {
-	            $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessage[1].value;
+			   		errorMessage=$scope.ingredientSearchErrorMessage[1].value;
 	            }
 	            else if(language=="fr")
 	            {
-	                $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
+					errorMessage=$scope.ingredientSearchErrorMessageF[1].value;
 	            }
-	            
+				angular.forEach($scope.ingredients.ingredient, function(value, key) 
+     			{
+					if(key==index)
+					{	
+						//Add error message to ingredient object error message field				    	
+							value.errorMessage=errorMessage;
+	            }
+     			});	            
 	        }
     };
     //Ajax call
@@ -298,13 +305,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     {  
     	 var language = this.map['language'];
     	 var index = this.map['index'];
+		 var errorMsg="";
          if(language=="en")
          {
-             $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessage[0].value;
+			errorMsg=$scope.ingredientSearchErrorMessage[0].value;
          }
          else if(language=="fr")
          {
-             $scope.ajaxIngredientSearchErrorMessage.errorMessage=$scope.ingredientSearchErrorMessageF[0].value;
+			 errorMsg=$scope.ingredientSearchErrorMessageF[0].value;
          }
          
          $scope.$apply(function() { 
@@ -318,6 +326,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
      		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
      		    	var lkpIngredId =$scope.lkpIngredientValidationIdsE[5].lkpId;     		    	
      		    		value.lkpIngredientValidationId=lkpIngredId;
+						value.errorMessage=errorMsg;
      		    }
      		});
      	});    
@@ -352,6 +361,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     		    		value.conditionTextE=conditionText;
     		    		value.conditionTextF=conditionText;
     		    		value.externalIdentifier = data.id;   				    	        
+						value.errorMessage="";
     		    }
     		});
     	});    	
@@ -393,6 +403,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	ingredient.range="";
     }
   //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
+	
+	   // CONFIRM BOX MESSAGES
+	$scope.deleteOtherProductMsg="other product name";
+	$scope.deleteContactMsg="contact";
+	$scope.deleteIngredientMsg="ingredient";
+	
+	$scope.deleteOtherProductMsgF="autre nom";
+	$scope.deleteContactMsgF="personne-ressource";
+	$scope.deleteIngredientMsgF="ingredient";
+
+	
+	
+	//END OF CONFIRM BOX MESSAGES
 	
   //----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
     $scope.product.areas={};
@@ -670,7 +693,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'}]}, 
+       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
        	                 {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];

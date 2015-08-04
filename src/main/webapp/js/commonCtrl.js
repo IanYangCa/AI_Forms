@@ -57,6 +57,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
 				
+					 // CONFIRM BOX MESSAGES
+					$scope.deleteDocumentMsg = "document";
+					$scope.deleteAllDocumentsMsg ="documents";
+					
+				
 				}
 				else if (language=='fr')
 				{
@@ -80,6 +85,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
+					
+					// CONFIRM BOX MESSAGES
+					$scope.deleteDocumentMsg = "document (fr)";
+					$scope.deleteAllDocumentsMsg ="documents (fr)";
 				}
 	   		}
 		};
@@ -121,30 +130,98 @@ angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
     }
 });
 
-//Open a confirm dialogue box.  Call the window.confirm method to format the confirm box and to add button
-//This method will capture the clicking action of the "okay" button to activate the delete method.
-//The default cancel button from the confirm  box will be use to cancel the box.
+//Open a confirm dialogue box.  Call the window.confirm method to format the confirm box and to add buttons
+//This method will capture the clicking action of the "yes" button to activate the delete method.
+//The default "no" button from the confirm  box will be use to cancel the box.
 angular.module('commonCtrl').directive('ngConfirmBox', [
                                  function() {
                                    return {
                                      link: function(scope, element, attr) {
-                                    	// scope.okayButtonClicked=false;
-                                    	//alert("asdfdf"+ attr.ngConfirmBox);
-                                 //   	 var testin =  $parse(attr.ngConfirmBox)(scope);
-                                    	//element.html() will retrieve the text inbetween the button tags
-                                       var msg = "Are you sure you want to"+attr.ngConfirmBox+ (element.html()).toLowerCase()+ "?";
+									  var messageTextBeginning;
+									  var messageTextRemoveAll;
+									 var msg = "";
+									 // alert("hhere");
+									  //This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
+									  //(e.g. document,{{$index+1}}
+									  var confirmClicktxt = attr.ngConfirmBox;
+									
+									  //Retrieve attribute value and then split the string to store specified message text values.
+									  //Text value at array position 0 is the type of object (e.g. document, affectedPerson)
+									  //Text value at array position 1 is the index value of object (e.g 1,2,3)
+									  //Note: scope.$eval() function is used to convert $index into the number value of the index
+								  var parentArray = confirmClicktxt.split(",");
+									 
+									  var language = $( "html" ).attr("lang");	
+									if(language=='en')
+									{
+										messageTextBeginning="Are you sure you want to remove ";
+										messageTextRemoveAll="all";
+									}
+									else if(language=='fr')
+									{
+										messageTextBeginning="Es-tu sure tu veux enlever ";
+										messageTextRemoveAll="tous";
+									}
+									
+									//Section has a sub section and that sub section has a sub section
+									if(parentArray.length>1)
+									{
+                                       msg = messageTextBeginning;// + parentArray[0] + " " + scope.$eval(parentArray[1]) + "?";									  
+										
+										var childArray;
+										for(var j=0; j<parentArray.length; j++)
+										{
+										   var childArray = parentArray[j].split(":");
+											msg=msg + " " + childArray[0] + " " + scope.$eval(childArray[1]); 
+										}
+										msg = msg + "?";
+									}
+									else
+									{
+										//If the input has the structure affectedPerson:index1
+										//Section only has one sub section
+										var childArray= parentArray[0].split(":");
+										
+										if(childArray.length>1)
+										{ 
+											msg = messageTextBeginning+ " " + childArray[0]+" "+ scope.$eval(childArray[1])+ "?";
+										}
+										//If the input has the structure documents
+										//Message for remove all of the specified objects (e.g. remove all documents
+										else
+										{
+											msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
+										}
+									}
+									
                                        var clickAction = attr.confirmClick;
                                        element.bind('click', function(event) {
                                     	   //Format window.confirm pop up box
                                     	   window.confirm(msg);
-                                    	   //Check if the okay button from the dialog box has been clicked
+                                    	   //Check if the yes button from the dialog box has been clicked
                                     	   //If clicked set buttonClicked status to true
-                                    	   $("#okayBtn").click(function()
+                                    	   $("#yesBtn").click(function()
                                     	   {
                                     		   scope.$eval(clickAction);
                                                scope.$apply();
                                                return false;
                                     	   });
+										   //Set focus on yes button when tab or shift tab keys are clicked. 
+										   $("#noBtn").keydown(function(e) {
+											   var code = e.keyCode || e.which;
+											   if (code == '9') {
+												 $('#yesBtn').focus();
+											   return false;
+											   }
+											});
+										     //Set focus on no button  when tab or shift tab keys are clicked. 
+										    $("#yesBtn").keydown(function(e) {
+											   var code = e.keyCode || e.which;
+											   if (code == '9') {
+												 $('#noBtn').focus();
+											   return false;
+											   }
+											});
                                        });
                                      }
                                    };
@@ -431,7 +508,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						//end 
 			},
 			//Delete document from document array
-			deleteDocument : function (index,scope,timeout,fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg)
+			deleteDocument : function (index,scope,timeout,
+					                   fileCheckingError,filesRejected,fileSuccessMessage,totalFileSize,documents,selectedFileSize,totalFileSizeMaxExceedMsg,
+					                   idOfFirstElementInNextSection)
 			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
@@ -458,7 +537,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			        	if (currentNumberOfFiles != 0) {
 				        	angular.element("#remove_all_documents").focus();
 			        	} else {
-			        		angular.element("#subscribe_link").focus();
+			        		angular.element("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {
 			        	timeout(function () {
@@ -467,7 +546,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			        }
 			},
 			//delete all documents from the docuemnt array
-			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage)
+			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage,idOfFirstElementInNextSection)
 			{  
 				angular.forEach(documents, function(value, key) 
 				{						   	
@@ -479,7 +558,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			    	fileSuccessMessage={'successMessage':''};
 		    	
 		    	// Set focus on the subscribe link in the next section.
-		    	angular.element("#subscribe_link").focus();
+		    	angular.element("#" + idOfFirstElementInNextSection).focus();
 			},
 			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
@@ -1122,7 +1201,7 @@ window.confirm= function (msg) {
 function createCustomAlert(txt) {
 	d = document;
 	var TITLE="MESSAGE  ";
-	var BUTTON_TEXT_CANCEL = "okay";	
+	var BUTTON_TEXT_NO = "okay";	
 	if(d.getElementById("dialoxBox")) return;
 
 	mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
@@ -1138,8 +1217,8 @@ function createCustomAlert(txt) {
 	msg = alertObj.appendChild(d.createElement("p"));	
 	msg.innerHTML = txt;
 	btn = alertObj.appendChild(d.createElement("a"));
-	btn.id = "cancelCloseBtn";
-	btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+	btn.id = "noBtn";
+	btn.appendChild(d.createTextNode(BUTTON_TEXT_NO));
 	btn.href = "#";
 	btn.focus();
 	btn.onclick = function() { removeCustomAlert(); return false};
@@ -1147,10 +1226,25 @@ function createCustomAlert(txt) {
 };
 
 function createCustomConfirm(txt) {
+	var language = $( "html" ).attr("lang");
+	var BUTTON_TEXT_NO;
+	var BUTTON_TEXT_YES;
+	var TITLE;
+	
+		if(language=='en')
+		{
+			BUTTON_TEXT_YES="yes";	
+			BUTTON_TEXT_NO="no";
+			TITLE="MESSAGE";
+		}
+		else if(language=='fr')
+		{
+			TITLE="MESSAGE";
+			BUTTON_TEXT_YES="oui";	
+			BUTTON_TEXT_NO="non";
+		}
 d = document;
-var TITLE="MESSAGE";
-var BUTTON_TEXT_CANCEL = "cancel";
-var BUTTON_TEXT_OKAY="okay";
+
 if(d.getElementById("dialoxBox")) return;
 
 mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
@@ -1166,15 +1260,15 @@ h1.appendChild(d.createTextNode(TITLE));
 msg = alertObj.appendChild(d.createElement("p"));	
 msg.innerHTML = txt;
 btn = alertObj.appendChild(d.createElement("a"));
-btn.id = "okayBtn";
-btn.appendChild(d.createTextNode(BUTTON_TEXT_OKAY));
+btn.id = "yesBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_YES));
 btn.href = "#";
 btn.focus();
 //Important to close 
 btn.onclick = function() { removeCustomAlert();};
 btn = alertObj.appendChild(d.createElement("a"));
-btn.id = "cancelCloseBtn";
-btn.appendChild(d.createTextNode(BUTTON_TEXT_CANCEL));
+btn.id = "noBtn";
+btn.appendChild(d.createTextNode(BUTTON_TEXT_NO));
 btn.href = "#";
 btn.focus();
 btn.onclick = function() {removeCustomAlert();return false}; 

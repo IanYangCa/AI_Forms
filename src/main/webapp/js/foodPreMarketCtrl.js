@@ -160,6 +160,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
     };
     // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+     // CONFIRM BOX MESSAGES
+	$scope.deleteContactMsg = "contact";
+	$scope.deleteContactMsgF ="contact";
+	
+	
+	//END OF CONFIRM BOX MESSAGES
     
     //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
@@ -203,3 +209,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};

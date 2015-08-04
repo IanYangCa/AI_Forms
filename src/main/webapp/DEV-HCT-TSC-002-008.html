@@ -375,10 +375,10 @@
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box>Enlever document {{$index +1}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
                         </div>                        
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box ng-confirm-box>Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
                 </div>
             </div>       
     </div>    

@@ -17,16 +17,16 @@ formApp.directive('setRequiredStatus', [
       return {
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
-            	 $("#investigation_investigativeActionsTimeline").prop("required", false);
+            	 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
             	 //fields default to not mandatory for manufacturer
-            	 $("#manufacturer_lkpContactContextId").prop("required", false);
-            	 $("#manufacturer_organizationName").prop("required", false);
-            	 $("#manufacturer_organizationIdentifier").prop("required", false);
-            	 $("#manufacturer_personName").prop("required", false);
-            	 $("#manufacturer_telephoneNumber").prop("required", false);
-            	 $("#incident_otherCountry").prop("required",false);
-				 $("#investigation_predictedFinalDate").prop("required", false);
-				 $("#investigation_investigativeActionsTimeline").prop("required", false);
+            	 angular.element("#manufacturer_lkpContactContextId").prop("required", false);
+            	 angular.element("#manufacturer_organizationName").prop("required", false);
+            	 angular.element("#manufacturer_organizationIdentifier").prop("required", false);
+            	 angular.element("#manufacturer_personName").prop("required", false);
+            	 angular.element("#manufacturer_telephoneNumber").prop("required", false);
+            	 angular.element("#incident_otherCountry").prop("required",false);
+				 angular.element("#investigation_predictedFinalDate").prop("required", false);
+				 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
              }
            };
         }
@@ -54,10 +54,10 @@ formApp.directive('checkCountry', function(){
 			 			{
 			 				if(val.id==countryValue)
 			 				{
-								$("#incident_otherCountry").prop("required",true);
-								if(!$("label[for='incident_otherCountry']").hasClass( "required" ))
+								angular.element("#incident_otherCountry").prop("required",true);
+								if(!angular.element("label[for='incident_otherCountry']").hasClass( "required" ))
 								{
-									$("label[for='incident_otherCountry']").addClass("required");
+									angular.element("label[for='incident_otherCountry']").addClass("required");
 								}
 			 				}
 			 			});
@@ -100,30 +100,30 @@ formApp.directive('checkReporterType', function() {
 			//importer
 	         else if(thisElementVal==51749 || thisElementVal==545597)
 	    	 {
-	        	 $("#manufacturer_lkpContactContextId").prop("required", true);	        	
-            	 $("#manufacturer_organizationName").prop("required", true);  
-            	 $("#manufacturer_organizationIdentifier").prop("required", true);
-            	 $("#manufacturer_personName").prop("required", true);
-            	 $("#manufacturer_telephoneNumber").prop("required", true);
-				  if(!$("label[for='manufacturer_lkpContactContextId']").hasClass( "required" ))
+	        	 angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
+            	 angular.element("#manufacturer_organizationName").prop("required", true);  
+            	 angular.element("#manufacturer_organizationIdentifier").prop("required", true);
+            	 angular.element("#manufacturer_personName").prop("required", true);
+            	 angular.element("#manufacturer_telephoneNumber").prop("required", true);
+				  if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass( "required" ))
 				  {
-					 $("label[for='manufacturer_lkpContactContextId']").addClass("required");
+					 angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
 				 }
-				 if(!$("label[for='manufacturer_organizationName']").hasClass( "required" ))
+				 if(!angular.element("label[for='manufacturer_organizationName']").hasClass( "required" ))
 				 {
-					 $("label[for='manufacturer_organizationName']").addClass("required");
+					 angular.element("label[for='manufacturer_organizationName']").addClass("required");
 				 }
-				  if(! $("#manufacturer_organizationIdentifier").hasClass( "required" ))
+				  if(! angular.element("#manufacturer_organizationIdentifier").hasClass( "required" ))
 				 {
-					  $("#manufacturer_organizationIdentifier").addClass("required");
+					  angular.element("#manufacturer_organizationIdentifier").addClass("required");
 				 }
-				 if( !$("label[for='manufacturer_personName']").hasClass( "required" ))
+				 if( !angular.element("label[for='manufacturer_personName']").hasClass( "required" ))
 				 {
-					  $("label[for='manufacturer_personName']").addClass("required");
+					  angular.element("label[for='manufacturer_personName']").addClass("required");
 				 }
-				 if(!$("label[for='manufacturer_telephoneNumber']").hasClass( "required" ))
+				 if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass( "required" ))
 				 {
-					 $("label[for='manufacturer_telephoneNumber']").addClass("required");
+					 angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
 				 }
 	    	 }
 	         //manufacturer
@@ -177,117 +177,117 @@ formApp.directive('checkReportType', function() {
 				{
 						if(reportTypeId!="545601")
 						{
-							 $("input[name='report_purpose_4']").prop("disabled", true);
-							 $("input[name='report_purpose_5']").prop("disabled", true);
-							 $("input[name='report_purpose_6']").prop("disabled", true);
-							 $("input[name='report_purpose_0']").prop("disabled", true);
-							$("input[name='report_purpose_1']").prop("disabled", true);
-							$("input[name='report_purpose_2']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_0']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_2']").prop("disabled", true);
 							
 						}		
 						else
 						{
-							 $("input[name='report_purpose_0']").prop("disabled", false);
-							$("input[name='report_purpose_1']").prop("disabled", false);
-							$("input[name='report_purpose_2']").prop("disabled", false);
-							 $("input[name='report_purpose_4']").prop("disabled", true);
-							 $("input[name='report_purpose_5']").prop("disabled", true);
-							 $("input[name='report_purpose_6']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+							 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+							 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+							 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+							 angular.element("input[name='report_purpose_6']").prop("disabled", true);
 						}	
 				}	
 				// incident report 
 				else if(arrayIdsMap[0] == "545655")
 				{
-					$("input[name='report_purpose_0']").prop("disabled", true);
-					$("input[name='report_purpose_1']").prop("disabled", true);
-					$("input[name='report_purpose_2']").prop("disabled", true);
-					$("input[name='report_purpose_3']").prop("disabled", true);
-					$("input[name='report_purpose_5']").prop("disabled", true);
-				 	$("input[name='report_purpose_6']").prop("disabled", true);
+					angular.element("input[name='report_purpose_0']").prop("disabled", true);
+					angular.element("input[name='report_purpose_1']").prop("disabled", true);
+					angular.element("input[name='report_purpose_2']").prop("disabled", true);
+					angular.element("input[name='report_purpose_3']").prop("disabled", true);
+					angular.element("input[name='report_purpose_5']").prop("disabled", true);
+				 	angular.element("input[name='report_purpose_6']").prop("disabled", true);
 				 	isShowFinalDateField=true;
 				}
 				//voluntary report
 				else if(arrayIdsMap[0] == "545656")
 				{
-					 $("input[name='report_purpose_0']").prop("disabled", true);
-					 $("input[name='report_purpose_1']").prop("disabled", true);
-					 $("input[name='report_purpose_2']").prop("disabled", true);
-					 $("input[name='report_purpose_3']").prop("disabled", true);
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
 					 isShowFinalDateField=true;
 				}
 				//prelim 10-day
 				else if(arrayIdsMap[0] == "545651"  )
 				{
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_5']").prop("disabled", true);
-					 $("input[name='report_purpose_6']").prop("disabled", true);
-					 $("input[name='report_purpose_1']").prop("disabled", false);
-				 	$("input[name='report_purpose_2']").prop("disabled", false);
-				 	$("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 					isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] == "545652" )
 				{
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_5']").prop("disabled", true);
-					 $("input[name='report_purpose_6']").prop("disabled", true);					 
-					 $("input[name='report_purpose_0']").prop("disabled", false);
-				 	$("input[name='report_purpose_2']").prop("disabled", false);
-				 	$("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_6']").prop("disabled", true);					 
+					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 					isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] == "545653"  )
 				{
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_5']").prop("disabled", true);
-					 $("input[name='report_purpose_6']").prop("disabled", true);
-					 $("input[name='report_purpose_0']").prop("disabled", false);
-				 	$("input[name='report_purpose_1']").prop("disabled", false);
-				 	$("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 							isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] =="545654" )
 				{
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_5']").prop("disabled", true);
-					 $("input[name='report_purpose_6']").prop("disabled", true);
-					$("input[name='report_purpose_0']").prop("disabled", false);
-				 	$("input[name='report_purpose_1']").prop("disabled", false);
-				 	$("input[name='report_purpose_2']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
 					
 				}				
 				//CMDSNet
 				else if(arrayIdsMap[0]=="545657")
 				{
-					 $("input[name='report_purpose_0']").prop("disabled", true);
-					 $("input[name='report_purpose_1']").prop("disabled", true);
-					 $("input[name='report_purpose_2']").prop("disabled", true);
-					 $("input[name='report_purpose_3']").prop("disabled", true);
-					 $("input[name='report_purpose_4']").prop("disabled", true);
-					 $("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
 					 isShowFinalDateField=true;
 				}
 			}
 			else if (arrayIdsMap.length==0)
 			{
-				 $("input[name='report_purpose_0']").prop("disabled", false);
-				 $("input[name='report_purpose_1']").prop("disabled", false);
-				 $("input[name='report_purpose_2']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_2']").prop("disabled", false);
 				 if(reportTypeId=="545600")
 				 {
-					 $("input[name='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
 				 }
 				 else
 				 {
-					 $("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 				 }
 				 
-				 $("input[name='report_purpose_4']").prop("disabled", false);
-				 $("input[name='report_purpose_5']").prop("disabled", false);
-				 $("input[name='report_purpose_6']").prop("disabled", false);
-				 $("input[name='report_purpose_7']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_4']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_5']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_6']").prop("disabled", false);
+				 angular.element("input[name='report_purpose_7']").prop("disabled", false);
 			}
 			else
 			{
@@ -295,51 +295,51 @@ formApp.directive('checkReportType', function() {
 				{
 					if(arrayIdsMap.indexOf("545652")>-1)
 					{						isShowFinalDateField=true; 
-						 $("input[name='report_purpose_2']").prop("disabled", true);
-						 $("input[name='report_purpose_3']").prop("disabled", true);
-						  $("input[name='report_purpose_0']").prop("disabled", false);
-						 $("input[name='report_purpose_1']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545653")>-1)
 					{isShowFinalDateField=true;
-						 $("input[name='report_purpose_1']").prop("disabled", true);						
-						 $("input[name='report_purpose_3']").prop("disabled", true);
-						  $("input[name='report_purpose_0']").prop("disabled", false);						
-						 $("input[name='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", true);						
+						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_0']").prop("disabled", false);						
+						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 $("input[name='report_purpose_1']").prop("disabled", true);
-						 $("input[name='report_purpose_2']").prop("disabled", true);
-						 $("input[name='report_purpose_0']").prop("disabled", false);
-						 $("input[name='report_purpose_3']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 					}
 				}
 				else if(arrayIdsMap.indexOf("545652")>-1)
 				{
 					if(arrayIdsMap.indexOf("545653")>-1)
 					{isShowFinalDateField=true;
-						 $("input[name='report_purpose_0']").prop("disabled", true);						
-						 $("input[name='report_purpose_3']").prop("disabled", true);
-						 $("input[name='report_purpose_1']").prop("disabled", false);						
-						 $("input[name='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_0']").prop("disabled", true);						
+						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", false);						
+						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 $("input[name='report_purpose_0']").prop("disabled", true);						
-						 $("input[name='report_purpose_2']").prop("disabled", true);
-						  $("input[name='report_purpose_1']").prop("disabled", false);						
-						 $("input[name='report_purpose_3']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_0']").prop("disabled", true);						
+						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", false);						
+						 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 					}					
 				}
 				else if(arrayIdsMap.indexOf("545653")>-1)
 				{
 					if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 $("input[name='report_purpose_0']").prop("disabled", true);
-						 $("input[name='report_purpose_1']").prop("disabled", true);
-						  $("input[name='report_purpose_2']").prop("disabled", false);
-						 $("input[name='report_purpose_3']").prop("disabled", false);	
+						 angular.element("input[name='report_purpose_0']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[name='report_purpose_3']").prop("disabled", false);	
 					}
 				}
 			}	
@@ -408,28 +408,28 @@ formApp.directive('checkBoxList', function() {
 							});	
 								if(isMatch6)
 								{
-										$("#investigation_investigativeActionsTimeline").prop("required", false);
-		    	    					$("#investigation_predictedFinalDate").prop("required", false);
-										if($("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
+		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
+										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
 										 {
-											 $("label[for='investigation_predictedFinalDate']").removeClass("required");
+											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
 										 }
-										 if($("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
 										 {
-											 $("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
+											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
 										 }
 								}
 								else
 								{
-									$("#investigation_investigativeActionsTimeline").prop("required", true);
-		    	    					$("#investigation_predictedFinalDate").prop("required", true);
-										if(!$("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
+		    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
+										if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
 										 {
-											 $("label[for='investigation_predictedFinalDate']").addClass("required");
+											 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
 										 }
-										 if(!$("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
 										 {
-											 $("label[for='investigation_investigativeActionsTimeline']").addClass("required");
+											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
 										 }
 								}
 	    		 			
@@ -696,6 +696,19 @@ formApp.directive('checkBoxList', function() {
 		{"id":"545656","text":"Rapportage volontaire d'un incident", "isSelected":false},
 		{"id":"545657","text":"CMDSNet", "isSelected":false}
 		];
+     
+	    // CONFIRM BOX MESSAGES
+
+	$scope.deleteAffectedPersonMsg="affected person";
+	$scope.deleteOrganizationMsg="organization";
+	$scope.deleteDeviceMsg="device";
+	
+	$scope.deleteAffectedPersonMsgF="personne affectée";
+	$scope.deleteOrganizationMsgF="l'entreprise";
+	$scope.deleteDeviceMsgF="l'instrument";
+	
+	
+	//END OF CONFIRM BOX MESSAGES
      
      $scope.lstReporterType= [
         {"id": "538276", "name": "Agent"},       

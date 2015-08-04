@@ -726,7 +726,7 @@
                             </div>                            
                         </div>                  
                         <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
-	                    	<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box>Enlever personne # {{$index + 1}}
+	                    	<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}
 	                   		</button>
 	                    </div>
                    </div> 
@@ -1247,7 +1247,7 @@
 						   		</div>	    	
 					    	</div>					    	
 						   <div class="col-sm-10">			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box>Enlever l'entreprise # {{$index + 1}}</button>
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteDeviceMsgF}}:{{$parent.$index+1}},{{deleteOrganizationMsgF}}:{{$index + 1}}">Enlever l'entreprise # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
@@ -1256,7 +1256,7 @@
 				   	 <div class="form-group">
 				   		  <div class="col-sm-10">
 			        		   <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter une entreprise</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box>Enlever l'instrument # {{$index + 1}}</button>
+			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 
@@ -1359,10 +1359,10 @@
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Titre" rows="1" cols="20" maxlength="255" required></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box>Enlever document {{$index +1}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
                 </div>
             </div>       
     </div>

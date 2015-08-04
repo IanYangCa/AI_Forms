@@ -207,7 +207,7 @@
 				    			</textarea>				    			
 			    			</div>
 			    		</div>
-			    		<div ng-show="{{product.otherProducts.otherProduct.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box>Remove Name # {{$index + 1}}
+			    		<div ng-show="{{product.otherProducts.otherProduct.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove Name # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
 				 </div>
@@ -616,7 +616,7 @@
 		               	 	</div>	    		
 				    	</div>	    	
 			    	</div>			
-			    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box>Remove Contact # {{$index + 1}}</button>       	 	           	 	
+			    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>       	 	           	 	
             	 			</div>			    	
 			    </div>
 			  </div> 	
@@ -641,7 +641,7 @@
 			   			<div class="col-md-6 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Name:</span></label><br>					
 				    			<div class="col-sm-10">
-				    			 <div class="errorMessageClr"> {{ajaxIngredientSearchErrorMessage.errorMessage}}</div>
+                                 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
 				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName" ng-model="ingredient.ingredientName" required placeholder="Ingredient Name" rows="1" cols="40" maxlength="2000"/>
 					    			</textarea>
 				    			</div>
@@ -713,7 +713,7 @@
 					    </div>				    					    
 				    </div>				    
 					<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
-		    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" ng-confirm-box>Remove Ingredient # {{$index + 1}}
+		    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" ng-confirm-box="{{deleteIngredientMsg}}:{{$index + 1}}">Remove Ingredient # {{$index + 1}}
             	 	</button></div>
 			   	</div>			   	
 			 </div>
@@ -765,10 +765,10 @@
                                     <textarea class="form-control" id="document_fileTitle" name="document_fileTitle" ng-model="document.fileTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
                                 </div>
                             </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box>Remove Document {{$index +1}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
                         </div>                        
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button"  class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box>Remove All</button></div>
+                    <div ng-show="totalFileSize.size >0"><button type="button"  class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
                
                 </div>
             </div>        

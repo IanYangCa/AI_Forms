@@ -18,6 +18,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	            event.preventDefault();
 	        }
 	    });
+	 // CONFIRM BOX MESSAGES
+	$scope.deleteAffectedPersonMsg = "affected person";
+	$scope.deleteAffectedPersonMsgF ="personne affectée";
+	
+	
+	//END OF CONFIRM BOX MESSAGES
 	
     //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     $scope.lstReportTypes = [
@@ -456,8 +462,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(
+			                                                  index,$scope,$timeout,
+			                                                  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+			                                                  $scope.totalFileSize,$scope.documents.document,
+			                                                  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			                                                  'subscribe_link');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+			                                                                    $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'subscribe_link');}
 	// End: handle adding/removing documents.
 	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------

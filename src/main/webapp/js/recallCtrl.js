@@ -17,16 +17,16 @@ formApp.directive('setRequiredStatus', [
       return {
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
-            	 $("#investigation_investigativeActionsTimeline").prop("required", true);
+            	 angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
             	 //fields default to not mandatory for manufacturer
-             	 $("input[name^='manufacturer_organizationName']").prop("required", false);         	
-            	 $("input[name^='manufacturer_personName']").prop("required", false);
-            	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);
-            	 $("input[name^='manufacturer_address']").prop("required", false); 
-            	 $("input[name^='manufacturer_city']").prop("required", false); 
-            	 $("input[name^='manufacturer_lstProvince']").prop("required", false);  
-            	 $("input[name^='manufacturer_lstState']").prop("required", false);  
-            	 $("input[name^='manufacturer_lstCountry']").prop("required", false);              	
+             	 angular.element("input[name^='manufacturer_organizationName']").prop("required", false);         	
+            	 angular.element("input[name^='manufacturer_personName']").prop("required", false);
+            	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", false);
+            	 angular.element("input[name^='manufacturer_address']").prop("required", false); 
+            	 angular.element("input[name^='manufacturer_city']").prop("required", false); 
+            	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", false);  
+            	 angular.element("input[name^='manufacturer_lstState']").prop("required", false);  
+            	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", false);   
             	}
            };
         }
@@ -66,34 +66,36 @@ formApp.directive('checkDocumentType', function() {
 	    	 
 	    	  if(isMatchCommunication && !isMatchRisk)
 	    	  {
-	 				$(".detailsDocType").show();
+	 				
+					angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[1].title);
-	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[1].name);
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[1].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[1].name);
 	    	  }
 	    	  else if(!isMatchCommunication && isMatchRisk)
 	    	  {
-	    		 $(".detailsDocType").show();
+	    		
+				angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
-	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
+				   angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
+	    		  angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
 	    	  }
 	    	  else if(isMatchCommunication && isMatchRisk)
 	    	  {
-				 $(".detailsDocType").hide();
+				angular.element(".detailsDocType").hide();
 	    	  }
 	    	  else if(!isMatchCommunication && !isMatchRisk)
 	    	  { 
-				  $(".detailsDocType").show();
+				 angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-	    		  $(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
-	    		  $(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
+				  angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
+	    		 angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
 	    	  }
 	      });
 	    }
@@ -110,30 +112,27 @@ formApp.directive('checkReporterType', function() {
 	      			//importer
 	         if(thisElementVal=='51749' || thisElementVal=='545597')
 	    	 { 
-        	 $("input[name^='manufacturer_organizationName']").prop("required", true);        	
-        	 $("input[name^='manufacturer_personName']").prop("required", true);        	
-        	 $("input[name^='manufacturer_telephoneNumber']").prop("required", true);        	
-        	 $("input[name^='manufacturer_address']").prop("required", true);         	
-        	 $("input[name^='manufacturer_city']").prop("required", true);         	
-        	 $("input[name^='manufacturer_lstProvince']").prop("required", true);         	
-        	 $("input[name^='manufacturer_lstState']").prop("required", true);         
-        	 $("input[name^='manufacturer_lstCountry']").prop("required", true);         	
+			  angular.element("input[name^='manufacturer_organizationName']").prop("required", true);        	
+        	 angular.element("input[name^='manufacturer_personName']").prop("required", true);        	
+        	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", true);        	
+        	 angular.element("input[name^='manufacturer_address']").prop("required", true);         	
+        	 angular.element("input[name^='manufacturer_city']").prop("required", true);         	
+        	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", true);         	
+        	 angular.element("input[name^='manufacturer_lstState']").prop("required", true);         
+        	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", true);        
 	    	 }
 	         //manufacturer
 	         else if(thisElementVal=='51751')
 	         {
-			// $(scope.devices.device).each(function()
-	   		//	{
 	        		this.manufacturer={};
-	   		//	});
-        	 $("input[name^='manufacturer_organizationName']").prop("required", false);        
-        	 $("input[name^='manufacturer_personName']").prop("required", false);    
-        	 $("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
-        	 $("input[name^='manufacturer_address']").prop("required", false);         	
-        	 $("input[name^='manufacturer_city']").prop("required", false);         	
-        	 $("input[name^='manufacturer_lstProvince']").prop("required", false);         	
-        	 $("input[name^='manufacturer_lstState']").prop("required", false);         	
-        	 $("input[name^='manufacturer_lstCountry']").prop("required", false); 
+			 angular.element("input[name^='manufacturer_organizationName']").prop("required", false);        
+        	 angular.element("input[name^='manufacturer_personName']").prop("required", false);    
+        	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
+        	 angular.element("input[name^='manufacturer_address']").prop("required", false);         	
+        	 angular.element("input[name^='manufacturer_city']").prop("required", false);         	
+        	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", false);         	
+        	 angular.element("input[name^='manufacturer_lstState']").prop("required", false);         	
+        	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", false); 
         
 	         }
 	      });
@@ -180,12 +179,11 @@ formApp.directive('checkReportType', function() {
 					//Rule: report purpose number 545553 is not valid on its own when report type is new
 					if(reportTypeId!="545601")
 					{	
-						 
-						 $("input[name='report_purpose_0']").prop("disabled", true);
+						angular.element("input[name='report_purpose_0']").prop("disabled", true);
 					}
 					else
 					{
-						 $("input[name='report_purpose_0']").prop("disabled", false);
+						angular.element("input[name='report_purpose_0']").prop("disabled", false);
 					}
 					
 					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
@@ -193,7 +191,7 @@ formApp.directive('checkReportType', function() {
 				}
 				else if(arrayIdsMap[0]=="545554")
 				{					 
-					 $("input[name='report_purpose_1']").prop("disabled", false);
+					angular.element("input[name='report_purpose_1']").prop("disabled", false);
 					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 					isShowActualRecallCompletnDateField=false;
 				}
@@ -202,14 +200,14 @@ formApp.directive('checkReportType', function() {
 			{
 				 if(reportTypeId=="545600")
 				 {
-					 $("input[name='report_purpose_0']").prop("disabled", false);
-					 $("input[name='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
 					 
 				 }
 				 else 
 				 {
-					 $("input[name='report_purpose_0']").prop("disabled", false);
-					 $("input[name='report_purpose_1']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
+					 angular.element("input[name='report_purpose_1']").prop("disabled", false);
 				 }			
 				//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 				isShowActualRecallCompletnDateField=false;
@@ -221,15 +219,12 @@ formApp.directive('checkReportType', function() {
 				 {
 					if(arrayIdsMap.indexOf("545554")>-1)
 					{	
-
-					 $("input[name='report_purpose_1']").prop("disabled", true);					
+						angular.element("input[name='report_purpose_1']").prop("disabled", true);	
 					 }
 					 else(arrayIdsMap.indexOf("545553")>-1)
 					 {
-						 $("input[name='report_purpose_0']").prop("disabled", false);
-						 $("input[name='report_purpose_1']").prop("disabled", false);	
-						
-						
+						angular.element("input[name='report_purpose_0']").prop("disabled", false);
+						angular.element("input[name='report_purpose_1']").prop("disabled", false);	
 					 }	
 				 }
 				 if(arrayIdsMap.indexOf("545554")>-1)
@@ -300,14 +295,14 @@ formApp.directive('checkReportType', function() {
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
 	
 	  $scope.documentTypeMessagesArray = [                           
-	                           {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
-	                           {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	                           {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	                           {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
 	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	                           
 	  ]; 
 	  $scope.documentTypeMessagesArrayF = [                           
-	       	                   {"id": "1", "name": "Select a document with document type communication report", "title":"Reminder"},
-	       	                   {"id": "2", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	       	                   {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
+	       	                   {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
 	       	                   {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	       	                           
 	  ];
@@ -386,7 +381,13 @@ formApp.directive('checkReportType', function() {
     
 
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+ 	// CONFIRM BOX MESSAGES
+	$scope.deleteImporterMsg="importer";
+	$scope.deleteDeviceMsg="device";
  
+	$scope.deleteImporterMsFg="l'importateur";
+	$scope.deleteDeviceMsgF="l'instrument";	
+	//END OF CONFIRM BOX MESSAGES
      //----------------------------START OF LIST------------------------------------------------------------------------------
   
      $scope.lstReportTypes = [                           
@@ -543,8 +544,7 @@ formApp.directive('checkReportType', function() {
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'form', 'fields': [{'name': 'submissionNo'}]},
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-               				   	{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
 
