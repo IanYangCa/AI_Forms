@@ -473,13 +473,13 @@ formApp.directive('checkReportType', function() {
      ];    
     
      $scope.lstReleaseInfo= [
-        {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
      ]; 
                         
      $scope.lstReleaseInfoF= [
-        {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
      ];   
   
       
@@ -498,33 +498,33 @@ formApp.directive('checkReportType', function() {
      ];
      
      $scope.lstIncidentReported= [
-      {"id": "545677", "name": "Yes"},
-      {"id": "545678", "name": "No"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"}
      ]; 
                                                                            
      $scope.lstIncidentReportedF= [
-      {"id": "545677", "name": "Oui"},
-      {"id": "545678", "name": "Non"}
+      {"id": "1501", "name": "Oui"},
+      {"id": "1502", "name": "Non"}
      ]; 
      
      $scope.lstIncidentReportedImporter= [
-        {"id": "545679", "name": "Yes"},
-        {"id": "545680", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
      ]; 
                                       
      $scope.lstIncidentReportedImporter= [
-        {"id": "545679", "name": "Oui"},
-        {"id": "545680", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
      ]; 
      
      $scope.lstIncidentReportedManufacturer= [
-      {"id": "545679", "name": "Yes"},
-      {"id": "545680", "name": "No"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"}
      ]; 
                                                                         
       $scope.lstIncidentReportedManufacturer= [
-       {"id": "545679", "name": "Oui"},
-       {"id": "545680", "name": "Non"}
+       {"id": "1501", "name": "Oui"},
+       {"id": "1502", "name": "Non"}
       ]; 
     
   //----------------------------END OF LIST------------------------------------------------------------------------------
