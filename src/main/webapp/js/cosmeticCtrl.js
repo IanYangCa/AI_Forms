@@ -38,7 +38,7 @@ formApp.directive('lowerLimit', function() {
  	        	var idStr = ele.attr("id");
  	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
  	        	var range = idStr.replace("lowerlimit","range");
- 	        	angular.element("#" + lowerLimit).focus();
+ 	        	angular.element("#" + upperLimit).focus();
  	        	angular.element("#" + range).focus();  
  	         }
  	        	   
@@ -187,7 +187,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
     //----------------------------START PRODUCTS---------------------------------------------------------------------------
 		$scope.product={};
 		$scope.product.otherProducts={};
-		$scope.product.otherProducts.otherProduct=[];
+		$scope.product.otherProducts.otherProduct=[{}];
 		$scope.addOtherProduct = function () {
     	$scope.product.otherProducts.otherProduct.push({});
 		};    
