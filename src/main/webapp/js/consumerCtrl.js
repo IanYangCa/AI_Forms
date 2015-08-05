@@ -308,13 +308,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstReleaseInfo = [
-        {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
     ];
     
     $scope.lstReleaseInfoF = [
-        {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
     ];
     
     // Consumer
