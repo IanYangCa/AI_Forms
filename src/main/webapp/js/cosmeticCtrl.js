@@ -80,7 +80,8 @@ formApp.filter('getIngredientRangeById', function() {
 	  }
 	});
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter,$http,commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	 $scope.$on('$locationChangeStart', function( event ) {
 	        var answer = confirm("Are you sure you want to leave this page?")
 	        if (!answer) {
@@ -179,8 +180,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonC
 		$scope.filesRejected=[{'filename':''}];
 		$scope.documents={};
 		$scope.documents.document=[];
-		$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+		$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+				  																				  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+				  																				  $scope.totalFileSize,$scope.documents.document,
+				  																				  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+				  																				  'form_formIdentifierDisplay');}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																					'form_formIdentifierDisplay');}
 		// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
    
