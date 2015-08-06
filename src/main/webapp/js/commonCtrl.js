@@ -139,34 +139,32 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
                                      link: function(scope, element, attr) {
 									  var messageTextBeginning;
 									  var messageTextRemoveAll;
-									 var msg = "";
-									 // alert("hhere");
+									  var msg = "";
 									  //This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
 									  //(e.g. document,{{$index+1}}
 									  var confirmClicktxt = attr.ngConfirmBox;
-									
 									  //Retrieve attribute value and then split the string to store specified message text values.
 									  //Text value at array position 0 is the type of object (e.g. document, affectedPerson)
 									  //Text value at array position 1 is the index value of object (e.g 1,2,3)
 									  //Note: scope.$eval() function is used to convert $index into the number value of the index
-								  var parentArray = confirmClicktxt.split(",");
-									 
-									  var language = $( "html" ).attr("lang");	
-									if(language=='en')
-									{
+								      var parentArray = confirmClicktxt.split(",");
+									  
+									  var language = $("html").attr("lang");	
+									  if(language=='en')
+									  {
 										messageTextBeginning="Are you sure you want to remove ";
 										messageTextRemoveAll="all";
-									}
-									else if(language=='fr')
-									{
+									  }
+									  else if(language=='fr')
+									  {
 										messageTextBeginning="Es-tu sure tu veux enlever ";
 										messageTextRemoveAll="tous";
-									}
-									
-									//Section has a sub section and that sub section has a sub section
-									if(parentArray.length>1)
-									{
-                                       msg = messageTextBeginning;// + parentArray[0] + " " + scope.$eval(parentArray[1]) + "?";									  
+									  }
+									  
+									  //Section has a sub section and that sub section has a sub section
+									  if(parentArray.length>1)
+									  {
+                                        msg = messageTextBeginning;// + parentArray[0] + " " + scope.$eval(parentArray[1]) + "?";									  
 										
 										var childArray;
 										for(var j=0; j<parentArray.length; j++)
@@ -175,9 +173,9 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
 											msg=msg + " " + childArray[0] + " " + scope.$eval(childArray[1]); 
 										}
 										msg = msg + "?";
-									}
-									else
-									{
+									  }
+									  else
+									  {
 										//If the input has the structure affectedPerson:index1
 										//Section only has one sub section
 										var childArray= parentArray[0].split(":");
@@ -192,18 +190,23 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
 										{
 											msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
 										}
-									}
-									
-                                       var clickAction = attr.confirmClick;
-                                       element.bind('click', function(event) {
+									  }
+									  
+                                      var clickAction = attr.confirmClick;
+                                      element.bind('click', function(event) {
                                     	   //Format window.confirm pop up box
                                     	   window.confirm(msg);
                                     	   //Check if the yes button from the dialog box has been clicked
-                                    	   //If clicked set buttonClicked status to true
+                                    	   //If clicked set buttonClicked status to true                                    	   
                                     	   $("#yesBtn").click(function()
                                     	   {
                                     		   scope.$eval(clickAction);
                                                scope.$apply();
+                                               return false;
+                                    	   });
+                                    	   $("#noBtn").click(function()
+                                    	   {
+                                    		   element.focus();
                                                return false;
                                     	   });
 										   //Set focus on yes button when tab or shift tab keys are clicked. 
@@ -211,15 +214,15 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
 											   var code = e.keyCode || e.which;
 											   if (code == '9') {
 												 $('#yesBtn').focus();
-											   return false;
+												 return false;
 											   }
-											});
-										     //Set focus on no button  when tab or shift tab keys are clicked. 
-										    $("#yesBtn").keydown(function(e) {
+										   });
+										   //Set focus on no button  when tab or shift tab keys are clicked. 
+										   $("#yesBtn").keydown(function(e) {
 											   var code = e.keyCode || e.which;
 											   if (code == '9') {
 												 $('#noBtn').focus();
-											   return false;
+												 return false;											   
 											   }
 											});
                                        });
