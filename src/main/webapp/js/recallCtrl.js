@@ -257,27 +257,27 @@ formApp.directive('checkReportType', function() {
 	  }
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
-	
-	
-	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
+	formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+		//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 		$scope.showHideSection={'showSection':0};
-	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
-	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+		//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
+	
+		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 		$scope.populateCaseNumber = function (value) {
-		if($scope.device!=undefined)
-		{
-			if ((value != null) && (value == 52387)) {
-	    		// Report type: "Update".
-	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
-	    	} else {
-	    		// Report type: "New".
-	    		$scope.device.caseNoAssigned = "";
-	    	}
-		}
-	    	
-	};
-	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+			if($scope.device!=undefined)
+			{
+				if ((value != null) && (value == 52387)) {
+		    		// Report type: "Update".
+		    		$scope.device.caseNoAssigned = $scope.device.caseNo;
+		    	} else {
+		    		// Report type: "New".
+		    		$scope.device.caseNoAssigned = "";
+		    	}
+			}
+		};
+		//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
@@ -291,9 +291,15 @@ formApp.directive('checkReportType', function() {
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
-	
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+															 								  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+															 								  $scope.totalFileSize,$scope.documents.document,
+															 								  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			  																				  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'form_formIdentifierDisplay');}
+
 	  $scope.documentTypeMessagesArray = [                           
 	                           {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
 	                           {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
@@ -309,7 +315,7 @@ formApp.directive('checkReportType', function() {
 	  $scope.documentTypMessage="";
 	  $scope.showDocumentTypeMessage="";
 	// End: handle adding/removing documents.
-//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
        
      //----------------------------START OF DEVICES---------------------------------------------------------------------------    
      // Start: handle adding/removing devices.
