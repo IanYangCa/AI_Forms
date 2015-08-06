@@ -422,12 +422,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(
-            						  index,$scope,$timeout,
-            						  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-            						  $scope.totalFileSize,$scope.documents.document,
-            						  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
-            						  'admin_lkpHowAwareIncdtId');}
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+            						  														  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  														  $scope.totalFileSize,$scope.documents.document,
+            						  														  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  														  'admin_lkpHowAwareIncdtId');}
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'admin_lkpHowAwareIncdtId');}

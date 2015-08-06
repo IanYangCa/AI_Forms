@@ -438,8 +438,9 @@ formApp.directive('checkBoxList', function() {
 	  };
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
-		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeout', 'commonCtrlMethods', 
+	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+		//----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 		$scope.showHideSection={'showSection':0};
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
@@ -464,6 +465,7 @@ formApp.directive('checkBoxList', function() {
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+	
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
 	$scope.fileSuccessMessage={'successMessage':''};
@@ -471,9 +473,16 @@ formApp.directive('checkBoxList', function() {
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+            						  														  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  														  $scope.totalFileSize,$scope.documents.document,
+            						  														  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  														  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+                              			   										$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+										   										'form_formIdentifierDisplay');}
 	// End: handle adding/removing documents.
+	
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
   
 	//----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
@@ -697,8 +706,7 @@ formApp.directive('checkBoxList', function() {
 		{"id":"545657","text":"CMDSNet", "isSelected":false}
 		];
      
-	    // CONFIRM BOX MESSAGES
-
+	// CONFIRM BOX MESSAGES
 	$scope.deleteAffectedPersonMsg="affected person";
 	$scope.deleteOrganizationMsg="organization";
 	$scope.deleteDeviceMsg="device";
@@ -706,8 +714,6 @@ formApp.directive('checkBoxList', function() {
 	$scope.deleteAffectedPersonMsgF="personne affectée";
 	$scope.deleteOrganizationMsgF="l'entreprise";
 	$scope.deleteDeviceMsgF="l'instrument";
-	
-	
 	//END OF CONFIRM BOX MESSAGES
      
      $scope.lstReporterType= [

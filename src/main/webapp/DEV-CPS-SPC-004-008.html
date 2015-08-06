@@ -483,7 +483,7 @@
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}
+                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}"><button type="button" id="affectedPerson_addPerson" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}
                     </button></div>
               </div>
             </div>
@@ -1019,7 +1019,7 @@
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
-                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} Mo)</span>  </div>
+                                   <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} Mo)</span>  </div>
                                 </div>
                             </div>
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span></label><br>
@@ -1038,7 +1038,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
                 </div>
             </div>        
     </div>
@@ -1046,7 +1046,7 @@
     <div id="admin">
             <h2>Renseignements administratifs - Section 9</h2>
 
-            <p>Santé Canada vous invite à vous <a href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-fra.php" title="Abonnez-vous à notre bulletin électronique sur la sécurité des produits de consommation. (lien externe)">abonner à notre bulletin électronique sur la sécurité des produits de consommation</a> afin que vous puissiez recevoir les nouvelles et les
+            <p>Santé Canada vous invite à vous <a id="subscribe_link" href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-fra.php" title="Abonnez-vous à notre bulletin électronique sur la sécurité des produits de consommation. (lien externe)">abonner à notre bulletin électronique sur la sécurité des produits de consommation</a> afin que vous puissiez recevoir les nouvelles et les
                 renseignements les plus récents.</p>
 
                     <div class="form-group">
@@ -1118,12 +1118,10 @@
 							</p>
 		  		       </div>
                         <div class="row">
-                            <div class="pull-right">
+                            <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                    <div class="col-sm-10">
                                         <label for="form_formIdentifier"><span class="field-name">Nº de formulaire :</span></label>
-                                        <input type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0004.08" readonly="readonly"><br>
-                                    </div>
+                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0004.08" readonly="readonly"><br>
                                 </div>
                              </div>
                          </div>
@@ -1131,14 +1129,14 @@
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
                                 <div class="col-sm-10">
-                                             <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
-                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
+                                              <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
+                                              <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
-                                             <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly"/>
+                                              <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
+                                              <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
                         </div>
