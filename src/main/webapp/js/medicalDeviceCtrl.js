@@ -438,7 +438,8 @@ formApp.directive('checkBoxList', function() {
 	  };
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {
+	formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 		$scope.showHideSection={'showSection':0};
 		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
@@ -471,8 +472,14 @@ formApp.directive('checkBoxList', function() {
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+            						  														  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  														  $scope.totalFileSize,$scope.documents.document,
+            						  														  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  														  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+                              			   										$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+										   										'form_formIdentifierDisplay');}
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
   
@@ -749,13 +756,13 @@ formApp.directive('checkBoxList', function() {
      ];  
    
      $scope.lstWasReportedTo= [
-        {"id": "1", "name": "Yes"},       
-        {"id": "0", "name": "No"}
+        {"id": "1501", "name": "Yes"},       
+        {"id": "1502", "name": "No"}
      ];
                                                                                                    
      $scope.lstWasReportedToF= [
-        {"id": "1", "name": "Oui"},       
-        {"id": "0", "name": "Non"}
+        {"id": "1501", "name": "Oui"},       
+        {"id": "1502", "name": "Non"}
      ]; 
    
      $scope.lstIncidentEnvironment= [
@@ -880,13 +887,13 @@ formApp.directive('checkBoxList', function() {
      ];     
     
      $scope.lstReleaseInfo= [
-        {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
      ]; 
                         
      $scope.lstReleaseInfoF= [
-        {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
      ];   
   
      $scope.lstDeviceClassifications= [
@@ -903,39 +910,39 @@ formApp.directive('checkBoxList', function() {
       ];
      
      $scope.lstEmittingRadiation= [
-      {"id": "545666", "name": "Yes"},
-      {"id": "545667", "name": "No"},
-      {"id": "545668", "name": "Unknown"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"},
+      {"id": "1503", "name": "Unknown"}
       ]; 
                                             
      $scope.lstEmittingRadiationF= [
-      {"id": "545666", "name": "Oui"},
-       {"id": "545667", "name": "Non"},
-       {"id": "545668", "name": "Inconnu"}
+      {"id": "1501", "name": "Oui"},
+       {"id": "1502", "name": "Non"},
+       {"id": "1503", "name": "Inconnu"}
       ]; 
     
      $scope.lstSingleUse= [
-        {"id": "545556", "name": "Yes"},
-        {"id": "545569", "name": "No"},
-        {"id": "545570", "name": "Unknown"}        
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"},
+        {"id": "1503", "name": "Unknown"}        
       ]; 
                                                                       
      $scope.lstSingleUseF= [
-        {"id": "545556", "name": "Oui"},
-        {"id": "545569", "name": "Non"},
-        {"id": "545570", "name": "Inconnu"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"},
+        {"id": "1503", "name": "Inconnu"}
       ];
      
       $scope.lstReprocessedSingleUseYes= [
-      {"id": "545558", "name": "Yes"},
-      {"id": "545557", "name": "No"},
-      {"id": "545568", "name": "Unknown"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"},
+      {"id": "1503", "name": "Unknown"}
       ]; 
                                                                                                                                                       
       $scope.lstReprocessedSingleUseYesF= [
-      {"id": "545558", "name": "Oui"},
-      {"id": "545557", "name": "Non"},
-      {"id": "545568", "name": "Inconnu"}
+      {"id": "1501", "name": "Oui"},
+      {"id": "1502", "name": "Non"},
+      {"id": "1503", "name": "Inconnu"}
       ];
                                       
       $scope.lstReprocessedSingleUseNo= [
@@ -947,39 +954,39 @@ formApp.directive('checkBoxList', function() {
       ];
                                       
       $scope.lstReprocessedSingleUseUnknown= [
-      {"id": "545571", "name": "Yes"},
-      {"id": "545572", "name": "No"},
-      {"id": "545573", "name": "Unknown"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"},
+      {"id": "1503", "name": "Unknown"}
       ]; 
                                                                                                                                                                                        
       $scope.lstReprocessedSingleUseUnknownF= [
-      {"id": "545571", "name": "Oui"},
-      {"id": "545572", "name": "Non"},
-      {"id": "545573", "name": "Inconnu"}
+      {"id": "1501", "name": "Oui"},
+      {"id": "1502", "name": "Non"},
+      {"id": "1503", "name": "Inconnu"}
       ];
                                      
       $scope.lstReprocessedSingleUseNotReport= [
-      {"id": "545663", "name": "Yes"},
-      {"id": "545662", "name": "No"},
-      {"id": "545664", "name": "Unknown"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"},
+      {"id": "1503", "name": "Unknown"}
       ]; 
                                                                                                                                                                                                                             
      $scope.lstReprocessedSingleUseNotReportF= [
-     {"id": "545663", "name": "Oui"},
-     {"id": "545662", "name": "Non"},
-     {"id": "545664", "name": "Inconnu"}
+     {"id": "1501", "name": "Oui"},
+     {"id": "1502", "name": "Non"},
+     {"id": "1503", "name": "Inconnu"}
       ];
     
      $scope.lstAvailableEvaluation= [
-      {"id": "545551", "name": "Yes"},
-       {"id": "545552", "name": "No"},
-      {"id": "545670", "name": "Unknown"}
+       {"id": "1501", "name": "Yes"},
+       {"id": "1502", "name": "No"},
+       {"id": "1503", "name": "Unknown"}
      ]; 
                                                                                         
      $scope.lstAvailableEvaluationF= [
-       {"id": "545551", "name": "Oui"},
-       {"id": "545552", "name": "Non"},
-       {"id": "545670", "name": "Inconnu"}
+       {"id": "1501", "name": "Oui"},
+       {"id": "1502", "name": "Non"},
+       {"id": "1503", "name": "Inconnu"}
      ];
     
      $scope.lstDeviceStatus= [

@@ -308,13 +308,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstReleaseInfo = [
-        {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
     ];
     
     $scope.lstReleaseInfoF = [
-        {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
     ];
     
     // Consumer
@@ -422,8 +422,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(
-            						  index,$scope,$timeout,
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
             						  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
             						  $scope.totalFileSize,$scope.documents.document,
             						  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,

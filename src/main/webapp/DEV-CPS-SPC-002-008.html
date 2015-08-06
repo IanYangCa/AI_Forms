@@ -131,7 +131,7 @@
 <div id="version">
      <div class="row">
             <div class="col-md-3 pull-right">
-                <input type="text" id="form_environnement" value="DEV" size="10" ng-readonly="true" style="background-color:yellow"><br>
+                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="background-color:yellow"><br>
             </div>
      </div>
 </div>
@@ -439,7 +439,7 @@
             </div>
             <div>
                 <div class="form-group">
-                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons"><button type="button" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
                     </button></div>
                 </div>
             </div>
@@ -841,7 +841,7 @@
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
                                 <div class="col-sm-10">
-                                   <div><a ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
+                                   <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a>	<span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>
                                 </div>
                             </div>
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span></label><br>
@@ -860,7 +860,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
                 </div>
             </div>       
     </div>
@@ -953,14 +953,12 @@
 								</p>
 		  		       </div>
 		  		      <div class="row">
-			  		      	<div class="pull-right">
+			  		      	<div class="col-md-3 pull-right">
 				  		      	<div class="form-group">
-				  		      		<div class="col-sm-10">
 				  		      			<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire :</span></label>
-				  		      			<input type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
-				  		      		</div>
-				  		      	</div>
-			  		      	 </div>
+				  		      			<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
+			  		     		</div>
+			  		     	</div>
 			  		     </div>
 			  		      <div class="row">
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
@@ -977,14 +975,13 @@
                                 </div>
                             </div>
                         </div>
-                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0002.08'" value="CPS-SPC-0002.08">
+                        <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='CPS-SPC-0002.08_' + formEnvironment" value="CPS-SPC-0002.08_{{formEnvironment}}">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">
-                        <input type="text" style="display: none;" id="form_formEnvironment" name="form_formEnvironment" ng-model="form.formEnvironment" ng-init="form.formEnvironment='DEV'" value="DEV">
                         <input type="text" style="display: none;" id="form_consumerIndustryType" name="form_consumerIndustryType" ng-model="form.consumerIndustryType" ng-init="form.consumerIndustryType='51746'" value="51746">
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=1" value="1">
                         <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=51605" value="51605">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 				  		        
-  			            <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1" value="1">  
+  			            <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1531" value="1531">  
 
 	 </div>
 

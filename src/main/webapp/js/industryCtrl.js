@@ -319,14 +319,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     ];
     
     $scope.lstReleaseInfo = [
-        {"id": "52131", "name": "Yes"},
-        {"id": "52132", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
         
     ];
     
     $scope.lstReleaseInfoF = [
-        {"id": "52131", "name": "Oui"},
-        {"id": "52132", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
     ];
    
     // Industry
@@ -360,23 +360,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     ];
     
     $scope.lstcbiClaim = [
-        {"id": "52390", "name": "Yes"},
-        {"id": "52391", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
     ];
 	
     $scope.lstcbiClaimF = [
-        {"id": "52390", "name": "Oui"},
-        {"id": "52391", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
     ]; 
 	
     $scope.lstCorrectiveMeasure = [
-        {"id": "52394", "name": "Yes"},
-        {"id": "52395", "name": "No"}
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
     ];
     
     $scope.lstCorrectiveMeasureF = [
-        {"id": "52394", "name": "Oui"},
-        {"id": "52395", "name": "Non"}
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
     ];
     
     $scope.lstReporterType = [
@@ -462,8 +462,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(
-			                                                  index,$scope,$timeout,
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
 			                                                  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			                                                  $scope.totalFileSize,$scope.documents.document,
 			                                                  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
