@@ -1036,7 +1036,7 @@
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
                         </div>
                     </div>
-                    <div ng-show="totalFileSize.size >0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
                 </div>
             </div>        
     </div>
@@ -1122,14 +1122,14 @@
                             <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
                             <div class="col-md-3 pull-left">
                                 <div class="form-group">
-                                             <label for="form_assignCaseNo"><span class="field-name">Case Number:</span></label>
-                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
+                                            <label for="form_assignCaseNo"><span class="field-name">Case Number:</span></label>
+                                            <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
                                 </div>
                             </div>
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
-                                             <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
+                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
+                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>
                         </div>

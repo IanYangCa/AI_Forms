@@ -1396,7 +1396,7 @@
                         <div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire :</span></label>
+                                        	<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire :</span></label>
                                         	<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0002.08" readonly="readonly">
                                 </div>
                              </div>
@@ -1405,11 +1405,12 @@
                             <p>Le numéro de soumission est attribué par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
                                  <div class="form-group">
-                                             <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
+                                            <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
+                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>                            
                         </div>
+
                         <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-IM-0002.08_' + formEnvironment" value="MD-IM-0002.08_{{formEnvironment}}">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">                        
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">

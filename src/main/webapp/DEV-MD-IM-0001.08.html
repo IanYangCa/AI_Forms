@@ -1355,7 +1355,6 @@
                                 </div>
                             </div>
                                 <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
-
                         </div>                        
                     </div>
                     <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
@@ -1393,7 +1392,7 @@
                         <div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
+                                        	<label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
                                         	<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0001.08" readonly="readonly">
                                 </div>
                              </div>
@@ -1401,12 +1400,13 @@
                          <div class="row">
                             <p>The submission number is assigned by Health Canada when you submit the form online.</p>
                             <div class="col-md-3 pull-left">
-                                 <div class="form-group">
-                                             <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
-                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
+                                <div class="form-group">
+                                           	<label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
+                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>                            
                         </div>
+
                         <input type="text" style="display: none;" id="form_formIdentifier" name="form_formIdentifier" ng-model="form.formIdentifier" ng-init="form.formIdentifier='MD-IM-0001.08_' + formEnvironment" value="MD-IM-0001.08_{{formEnvironment}}">
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='en'" value="en">                        
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">

@@ -257,9 +257,8 @@ formApp.directive('checkReportType', function() {
 	  }
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
-	
-	
+	formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 		$scope.showHideSection={'showSection':0};
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
@@ -291,8 +290,14 @@ formApp.directive('checkReportType', function() {
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+															 								  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+															 								  $scope.totalFileSize,$scope.documents.document,
+															 								  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			  																				  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'form_formIdentifierDisplay');}
 	
 	  $scope.documentTypeMessagesArray = [                           
 	                           {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
@@ -498,8 +503,8 @@ formApp.directive('checkReportType', function() {
      ];
      
      $scope.lstIncidentReported= [
-      {"id": "545677", "name": "Yes"},
-      {"id": "545678", "name": "No"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"}
      ]; 
                                                                            
      $scope.lstIncidentReportedF= [
