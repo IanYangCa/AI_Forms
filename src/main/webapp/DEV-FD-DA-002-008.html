@@ -345,7 +345,7 @@
                 <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton Ajouter un contact pour ajouter un contact additionnel. Cliquez sur le
                     bouton Enlever pour ôter un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
-            <div class="panel panel-primary" ng-repeat="contact in contacts.contact">
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
                 <div class="panel-body">
                     <div class="row">
@@ -507,7 +507,7 @@
               </div>
                 <div class="row">
               <div class="form-group">
-                        <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter un contact </button>
+                        <button type="button" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter un contact </button>
               </div>
               </div>
     </div>

@@ -27,7 +27,6 @@
     <![endif]-->
 <!--[if lte IE 9]>
 
-
 <![endif]-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
@@ -343,7 +342,7 @@
                 <p>Use one sub-form per contact. If same as Section 2, please leave blank. Click on the Add Contact button to add each additional contacts. Click on the Remove button to remove a contact. One subform
                     is already provided.</p>
             </div>
-            <div class="panel panel-primary" ng-repeat="contact in contacts.contact">
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
                 <div class="panel-body">
                     <div class="row">
@@ -504,7 +503,7 @@
               </div>
               <div class="row">
                     <div class="form-group">
-                        <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>
+                        <button type="button" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>
                     </div>
              </div>
     </div>
