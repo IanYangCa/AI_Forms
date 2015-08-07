@@ -24,7 +24,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																			    'form_formIdentifierDisplay');}
 	// End: handle adding/removing documents.
-//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
 	 //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
