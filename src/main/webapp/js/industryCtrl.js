@@ -1,4 +1,5 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
 //Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
 formApp.directive('formatTxtToHtmlReportPurpose', function () {
     return {
@@ -10,6 +11,20 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     	}
     }
 });
+
+formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	 $scope.$on('$locationChangeStart', function( event ) {
@@ -513,7 +528,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = ageYrsValue * 12;
 	};
     
-    $scope.$on('ngRepeatFinished', function() {
+    $scope.$on('ngRepeatFinishedAffectedPersons', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
     	// Set focus on the first element of the newly added affected person block.
