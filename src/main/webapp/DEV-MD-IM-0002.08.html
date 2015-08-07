@@ -614,7 +614,7 @@
               <h3>Personnes affectées</h3>
               <p><small>Vous pouvez rapporter jusqu'à 10 personnes affectées. Veuillez entrer en premier la personne la plus affectée.</small></p>
               <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
-              <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render="ngRepeatFinished">
+              <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render-affected-persons>
                    <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                    <div class="panel-body">                   		
                    		<div class="row">
@@ -731,9 +731,8 @@
               </div>
               <div>
 	                <div class="form-group">
-	                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons"><button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
-	                    </button>
-	                   
+	                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons">
+	                    	<button type="button" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne</button>
 	                    </div>	                   
 	                </div>
               </div>
@@ -742,28 +741,28 @@
     </div>
     <div id="device">
     	<h2>Instrument</h2>
-    	<div class="panel panel-primary" ng-repeat="device in devices.device" on-finish-render="ngRepeatFinished" ng-init="sectionIndex = $index">
+    	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
 		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_CaseNo_{{$index}}"><span class="field-name">Nº de dossier de Santé Canada :</span></label><br>
 		                       <div class="col-sm-10">
-		                            <input class="form-control" id="device_CaseNo_{{$index}}" name="device_CaseNo" ng-model="device.CaseNo" type="text"
+		                            <input class="form-control" id="device_CaseNo_{{$index}}" name="device_CaseNo_{{$index}}" ng-model="device.CaseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                       </div>
 		                   </div>
 		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
 		                    		<label for="device_assigncaseNo_{{$index}}"><span class="field-name">Nº de cas : (attribué par Santé Canada lors de la soumission)</span></label><br>
 		                    		<div class="col-sm-10">
-		                                 <input class="form-control" type="text" number_format id="device_assigncaseNo" name="device_assigncaseNo" ng-model="device.assigncaseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" number_format id="device_assigncaseNo_{{$index}}" name="device_assigncaseNo" ng-model="device.assigncaseNo" value="" readonly="readonly">
 		                            </div>
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Nom commercial ou de marque :</span></label><br>
 	                           <div class="col-sm-10">
-	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName" ng-model="device.productBrandName" required placeholder="Nom commercial ou de marque" rows="1" cols="40" maxlength="100"></textarea>
+	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Nom commercial ou de marque" rows="1" cols="40" maxlength="100"></textarea>
 	                           </div>
 	                      </div>
                      </div>
@@ -772,14 +771,14 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº d'identification de l'instrument (attribué par Santé Canada) :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier" ng-model="device.regulatoryIdentifier" placeholder="Nº d'identification de l'instrument" maxlength="50"/>
+	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº d'identification de l'instrument" maxlength="50"/>
 	                            </div>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Nº de catalogue ou de modèle du fabricant (connu comme "Device Identifier" à Santé Canada) :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_modelNumber_{{$index}}" name="device_modelNumber" ng-model="device.modelNumber" required placeholder="Nº de catalogue ou de modèle" maxlength="50"/>
+	                                 <input class="form-control" type="text" id="device_modelNumber_{{$index}}" name="device_modelNumber" ng-model="device.modelNumber_{{$index}}" required placeholder="Nº de catalogue ou de modèle" maxlength="50"/>
 	                            </div>
 	                       </div>
 	                  </div>
@@ -788,7 +787,7 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Classification de risque canadienne de l'instrument :</span></label><br>
 							    <div class="col-sm-10">
-							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId" ng-model="device.lkpProductRegulatoryId">
+							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId_{{$index}}" ng-model="device.lkpProductRegulatoryId">
 							  				<option value="">Sélectionnez une classification de risque</option>
 							  				<option ng-repeat="obj in lstDeviceClassificationsF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 									 </select>
@@ -798,7 +797,7 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Nom et version du logiciel :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" maxlength="60"/>
+	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" maxlength="60"/>
 	                            </div>
 	                       </div>
 	                  </div>
@@ -807,14 +806,14 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Nº de série :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber" ng-model="device.serialNumber" placeholder="Nº de série" maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº de série" maxlength="45"/>
 	                             </div>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> :</span></label><br>
 	                            <div class="col-sm-10">
-	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier" ng-model="device.gmdnIdentifier" placeholder="Code Global Medical Device Nomenclature" maxlength="60"/>
+	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code Global Medical Device Nomenclature" maxlength="60"/>
 	                            </div>
 	                       </div>
 	                  </div>
@@ -823,14 +822,14 @@
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Code <abbr title="Unique Device Identifier">(UDI)</abbr> :</span></label><br>
 		                        <div class="col-sm-10">
-		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier" ng-model="device.uniqueProductIdentifier" placeholder="Code Unique Device Identifier" maxlength="60"/>
+		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code Unique Device Identifier" maxlength="60"/>
 		                        </div>
 		                   </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Nº de contrôle ou de lot :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber" ng-model="device.batchNumber" placeholder="Nº de contrôle ou de lot" maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle ou de lot" maxlength="45"/>
 	                            </div>
 	                       </div>
 	                  </div>
@@ -839,7 +838,7 @@
 	                  <div class="col-md-6 pull-left">                    
 		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identifiez si l'instrument est : </span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId" ng-model="device.lkpProductStatusId" required>
+							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}" ng-model="device.lkpProductStatusId" required>
 							  			   <option value="">Sélectionnez une identification pour l'instrument</option>
 							  			   <option ng-repeat="obj in lstDeviceStatusF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -849,7 +848,7 @@
 	                  <div class="col-md-6 pull-right">
 	                        <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Nº d’homologation ou d'autorisation de l'instrument :</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber" ng-model="device.productLicenseNumber" placeholder="Nº d’homologation ou d'autorisation" maxlength="20"/>
+	                                 <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Nº d’homologation ou d'autorisation" maxlength="20"/>
 	                            </div>                    
 	                       </div> 
 	                  </div>
@@ -858,7 +857,7 @@
 	                  <div class="col-md-6 pull-left">
 	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Est-ce que l'instrument est un dispositif émettant des radiations?</span></label><br>
 		                        <div class="col-sm-10">
-							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation" ng-model="device.emittingRadiation">
+							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation_{{$index}}" ng-model="device.emittingRadiation">
 							  			  <option value="">Sélectionnez si émetteur de radiation</option>
 							  			  <option ng-repeat="obj in lstEmittingRadiationF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
@@ -868,7 +867,7 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Est-ce que l'instrument était un instrument à usage unique?</span></label><br>
 	                            <div class="col-sm-10">
-							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse" 
+							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse_{{$index}}" 
 							                 ng-model="device.singleUse" ng-change="resetDeviceReprocessedFlg($index)">
 							  			  <option value="">Sélectionnez si à usage unique</option>
 							  			  <option ng-repeat="obj in lstSingleUseF" value="{{obj.id}}">{{obj.name}}</option>   						 			
@@ -882,24 +881,24 @@
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Est-ce que l'instrument a été retraité?</span></label><br>
 		                       <div class="col-sm-10">
 							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Sélectionnez si retraité</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==545556">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Sélectionnez si retraité</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseYesF" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==545569">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Sélectionnez si retraité</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseNoF" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==545570">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Sélectionnez si retraité</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseUnknownF" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
@@ -910,7 +909,7 @@
 	            	  <div class="col-md-6 pull-right">                    
 		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Est-ce que l'instrument est disponible pour une évaluation?</span></label><br>
 		                       <div class="col-sm-10">
-							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg" ng-model="device.availableForEvaluationFlg">
+							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}" ng-model="device.availableForEvaluationFlg">
 							  			  <option value="">Sélectionnez si disponible pour une évaluation</option>
 							  			  <option ng-repeat="obj in lstAvailableEvaluationF" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
@@ -1079,7 +1078,7 @@
 			   		  </div>
 			    </div>	
 			    <p>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton Ajouter une entreprise pour ajouter une nouvelle entreprise. Cliquez sur le bouton Enlever pour enlever une entreprise. Un sous-formulaire est déjà fourni.</p>
-                <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
+                <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Entreprise {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -1253,7 +1252,7 @@
 			   	<div class="row">
 				   	 <div class="form-group">
 				   		  <div class="col-sm-10">
-			        		   <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter une entreprise</button>           			  			
+			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter une entreprise</button>           			  			
 			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
@@ -1263,7 +1262,7 @@
 	    </div>  
 	    <div class="form-group">
 					<div class="col-sm-10">
-		        		<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
+		        		<button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
 		        	</div>
 		</div>
 	</div>           
