@@ -49,14 +49,11 @@ formApp.directive('checkProductType', function() {
 	  }
 	});
 
-
-	formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http','commonCtrlMethods', function ($scope, $upload, $filter, $http, commonCtrlMethods) {	
-	
-	
-	
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
-		$scope.populateCaseNumber = function (value) {
-		if($scope.product!=undefined)
+	$scope.populateCaseNumber = function (value) {
+		if ($scope.product != undefined)
 		{
 			if ((value != null) && (value == 52387)) {
 	    		// Report type: "Update".
@@ -66,9 +63,9 @@ formApp.directive('checkProductType', function() {
 	    		$scope.product.caseNoAssigned = "";
 	    	}
 		}
-	    	
 	};
 	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
@@ -82,47 +79,44 @@ formApp.directive('checkProductType', function() {
 	$scope.filesRejected=[{'filename':''}];
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function (index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,$scope.totalFileSize,$scope.documents.document,selectedfileSize,$scope.totalFileSizeMaxExceedMsg);}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage);}
-	
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+																							  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																							  $scope.totalFileSize,$scope.documents.document,
+																							  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			  																				  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'form_formIdentifierDisplay');}
 	// End: handle adding/removing documents.
-//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
        
-     //----------------------------START OF PRODUCTS---------------------------------------------------------------------------    
-     // Start: handle adding/removing productss.
-    
-   
+    //----------------------------START OF PRODUCTS---------------------------------------------------------------------------    
+    // Start: handle adding/removing products.
     $scope.products = {};
     
     $scope.products.product=[{}];	
     $scope.addProduct = function () {
-	  $scope.products.product.push({});
-     };    
+    	$scope.products.product.push({});
+    };    
          
     $scope.deleteProduct = function (index) {
-       $scope.products.product.splice(index, 1);         
-     };     
+    	$scope.products.product.splice(index, 1);         
+    };     
     
-    
-     //----------------------------START RETAILER---------------------------------------------------------------------------
-     
+    //----------------------------START RETAILER---------------------------------------------------------------------------
      $scope.products.product.retailer={};
 
      $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
      	$("input[type=date]").trigger("wb-init.wb-date");
      });
-
-      
      //----------------------------END OF RETAILER-----------------------------------------------------------------------
      
- //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+     //----------------------------START MANUFACTURER---------------------------------------------------------------------------
      $scope.products.product.manufacturer={};
 
      $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
      	$("input[type=date]").trigger("wb-init.wb-date");
      });
-
-      
      //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
      //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
@@ -147,12 +141,9 @@ formApp.directive('checkProductType', function() {
      { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
      };
-    
-
- 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+ 	 //----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
  
      //----------------------------START OF LIST------------------------------------------------------------------------------
-  
      $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
@@ -297,7 +288,7 @@ formApp.directive('checkProductType', function() {
         {"id": "1502", "name": "Non"}
      ]; 
     
-  //----------------------------END OF LIST------------------------------------------------------------------------------
+     //----------------------------END OF LIST------------------------------------------------------------------------------
      
      $scope.exportSections = ['form',
                      	     'report',
@@ -334,33 +325,31 @@ formApp.directive('checkProductType', function() {
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
+}]);
 	
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateProductCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
 	
-  }]);
-	
-	// JQuery validation function.
-	// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
-	// YYYY-xxxxxx, ex. 2014-000001.
-	function validateProductCaseNumber(caseNoId, errorMessage) {
-		$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
-		    return this.optional(element) || regexpr.test(value);
-		}, errorMessage);
-		
-		$("#" + caseNoId).each(function () {
-			$(this).rules('add', {
-				required: true,
-				caseNoRegex: /^(19|20)\d{2}-\d{6}$/
-			});
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
-	}
-	
-	window.onbeforeunload = function (event) {
-	    var message = 'Sure you want to leave?';
-	    if (typeof event == 'undefined') {
-	        event = window.event;
-	    }
-	    if (event) {
-	        event.returnValue = message;
-	    }
-	    return message;
-	};
+	});
+}
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};
