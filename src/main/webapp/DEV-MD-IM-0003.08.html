@@ -61,7 +61,7 @@
       <div class="row">
         <div class="col-md-12">
           <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-DM-004-008.html">Français</a></li>
+            <li><a lang="fr" href="DEV-MD-DM-0004-008.html">Français</a></li>
           </ul>
         </div>
       </div>
@@ -166,27 +166,26 @@
                       </div>      
                  </div>               
             </div>
-             <div class="row">
-			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
-					<legend class="required">Report Purpose:</legend>		
-			
+            <div class="row">
+			  <div class="col-lg-4 col-md-6">
+    			<fieldset class="checkboxFieldset">
+					<legend class="required">Report Purpose:</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
 					<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type class="required_group"/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
-			</div>
+			 </div>
 			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
+    			<fieldset class="checkboxFieldset">
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index>=reportPurposes.length/2" >					
 				<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type class="required_group"/>
 					<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 				</div>
 				</fieldset>
-			</div>	
-         </div>            
+			  </div>	
+            </div>            
     </div>
     <div class="submitter">       
          <h2>Reporter</h2>
@@ -364,7 +363,7 @@
          </div>        
     </div>
     <!-- added for manufacturer -->
-    <div class="manufacturer">    				                 
+    <div class="manufacturer">
                  <div ng-show="submitter.lkpContactContextId=='51749'|| submitter.lkpContactContextId=='545597'">
           			 <h2 >Manufacturer</h2>
 			   		  	   <div class="row">
