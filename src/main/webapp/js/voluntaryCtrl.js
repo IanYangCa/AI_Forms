@@ -24,7 +24,7 @@ formApp.directive('checkReporterType', function() {
 	  }
 	});
 
-//Watch for changes in the drop down menu forproduct type on voluntary
+//Watch for changes in the drop down menu for product type on voluntary
 formApp.directive('checkProductType', function() {
 	  return {
 	    require: 'ngModel',
@@ -141,18 +141,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
      };
- 	 //----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
- 
-     //----------------------------START OF LIST------------------------------------------------------------------------------
-     $scope.lstReportTypes = [                           
+ 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    
+    //----------------------------START OF LIST------------------------------------------------------------------------------
+    $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
-     ];  
+    ];  
                           
-     $scope.lstReportTypesF = [                           
+    $scope.lstReportTypesF = [                           
         {"id": "545600", "name": "Nouveau"},
         {"id": "545601", "name": "Mise à jour"}
-     ];
+    ];
+    
+    $scope.report = {};
+  	// Set the default value to the report type.
+  	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
      
 	$scope.lstReporterType= [
 	   {"id": "51746", "name": "Consumer"},
