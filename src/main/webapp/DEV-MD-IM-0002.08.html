@@ -746,16 +746,16 @@
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_CaseNo_{{$index}}"><span class="field-name">Nº de dossier de Santé Canada :</span></label><br>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de dossier de Santé Canada :</span></label><br>
 		                       <div class="col-sm-10">
-		                            <input class="form-control" id="device_CaseNo_{{$index}}" name="device_CaseNo_{{$index}}" ng-model="device.CaseNo" type="text"
+		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                       </div>
 		                   </div>
 		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
-		                    		<label for="device_assigncaseNo_{{$index}}"><span class="field-name">Nº de cas : (attribué par Santé Canada lors de la soumission)</span></label><br>
+		                    		<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas : (attribué par Santé Canada lors de la soumission)</span></label><br>
 		                    		<div class="col-sm-10">
-		                                 <input class="form-control" type="text" number_format id="device_assigncaseNo_{{$index}}" name="device_assigncaseNo" ng-model="device.assigncaseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" number_format id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo" ng-model="device.assignCaseNo" value="" readonly="readonly">
 		                            </div>
 		                   </div>
                      </div>
