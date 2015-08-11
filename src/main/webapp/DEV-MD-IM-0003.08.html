@@ -557,141 +557,146 @@
     </div>   
     <div id="device">
     	<h2>Device</h2>
-    	<div class="panel panel-primary" ng-repeat="device in devices.device" on-finish-render="ngRepeatFinished" ng-init="sectionIndex = $index">
+    	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$parent.$index}}{{$index}}"><span class="field-name">Health Canada Case Number:</span></label><br>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Health Canada Case Number:</span></label><br>
 		                       <div class="col-sm-10">
-		                            <input class="form-control" id="device_caseNo_{{$parent.$index}}{{$index}}" name="device_caseNo_{{$parent.$index}}{{$index}}" ng-model="device.caseNo" type="text"
+		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                       </div>
 		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386">                                        		
-		                    		<label for="device_assignCaseNo_{{$parent.$index}}{{$index}}"><span class="field-name">Case Number: (assigned by Health Canada when you submit)</span></label><br>
+		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
+		                    		<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number: (assigned by Health Canada when you submit)</span></label><br>
 		                    		<div class="col-sm-10">
-		                                 <input class="form-control" type="text" number_format id="device_assignCaseNo_{{$parent.$index}}{{$index}}" name="device_assignCaseNo_{{$parent.$index}}{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" number_format id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
 		                            </div>
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
-	                      <div class="form-group"><label for="device_productBrandName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Device Name (including Model name, if applicable):</span></label><br>
+	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Device Name (including Model name, if applicable):</span></label><br>
 	                           <div class="col-sm-10">
-	                                <textarea class="form-control" id="device_productBrandName_{{$parent.$index}}{{$index}}" name="device_productBrandName_{{$parent.$index}}{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" rows="1" cols="40" maxlength="100"></textarea>
+	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" rows="1" cols="40" maxlength="100"></textarea>
 	                           </div>
 	                      </div>
                      </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada):</span></label><br>
+	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada):</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$parent.$index}}{{$index}}" name="device_regulatoryIdentifier_{{$parent.$index}}{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device Identification no." maxlength="50"/>
+	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device Identification no." maxlength="50"/>
 	                            </div>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_modelNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference number (known as Device Identifier within Health Canada):</span></label><br>
+	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference number (known as Device Identifier within Health Canada):</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_modelNumber_{{$parent.$index}}{{$index}}" name="device_modelNumber_{{$parent.$index}}{{$index}}" ng-model="device.modelNumber" required placeholder="Catalog or Reference number" maxlength="50"/>
+	                                 <input class="form-control" type="text" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Catalog or Reference number" maxlength="50"/>
 	                            </div>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$parent.$index}}{{$index}}"><span class="field-name">Software Name and Version:</span></label><br>
+	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$parent.$index}}{{$index}}" name="device_softwareNameAndVersion_{{$parent.$index}}{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" maxlength="60"/>
+	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" maxlength="60"/>
 	                            </div>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_serialNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Serial Number:</span></label><br>
+	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_serialNumber_{{$parent.$index}}{{$index}}" name="device_serialNumber_{{$parent.$index}}{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45"/>
 	                             </div>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number:</span></label><br>
+	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number:</span></label><br>
 	                            <div class="col-sm-10">
-	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$parent.$index}}{{$index}}" name="device_gmdnIdentifier_{{$parent.$index}}{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature number" maxlength="60"/>
+	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature number" maxlength="60"/>
 	                            </div>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Unique Device Identifier:</span></label><br>
+	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier:</span></label><br>
 		                        <div class="col-sm-10">
-		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$parent.$index}}{{$index}}" name="device_uniqueProductIdentifier_{{$parent.$index}}{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" maxlength="60"/>
+		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" maxlength="60"/>
 		                        </div>
 		                   </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_batchNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Lot/Batch Number:</span></label><br>
+	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$parent.$index}}{{$index}}" name="device_batchNumber_{{$parent.$index}}{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
 	                            </div>
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_quantityManufactured_{{$parent.$index}}{{$index}}"><span class="field-name"> Number of affected units of the device manufactured in Canada:</span></label><br>
+	                       <div class="form-group"><label for="device_quantityManufactured_{{$index}}"><span class="field-name">Number of affected units of the device manufactured in Canada:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <textarea class="form-control" id="device_quantityManufactured_{{$parent.$index}}{{$index}}" name="device_quantityManufactured_{{$parent.$index}}{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                            </div>                    
 	                       </div> 
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
-		                   <div class="form-group"><label for="device_quantityImported_{{$parent.$index}}{{$index}}"><span class="field-name"> Number of affected units of the device imported into Canada:</span></label><br>
+		                   <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Number of affected units of the device imported into Canada:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <textarea class="form-control" id="device_quantityImported_{{$parent.$index}}{{$index}}" name="device_quantityImported_{{$parent.$index}}{{$index}}" ng-model="device.quantityImported" required placeholder="Number of affected units of the device imported into Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" required placeholder="Number of affected units of the device imported into Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                            </div>                    
 	                       </div> 
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                        <div class="form-group"><label for="device_quantitySold_{{$parent.$index}}{{$index}}"><span class="field-name"> Number of affected units of the device sold in Canada:</span></label><br>
+	                        <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Number of affected units of the device sold in Canada:</span></label><br>
 	                            <div class="col-sm-10">
-	                                 <textarea class="form-control" id="device_quantitySold_{{$parent.$index}}{{$index}}" name="device_quantitySold_{{$parent.$index}}{{$index}}" ng-model="device.quantitySold" required placeholder="Number of affected units of the device sold in Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" required placeholder="Number of affected units of the device sold in Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                            </div>                    
 	                       </div>  
 	                  </div>
                  </div>
-                <fieldset>
+                 <fieldset>
 					<legend>Period during which the affected units of the device were distributed in Canada:</legend>	 
 	                 <div class="row">
 		                  <div class="col-md-6 pull-left">
-		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$parent.$index}}{{$index}}"><span class="field-name">Start Date: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Start Date: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                            <div class="col-sm-10">
-		                                 <input class="form-control" id="device_distributionBeginDate_{{$parent.$index}}{{$index}}" name="device_distributionBeginDate_{{$parent.$index}}{{$index}}" 
+		                                 <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
 		                                      ng-model="device.distributionBeginDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 		                            </div>
 		                       </div> 
 			                   
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
-		                       <div class="form-group"><label for="device_distributionEndDate_{{$parent.$index}}{{$index}}"><span class="field-name">End Date: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">End Date: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                            <div class="col-sm-10">
-		                                 <input class="form-control" id="device_distributionEndDate_{{$parent.$index}}{{$index}}" name="device_distributionEndDate_{{$parent.$index}}{{$index}}" 
+		                                 <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
 		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 		                            </div>
 		                       </div>   
 		                  </div>
 	                 </div>	            
-				 </fieldset> 
-
-			       <p>Use one sub-form per Importer. Click on the Add Importer button to add each additional Importer. Click on the Remove button to remove an importer. One sub-form is already provided.</p>
-			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render="ngRepeatFinished">
+				 </fieldset>
+			     <p>Use one sub-form per Importer. Click on the Add Importer button to add each additional Importer. Click on the Remove button to remove an importer. One sub-form is already provided.</p>
+			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
-						   
+						   		<div class="col-md-6 pull-left">
+					                 <div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
+				                          <div class="col-sm-10">
+				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
+				                          </div>                            
+		               				 </div>
+					            </div>
 								<div class="col-md-6 pull-right"> 
 									<div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label><br>
 					                     <div class="col-sm-10">
@@ -699,13 +704,6 @@
 					                     </div>
 					                </div>
 							    </div>
-							      <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID (assigned by Health Canada):</span></label><br>
-				                          <div class="col-sm-10">
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
-				                          </div>                            
-		               				 </div>
-					            </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
@@ -743,7 +741,6 @@
 					                      </div>
 					                </div>
 					            </div>
-					           
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-right">
@@ -758,8 +755,8 @@
 					                       </div>                    
 					               	</div>
 					               	<input type="hidden" id="organization_provinceRegion_{{$parent.$index}}{{$index}}" name="organization_provinceRegion_{{$parent.$index}}{{$index}}" ng-model="organization.provinceRegion" value="">
-					           </div>
-					        <div class="col-md-6 pull-left">
+					            </div>
+					            <div class="col-md-6 pull-left">
 					                <div class="form-group">
 					                         <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country:</span></label><br>
 					                              <div class="col-sm-10">
@@ -787,11 +784,9 @@
 					                           </div>
 					                      </div>
 					               </div>
-					           </div>
-					           <input type="hidden" id="organization_country_{{$parent.$index}}{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
-				        	
-					           
-				        	</div>
+					            </div>
+					            <input type="hidden" id="organization_country_{{$parent.$index}}{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
+ 				           </div>
 				           <div class="row">
 				             
 						   		<div class="col-md-6 pull-left">				   			 
@@ -864,19 +859,19 @@
 			   	 <div class="row">
 				   	 <div class="form-group">
 				   		  <div class="col-sm-10">
-			        		   <button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>           			  			
+			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>           			  			
 			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 
           		</div>
           	</div> 
-    </div> 
-     <div class="form-group">
+    	</div> 
+    	<div class="form-group">
 				<div class="col-sm-10">
-	        		<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
+	        		<button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 	        	</div>
-	    </div>   
+		</div>   
     </div>           
     <div id="investigation">    	      
             <h2>Investigation and Corrective Actions</h2>

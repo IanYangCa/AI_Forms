@@ -1,6 +1,5 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-
 //Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
 formApp.directive('formatTxtToHtmlReportPurpose', function () {
     return {
@@ -11,6 +10,33 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     	}
     }
 });
+
+formApp.directive('onFinishRenderOrganizations', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedOrganizations', [scope.$parent.$index, scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderDevices', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedDevices', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
 //set the default value for required status property for certain fields
 formApp.directive('setRequiredStatus', [
      function() {
@@ -31,7 +57,6 @@ formApp.directive('setRequiredStatus', [
            };
         }
     ]);
-
 
 //Watch for changes in the drop down menu for document type
 //A message will appear above the drop down menu until a document with document type of "communication" and a document with document type of "risk evluation report" is
@@ -66,7 +91,6 @@ formApp.directive('checkDocumentType', function() {
 	    	 
 	    	  if(isMatchCommunication && !isMatchRisk)
 	    	  {
-	 				
 					angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
@@ -133,7 +157,6 @@ formApp.directive('checkReporterType', function() {
         	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", false);         	
         	 angular.element("input[name^='manufacturer_lstState']").prop("required", false);         	
         	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", false); 
-        
 	         }
 	      });
 	    }
@@ -211,7 +234,6 @@ formApp.directive('checkReportType', function() {
 				 }			
 				//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 				isShowActualRecallCompletnDateField=false;
-				
 			}
 			else 
 			{
@@ -237,8 +259,6 @@ formApp.directive('checkReportType', function() {
 					 //Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 					isShowActualRecallCompletnDateField=false;
 				 }
-					
-				
 			}
 
 		//Display the investigation final date field if checkbox 545654 (final) has not been selected
@@ -257,28 +277,26 @@ formApp.directive('checkReportType', function() {
 	  }
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
-	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
+	$scope.showHideSection={'showSection':0};
+	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
 
-		$scope.showHideSection={'showSection':0};
-		//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
-	
-		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
-		$scope.populateCaseNumber = function (value) {
-			if($scope.device!=undefined)
-			{
-				if ((value != null) && (value == 52387)) {
-		    		// Report type: "Update".
-		    		$scope.device.caseNoAssigned = $scope.device.caseNo;
-		    	} else {
-		    		// Report type: "New".
-		    		$scope.device.caseNoAssigned = "";
-		    	}
-			}
-		};
-		//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	$scope.populateCaseNumber = function (value) {
+		if($scope.device!=undefined)
+		{
+			if ((value != null) && (value == 52387)) {
+	    		// Report type: "Update".
+	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
+	    	} else {
+	    		// Report type: "New".
+	    		$scope.device.caseNoAssigned = "";
+	    	}
+		}
+	};
+	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -301,242 +319,284 @@ formApp.directive('checkReportType', function() {
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'form_formIdentifierDisplay');}
-	  $scope.documentTypeMessagesArray = [                           
+	$scope.documentTypeMessagesArray = [                           
 	                           {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
 	                           {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
 	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	                           
-	  ]; 
-	  $scope.documentTypeMessagesArrayF = [                           
+	]; 
+	$scope.documentTypeMessagesArrayF = [                           
 	       	                   {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
 	       	                   {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
 	       	                   {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
 	       	                           
-	  ];
-	  $scope.documentTypMessage="";
-	  $scope.showDocumentTypeMessage="";
+	];
+	$scope.documentTypMessage="";
+	$scope.showDocumentTypeMessage="";
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
        
-     //----------------------------START OF DEVICES---------------------------------------------------------------------------    
-     // Start: handle adding/removing devices.
-    
-   
+    //----------------------------START OF DEVICES---------------------------------------------------------------------------    
+    // Start: handle adding/removing devices.
     $scope.devices = {};
     
     $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
 	$scope.devices.device.organizations={};
 	$scope.devices.device.organizations.organization=[{}];
-    $scope.addDevice = function () {
-	  $scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
-     };    
-         
+    
+	$scope.addDevice = function () {
+    	$scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
+    };    
+    
     $scope.deleteDevice = function (index) {
-       $scope.devices.device.splice(index, 1);         
-     };     
+       $scope.devices.device.splice(index, 1);
+        
+      	var currentSize = $scope.devices.device.length;
+      	
+      	// Set focus to the first element of the next device block.
+      	// If there is no next block, set focus on the "Add a Person" button.
+      	if (index == currentSize) {
+      		angular.element("#device_addDevice").focus();
+      	} else {
+      		$timeout(function () {
+      			var reportTypeId= $scope.report.lkpReportTypeId;
+	   	      	if (reportTypeId == "545600") {
+	   	      		angular.element("#device_assignCaseNo_" + index).focus();
+	   	      	} else if (reportTypeId == "545601") {
+	       			angular.element("#device_caseNo_" + index).focus();
+	       		}
+			});
+      	}
+    }; 
     
+    $scope.$on('ngRepeatFinishedDevices', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added device block.
+    	// Note: args[0] is the current index ng repeat (device).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		var reportTypeId= $scope.report.lkpReportTypeId;
+    		if (reportTypeId == "545600") {
+	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
+	      	} else if (reportTypeId == "545601") {
+    			angular.element("#device_caseNo_" + args[0]).focus();
+    		}
+    	}
+    });
     
-     //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------
-     
-     $scope.addOrganization = function (index) {
-    	 
+    //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------
+    $scope.addOrganization = function (index) {
     	$scope.devices.device[index].organizations.organization.push({});    
-     }; 
-
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-     
-     $scope.deleteOrganization = function (index,parentIndex) {
-        $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);       
-     };   
-      
-     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
-     
- //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-     $scope.devices.device.manufacturer={};
-
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-
-      
-     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
-     
-     //----------------------------END OF DEVICES---------------------------------------------------------------------------
-     
-     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
-     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateObjectProperty= function (valueFrom, valueTo) {
-     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
-     	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-     };    
-     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
-     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-     };	
- 	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
- 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
-     };
-     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) 	
-     { 
-     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
-     };
+    }; 
     
-
+    $scope.deleteOrganization = function (index, parentIndex) {
+        $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);
+        
+        var currentSize = $scope.devices.device[parentIndex].organizations.organization.length;
+        
+        // Set focus to the first element of the next organization block.
+        // If there is no next block, set focus on the "Add a Person" button.
+        if (index == currentSize) {
+        	angular.element("#organization_addOrganization_" + parentIndex).focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#organization_organizationIdentifier_" + parentIndex + index).focus();
+			});
+        }
+    };   
+    
+    $scope.$on('ngRepeatFinishedOrganizations', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added affected person block.
+    	// Note: args[0] is the parent index of ng repeat (device), 
+    	// args[1] is the current index ng repeat (organization).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[1] != 0) {
+    		angular.element("#organization_organizationIdentifier_" + args[0] + args[1]).focus();
+    	}
+    });
+    //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
+     
+    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+    //$scope.devices.device.manufacturer={};
+    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
+     
+    //----------------------------END OF DEVICES---------------------------------------------------------------------------
+     
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+     	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };	
+ 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
+ 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
+    };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
+     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
+    };
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
- 	// CONFIRM BOX MESSAGES
+ 	
+    // CONFIRM BOX MESSAGES
 	$scope.deleteImporterMsg="importer";
 	$scope.deleteDeviceMsg="device";
  
 	$scope.deleteImporterMsFg="l'importateur";
 	$scope.deleteDeviceMsgF="l'instrument";	
 	//END OF CONFIRM BOX MESSAGES
-     //----------------------------START OF LIST------------------------------------------------------------------------------
-  
-     $scope.lstReportTypes = [                           
+    
+	//----------------------------START OF LIST------------------------------------------------------------------------------
+    $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
-     ];  
+    ];  
                           
-     $scope.lstReportTypesF = [                           
+    $scope.lstReportTypesF = [                           
         {"id": "545600", "name": "Nouveau"},
         {"id": "545601", "name": "Mise à jour"}
-     ];
+    ];
      
-	  $scope.report = {};
-	 	// Set the default value to the report type.
-	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
-	 	
-	 	// Need to do this to manually save the ids of the checkboxes to the model.
-	 	$scope.report.reportPurposes = {};
-	 	$scope.report.reportPurposes.lkpPurposeId = [];
-	 	
-	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-			$scope.addCategory(object, objectCat);
-		}
-			
-		$scope.addCategory = function(object, objectCat) {
-			angular.forEach(object, function(value, key) {
-				if (value.isSelected) {	
-					objectCat.push(value.id);
-					
-				}
-	    	});	
-	    }
+	$scope.report = {};
+ 	// Set the default value to the report type.
+ 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+ 	
+ 	// Need to do this to manually save the ids of the checkboxes to the model.
+ 	$scope.report.reportPurposes = {};
+ 	$scope.report.reportPurposes.lkpPurposeId = [];
+ 	
+ 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
+		$scope.addCategory(object, objectCat);
+	}
+		
+	$scope.addCategory = function(object, objectCat) {
+		angular.forEach(object, function(value, key) {
+			if (value.isSelected) {	
+				objectCat.push(value.id);
+				
+			}
+    	});	
+    }
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
-     $scope.reportPurposes = [
+    $scope.reportPurposes = [
  	    {"id":"545554","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
         {"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
      ];
  	
-     // Note the values in this array are stored in a alphabetical order based on french values
- 	 $scope.reportPurposesF = [
+    // Note the values in this array are stored in a alphabetical order based on french values
+ 	$scope.reportPurposesF = [
 		{"id":"545554","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64","isSelected":false},
 		{"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","isSelected":false}
 	];
      
-     $scope.lstReporterType= [        
+    $scope.lstReporterType= [        
         {"id": "51749", "name": "Importer"},
         {"id": "51751", "name": "Manufacturer"},
         {"id": "545597", "name": "Importer as Manufacturer"}
-     ];
+    ];
                               
-     $scope.lstReporterTypeF= [                
+    $scope.lstReporterTypeF= [                
         {"id": "51751", "name": "Fabricant"},       
         {"id": "51749", "name": "Importateur"},
         {"id": "545597", "name": "Importateur en tant que fabricant"}
-     ];
+    ];
     
-     $scope.lstOrganizationType= [
+    $scope.lstOrganizationType= [
         {"id": "51749", "name": "Importer"},       
         {"id": "51751", "name": "Manufacturer"}
-     ];
+    ];
                                                                           
-     $scope.lstOrganizationTypeF= [
+    $scope.lstOrganizationTypeF= [
         {"id": "51751", "name": "Fabricant"},       
         {"id": "51749", "name": "Importateur"}
-     ];  
+    ];  
    
-    
-     $scope.lstDocumentTypes= [
+    $scope.lstDocumentTypes= [
         {"id": "545688", "name": "Consolidated Recall Report"},                
         {"id": "545598", "name": "Recall Communication"},
         {"id": "545689", "name": "Recall Distribution Information"},
         {"id": "545599", "name": "Recall Risk Evaluation Report"},
         {"id": "545690", "name": "Recall Strategy"}
-     ];
+    ];
    
-     $scope.lstDocumentTypesF= [
+    $scope.lstDocumentTypesF= [
 	    {"id": "545598", "name": "Communication de rappel"},
 	    {"id": "545689", "name": "Information sur distribution du rappel"},
    	    {"id": "545688", "name": "Rapport consolidé du rappel"},
         {"id": "545599", "name": "Rapport d'évaluation des risques lié au rappel"},
         {"id": "545690", "name": "Stratégie du rappel"}
-     ];    
+    ];    
     
-     $scope.lstReleaseInfo= [
+    $scope.lstReleaseInfo= [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"}
-     ]; 
+    ]; 
                         
-     $scope.lstReleaseInfoF= [
+    $scope.lstReleaseInfoF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
-     ];   
+    ];   
   
-      
-     $scope.lstHealthRiskClassification= [
+    $scope.lstHealthRiskClassification= [
         {"id": "542168", "name": "Type I"},
         {"id": "542169", "name": "Type II"},
         {"id": "542170", "name": "Type III"},        
         {"id": "545685", "name": "Unknown"}
-     ]; 
+    ]; 
     
-     $scope.lstHealthRiskClassificationF= [
+    $scope.lstHealthRiskClassificationF= [
         {"id": "542168", "name": "Type I"},
         {"id": "542169", "name": "Type II"},
         {"id": "542170", "name": "Type III"},        
         {"id": "545685", "name": "Inconnu"}
-     ];
+    ];
      
-     $scope.lstIncidentReported= [
+    $scope.lstIncidentReported= [
       {"id": "1501", "name": "Yes"},
       {"id": "1502", "name": "No"}
-     ]; 
+    ]; 
                                                                            
-     $scope.lstIncidentReportedF= [
+    $scope.lstIncidentReportedF= [
       {"id": "1501", "name": "Oui"},
       {"id": "1502", "name": "Non"}
-     ]; 
+    ]; 
      
-     $scope.lstIncidentReportedImporter= [
+    $scope.lstIncidentReportedImporter= [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"}
-     ]; 
+    ]; 
                                       
-     $scope.lstIncidentReportedImporter= [
+    $scope.lstIncidentReportedImporter= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
-     ]; 
+    ]; 
      
-     $scope.lstIncidentReportedManufacturer= [
+    $scope.lstIncidentReportedManufacturer= [
       {"id": "1501", "name": "Yes"},
       {"id": "1502", "name": "No"}
-     ]; 
+    ]; 
                                                                         
-      $scope.lstIncidentReportedManufacturer= [
+    $scope.lstIncidentReportedManufacturer= [
        {"id": "1501", "name": "Oui"},
        {"id": "1502", "name": "Non"}
-      ]; 
+    ]; 
     
-  //----------------------------END OF LIST------------------------------------------------------------------------------
+    //----------------------------END OF LIST------------------------------------------------------------------------------
      
-     $scope.exportSections = ['form',
+    $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
                     	     'submitter',         	     
@@ -567,7 +627,7 @@ formApp.directive('checkReportType', function() {
  	 		reportPurposeObject = $scope.reportPurposesF;
  	 	}
   	
-    	 	// Empty previous values from array in order to store the new values.
+    	// Empty previous values from array in order to store the new values.
  	 	$scope.report.reportPurposes.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
          
@@ -582,7 +642,6 @@ formApp.directive('checkReportType', function() {
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
 
-     
      $scope.exportModel = function () {   
     
     	var language = $( "html" ).attr("lang");
@@ -599,33 +658,31 @@ formApp.directive('checkReportType', function() {
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
+}]);
 	
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateDeviceCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
 	
-  }]);
-	
-	// JQuery validation function.
-	// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
-	// YYYY-xxxxxx, ex. 2014-000001.
-	function validateDeviceCaseNumber(caseNoId, errorMessage) {
-		$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
-		    return this.optional(element) || regexpr.test(value);
-		}, errorMessage);
-		
-		$("#" + caseNoId).each(function () {
-			$(this).rules('add', {
-				required: true,
-				caseNoRegex: /^(19|20)\d{2}-\d{6}$/
-			});
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
-	}
-	
-	window.onbeforeunload = function (event) {
-	    var message = 'Sure you want to leave?';
-	    if (typeof event == 'undefined') {
-	        event = window.event;
-	    }
-	    if (event) {
-	        event.returnValue = message;
-	    }
-	    return message;
-	};
+	});
+}
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};
