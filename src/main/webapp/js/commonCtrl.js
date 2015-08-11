@@ -97,6 +97,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	   		}
 		};
 	});
+
 angular.module('commonCtrl').config( [
                  '$compileProvider',
                  function( $compileProvider )
@@ -105,7 +106,7 @@ angular.module('commonCtrl').config( [
                  }
              ]);
 
-       //--- Detect change when the select drop down menu is chosen using cursor keys
+//--- Detect change when the select drop down menu is chosen using cursor keys
 angular.module('commonCtrl').directive("select", function() {
            return {
              restrict: "E",
@@ -121,6 +122,7 @@ angular.module('commonCtrl').directive("select", function() {
              }
           }
        });
+
 angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
     return {
     	restrict: 'A',
@@ -141,91 +143,95 @@ angular.module('commonCtrl').directive('ngConfirmBox', [
 function() {                   	
 	return {
 		link: function(scope, element, attr) {                                    	 
-			element.bind('click',function(){    	 
+			element.bind('click',function() {    	 
 				var messageTextBeginning;
 				var messageTextRemoveAll;
 				var msg = "";
-			//This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
-			//(e.g. document,{{$index+1}}
-			var confirmClicktxt = attr.ngConfirmBox;													
-			//Retrieve attribute value and then split the string to store specified message text values.
-			//Text value at array position 0 is the type of object (e.g. document, affectedPerson)
-			//Text value at array position 1 is the index value of object (e.g 1,2,3)
-			//Note: scope.$eval() function is used to convert $index into the number value of the index
-			var parentArray = confirmClicktxt.split(",");
-													 
-			var language = $( "html" ).attr("lang");	
-			if(language=='en')
-			{
-				messageTextBeginning="Are you sure you want to remove ";
-				messageTextRemoveAll="all the";
-			}
-			else if(language=='fr')
-			{
-				messageTextBeginning="Êtes-vous certain de vouloir enlever  ";
-				messageTextRemoveAll="tous les";
-			}										
-			//Section has a sub section and that sub section has a sub section
-			if(parentArray.length>1)
-			{
-				msg = messageTextBeginning;
-				var childArray={};
-				for(var j=0; j<parentArray.length; j++)
+				//This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
+				//(e.g. document,{{$index+1}}
+				var confirmClicktxt = attr.ngConfirmBox;													
+				//Retrieve attribute value and then split the string to store specified message text values.
+				//Text value at array position 0 is the type of object (e.g. document, affectedPerson)
+				//Text value at array position 1 is the index value of object (e.g 1,2,3)
+				//Note: scope.$eval() function is used to convert $index into the number value of the index
+				var parentArray = confirmClicktxt.split(",");
+														 
+				var language = $( "html" ).attr("lang");	
+				if(language=='en')
 				{
-					var childArray = parentArray[j].split(":");
-					msg=msg + " " + childArray[0] + " " + scope.$eval(childArray[1]); 
+					messageTextBeginning="Are you sure you want to remove ";
+					messageTextRemoveAll="all the";
 				}
-				msg = msg + "?";
-			}
-			else
-			{
-				//If the input has the structure affectedPerson:index1
-				//Section only has one sub section
-				var childArray= parentArray[0].split(":");											
-				if(childArray.length>1)
-				{ 
-					msg = messageTextBeginning+ " " + childArray[0]+" "+ scope.$eval(childArray[1])+ "?";
+				else if(language=='fr')
+				{
+					messageTextBeginning="Êtes-vous certain de vouloir enlever  ";
+					messageTextRemoveAll="tous les";
+				}										
+				//Section has a sub section and that sub section has a sub section
+				if(parentArray.length>1)
+				{
+					msg = messageTextBeginning;
+					var childArray={};
+					for(var j=0; j<parentArray.length; j++)
+					{
+						var childArray = parentArray[j].split(":");
+						msg=msg + " " + childArray[0] + " " + scope.$eval(childArray[1]); 
+					}
+					msg = msg + "?";
 				}
-				//If the input has the structure documents
-				//Message for remove all of the specified objects (e.g. remove all documents
 				else
 				{
-					msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
+					//If the input has the structure affectedPerson:index1
+					//Section only has one sub section
+					var childArray= parentArray[0].split(":");											
+					if(childArray.length>1)
+					{ 
+						msg = messageTextBeginning+ " " + childArray[0]+" "+ scope.$eval(childArray[1])+ "?";
+					}
+					//If the input has the structure documents
+					//Message for remove all of the specified objects (e.g. remove all documents
+					else
+					{
+						msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
+					}
 				}
-			}
-			var clickAction = attr.confirmClick;
-			//Format window.confirm pop up box
-			window.confirm(msg);
-			//Check if the yes button from the dialog box has been clicked
-			//If clicked set buttonClicked status to true
-			$("#yesBtn").click(function()
-			{
-				scope.$eval(clickAction);
-				scope.$apply();
-				return false;
-			});
-			//Set focus on yes button when tab or shift tab keys are clicked. 
-			$("#noBtn").keydown(function(e) {
-				var code = e.keyCode || e.which;
-				if (code == '9') {
-					$('#yesBtn').focus();
+				var clickAction = attr.confirmClick;
+				//Format window.confirm pop up box
+				window.confirm(msg);
+				//Check if the yes button from the dialog box has been clicked
+				//If clicked set buttonClicked status to true
+				$("#yesBtn").click(function()
+				{
+					scope.$eval(clickAction);
+					scope.$apply();
 					return false;
-				}
+				});
+        	    $("#noBtn").click(function()
+        	    {
+        		    element.focus();
+                    return false;
+        	    });
+				//Set focus on yes button when tab or shift tab keys are clicked. 
+				$("#noBtn").keydown(function(e) {
+					var code = e.keyCode || e.which;
+					if (code == '9') {
+						$('#yesBtn').focus();
+						return false;
+					}
+				});
+				//Set focus on no button  when tab or shift tab keys are clicked. 
+				$("#yesBtn").keydown(function(e) {
+					var code = e.keyCode || e.which;
+					if (code == '9') {
+						$('#noBtn').focus();
+						return false;
+					}
+				});
 			});
-			//Set focus on no button  when tab or shift tab keys are clicked. 
-			$("#yesBtn").keydown(function(e) {
-				var code = e.keyCode || e.which;
-				if (code == '9') {
-					$('#noBtn').focus();
-					return false;
-				}
-			});
-		});
-	}//link
-};
+		}//link
+	};
 }
 ]);
-
  
 angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function () {
 	

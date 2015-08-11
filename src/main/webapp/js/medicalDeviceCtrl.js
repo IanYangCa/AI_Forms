@@ -11,6 +11,47 @@ formApp.directive('formatTxtToHtmlReportPurpose', function () {
     }
 });
 
+formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderOrganizations', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				//console.log("---" + scope.$index);
+    				scope.$emit('ngRepeatFinishedOrganizations', [scope.$parent.$index, scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderDevices', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				console.log("+++" + scope.$index);
+    				scope.$emit('ngRepeatFinishedDevices', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
 //Set the default value for required status property 
 formApp.directive('setRequiredStatus', [
      function() {
@@ -438,16 +479,14 @@ formApp.directive('checkBoxList', function() {
 	  };
 	});
 
-	formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
-	                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-
-		 //----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
-
-		$scope.showHideSection={'showSection':0};
-		//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	//----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
+	$scope.showHideSection={'showSection':0};
+	//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
-		//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
-		$scope.populateCaseNumber = function (value) {
+	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	$scope.populateCaseNumber = function (value) {
 		if($scope.device!=undefined)
 		{
 			if ((value != null) && (value == 52387)) {
@@ -491,106 +530,189 @@ formApp.directive('checkBoxList', function() {
 	$scope.incident = {};
 	$scope.incident.affectedPersons = {};
     $scope.incident.affectedPersons.affectedPerson = [{}];
-    $scope.incident.totalAffectedPersons = {size: 1};    
+    $scope.incident.totalAffectedPersons = {size: 1};
+    
     $scope.addAffectedPerson = function () {    	
     	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;    	
     	$scope.incident.affectedPersons.affectedPerson.push({});
         $scope.incident.totalAffectedPersons.size = currentIndex + 1;
-    };    
+    };
+    
     $scope.deleteAffectedPerson = function (index) {
         $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-        var currentSize = $scope.incident.affectedPersons.length;
+        var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
         $scope.incident.totalAffectedPersons.size = currentSize;
-    };    
+        
+        // Set focus to the first element of the next affected person block.
+        // If there is no next block, set focus on the "Add a Person" button.
+        if (index == currentSize) {
+        	angular.element("#affectedPerson_addPerson").focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#affectedPerson_lkpReltnshipToIncidentId_" + index).focus();
+			});
+        }
+    };
+    
     $scope.resetAgeInMonthsAndYears = function (index) {
     	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
-    };    
+    };
+    
     $scope.populateAgeInMonths = function (value, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 	};
+	
 	$scope.resetWeightKgsLbs = function (index) {
     	$scope.incident.affectedPersons.affectedPerson[index].weightKgs = '';
     	$scope.incident.affectedPersons.affectedPerson[index].weightLbs = '';
     };
+    
     $scope.populateWeightKgs = function (weightLbsValue, index) {
 		$scope.incident.affectedPersons.affectedPerson[index].weightKgs = Number((weightLbsValue * 0.453592).toFixed(2));
 	}
+    
     $scope.resetAffectedPersonLkpIncidentTypeId = function (index) {
     	$scope.incident.affectedPersons.affectedPerson[index].lkpIncidentTypeId = '';
     };
     
-    $scope.$on('ngRepeatFinished', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
+    $scope.$on('ngRepeatFinishedAffectedPersons', function() {
+    	// No need to apply "wb-init.wb-date" because there are no date types.
+    	//$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added affected person block.
+    	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#affectedPerson_lkpReltnshipToIncidentId_" + indexOfLastElement).focus();
+    	}
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
-         
-     //----------------------------START OF DEVICES---------------------------------------------------------------------------    
-     // Start: handle adding/removing devices. 
+    //----------------------------START OF DEVICES---------------------------------------------------------------------------    
+    // Start: handle adding/removing devices. 
     $scope.devices = {};    
-    $scope.devices.device=[{'organizations':{'organization':[{}]},'manufacturer':{}}];
-	$scope.devices.device.organizations={};
-	$scope.devices.device.organizations.organization=[{}];
-    $scope.addDevice = function () {
+    $scope.devices.device = [{'organizations':{'organization':[{}]},'manufacturer':{}}];
+	$scope.devices.device.organizations = {};
+	$scope.devices.device.organizations.organization = [{}];
+    
+	$scope.addDevice = function () {
 	  $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturer':{}});
-     };  
+    };
+    
     $scope.deleteDevice = function (index) {
-       $scope.devices.device.splice(index, 1);         
-     };
+    	$scope.devices.device.splice(index, 1);
+    	
+       	var currentSize = $scope.devices.device.length;
+       	
+       	// Set focus to the first element of the next device block.
+       	// If there is no next block, set focus on the "Add a Person" button.
+       	if (index == currentSize) {
+       		angular.element("#device_addDevice").focus();
+       	} else {
+       		$timeout(function () {
+       			var reportTypeId= $scope.report.lkpReportTypeId;
+    	      	if (reportTypeId == "545600") {
+    	      		angular.element("#device_assigncaseNo_" + index).focus();
+    	      	} else if (reportTypeId == "545601") {
+        			angular.element("#device_CaseNo_" + index).focus();
+        		}
+			});
+       	}
+    };
+    
     $scope.resetDeviceReprocessedFlg = function (index) {
     	$scope.devices.device[index].reprocessedFlg = '';
     };
     
-     //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------     
-     $scope.addOrganization = function (index) {    	 
-    	$scope.devices.device[index].organizations.organization.push({});    
-     }; 
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-     });     
-     $scope.deleteOrganization = function (index,parentIndex) {
-        $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);       
-     };
-     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
+    $scope.$on('ngRepeatFinishedDevices', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added device block.
+    	// Note: args[0] is the current index ng repeat (device).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		var reportTypeId= $scope.report.lkpReportTypeId;
+	      	if (reportTypeId == "545600") {
+	      		angular.element("#device_assigncaseNo_" + args[0]).focus();
+	      	} else if (reportTypeId == "545601") {
+    			angular.element("#device_CaseNo_" + args[0]).focus();
+    		}
+    	}
+    });
+    
+    //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------     
+    $scope.addOrganization = function (index) {    	 
+    	$scope.devices.device[index].organizations.organization.push({});
+    };
+    
+    $scope.deleteOrganization = function (index, parentIndex) {
+        $scope.devices.device[parentIndex].organizations.organization.splice(index, 1);
+        
+        var currentSize = $scope.devices.device[parentIndex].organizations.organization.length;
+        
+        // Set focus to the first element of the next organization block.
+        // If there is no next block, set focus on the "Add a Person" button.
+        if (index == currentSize) {
+        	angular.element("#organization_addOrganization_" + parentIndex).focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#organization_lkpContactContextId_" + parentIndex + index).focus();
+			});
+        }
+    };
+    
+    $scope.$on('ngRepeatFinishedOrganizations', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added affected person block.
+    	// Note: args[0] is the parent index of ng repeat (device), 
+    	// args[1] is the current index ng repeat (organization).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[1] != 0) {
+    		angular.element("#organization_lkpContactContextId_" + args[0] + args[1]).focus();
+    	}
+    });
+    //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
      
- //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-     $scope.devices.device.manufacturer={};
-
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
+    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+    $scope.devices.device.manufacturer={};
+    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
-     //----------------------------END OF DEVICES---------------------------------------------------------------------------
+    //----------------------------END OF DEVICES---------------------------------------------------------------------------
      
-     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
      	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-     };    
-     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
      	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-     };	
- 	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
+    };	
+ 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
  		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
-     };
-     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) 	
-     { 
+    };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
-     };
+    };
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
      
-   //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
-     //if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
-     $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
-    	 if(submitterType==538274)
-    	 {
+    //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+    //if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
+    $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
+    	if(submitterType==538274)
+    	{
     		 if($scope.complainant!=undefined && $scope.complainant.length>0)
     		 {
     			 $scope.complainant.lkpContactContextId = '';
@@ -615,12 +737,12 @@ formApp.directive('checkBoxList', function() {
         	     $scope.investigation.predictedFinalDate = '';    	
     		 } 
     	 }
-     }
-   //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+    }
+    //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
      
-     //----------------------------START OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
      
-     // If the report type is voluntary then the subtype is voluntary
+    // If the report type is voluntary then the subtype is voluntary
 	// if the report type is not just voluntary but a list of values then subtype is mandatory
 	 $scope.setCaseSubType = function(objectArray) {
 
@@ -656,7 +778,7 @@ formApp.directive('checkBoxList', function() {
     //----------------------------END OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
  
     //----------------------------START OF LIST------------------------------------------------------------------------------
-      $scope.lstReportTypes = [                           
+    $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
      ];  
@@ -1008,7 +1130,7 @@ formApp.directive('checkBoxList', function() {
       {"id": "545615", "name": "Inconnu"}
      ]; 
     
-  //----------------------------END OF LIST------------------------------------------------------------------------------
+     //----------------------------END OF LIST------------------------------------------------------------------------------
      
      $scope.exportSections = ['form',
                      	     'report',
@@ -1046,7 +1168,7 @@ formApp.directive('checkBoxList', function() {
     	 	// Empty previous values from array in order to store the new values.
  	 	$scope.report.reportPurposes.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
- 	   $scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
+ 	    $scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
@@ -1077,31 +1199,31 @@ formApp.directive('checkBoxList', function() {
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
-  }]);
+}]);
 	
-	// JQuery validation function.
-	// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
-	// YYYY-xxxxxx, ex. 2014-000001.
-	function validateDeviceCaseNumber(caseNoId, errorMessage) {
-		$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
-		    return this.optional(element) || regexpr.test(value);
-		}, errorMessage);
-		
-		$("#" + caseNoId).each(function () {
-			$(this).rules('add', {
-				required: true,
-				caseNoRegex: /^(19|20)\d{2}-\d{6}$/
-			});
+// JQuery validation function.
+// Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
+// YYYY-xxxxxx, ex. 2014-000001.
+function validateDeviceCaseNumber(caseNoId, errorMessage) {
+	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	
+	$("#" + caseNoId).each(function () {
+		$(this).rules('add', {
+			required: true,
+			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
-	}	
-	
-	window.onbeforeunload = function (event) {
-	    var message = 'Sure you want to leave?';
-	    if (typeof event == 'undefined') {
-	        event = window.event;
-	    }
-	    if (event) {
-	        event.returnValue = message;
-	    }
-	    return message;
-	};
+	});
+}	
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};

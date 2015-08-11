@@ -26,7 +26,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
-	 //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+	//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
     };
@@ -44,7 +44,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
-  //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
+    //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
     $scope.lstPrograms= [
         {"id": "1", "name": "Consumer Product Safety"},                
         {"id": "1", "name": "Cosmetics"},
@@ -69,19 +69,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstReleaseInfoF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
-     ];
+    ];
    
-     $scope.lstcbiClaim= [
-         {"id": "1501", "name": "Yes"},                
-         {"id": "1502", "name": "No"}
-     ];
+    $scope.lstcbiClaim= [
+        {"id": "1501", "name": "Yes"},                
+        {"id": "1502", "name": "No"}
+    ];
 
      $scope.lstcbiClaimF= [
-         {"id": "1501", "name": "Oui"},                
-         {"id": "1502", "name": "Non"}
-     ]; 
+        {"id": "1501", "name": "Oui"},                
+        {"id": "1502", "name": "Non"}
+    ]; 
     
-     $scope.lstDocumentTypesTransport= [
+    $scope.lstDocumentTypesTransport= [
          {"id": "52020", "name": "Advertisement"},                
          {"id": "52023", "name": "Correspondence"},
          {"id": "520067", "name": "Cosmetic Notifications"},
@@ -103,9 +103,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
          {"id": "52087", "name": "Test data"},
          {"id": "52088", "name": "Transport Information"},
          {"id": "52089", "name": "Other"}
-     ];
+    ];
                           
-     $scope.lstDocumentTypesTransportF= [
+    $scope.lstDocumentTypesTransportF= [
   	     {"id": "52056", "name": "Rapport d'incident - Consommateur"},
          {"id": "52023", "name": "Correspondance"},
          {"id": "520067", "name": "Déclaration de cosmétique"},
@@ -127,18 +127,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
          {"id": "52057", "name": "Rapport d'incident - Industrie"},      
          {"id": "52069", "name": "Spécifications du produit"}, 
          {"id": "52089", "name": "Autre"}
-      ];     
-//     
+    ];     
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
-   //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
      $scope.exportSections = ['form',
                               'report',
                               'submission',
                               'submitter',                                   
                               'documents',
-                              'admin'
-         ];
+                              'admin'];
 
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
@@ -167,6 +165,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
          				                              $scope.nameSpace, $scope, $http);
          //console.log(xmlDoc);
      };
+     
      $scope.exportModel = function () {
      	 var language = $( "html" ).attr("lang");
      	 var nameSpace="";
@@ -192,16 +191,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
  }]);
 
- window.onbeforeunload = function (event) {
-     var message = 'Sure you want to leave?';
-     if (typeof event == 'undefined') {
-         event = window.event;
-     }
-     if (event) {
-         event.returnValue = message;
-     }
-     return message;
- };
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};
+ 
 //JQuery validation function.
 //Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 //YYYY-xxxxxx, ex. 2014-000001.

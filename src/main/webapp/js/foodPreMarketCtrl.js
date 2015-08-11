@@ -1,5 +1,18 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+formApp.directive('onFinishRenderContacts', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedContacts');
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
@@ -136,8 +149,34 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.deleteContact = function (index) {
-        $scope.contacts.contact.splice(index, 1);       
-    };    
+        $scope.contacts.contact.splice(index, 1);
+        
+        var currentSize = $scope.contacts.contact.length;
+        
+        // Set focus to the first element of the next contact block.
+        // If there is no next block, set focus on the "Add Contact" button.
+        if (index == currentSize) {
+        	angular.element("#contact_addContact").focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#contact_lkpContactContextId_" + index).focus();
+			});
+        }
+    };
+    
+    $scope.$on('ngRepeatFinishedContacts', function() {
+    	// No need to apply "wb-init.wb-date" because there are no date types.
+    	//$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly contact block.
+    	var indexOfLastElement = $scope.contacts.contact.length - 1;
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#contact_lkpContactContextId_" + indexOfLastElement).focus();
+    	}
+    });
     //----------------------------END OF ADDING/REMOVING CONTACTS---------------------------------------------------------------------------  
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -167,12 +206,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
     };
     // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
-     // CONFIRM BOX MESSAGES
+    
+    // START OF CONFIRM BOX MESSAGES
 	$scope.deleteContactMsg = "contact";
 	$scope.deleteContactMsgF ="contact";
-	
-	
-	//END OF CONFIRM BOX MESSAGES
+	// END OF CONFIRM BOX MESSAGES
     
     //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
@@ -216,6 +254,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
     if (typeof event == 'undefined') {

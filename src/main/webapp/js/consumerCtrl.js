@@ -1,19 +1,32 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	 $scope.$on('$locationChangeStart', function( event ) {
-	        var answer = confirm("Are you sure you want to leave this page?")
-	        if (!answer) {
-	            event.preventDefault();
-	        }
-	    });
-	 // CONFIRM BOX MESSAGES
+	$scope.$on('$locationChangeStart', function( event ) {
+        var answer = confirm("Are you sure you want to leave this page?")
+        if (!answer) {
+            event.preventDefault();
+        }
+    });
+	 
+	// CONFIRM BOX MESSAGES
 	$scope.deleteAffectedPersonMsg = "affected person";
 	$scope.deleteAffectedPersonMsgF ="personne affectée";
-	
-	
 	//END OF CONFIRM BOX MESSAGES
+	
     //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     $scope.lstReportTypes = [
         {"id": "52386", "name": "New"},
@@ -474,7 +487,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.incident.affectedPersons.affectedPerson[index].ageMths = ageYrsValue * 12;
 	};
     
-    $scope.$on('ngRepeatFinished', function() {
+    $scope.$on('ngRepeatFinishedAffectedPersons', function() {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
     	// Set focus on the first element of the newly added affected person block.
