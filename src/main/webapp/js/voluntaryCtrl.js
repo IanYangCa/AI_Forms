@@ -1,5 +1,18 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+formApp.directive('onFinishRenderProducts', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedProducts', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
 //Watch for changes in the drop down menu for who is reporting on voluntary
 formApp.directive('checkReporterType', function() {
 	  return {
@@ -94,53 +107,83 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     // Start: handle adding/removing products.
     $scope.products = {};
     
-    $scope.products.product=[{}];	
+    $scope.products.product = [{}];	
     $scope.addProduct = function () {
     	$scope.products.product.push({});
     };    
          
     $scope.deleteProduct = function (index) {
-    	$scope.products.product.splice(index, 1);         
+    	$scope.products.product.splice(index, 1);
+    	
+    	var currentSize = $scope.products.product.length;
+      	
+      	// Set focus to the first element of the next device block.
+      	// If there is no next block, set focus on the "Add a Person" button.
+      	if (index == currentSize) {
+      		angular.element("#product_addProduct").focus();
+      	} else {
+      		$timeout(function () {
+      			var reportTypeId= $scope.report.lkpReportTypeId;
+	   	      	if (reportTypeId == "545600") {
+	   	      		angular.element("#product_assignCaseNo_" + index).focus();
+	   	      	} else if (reportTypeId == "545601") {
+	       			angular.element("#product_caseNo_" + index).focus();
+	       		}
+			});
+      	}
     };     
     
     //----------------------------START RETAILER---------------------------------------------------------------------------
-     $scope.products.product.retailer={};
+    $scope.products.product.retailer={};
 
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-     //----------------------------END OF RETAILER-----------------------------------------------------------------------
+    $scope.$on('ngRepeatFinishedProducts', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added device block.
+    	// Note: args[0] is the current index ng repeat (device).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		var reportTypeId= $scope.report.lkpReportTypeId;
+    		if (reportTypeId == "545600") {
+	      		angular.element("#product_assignCaseNo_" + args[0]).focus();
+	      	} else if (reportTypeId == "545601") {
+    			angular.element("#product_caseNo_" + args[0]).focus();
+    		}
+    	}
+    });
+    //----------------------------END OF RETAILER-----------------------------------------------------------------------
      
-     //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-     $scope.products.product.manufacturer={};
+    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+    $scope.products.product.manufacturer={};
 
-     $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
+    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
      	$("input[type=date]").trigger("wb-init.wb-date");
-     });
-     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
+    });
+    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
-     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
+    //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
      
-     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-     };    
-     $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
      	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-     };    
-     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
      	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-     };	
- 	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
+    };	
+ 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
  		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
-     };
-     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) 	
-     { 
+    };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
-     };
+    };
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
     //----------------------------START OF LIST------------------------------------------------------------------------------

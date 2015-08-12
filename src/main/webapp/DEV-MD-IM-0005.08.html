@@ -389,7 +389,7 @@
     </div>
     <div id="product">
     	<h2>Product</h2>
-    	<div class="panel panel-primary" ng-repeat="product in products.product" on-finish-render="ngRepeatFinished" ng-init="sectionIndex = $index">
+    	<div class="panel panel-primary" ng-repeat="product in products.product" ng-init="sectionIndex = $index" on-finish-render-products>
         	<div class="panel-heading"><h3 class="panel-title">Product {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
@@ -403,7 +403,7 @@
 		                  <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
 		                      <label for="product_assignCaseNo_{{$index}}"><span class="field-name">Case Number: (assigned by Health Canada when you submit)</span></label><br>
 		                      <div class="col-sm-10">
-		                      	<input class="form-control" type="text" number_format id="product_assignCaseNo" name="product_assignCaseNo" ng-model="product.assignCaseNo" value="" readonly="readonly">
+		                      	<input class="form-control" type="text" number_format id="product_assignCaseNo_{{$index}}" name="product_assignCaseNo_{{$index}}" ng-model="product.assignCaseNo" value="" readonly="readonly">
 		                      </div>		                            
 		                  </div>
                      </div>
@@ -418,7 +418,9 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="product_productLicenseNumber_{{$index}}"><span class="field-name">License Number:</span></label><br>
-	                            <input class="form-control" type="text" id="product_productLicenseNumber_{{$index}}" name="product_productLicenseNumber" ng-model="product.productLicenseNumber" placeholder="License no." maxlength="20"/>	                           
+	                       	<div class="col-sm-10">
+	                            <input class="form-control" type="text" id="product_productLicenseNumber_{{$index}}" name="product_productLicenseNumber" ng-model="product.productLicenseNumber" placeholder="License no." maxlength="20"/>
+	                        </div>	                           
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -758,15 +760,17 @@
 						   	</div>  	   		   		  
 			   		  </div>			   		
 			   	 </div>
-			   	 <div class="row">
-				   	 <div class="form-group">				   		  
-			        	  <div ng-show="{{products.product.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteProduct($index)" ng-confirm-box>Remove Product # {{$index + 1}}</button></div>
+			   	 <div >
+				   	 <div >   		  
+			        	  <div ng-show="{{products.product.length > 1}}">
+			        	  	<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteProduct($index)" ng-confirm-box>Remove Product # {{$index + 1}}</button>
+			        	  </div>
 			         </div>	 
           		</div>
           	</div>       
-       </div>  
-	    <div class="form-group">
-			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addProduct()">Add Product</button>		   
+        </div>  
+	    <div class="row">
+			<button type="button" id="product_addProduct" class="btn btn-lg btn-primary pull-left" ng-click="addProduct()">Add Product</button>		   
 		</div>
 	</div>
     <div id="document">        
@@ -790,7 +794,7 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}" on-finish-render="ngRepeatFinished">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
