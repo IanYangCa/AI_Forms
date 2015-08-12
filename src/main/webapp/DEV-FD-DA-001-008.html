@@ -497,15 +497,14 @@
                             </div>
                         </div>
                     </div>
-                    <div ng-show="{{contacts.contact.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>
+                    <div ng-show="{{contacts.contact.length > 1}}">
+                    	<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>
                     </div>
                 </div>
-              </div>
-              <div class="row">
-                    <div class="form-group">
-                        <button type="button" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>
-                    </div>
-             </div>
+            </div>
+            <div class="row">
+              	<button type="button" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>
+            </div>
     </div>
     
     <div id="product">

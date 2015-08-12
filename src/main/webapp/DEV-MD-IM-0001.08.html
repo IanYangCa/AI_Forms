@@ -726,7 +726,7 @@
                    </div> 
               </div>
               <div>
-	                <div class="form-group">
+	                <div class="row">
 	                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons">
 	                    	<button type="button" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person</button>
 	                    </div>	                   
@@ -1229,7 +1229,7 @@
 					                            </select>
 					                        </div>
 					                    </div>						    		    	
-					    	</div>
+					    		</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                        <div class="col-sm-10">
@@ -1239,15 +1239,16 @@
 				                    </div>
 						   		</div>
 						   	</div>
-						   <div class="col-sm-10">			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$parent.$index+1}},{{deleteOrganizationMsg}}:{{$index + 1}}">Remove Organization # {{$index + 1}}</button>
+						   	<div>			        		             			  			
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}">
+			        	       		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$parent.$index+1}},{{deleteOrganizationMsg}}:{{$index + 1}}">Remove Organization # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
 			   	 </div>
-			   	 <div class="row">
-				   	 <div class="form-group">
-				   		  <div class="col-sm-10">
+			   	 <div>
+				   	 <div>
+				   		  <div>
 			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Organization</button>           			  			
 			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
@@ -1255,11 +1256,9 @@
 			         </div>		 
           		</div>
           	</div>       
-    </div>  
-       <div class="form-group">
-				<div class="col-sm-10">
-	        		<button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
-	        	</div>
+    	</div>  
+      	<div class="row">
+      	 	<button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 	    </div>
 	</div>             
     <div id="investigation">
@@ -1330,7 +1329,7 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}" on-finish-render="ngRepeatFinished">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>

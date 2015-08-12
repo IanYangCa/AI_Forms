@@ -1241,15 +1241,15 @@
 				                    </div>
 						   		</div>	    	
 					    	</div>					    	
-						   <div class="col-sm-10">			        		             			  			
+						   	<div>			        		             			  			
 			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteDeviceMsgF}}:{{$parent.$index+1}},{{deleteOrganizationMsgF}}:{{$index + 1}}">Enlever l'entreprise # {{$index + 1}}</button>
 				        	  	</div>
-				     	   </div>			   		  	   		   		  
+				     	  	 </div>			   		  	   		   		  
 			   		  </div>			   		
 			   	</div>
-			   	<div class="row">
-				   	 <div class="form-group">
-				   		  <div class="col-sm-10">
+			   	<div>
+				   	 <div>
+				   		  <div>
 			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter une entreprise</button>           			  			
 			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
@@ -1258,10 +1258,8 @@
           		</div>
           	</div> 
 	    </div>  
-	    <div class="form-group">
-					<div class="col-sm-10">
-		        		<button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
-		        	</div>
+	    <div class="row">
+		      <button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
 		</div>
 	</div>           
     <div id="investigation">
