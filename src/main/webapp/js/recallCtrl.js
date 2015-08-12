@@ -354,7 +354,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	var currentSize = $scope.devices.device.length;
       	
       	// Set focus to the first element of the next device block.
-      	// If there is no next block, set focus on the "Add a Person" button.
+      	// If there is no next block, set focus on the "Add Device" button.
       	if (index == currentSize) {
       		angular.element("#device_addDevice").focus();
       	} else {
@@ -398,7 +398,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var currentSize = $scope.devices.device[parentIndex].organizations.organization.length;
         
         // Set focus to the first element of the next organization block.
-        // If there is no next block, set focus on the "Add a Person" button.
+        // If there is no next block, set focus on the "Add Organization" button.
         if (index == currentSize) {
         	angular.element("#organization_addOrganization_" + parentIndex).focus();
         } else {
@@ -411,8 +411,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedOrganizations', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
-    	// Set focus on the first element of the newly added affected person block.
-    	// Note: args[0] is the parent index of ng repeat (device), 
+    	// Set focus on the first element of the newly added organization block.
+    	// Note: args[0] is the parent index of ng repeat (organization), 
     	// args[1] is the current index ng repeat (organization).
     	
     	// Note if there is only one contact block, don't set focus on its first element

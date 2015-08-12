@@ -117,8 +117,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	
     	var currentSize = $scope.products.product.length;
       	
-      	// Set focus to the first element of the next device block.
-      	// If there is no next block, set focus on the "Add a Person" button.
+      	// Set focus to the first element of the next product block.
+      	// If there is no next block, set focus on the "Add Product" button.
       	if (index == currentSize) {
       		angular.element("#product_addProduct").focus();
       	} else {
@@ -133,16 +133,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	}
     };     
     
-    //----------------------------START RETAILER---------------------------------------------------------------------------
-    $scope.products.product.retailer={};
-
     $scope.$on('ngRepeatFinishedProducts', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
-    	// Set focus on the first element of the newly added device block.
-    	// Note: args[0] is the current index ng repeat (device).
+    	// Set focus on the first element of the newly added product block.
+    	// Note: args[0] is the current index ng repeat (product).
     	
-    	// Note if there is only one contact block, don't set focus on its first element
+    	// Note if there is only one product block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		var reportTypeId= $scope.report.lkpReportTypeId;
@@ -153,14 +150,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		}
     	}
     });
+    
+    //----------------------------START RETAILER---------------------------------------------------------------------------
+    $scope.products.product.retailer = {};
     //----------------------------END OF RETAILER-----------------------------------------------------------------------
      
     //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-    $scope.products.product.manufacturer={};
-
-    $scope.$on('ngRepeatFinished', function(ngRepeatFinishedEvent) {
-     	$("input[type=date]").trigger("wb-init.wb-date");
-    });
+    $scope.products.product.manufacturer = {};
     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
