@@ -30,7 +30,6 @@ formApp.directive('onFinishRenderOrganizations', function ($timeout) {
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				//console.log("---" + scope.$index);
     				scope.$emit('ngRepeatFinishedOrganizations', [scope.$parent.$index, scope.$index]);
     			});
     		}
@@ -44,7 +43,6 @@ formApp.directive('onFinishRenderDevices', function ($timeout) {
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				console.log("+++" + scope.$index);
     				scope.$emit('ngRepeatFinishedDevices', [scope.$index]);
     			});
     		}
@@ -615,9 +613,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        		$timeout(function () {
        			var reportTypeId= $scope.report.lkpReportTypeId;
     	      	if (reportTypeId == "545600") {
-    	      		angular.element("#device_assigncaseNo_" + index).focus();
+    	      		angular.element("#device_assignCaseNo_" + index).focus();
     	      	} else if (reportTypeId == "545601") {
-        			angular.element("#device_CaseNo_" + index).focus();
+        			angular.element("#device_caseNo_" + index).focus();
         		}
 			});
        	}
@@ -638,9 +636,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	if (args[0] != 0) {
     		var reportTypeId= $scope.report.lkpReportTypeId;
 	      	if (reportTypeId == "545600") {
-	      		angular.element("#device_assigncaseNo_" + args[0]).focus();
+	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
 	      	} else if (reportTypeId == "545601") {
-    			angular.element("#device_CaseNo_" + args[0]).focus();
+    			angular.element("#device_caseNo_" + args[0]).focus();
     		}
     	}
     });

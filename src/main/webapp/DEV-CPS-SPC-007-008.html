@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
-<!--<![endif]--><head>
+<!--<![endif]-->
+<head>
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
 		wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -204,12 +205,13 @@
 				    			</textarea>				    			
 			    			</div>
 			    		</div>
-			    		<div ng-show="{{product.otherProducts.otherProduct.length > 0}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove Name # {{$index + 1}}
-	            	 	</button></div>
+			    		<div ng-show="{{product.otherProducts.otherProduct.length > 1}}">
+			    			<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove Name # {{$index + 1}}</button>
+			    		</div>
 				   	</div>			   	
-				 </div>
-				 <div>
-		   			<div class="form-group">
+				</div>
+				<div>
+		   			<div class="row">
 	        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Add Another Name</button>           			  			
 	        		</div>
 	       		</div> 
@@ -221,8 +223,7 @@
 		   					<div class="pull-left"><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></div>    
 		   				</div>
 		    			<div class="col-sm-10">
-		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="40" maxlength="1500"/>
-		    				</textarea>
+		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="40" maxlength="1500"></textarea>
 						</div>
 		   			</div>
 		   		</div>
@@ -233,9 +234,8 @@
 					appropriate for a sub-section, choose all boxes that apply.</p> 		
     	 <div class="row">
 			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
-					<legend>Area of application:</legend>		
-			
+    			<fieldset class="checkboxFieldset">
+					<legend>Area of application:</legend>
 				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index<areaProducts.length/2" >					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 					<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
@@ -243,18 +243,19 @@
 				</fieldset>
 			</div>
 			 <div class="col-lg-4 col-md-6">
-    			<fieldset>
+    			<fieldset class="checkboxFieldset">
 					<legend>&nbsp;</legend>
 				<div ng-repeat ="areaProduct in areaProducts" ng-if="$index>=areaProducts.length/2" >					
 					<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 					<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
 				</div>
 				</fieldset>
-			</div>	
+			</div>
          </div>
+         <br>
           <div class="row">  
                 <div class="col-lg-4 col-md-6">
-                    <fieldset>
+                    <fieldset class="checkboxFieldset">
                         <legend>Form of Product:</legend>
                         <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" >                      
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
@@ -263,7 +264,7 @@
                     </fieldset>	
                 </div>
                  <div class="col-lg-4 col-md-6">
-                    <fieldset>
+                    <fieldset class="checkboxFieldset">
                         <legend>&nbsp;</legend>                       
                         <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" >                       
                             <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
@@ -272,10 +273,10 @@
                     </fieldset>	
                 </div>
            </div>
-           <div class="row"> 
-          
+           <br>
+           <div class="row">
                 <div class="col-lg-4 col-md-6"> 			 					
-                    <fieldset>
+                    <fieldset class="checkboxFieldset">
                         <legend>Function of Product:</legend>   	
                         <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2" >
                             <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
@@ -284,7 +285,7 @@
                     </fieldset>
                 </div>
                 <div class="col-lg-4 col-md-6"> 			 					
-				<fieldset>
+				<fieldset class="checkboxFieldset">
 					<legend>&nbsp;</legend>   	
 					<div  ng-repeat ="functionProduct in functionProducts" ng-if="$index>=functionProducts.length/2" >
 						<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
@@ -331,7 +332,7 @@
 	                </div>
 	            </div>
        		</div>
- <div class="row">
+		  <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country:</span></label><br>
                             <div class="col-sm-10">
@@ -428,8 +429,6 @@
                                 <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                             </div>
                 </div>
-           
-            
         	</div>
 		    </div>
 		     <div class="row">
@@ -440,8 +439,7 @@
                             </div>
                	 	</div>	    		
 		    	</div>	    	
-	    	</div>			 
-   		
+	    	</div>
    	</div>
  	<div class="contact"> 
     		<h2>Manufacturing and distribution - Section 4</h2>
@@ -449,6 +447,7 @@
     		<div>
     			<p>List the manufacturer as it appears on the product label. Also list any additional manufacturers and Canadian distributors.</p>
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
+    		
     		</div>
     		
     		<div class="panel panel-primary" ng-repeat="contact in contacts.contact">	
@@ -560,14 +559,12 @@
                </div>
                <input type="hidden" id="contact_provinceRegion" ng-model="contact.provinceRegion" value="">
             </div>
-         
 			            <div class="col-md-6 pull-right">
 			                    <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website:</span></label><br>
 			                          <div class="col-sm-10">
 			                              <textarea class="form-control" id="contact_website_{{$index}}" name="contact_website" ng-model="contact.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
 			                          </div>
 			                    </div>
-			
 			            </div>
 		         	</div>
 			   		<div class="row">
@@ -587,8 +584,6 @@
 				    	</div>
 				    </div>
 				    <div class="row">
-				   		
-				    	
 				    	<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email: </span><br> An Email OR Telephone Number is mandatory, both is preferred</label><br>
 		                            <div class="col-sm-10">
@@ -618,10 +613,8 @@
 			    </div>
 			  </div> 	
 			  <div class="row">
-	   				<div class="form-group">
-        				<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>           			  			
-        			</div>
-        	 </div>		 
+        			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>           			  			
+        	 </div>
    </div>     
    <div id="ingredient">   		
    		  <h2>Product ingredients - Section 5</h2>
@@ -631,6 +624,7 @@
 			Ingredient button. Any condition that applies to the ingredient will appear in Note: field that follows.</p>
 			<p>Enter the lower (<abbr title="Lower Concentration Level">LL</abbr>) and upper (<abbr title="Upper Concentration Level">UL</abbr>) concentration limits of the ingredient OR select a range code from the drop-down list. If you select a range code, the upper and lower limits will be
 			automatically entered. Check May Contain if ingredient is variable.</p>
+   			
    			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient" >		   			
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}} </h3></div>
 	   			<div class="panel-body">	   				 	   				 		
@@ -715,18 +709,19 @@
 			   	</div>			   	
 			 </div>
 			 <div>
-	   			<div class="form-group">
+	   			<div class="row">
         			<button type="button" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Add an Ingredient</button>           			  			
         		</div>
        		</div>
    </div>    
    <div id="document">
-            <h2>Documents and Pictures - Section 8</h2>
+            <h2>Documents and Pictures - Section 6</h2>
             <p><small>Add any additional information in your control regarding the incident.</small></p>
             <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
             <p><small>To add multiple documents at one time, click on browse button and when in document dialogue box highlight each document using shift key</small></p>
             <p><small>Click on the Remove button to remove a document.</small></p>
 
+            
             <div class="panel panel-primary">
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
                 <div class="panel-body">
@@ -741,7 +736,7 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                         </div>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}" on-finish-render="ngRepeatFinished">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label><br>
@@ -766,7 +761,6 @@
                         </div>                        
                     </div>
                     <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
-               
                 </div>
             </div>        
     </div>  
@@ -798,8 +792,8 @@
 						</ol>									
 						It is recommended to keep a copy for your own records.<br>
 						Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
-					</p>		
-      	</div>
+					
+					</p>
 		  		      	<div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
@@ -830,9 +824,10 @@
                         <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=51609" value="51609">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1">
                         <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1533" value="1533">  
-	 <div id="submit">			
+	</div>
+	<div id="submit">			
 			<input type="submit" value="Proceed to Submit" class="btn btn-primary mrgn-tp-md pull-right">
-	 </div> 
+	</div> 
 <!--  	 <div id="exporttest">
             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button">
                 Export Test
