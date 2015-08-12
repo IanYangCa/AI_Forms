@@ -572,7 +572,7 @@
                             </div>
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span></label><br>
                                 <div class="col-sm-10">
-                                    <select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.documentType" required/>
+                                    <select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.lkpInfoResourceTypeId" required/>
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypesFd" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
@@ -580,7 +580,7 @@
                             </div>
                             <div class="form-group" ><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span></label><br>
                                 <div class="col-sm-10">
-                                    <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.documentTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
+                                    <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
                                 </div>
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>

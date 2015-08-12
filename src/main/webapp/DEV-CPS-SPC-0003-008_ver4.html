@@ -846,13 +846,13 @@
                                  <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>                                
                             </div>
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}} <strong class="required">(required)</strong></span></label><br>
-                                 <select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.documentType" required/>                                    
+                                 <select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.lkpInfoResourceTypeId" required/>                                    
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                  </select>
                             </div>
                             <div class="form-group" ><label for="document_documentTitle" class="required"><span class="field-name">{{title}} <strong class="required">(required)</strong></span></label><br>
-                                 <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.documentTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>                               
+                                 <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>                               
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index+1}}</button></div>
                         </div>
