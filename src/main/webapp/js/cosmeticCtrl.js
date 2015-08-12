@@ -1,5 +1,44 @@
-
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
+formApp.directive('onFinishRenderOtherProductNames', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedOtherProductNames', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderContacts', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedContacts', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderIngredients', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedIngredients', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.directive('formatTxtToHtmlAreaProduct', function () {
     return {
     	restrict: 'A',
@@ -10,6 +49,7 @@ formApp.directive('formatTxtToHtmlAreaProduct', function () {
     	}
     }
 });
+
 formApp.directive('formatTxtToHtmlFormProduct', function () {
     return {
     	restrict: 'A',
@@ -18,6 +58,7 @@ formApp.directive('formatTxtToHtmlFormProduct', function () {
     	}
     }
 });
+
 formApp.directive('formatTxtToHtmlFunctionProduct', function () {
     return {
     	restrict: 'A',
@@ -26,6 +67,7 @@ formApp.directive('formatTxtToHtmlFunctionProduct', function () {
     	}
     }
 });
+
 formApp.directive('lowerLimit', function() {
 	  return {
 	    require: 'ngModel',
@@ -67,7 +109,6 @@ formApp.directive('upperLimit', function() {
 	  }
 	});
 
-
 formApp.filter('getIngredientRangeById', function() {
 	  return function(input, id) {	    
 	    var len=input.length;
@@ -82,90 +123,85 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	 $scope.$on('$locationChangeStart', function( event ) {
+	$scope.$on('$locationChangeStart', function( event ) {
 	        var answer = confirm("Are you sure you want to leave this page?")
 	        if (!answer) {
 	            event.preventDefault();
 	        }
-	    });
+	});
   
-    $scope.$on('ngRepeatFinished', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    });
-	
-		//update the upper and lower limit range values based on  selected value from the range code drop down menu
-		$scope.rangeChange = function(ingredient,range)
+    //update the upper and lower limit range values based on  selected value from the range code drop down menu
+	$scope.rangeChange = function(ingredient,range)
+	{
+		var ingredientVar = $filter('getIngredientRangeById')($scope.lstRange, range);
+		if(ingredientVar!=null)
 		{
-			var ingredientVar = $filter('getIngredientRangeById')($scope.lstRange, range);
-			if(ingredientVar!=null)
-			{
-				ingredient.lowerlimit=parseFloat(ingredientVar.lower);
-				ingredient.upperlimit=parseFloat(ingredientVar.upper);
-			}
-			
+			ingredient.lowerlimit=parseFloat(ingredientVar.lower);
+			ingredient.upperlimit=parseFloat(ingredientVar.upper);
 		}
-		$scope.setHiddenSubtype = function(id, submission)
-		{	
-			if(id=="520052")
-			{
-				submission.lkpCaseSubtypeId="51680";
-			}
-			else if(id=="520051")
-			{
-				submission.lkpCaseSubtypeId="51679";
-			}
-			else if(id=="520050")
-			{
-				submission.lkpCaseSubtypeId="51678";
-			}
-		}
-
-		$scope.sameNotifierChange=function(index,submitter,contact)
-		{
-			if(contact.sameAsNotifier)
-			{
-				contact.lkpContactContextId=submitter.lkpContactContextId;			
-				contact.organizationName=submitter.organizationName;
-				contact.address=submitter.address;
-				contact.city=submitter.city;
-				contact.postalCode=submitter.postalCode;
-				contact.lstCountry=submitter.lstCountry;
-				contact.otherCountry=submitter.otherCountry;
-				contact.country=submitter.country;
-				contact.lstProvince=submitter.lstProvince;
-				contact.lstState=submitter.lstState;
-				contact.region=submitter.region;
-				contact.provinceRegion=submitter.provinceRegion;
-				contact.website=submitter.website;
-				contact.personName=submitter.personName;
-				contact.titleWithinOrganization=submitter.titleWithinOrganization;
-				contact.email=submitter.email;
-				contact.telephoneNumber=submitter.telephoneNumber;
-				contact.faxNumber=submitter.faxNumber;
-			}
-			else
-			{
-				contact.lkpContactContextId="";			
-				contact.organizationName="";	
-				contact.address="";	
-				contact.city="";	
-				contact.postalCode="";	
-				contact.lstCountry="";	
-				contact.otherCountry="";	
-				contact.country="";	
-				contact.lstProvince="";	
-				contact.lstState="";	
-				contact.region="";	
-				contact.provinceRegion="";	
-				contact.website="";	
-				contact.personName="";	
-				contact.titleWithinOrganization="";	
-				contact.email="";	
-				contact.telephoneNumber="";	
-				contact.faxNumber="";	
-			}
 		
+	}
+	$scope.setHiddenSubtype = function(id, submission)
+	{	
+		if(id=="520052")
+		{
+			submission.lkpCaseSubtypeId="51680";
 		}
+		else if(id=="520051")
+		{
+			submission.lkpCaseSubtypeId="51679";
+		}
+		else if(id=="520050")
+		{
+			submission.lkpCaseSubtypeId="51678";
+		}
+	}
+
+	$scope.sameNotifierChange=function(index,submitter,contact)
+	{
+		if(contact.sameAsNotifier)
+		{
+			contact.lkpContactContextId=submitter.lkpContactContextId;			
+			contact.organizationName=submitter.organizationName;
+			contact.address=submitter.address;
+			contact.city=submitter.city;
+			contact.postalCode=submitter.postalCode;
+			contact.lstCountry=submitter.lstCountry;
+			contact.otherCountry=submitter.otherCountry;
+			contact.country=submitter.country;
+			contact.lstProvince=submitter.lstProvince;
+			contact.lstState=submitter.lstState;
+			contact.region=submitter.region;
+			contact.provinceRegion=submitter.provinceRegion;
+			contact.website=submitter.website;
+			contact.personName=submitter.personName;
+			contact.titleWithinOrganization=submitter.titleWithinOrganization;
+			contact.email=submitter.email;
+			contact.telephoneNumber=submitter.telephoneNumber;
+			contact.faxNumber=submitter.faxNumber;
+		}
+		else
+		{
+			contact.lkpContactContextId="";			
+			contact.organizationName="";	
+			contact.address="";	
+			contact.city="";	
+			contact.postalCode="";	
+			contact.lstCountry="";	
+			contact.otherCountry="";	
+			contact.country="";	
+			contact.lstProvince="";	
+			contact.lstState="";	
+			contact.region="";	
+			contact.provinceRegion="";	
+			contact.website="";	
+			contact.personName="";	
+			contact.titleWithinOrganization="";	
+			contact.email="";	
+			contact.telephoneNumber="";	
+			contact.faxNumber="";	
+		}
+	}
 
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -192,26 +228,76 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
    
     //----------------------------START PRODUCTS---------------------------------------------------------------------------
-		$scope.product={};
-		$scope.product.otherProducts={};
-		$scope.product.otherProducts.otherProduct=[{}];
-		$scope.addOtherProduct = function () {
-    	$scope.product.otherProducts.otherProduct.push({});
-		};    
-		$scope.deleteOtherProduct = function (index) {
-			$scope.product.otherProducts.otherProduct.splice(index,1);
-		};
+	$scope.product = {};
+	$scope.product.otherProducts  ={};
+	$scope.product.otherProducts.otherProduct = [{}];
+	
+	$scope.addOtherProduct = function () {
+		$scope.product.otherProducts.otherProduct.push({});
+	};
+	
+	$scope.deleteOtherProduct = function (index) {
+		$scope.product.otherProducts.otherProduct.splice(index, 1);
+		
+		var currentSize = $scope.product.otherProducts.otherProduct.length;
+      	
+      	// Set focus to the first element of the next other product name block.
+      	// If there is no next block, set focus on the "Add Other Name" button.
+      	if (index == currentSize) {
+      		angular.element("#otherProduct_addAnotherName").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#otherProduct_name_" + index).focus();
+			});
+      	}
+	};
+	
+	$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
+    	// Set focus on the first element of the newly added other product name block.
+    	// Note: args[0] is the current index ng repeat (other product name).
+    	
+    	// Note if there is only one other product name block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#otherProduct_name_" + args[0]).focus();
+    	}
+    });
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
    	
     //----------------------------START CONTACTS---------------------------------------------------------------------------
-    $scope.contacts={};
-    $scope.contacts.contact=[{}];
+    $scope.contacts = {};
+    $scope.contacts.contact = [{}];
+    
     $scope.addContact = function () {
-	$scope.contacts.contact.push({});	
-	};   
-	 $scope.deleteContact = function (index) {
-		 $scope.contacts.contact.splice(index, 1);       
+    	$scope.contacts.contact.push({});	
 	};
+	
+	$scope.deleteContact = function (index) {
+		$scope.contacts.contact.splice(index, 1);
+		
+		var currentSize = $scope.contacts.contact.length;
+      	
+      	// Set focus to the first element of the next contact block.
+      	// If there is no next block, set focus on the "Add Contact" button.
+      	if (index == currentSize) {
+      		angular.element("#contact_addContact").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#contact_sameAsNotifier_" + index).focus();
+			});
+      	}
+	};
+	
+	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
+    	// Set focus on the first element of the newly added contact block.
+    	// Note: args[0] is the current index ng repeat (contact).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
+    	}
+    });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
 
     //----------------------------START INGREDIENTS---------------------------------------------------------------------------
@@ -219,26 +305,53 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//ajax error if no connection could be established with the cosmetic ingredient service
 	   
     $scope.ajaxIngredientSearchErrorMessage={'errorMessage':''};
-      $scope.ingredientSearchErrorMessage= [
-    {"id": "1", "value": "Error connecting to the cosmetic validation service"},
+    
+    $scope.ingredientSearchErrorMessage= [
+     {"id": "1", "value": "Error connecting to the cosmetic validation service"},
      {"id": "2", "value": "Please enter an ingredient name"}
     ];
  
-        $scope.ingredientSearchErrorMessageF= [
-    {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
-    {"id": "2", "value": "Please enter an ingredient name (fr)"}
+    $scope.ingredientSearchErrorMessageF= [
+     {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
+     {"id": "2", "value": "Please enter an ingredient name (fr)"}
     ];
         
     $scope.ingredients = {};
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient=[{'lkpIngredientValidationId':'520068'}];
+    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068'}];
+    
     $scope.addIngredient = function () {
        $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068'});
-    };    
-    $scope.deleteIngredient = function (index) {
-        $scope.ingredients.ingredient.splice(index, 1);       
     };
+    
+    $scope.deleteIngredient = function (index) {
+        $scope.ingredients.ingredient.splice(index, 1);
+        
+        var currentSize = $scope.ingredients.ingredient.length;
+      	
+      	// Set focus to the first element of the next ingredient block.
+      	// If there is no next block, set focus on the "Add ingredient" button.
+      	if (index == currentSize) {
+      		angular.element("#ingredient_addIngredient").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#ingredient_ingredientName_" + index).focus();
+			});
+      	}
+    };
+    
+    $scope.$on('ngRepeatFinishedIngredients', function(event, args) {
+    	// Set focus on the first element of the newly added ingredient block.
+    	// Note: args[0] is the current index ng repeat (ingredient).
+    	
+    	// Note if there is only one ingredient block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#ingredient_ingredientName_" + args[0]).focus();
+    	}
+    });
+    
     //Call ajax sending selected ingredient name
     //Retrieve and set the returned values to the specific fields
     $scope.searchIngredientAll = function()
@@ -278,10 +391,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{	
 						//Add error message to ingredient object error message field				    	
 							value.errorMessage=errorMessage;
-	            }
+					}
      			});	            
 	        }
     };
+    
     //Ajax call
     $scope.callAjax = function(name,index,language)
     {
@@ -300,13 +414,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	         error: $scope.ajaxError	
 		 });
     };
+    
     //Ajax success method
     $scope.ajaxSuccess = function(data, status, headers, config,map)
     {
     	 var language = this.map['language'];
     	 var index = this.map['index'];
          $scope.setIngredientsFromCosmeticValidation(data,index,language);
-    };  
+    };
+    
     //Ajax error method
     $scope.ajaxError = function(xhr, ajaxOptions, thrownError)
     {  
@@ -338,6 +454,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		});
      	});    
     };
+    
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
     { 
@@ -373,6 +490,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		});
     	});    	
     };
+    
     $scope.lkpIngredientValidationIdsE=[
                  	 {"id": "1", "lkpId": "520053","name": "Not_found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown"},                
@@ -381,6 +499,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                  	 {"id": "5", "lkpId": "520055","name": "Prohibited"}, 
                  	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable"} 
     ];
+    
     $scope.lkpIngredientValidationIdsF=[
                      {"id": "1", "lkpId": "520053","name": "Non_Trouvé"},                
                      {"id": "2", "lkpId": "520054","name": "Inconnu"},                
@@ -389,6 +508,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                      {"id": "5", "lkpId": "520055","name": "Interdit"}, 
                      {"id": "6", "lkpId": "520068","name": "service_non_disponible"} 
     ];
+    
     //Map the current text value to the id
     $scope.mapStringToId = function (valueStr,lkpIngredientValidationIds)
     {
@@ -403,28 +523,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		 		});	
     	return lkpIdVal;
     },
+    
     //Reset the ingredient range menu  back to select range code if the values in the upper and/or lower limit text boxes are do not match
     //the selected value shown in the ingredient range code menu
     $scope.resetRangeDropDownMenu = function(ingredient)
     {
     	ingredient.range="";
     }
-  //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
+    //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
-	   // CONFIRM BOX MESSAGES
+	// CONFIRM BOX MESSAGES
 	$scope.deleteOtherProductMsg="other product name";
 	$scope.deleteContactMsg="contact";
 	$scope.deleteIngredientMsg="ingredient";
 	
 	$scope.deleteOtherProductMsgF="autre nom";
 	$scope.deleteContactMsgF="personne-ressource";
-	$scope.deleteIngredientMsgF="ingredient";
-
-	
-	
+	$scope.deleteIngredientMsgF="ingredient";	
 	//END OF CONFIRM BOX MESSAGES
 	
-  //----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
+	//----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------
     $scope.product.areas={};
     $scope.product.prdctForms={};
     $scope.product.prdctFunctions={};
@@ -432,13 +550,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.product.prdctForms.lkpProductCategoryId=[];
 	$scope.product.prdctFunctions.lkpProductCategoryId=[];
  
-	 $scope.addCategoryForXml = function(object,productObjectCat)
-	  {	 	 
-	 	 $scope.addCategory(object,productObjectCat);
-	  }
-		
-	  $scope.addCategory=function(object,productObjectCat)
-	    {
+	$scope.addCategoryForXml = function(object,productObjectCat)
+	{	 	 
+	 	$scope.addCategory(object,productObjectCat);
+	}
+	
+	$scope.addCategory=function(object,productObjectCat)
+	{
 	    	 angular.forEach(object, function(value, key) 
 	 		{
 	 		    if(value.isSelected)
@@ -446,9 +564,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 		    	productObjectCat.push(value.id);
 	 		    }
 	 		});	
-	    }
+	}
 	
-	 //Note the values in this array are stored in a alphabetical order based on english values
+	//Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
 		 {'text':'body','id':'520059', 'isSelected':false},
 		 {'text':'eyes','id':'520060', 'isSelected':false},
@@ -470,7 +588,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'text':'Yeux','id':'520060', 'isSelected':false}];
      
 	 //Note the values in this array are stored in a alphabetical order based on english values
- $scope.formProducts=[
+    $scope.formProducts=[
 		 {'text':'aerosol','id':'519058', 'isSelected':false},
 		 {'text':'foam','id':'519059','isSelected':false},
 		 {'text':'liquid non-oily','id':'519061', 'isSelected':false},
@@ -486,8 +604,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'solid powder - pressed','id':'519069', 'isSelected':false},
 		 {'text':'kit- see guide','id':'519071', 'isSelected':false}];		
 			
-		 //Note the values in this array are stored in a alphabetical order based on french values
-		 $scope.formProductsF=[
+    //Note the values in this array are stored in a alphabetical order based on french values
+	$scope.formProductsF=[
 		 {'text':'Aérosol','id':'519058', 'isSelected':false},
 		 {'text':'Barre - solide','id':'519070', 'isSelected':false},
 		 {'text':'Crème semi-solide','id':'519063', 'isSelected':false},
@@ -538,6 +656,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'sunless tanning product (non-SPF)','id':'519054', 'isSelected':false},
 		 {'text':'toothpaste - non-fluorinated','id':'519056', 'isSelected':false},
 		 {'text':'tooth whitener','id':'519055', 'isSelected':false}];
+	 
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
 	   {'text':'Adhésif','id':'518073', 'isSelected':false},
@@ -573,8 +692,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Shampooing','id':'518050', 'isSelected':false},
 	   {'text':'hairRemoval','id':'518089', 'isSelected':false},
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
-
-     //----------------------------end PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
+    //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 	
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
@@ -589,17 +707,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };	
-	 $scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
+	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
 		 var parentIndex=null;
 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,null,fieldsToEmpty);
     };
-    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) 	
-    { 
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) { 
     	var parentIndex=null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
-   
-
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
     $scope.lstCountryFieldsToEmpty=[
@@ -610,34 +725,34 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {"name": "hiddenProvinceRegion"}
     ];
     
-//Cosmetic lists
-  $scope.lstNotificationTypes= [
+    //Cosmetic lists
+    $scope.lstNotificationTypes= [
 	{"id": "520050", "name": "New"},
     {"id": "520051", "name": "Amendment"},                
     {"id": "520052", "name": "Discontinue Sale"}    
-  ];
+    ];
   
-  $scope.lstNotificationTypesF= [
+    $scope.lstNotificationTypesF= [
     {"id": "520050", "name": "Nouvelle"},
     {"id": "520051", "name": "Modification"},                
     {"id": "520052", "name": "Arrêt de la vente"}
-  ];
+    ];
   
-  $scope.lstContactTypes= [
+    $scope.lstContactTypes= [
      {"id": "51748", "name": "Distributor"},
      {"id": "51749", "name": "Importer"},                
      {"id": "51751", "name": "Manufacturer"},     
      {"id": "51747", "name": "Retailer"}
-  ];
+    ];
   
-  $scope.lstContactTypesF= [	
+    $scope.lstContactTypesF= [	
 	{"id": "51747", "name": "Détaillant"},
     {"id": "51748", "name": "Distributeur"},                    
     {"id": "51751", "name": "Fabricant"},
     {"id": "51749", "name": "Importateur"}   
-  ];
+    ];
  
-  $scope.lstDocumentTypesCosme= [
+    $scope.lstDocumentTypesCosme= [
      {"id": "52020", "name": "Advertisement"},                
      {"id": "52023", "name": "Correspondence"},
      {"id": "52030", "name": "Evidence of Safety"},
@@ -647,9 +762,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52061", "name": "Label - Text"},
      {"id": "52069", "name": "Product Specifications"},
      {"id": "52089", "name": "Other"}
-  ];
+    ];
                                                    
-  $scope.lstDocumentTypesCosmeF= [
+    $scope.lstDocumentTypesCosmeF= [
 	 {"id": "52023", "name": "Correspondance"},
 	 {"id": "52060", "name": "Étiquette - Marché"},                
      {"id": "52061", "name": "Étiquette - Texte"},
@@ -659,7 +774,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52020", "name": "Publicité"},    
      {"id": "52069", "name": "Spécifications du produit"},
      {"id": "52089", "name": "Autre"}
-  ];
+    ];
     
     $scope.lstRange=[
        {"id": "1", "name": "1 = 30%-100%", "lower": "30", "upper":"100"},                
@@ -679,10 +794,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 {"id": "5", "name": "5 = 0.3%-1%", "lowerf": "0.3","upper":"1"}, 
 	 {"id": "6", "name": "6 = 0.1%-0.3%", "lowerf": "0.1","upper":"0.3"}, 
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
-  ];
-
+	 ];
  
-  //Start of import function-------------------------------------------------------------------------------------------------------
+    //Start of import function-------------------------------------------------------------------------------------------------------
     $scope.exportSections = [
                              'form',
                              'report',
@@ -692,10 +806,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'contacts',
                              'ingredients',
                              'documents',
-                             'admin'
-                         ];
+                             'admin'];
 
-                     $scope.exportExclusions = [
+	 $scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
@@ -749,11 +862,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-
     };
-    //end of import function
+    //END of import function
     
-  //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
+    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
@@ -789,7 +901,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   				$scope.nameSpace, $scope, $http);
     };
     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-  }]);
+}]);
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
