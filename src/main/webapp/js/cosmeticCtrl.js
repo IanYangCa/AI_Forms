@@ -316,6 +316,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
         
     $scope.ingredients = {};
+    
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
     $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068'}];
@@ -576,6 +577,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'lips','id':'520064', 'isSelected':false},
 		 {'text':'nails','id':'520062', 'isSelected':false},
 		 {'text':'oral cavity','id':'520063', 'isSelected':false}];
+    
     //Note the values in this array are stored in a alphabetical order based on french values
     $scope.areaProductsF=[
 		{'text':'Cavité buccale','id':'520063', 'isSelected':false},
@@ -717,6 +719,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
+    //Cosmetic lists
     $scope.lstCountryFieldsToEmpty=[
     {"name": "otherCountry"},
     {"name": "lstProvince"},
@@ -725,7 +728,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {"name": "hiddenProvinceRegion"}
     ];
     
-    //Cosmetic lists
     $scope.lstNotificationTypes= [
 	{"id": "520050", "name": "New"},
     {"id": "520051", "name": "Amendment"},                
@@ -796,7 +798,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
 	 ];
  
-    //Start of import function-------------------------------------------------------------------------------------------------------
+    //Start of export and import function-------------------------------------------------------------------------------------------------------
     $scope.exportSections = [
                              'form',
                              'report',
@@ -808,7 +810,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'documents',
                              'admin'];
 
-	 $scope.exportExclusions = [
+	$scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
@@ -822,37 +824,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";    
 
     $scope.formDataChange = function() {
-   	 var language = $( "html" ).attr("lang");	 
-	 var areaObject;
-	 var formObject;
-	 var functionObject;
+    	var language = $("html").attr("lang");	 
+    	var areaObject;
+    	var formObject;
+    	var functionObject;
  	 
-	 if(language=="en")
-	 {
-		 areaObject=$scope.areaProducts;
-    	 formObject=$scope.formProducts;
-    	 functionObject=$scope.functionProducts;    		 
-	 }
-	 else if(language="fr")
-	 {
-		 areaObject=$scope.areaProductsF;
-    	 formObject=$scope.formProductsF;
-    	 functionObject=$scope.functionProductsF;
-	 }
-	 //Check ingredient categories for any checked checkboxes
-	 
-	 //Empty previous values from array in order to store the new values.
-	 $scope.product.areas.lkpProductCategoryId=[];
-	 $scope.product.prdctForms.lkpProductCategoryId=[];
-	 $scope.product.prdctFunctions.lkpProductCategoryId=[];
-	 
-	 $scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
-	 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
-	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
-
-	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
-				$scope.exportExclusions,
-				$scope.nameSpace, $scope)
+    	if(language=="en")
+    	{
+			 areaObject=$scope.areaProducts;
+	    	 formObject=$scope.formProducts;
+	    	 functionObject=$scope.functionProducts;    		 
+		 }
+		 else if(language="fr")
+		 {
+			 areaObject=$scope.areaProductsF;
+	    	 formObject=$scope.formProductsF;
+	    	 functionObject=$scope.functionProductsF;
+		 }
+		 //Check ingredient categories for any checked checkboxes
+		 
+		 //Empty previous values from array in order to store the new values.
+		 $scope.product.areas.lkpProductCategoryId=[];
+		 $scope.product.prdctForms.lkpProductCategoryId=[];
+		 $scope.product.prdctFunctions.lkpProductCategoryId=[];
+		 
+		 $scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
+		 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
+		 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
+	
+		commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+					$scope.exportExclusions,
+					$scope.nameSpace, $scope)
     };
 
     $scope.importFormData = function() {
