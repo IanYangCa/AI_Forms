@@ -1241,7 +1241,7 @@
 						   	</div>
 						   	<div>			        		             			  			
 			        	       	<div ng-show="{{device.organizations.organization.length > 1}}">
-			        	       		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$parent.$index+1}},{{deleteOrganizationMsg}}:{{$index + 1}}">Remove Organization # {{$index + 1}}</button>
+			        	       		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteOrganizationMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Organization # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
@@ -1250,7 +1250,7 @@
 				   	 <div>
 				   		  <div>
 			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Organization</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
+			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 

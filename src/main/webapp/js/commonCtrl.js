@@ -35,7 +35,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
-		
 			var language = $( "html" ).attr("lang"); 		
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
 				if(language=='en')
@@ -147,6 +146,9 @@ function() {
 				var messageTextBeginning;
 				var messageTextRemoveAll;
 				var msg = "";
+				var textForUnder = "";
+				var textForAnd = "";
+				var messageTextNote;
 				//This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
 				//(e.g. document,{{$index+1}}
 				var confirmClicktxt = attr.ngConfirmBox;													
@@ -160,13 +162,25 @@ function() {
 				if(language=='en')
 				{
 					messageTextBeginning="Are you sure you want to remove ";
-					messageTextRemoveAll="all the";
+					messageTextRemoveAll="ALL the";
+					textForUnder="under";
+					messageTextNotePart1="Note that";
+					messageTextNotePart2="information associated to";
+					messageTextNotePart3="selected will also be removed.";
+					textForAnd="and";
 				}
 				else if(language=='fr')
 				{
 					messageTextBeginning="Êtes-vous certain de vouloir enlever  ";
-					messageTextRemoveAll="tous les";
-				}										
+					messageTextRemoveAll="TOUS les";
+					textForUnder="apparaissant sous";
+					messageTextNotePart1=" Lorsque les données pour ";
+					messageTextNotePart2="les données pour toutes";
+					messageTextNotePart4="associées sont aussi supprimées.";
+					messageTextNotePart3="sont supprimées";
+					textForAnd="et";
+				}	
+				
 				//Section has a sub section and that sub section has a sub section
 				if(parentArray.length>1)
 				{
@@ -175,21 +189,60 @@ function() {
 					for(var j=0; j<parentArray.length; j++)
 					{
 						var childArray = parentArray[j].split(":");
-						msg=msg + " " + childArray[0] + " " + scope.$eval(childArray[1]); 
+						if(j<parentArray.length-1)
+						{
+							textForUnder=textForUnder;
+						}
+						else
+						{
+							textForUnder="";
+						}
+						msg=msg + " " + childArray[0] + "#" + scope.$eval(childArray[1]) + " " + textForUnder + " ";
+						
+						
 					}
 					msg = msg + "?";
+					
 				}
 				else
 				{
-					//If the input has the structure affectedPerson:index1
+					//If the input has the structure {{deleteDeviceMsg}}:{{$parent.$index+1}},{{deleteImporterMsg}}:{{$index + 1}}
 					//Section only has one sub section
 					var childArray= parentArray[0].split(":");											
 					if(childArray.length>1)
 					{ 
-						msg = messageTextBeginning+ " " + childArray[0]+" "+ scope.$eval(childArray[1])+ "?";
+						var grandchildrenArray = childArray[0].split(";");
+						//This if statement is used to accomodate an additional message.  If a parent section is removed then all subsections contained
+						//within will be removed as well.  
+						if(grandchildrenArray.length>1)
+						{
+							msg = messageTextBeginning+ " " + grandchildrenArray[0] +"#"+ childArray[1]+ "?";
+							//This for loop will accomodate a message structure like device-organization:index+1
+							//where device is the parent section, organization is a subsection and index is the parent index
+							msg = msg + "<br>"+messageTextNotePart1; 
+							for(var k=1; k<grandchildrenArray.length; k++)
+							{
+								
+								if(k<grandchildrenArray.length-1)
+								{
+									console.log("asdf" + k + grandchildrenArray.length);
+									textForAnd=",";
+								}
+								else
+								{
+									textForAnd=textForAnd;
+								}
+								msg = msg + " " + grandchildrenArray[k] + " " + textForAnd;
+							}
+							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0]  + " " +messageTextNotePart3 ;
+						}
+						else
+						{
+							msg = messageTextBeginning+ " " + childArray[0]+"#"+ scope.$eval(childArray[1])+ "?";
+						}
 					}
 					//If the input has the structure documents
-					//Message for remove all of the specified objects (e.g. remove all documents
+					//Message for remove all of the specified objects (e.g. remove all documents)
 					else
 					{
 						msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
@@ -1258,6 +1311,7 @@ mObj.id = "dialoxBox";
 mObj.style.height = d.documentElement.scrollHeight + "px";
 alertObj = mObj.appendChild(d.createElement("div"));
 alertObj.id = "boxMsg";
+alert("sdfds" + document.documentElement.scrollTop );
 if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
 alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
 alertObj.style.visiblity="visible";
