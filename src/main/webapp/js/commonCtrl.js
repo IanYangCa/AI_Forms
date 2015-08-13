@@ -1311,7 +1311,6 @@ mObj.id = "dialoxBox";
 mObj.style.height = d.documentElement.scrollHeight + "px";
 alertObj = mObj.appendChild(d.createElement("div"));
 alertObj.id = "boxMsg";
-alert("sdfds" + document.documentElement.scrollTop );
 if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
 alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
 alertObj.style.visiblity="visible";
