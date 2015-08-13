@@ -1,5 +1,44 @@
-
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
+formApp.directive('onFinishRenderOtherProductNames', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedOtherProductNames', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderContacts', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedContacts', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.directive('onFinishRenderIngredients', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedIngredients', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
+
 formApp.directive('formatTxtToHtmlAreaProduct', function () {
     return {
     	restrict: 'A',
@@ -89,10 +128,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	        }
 	    });
   
-    $scope.$on('ngRepeatFinished', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    });
-	
 		//update the upper and lower limit range values based on  selected value from the range code drop down menu
 		$scope.rangeChange = function(ingredient,range)
 		{
@@ -200,7 +235,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		};    
 		$scope.deleteOtherProduct = function (index) {
 			$scope.product.otherProducts.otherProduct.splice(index,1);
+		
+		var currentSize = $scope.product.otherProducts.otherProduct.length;
+      	
+      	// Set focus to the first element of the next other product name block.
+      	// If there is no next block, set focus on the "Add Other Name" button.
+      	if (index == currentSize) {
+      		angular.element("#otherProduct_addAnotherName").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#otherProduct_name_" + index).focus();
+			});
+      	}
 		};
+	
+	$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
+    	// Set focus on the first element of the newly added other product name block.
+    	// Note: args[0] is the current index ng repeat (other product name).
+    	
+    	// Note if there is only one other product name block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#otherProduct_name_" + args[0]).focus();
+    	}
+    });
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
    	
     //----------------------------START CONTACTS---------------------------------------------------------------------------
@@ -211,7 +269,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	};   
 	 $scope.deleteContact = function (index) {
 		 $scope.contacts.contact.splice(index, 1);       
+		
+		var currentSize = $scope.contacts.contact.length;
+      	
+      	// Set focus to the first element of the next contact block.
+      	// If there is no next block, set focus on the "Add Contact" button.
+      	if (index == currentSize) {
+      		angular.element("#contact_addContact").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#contact_sameAsNotifier_" + index).focus();
+			});
+      	}
 	};
+	
+	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
+    	// Set focus on the first element of the newly added contact block.
+    	// Note: args[0] is the current index ng repeat (contact).
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
+    	}
+    });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
 
     //----------------------------START INGREDIENTS---------------------------------------------------------------------------
@@ -238,7 +319,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };    
     $scope.deleteIngredient = function (index) {
         $scope.ingredients.ingredient.splice(index, 1);       
+        
+        var currentSize = $scope.ingredients.ingredient.length;
+      	
+      	// Set focus to the first element of the next ingredient block.
+      	// If there is no next block, set focus on the "Add ingredient" button.
+      	if (index == currentSize) {
+      		angular.element("#ingredient_addIngredient").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#ingredient_ingredientName_" + index).focus();
+			});
+      	}
     };
+    
+    $scope.$on('ngRepeatFinishedIngredients', function(event, args) {
+    	// Set focus on the first element of the newly added ingredient block.
+    	// Note: args[0] is the current index ng repeat (ingredient).
+    	
+    	// Note if there is only one ingredient block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		angular.element("#ingredient_ingredientName_" + args[0]).focus();
+    	}
+    });
+    
     //Call ajax sending selected ingredient name
     //Retrieve and set the returned values to the specific fields
     $scope.searchIngredientAll = function()
@@ -573,9 +678,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Shampooing','id':'518050', 'isSelected':false},
 	   {'text':'hairRemoval','id':'518089', 'isSelected':false},
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
+    //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
-     //----------------------------end PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
-	
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
@@ -593,8 +697,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 var parentIndex=null;
 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,null,fieldsToEmpty);
     };
-    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) 	
-    { 
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) { 
     	var parentIndex=null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
@@ -692,8 +795,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'contacts',
                              'ingredients',
                              'documents',
-                             'admin'
-                         ];
+                             'admin'];
 
                      $scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
@@ -751,7 +853,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 
     };
-    //end of import function
+    //END of import function
     
   //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
     $scope.exportModel = function () {

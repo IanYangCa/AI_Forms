@@ -1205,7 +1205,6 @@ window.confirm= function (msg) {
 };
 
 function createCustomAlert(txt) {
-	alert("asdfasdfasfd");
 	d = document;
 	var TITLE="MESSAGE  ";
 	var BUTTON_TEXT_NO = "okay";	
