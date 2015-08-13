@@ -397,7 +397,7 @@
 	        </div>
 	   		<div class="row">
 		   		<div class="col-md-6 pull-left">   		  		
-		   			<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span></label><br>					
+		   			<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span></label><br>
 		    			<div class="col-sm-10">
 		    				<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" maxlength="50"></textarea>
 		    			</div>
@@ -439,8 +439,7 @@
 	    	</div>
    	</div>
    	<div class="contact">    	
-      	   <h2>Manufacturing and distribution - Section 4</h2>
-    		
+      	    <h2>Manufacturing and distribution - Section 4</h2>
     		<div>
     			<p>Fournir le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournir également tous les noms des fabricants additionnels et distributeurs canadiens.</p>
     			<p>Utilisez un sous-formulaire par personne-ressource. Cliquez sur le bouton Ajouter une personne-ressource pour ajouter une personne-ressource. Cliquez sur le bouton Enlever pour enlever une
@@ -476,7 +475,7 @@
 				    		</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">
-				    		<div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Adresse (numéro et rue) :</span></label><br>					
+				    		<div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Adresse (numéro et rue) :</span></label><br>
 				    					<div class="col-sm-10">
 				    						<textarea class="form-control" id="contact_address_{{$index}}" name="contact_address_{{$index}}" ng-model="contact.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
 				    					</div>
@@ -485,14 +484,14 @@
 			     </div>
 			      <div class="row">
 				   		<div class="col-md-6 pull-left"> 
-				    		<div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">Ville :</span></label><br>					
+				    		<div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">Ville :</span></label><br>
 				    					<div class="col-sm-10">    						
 				    						<textarea class="form-control" id="contact_city_{{$index}}" name="contact_city_{{$index}}" ng-model="contact.city" placeholder="Ville" rows="1" cols="60" maxlength="50"></textarea>
 				    					</div>
 				    		</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">
-				    		<div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Code postal :</span></label><br>					
+				    		<div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Code postal :</span></label><br>
 				    					<div class="col-sm-10">
 				    						<input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" ng-model="contact.postalCode" placeholder="Code postal" maxlength="10"/>
 				    					</div>
@@ -566,14 +565,14 @@
 			        </div>
 			   		<div class="row">
 				   		<div class="col-md-6 pull-left">   		  		
-				   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span></label><br>					
+				   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span></label><br>
 				    			<div class="col-sm-10">
 				    				<textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" required placeholder="Nom de la personne-ressource" maxlength="50"></textarea>
 				    			</div>
 				    		</div>
 						</div>
 						<div class="col-md-6 pull-right"> 	
-							<div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Titre :</span></label><br>					
+							<div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Titre :</span></label><br>
 				    			<div class="col-sm-10">    						
 				    				<textarea class="form-control" id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" ng-model="contact.titleWithinOrganization_{{$index}}" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
 				    			</div>
@@ -584,9 +583,9 @@
 				    	<div class="col-md-6 pull-left">
 							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel : </span><br> Un courriel OU Nº de téléphone est obligatoire</label><br>
 		                            <div class="col-sm-10">
-		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}l" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
+		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
 		                            </div>
-		                	</div>	    		    		
+		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">
 							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone : (indicatif régional et Nº de téléphone)</span><br> Un Nº de téléphone OU courriel est obligatoire</label><br>
@@ -598,7 +597,7 @@
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">
-				    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label><br>					
+				    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label><br>
 					    		<div class="col-sm-10">
 					    			<input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
 					    		</div>
