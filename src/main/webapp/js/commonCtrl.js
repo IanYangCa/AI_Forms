@@ -122,18 +122,18 @@ angular.module('commonCtrl').directive("select", function() {
           }
        });
 
-angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {
-    		if (scope.$last === true) {
-    			$timeout(function () {
-    				scope.$emit('ngRepeatFinished');
-    			});
-    		}
-    	}
-    }
-});
+//angular.module('commonCtrl').directive('onFinishRender', function ($timeout) {
+//    return {
+//    	restrict: 'A',
+//    	link: function (scope, element, attr) {
+//    		if (scope.$last === true) {
+//    			$timeout(function () {
+//    				scope.$emit('ngRepeatFinished');
+//    			});
+//    		}
+//    	}
+//    }
+//});
 
 //Open a confirm dialogue box.  Call the window.confirm method to format the confirm box and to add buttons
 //This method will capture the clicking action of the "yes" button to activate the delete method.
