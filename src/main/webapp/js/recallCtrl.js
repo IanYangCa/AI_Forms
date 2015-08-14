@@ -453,9 +453,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     // CONFIRM BOX MESSAGES
 	$scope.deleteImporterMsg="importer";
 	$scope.deleteDeviceMsg="device";
+	$scope.deleteDeviceMultiSubSectionMsg="device;organization";
  
 	$scope.deleteImporterMsFg="l'importateur";
 	$scope.deleteDeviceMsgF="l'instrument";	
+	$scope.deleteDeviceMultiSubSectionMsgF="device;organization";
 	//END OF CONFIRM BOX MESSAGES
     
 	//----------------------------START OF LIST------------------------------------------------------------------------------

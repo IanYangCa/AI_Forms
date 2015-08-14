@@ -198,15 +198,12 @@ function() {
 							textForUnder="";
 						}
 						msg=msg + " " + childArray[0] + "#" + scope.$eval(childArray[1]) + " " + textForUnder + " ";
-						
-						
 					}
 					msg = msg + "?";
-					
 				}
 				else
 				{
-					//If the input has the structure {{deleteDeviceMsg}}:{{$parent.$index+1}},{{deleteImporterMsg}}:{{$index + 1}}
+					//If the input has the structure {{deleteDeviceMsg}}:{{$parent.$index+1}} or {{deleteImporterMsg}}:{{$index + 1}}
 					//Section only has one sub section
 					var childArray= parentArray[0].split(":");											
 					if(childArray.length>1)
@@ -216,23 +213,26 @@ function() {
 						//within will be removed as well.  
 						if(grandchildrenArray.length>1)
 						{
+							var textForAndTemp = textForAnd;
 							msg = messageTextBeginning+ " " + grandchildrenArray[0] +"#"+ childArray[1]+ "?";
-							//This for loop will accomodate a message structure like device-organization:index+1
+							//This for loop will accomodate a message structure like device;organization:index+1
 							//where device is the parent section, organization is a subsection and index is the parent index
 							msg = msg + "<br>"+messageTextNotePart1; 
 							for(var k=1; k<grandchildrenArray.length; k++)
-							{
-								
-								if(k<grandchildrenArray.length-1)
+							{	
+								if(k<grandchildrenArray.length-1 && k!=grandchildrenArray.length-2)
+								{									
+									textForAndTemp=",";
+								}
+								else if(k==grandchildrenArray.length-1)
 								{
-									console.log("asdf" + k + grandchildrenArray.length);
-									textForAnd=",";
+									textForAndTemp="";
 								}
 								else
 								{
-									textForAnd=textForAnd;
+									textForAndTemp=textForAnd;
 								}
-								msg = msg + " " + grandchildrenArray[k] + " " + textForAnd;
+								msg = msg + " " + grandchildrenArray[k] + " " + textForAndTemp;
 							}
 							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0]  + " " +messageTextNotePart3 ;
 						}

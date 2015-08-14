@@ -25,7 +25,7 @@ fieldset.checkboxFieldset div label {
 
 #boxMsg {
 	position:relative;
-	width:300px;
+	width:400px;
 	min-height:100px;
 	margin-top:50px;
 	border:1px solid #666;
@@ -33,6 +33,7 @@ fieldset.checkboxFieldset div label {
 	background-repeat:no-repeat;
 	background-position:20px 30px;
 }
+
 
 #dialoxBox > #boxMsg {
 	position:fixed;
@@ -49,12 +50,13 @@ fieldset.checkboxFieldset div label {
 
 #boxMsg p {
 	/*font:0.7em verdana,arial;*/
-	font:1.2em verdana,arial;
+	font:0.9em verdana,arial;
 	height:50px;
 	padding-top:5px;
 	padding-left:5px;
-	margin-left:55px;
+	margin-left:30px;
 }
+
 
 #boxMsg #noBtn{
 	display:block;
