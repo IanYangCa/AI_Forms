@@ -12,22 +12,18 @@
 <meta name="description" content="Health Canada Forms">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
-
-<link href="assets/favicon.ico" rel="icon" type="image/x-icon">
+<link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
 <link rel="stylesheet" href="css/wet-boew.min.css">
 <!--<![endif]-->
-<link rel="stylesheet" href="css/theme.min.css">
+<link rel="stylesheet" href="./GCWeb/css/theme.min.css">
 <link rel="stylesheet" href="css/radarForms.css">
 <!--[if lt IE 9]>
-    <link href="assets/favicon.ico" rel="shortcut icon"/>
-
-    <link rel="stylesheet" href="css/ie8-wet-boew.min.css"/>
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-    <script src="js/ie8-wet-boew.min.js"></script>
-    <![endif]-->
+<link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
+<![endif]-->
 <!--[if lte IE 9]>
-
-
 <![endif]-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/jquery.validate.min.js"></script>
@@ -38,99 +34,97 @@
 <script src="js/medicalDeviceCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
-
 <noscript>
-<link rel="stylesheet" href="css/noscript.min.css" />
+<link rel="stylesheet" href="./wet-boew/css/noscript.min.css" />
 </noscript>
+<!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
 <script>dataLayer1 = [];</script>
+<!-- End Google Tag Manager -->
 </head>
-
 <body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
-<!-- Google Tag Manager -->
-<noscript>
-<iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
+<!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
+<noscript><iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer1'?'&l='+l:'';j.async=true;j.src='//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer1','GTM-TLGQ9K');</script>
 <!-- End Google Tag Manager -->
 <ul id="wb-tphp">
-  <li class="wb-slc"> <a class="wb-sl" href="#wb-cont">Passer au contenu principal</a> </li>
-  <li class="wb-slc visible-sm visible-md visible-lg"> <a class="wb-sl" href="#wb-info">Passer à «&#160;À propos de ce site&#160;»</a> </li>
+<li class="wb-slc"><a class="wb-sl" href="#wb-cont">Passer au contenu principal</a></li>
+<li class="wb-slc visible-sm visible-md visible-lg"><a class="wb-sl" href="#wb-info">Passer à «&#160;À propos de ce site&#160;»</a></li>
 </ul>
 <header role="banner">
-  <div id="wb-bnr" class="container">
-    <section id="wb-lng" class="visible-md visible-lg text-right">
-      <h2 class="wb-inv">Sélection de la langue</h2>
-      <div class="row">
-        <div class="col-md-12">
-          <ul class="list-inline margin-bottom-none">
-            <li><a lang="fr" href="DEV-MD-IM-0001-08.html">English</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <div class="row">
-      <div class="brand col-xs-8 col-sm-9 col-md-6"> <a href="http://www.canada.ca/fr/index.html">
-        <object type="image/svg+xml" tabindex="-1" data="./assets/sig-blk-en.svg">
-        </object>
-        <span class="wb-inv"> Gouvernement du Canada</span></a> </div>
-      <section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
-        <h2>Recherche et menus</h2>
-        <ul class="list-inline text-right chvrn">
-          <li><a href="#mb-pnl" title="Recherche et menus" aria-controls="mb-pnl" class="overlay-lnk" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Recherche et menus</span></span></span></a></li>
-        </ul>
-        <div id="mb-pnl"></div>
-      </section>
-      <section id="wb-srch" class="col-xs-6 text-right visible-md visible-lg">
-        <h2 class="wb-inv">Recherche</h2>
-        <form action="#" method="post" name="cse-search-box" role="search" class="form-inline">
-          <div class="form-group">
-            <label for="wb-srch-q" class="wb-inv">Recherchez le site Web</label>
-            <input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="wb-srch-q" type="search" value="" size="27" maxlength="150" placeholder="Rechercher dans Canada.ca">
-            <datalist id="wb-srch-q-ac">
-              <!--[if lte IE 9]><select><![endif]-->
-              <!--[if lte IE 9]></select><![endif]-->
-            </datalist>
-          </div>
-          <div class="form-group submit">
-            <button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Recherche</span></button>
-          </div>
-        </form>
-      </section>
-    </div>
-  </div>
-  <nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-fetch="./ajax/sitemenu-fr.html" typeof="SiteNavigationElement">
-    <h2 class="wb-inv">Menu des sujets</h2>
-    <div class="container nvbar">
-      <div class="row">
-        <ul class="list-inline menu">
-          	<li><a href="http://www.edsc.gc.ca/fr/emplois/index.page">Emplois</a></li>
-			<li><a href="http://www.cic.gc.ca/francais/index.asp">Immigration</a></li>
-			<li><a href="http://voyage.gc.ca/">Voyage</a></li>
-			<li><a href="http://www.canada.ca/fr/services/entreprises/index.html">Entreprises</a></li>
-			<li><a href="http://www.canada.ca/fr/services/prestations/index.html">Prestations</a></li>
-			<li><a href="http://canadiensensante.gc.ca/index-fra.php">Santé</a></li>
-			<li><a href="http://www.canada.ca/fr/services/impots/index.html">Impôts</a></li>
-			<li><a href="http://www.canada.ca/fr/services/index.html">Autres services</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <nav role="navigation" id="wb-bc" class="" property="breadcrumb">
-     <h2 class="wb-inv">Vous êtes ici :</h2>
-    <div class="container">
-      <div class="row">
-        <ol class="breadcrumb">
-          <li><a href="http://www.canada.ca/fr/index.html">Accueil</a></li>
-          <li>Contenu</li>
-        </ol>
-      </div>
-    </div>
-  </nav>
+<div id="wb-bnr" class="container">
+<section id="wb-lng" class="visible-md visible-lg text-right">
+<h2 class="wb-inv">Sélection de la langue</h2>
+<div class="row">
+<div class="col-md-12">
+<ul class="list-inline margin-bottom-none">
+<li><a lang="fr" href="DEV-MD-IM-0001-08.html">English</a></li>
+</ul>
+</div>
+</div>
+</section>
+<div class="row">
+<div class="brand col-xs-8 col-sm-9 col-md-6"><a href="http://www.canada.ca/fr/index.html">
+<object type="image/svg+xml" tabindex="-1" data="./GCWeb/assets/sig-blk-fr.svg">
+</object>
+<span class="wb-inv">Gouvernement du Canada</span></a></div>
+<section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
+<h2>Recherche et menus</h2>
+<ul class="list-inline text-right chvrn">
+<li><a href="#mb-pnl" title="Recherche et menus" aria-controls="mb-pnl" class="overlay-lnk" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Recherche et menus</span></span></span></a></li>
+</ul>
+<div id="mb-pnl"></div>
+</section>
+<section id="wb-srch" class="col-xs-6 text-right visible-md visible-lg">
+<h2 class="wb-inv">Recherche</h2>
+<form action="#" method="post" name="cse-search-box" role="search" class="form-inline">
+<div class="form-group">
+<label for="wb-srch-q" class="wb-inv">Recherchez le site Web</label>
+<input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="27" maxlength="150" placeholder="Rechercher dans Canada.ca">
+<datalist id="wb-srch-q-ac">
+<!--[if lte IE 9]><select><![endif]-->
+<!--[if lte IE 9]></select><![endif]-->
+</datalist>
+</div>
+<div class="form-group submit">
+<button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Recherche</span></button>
+</div>
+</form>
+</section>
+</div>
+</div>
+<nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-replace="./ajax/sitemenu-fr.html" typeof="SiteNavigationElement">
+<h2 class="wb-inv">Menu des sujets</h2>
+<div class="container nvbar">
+<div class="row">
+<ul class="list-inline menu">
+<li><a href="http://www.edsc.gc.ca/fr/emplois/index.page">Emplois</a></li>
+<li><a href="http://www.cic.gc.ca/francais/index.asp">Immigration</a></li>
+<li><a href="http://voyage.gc.ca">Voyage</a></li>
+<li><a href="http://www.canada.ca/fr/services/entreprises/index.html">Entreprises</a></li>
+<li><a href="http://www.canada.ca/fr/services/prestations/index.html">Prestations</a></li>
+<li><a href="http://canadiensensante.gc.ca/index-fra.php">Santé</a></li>
+<li><a href="http://www.canada.ca/fr/services/impots/index.html">Impôts</a></li>
+<li><a href="http://www.canada.ca/fr/services/index.html">Autres services</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<nav role="navigation" id="wb-bc" class="" property="breadcrumb">
+<h2 class="wb-inv">Vous êtes ici :</h2>
+<div class="container">
+<div class="row">
+<ol class="breadcrumb">
+<li><a href="http://www.canada.ca/fr/index.html">Accueil</a></li>
+<li>Contenu</li>
+</ol>
+</div>
+</div>
+</nav>
 </header>
 <!-- Main page content -->
 <div id="version">
 	 <div class="row">
-	   		<div class="col-md-3 pull-right">
+	   		<div class="pull-right">
 	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
 	   		</div>
 	 </div>
@@ -1413,168 +1407,165 @@
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=3" value="3">
                         <input type="text" style="display: none;" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" ng-init="submission.lkpCaseTypeId=545590" value="545590">
                         <input type="text" style="display: none;" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" ng-init="submission.subjectDefId=1" value="1"> 
-                        <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1537" value="1537">   
+                        <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1537" value="1537">
    </div>
 
-        <div id="submit">
-            <input type="submit" value="Procéder à la soumission" class="btn btn-primary mrgn-tp-md pull-right">
-        </div>
-<!--         <div id="exporttest"> -->
-<!--             <button ng-click="exportModel()" class="btn btn-primary mrgn-tp-md pull-right" type="button"> -->
-<!--                 Export Test -->
-<!--             </button> -->
+<!--          <div id="exporttest"> -->
+<!--             <input type="button" value="Export Test" ng-click="exportModel()" class="pull-right"/> -->
 <!--         </div> -->
-         <br><br><br>
-          <div class="panel panel-primary">
+        <div id="submit">
+            <input type="submit" value="Procéder à la soumission" class="pull-right">
+      	</div>
+      <br><br><br>
+
+      <div class="panel panel-primary">
             <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
             <div class="panel-body">
                 <div>
+                	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
                     <div id="saveData">
-                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegader les données du formulaire (format hcxfd)</a>
+                        <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
                     </div>
                 </div>
                 <br><br><br>
                 <div>
+                    <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
                     <div id="loadData">
                         <input type="file" id="loadfile"/>
                         <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                            Importer les données dans le formulaire
+                            Importer les données du formulaire
                         </button>
                     </div>
                 </div>
             </div>
         </div>
     </form>
-</div>
+  </div>
 <div></div>
-<br><br><br>
- <div class="row pagedetails">
-        <div class="col-sm-5 col-xs-12 datemod">
-          <dl id="wb-dtmd">
-            <dt>Date de modification :&#32;</dt>
-            <dd>
-              <time property="dateModified">2014-02-19</time>
-            </dd>
-          </dl>
-        </div>
-        <div class="clear visible-xs"></div>
-        <div class="col-sm-4 col-xs-6">
-            <a href="http://www.canada.ca/fr/contact/retroaction.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Rétroaction<span class="wb-inv"> sur ce site Web</span></a>
-        </div>
-        <div class="col-sm-3 col-xs-6 text-right">
-            <div class="wb-share" data-wb-share="{&quot;lnkClass&quot;: &quot;btn btn-default&quot;}"></div>
-        </div>
-        <div class="clear visible-xs"></div>
-    </div>
-
+  <br><br><br>
+  <div class="row pagedetails">
+     <div class="col-sm-5 col-xs-12 datemod">
+		<dl id="wb-dtmd">
+			<dt>Date de modification&#160;:&#32;</dt>
+			<dd><time property="dateModified">2014-10-22</time></dd>
+		</dl>
+	</div>
+	<div class="clear visible-xs"></div>
+	<div class="col-sm-4 col-xs-6">
+		<a href="http://www.canada.ca/fr/contact/retroaction.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Rétroaction<span class="wb-inv"> sur ce site Web</span></a>
+	</div>
+	<div class="col-sm-3 col-xs-6 text-right">
+		<div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
+	</div>
+	<div class="clear visible-xs"></div>
+  </div>
 </main>
 
 <aside class="gc-nttvs container">
-   <h2>Activités et initiatives du Gouvernement du Canada</h2>
-    <div class="wb-eqht row">
-        <section class="col-lg-4 col-md-6">
-            <a href="http://www.fin.gc.ca/news-nouvelles/nr-nc/2013/prebudget-prebudgetaire-fra.asp">
-                <h3>Pre-Budget Consultations</h3>
-                <img src="img/features/pi-2013-11-07_budget-fr.jpg" alt="" class="img-responsive">
-            </a>
-            <p>Brève description de l'initiative, la tâche ou des renseignements en promotion</p>            
-        </section>
-        <section class="col-lg-4 col-md-6">
-            <a href="http://www.canada150.gc.ca/fra/1344275798109/1344275838665">
-                <h3><span class="wb-inv">Canada 150 </span>À vous la parole!</h3>
-                <img src="img/features/pi-2013-12-12_haveyoursay-fr.jpg" alt="" class="img-responsive">
-            </a>
-            <p>Brève description de l'initiative, la tâche ou des renseignements en promotion</p>
-        </section>
-        <section class="col-lg-4 col-md-6">
-            <a href="http://www.ic.gc.ca/eic/site/icgc.nsf/fra/07389.html?Open&amp;wtpromo=Plus_de_choix">
-				<h3>Notre politique sur le sans-fil est claire.<span class="wb-inv"> Plus de choix. Des prix plus bas.</span></h3>
-				<img src="img/features/pi-2013-09-04_wl-fr.png" alt="" class="img-responsive">
-            </a>
-            <p>Brève description de l'initiative, la tâche ou des renseignements en promotion</p>            
-        </section>
-    </div>
+<h2>Activités et initiatives du gouvernement du Canada</h2>
+<div id="gcwb_prts" class="wb-eqht row">
+<section class="col-lg-4 col-md-6 mrgn-bttm-md">
+<a rel="external" href="#">
+<h3 class="h5">[Texte de l'hyperlien d'activités et initiatives]</h3>
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+</a>
+<p>Brève description de l'initiative, la tâche ou des renseignements en promotion.</p>
+</section>
+<section class="col-lg-4 col-md-6 mrgn-bttm-md">
+<a rel="external" href="#">
+<h3 class="h5">[Texte de l'hyperlien d'activités et initiatives]</h3>
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+</a>
+<p>Brève description de l'initiative, la tâche ou des renseignements en promotion.</p>
+</section>
+<section class="col-lg-4 col-md-6 mrgn-bttm-md">
+<a rel="external" href="#">
+<h3 class="h5">[Texte de l'hyperlien d'activités et initiatives]</h3>
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+</a>
+<p>Brève description de l'initiative, la tâche ou des renseignements en promotion.</p>
+</section>
+</div>
 </aside>
 <footer role="contentinfo" id="wb-info">
-    <nav role="navigation" class="container visible-sm visible-md visible-lg wb-navcurr">
-        <h2 class="wb-inv">À propos de ce site</h2>
-        <div class="row">
-            <div class="col-sm-3 col-lg-3">
-                <section>
-                    <h3>Coordonnées</h3>
-                    <ul class="list-unstyled">
-                        <li><a href="#">Lien 1</a></li>
-                        <li><a href="#">Lien 2</a></li>
-                        <li><a href="#">Lien 3</a></li>
-                    </ul>
-                </section>
-                <section>
-                    <h3>Nouvelles</h3>
-                    <ul class="list-unstyled">
-                        <li><a href="http://nouvelles.gc.ca/web/index-fr.do">Salle de presse</a></li>
-                        <li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=1">Communiqués de presse</a></li>
-                        <li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=3">Avis aux médias</a></li>
-                        <li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=970">Discours</a></li>
-                        <li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=980">Déclarations</a></li>
-                    </ul>
-                </section>
-            </div>
-            <section class="col-sm-3 col-lg-3">
-                <h3>Gouvernement</h3>
-                <ul class="list-unstyled">
-                    <li><a href="http://www.canada.ca/fr/gouv/systeme/index.html">Comment le gouvernement fonctionne</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/min/index.html">Ministères et organismes</a></li>
-                    <li><a href="http://pm.gc.ca/fra">Premier ministre</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/ministres/index.html">Ministres</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/politique/index.html">Politiques, règlements et lois</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/bibliotheques/index.html">Bibliothèques</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/publications/index.html">Publications</a></li>
-                    <li><a href="http://www.canada.ca/fr/gouv/statistiques/index.html">Statistiques et données</a></li>
-                    <li><a href="http://www.canada.ca/fr/nouveausite.html">À propos de Canada.ca</a></li>
-                </ul>
-            </section>
-            <section class="col-sm-3 col-lg-3 brdr-lft">
-                <h3>Transparence</h3>
-                <ul class="list-unstyled">
-                    <li><a href="http://www.canada.ca/fr/transparence/rapports.html">Établissement de rapports à l'échelle du gouvernement</a></li>
-                    <li><a href="http://www.canada.ca/fr/transparence/ouvert.html">Gouvernement ouvert</a></li>
-                    <li><a href="http://www.canada.ca/fr/transparence/divulgation.html">Divulgation proactive</a></li>
-                    <li><a href="http://www.canada.ca/fr/transparence/avis.html">Avis</a></li>
-                    <li><a href="http://www.canada.ca/fr/transparence/confidentialite.html">Confidentialité</a></li>
-                </ul>
-            </section>
-            <div class="col-sm-3 col-lg-3 brdr-lft">
-                <section>
-                    <h3>Rétroaction</h3>
-                    <p><a href="http://www.canada.ca/fr/contact/feedback.html"><img src="assets/feedback.png" alt="Rétroaction sur ce site Web"></a></p>
-                </section>
-                <section>
-                    <h3>Médias sociaux</h3>
-                    <p><a href="http://www.canada.ca/fr/social/index.html"><img src="assets/social.png" alt="Médias sociaux"></a></p>
-                </section>
-                <section>
-                    <h3>Centre mobile</h3>
-                    <p><a href="http://www.canada.ca/fr/mobile/index.html"><img src="assets/mobile.png" alt="Centre mobile"></a></p>
-                </section>
-            </div>
-        </div>
-    </nav>
-    <div class="brand">
-        <div class="container">
-            <div class="row">
-                <div class="col-xs-6 visible-sm visible-xs tofpg">
-                    <a href="#wb-cont">Haut de la pagee <span class="glyphicon glyphicon-chevron-up"></span></a>
-                </div>
-                <div class="col-xs-6 col-md-12 text-right">
-                    <object type="image/svg+xml" tabindex="-1" role="img" data="./assets/wmms-blk.svg" aria-label="Symbole du gouvernement du Canada"></object>
-                </div>
-            </div>
-        </div>
-    </div>
+<nav role="navigation" class="container visible-sm visible-md visible-lg wb-navcurr">
+<h2 class="wb-inv">À propos de ce site</h2>
+<div class="row">
+<div class="col-sm-3 col-lg-3">
+<section>
+<h3>Coordonnées</h3>
+<ul class="list-unstyled">
+<li><a href="#">Lien 1</a></li>
+<li><a href="#">Lien 2</a></li>
+<li><a href="#">Lien 3</a></li>
+</ul>
+</section>
+<section>
+<h3>Nouvelles</h3>
+<ul class="list-unstyled">
+<li><a href="http://nouvelles.gc.ca/web/index-fr.do">Salle de presse</a></li>
+<li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=1">Communiqués de presse</a></li>
+<li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=3">Avis aux médias</a></li>
+<li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=970">Discours</a></li>
+<li><a href="http://nouvelles.gc.ca/web/nwsprdct-fr.do?mthd=tp&amp;crtr.tp1D=980">Déclarations</a></li>
+</ul>
+</section>
+</div>
+<section class="col-sm-3 col-lg-3">
+<h3>Gouvernement</h3>
+<ul class="list-unstyled">
+<li><a href="http://www.canada.ca/fr/gouv/systeme">Comment le gouvernement fonctionne</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/min">Ministères et organismes</a></li>
+<li><a href="http://pm.gc.ca/fra">Premier ministre</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/ministres">Ministres</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/fonctionpublique">Fonction publique et force militaire</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/politique">Politiques, règlements et lois</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/bibliotheques">Bibliothèques</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/publications">Publications</a></li>
+<li><a href="http://www.canada.ca/fr/gouv/statistiques">Statistiques et données</a></li>
+<li><a href="http://www.canada.ca/fr/nouveausite.html">À propos de Canada.ca</a></li>
+</ul>
+</section>
+<section class="col-sm-3 col-lg-3 brdr-lft">
+<h3>Transparence</h3>
+<ul class="list-unstyled">
+<li><a href="http://www.canada.ca/fr/transparence/rapports.html">Établissement de rapports à l'échelle du gouvernement</a></li>
+<li><a href="http://ouvert.canada.ca/fr">Gouvernement ouvert</a></li>
+<li><a href="http://www.canada.ca/fr/transparence/divulgation.html">Divulgation proactive</a></li>
+<li><a href="http://www.canada.ca/fr/transparence/avis.html">Avis</a></li>
+<li><a href="http://www.canada.ca/fr/transparence/confidentialite.html">Confidentialité</a></li>
+</ul>
+</section>
+<div class="col-sm-3 col-lg-3 brdr-lft">
+<section>
+<h3>Rétroaction</h3>
+<p><a href="http://www.canada.ca/fr/contact/retroaction.html"><img src="./GCWeb/assets/feedback.png" alt="Rétroaction sur ce site Web"></a></p>
+</section>
+<section>
+<h3>Médias sociaux</h3>
+<p><a href="http://www.canada.ca/fr/sociaux"><img src="./GCWeb/assets/social.png" alt="Médias sociaux"></a></p>
+</section>
+<section>
+<h3>Centre mobile</h3>
+<p><a href="http://www.canada.ca/fr/mobile"><img src="./GCWeb/assets/mobile.png" alt="Centre mobile"></a></p>
+</section>
+</div>
+</div>
+</nav>
+<div class="brand">
+<div class="container">
+<div class="row">
+<div class="col-xs-6 visible-sm visible-xs tofpg"><a href="#wb-cont">Haut de la page <span class="glyphicon glyphicon-chevron-up"></span></a></div>
+<div class="col-xs-6 col-md-12 text-right">
+<object type="image/svg+xml" tabindex="-1" role="img" data="./GCWeb/assets/wmms-blk.svg" aria-label="Symbole du gouvernement du Canada"></object>
+</div>
+</div>
+</div>
+</div>
 </footer>
 <!--[if gte IE 9 | !IE ]><!-->
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-<script src="js/wet-boew.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.js"></script>
+<script src="./wet-boew/js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
@@ -1584,7 +1575,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 <!-- <script src="./js/theme.min.js"></script> -->
 <!--<![endif]-->
 <!--[if lt IE 9]>
-    <script src="js/ie8-wet-boew2.min.js"></script>
-    <![endif]-->
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+ <![endif]-->
 </body>
 </html>
