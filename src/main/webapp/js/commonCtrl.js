@@ -1138,7 +1138,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsg_fr:'Nom de fichier',
 		documentType_fr:'Type de document : ',
-		title_fr:'Titre:(fr)',
+		title_fr:'Titre : ',
 		docTypeReminderMsg_fr:'Reminder'
 	};
 });
