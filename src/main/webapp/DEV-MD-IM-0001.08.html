@@ -133,7 +133,6 @@
   	<h1 property="name" id="wb-cont">Medical Device Incident Report Form</h1>
 <!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
 
-
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off">
 
@@ -152,7 +151,7 @@
                     </div>          
                  </div>
                  <div class="col-md-6 pull-right">
-                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter file Number:</span></label>
+                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number:</span></label>
 	                            <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" placeholder="Reporter file number" maxlength="60"/>
                       </div>      
                  </div>               
@@ -1098,7 +1097,6 @@
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
                 <div class="panel-body">
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
-                        <div class="col-sm-10" >
                             <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                            	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
@@ -1106,30 +1104,23 @@
                             <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
                             <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
-                        </div>
                     </div>
                     <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label>
-                                <div class="col-sm-10">
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
-                                </div>
                             </div>
-                            <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name ">{{documentType}}</span></label>
-                                <div class="col-sm-10">
+                            <div class="form-group"><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
                                 	<select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.lkpInfoResourceTypeId" required>                                    
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
-                                </div>
                             </div>
-                            <div class="form-group" ><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span></label>
-                                <div class="col-sm-10">
+                            <div class="form-group"><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
                                     <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
-                                </div>
                             </div>
-                                <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
                         </div>                        
                     </div>
                     <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
@@ -1137,7 +1128,7 @@
             </div>        
     </div>
     <div id="admin">       
-            <h2>Administrative Information</h2>                  
+            <h2>Administrative Information</h2>
                    	<p>	To submit online follow these steps:<br><br>
 						Before you begin, ensure your internet connection is active.<br>
 						<ol>
