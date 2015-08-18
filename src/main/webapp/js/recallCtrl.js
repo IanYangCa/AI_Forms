@@ -68,7 +68,7 @@ formApp.directive('checkDocumentType', function() {
 	    	  var isMatchCommunication=false;
 	    	  var isMatchRisk=false;
 	    	  var showDocumentTypeMessageObject="";
-	    	  var language;
+	    	  var language = $( "html" ).attr("lang");
 	    		if (language == "en") 
 				{
 	    			showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
