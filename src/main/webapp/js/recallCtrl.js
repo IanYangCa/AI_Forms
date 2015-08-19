@@ -68,7 +68,7 @@ formApp.directive('checkDocumentType', function() {
 	    	  var isMatchCommunication=false;
 	    	  var isMatchRisk=false;
 	    	  var showDocumentTypeMessageObject="";
-	    	  var language = $( "html" ).attr("lang");
+	    	  var language = $("html").attr("lang");
 	    		if (language == "en") 
 				{
 	    			showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
@@ -169,7 +169,7 @@ formApp.directive('checkReportType', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	    	  var language = $( "html" ).attr("lang");
+	    	  var language = $("html").attr("lang");
 		      	var reportPurposeObject;  
 				var arrayIdsMap=[];
 		      	if (language == "en") 
@@ -597,7 +597,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ]; 
     
     //----------------------------END OF LIST------------------------------------------------------------------------------
-     
+    
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
@@ -617,13 +618,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
 
-
      $scope.formDataChange = function() {
-     	var language = $( "html" ).attr("lang");
+     	var language = $("html").attr("lang");
  
-    	 	var reportPurposeObject;
+    	var reportPurposeObject;
     	 	
-    	 	if (language == "en") {
+    	if (language == "en") {
  		 	reportPurposeObject = $scope.reportPurposes;
  	 	} else {
  	 		reportPurposeObject = $scope.reportPurposesF;
@@ -641,12 +641,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.importFormData = function() {
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
-         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
 
-     $scope.exportModel = function () {   
-    
-    	var language = $( "html" ).attr("lang");
+     $scope.exportModel = function () {
+    	var language = $("html").attr("lang");
      	var reportPurposeObject;     	 	
      	if (language == "en") { 
   		 	reportPurposeObject = $scope.reportPurposes;
@@ -660,6 +659,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
+     
+     $scope.submitForm = function(form) {
+         if (form.$valid) {
+         	$scope.exportModel();
+         }
+     };
+     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 	
 // JQuery validation function.

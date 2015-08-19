@@ -79,7 +79,7 @@ formApp.directive('checkCountry', function(){
 		    link: function(scope, ele, attrs, c) {
 		      scope.$watch(attrs.ngModel, function() {
 			    	  var countryValue = ele.val();
-		    	   var language = $( "html" ).attr("lang");
+		    	   var language = $("html").attr("lang");
 			      	var lstCountriesObject;  
 			      	if (language == "en") 
 					{
@@ -94,7 +94,7 @@ formApp.directive('checkCountry', function(){
 			 				if(val.id==countryValue)
 			 				{
 								angular.element("#incident_otherCountry").prop("required",true);
-								if(!angular.element("label[for='incident_otherCountry']").hasClass( "required" ))
+								if(!angular.element("label[for='incident_otherCountry']").hasClass("required"))
 								{
 									angular.element("label[for='incident_otherCountry']").addClass("required");
 								}
@@ -144,23 +144,23 @@ formApp.directive('checkReporterType', function() {
             	 angular.element("#manufacturer_organizationIdentifier").prop("required", true);
             	 angular.element("#manufacturer_personName").prop("required", true);
             	 angular.element("#manufacturer_telephoneNumber").prop("required", true);
-				  if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass( "required" ))
+				  if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
 				  {
 					 angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
 				 }
-				 if(!angular.element("label[for='manufacturer_organizationName']").hasClass( "required" ))
+				 if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
 				 {
 					 angular.element("label[for='manufacturer_organizationName']").addClass("required");
 				 }
-				  if(! angular.element("#manufacturer_organizationIdentifier").hasClass( "required" ))
+				  if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
 				 {
 					  angular.element("#manufacturer_organizationIdentifier").addClass("required");
 				 }
-				 if( !angular.element("label[for='manufacturer_personName']").hasClass( "required" ))
+				 if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
 				 {
 					  angular.element("label[for='manufacturer_personName']").addClass("required");
 				 }
-				 if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass( "required" ))
+				 if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
 				 {
 					 angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
 				 }
@@ -186,7 +186,7 @@ formApp.directive('checkReportType', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	    	  var language = $( "html" ).attr("lang");
+	    	  var language = $("html").attr("lang");
 			  var arrayIdsMap = [];
 		      var reportPurposeObject;  
 				var isShowFinalDateField = false;
@@ -267,7 +267,7 @@ formApp.directive('checkReportType', function() {
 				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 					isShowFinalDateField=true;
 				}
-				else if(arrayIdsMap[0] == "545652" )
+				else if(arrayIdsMap[0] == "545652")
 				{
 					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
 					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
@@ -287,7 +287,7 @@ formApp.directive('checkReportType', function() {
 				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
 							isShowFinalDateField=true;
 				}
-				else if(arrayIdsMap[0] =="545654" )
+				else if(arrayIdsMap[0] =="545654")
 				{
 					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
 					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
@@ -408,7 +408,7 @@ formApp.directive('checkBoxList', function() {
 	    		scope.$watch(attrs.ngModel, function() {
 	    		
 	    		     var isMatch=false;	  
-	    		     var language = $( "html" ).attr("lang");
+	    		     var language = $("html").attr("lang");
 	 		      	var reportPurposeObject;     	 	
 	 		      	if (language == "en") 
 	 				{
@@ -449,11 +449,11 @@ formApp.directive('checkBoxList', function() {
 								{
 										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
 		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
-										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
 										 }
-										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
 										 }
@@ -462,11 +462,11 @@ formApp.directive('checkBoxList', function() {
 								{
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 		    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
-										if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass( "required" ))
+										if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
 										 }
-										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass( "required" ))
+										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
 										 }
@@ -1135,6 +1135,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      //----------------------------END OF LIST------------------------------------------------------------------------------
      
+     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
      $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
@@ -1159,10 +1160,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
 
      $scope.formDataChange = function() {
-     	var language = $( "html" ).attr("lang");    
+     	var language = $("html").attr("lang");    
     	var reportPurposeObject;
-    	 	
-    	 	if (language == "en") { 		 	
+    	
+    	if (language == "en") { 		 	
  		 	reportPurposeObject = $scope.reportPurposes;
  	 	} else { 	 		
  	 		reportPurposeObject = $scope.reportPurposesF;
@@ -1184,11 +1185,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      };
      
      $scope.exportModel = function () {    
-    	var language = $( "html" ).attr("lang");
+    	var language = $("html").attr("lang");
  
      	var reportPurposeObject;     	 	
      	if (language == "en") {
- 
   		 	reportPurposeObject = $scope.reportPurposes;
   	 	} else {
 
@@ -1202,6 +1202,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
+     
+     $scope.submitForm = function(form) {
+         if (form.$valid) {
+         	$scope.exportModel();
+         }
+     };
+     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 	
 // JQuery validation function.
