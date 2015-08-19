@@ -212,7 +212,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteContactMsgF ="contact";
 	// END OF CONFIRM BOX MESSAGES
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
             				 'submission',
             				 'submitter',
@@ -228,10 +228,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
-    
 
     $scope.formDataChange = function() {
-    	var language = $( "html" ).attr("lang");    	
+    	var language = $("html").attr("lang");    	
    	 	var reportPurposeObject;
  	    
    	 	commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
@@ -244,7 +243,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
 
     $scope.exportModel = function () {
-        var language = $( "html" ).attr("lang");       
+        var language = $("html").attr("lang");       
    	 	var reportPurposeObject;   	 	
  	
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
@@ -252,7 +251,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         											  $scope.nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
-    //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    
+    $scope.submitForm = function(form) {
+        if (form.$valid) {
+        	$scope.exportModel();
+        }
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
 window.onbeforeunload = function (event) {
