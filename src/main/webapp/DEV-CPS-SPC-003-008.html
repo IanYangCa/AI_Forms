@@ -133,7 +133,8 @@
   <h1 property="name" id="wb-cont">Consumer Product Incident Report - Form for Industry</h1>
     
   <div class="wb-frmvld" common-message-display>
-      <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off">
+      <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+            novalidate ng-submit="submitForm(hcform)">
       
       <div class="report">
         <h2>Report - Section 1</h2>
@@ -955,40 +956,36 @@
             		<input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1532" value="1532">  
     </div>
 
-<!--          <div id="exporttest"> -->
-<!--             <input type="button" value="Export Test" ng-click="exportModel()" class="pull-right"/> -->
-<!--         </div> -->
-        <div id="submit">
-            <input type="submit" value="Proceed to Submit" class="pull-right"/>
-        </div>
-        <br><br><br>
+    <div id="submit">
+        <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
+    </div>
+    <br><br><br>
 
-        <div class="panel panel-primary">
-            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body">
-                <div>
-                    <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
-                    <div id="saveData">
-                        <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
-                    </div>
+    <div class="panel panel-primary">
+        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+        <div class="panel-body">
+            <div>
+                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <div id="saveData">
+                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                 </div>
-                <br><br><br>
-                <div>
-                    <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
-                    <div id="loadData">
-                        <input type="file" id="loadfile"/>
-                        <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                            Import Form Data
-                        </button>
-                    </div>
+            </div>
+            <br><br><br>
+            <div>
+                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <div id="loadData">
+                    <input type="file" id="loadfile"/><br>
+                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                        Import Form Data
+                    </button>
                 </div>
             </div>
         </div>
+    </div>
+    
     </form>
   </div>
 
-<div></div>
-<br><br><br>
 <div class="row pagedetails">
     <div class="col-sm-5 col-xs-12 datemod">
       <dl id="wb-dtmd">
