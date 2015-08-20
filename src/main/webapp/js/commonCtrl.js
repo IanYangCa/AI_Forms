@@ -848,29 +848,29 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += '\r\n';
 				
 				console.log(formData);
-				alert(formData);
-
-				http({
-					method: 'POST',
-					url: serviceEndPoint,
-					headers: {
-						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
-						'Content-Length': formData.length
-
-					},
-					data: formData,
-					transformRequest: function (data) {
-						return data;
-					}
-				}).success(function (data, status, headers, config) {
-					var caseNo = data.caseNumber;
-					var submissionNo = data.submissionNumber;
-					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
-					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
-				}).error(function (data, status, headers, config, scope) {
-					alert("Form submission failed! " + status);
-				});
+//				alert(formData);
+//
+//				http({
+//					method: 'POST',
+//					url: serviceEndPoint,
+//					headers: {
+//						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+//						'Content-Length': formData.length
+//
+//					},
+//					data: formData,
+//					transformRequest: function (data) {
+//						return data;
+//					}
+//				}).success(function (data, status, headers, config) {
+//					var caseNo = data.caseNumber;
+//					var submissionNo = data.submissionNumber;
+//					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+//					scope.form = form;
+//					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+//				}).error(function (data, status, headers, config, scope) {
+//					alert("Form submission failed! " + status);
+//				});
 			},
 			
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -1128,8 +1128,8 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		maximumFileSizeMsg_en:'(Maximum file size: 70MB)',
 		rejectedFilesMsg_en:'Rejected Files: ',
 		fileNameMsg_en:'Filename',
-		documentType_en:'Document Type:',
-		title_en:'Title:',
+		documentType_en:'Document Type',
+		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
 
 		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :',
@@ -1137,8 +1137,8 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		maximumFileSizeMsg_fr:'(Taille maximale permise 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsg_fr:'Nom de fichier',
-		documentType_fr:'Type de document : ',
-		title_fr:'Titre : ',
+		documentType_fr:'Type de document ',
+		title_fr:'Titre ',
 		docTypeReminderMsg_fr:'Reminder'
 	};
 });

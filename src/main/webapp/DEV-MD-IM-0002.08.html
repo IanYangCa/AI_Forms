@@ -134,7 +134,8 @@
 <!--     <p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p> -->
 
   <div class="wb-frmvld" common-message-display>
-    <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off">
+    <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+          novalidate ng-submit="submitForm(hcform)">
 
     <div class="report">        
             <h2>Rapport</h2>
@@ -1188,11 +1189,8 @@
                         <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1537" value="1537">
    </div>
 
-<!--          <div id="exporttest"> -->
-<!--             <input type="button" value="Export Test" ng-click="exportModel()" class="pull-right"/> -->
-<!--         </div> -->
         <div id="submit">
-            <input type="submit" value="Procéder à la soumission" class="pull-right">
+        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
       	</div>
       <br><br><br>
 
@@ -1209,7 +1207,7 @@
                 <div>
                     <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
                     <div id="loadData">
-                        <input type="file" id="loadfile"/>
+                      <input type="file" id="loadfile"/><br>
                         <button ng-click="importFormData()" class="btn btn-primary" type="button">
                             Importer les données du formulaire
                         </button>
@@ -1219,8 +1217,7 @@
         </div>
     </form>
   </div>
-<div></div>
-  <br><br><br>
+
   <div class="row pagedetails">
      <div class="col-sm-5 col-xs-12 datemod">
 		<dl id="wb-dtmd">

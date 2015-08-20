@@ -212,7 +212,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteContactMsgF ="contact";
 	// END OF CONFIRM BOX MESSAGES
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
             				 'submission',
             				 'submitter',
@@ -252,7 +252,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         											  $scope.nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
-    //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    
+    $scope.submitForm = function(form) {
+        if (form.$valid) {
+        	$scope.exportModel();
+        }
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
 window.onbeforeunload = function (event) {

@@ -628,8 +628,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
         											  $scope.nameSpace, $scope, $http);
         //console.log(xmlDoc);
     };
-    //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
     
+    $scope.submitForm = function(form) {
+        if (form.$valid) {
+        	$scope.exportModel();
+        }
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
 window.onbeforeunload = function (event) {

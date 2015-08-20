@@ -130,7 +130,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];     
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
      $scope.exportSections = ['form',
                               'report',
                               'submission',
@@ -187,8 +187,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	   				nameSpace, $scope, $http);
      };
  
-     //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
-     
+     $scope.submitForm = function(form) {
+         if (form.$valid) {
+         	$scope.exportModel();
+         }
+     };
+     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
  }]);
 
 window.onbeforeunload = function (event) {

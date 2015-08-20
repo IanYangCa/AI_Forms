@@ -333,6 +333,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      //----------------------------END OF LIST------------------------------------------------------------------------------
      
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
      $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
@@ -365,9 +366,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
      
      $scope.exportModel = function () {
+		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
+    };
 		
-        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
+    $scope.submitForm = function(form) {
+        if (form.$valid) {
+        	$scope.exportModel();
+        }
      };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 	
 // JQuery validation function.

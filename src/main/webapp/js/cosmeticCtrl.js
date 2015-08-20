@@ -798,7 +798,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
 	 ];
  
-    //Start of export and import function-------------------------------------------------------------------------------------------------------
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = [
                              'form',
                              'report',
@@ -865,9 +865,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
-    //END of import function
     
-    //----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------  
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;
@@ -902,7 +900,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   				$scope.exportExclusions,
 	   				$scope.nameSpace, $scope, $http);
     };
-    //----------------------------END OF EXPORT FUNCTIONS---------------------------------------------------------------------------
+    
+    $scope.submitForm = function(form) {
+        if (form.$valid) {
+        	$scope.exportModel();
+        }
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
 window.onbeforeunload = function (event) {

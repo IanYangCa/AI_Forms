@@ -134,8 +134,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs</h1>
   <div class="wb-frmvld" common-message-display>
-	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8"
-   		autocomplete="off">
+	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off" 
+	      novalidate ng-submit="submitForm(hcform)">
+	      
 	<div class="report">
    	 	 <h2>Rapport - Section 1</h2>
    	 	 <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
@@ -831,11 +832,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   			            <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1531" value="1531">
 	</div>
 
-<!--          <div id="exporttest"> -->
-<!--             <input type="button" value="Export Test" ng-click="exportModel()" class="pull-right"/> -->
-<!--         </div> -->
         <div id="submit">
-            <input type="submit" value="Procéder à la soumission" class="pull-right">
+        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
       	</div>
       <br><br><br>
 
@@ -852,7 +850,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div>
                     <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
                     <div id="loadData">
-                        <input type="file" id="loadfile"/>
+                      <input type="file" id="loadfile"/><br>
                         <button ng-click="importFormData()" class="btn btn-primary" type="button">
                             Importer les données du formulaire
                         </button>
@@ -863,8 +861,6 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </form>
   </div>
 
- <div></div>
-  <br><br><br>
   <div class="row pagedetails">
      <div class="col-sm-5 col-xs-12 datemod">
 		<dl id="wb-dtmd">
