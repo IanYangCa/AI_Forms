@@ -362,26 +362,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	commonCtrlMethods.formDataImport($scope);         
     };
      
-<<<<<<< HEAD
-     $scope.exportModel = function () {
-		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
-    };
-		
-=======
     $scope.exportModel = function () {
 		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
     };
-     
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     $scope.submitForm = function(form) {
         if (form.$valid) {
         	$scope.exportModel();
         }
-<<<<<<< HEAD
-     };
-=======
     };
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 	
