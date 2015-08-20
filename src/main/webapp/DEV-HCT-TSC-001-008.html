@@ -57,7 +57,7 @@
 <div class="row">
 <div class="col-md-12">
 <ul class="list-inline margin-bottom-none">
-<li><a lang="fr" href="DEV-FD-DA-0002-008.html">Français</a></li>
+<li><a lang="fr" href="DEV-HCT-TSC-0002-008.html">Français</a></li>
 </ul>
 </div>
 </div>
@@ -164,20 +164,12 @@
       <div class="row">
            <div class="col-md-6 pull-left">
            		<input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51752'" value="51752">           		
-<<<<<<< HEAD
     			<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations)</span></label>
-=======
-    			<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
                 </div>					          
            </div>
            <div class="col-md-6 pull-right">     		
-<<<<<<< HEAD
 	      		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>					
-=======
-	      		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name: (first name and last name)</span> <strong class="required">(required)</strong></label>					
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	    						<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Name" maxlength="50"/>
 	    						</textarea>
 	    		</div>
@@ -197,54 +189,34 @@
     	</div>
 	    <div class="row"> 
 	   		<div class="col-md-6 pull-left">  
-<<<<<<< HEAD
 				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (area code and fax number)</span> </label>					
-=======
-				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax: (area code and fax number )</span> </label>					
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
 		    	</div>
 	    	</div>	    	
 	  </div>   
       <div class="row">	   		
 	    	<div class="col-md-6 pull-left">
-<<<<<<< HEAD
 	    		<div class="form-group"><label for="submitter_address"><span class="field-name">Address (number and street)</span></label>					
-=======
-	    		<div class="form-group"><label for="submitter_address"><span class="field-name">Address (number and street):</span></label>					
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	    						<textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Address" rows="1" cols="60" maxlength="100"/></textarea>
 	    		</div>
 	    	</div>
      </div>
      <div class="row">
 	   		<div class="col-md-6 pull-left"> 
-<<<<<<< HEAD
 	    		<div class="form-group"><label for="submitter_city"><span class="field-name">City</span></label>					
-=======
-	    		<div class="form-group"><label for="submitter_city"><span class="field-name">City:</span></label>					
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	    						<textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" placeholder="City" rows="1" cols="60" maxlength="50"/>
 	    						</textarea>
 	    		</div>
 	    	</div>
 	    	<div class="col-md-6 pull-right">
-<<<<<<< HEAD
 	    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code</span></label>					
-=======
-	    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code:</span></label>					
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10"/>
 	    		</div>
 	    	</div>
 	 </div> 
 	 <div class="row">
             <div class="col-md-6 pull-left">
-<<<<<<< HEAD
                 <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country</span></label>
-=======
-                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country:</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
                                         ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
@@ -255,33 +227,21 @@
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group">
-<<<<<<< HEAD
                          <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
-=======
-                         <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province:</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Select Province</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-<<<<<<< HEAD
 	                    <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
-=======
-	                    <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State:</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
 	                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
-<<<<<<< HEAD
                          <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
-=======
-                         <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country:</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
                                           placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
@@ -294,11 +254,7 @@
 	 <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group">                    
-<<<<<<< HEAD
                     <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
-=======
-                    <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region:</span></label>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                             <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                       placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
@@ -435,49 +391,6 @@
                     <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1534" value="1534">  
 	 </div>	  	
   	
-<<<<<<< HEAD
-        <div id="submit">
-        <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-        </div>
-       <br><br><br>
-       <div class="panel panel-primary">
-            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body">
-                <div>
-                    <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
-                    <div id="saveData">
-                        <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
-                    </div>
-                </div>
-                <br><br><br>
-                <div>
-                    <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
-                    <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Import Form Data                 
-                    </button>
-                    </div>
-                </div>
-            </div>
-        </div>		
-  </form> 
-  </div>
- 
-<div class="row pagedetails">
-    <div class="col-sm-5 col-xs-12 datemod">
-      <dl id="wb-dtmd">
-        <dt>Date modified:&#32;</dt>
-        <dd><time property="dateModified">2014-10-25</time></dd>
-      </dl>
-    </div>
-    <div class="clear visible-xs"></div>
-    <div class="col-sm-4 col-xs-6">
-        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
- </div>
-    <div class="col-sm-3 col-xs-6 text-right">
-        <div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
-=======
     <div id="submit">
         <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
     </div>
@@ -503,7 +416,6 @@
                 </div>
             </div>
         </div>
->>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     </div>
     
     </form>
