@@ -581,7 +581,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1502", "name": "No"}
     ]; 
                                       
-    $scope.lstIncidentReportedImporter= [
+    $scope.lstIncidentReportedImporterF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
     ]; 
@@ -591,7 +591,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       {"id": "1502", "name": "No"}
     ]; 
                                                                         
-    $scope.lstIncidentReportedManufacturer= [
+    $scope.lstIncidentReportedManufacturerF= [
        {"id": "1501", "name": "Oui"},
        {"id": "1502", "name": "Non"}
     ]; 
