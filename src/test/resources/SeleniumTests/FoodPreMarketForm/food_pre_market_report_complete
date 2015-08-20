@@ -148,7 +148,7 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[2]</td>
+	<td>id=contact_addContact</td>
 	<td></td>
 </tr>
 <tr>
@@ -241,7 +241,6 @@
 	<td>id=admin_submitOption</td>
 	<td>label=Submit online.</td>
 </tr>
-
 </tbody></table>
 </body>
 </html>
