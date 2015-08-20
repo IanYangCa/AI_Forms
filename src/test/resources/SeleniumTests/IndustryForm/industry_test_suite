@@ -8,10 +8,10 @@
 <body>
 <table id="suiteTable" cellpadding="1" cellspacing="1" border="1" class="selenium"><tbody>
 <tr><td><b>Test Suite</b></td></tr>
-<tr><td><a href="../ConsumerForm/consumer_report_new_complete">consumer_report_new_complete</a></td></tr>
-<tr><td><a href="../ConsumerForm/consumer_report_new_mandatory">consumer_report_new_mandatory</a></td></tr>
-<tr><td><a href="../ConsumerForm/consumer_report_real_data">consumer_report_real_data</a></td></tr>
-<tr><td><a href="../ConsumerForm/consumer_test_suite.html">consumer_test_suite</a></td></tr>
+<tr><td><a href="industry_report_new_mandatory">industry_report_new_mandatory</a></td></tr>
+<tr><td><a href="industry_report_new_complete">industry_report_new_complete</a></td></tr>
+<tr><td><a href="industry_report_real_data">industry_report_real_data</a></td></tr>
+<tr><td><a href="industry_report_update_complete">industry_report_update_complete</a></td></tr>
 </tbody></table>
 </body>
 </html>
