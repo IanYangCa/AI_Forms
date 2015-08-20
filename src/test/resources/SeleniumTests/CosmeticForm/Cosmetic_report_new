@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 <head profile="http://selenium-ide.openqa.org/profiles/test-case">
@@ -11,26 +11,6 @@
 <thead>
 <tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
 </thead><tbody>
-<tr>
-	<td>open</td>
-	<td>file:///home/hcdev/ws/git/forms/src/main/webapp/DEV-CPS-SPC-007-008.html</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>xpath=(//button[@type='button'])[4]</td>
-	<td></td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=ingredient_ingredientName_0</td>
-	<td>kk</td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>xpath=(//button[@type='button'])[4]</td>
-	<td></td>
-</tr>
 <tr>
 	<td>select</td>
 	<td>id=report_lkpReportTypeId</td>
@@ -47,13 +27,8 @@
 	<td>brand name</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>//button[@type='button']</td>
-	<td></td>
-</tr>
-<tr>
 	<td>type</td>
-	<td>id=otherProduct_name</td>
+	<td>id=otherProduct_name_0</td>
 	<td>other name</td>
 </tr>
 <tr>
@@ -148,18 +123,18 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[4]</td>
+	<td>id=contact_addContact</td>
 	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_1</td>
+	<td>label=Importer</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=contact_organizationName_1</td>
 	<td>business</td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>id=contact_address_1</td>
-	<td></td>
 </tr>
 <tr>
 	<td>type</td>
@@ -178,17 +153,12 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.contact_lstCountry[1]</td>
-	<td>label=Other</td>
-</tr>
-<tr>
-	<td>select</td>
-	<td>document.hcform.contact_lstCountry[1]</td>
+	<td>id=contact_lstCountry_1</td>
 	<td>label=United States</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.contact_lstState[1]</td>
+	<td>id=contact_lstState_1</td>
 	<td>label=Indiana</td>
 </tr>
 <tr>
@@ -222,26 +192,20 @@
 	<td>613-777-4445</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=ingredient_range_0</td>
-	<td>label=1 = 30%-100%</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
 	<td>water</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>xpath=(//button[@type='button'])[6]</td>
-	<td></td>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
 </tr>
 <tr>
 	<td>click</td>
 	<td>id=ingredient_mayContain_0</td>
 	<td></td>
 </tr>
-
 </tbody></table>
 </body>
 </html>
