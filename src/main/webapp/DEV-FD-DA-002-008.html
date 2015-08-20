@@ -5,7 +5,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
-        wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
 <title>Demande d'approbation de certains produits alimentaires, avant leur mise en marché</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
@@ -20,12 +20,10 @@
 <!--[if lt IE 9]>
 <link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
 <link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
-    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
-    <![endif]-->
+<![endif]-->
 <!--[if lte IE 9]>
-
-
 <![endif]-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="http://jqueryvalidation.org/files/dist/jquery.validate.min.js"></script>
@@ -36,7 +34,6 @@
 <script src="js/foodPreMarketCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
-
 <noscript>
 <link rel="stylesheet" href="./wet-boew/css/noscript.min.css" />
 </noscript>
@@ -44,86 +41,85 @@
 <script>dataLayer1 = [];</script>
 <!-- End Google Tag Manager -->
 </head>
-
 <body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
 <!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
 <noscript><iframe title="Google Tag Manager" src="//www.googletagmanager.com/ns.html?id=GTM-TLGQ9K" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer1'?'&l='+l:'';j.async=true;j.src='//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer1','GTM-TLGQ9K');</script>
 <!-- End Google Tag Manager -->
 <ul id="wb-tphp">
-  <li class="wb-slc"> <a class="wb-sl" href="#wb-cont">Passer au contenu principal</a> </li>
-  <li class="wb-slc visible-sm visible-md visible-lg"> <a class="wb-sl" href="#wb-info">Passer à «&#160;À propos de ce site&#160;»</a> </li>
+<li class="wb-slc"><a class="wb-sl" href="#wb-cont">Passer au contenu principal</a></li>
+<li class="wb-slc visible-sm visible-md visible-lg"><a class="wb-sl" href="#wb-info">Passer à «&#160;À propos de ce site&#160;»</a></li>
 </ul>
 <header role="banner">
-  <div id="wb-bnr" class="container">
-    <section id="wb-lng" class="visible-md visible-lg text-right">
-      <h2 class="wb-inv">Sélection de la langue</h2>
-      <div class="row">
-        <div class="col-md-12">
-          <ul class="list-inline margin-bottom-none">
-            <li><a lang="en" href="DEV-FD-DA-0001-008.html">English</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-    <div class="row">
-      <div class="brand col-xs-8 col-sm-9 col-md-6"> <a href="http://www.canada.ca/fr/index.html">
-        <object type="image/svg+xml" tabindex="-1" data="./GCWeb/assets/sig-blk-fr.svg">
-        </object>
-        <span class="wb-inv"> Gouvernement du Canada</span></a> </div>
-      <section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
-        <h2>Recherche et menus</h2>
-        <ul class="list-inline text-right chvrn">
-          <li><a href="#mb-pnl" title="Recherche et menus" aria-controls="mb-pnl" class="overlay-lnk" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Recherche et menus</span></span></span></a></li>
-        </ul>
-        <div id="mb-pnl"></div>
-      </section>
-      <section id="wb-srch" class="col-xs-6 text-right visible-md visible-lg">
-        <h2 class="wb-inv">Recherche</h2>
-        <form action="#" method="post" name="cse-search-box" role="search" class="form-inline">
-          <div class="form-group">
-            <label for="wb-srch-q" class="wb-inv">Recherchez le site Web</label>
-            <input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="27" maxlength="150" placeholder="Rechercher dans Canada.ca">
-            <datalist id="wb-srch-q-ac">
-              <!--[if lte IE 9]><select><![endif]-->
-              <!--[if lte IE 9]></select><![endif]-->
-            </datalist>
-          </div>
-          <div class="form-group submit">
-            <button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Recherche</span></button>
-          </div>
-        </form>
-      </section>
-    </div>
-  </div>
-  <nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-replace="./ajax/sitemenu-fr.html" typeof="SiteNavigationElement">
-    <h2 class="wb-inv">Menu des sujets</h2>
-    <div class="container nvbar">
-      <div class="row">
-        <ul class="list-inline menu">
-            <li><a href="http://www.edsc.gc.ca/fr/emplois/index.page">Emplois</a></li>
-            <li><a href="http://www.cic.gc.ca/francais/index.asp">Immigration</a></li>
+<div id="wb-bnr" class="container">
+<section id="wb-lng" class="visible-md visible-lg text-right">
+<h2 class="wb-inv">Sélection de la langue</h2>
+<div class="row">
+<div class="col-md-12">
+<ul class="list-inline margin-bottom-none">
+<li><a lang="en" href="DEV-FD-DA-0001-008.html">English</a></li>
+</ul>
+</div>
+</div>
+</section>
+<div class="row">
+<div class="brand col-xs-8 col-sm-9 col-md-6"><a href="http://www.canada.ca/fr/index.html">
+<object type="image/svg+xml" tabindex="-1" data="./GCWeb/assets/sig-blk-fr.svg">
+</object>
+<span class="wb-inv">Gouvernement du Canada</span></a></div>
+<section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
+<h2>Recherche et menus</h2>
+<ul class="list-inline text-right chvrn">
+<li><a href="#mb-pnl" title="Recherche et menus" aria-controls="mb-pnl" class="overlay-lnk" role="button"><span class="glyphicon glyphicon-search"><span class="glyphicon glyphicon-th-list"><span class="wb-inv">Recherche et menus</span></span></span></a></li>
+</ul>
+<div id="mb-pnl"></div>
+</section>
+<section id="wb-srch" class="col-xs-6 text-right visible-md visible-lg">
+<h2 class="wb-inv">Recherche</h2>
+<form action="#" method="post" name="cse-search-box" role="search" class="form-inline">
+<div class="form-group">
+<label for="wb-srch-q" class="wb-inv">Recherchez le site Web</label>
+<input id="wb-srch-q" list="wb-srch-q-ac" class="wb-srch-q form-control" name="q" type="search" value="" size="27" maxlength="150" placeholder="Rechercher dans Canada.ca">
+<datalist id="wb-srch-q-ac">
+<!--[if lte IE 9]><select><![endif]-->
+<!--[if lte IE 9]></select><![endif]-->
+</datalist>
+</div>
+<div class="form-group submit">
+<button type="submit" id="wb-srch-sub" class="btn btn-primary btn-small" name="wb-srch-sub"><span class="glyphicon-search glyphicon"></span><span class="wb-inv">Recherche</span></button>
+</div>
+</form>
+</section>
+</div>
+</div>
+<nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-replace="./ajax/sitemenu-fr.html" typeof="SiteNavigationElement">
+<h2 class="wb-inv">Menu des sujets</h2>
+<div class="container nvbar">
+<div class="row">
+<ul class="list-inline menu">
+<li><a href="http://www.edsc.gc.ca/fr/emplois/index.page">Emplois</a></li>
+<li><a href="http://www.cic.gc.ca/francais/index.asp">Immigration</a></li>
 <li><a href="http://voyage.gc.ca">Voyage</a></li>
-            <li><a href="http://www.canada.ca/fr/services/entreprises/index.html">Entreprises</a></li>
-            <li><a href="http://www.canada.ca/fr/services/prestations/index.html">Prestations</a></li>
-            <li><a href="http://canadiensensante.gc.ca/index-fra.php">Santé</a></li>
-            <li><a href="http://www.canada.ca/fr/services/impots/index.html">Impôts</a></li>
-            <li><a href="http://www.canada.ca/fr/services/index.html">Autres services</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-  <nav role="navigation" id="wb-bc" class="" property="breadcrumb">
-    <h2 class="wb-inv">Vous êtes ici :</h2>
-    <div class="container">
-      <div class="row">
-        <ol class="breadcrumb">
-          <li><a href="http://www.canada.ca/fr/index.html">Accueil</a></li>
-          <li>Contenu</li>
-        </ol>
-      </div>
-    </div>
-  </nav>
+<li><a href="http://www.canada.ca/fr/services/entreprises/index.html">Entreprises</a></li>
+<li><a href="http://www.canada.ca/fr/services/prestations/index.html">Prestations</a></li>
+<li><a href="http://canadiensensante.gc.ca/index-fra.php">Santé</a></li>
+<li><a href="http://www.canada.ca/fr/services/impots/index.html">Impôts</a></li>
+<li><a href="http://www.canada.ca/fr/services/index.html">Autres services</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<nav role="navigation" id="wb-bc" class="" property="breadcrumb">
+<h2 class="wb-inv">Vous êtes ici :</h2>
+<div class="container">
+<div class="row">
+<ol class="breadcrumb">
+<li><a href="http://www.canada.ca/fr/index.html">Accueil</a></li>
+<li>Contenu</li>
+</ol>
+</div>
+</div>
+</nav>
 </header>
 <!-- Main page content -->
 <div id="version">
@@ -145,14 +141,22 @@
             <p>Veuillez choisir le type d'aliment et le sous-type d'aliment. Si vous ne connaissez pas le sous-type d'aliment, veuillez choisir selon le meilleur de vos connaissances.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type d'aliment </span> <strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type d'aliment :</span> <strong class="required">(required)</strong></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                             <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Sélectionnez un type d'aliment</option>
                                 <option ng-repeat="obj in lstFoodTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
                 </div>
                 <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type d'aliment </span> <strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Sous-type d'aliment :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                           <div ng-show="submission.lkpCaseTypeId==NULL">
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Sélectionnez un sous-type d'aliment</option>
@@ -193,31 +197,51 @@
 
            <div class="row">
                 <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation) </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation) :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName"  required placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Adresse (numéro et rue) </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Adresse (numéro et rue) :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" required placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
                     </div>
                 </div>
           </div>
           <div class="row">
                 <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">Ville </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">Ville :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" required placeholder="Ville" rows="1" cols="60" maxlength="50"></textarea>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_postalCode" class="required"><span class="field-name">Code postal </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                    <div class="form-group"><label for="submitter_postalCode" class="required"><span class="field-name">Code postal :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" required placeholder="Code postal" maxlength="10" />
                     </div>
                 </div>
             </div>
             <div class="row">
                     <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                         <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Pays </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                        <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Pays :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                          <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" required
                                                  ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
@@ -228,7 +252,11 @@
                     </div>
                     <div class="col-md-6 pull-right">
                         <div class="form-group">
+<<<<<<< HEAD
                                  <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
+=======
+                                 <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
                                                   ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
                                                   placeholder="Autre pays" rows="1" cols="30" maxlength="50">
@@ -241,21 +269,33 @@
              <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group">
+<<<<<<< HEAD
                         <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province </span></label>
+=======
+                        <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province : </span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez une province</option>
                                     <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
+<<<<<<< HEAD
                         <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État </span></label>
+=======
+                        <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
                                     <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
+<<<<<<< HEAD
                         <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région </span></label>
+=======
+                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region"
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')"
                                           placeholder="Région" rows="1" cols="30" maxlength="50">
@@ -265,20 +305,32 @@
                    <input type="hidden" id="submitter_provinceRegion" name="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
                 </div>
                 <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                         <div class="form-group"><label for="submitter_website"><span class="field-name">Website</span></label>
+=======
+                        <div class="form-group"><label for="submitter_website"><span class="field-name">Website:</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <textarea class="form-control" id="submitter_website" name="submitter_website" ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
                         </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                      <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-contact (prénom et nom) </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                     <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-contact : (prénom et nom)</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <textarea class="form-control" type="text" id="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-contact" maxlength="50">
                                     </textarea>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Position</span></label>
+=======
+                    <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Position:</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                 <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Position" rows="1" cols="40" maxlength="50"></textarea>
                      </div>
                 </div>
@@ -297,7 +349,11 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                     <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (indicatif régional et Nº de télécopieur)</span> </label>
+=======
+                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                             <input class="form-control" type="tel" id="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
                     </div>
                 </div>
@@ -315,7 +371,11 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous?</span></label>
+=======
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous? :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                          <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
                                                 <option value="">Sélectionnez qui vous êtes</option>
                                                 <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>
@@ -325,31 +385,52 @@
                    </div>
                   <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Nom de l’entreprise (dénomination sociale officielle – pas d’abréviation) </span></label><br>
                                             <textarea class="form-control" id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" ng-model="contact.organizationName" placeholder="Nom de l’entreprise" rows="1" cols="60" maxlength="60"></textarea>
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
                             <div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Adresse (numéro et rue) </span></label>
+=======
+                            <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation) :</span></label>
+                                            <textarea class="form-control" id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" ng-model="contact.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Adresse (numéro et rue) :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                             <textarea class="form-control" id="contact_address_{{$index}}" name="contact_address_{{$index}}" ng-model="contact.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
                             </div>
                         </div>
                    </div>
                    <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">Ville </span></label>
+=======
+                            <div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">Ville :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                             <textarea class="form-control" id="contact_city_{{$index}}" name="contact_city_{{$index}}" ng-model="contact.city" placeholder="Ville" rows="1" cols="60" maxlength="50"></textarea>
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Code postal </span></label>
+=======
+                            <div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Code postal :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                             <input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" ng-model="contact.postalCode" placeholder="postal" maxlength="10"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_lstCountry_{{$index}}" class="required"><span class="field-name">Pays</span><strong class="required">(obligatoire)</strong></label> 
+=======
+                            <div class="form-group"><label for="contact_lstCountry_{{$index}}" class="required"><span class="field-name">Pays :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                          <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
                                                             resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
@@ -360,7 +441,11 @@
                         </div>
                         <div class="col-md-6 pull-right">
                             <div class="form-group">
+<<<<<<< HEAD
                                      <div ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays </span></label>
+=======
+                                     <div ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                              <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
                                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry)" 
                                                        placeholder="Autre pays" rows="1" cols="30" maxlength="50">
@@ -373,21 +458,33 @@
                      <div class="row">
                         <div class="col-md-6 pull-left">
                              <div class="form-group">
+<<<<<<< HEAD
                                 <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+=======
+                                <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province : </span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                           <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}" ng-model="contact.lstProvince" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)">
                                             <option value="">Sélectionnez une province</option>
                                             <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                                 </div>
+<<<<<<< HEAD
                                 <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
+=======
+                                <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                          <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)">
                                             <option value="">Sélectionnez un état</option>
                                             <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                                 </div>
+<<<<<<< HEAD
                                 <div ng-show="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région</span></label>
+=======
+                                <div ng-show="contact.lstCountry=='Autre'"><label for="contact_region_{{$index}}"><span class="field-name">Région :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <textarea class="form-control" id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region" 
                                                   ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.region)" 
                                                   placeholder="Région" rows="1" cols="30" maxlength="50">
@@ -397,7 +494,11 @@
                            <input type="hidden" id="contact_provinceRegion_{{$index}}" name="contact_provinceRegion_{{$index}}" ng-model="contact.provinceRegion" value="">
                         </div>
                         <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                                 <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website</span></label>
+=======
+                                <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website:</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                                 <textarea class="form-control" id="contact_website_{{$index}}" name="contact_website_{{$index}}" ng-model="contact.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
 
@@ -405,31 +506,51 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                                 <div class="form-group"><label for="contact_personName_{{$index}}"><span class="field-name">Nom de la personne-contact (prénom et nom)</span></label>
+=======
+                                <div class="form-group"><label for="contact_personName_{{$index}}"><span class="field-name">Nom de la personne-contact : (prénom et nom)</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                                 <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Contact Person" maxlength="50"></textarea>
                                 </div>
                         </div>
                         <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Position</span></label>
+=======
+                            <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Position :</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <textarea class="form-control" id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" ng-model="contact.titleWithinOrganization" placeholder="Position" rows="1" cols="40" maxlength="50"></textarea>
                              </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                              <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel </span></label>
+=======
+                             <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel : </span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <input class="form-control" type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="Courriel@example.com" maxlength="50"/>
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (indicatif régional et Nº de téléphone) </span></label>
+=======
+                            <div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone : (indicatif régional et Nº de téléphone)</span></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <input class="form-control" type="tel" id="contact_telephoneNumber_{{$index}}" name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
+<<<<<<< HEAD
                             <div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur (indicatif régional et Nº de télécopieur) </span> </label>
+=======
+                            <div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                         <input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
                             </div>
                         </div>
@@ -449,7 +570,11 @@
            <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est généralement considéré comme étant une substance, une préparation pour nourisson un
             produit; un nouveau produit est un produit.</small></p>
 
+<<<<<<< HEAD
             <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Type de demande </span><strong class="required">(obligatoire)</strong></label> 
+=======
+            <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Type de demande :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                     <select class="form-control" id="product_lkpProductTypeId" name="product_lkpProductTypeId" ng-model="product.lkpProductTypeId"
                             ng-change="populateObjectPropertyByValue(product.lkpProductTypeId, 'submission.subjectDefId')" required/>
                             <option value="">Sélectionnez un type de demande</option>
@@ -457,11 +582,19 @@
                     </select>
             </div>
             <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="">
+<<<<<<< HEAD
             <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit </span><strong class="required">(obligatoire)</strong></label>
                      <p><small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small></p>
                       <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="40" maxlength="2000"></textarea>
              </div>
              <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit / substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span><strong class="required">(obligatoire)</strong></label><br> 
+=======
+            <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit :</span> <strong class="required">(required)</strong></label>
+                     <p><small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small></p>
+                      <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="40" maxlength="2000"></textarea>
+             </div>
+             <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit / substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                         <p><small>Caractères restants : <span>{{2000-product.productDescription.length}}</span></small></p>
                        <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Renseignements additionnels concernant votre produit / substance" rows="5" cols="40" maxlength="2000"></textarea>
 
@@ -495,13 +628,21 @@
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
+<<<<<<< HEAD
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span><strong class="required">(obligatoire)</strong></label> 
+=======
+                            <div class="form-group"><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <select class="form-control" id="document_documentType" name="document_documentType" ng-model="document.lkpInfoResourceTypeId" required>
                                         <option value="">Sélectionnez un type de document</option>
                                         <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                             </div>
+<<<<<<< HEAD
                             <div class="form-group" ><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span><strong class="required">(obligatoire)</strong></label> 
+=======
+                            <div class="form-group"><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                     <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.infoResourceTitle" placeholder="Titre" rows="1" cols="20" maxlength="255" required></textarea>
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
@@ -515,7 +656,11 @@
     <div id="admin">
                <h2>Information administrative - Section 6</h2>
                      <div class="form-group">
+<<<<<<< HEAD
                         <label for="admin_submitOption" class="required"><span class="field-name">Options pour la soumission </span><strong class="required">(obligatoire)</strong></label> 
+=======
+                        <label for="admin_submitOption" class="required"><span class="field-name">Options pour la soumission :</span> <strong class="required">(required)</strong></label> 
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                                   <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required/>
                                     <option value="">Sélectionnez une option pour soumettre</option>
                                     <option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
@@ -597,11 +742,11 @@
                         <input type="text" style="display: none;" id="form_formLang" name="form_formLang" ng-model="form.formLang" ng-init="form.formLang='fr'" value="fr">                        
                         <input type="text" style="display: none;" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" ng-init="submission.prgrmId=2" value="2">
     		            <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1535" value="1535">  
-
-     </div>
+    </div>
 
     <div id="submit">
         <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
+<<<<<<< HEAD
         </div>
         <br><br><br>
 
@@ -625,6 +770,31 @@
                     </div>
                 </div>
             </div>
+=======
+    </div>
+    <br><br><br>
+
+    <div class="panel panel-primary">
+          <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
+          <div class="panel-body">
+              <div>
+              	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
+                  <div id="saveData">
+                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
+                  </div>
+              </div>
+              <br><br><br>
+              <div>
+                  <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
+                  <div id="loadData">
+                      <input type="file" id="loadfile"/><br>
+                      <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                          Importer les données du formulaire
+                      </button>
+                  </div>
+              </div>
+          </div>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     </div>
     
     </form>
@@ -634,7 +804,7 @@
 <div class="col-sm-5 col-xs-12 datemod">
 <dl id="wb-dtmd">
 <dt>Date de modification&#160;:&#32;</dt>
-			<dd><time property="dateModified">2014-10-22</time></dd>
+<dd><time property="dateModified">2014-10-22</time></dd>
 </dl>
 </div>
 <div class="clear visible-xs"></div>
@@ -642,13 +812,11 @@
 <a href="http://www.canada.ca/fr/contact/retroaction.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Rétroaction<span class="wb-inv"> sur ce site Web</span></a>
 </div>
 <div class="col-sm-3 col-xs-6 text-right">
-		<div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
+<div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
 </div>
 <div class="clear visible-xs"></div>
 </div>
-
 </main>
-
 <aside class="gc-nttvs container">
 <h2>Activités et initiatives du gouvernement du Canada</h2>
 <div id="gcwb_prts" class="wb-eqht row">

@@ -478,7 +478,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	$scope.documents={};
 	$scope.documents.document=[];
 	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
-
 			                                                  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			                                                  $scope.totalFileSize,$scope.documents.document,
 			                                                  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
@@ -543,19 +542,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+    $scope.populateObjectPropertyByValue = function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
     };
     
-    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    $scope.populateObjectProperty = function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
     };
     
-    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    $scope.populateCounty = function (lstCountry, otherCountry, hiddenCountry) {
     	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
     };
     
-    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    $scope.resetCountryRelatedFields = function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
@@ -610,7 +609,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     };
 
     $scope.exportModel = function () {
-        var language = $( "html" ).attr("lang");        
+        var language = $("html").attr("lang");        
    	 	var reportPurposeObject;
    	 	
    	 	if (language == "en") {

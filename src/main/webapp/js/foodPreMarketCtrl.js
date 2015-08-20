@@ -228,10 +228,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
-    
 
     $scope.formDataChange = function() {
-    	var language = $( "html" ).attr("lang");    	
+    	var language = $("html").attr("lang");    	
    	 	var reportPurposeObject;
  	    
    	 	commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
@@ -244,7 +243,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
 
     $scope.exportModel = function () {
-        var language = $( "html" ).attr("lang");       
+        var language = $("html").attr("lang");       
    	 	var reportPurposeObject;   	 	
  	
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,

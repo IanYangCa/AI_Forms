@@ -1189,6 +1189,7 @@
                         <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1537" value="1537">
    </div>
 
+<<<<<<< HEAD
         <div id="submit">
         <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
       	</div>
@@ -1235,7 +1236,55 @@
 	<div class="clear visible-xs"></div>
   </div>
 </main>
+=======
+    <div id="submit">
+        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
+    </div>
+    <br><br><br>
 
+    <div class="panel panel-primary">
+          <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
+          <div class="panel-body">
+              <div>
+              	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
+                  <div id="saveData">
+                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
+                  </div>
+              </div>
+              <br><br><br>
+              <div>
+                  <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
+                  <div id="loadData">
+                      <input type="file" id="loadfile"/><br>
+                      <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                          Importer les données du formulaire
+                      </button>
+                  </div>
+              </div>
+          </div>
+    </div>
+    
+    </form>
+  </div>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
+
+<div class="row pagedetails">
+<div class="col-sm-5 col-xs-12 datemod">
+<dl id="wb-dtmd">
+<dt>Date de modification&#160;:&#32;</dt>
+<dd><time property="dateModified">2014-10-22</time></dd>
+</dl>
+</div>
+<div class="clear visible-xs"></div>
+<div class="col-sm-4 col-xs-6">
+<a href="http://www.canada.ca/fr/contact/retroaction.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Rétroaction<span class="wb-inv"> sur ce site Web</span></a>
+</div>
+<div class="col-sm-3 col-xs-6 text-right">
+<div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
+</div>
+<div class="clear visible-xs"></div>
+</div>
+</main>
 <aside class="gc-nttvs container">
 <h2>Activités et initiatives du gouvernement du Canada</h2>
 <div id="gcwb_prts" class="wb-eqht row">

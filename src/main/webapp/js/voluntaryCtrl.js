@@ -331,10 +331,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1502", "name": "Non"}
      ]; 
     
-     //----------------------------END OF LIST------------------------------------------------------------------------------
-     
+    //----------------------------END OF LIST------------------------------------------------------------------------------
+    
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
-     $scope.exportSections = ['form',
+    $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
                     	     'submitter',         	     
@@ -343,37 +343,45 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                     	     'documents',
                     	     'admin'];
 
-     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                                {'section': 'products.product', 'fields': [{'name': 'assignCaseNo'}]},
-                                {'section': 'products.product.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'products.product.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'submissionNo'}, {'name': 'formEnvironment'}]},
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
+                               {'section': 'products.product', 'fields': [{'name': 'assignCaseNo'}]},
+                               {'section': 'products.product.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'products.product.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'form', 'fields': [{'name': 'submissionNo'}, {'name': 'formEnvironment'}]},
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08";
 
-
-     $scope.formDataChange = function() {
-         
- 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+    $scope.formDataChange = function() {
+        commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
-     };
+    };
 
-     $scope.importFormData = function() {     	
-     	 commonCtrlMethods.formDataImport($scope);         
-     };
-
+    $scope.importFormData = function() {     	
+     	commonCtrlMethods.formDataImport($scope);         
+    };
      
+<<<<<<< HEAD
      $scope.exportModel = function () {
 		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
     };
 		
+=======
+    $scope.exportModel = function () {
+		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
+    };
+     
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     $scope.submitForm = function(form) {
         if (form.$valid) {
         	$scope.exportModel();
         }
+<<<<<<< HEAD
      };
+=======
+    };
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 	

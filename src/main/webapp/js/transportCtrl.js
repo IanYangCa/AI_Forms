@@ -146,7 +146,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08";
 
      $scope.formDataChange = function() {
-     	var language = $( "html" ).attr("lang");
+     	var language = $("html").attr("lang");
          
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
@@ -158,7 +158,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      };
 
      $scope.exportModel = function () {
-         var language = $( "html" ).attr("lang");
+         var language = $("html").attr("lang");
         
          var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
          				                              $scope.exportExclusions,
@@ -167,26 +167,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      };
      
      $scope.exportModel = function () {
-     	 var language = $( "html" ).attr("lang");
-     	 var nameSpace="";
-     	 var areaObject;
-     	 var formObject;
-     	 var functionObject;
-      	 
-     	 if(language=="en")
-     	 {
-     		 nameSpace = $scope.nameSpace;     				 
-     	 }
-     	 else if(language="fr")
-     	 {
-     		 nameSpace = $scope.nameSpace;     		
-     	 }
- 		   var xmlDoc = commonCtrlMethods.submitFormData(
+     	var language = $("html").attr("lang");
+     	var nameSpace="";
+     	var areaObject;
+     	var formObject;
+     	var functionObject;
+      	
+     	if (language=="en")
+     	{
+     		nameSpace = $scope.nameSpace;     				 
+     	}
+     	else if (language="fr")
+     	{
+     		nameSpace = $scope.nameSpace;     		
+     	}
+ 		var xmlDoc = commonCtrlMethods.submitFormData(
  	   				$scope.exportSections,
  	   				$scope.exportExclusions,
  	   				nameSpace, $scope, $http);
      };
- 
+
      $scope.submitForm = function(form) {
          if (form.$valid) {
          	$scope.exportModel();

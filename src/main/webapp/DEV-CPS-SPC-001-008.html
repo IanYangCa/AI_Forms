@@ -826,20 +826,27 @@
                     <input type="text" style="display: none;" id="submission_lkpSubmissionTypeId" name="submission_lkpSubmissionTypeId" ng-model="submission.lkpSubmissionTypeId" ng-init="submission.lkpSubmissionTypeId=1531" value="1531">   
     </div>
 
+<<<<<<< HEAD
         <div id="submit">
         <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
         </div>
         <br><br><br>
+=======
+    <div id="submit">
+        <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
+    </div>
+    <br><br><br>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 
-        <div class="panel panel-primary">
-            <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-            <div class="panel-body">
-                <div>
-                    <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
-                    <div id="saveData">
-                        <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
-                    </div>
+    <div class="panel panel-primary">
+        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+        <div class="panel-body">
+            <div>
+                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <div id="saveData">
+                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                 </div>
+<<<<<<< HEAD
                 <br><br><br>
                 <div>
                     <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
@@ -849,30 +856,46 @@
                             Import Form Data
                         </button>
                     </div>
+=======
+            </div>
+            <br><br><br>
+            <div>
+                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <div id="loadData">
+                    <input type="file" id="loadfile"/><br>
+                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                        Import Form Data
+                    </button>
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
                 </div>
             </div>
         </div>
+    </div>
+    
     </form>
   </div>
+<<<<<<< HEAD
     
+=======
+
+>>>>>>> 3ff349f00ddc490062a1ea589042884f6e927a5a
 <div class="row pagedetails">
-    <div class="col-sm-5 col-xs-12 datemod">
-      <dl id="wb-dtmd">
-        <dt>Date modified:&#32;</dt>
-        <dd><time property="dateModified">2014-10-25</time></dd>
-      </dl>
-    </div>
-    <div class="clear visible-xs"></div>
-    <div class="col-sm-4 col-xs-6">
-        <a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
-    </div>
-    <div class="col-sm-3 col-xs-6 text-right">
-        <div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
-    </div>
-    <div class="clear visible-xs"></div>
+<div class="col-sm-5 col-xs-12 datemod">
+<dl id="wb-dtmd">
+<dt>Date modified:&#32;</dt>
+<dd><time property="dateModified">2014-10-25</time></dd>
+</dl>
+</div>
+<div class="clear visible-xs"></div>
+<div class="col-sm-4 col-xs-6">
+<a href="http://www.canada.ca/en/contact/feedback.html" class="btn btn-default"><span class="glyphicon glyphicon-comment mrgn-rght-sm"></span>Feedback<span class="wb-inv"> about this web site</span></a>
+</div>
+<div class="col-sm-3 col-xs-6 text-right">
+<div class="wb-share" data-wb-share='{"lnkClass": "btn btn-default"}'></div>
+</div>
+<div class="clear visible-xs"></div>
 </div>
 </main>
-
 <aside class="gc-nttvs container">
 <h2>Government of Canada activities and initiatives</h2>
 <div id="gcwb_prts" class="wb-eqht row">
