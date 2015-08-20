@@ -37,11 +37,6 @@
 	<td>123</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_onBehalfManufacturer</td>
-	<td>label=Yes</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=submitter_address</td>
 	<td>100 Main St.</td>
@@ -184,12 +179,12 @@
 <tr>
 	<td>select</td>
 	<td>id=affectedPerson_lkpReltnshipToIncidentId_0</td>
-	<td>label=Health Care Provider</td>
+	<td>label=Patient</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
-	<td>label=Injury</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[2]</td>
+	<td>label=Serious Injury</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -218,7 +213,7 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[2]</td>
+	<td>id=affectedPerson_addPerson</td>
 	<td></td>
 </tr>
 <tr>
@@ -228,7 +223,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=affectedPerson_lkpIncidentTypeId_1</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_1[2]</td>
 	<td>label=Unknown</td>
 </tr>
 <tr>
@@ -323,7 +318,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.device_reprocessedFlg[1]</td>
+	<td>document.hcform.device_reprocessedFlg_0[1]</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -473,7 +468,7 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[5]</td>
+	<td>id=organization_addOrganization_0</td>
 	<td></td>
 </tr>
 <tr>
@@ -543,7 +538,7 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>xpath=(//button[@type='button'])[8]</td>
+	<td>id=device_addDevice</td>
 	<td></td>
 </tr>
 <tr>
@@ -613,7 +608,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.device_reprocessedFlg[6]</td>
+	<td>document.hcform.device_reprocessedFlg_1[2]</td>
 	<td>label=Not applicable</td>
 </tr>
 <tr>
@@ -785,11 +780,6 @@
 	<td>type</td>
 	<td>id=investigation_predictedFinalDate</td>
 	<td>2015-06-30</td>
-</tr>
-<tr>
-	<td>select</td>
-	<td>id=admin_submitOption</td>
-	<td>label=Submit online.</td>
 </tr>
 </tbody></table>
 </body>
