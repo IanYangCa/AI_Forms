@@ -56,7 +56,7 @@ formApp.directive('setRequiredStatus', [
       return {
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
-            	 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
+            	 angular.element("#investigation_investigativeActionsTimeline").prop("required", false); 
             	 //fields default to not mandatory for manufacturer
             	 angular.element("#manufacturer_lkpContactContextId").prop("required", false);
             	 angular.element("#manufacturer_organizationName").prop("required", false);
@@ -94,6 +94,7 @@ formApp.directive('checkCountry', function(){
 			 				if(val.id==countryValue)
 			 				{
 								angular.element("#incident_otherCountry").prop("required",true);
+								angular.element("label[for='incident_otherCountry'] strong").html("(required)");
 								if(!angular.element("label[for='incident_otherCountry']").hasClass("required"))
 								{
 									angular.element("label[for='incident_otherCountry']").addClass("required");
@@ -113,7 +114,16 @@ formApp.directive('checkReporterType', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
 		         var thisElementVal = ele.val();	
- 
+		         var language = $("html").attr("lang");
+		         var requiredMessage;
+			      	if (language == "en") 
+					{
+			      		requiredMessage=scope.requiredMessageE;
+			   	 	} 
+					else 
+					{	   	 		
+						requiredMessage=scope.requiredMessageF;
+			   	 	} 	
 	         //agent
 	         if(thisElementVal==538276)
 	         {
@@ -144,6 +154,13 @@ formApp.directive('checkReporterType', function() {
             	 angular.element("#manufacturer_organizationIdentifier").prop("required", true);
             	 angular.element("#manufacturer_personName").prop("required", true);
             	 angular.element("#manufacturer_telephoneNumber").prop("required", true);
+              	 
+            	 angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
+            	 angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
+            	 angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
+            	 angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
+            	 angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
+            	 
 				  if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
 				  {
 					 angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
@@ -391,6 +408,7 @@ formApp.directive('checkReportType', function() {
 			{
 				scope.showHideSection.showSection=0;
 			}
+			
          }
 	         
 	      });
@@ -409,14 +427,17 @@ formApp.directive('checkBoxList', function() {
 	    		
 	    		     var isMatch=false;	  
 	    		     var language = $("html").attr("lang");
-	 		      	var reportPurposeObject;     	 	
+	 		      	var reportPurposeObject;
+	 		      	var requiredMessage;
 	 		      	if (language == "en") 
 	 				{
 	 		   		 	reportPurposeObject = scope.reportPurposes;
+	 		   		 	requiredMessage=scope.requiredMessageE;
 	 		   	 	} 
 	 				else 
 	 				{	   	 		
 	 		   	 		reportPurposeObject = scope.reportPurposesF;
+	 		   	 		requiredMessage=scope.requiredMessageF;
 	 		   	 	} 
 	 		      	var reporterTypeId='';
 	 		      	if(scope.submitter!=undefined)
@@ -447,31 +468,41 @@ formApp.directive('checkBoxList', function() {
 							});	
 								if(isMatch6)
 								{
-										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
+										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);	
+										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html("");
+								
 		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
+										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
+										 
 										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
+											
 										 }
 										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
 										 }
+										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
+										 
 								}
 								else
 								{
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
+									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
+									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
+									 
 		    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
 										if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
+											
 										 }
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
 										 }
 								}
-	    		 			
 	           });
 	    }
 	  };
@@ -479,8 +510,13 @@ formApp.directive('checkBoxList', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	
+	//These two variables are used on the UI to add and remove the "(required)" and "(obligatoire)" fields when a field is dynamically set to be mandatory
+	$scope.requiredMessageE="(required)";
+	$scope.requiredMessageF="(obligatoire)";
 	//----------------------------START OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	$scope.showHideSection={'showSection':0};
+	
 	//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------

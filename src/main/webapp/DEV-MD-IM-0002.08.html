@@ -191,7 +191,7 @@
                     </div>
               </div>
               <div class="col-md-6 pull-right">
-                 	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise <br>(dénomination sociale officielle – pas d'abréviations) :</span></label>
+                 	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise <br>(dénomination sociale officielle – pas d'abréviations) :</span><strong class="required">(obligatoire)</strong></label>
                               <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" required placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                          </div>
               </div>
@@ -481,7 +481,7 @@
 		                                     <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 		                                </select>
 		                      </div>
-                    		  <div ng-show="incident.lstCountry=='Autre'"><label for="incident_otherCountry"><span class="field-name">Autre pays :</span></label>
+                    		  <div ng-show="incident.lstCountry=='Autre'"><label for="incident_otherCountry"><span class="field-name">Autre pays :</span><strong class="required">(obligatoire)</strong></label>
 	                            		<textarea class="form-control" id="incident_otherCountry" name="incident_otherCountry" ng-model="incident.otherCountry" 
 	                                     		  ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country')" 
 	                                      		  placeholder="Autre pays" rows="1" cols="30" maxlength="50" required >
@@ -864,7 +864,7 @@
 				          </div>				        	
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
-						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Nom : (prénom et nom)</span></label>
+						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Nom : (prénom et nom)</span><strong class="required">(obligatoire)</strong></label>
 						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$parent.$index}}{{$index}}" name="manufacturer_personName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.personName" placeholder="Nom" maxlength="50" set-required-status required></textarea>
 						             </div>				            
 								</div>
@@ -1064,7 +1064,7 @@
             <h2>Mesure d'enquête et échéanciers</h2>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline" class="required"><span class="field-name">Mesure d'enquête et échéanciers :</span></label>
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline" class="required"><span class="field-name">Mesure d'enquête et échéanciers :</span><strong class="required">(obligatoire)</strong></label>
                                 <p><small>Caractères restants : <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small></p>
                                 <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Mesure d'enquête et échéanciers" rows="5" cols="40" maxlength="1500" set-required-status required></textarea>
                     </div>
@@ -1084,7 +1084,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right" ng-show="showHideSection.showSection==1">
-                     <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Date prévue du rapport final :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                     <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Date prévue du rapport final :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span><strong class="required">(obligatoire)</strong></label>
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" set-required-status required/>
                     </div>
