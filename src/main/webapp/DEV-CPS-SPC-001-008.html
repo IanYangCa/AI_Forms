@@ -130,7 +130,7 @@
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Cosmetic or Consumer Product Incident Report - Form for Consumer</h1> 
+  <h1 property="name" id="wb-cont">Cosmetic or Consumer Product Incident Report - Form for Consumer</h1>
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm(hcform)">
@@ -299,8 +299,7 @@
                 <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-                                				<strong class="required">(required)</strong></span></label>
+                                <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span> <strong class="required">(required)</strong></label>
                                      <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" 
                                                ng-model="affectedPerson.incidentExperiencedDate" hcform-datepicker 
                                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" required />                                   
@@ -326,15 +325,18 @@
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Age (months):</span></label>                                    
-                                     <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
-                                            ng-model="affectedPerson.ageMths" placeholder="Age (months)" min="1" max="24"/>
+                                <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months):</span></label>
+                                     <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                            ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
+                                            placeholder="Age (months)" min="1" max="24"/>
                                 </div>
-                                <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label>                                    
+                                <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label>
                                      <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
-                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Age (years)" min="3" max="150"/>                                    
+                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
+                                            placeholder="Age (years)" min="3" max="150"/>
                                 </div>
                              </div>
+                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
@@ -741,7 +743,8 @@
                          </div>
                     </div>
                     <div><h3>How to submit your incident report </h3></div>
-                    <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Submit Options: <strong class="required">(required)</strong></span></label>
+                    <div class="form-group">
+                        <label for="admin_submitOption" class="required"><span class="field-name">Submit Options:</span> <strong class="required">(required)</strong></label>
                           <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
                                   <option value="">Select Submit Option</option>
                                   <option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option>

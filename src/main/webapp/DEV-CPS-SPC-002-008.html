@@ -142,7 +142,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
    	 	 <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
    	  	 <div class="row">
    			 <div class="col-md-6 pull-left">
-    			  <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport : <strong class="required">(obligatoire)</strong></span></label>
+    			  <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport : </span><strong class="required">(obligatoire)</strong></label>
     					<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
 		                        ng-model="report.lkpReportTypeId" 
 		                        ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
@@ -150,14 +150,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                       <option value="">Sélectionnez un type de rapport</option>
 		                 </select>
 					</div>
-					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas : <strong class="required">(obligatoire)</strong></span></label>
+					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas : </span><strong class="required">(obligatoire)</strong></label>
             			 <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
             				placeholder="ex.2014-000001" maxlength="11"/>
         			</div>
 			  </div>
 			  <div class="col-md-6 pull-right">
 				   <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Type de produit :</span></label>
-    					 <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId"/>
+    					 <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
     						 <option value="">Sélectionnez un type de produit</option>
   							 <option ng-repeat="obj in lstProductTypesF" value="{{obj.id}}">{{obj.name}}</option>
   						 </select>
@@ -170,7 +170,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       	  <div class="row">
            	  <div class="col-md-6 pull-left">
            		  <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Lien avec la personne blessée ou impliquée:</span></label>
-    				   <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId"/>
+    				   <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId">
     						<option value="">Sélectionnez un lien avec personne impliquée</option>
     						<option ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
@@ -180,24 +180,24 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       	  </div>
       	  <div class="row">
 	   	      <div class="col-md-6 pull-left">
-	      		  <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom : (prénom et nom) <strong class="required">(obligatoire)</strong></span></label>					
+	      		  <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom : (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
 	    			   <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" maxlength="50"></textarea>
 	    		  </div>
 	    	  </div> 
 	    	  <div class="col-md-6 pull-right">
-		    	  <div class="form-group"><label for="submitter_address"><span class="field-name">Adresse : (numéro et rue) </span></label>					
+		    	  <div class="form-group"><label for="submitter_address"><span class="field-name">Adresse : (numéro et rue)</span></label>
 		    		   <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
 		    	  </div>
 	    	  </div>
           </div>
           <div class="row">
 	   	      <div class="col-md-6 pull-left">
-	    		  <div class="form-group"><label for="submitter_city"><span class="field-name">Ville :</span></label>					
+	    		  <div class="form-group"><label for="submitter_city"><span class="field-name">Ville :</span></label>
 	      			   <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" placeholder="Ville" rows="1" cols="60" maxlength="50"></textarea>
 	    		  </div>
 		      </div>
 		      <div class="col-md-6 pull-right">
-		    	   <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal :</span></label>					
+		    	   <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal :</span></label>
 		    		    <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10"/>
 		    		</div>		 
 		      </div>
@@ -215,7 +215,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		      </div>
 		      <div class="col-md-6 pull-right">    
 		           <div class="form-group">			
-		  				<div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays :</span></label>  					 						
+		  				<div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays :</span></label>
 		    				<textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
 	                                  ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
 	                                  placeholder="Autre pays" rows="1" cols="30" maxlength="50">
@@ -246,7 +246,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                       <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
 	                                      ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
 	                                      placeholder="Région" rows="1" cols="30" maxlength="50">
-	                       </textarea>               
+	                       </textarea>
                       </div>
 	              </div>
 	              <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
@@ -254,19 +254,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	      </div>
 	   	  <div class="row">
 		   	   <div class="col-md-6 pull-left">
-		    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
+		    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
 		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
 		    		</div>
 		    	</div> 
 		    	<div class="col-md-6 pull-right"> 
 					 <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone : (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>					
-		    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>	    						
+		    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
 		    		 </div>
 		    	</div>
 	    	</div>
 		    <div class="row"> 
 		   		 <div class="col-md-6 pull-left">  
-					 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur : (inclure l'indicatif régional)</span> </label>					
+					 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur : (inclure l'indicatif régional)</span> </label>
 			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
 			    	 </div>
 		    	 </div>
@@ -330,29 +330,32 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Âge (mois) :</span></label>
-                                    <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
-                                            ng-model="affectedPerson.ageMths" placeholder="Âge (mois)" min="1" max="24"/>                                   
+                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois) :</span></label>
+                                    <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                           ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
+                                           placeholder="Âge (mois)" min="1" max="24"/>
                                  </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années) :</span></label>
                                      <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
-                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Âge (années)" min="3" max="150"/>                                  
+                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
+                                            placeholder="Âge (années)" min="3" max="150"/>
                                 </div>
                              </div>
+                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident : <strong class="required">(obligatoire)</strong></span></label>
+                                <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident : </span><strong class="required">(obligatoire)</strong></label>
                                    <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
                                                  ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId')" required>
                                                 <option value="">Sélectionnez un type d'incident</option>
                                                 <option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>
                                    </select>
-                                   <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value="">                                   
+                                   <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value="">
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure : <strong class="required">(obligatoire)</strong></span></label>
+                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure : </span><strong class="required">(obligatoire)</strong></label>
                                       <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
                                                 <option value="">Sélectionnez le type de blessure</option>
                                                 <option ng-repeat="obj in lstInjuryF" value="{{obj.id}}">{{obj.name}}</option>
@@ -362,7 +365,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       </div>
                       <div class="row">
                            <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement : <strong class="required">(obligatoire)</strong></span></label>
+                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement : </span><strong class="required">(obligatoire)</strong></label>
                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
                                                 <option value="">Sélectionnez un traitement</option>
                                                 <option ng-repeat="obj in lstTreatmentF" value="{{obj.id}}">{{obj.name}}</option>
@@ -587,12 +590,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		 <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="whereGotPrdct_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations :</span></label>
-                        <textarea class="form-control" id="whereGotPrdct_organizationName" name="whereGotPrdct_organizationName" ng-model="whereGotPrdct.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>                            
+                        <textarea class="form-control" id="whereGotPrdct_organizationName" name="whereGotPrdct_organizationName" ng-model="whereGotPrdct.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                    </div>
                </div>
                <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_address"><span class="field-name">Adresse : (numéro et rue )</span></label>
-                         <textarea class="form-control" id="whereGotPrdct_address" name="whereGotPrdct_address" ng-model="whereGotPrdct.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>                    
+                         <textarea class="form-control" id="whereGotPrdct_address" name="whereGotPrdct_address" ng-model="whereGotPrdct.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
                     </div>
                </div>
          </div>
@@ -658,7 +661,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	             </div>
 	             <div class="col-md-6 pull-right">
 	                  <div class="form-group"><label for="whereGotPrdct_website"><span class="field-name">Site Web :</span></label>
-	                       <textarea class="form-control" id="whereGotPrdct_website" name="whereGotPrdct_website" ng-model="whereGotPrdct.website" placeholder="Site Web" rows="1" cols="60" maxlength="50"></textarea>	                      
+	                       <textarea class="form-control" id="whereGotPrdct_website" name="whereGotPrdct_website" ng-model="whereGotPrdct.website" placeholder="Site Web" rows="1" cols="60" maxlength="50"></textarea>
 	                  </div>
 	             </div>
         	 </div>
@@ -747,10 +750,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				     </div>
 				 </div>		  		    	  		   
 		  		 <div><h3>Comment soumettre le rapport d'incident </h3></div> 
-		  		     <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre : <strong class="required">(obligatoire)</strong></span></label>  
-		    					<select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required/>
+		  		     <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre :</span> <strong class="required">(obligatoire)</strong></label>
+		    					<select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
 		    						<option value="">Sélectionnez une option pour soumettre</option>
-		  							<option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option> 													
+		  							<option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
 		  						</select>		  						
 		  		     </div>		  		      
 		  		     <div ng-show="admin.submitOption==1">
@@ -814,7 +817,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                              <div class="col-md-3 pull-left">
                             	<div class="form-group">                              
                                   	 <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
-                                     <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>                                
+                                     <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>     
                         	</div>
                         	<div class="col-md-9 pull-right">

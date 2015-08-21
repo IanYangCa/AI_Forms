@@ -481,10 +481,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.resetAgeInMonthsAndYears = function (index) {
     	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = '';
     }
     
-    $scope.populateAgeInMonths = function (ageYrsValue, index) {
-		$scope.incident.affectedPersons.affectedPerson[index].ageMths = ageYrsValue * 12;
+    $scope.populateAgeInMonths = function (type, value, index) {
+		if (type == 'year') {
+    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
+    	} else if (type == 'month') {
+    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
+    	}
 	};
     
     $scope.$on('ngRepeatFinishedAffectedPersons', function() {
@@ -533,7 +538,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         ];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}]}, 
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
