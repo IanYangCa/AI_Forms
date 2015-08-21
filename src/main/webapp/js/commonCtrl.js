@@ -847,30 +847,30 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}
 				formData += '\r\n';
 				
-				console.log(formData);
-//				alert(formData);
-//
-//				http({
-//					method: 'POST',
-//					url: serviceEndPoint,
-//					headers: {
-//						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
-//						'Content-Length': formData.length
-//
-//					},
-//					data: formData,
-//					transformRequest: function (data) {
-//						return data;
-//					}
-//				}).success(function (data, status, headers, config) {
-//					var caseNo = data.caseNumber;
-//					var submissionNo = data.submissionNumber;
-//					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
-//					scope.form = form;
-//					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
-//				}).error(function (data, status, headers, config, scope) {
-//					alert("Form submission failed! " + status);
-//				});
+				//console.log(formData);
+				//alert(formData);
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+					var caseNo = data.caseNumber;
+					var submissionNo = data.submissionNumber;
+					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					scope.form = form;
+					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+				}).error(function (data, status, headers, config, scope) {
+					alert("Form submission failed! " + status);
+				});
 			},
 			
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -1243,14 +1243,12 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 }
 
-
-
-
 //Format window.alert pop up box
 window.alert= function (msg) {
 	createCustomAlert(msg);		
     return msg;
 };
+
 //Format window.confirm pop up box
 window.confirm= function (msg) {
 	createCustomConfirm(msg);	 
