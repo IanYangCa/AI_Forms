@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -480,7 +480,7 @@
 		                                     <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 		                                </select>
 		                      </div>	                    	 
-                    		  <div ng-show="incident.lstCountry=='Other'"><label for="incident_otherCountry"><span class="field-name">Other Country:</span></label>
+                    		  <div ng-show="incident.lstCountry=='Other'"><label for="incident_otherCountry"><span class="field-name">Other Country:</span><strong class="required">(required)</strong></label>
 	                            		<textarea class="form-control" id="incident_otherCountry" name="incident_otherCountry" ng-model="incident.otherCountry" 
 	                                     		  ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country')" 
 	                                      		  placeholder="Other Country" rows="1" cols="30" maxlength="50" required >
@@ -743,19 +743,19 @@
                                 			<option value="">Select Was the device reprocessed</option>
                             			</select>
                           			</div>
-                          			<div ng-show="device.singleUse==545556">
+                          			<div ng-show="device.singleUse==1501">
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Select Was the device reprocessed</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseYes" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
-                          			<div ng-show="device.singleUse==545569">
+                          			<div ng-show="device.singleUse==1502">
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Select Was the device reprocessed</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseNo" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
-                          			<div ng-show="device.singleUse==545570">
+                          			<div ng-show="device.singleUse==1503">
                             			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
                                 			<option value="">Select Was the device reprocessed</option>
                                 			<option ng-repeat="obj in lstReprocessedSingleUseUnknown" value="{{obj.id}}">{{obj.name}}</option>
@@ -780,12 +780,12 @@
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lkpContactContextId" ng-init="device.manufacturer.lkpContactContextId='51751'" value="51751" set-required-status required>
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="manufacturer_organizationName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label>
+									 <div class="form-group"><label for="manufacturer_organizationName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Business Name (Full legal name - no abbreviations):</span><strong class="required">(required)</strong></label>
 					                          <textarea class="form-control" id="manufacturer_organizationName_{{$parent.$index}}{{$index}}" name="manufacturer_organizationName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" set-required-status required></textarea>
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
-									 <div class="form-group"><label for="manufacturer_organizationIdentifier_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Company ID (assigned by Health Canada):</span></label>
+									 <div class="form-group"><label for="manufacturer_organizationIdentifier_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Company ID (assigned by Health Canada):</span><strong class="required">(required)</strong></label>
 				                               <input class="form-control" id="manufacturer_organizationIdentifier_{{$parent.$index}}{{$index}}" name="manufacturer_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" set-required-status required/>
 		               				 </div>
 							    </div>
@@ -859,7 +859,7 @@
 				        	</div>				        	
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
-						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Name: (first name and last name)</span></label>
+						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Name: (first name and last name)</span><strong class="required>(required)</strong></label>
 						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$parent.$index}}{{$index}}" name="manufacturer_personName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.personName" placeholder="Name" maxlength="50" set-required-status required></textarea>
 						             </div>				            
 								</div>
@@ -876,7 +876,7 @@
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Telephone: (area code and telephone number)</span><br></label>
+									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Telephone: (area code and telephone number)</span><strong class="required">(required)</strong></label>
 				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" set-required-status required/>
 				                	</div>	    		    		
 						    	</div>
@@ -1058,8 +1058,8 @@
     	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline" class="required"><span class="field-name">Investigative actions and timeline:</span> <strong class="required">(required)</strong></label>
+                <div class="col-md-6 pull-left">                
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline:</span><strong class="required">(required)</strong></label>
                                	<p><small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small></p>
                                 <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Investigative actions and timeline" rows="5" cols="40" maxlength="1500" set-required-status required></textarea>
                     </div>
@@ -1079,7 +1079,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right" ng-show="showHideSection.showSection==1">
-                    <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span><strong class="required">(required)</strong></label>
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" set-required-status required/>
                     </div>

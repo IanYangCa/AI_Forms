@@ -44,15 +44,6 @@ formApp.directive('setRequiredStatus', [
              link: function(scope, element, attr) {
             	 //field defaults to mandatory
             	 angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
-            	 //fields default to not mandatory for manufacturer
-             	 angular.element("input[name^='manufacturer_organizationName']").prop("required", false);         	
-            	 angular.element("input[name^='manufacturer_personName']").prop("required", false);
-            	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", false);
-            	 angular.element("input[name^='manufacturer_address']").prop("required", false); 
-            	 angular.element("input[name^='manufacturer_city']").prop("required", false); 
-            	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", false);  
-            	 angular.element("input[name^='manufacturer_lstState']").prop("required", false);  
-            	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", false);   
             	}
            };
         }
@@ -121,43 +112,6 @@ formApp.directive('checkDocumentType', function() {
 				  angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
 	    		 angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
 	    	  }
-	      });
-	    }
-	  }
-	});
-
-//Watch for changes in the drop down menu for who is reporting on medical form
-formApp.directive('checkReporterType', function() {
-	  return {
-	    require: 'ngModel',
-	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();		      
-	      			//importer
-	         if(thisElementVal=='51749' || thisElementVal=='545597')
-	    	 { 
-			  angular.element("input[name^='manufacturer_organizationName']").prop("required", true);        	
-        	 angular.element("input[name^='manufacturer_personName']").prop("required", true);        	
-        	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", true);        	
-        	 angular.element("input[name^='manufacturer_address']").prop("required", true);         	
-        	 angular.element("input[name^='manufacturer_city']").prop("required", true);         	
-        	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", true);         	
-        	 angular.element("input[name^='manufacturer_lstState']").prop("required", true);         
-        	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", true);        
-	    	 }
-	         //manufacturer
-	         else if(thisElementVal=='51751')
-	         {
-	        		this.manufacturer={};
-			 angular.element("input[name^='manufacturer_organizationName']").prop("required", false);        
-        	 angular.element("input[name^='manufacturer_personName']").prop("required", false);    
-        	 angular.element("input[name^='manufacturer_telephoneNumber']").prop("required", false);       
-        	 angular.element("input[name^='manufacturer_address']").prop("required", false);         	
-        	 angular.element("input[name^='manufacturer_city']").prop("required", false);         	
-        	 angular.element("input[name^='manufacturer_lstProvince']").prop("required", false);         	
-        	 angular.element("input[name^='manufacturer_lstState']").prop("required", false);         	
-        	 angular.element("input[name^='manufacturer_lstCountry']").prop("required", false); 
-	         }
 	      });
 	    }
 	  }
@@ -581,7 +535,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1502", "name": "No"}
     ]; 
                                       
-    $scope.lstIncidentReportedImporter= [
+    $scope.lstIncidentReportedImporterF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
     ]; 
@@ -591,7 +545,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       {"id": "1502", "name": "No"}
     ]; 
                                                                         
-    $scope.lstIncidentReportedManufacturer= [
+    $scope.lstIncidentReportedManufacturerF= [
        {"id": "1501", "name": "Oui"},
        {"id": "1502", "name": "Non"}
     ]; 

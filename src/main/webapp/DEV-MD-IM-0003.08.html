@@ -325,7 +325,7 @@
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='4'" value="4">
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName"  class="required"><span class="field-name required">Business Name (Full legal name - no abbreviations):</span> <strong class="required">(required)</strong></label>
-					                          <textarea class="form-control" id="manufacturer_organizationName" name="manufacturer_organizationName" ng-model="manufacturer.organizationName"  set-required-status required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
+					                          <textarea class="form-control" id="manufacturer_organizationName" name="manufacturer_organizationName" ng-model="manufacturer.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
@@ -337,12 +337,12 @@
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_address"class="required" ><span class="field-name">Address: (number and street)</span> <strong class="required">(required)</strong></label>
-					                           <textarea class="form-control" id="manufacturer_address" name="manufacturer_address" ng-model="manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100" set-required-status required></textarea>
+					                           <textarea class="form-control" id="manufacturer_address" name="manufacturer_address" ng-model="manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100" required></textarea>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_city" class="required"><span class="field-name">City:</span> <strong class="required">(required)</strong></label>
-					                           <textarea class="form-control" id="manufacturer_city" name="manufacturer_city" ng-model="manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50" set-required-status required></textarea>
+					                           <textarea class="form-control" id="manufacturer_city" name="manufacturer_city" ng-model="manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50" required></textarea>
 					                 </div>
 					            </div>
 		          		   </div>
@@ -356,7 +356,7 @@
 					                 <div class="form-group"><label for="manufacturer_lstCountry" class="required"><span class="field-name">Country:</span> <strong class="required">(required)</strong></label>
 					                          <select class="form-control" id="manufacturer_lstCountry_" name="manufacturer_lstCountry" ng-model="manufacturer.lstCountry" 
 					                           ng-change="populateObjectProperty('manufacturer.lstCountry', 'manufacturer.country');
-                                                   resetCountryRelatedFields('manufacturer.otherCountry', 'manufacturer.lstProvince', 'manufacturer.lstState', 'manufacturer.region', 'manufacturer.provinceRegion')" set-required-status required>
+                                                   resetCountryRelatedFields('manufacturer.otherCountry', 'manufacturer.lstProvince', 'manufacturer.lstState', 'manufacturer.region', 'manufacturer.provinceRegion')" required>
                                     				  <option value="">Select Country</option>
 	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
@@ -374,14 +374,14 @@
 					                       </div>
 					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province:</span> <strong class="required">(required)</strong></label>
 					                                 <select class="form-control" id="manufacturer_lstProvince" name="manufacturer_lstProvince" ng-model="manufacturer.lstProvince"
-	                                						 ng-change="populateObjectProperty('manufacturer.lstProvince', 'manufacturer.provinceRegion')" set-required-status required>
+	                                						 ng-change="populateObjectProperty('manufacturer.lstProvince', 'manufacturer.provinceRegion')" required>
 	                                						<option value="">Select Province</option>
 	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                      </div>
 					                      <div ng-show="manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState" class="required"><span class="field-name">State:</span> <strong class="required">(required)</strong></label>
 					                                <select class="form-control" id="manufacturer_lstState" name="manufacturer_lstState" ng-model="manufacturer.lstState" 
-	                                					   ng-change="populateObjectProperty('manufacturer.lstState', 'manufacturer.provinceRegion')" set-required-status required>
+	                                					   ng-change="populateObjectProperty('manufacturer.lstState', 'manufacturer.provinceRegion')" required>
 	                                					  <option value="">Select State</option>
 	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				    </select>
@@ -404,7 +404,7 @@
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="manufacturer_personName" class="required"><span class="field-name">Name: (first name and last name)</span> <strong class="required">(required)</strong></label>
-						                       <textarea class="form-control" type="text" id="manufacturer_personName" name="manufacturer_personName" ng-model="manufacturer.personName"  set-required-status required placeholder="Name" maxlength="50"></textarea>
+						                       <textarea class="form-control" type="text" id="manufacturer_personName" name="manufacturer_personName" ng-model="manufacturer.personName"  required placeholder="Name" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
@@ -421,7 +421,7 @@
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber" class="required"><span class="field-name">Telephone: (area code and telephone number)</span> <strong class="required">(required)</strong></label>
-				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" set-required-status required/>
+				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" required/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>						   
@@ -432,7 +432,7 @@
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer?:</span></label>
+                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer?</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturer" value="{{obj.id}}">{{obj.name}}</option>
@@ -683,7 +683,7 @@
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?:</span></label>
+                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization?</span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedImporter" value="{{obj.id}}">{{obj.name}}</option>
