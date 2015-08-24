@@ -850,7 +850,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				formData += '\r\n';
 				
 				//console.log(formData);
-//				alert(formData);
+				//alert(formData);
 
 				http({
 					method: 'POST',
@@ -1245,14 +1245,12 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 }
 
-
-
-
 //Format window.alert pop up box
 window.alert= function (msg) {
 	createCustomAlert(msg);		
     return msg;
 };
+
 //Format window.confirm pop up box
 window.confirm= function (msg) {
 	createCustomConfirm(msg);	 

@@ -359,7 +359,7 @@
                              <div class="col-md-6 pull-left">
                                  <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label>
                                      <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
-                                                ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
+                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
                                                 <option value="">Select Age Range</option>
                                                 <option ng-repeat="obj in lstAgeRange" value="{{obj.id}}">{{obj.name}}</option>
                                       </select>

@@ -596,7 +596,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.populateAgeInMonths = function (type, value, index) {
     	if (type == 'year') {
-		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
+    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
     	} else if (type == 'month') {
     		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
     	}

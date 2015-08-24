@@ -130,7 +130,7 @@
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Cosmetic or Consumer Product Incident Report - Form for Consumer</h1> 
+  <h1 property="name" id="wb-cont">Cosmetic or Consumer Product Incident Report - Form for Consumer</h1>
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm(hcform)">
@@ -330,7 +330,7 @@
                                             ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
                                             placeholder="Age (months)" min="1" max="24"/>
                                 </div>
-                                <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label>                                    
+                                <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years):</span></label>
                                      <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                             placeholder="Age (years)" min="3" max="150"/>
