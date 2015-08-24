@@ -90,8 +90,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 					
 					// CONFIRM BOX MESSAGES
-					$scope.deleteDocumentMsg = "document (fr)";
-					$scope.deleteAllDocumentsMsg ="documents (fr)";
+					$scope.deleteDocumentMsg = "document";
+					$scope.deleteAllDocumentsMsg ="documents";
 				}
 	   		}
 		};
