@@ -149,6 +149,7 @@ function() {
 				var textForUnder = "";
 				var textForAnd = "";
 				var messageTextNote;
+				var numberText;
 				//This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
 				//(e.g. document,{{$index+1}}
 				var confirmClicktxt = attr.ngConfirmBox;													
@@ -165,20 +166,21 @@ function() {
 					messageTextRemoveAll="ALL the";
 					textForUnder="under";
 					messageTextNotePart1="Note that";
-					messageTextNotePart2="information associated to";
-					messageTextNotePart3="selected will also be removed.";
+					messageTextNotePart2="information associated to the";
+					messageTextNotePart3=" selected will also be removed.";
 					textForAnd="and";
+					numberText="#";
 				}
 				else if(language=='fr')
 				{
-					messageTextBeginning="Êtes-vous certain de vouloir enlever  ";
+					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
 					messageTextRemoveAll="TOUS les";
 					textForUnder="apparaissant sous";
-					messageTextNotePart1=" Lorsque les données pour ";
-					messageTextNotePart2="les données pour toutes";
-					messageTextNotePart4="associées sont aussi supprimées.";
-					messageTextNotePart3="sont supprimées";
+					messageTextNotePart1=" Lorsque les données pour un ";
+					messageTextNotePart2="sont enlevées, les données pour toutes ";
+					messageTextNotePart3="s" + " associées sont aussi enlevées.";
 					textForAnd="et";
+					numberText=" numéro ";
 				}	
 				
 				//Section has a sub section and that sub section has a sub section
@@ -197,7 +199,7 @@ function() {
 						{
 							textForUnder="";
 						}
-						msg=msg + " " + childArray[0] + "#" + scope.$eval(childArray[1]) + " " + textForUnder + " ";
+						msg=msg + " " + childArray[0] + numberText + scope.$eval(childArray[1]) + " " + textForUnder + " ";
 					}
 					msg = msg + "?";
 				}
@@ -214,7 +216,7 @@ function() {
 						if(grandchildrenArray.length>1)
 						{
 							var textForAndTemp = textForAnd;
-							msg = messageTextBeginning+ " " + grandchildrenArray[0] +"#"+ childArray[1]+ "?";
+							msg = messageTextBeginning+ " " + grandchildrenArray[0] +numberText+ childArray[1]+ "?";
 							//This for loop will accomodate a message structure like device;organization:index+1
 							//where device is the parent section, organization is a subsection and index is the parent index
 							msg = msg + "<br>"+messageTextNotePart1; 
@@ -232,13 +234,13 @@ function() {
 								{
 									textForAndTemp=textForAnd;
 								}
-								msg = msg + " " + grandchildrenArray[k] + " " + textForAndTemp;
+								msg = msg + " " + grandchildrenArray[k].replace("l'", "") + " " + textForAndTemp;
 							}
-							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0]  + " " +messageTextNotePart3 ;
+							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0].replace("l'", "")  + messageTextNotePart3 ;
 						}
 						else
 						{
-							msg = messageTextBeginning+ " " + childArray[0]+"#"+ scope.$eval(childArray[1])+ "?";
+							msg = messageTextBeginning+ " " + childArray[0]+numberText+ scope.$eval(childArray[1])+ "?";
 						}
 					}
 					//If the input has the structure documents
