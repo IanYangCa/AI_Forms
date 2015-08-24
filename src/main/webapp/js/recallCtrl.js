@@ -274,15 +274,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'form_formIdentifierDisplay');}
 	$scope.documentTypeMessagesArray = [                           
-	                           {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
-	                           {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
-	                           {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
+	                           {"id": "1", "name": "Please add a document with document type 'risk evaluation report'.", "title":"WARNING"},
+	                           {"id": "2", "name": "Please add a document with document type 'communication report'.", "title":"WARNING"},
+	                           {"id": "3", "name": "Please add a document with document type 'communication report' AND a document with document type 'risk evaluation report'.", "title":"WARNING"}
 	                           
 	]; 
 	$scope.documentTypeMessagesArrayF = [                           
-	       	                   {"id": "1", "name": "Select a document with document type risk evaluation report", "title":"Reminder"},
-	       	                   {"id": "2", "name": "Select a document with document type communication report", "title":"Reminder"},
-	       	                   {"id": "3", "name": "Select a document with doucment type communication report and a document with document type risk evaluation report", "title":"Reminder"}
+	       	                   {"id": "1", "name": "Veuillez ajouter un fichier de type '??'", "title":"AVERTISSEMENT"},
+	       	                   {"id": "2", "name": "Veuillez ajouter un fichier de type '??'", "title":"AVERTISSEMENT"},
+	       	                   {"id": "3", "name": "Veuillez ajouter un fichier de type '??' ET de type '??'", "title":"AVERTISSEMENT"}
 	       	                           
 	];
 	$scope.documentTypMessage="";

@@ -142,7 +142,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
    	 	 <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
    	  	 <div class="row">
    			 <div class="col-md-6 pull-left">
-    			  <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport : <strong class="required">(obligatoire)</strong></span></label>
+    			  <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport : </span><strong class="required">(obligatoire)</strong></label>
     					<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
 		                        ng-model="report.lkpReportTypeId" 
 		                        ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
@@ -150,14 +150,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                       <option value="">Sélectionnez un type de rapport</option>
 		                 </select>
 					</div>
-					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas : <strong class="required">(obligatoire)</strong></span></label>
+					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas : </span><strong class="required">(obligatoire)</strong></label>
             			 <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
             				placeholder="ex.2014-000001" maxlength="11"/>
         			</div>
 			  </div>
 			  <div class="col-md-6 pull-right">
 				   <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Type de produit :</span></label>
-    					 <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId"/>
+    					 <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
     						 <option value="">Sélectionnez un type de produit</option>
   							 <option ng-repeat="obj in lstProductTypesF" value="{{obj.id}}">{{obj.name}}</option>
   						 </select>
@@ -170,7 +170,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       	  <div class="row">
            	  <div class="col-md-6 pull-left">
            		  <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Lien avec la personne blessée ou impliquée:</span></label>
-    				   <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId"/>
+    				   <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId">
     						<option value="">Sélectionnez un lien avec personne impliquée</option>
     						<option ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
@@ -180,7 +180,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       	  </div>
       	  <div class="row">
 	   	      <div class="col-md-6 pull-left">
-	      		  <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom : (prénom et nom) <strong class="required">(obligatoire)</strong></span></label>					
+	      		  <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom : (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
 	    			   <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" maxlength="50"></textarea>
 	    		  </div>
 	    	  </div> 
@@ -330,19 +330,22 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_{{$index}}"><span class="field-name">Âge (mois) :</span></label>
-                                    <input class="form-control" type="number" id="affectedPerson_ageMths_{{$index}}" name="affectedPerson_ageMths_{{$index}}" 
-                                            ng-model="affectedPerson.ageMths" placeholder="Âge (mois)" min="1" max="24"/>                                   
+                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois) :</span></label>
+                                    <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                           ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
+                                           placeholder="Âge (mois)" min="1" max="24"/>
                                  </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années) :</span></label>
                                      <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
-                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths(affectedPerson.ageYrs, $index)" placeholder="Âge (années)" min="3" max="150"/>                                  
+                                            ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
+                                            placeholder="Âge (années)" min="3" max="150"/>
                                 </div>
                              </div>
+                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident : <strong class="required">(obligatoire)</strong></span></label>
+                                <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident : </span><strong class="required">(obligatoire)</strong></label>
                                    <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
                                                  ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId')" required>
                                                 <option value="">Sélectionnez un type d'incident</option>
@@ -352,7 +355,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure : <strong class="required">(obligatoire)</strong></span></label>
+                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure : </span><strong class="required">(obligatoire)</strong></label>
                                       <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
                                                 <option value="">Sélectionnez le type de blessure</option>
                                                 <option ng-repeat="obj in lstInjuryF" value="{{obj.id}}">{{obj.name}}</option>
@@ -362,7 +365,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       </div>
                       <div class="row">
                            <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement : <strong class="required">(obligatoire)</strong></span></label>
+                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement : </span><strong class="required">(obligatoire)</strong></label>
                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
                                                 <option value="">Sélectionnez un traitement</option>
                                                 <option ng-repeat="obj in lstTreatmentF" value="{{obj.id}}">{{obj.name}}</option>
@@ -747,8 +750,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				     </div>
 				 </div>		  		    	  		   
 		  		 <div><h3>Comment soumettre le rapport d'incident </h3></div> 
-		  		     <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre : <strong class="required">(obligatoire)</strong></span></label>  
-		    					<select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required/>
+		  		     <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre :</span> <strong class="required">(obligatoire)</strong></label>
+		    					<select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
 		    						<option value="">Sélectionnez une option pour soumettre</option>
 		  							<option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option> 													
 		  						</select>		  						
