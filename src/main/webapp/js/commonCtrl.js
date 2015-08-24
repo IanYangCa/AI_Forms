@@ -166,8 +166,8 @@ function() {
 					messageTextRemoveAll="ALL the";
 					textForUnder="under";
 					messageTextNotePart1="Note that";
-					messageTextNotePart2="information associated to";
-					messageTextNotePart3="selected will also be removed.";
+					messageTextNotePart2="information associated to the";
+					messageTextNotePart3=" selected will also be removed.";
 					textForAnd="and";
 					numberText="#";
 				}
