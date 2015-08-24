@@ -634,8 +634,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     };
     
     $scope.submitForm = function(form) {
-    	console.log("form validated: " + form.$valid);
-    	//console.log("form errors: " + form.$error);
     	if (form.$valid) {
         	$scope.exportModel();
         }
