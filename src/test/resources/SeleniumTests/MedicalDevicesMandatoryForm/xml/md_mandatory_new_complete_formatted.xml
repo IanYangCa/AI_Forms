@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08">
+    <form>
+        <formIdentifier>MD-IM-0001.08</formIdentifier>
+        <formLang>en</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>545600</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545651</lkpPurposeId>
+        </reportPurposes>
+        <submitterFileNumber>001</submitterFileNumber>
+    </report>
+    <submission>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>545590</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
+        <lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <organizationName>Noname Importer Company</organizationName>
+        <organizationIdentifier>123</organizationIdentifier>
+        <address>100 Main St.</address>
+        <city>Ottawa</city>
+        <postalCode>K1K 0A0</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <personName>Jane Doe</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <telephoneNumber>222-222-5555</telephoneNumber>
+        <faxNumber>222-222-6666</faxNumber>
+        <email>jane.doe@hotmail.com</email>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <complainant>
+        <lkpContactContextId>51746</lkpContactContextId>
+        <personName>John Smith</personName>
+        <telephoneNumber>333-333-4444</telephoneNumber>
+        <email>john.smith@email.com</email>
+        <address>200 Bay Dr.</address>
+        <country>United States</country>
+        <provinceRegion>Alaska</provinceRegion>
+        <city>Juneau</city>
+    </complainant>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546608</lkpIncidentTypeId>
+                <ageMths>15</ageMths>
+                <weightKgs>20</weightKgs>
+                <lkpGenderId>52393</lkpGenderId>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546609</lkpIncidentTypeId>
+                <ageMths>60</ageMths>
+                <weightKgs>45.36</weightKgs>
+                <lkpGenderId>52392</lkpGenderId>
+            </affectedPerson>
+        </affectedPersons>
+        <incidentOccuredDate>2015-03-05T05:00:00.000Z</incidentOccuredDate>
+        <incidentDescription>This is an incident that just happened over the weekend.</incidentDescription>
+        <lkpEnvironmentId>545502</lkpEnvironmentId>
+        <awareOfIncidentDate>2015-01-05T05:00:00.000Z</awareOfIncidentDate>
+        <country>China</country>
+        <provinceRegion>Beijing</provinceRegion>
+        <incidentContributingFactors>No contributing factors.</incidentContributingFactors>
+        <deviceContributingFactors>Device 1 has been used.</deviceContributingFactors>
+    </incident>
+    <devices>
+        <device>
+            <organizations>
+                <organization>
+                    <lkpContactContextId>51749</lkpContactContextId>
+                    <organizationName>Importer ABC</organizationName>
+                    <organizationIdentifier>360</organizationIdentifier>
+                    <address>500 March Rd.</address>
+                    <city>Montreal</city>
+                    <postalCode>L3L 3L3</postalCode>
+                    <country>Canada</country>
+                    <provinceRegion>Quebec</provinceRegion>
+                    <personName>Wilson Church</personName>
+                    <titleWithinOrganization>Mr.</titleWithinOrganization>
+                    <email>wilson.church@outlook.com</email>
+                    <telephoneNumber>888-777-9999</telephoneNumber>
+                    <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                    <reportedDate>2015-03-05T05:00:00.000Z</reportedDate>
+                </organization>
+                <organization>
+                    <lkpContactContextId>51751</lkpContactContextId>
+                    <organizationName>Manufacturer 2</organizationName>
+                    <organizationIdentifier>294</organizationIdentifier>
+                    <address>420 Eagleson St.</address>
+                    <city>Calgary</city>
+                    <country>Canada</country>
+                    <provinceRegion>Alberta</provinceRegion>
+                    <personName>Emily Clay</personName>
+                    <titleWithinOrganization>Ms.</titleWithinOrganization>
+                    <email>emily.clay@outlook.com</email>
+                    <telephoneNumber>333-444-6666</telephoneNumber>
+                    <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                    <reportedDate>2015-04-05T04:00:00.000Z</reportedDate>
+                </organization>
+            </organizations>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Manufacturer 1</organizationName>
+                <organizationIdentifier>250</organizationIdentifier>
+                <address>400 Carling Ave.</address>
+                <city>Ottawa</city>
+                <postalCode>K1K 0A0</postalCode>
+                <country>Canada</country>
+                <provinceRegion>British Columbia</provinceRegion>
+                <personName>Bill Owen</personName>
+                <titleWithinOrganization>Mr.</titleWithinOrganization>
+                <email>bill.owen@webemail.com</email>
+                <telephoneNumber>444-888-9999</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-03-01T05:00:00.000Z</reportedDate>
+            </manufacturer>
+            <productBrandName>Device 1</productBrandName>
+            <regulatoryIdentifier>101</regulatoryIdentifier>
+            <modelNumber>201</modelNumber>
+            <lkpProductRegulatoryId>545609</lkpProductRegulatoryId>
+            <softwareNameAndVersion>3</softwareNameAndVersion>
+            <serialNumber>000100</serialNumber>
+            <gmdnIdentifier>500</gmdnIdentifier>
+            <uniqueProductIdentifier>ABC001</uniqueProductIdentifier>
+            <batchNumber>Lot 1</batchNumber>
+            <lkpProductStatusId>543877</lkpProductStatusId>
+            <productLicenseNumber>900</productLicenseNumber>
+            <emittingRadiation>1501</emittingRadiation>
+            <singleUse>1501</singleUse>
+            <reprocessedFlg>1501</reprocessedFlg>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </device>
+    </devices>
+    <investigation>
+        <investigativeActionsTimeline>Investigation actions are to be entered soon.</investigativeActionsTimeline>
+        <rootCause>No root cause.</rootCause>
+        <correctiveMeasureExplanation>No corrective actions.</correctiveMeasureExplanation>
+        <predictedFinalDate>2015-06-30T04:00:00.000Z</predictedFinalDate>
+    </investigation>
+    <documents>
+        <document />
+    </documents>
+    <admin />
+</package>
