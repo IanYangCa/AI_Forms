@@ -135,7 +135,7 @@
 
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-          novalidate ng-submit="submitForm(hcform)">
+          novalidate ng-submit="submitForm()">
 
     <div class="report">        
             <h2>Report</h2>
@@ -387,13 +387,11 @@
 	                            </select>
 	                    </div>
 	                    <div ng-show="complainant.lstCountry=='United States'"><label for="complainant_lstState"><span class="field-name">State:</span></label>
-	                        <div class="col-sm-10">
 	                            <select class="form-control" id="complainant_lstState" name="complainant_lstState" ng-model="complainant.lstState" 
 	                                    ng-change="populateObjectProperty('complainant.lstState', 'complainant.provinceRegion')">
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
-	                        </div>
 	                    </div>
                         <div ng-show="complainant.lstCountry=='Other'"><label for="complainant_otherCountry"><span class="field-name">Other Country:</span></label>
                                 <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
@@ -456,9 +454,9 @@
 	            <div class="row">
 		             <div class="col-md-6 pull-left">
 		                  <div class="form-group"><label for="incident_lstCountry" class="required"><span class="field-name">Identify the country where the incident occurred:</span> <strong class="required">(required)</strong></label>
-		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" ng-model="incident.lstCountry" 
+		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" required ng-model="incident.lstCountry" 
 		                                    ng-change="populateObjectProperty('incident.lstCountry', 'incident.country');
-		                                                   resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
+		                                               resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
 		                                    <option value="">Select Country</option>
 		                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                             		</select>
