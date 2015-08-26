@@ -37,18 +37,6 @@ formApp.directive('onFinishRenderDevices', function ($timeout) {
     }
 });
 
-//set the default value for required status property for certain fields
-formApp.directive('setRequiredStatus', [
-     function() {
-      return {
-             link: function(scope, element, attr) {
-            	 //field defaults to mandatory
-            	 angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
-            	}
-           };
-        }
-    ]);
-
 //Watch for changes in the drop down menu for document type
 //A message will appear above the drop down menu until a document with document type of "communication" and a document with document type of "risk evluation report" is
 formApp.directive('checkDocumentType', function() {
@@ -613,10 +601,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
      
-     $scope.submitForm = function(form) {
-         if (form.$valid) {
+     $scope.submitForm = function() {
+    	 $("#hcform").data("validator").settings.submitHandler = function () {
          	$scope.exportModel();
-         }
+     };
      };
      //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);

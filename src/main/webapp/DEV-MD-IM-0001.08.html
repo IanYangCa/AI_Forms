@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -862,7 +862,7 @@
 				        	</div>				        	
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
-						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Name: (first name and last name)</span><strong class="required>(required)</strong></label>
+						             <div class="form-group"><label for="manufacturer_personName_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Name: (first name and last name)</span> <strong class="required">(required)</strong></label>
 						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$parent.$index}}{{$index}}" name="manufacturer_personName_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.personName" placeholder="Name" maxlength="50" set-required-status required></textarea>
 						             </div>				            
 								</div>
@@ -1186,7 +1186,6 @@
 
     <div id="submit">
         <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-        <code>hcform.$error = {{hcform.$error}}</code><br>
     </div>
     <br><br><br>
 
