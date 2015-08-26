@@ -286,14 +286,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone  (indicatif régional et Nº de téléphone)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
+                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
                             <input class="form-control" type="tel" id="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (indicatif régional et Nº de télécopieur)</span> </label>
+                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
                             <input class="form-control" type="tel" id="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
                     </div>
                 </div>
@@ -311,7 +311,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous?</span></label>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous</span></label>
                                          <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
                                                 <option value="">Sélectionnez qui vous êtes</option>
                                                 <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>
@@ -345,7 +345,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lstCountry_{{$index}}" class="required"><span class="field-name">Pays</span><strong class="required">(obligatoire)</strong></label> 
+                            <div class="form-group"><label for="contact_lstCountry_{{$index}}" class="required"><span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label> 
                                          <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
                                                             resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
@@ -418,14 +418,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
-                            <div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (indicatif régional et Nº de téléphone) </span></label>
+                            <div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
                                         <input class="form-control" type="tel" id="contact_telephoneNumber_{{$index}}" name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur (indicatif régional et Nº de télécopieur) </span> </label>
+                            <div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
                                         <input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
                             </div>
                         </div>
@@ -453,13 +453,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </select>
             </div>
             <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="">
-            <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit </span><strong class="required">(obligatoire)</strong></label>
-                     <p><small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small></p>
-                      <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="40" maxlength="2000"></textarea>
+            <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit </span><strong class="required">(obligatoire)</strong></label><br>
+                     <small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small>
+                      <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="100" maxlength="2000"></textarea>
              </div>
-             <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit / substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span><strong class="required">(obligatoire)</strong></label><br> 
-                        <p><small>Caractères restants : <span>{{2000-product.productDescription.length}}</span></small></p>
-                       <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Renseignements additionnels concernant votre produit / substance" rows="5" cols="40" maxlength="2000"></textarea>
+             <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit / substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(obligatoire)</strong></label><br> 
+                       <small>Caractères restants : <span>{{2000-product.productDescription.length}}</span></small>
+                       <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Renseignements additionnels concernant votre produit / substance" rows="5" cols="100" maxlength="2000"></textarea>
 
              </div>
     </div>

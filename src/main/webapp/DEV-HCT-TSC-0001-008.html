@@ -177,19 +177,20 @@
       </div>
       <div class="row">
 	   		<div class="col-md-6 pull-left">
-	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br><strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
+	   
+	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email:</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
 	    				<input class="form-control required_group"  type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
 	    		</div>	    		
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
-				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (area code and telephone number)</span><br><strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
+				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code):</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
 	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>	    						
 	    		</div>
 	    	</div>
     	</div>
 	    <div class="row"> 
 	   		<div class="col-md-6 pull-left">  
-				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (area code and fax number)</span> </label>					
+				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>					
 		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
 		    	</div>
 	    	</div>	    	
@@ -266,17 +267,17 @@
     	
 	 <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
 		    <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information.
-			Select Yes or No.</span></label>
+			</span></label>
 		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" />
-		  						<option value="">Select a value</option>		  						
+		  						<option value="">Select Yes or No</option>		  						
 		  						<option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 			</div>	
 		   
 		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-					safety and/or to the supplier of the product so that they may evaluate this incident. Select Yes or No.</span></label>
+					safety and/or to the supplier of the product so that they may evaluate this incident. </span></label>
 		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
-		  						<option value="">Select a value</option>		  						
+		  						<option value="">Select Yes or No</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 			</div>

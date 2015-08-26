@@ -146,7 +146,7 @@
    	  		
    	  		<div class="row">
    				<div class="col-md-6 pull-left">
-    		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de déclaration :</span> <strong class="required">(required)</strong></label>
+    		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de déclaration :</span> <strong class="required">(obligatoire)</strong></label>
     							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenSubtype(report.lkpReportTypeId,submission)" required>
     							  	<option value="">Sélectionnez un type de déclaration</option>
 		  							<option ng-repeat="obj in lstNotificationTypesF" value="{{obj.id}}">{{obj.name}}</option>
@@ -171,7 +171,7 @@
 		    		</div>
 		    	</div>
 		    	<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque primaire et nom commun du produit :</span> <strong class="required">(required)</strong></label>					
+		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque primaire et nom commun du produit :</span> <strong class="required">(obligatoire)</strong></label>					
 		    						<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="40" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
@@ -199,10 +199,10 @@
 	       		</div>
 	       	</div> 
        		<div class="row">
-	   			<div class="col-md-6 pull-left">
-	    			<div class="form-group"><label for="product.productDescription" class="required"><span class="field-name">Description du produit :</span></label>
-		   					<p><small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small></p>
-		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="40" maxlength="1500"></textarea>
+	   			 <div class="col-sm-10"> 
+	    			<div class="form-group"><label for="product.productDescription" class="required"><span class="field-name">Description du produit :</span> <strong class="required">(obligatoire)</strong></label><br>
+		   					<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
+		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
 		   			</div>
 		   		</div>
 		   	</div>		
@@ -357,38 +357,38 @@
 	    </div>
 	    <div class="row">
 		   		<div class="col-md-6 pull-left">   		  		
-		   			<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-		    				<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" maxlength="50"></textarea>
+		   			<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom) : </span> <strong class="required">(obligatoire)</strong></label>
+		    				<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" rows="1" cols="40" maxlength="50"></textarea>
 		    		</div>
 				</div>
 				<div class="col-md-6 pull-right"> 	
 					<div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Titre :</span></label>
-		    				<textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
+		    			 <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
 		    		</div>
 		    	</div>
 		</div>
 		<div class="row">
 			<div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel :</span><br> Un courriel OU Nº de téléphone est obligatoire</label>
-                                <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
+                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
+                     <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
                 </div>
             </div>
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Nº de téléphone : (indicatif régional et Nº de téléphone)</span><br> Un Nº de téléphone OU courriel est obligatoire</label>
-                                <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
+                     <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                 </div>
         	</div>
 		</div>
 		     <div class="row">
 		   		<div class="col-md-6 pull-left">
-		    		<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label>
+		    		<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) : </span> </label>
 			    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
 			    	</div>		    		
 		    	</div>	    	
 	    	</div>
    	</div>
    	<div class="contact">    	
-      	    <h2>Manufacturing and distribution - Section 4</h2>
+      	    <h2>Fabrication et distribution - Section 4</h2>
     		<div>
     			<p>Fournir le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournir également tous les noms des fabricants additionnels et distributeurs canadiens.</p>
     			<p>Utilisez un sous-formulaire par personne-ressource. Cliquez sur le bouton Ajouter une personne-ressource pour ajouter une personne-ressource. Cliquez sur le bouton Enlever pour enlever une
@@ -400,7 +400,7 @@
 	   			<div class="panel-body">
 		    		<div class="row">
 				   		<div class="col-md-6 pull-left">							
-									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}" name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
+									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}" name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Même que le déclarant</label>
 						</div>
 						<div class="col-md-6 pull-right"> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"> <span class="field-name">Type de personne-ressource :</span></label>
@@ -490,7 +490,7 @@
 			        </div>
 			   		<div class="row">
 				   		<div class="col-md-6 pull-left">   		  		
-				   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource : (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
+				   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom) : </span> <strong class="required">(obligatoire)</strong></label>
 				    				<textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName" ng-model="contact.personName" required placeholder="Nom de la personne-ressource" maxlength="50"></textarea>
 				    		</div>
 						</div>
@@ -502,19 +502,19 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">
-							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel : </span><br> Un courriel OU Nº de téléphone est obligatoire</label>
-		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
+							 <div class="form-group"><label for="contact_email_{{$index}}" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
+		                          <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50"/>
 		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">
-							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone : (indicatif régional et Nº de téléphone)</span><br> Un Nº de téléphone OU courriel est obligatoire</label>
+							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
 		                                <input class="form-control required_group"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 		                	</div>
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">
-				    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur : (indicatif régional et Nº de télécopieur)</span> </label>
+				    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) :</span> </label>
 					    			<input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
 					    	</div>		    		
 				    	</div>	

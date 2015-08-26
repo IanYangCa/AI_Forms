@@ -230,10 +230,11 @@
                                     <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                              </select>
                    </div>
-              </div>            
+              </div>
         </div>
-        <div class="row">            
-             <div class="col-md-6 pull-left">
+        
+         <div class="row">
+              <div class="col-md-6 pull-left">
                  <div class="form-group">
                       <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province:</span> <strong class="required">(required)</strong></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" required ng-model="submitter.lstProvince" 
@@ -486,7 +487,6 @@
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Device Name (including Model name, if applicable):</span> <strong class="required">(required)</strong></label>
 	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" rows="1" cols="40" maxlength="100"></textarea>
-	                           </div>
 	                      </div>
                      </div>
                  <div class="row">

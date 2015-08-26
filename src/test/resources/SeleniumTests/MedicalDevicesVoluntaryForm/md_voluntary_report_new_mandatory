@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>md_voluntary_report_new_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">md_voluntary_report_new_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=New</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpProductTypeId</td>
+	<td>label=Blood and Blood components</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Manufacturer 1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Incidents happened.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName_0</td>
+	<td>Product 001</td>
+</tr>
+</tbody></table>
+</body>
+</html>

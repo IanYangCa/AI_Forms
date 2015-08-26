@@ -261,7 +261,7 @@
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you?</span> <strong class="required">(required)</strong></label>
+                <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you:</span> <strong class="required">(required)</strong></label>
                      <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" required>
                              <option value="">Select Who are you</option>
                              <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
@@ -269,7 +269,7 @@
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name: (first name and last name)</span> <strong class="required">(required)</strong></label>
+                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name): </span> <strong class="required">(required)</strong></label>
                      <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" placeholder="Name" maxlength="50" required></textarea>
                 </div>
             </div>
@@ -281,14 +281,14 @@
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax: (including area code)</span> </label>
+                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code): </span> </label>
                      <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone: (including area code)</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code): </span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
                      <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                 </div>
             </div>
@@ -340,7 +340,7 @@
                 <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span> <strong class="required">(required)</strong></label>
+                                 <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date of the incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span> <strong class="required">(required)</strong></label>
                                       <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" 
                                                ng-model="affectedPerson.incidentExperiencedDate" hcform-datepicker 
                                                type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" required />
@@ -435,9 +435,11 @@
                         <input class="form-control" type="number" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Number of people affected" min="1"/>
                     </div>
                 </div>
-            	<div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the Incident:</span> <strong class="required">(required)</strong></label>
-                    	<p><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></p>
+             </div>
+             <div class="row">
+                 <div class="col-sm-10">
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the Incident:</span> <strong class="required">(required)</strong></label><br>
+                    	<small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
                     	<textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Describe the Incident" aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>
                		</div>
                	</div>
@@ -480,7 +482,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_certification"><span class="field-name">Certification / Standards: (e.g. CSA, ULC stickers):</span></label>
+                    <div class="form-group"><label for="product_certification"><span class="field-name">Certification / Standards (e.g. CSA, ULC stickers):</span></label>
                          <input class="form-control" type="text" id="product_certification" name="product_certification" ng-model="product.certification" placeholder="Certification / Standards" maxlength="50"/>
                     </div>
                 </div>
@@ -492,8 +494,8 @@
             </div>
             <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span> <strong class="required">(required)</strong></label>
-                        <p><small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small></p>
+                    <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label):</span> <strong class="required">(required)</strong></label><br>
+                        <small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small>
                         <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="100" maxlength="1500"></textarea>
                      </div>
                  </div>
@@ -588,14 +590,14 @@
                </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Telephone: (including area code)</span></label>
+                <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Telephone (including area code): </span></label>
                      <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Fax: (including area code)</span></label>
+                <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Fax (including area code):</span></label>
                      <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Fax" maxlength="50"/>
                 </div>
             </div>
@@ -608,14 +610,14 @@
 
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">When was the product acquired? (may be approximate): </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">When was the product acquired (may be approximate): </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                          <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" 
                                 ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">From whom did you get the product?</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">From whom did you get the product:</span></label>
                          <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                  <option value="">Select From whom did you get the Product</option>
                                  <option ng-repeat="obj in lstProductFromWhom" value="{{obj.id}}">{{obj.name}}</option>
@@ -703,7 +705,7 @@
         	</div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Name: (first name and last name)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Name (first name and last name): </span></label>
                          <textarea class="form-control" type="text" id="whereGotPrdct_personName" name="whereGotPrdct_personName" ng-model="whereGotPrdct.personName" placeholder="Name" maxlength="50"></textarea>
                     </div>
                 </div>
@@ -720,14 +722,14 @@
                    </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Telephone: (including area code)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Telephone (including area code): </span></label>
                          <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                    </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Fax: (including area code)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Fax (including area code):</span></label>
                          <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Fax" maxlength="50"/>
                     </div>
                 </div>
@@ -746,14 +748,14 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Production / Importation began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Production / Importation began </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" 
                                 ng-model="whereGotPrdct.productionBeginDate" hcform-datepicker
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Production / Importation ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Production / Importation ended </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" 
                                 ng-model="whereGotPrdct.productionEndDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
@@ -762,14 +764,14 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Distribution began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Distribution began </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" 
                                 ng-model="whereGotPrdct.distributionBeginDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Distribution ended: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Distribution ended </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" 
                                 ng-model="whereGotPrdct.distributionEndDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
@@ -778,14 +780,14 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Retail Sale began: </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Retail Sale began </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" 
                                 ng-model="whereGotPrdct.retailSaleBeginDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Retail Sale ended:</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Retail Sale ended </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
                          <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" 
                                 ng-model="whereGotPrdct.retailSaleEndDate" hcform-datepicker 
                                 type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
@@ -796,7 +798,7 @@
 
     <div id="measure">
          <h2>Measures and other products - Section 7</h2>
-            <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">In your opinion, are corrective measures required?</span></label>
+            <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">In your opinion, are corrective measures required:</span></label>
                   <select class="form-control" id="measure_correctiveMeasureRquiredFlg" name="measure_correctiveMeasureRquiredFlg" ng-model="measure.correctiveMeasureRquiredFlg">
                                 <option value="">Select if corrective measures required</option>
                                 <option ng-repeat="obj in lstCorrectiveMeasure" value="{{obj.id}}">{{obj.name}}</option>
@@ -804,16 +806,16 @@
             </div>
             <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Enter explanation of why corrective measures are not required OR enter details of corrective measures:</span></label>
-                          <p><small>Characters remaining: <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small></p>
+                    <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Enter explanation of why corrective measures are not required OR enter details of corrective measures:</span></label><br>
+                          <small>Characters remaining: <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small>
                           <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" placeholder="Enter explanation of corrective measures" rows="5" cols="100" maxlength="2000"></textarea>
                      </div>
                  </div>
              </div>
              <div class="row">
              	   <div class="col-sm-10">
-                       <div class="form-group"><label for="measure_otherProductsIncident"><span class="field-name">Identify any other products that you manufacture or import that to your knowledge could be involved in a similar incident:</span></label>
-                            <p><small>Characters remaining: <span>{{1500-measure.otherProductsIncident.length}}</span></small></p>
+                       <div class="form-group"><label for="measure_otherProductsIncident"><span class="field-name">Identify any other products that you manufacture or import that to your knowledge could be involved in a similar incident:</span></label><br>
+                            <small>Characters remaining: <span>{{1500-measure.otherProductsIncident.length}}</span></small>
                             <textarea class="form-control" id="measure_otherProductsIncident" name="measure_otherProductsIncident" ng-model="measure.otherProductsIncident" placeholder="Identify any other products involved" rows="5" cols="100" maxlength="1500"></textarea>
                        </div>
                     </div>

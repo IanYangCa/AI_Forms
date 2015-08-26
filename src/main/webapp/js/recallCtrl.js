@@ -597,14 +597,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
   	 	$scope.report.reportPurposes.lkpPurposeId = [];
   	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 		
-		
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
      
      $scope.submitForm = function() {
     	 $("#hcform").data("validator").settings.submitHandler = function () {
-         	$scope.exportModel();
-     };
+    		 $scope.exportModel();
+    	 };
      };
      //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);

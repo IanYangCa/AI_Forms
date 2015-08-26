@@ -155,7 +155,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                     <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Nº interne :</span></label>
                         <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" 
-                                   placeholder="Nº interne :" maxlength="11"/>
+                                   placeholder="Nº interne" maxlength="11"/>
                     </div>
                     <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Type de produit :</span></label>
                         <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
@@ -166,7 +166,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
                 <div class="col-md-6 pull-right">
                     <fieldset class="checkboxFieldset">
-                        <legend><span class="field-name">Purpose of Report:</span></legend>
+                        <legend><span class="field-name">Objet du rapport :</span></legend>
                         <div ng-repeat ="reportPurpose in reportPurposesF" >
                             <input type="checkbox" name="report_purpose_{{$index}}" id="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"/>
                             <label for="report_purpose_{{$index}}" format-txt-to-html-report-purpose class="alignCheckboxLabel"></label>
@@ -261,7 +261,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous?</span> <strong class="required">(obligatoire)</strong></label>
+                <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous :</span> <strong class="required">(obligatoire)</strong></label>
                      <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" required>
                                     <option value="">Sélectionnez qui vous êtes</option>
                                     <option ng-repeat="obj in lstReporterTypeF" value="{{obj.id}}">{{obj.name}}</option>
@@ -269,7 +269,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom : (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
+                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom) : </span> <strong class="required">(obligatoire)</strong></label>
                      <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" placeholder="Nom " maxlength="50" required></textarea>
                 </div>
             </div>
@@ -281,14 +281,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur : (inclure l'indicatif régional)</span> </label>					
+                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) : </span> </label>					
 			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
 			    </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">                
-				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone : (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>					
+				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>					
 		    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>	    						
 		    	</div>
             </div>
@@ -340,7 +340,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="panel-body">
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date de l'incident : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span> <strong class="required">(obligatoire)</strong></label>
+                                <div class="form-group"><label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required"><span class="field-name">Date de l'incident </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span> <strong class="required">(obligatoire)</strong></label>
                                      <input class="form-control" id="affectedPerson_incidentExperiencedDate_{{$index}}" name="affectedPerson_incidentExperiencedDate_{{$index}}" 
                                                ng-model="affectedPerson.incidentExperiencedDate" hcform-datepicker 
                                                type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" required />
@@ -434,9 +434,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <input class="form-control" type="number" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Nombre de personnes affectées" min="1"/>
                     </div>
                 </div>
-            	<div class="col-md-6 pull-right">
-	            	<div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description de l'incident :</span> <strong class="required">(obligatoire)</strong></label>
-						<p><small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small></p>
+            </div>
+            <div class="row">
+            	<div class="col-sm-10">
+	            	<div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description de l'incident :</span> <strong class="required">(obligatoire)</strong></label><br>
+						<small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
 						<textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description de l'incident" aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>
 					</div>
             	</div>
@@ -491,8 +493,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) :</span> <strong class="required">(obligatoire)</strong></label>
-                    	<p><small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small></p>
+                    <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) :</span> <strong class="required">(obligatoire)</strong></label><br>
+                    	<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
                     	<textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
                  </div>
@@ -587,14 +589,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Nº de téléphone : (inclure l'indicatif régional)</span></label>
+                <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) :</span></label>
                      <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
                </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Nº de télécopieur : (inclure l'indicatif régional)</span></label>
+                <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) :</span></label>
                      <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
               </div>
             </div>
@@ -607,14 +609,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> paragraphe 14(2).</small></p>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">À quelle date avez-vous obtenu le produit? (approximative, s'il y a lieu) : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_acquiredProductDate"><span class="field-name">À quelle date avez-vous obtenu le produit (approximative, s'il y a lieu) </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                          <input class="form-control" id="whereGotPrdct_acquiredProductDate" name="whereGotPrdct_acquiredProductDate" 
                                 ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker 
                                 type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                    </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">De qui avez-vous obtenu le produit?</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">De qui avez-vous obtenu le produit :</span></label>
                          <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                             <option value="">Sélectionnez de qui avez-vous obtenu le produit</option>
                                             <option ng-repeat="obj in lstProductFromWhomF" value="{{obj.id}}">{{obj.name}}</option>
@@ -629,7 +631,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_address"><span class="field-name">Adresse (numéro et rue ) :</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_address"><span class="field-name">Adresse (numéro et rue) :</span></label>
                          <textarea class="form-control" id="whereGotPrdct_address" name="whereGotPrdct_address" ng-model="whereGotPrdct.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
                   </div>
                 </div>
@@ -702,7 +704,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         	</div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Personne-ressource : (prénom et nom)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Personne-ressource (prénom et nom) :</span></label>
                          <textarea class="form-control" type="text" id="whereGotPrdct_personName" name="whereGotPrdct_personName" ng-model="whereGotPrdct.personName" placeholder="Personne-ressource" maxlength="50"></textarea>
                     </div>
                 </div>
@@ -719,14 +721,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Nº de téléphone : (inclure l'indicatif régional)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span></label>
                          <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Nº de télécopieur : (inclure l'indicatif régional)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) :</span></label>
                          <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
                     </div>
                 </div>
@@ -745,14 +747,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Début production ou Début importation :</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_productionBeginDate"><span class="field-name">Début production ou Début importation </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                          <input class="form-control" id="whereGotPrdct_productionBeginDate" name="whereGotPrdct_productionBeginDate" 
                                        ng-model="whereGotPrdct.productionBeginDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Fin production ou Fin importation : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_productionEndDate"><span class="field-name">Fin production ou Fin importation </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                           <input class="form-control" id="whereGotPrdct_productionEndDate" name="whereGotPrdct_productionEndDate" 
                                        ng-model="whereGotPrdct.productionEndDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
@@ -761,14 +763,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Début distribution :  </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_distributionBeginDate"><span class="field-name">Début distribution </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                          <input class="form-control" id="whereGotPrdct_distributionBeginDate" name="whereGotPrdct_distributionBeginDate" 
                                        ng-model="whereGotPrdct.distributionBeginDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Fin distribution : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_distributionEndDate"><span class="field-name">Fin distribution </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                          <input class="form-control" id="whereGotPrdct_distributionEndDate" name="whereGotPrdct_distributionEndDate" 
                                        ng-model="whereGotPrdct.distributionEndDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
@@ -777,14 +779,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Début vente : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_retailSaleBeginDate"><span class="field-name">Début vente </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                          <input class="form-control" id="whereGotPrdct_retailSaleBeginDate" name="whereGotPrdct_retailSaleBeginDate" 
                                        ng-model="whereGotPrdct.retailSaleBeginDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Fin vente : </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_retailSaleEndDate"><span class="field-name">Fin vente </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
                         <input class="form-control" id="whereGotPrdct_retailSaleEndDate" name="whereGotPrdct_retailSaleEndDate" 
                                        ng-model="whereGotPrdct.retailSaleEndDate" hcform-datepicker 
                                        type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
@@ -795,7 +797,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     
 	<div id="measure">        
             <h2>Mesures et d'autres produits - Section 7</h2>
-             <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">Selon vous, des mesures correctives doivent-elles être apportées?</span></label>
+             <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">Selon vous, des mesures correctives doivent-elles être apportées :</span></label>
                    <select class="form-control" id="measure_correctiveMeasureRquiredFlg" name="measure_correctiveMeasureRquiredFlg" ng-model="measure.correctiveMeasureRquiredFlg">
                                 <option value="">Sélectionnez si mesures correctives apportées</option>
                                 <option ng-repeat="obj in lstCorrectiveMeasureF" value="{{obj.id}}">{{obj.name}}</option>
@@ -803,15 +805,15 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              </div>
              <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Expliquez pourquoi aucune mesure corrective n'est requise OU fournissez des précisions concernant les mesures correctives :</span></label>
-                         <p><small>Caractères restants : <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small></p>
+                    <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Expliquez pourquoi aucune mesure corrective n'est requise OU fournissez des précisions concernant les mesures correctives :</span></label><br>
+                         <small>Caractères restants : <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small>
                          <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" placeholder="Expliquez si mesures correctives nécesssaire ou pas" rows="5" cols="100" maxlength="2000"></textarea>
                      </div>
                 </div>
             </div>
             <div class="row">
                  <div class="col-sm-10">
-                     <div class="form-group"><label for="measure_otherProductsIncident"><span class="field-name">Nommez les autres produits que vous fabriquez ou importez qui pourraient poser des risques de provoquer des incidents similaires :</span></label>
+                     <div class="form-group"><label for="measure_otherProductsIncident"><span class="field-name">Nommez les autres produits que vous fabriquez ou importez qui pourraient poser des risques de provoquer des incidents similaires :</span></label><br>
                           <small>Caractères restants : <span>{{1500-measure.otherProductsIncident.length}}</span></small>
                           <textarea class="form-control" id="measure_otherProductsIncident" name="measure_otherProductsIncident" ng-model="measure.otherProductsIncident" placeholder="Identifiez si d'autres produits pourraient poser des risques" rows="5" cols="100" maxlength="1500"></textarea>
                      </div>
@@ -867,7 +869,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <p>Santé Canada vous invite à vous <a id="subscribe_link" href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-fra.php" title="Abonnez-vous à notre bulletin électronique sur la sécurité des produits de consommation. (lien externe)">abonner à notre bulletin électronique sur la sécurité des produits de consommation</a> afin que vous puissiez recevoir les nouvelles et les
                 renseignements les plus récents.</p>
                     <div class="form-group">
-                         <label for="admin_lkpHowAwareIncdtId"><span class="field-name">Comment avez-vous pris connaissance de l'incident?</span></label>
+                         <label for="admin_lkpHowAwareIncdtId"><span class="field-name">Comment avez-vous pris connaissance de l'incident :</span></label>
                                <select class="form-control" id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId" ng-model="admin.lkpHowAwareIncdtId">
                                     <option value="">Sélectionnez comment avez-vous pris connaissance de l'incident</option>
                                     <option ng-repeat="obj in lstHowAwaresF" value="{{obj.id}}">{{obj.name}}</option>

@@ -32,11 +32,6 @@
 	<td>label=Importer</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>id=submitter_organizationName</td>
-	<td></td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
 	<td>Costco</td>

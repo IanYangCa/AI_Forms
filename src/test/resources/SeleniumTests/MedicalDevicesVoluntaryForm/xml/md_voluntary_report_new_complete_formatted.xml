@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08">
+    <form>
+        <formIdentifier>MD-IM-0005.08</formIdentifier>
+        <formLang>en</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>545600</lkpReportTypeId>
+        <submitterFileNumber>123456</submitterFileNumber>
+        <lkpProductTypeId>543830</lkpProductTypeId>
+    </report>
+    <submission>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>1</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <organizationName>Importer ABC</organizationName>
+        <address>500 March Rd.</address>
+        <city>Montreal</city>
+        <postalCode>L3L 3L3</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Quebec</provinceRegion>
+        <personName>Wilson Church</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <telephoneNumber>888-777-9999</telephoneNumber>
+        <email>wilson.church@outlook.com</email>
+        <faxNumber>888-777-0000</faxNumber>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <natureOfComplaint>542187</natureOfComplaint>
+        <lkpIncidentTypeId>1501</lkpIncidentTypeId>
+        <incidentOccuredDate>2015-01-05T05:00:00.000Z</incidentOccuredDate>
+        <incidentDescription>Incidents happened.</incidentDescription>
+    </incident>
+    <products>
+        <product>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Manufacturer 1</organizationName>
+                <address>200 Queen St.</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>British Columbia</provinceRegion>
+                <email>hello@outlook.com</email>
+                <telephoneNumber>235-456-8941</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20T04:00:00.000Z</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Importer Q</organizationName>
+                <address>230 Cooper St.</address>
+                <city>Saskatoon</city>
+                <postalCode>P0P 3P3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Saskatchewan</provinceRegion>
+                <email>ben.day@gmail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <productAcquiredDate>2015-04-30T04:00:00.000Z</productAcquiredDate>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-05T04:00:00.000Z</reportedDate>
+            </retailer>
+            <productBrandName>Product 001</productBrandName>
+            <productLicenseNumber>123654</productLicenseNumber>
+            <modelNumber>Model A</modelNumber>
+            <serialNumber>111222555</serialNumber>
+            <batchNumber>250</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>5</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </product>
+        <product>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Manufacturer 1</organizationName>
+                <address>200 Queen St.</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>British Columbia</provinceRegion>
+                <email>hello@outlook.com</email>
+                <telephoneNumber>235-456-8941</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20T04:00:00.000Z</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Importer QQQ</organizationName>
+                <address>230 Cooper St.</address>
+                <city>Noname</city>
+                <postalCode>P0P 3P3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Saskatchewan</provinceRegion>
+                <email>ben.day@gmail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <productAcquiredDate>2015-04-30T04:00:00.000Z</productAcquiredDate>
+                <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                <reportedDate>2015-05-05T04:00:00.000Z</reportedDate>
+            </retailer>
+            <productBrandName>Product 002</productBrandName>
+            <productLicenseNumber>7654321</productLicenseNumber>
+            <modelNumber>Model B</modelNumber>
+            <serialNumber>sdfsdf</serialNumber>
+            <batchNumber>500</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>100</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </product>
+    </products>
+    <documents>
+        <document />
+    </documents>
+    <admin />
+</package>
