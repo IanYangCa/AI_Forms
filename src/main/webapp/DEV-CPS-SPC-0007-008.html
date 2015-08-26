@@ -136,7 +136,7 @@
   
  <div class="wb-frmvld" common-message-display>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  		  novalidate ng-submit="submitForm(hcform)">
+  		  novalidate ng-submit="submitForm()">
    	  
    	<div class="report">   	 	
    	 		<h2>Report - Section 1</h2>
@@ -183,7 +183,7 @@
 		   			<div class="panel-heading"><h3 class="panel-title">Other Product Name {{$index + 1}} </h3></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Other Product Name:</span></label>					
-			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" required placeholder="Other Product Name" rows="1" cols="40" maxlength="100"></textarea>
+			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" placeholder="Other Product Name" rows="1" cols="40" maxlength="100"></textarea>
 			    		</div>
 			    		<div ng-show="{{product.otherProducts.otherProduct.length > 1}}">
 			    			<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove Name # {{$index + 1}}</button>
@@ -499,12 +499,12 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">  
-							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email: </span><br><strong class="required">(An Email OR Telephone Number is mandatory)</strong>, both is preferred</label>
+							 <div class="form-group"><label for="contact_email_{{$index}}" class="required"><span class="field-name">Email: </span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
 		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
 		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">	    		
-							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code): </span><br><strong class="required">(A Telephone Number OR Email is mandatory)</strong>, both is preferred</label>
+							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}" class="required"><span class="field-name">Telephone (including area code): </span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
 		                                <input class="form-control required_group"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 		                	</div>
 				    	</div>
