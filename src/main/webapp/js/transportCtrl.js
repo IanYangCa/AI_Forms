@@ -131,42 +131,42 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------END OF LIST----------------------------------------------------------------------------------------
     
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
-     $scope.exportSections = ['form',
+    $scope.exportSections = ['form',
                               'report',
                               'submission',
                               'submitter',                                   
                               'documents',
                               'admin'];
 
-     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-               				   	{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
-     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08";
 
-     $scope.formDataChange = function() {
+    $scope.formDataChange = function() {
      	var language = $("html").attr("lang");
          
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
-     };
+    };
 
-     $scope.importFormData = function() {
-         commonCtrlMethods.formDataImport($scope);
-     };
+    $scope.importFormData = function() {
+        commonCtrlMethods.formDataImport($scope);
+    };
 
-     $scope.exportModel = function () {
-         var language = $("html").attr("lang");
+    $scope.exportModel = function () {
+        var language = $("html").attr("lang");
         
-         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
          				                              $scope.exportExclusions,
          				                              $scope.nameSpace, $scope, $http);
-         //console.log(xmlDoc);
-     };
+        //console.log(xmlDoc);
+    };
      
-     $scope.exportModel = function () {
+    $scope.exportModel = function () {
      	var language = $("html").attr("lang");
      	var nameSpace="";
      	var areaObject;
@@ -185,14 +185,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	   				$scope.exportSections,
  	   				$scope.exportExclusions,
  	   				nameSpace, $scope, $http);
-     };
+    };
 
-     $scope.submitForm = function(form) {
-         if (form.$valid) {
-         	$scope.exportModel();
-         }
-     };
-     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.submitForm = function() {
+    	$("#hcform").data("validator").settings.submitHandler = function () {
+    		$scope.exportModel();
+    	};
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
  }]);
 
 window.onbeforeunload = function (event) {
