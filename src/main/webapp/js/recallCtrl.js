@@ -144,11 +144,11 @@ formApp.directive('checkReportType', function() {
 					//Rule: report purpose number 545553 is not valid on its own when report type is new
 					if(reportTypeId!="545601")
 					{	
-						angular.element("input[name='report_purpose_0']").prop("disabled", true);
+						angular.element("input[id='report_purpose_0']").prop("disabled", true);
 					}
 					else
 					{
-						angular.element("input[name='report_purpose_0']").prop("disabled", false);
+						angular.element("input[id='report_purpose_0']").prop("disabled", false);
 					}
 					
 					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
@@ -156,7 +156,7 @@ formApp.directive('checkReportType', function() {
 				}
 				else if(arrayIdsMap[0]=="545554")
 				{					 
-					angular.element("input[name='report_purpose_1']").prop("disabled", false);
+					angular.element("input[id='report_purpose_1']").prop("disabled", false);
 					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 					isShowActualRecallCompletnDateField=false;
 				}
@@ -165,14 +165,14 @@ formApp.directive('checkReportType', function() {
 			{
 				 if(reportTypeId=="545600")
 				 {
-					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
 					 
 				 }
 				 else 
 				 {
-					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-					 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 }			
 				//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 				isShowActualRecallCompletnDateField=false;
@@ -183,12 +183,12 @@ formApp.directive('checkReportType', function() {
 				 {
 					if(arrayIdsMap.indexOf("545554")>-1)
 					{	
-						angular.element("input[name='report_purpose_1']").prop("disabled", true);	
+						angular.element("input[id='report_purpose_1']").prop("disabled", true);	
 					 }
 					 else(arrayIdsMap.indexOf("545553")>-1)
 					 {
-						angular.element("input[name='report_purpose_0']").prop("disabled", false);
-						angular.element("input[name='report_purpose_1']").prop("disabled", false);	
+						angular.element("input[id='report_purpose_0']").prop("disabled", false);
+						angular.element("input[id='report_purpose_1']").prop("disabled", false);	
 					 }	
 				 }
 				 if(arrayIdsMap.indexOf("545554")>-1)

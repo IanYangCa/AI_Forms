@@ -233,117 +233,117 @@ formApp.directive('checkReportType', function() {
 				{
 						if(reportTypeId!="545601")
 						{
-							 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_6']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_0']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_1']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_2']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_6']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_0']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_1']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_2']").prop("disabled", true);
 							
 						}		
 						else
 						{
-							 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-							 angular.element("input[name='report_purpose_1']").prop("disabled", false);
-							 angular.element("input[name='report_purpose_2']").prop("disabled", false);
-							 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-							 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+							 angular.element("input[id='report_purpose_1']").prop("disabled", false);
+							 angular.element("input[id='report_purpose_2']").prop("disabled", false);
+							 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+							 angular.element("input[id='report_purpose_6']").prop("disabled", true);
 						}	
 				}	
 				// incident report 
 				else if(arrayIdsMap[0] == "545655")
 				{
-					angular.element("input[name='report_purpose_0']").prop("disabled", true);
-					angular.element("input[name='report_purpose_1']").prop("disabled", true);
-					angular.element("input[name='report_purpose_2']").prop("disabled", true);
-					angular.element("input[name='report_purpose_3']").prop("disabled", true);
-					angular.element("input[name='report_purpose_5']").prop("disabled", true);
-				 	angular.element("input[name='report_purpose_6']").prop("disabled", true);
+					angular.element("input[id='report_purpose_0']").prop("disabled", true);
+					angular.element("input[id='report_purpose_1']").prop("disabled", true);
+					angular.element("input[id='report_purpose_2']").prop("disabled", true);
+					angular.element("input[id='report_purpose_3']").prop("disabled", true);
+					angular.element("input[id='report_purpose_5']").prop("disabled", true);
+				 	angular.element("input[id='report_purpose_6']").prop("disabled", true);
 				 	isShowFinalDateField=true;
 				}
 				//voluntary report
 				else if(arrayIdsMap[0] == "545656")
 				{
-					 angular.element("input[name='report_purpose_0']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_2']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_2']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
 					 isShowFinalDateField=true;
 				}
 				//prelim 10-day
 				else if(arrayIdsMap[0] == "545651"  )
 				{
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 					isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] == "545652")
 				{
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_6']").prop("disabled", true);					 
-					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_6']").prop("disabled", true);					 
+					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 					isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] == "545653"  )
 				{
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 							isShowFinalDateField=true;
 				}
 				else if(arrayIdsMap[0] =="545654")
 				{
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
+				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 					
 				}				
 				//CMDSNet
 				else if(arrayIdsMap[0]=="545657")
 				{
-					 angular.element("input[name='report_purpose_0']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_1']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_2']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[name='report_purpose_5']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_0']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_2']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
 					 isShowFinalDateField=true;
 				}
 			}
 			else if (arrayIdsMap.length==0)
 			{
-				 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-				 angular.element("input[name='report_purpose_1']").prop("disabled", false);
-				 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_1']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 				 if(reportTypeId=="545600")
 				 {
-					 angular.element("input[name='report_purpose_3']").prop("disabled", true);
+					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 				 }
 				 else
 				 {
-					 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+					 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 				 }
 				 
-				 angular.element("input[name='report_purpose_4']").prop("disabled", false);
-				 angular.element("input[name='report_purpose_5']").prop("disabled", false);
-				 angular.element("input[name='report_purpose_6']").prop("disabled", false);
-				 angular.element("input[name='report_purpose_7']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_4']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_5']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_6']").prop("disabled", false);
+				 angular.element("input[id='report_purpose_7']").prop("disabled", false);
 			}
 			else
 			{
@@ -351,51 +351,51 @@ formApp.directive('checkReportType', function() {
 				{
 					if(arrayIdsMap.indexOf("545652")>-1)
 					{						isShowFinalDateField=true; 
-						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-						 angular.element("input[name='report_purpose_1']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545653")>-1)
 					{isShowFinalDateField=true;
-						 angular.element("input[name='report_purpose_1']").prop("disabled", true);						
-						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_0']").prop("disabled", false);						
-						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", true);						
+						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_0']").prop("disabled", false);						
+						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 angular.element("input[name='report_purpose_1']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_0']").prop("disabled", false);
-						 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 					}
 				}
 				else if(arrayIdsMap.indexOf("545652")>-1)
 				{
 					if(arrayIdsMap.indexOf("545653")>-1)
 					{isShowFinalDateField=true;
-						 angular.element("input[name='report_purpose_0']").prop("disabled", true);						
-						 angular.element("input[name='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_1']").prop("disabled", false);						
-						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_0']").prop("disabled", true);						
+						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
+						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 angular.element("input[name='report_purpose_0']").prop("disabled", true);						
-						 angular.element("input[name='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_1']").prop("disabled", false);						
-						 angular.element("input[name='report_purpose_3']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_0']").prop("disabled", true);						
+						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
+						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 					}					
 				}
 				else if(arrayIdsMap.indexOf("545653")>-1)
 				{
 					if(arrayIdsMap.indexOf("545654")>-1)
 					{
-						 angular.element("input[name='report_purpose_0']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_1']").prop("disabled", true);
-						 angular.element("input[name='report_purpose_2']").prop("disabled", false);
-						 angular.element("input[name='report_purpose_3']").prop("disabled", false);	
+						 angular.element("input[id='report_purpose_0']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_1']").prop("disabled", true);
+						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
+						 angular.element("input[id='report_purpose_3']").prop("disabled", false);	
 					}
 				}
 			}	
@@ -1244,10 +1244,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
      
-     $scope.submitForm = function(form) {
-         if (form.$valid) {
+     $scope.submitForm = function() {
+    	 $("#hcform").data("validator").settings.submitHandler = function () {
          	$scope.exportModel();
-         }
+     };
      };
      //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);

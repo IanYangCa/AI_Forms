@@ -633,10 +633,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
         //console.log(xmlDoc);
     };
     
-    $scope.submitForm = function(form) {
-    	if (form.$valid) {
+    $scope.submitForm = function() {
+   	 	$("#hcform").data("validator").settings.submitHandler = function () {
         	$scope.exportModel();
-        }
+    };
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);

@@ -135,7 +135,7 @@
 
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-          novalidate ng-submit="submitForm(hcform)">
+          novalidate ng-submit="submitForm()">
 
     <div class="report">        
             <h2>Rapport</h2>
@@ -162,7 +162,7 @@
     				<fieldset class="checkboxFieldset">
 						<legend class="required">But du rapport : <strong class="required">(obligatoire)</strong></legend>
 						<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index<reportPurposes.length/2">
-							<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" checked check-report-type check-box-list class="required_group "/>
+							<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" checked check-report-type check-box-list required="required"/>
 							<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 						</div>
 					</fieldset>
@@ -171,7 +171,7 @@
     				<fieldset class="checkboxFieldset">
 						<legend>&nbsp;</legend>
 						<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index>=reportPurposes.length/2">
-				    		<input type="checkbox" name="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list class="required_group"/>
+				    		<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" checked check-report-type check-box-list />
 							<label class="alignCheckboxLabel required_group" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 						</div>
 					</fieldset>
@@ -456,7 +456,7 @@
 	            <div class="row">
 		             <div class="col-md-6 pull-left">
 		                  <div class="form-group"><label for="incident_lstCountry"class="required" ><span class="field-name">Identifiez le pays où l'incident a eu lieu :</span> <strong class="required">(obligatoire)</strong></label>
-		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" ng-model="incident.lstCountry" 
+		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" required ng-model="incident.lstCountry" 
 		                                    ng-change="populateObjectProperty('incident.lstCountry', 'incident.country');
 		                                                   resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
 		                                    <option value="">Sélectionnez un pays</option>
@@ -1346,7 +1346,6 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
-    validateGroup('required_group', 'Select a checkbox');
 });
 </script>
 <!--<![endif]-->

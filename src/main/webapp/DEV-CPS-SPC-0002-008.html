@@ -135,7 +135,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   <h1 property="name" id="wb-cont">Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs</h1>
   <div class="wb-frmvld" common-message-display>
 	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off" 
-	      novalidate ng-submit="submitForm(hcform)">
+	      novalidate ng-submit="submitForm()">
 	      
 	<div class="report">
    	 	 <h2>Rapport - Section 1</h2>
@@ -273,7 +273,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		    </div>		    
 		    <div><h3>Énoncé de confidentialité</h3></div>
 		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
-				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident. : <strong class="required">(obligatoire)</strong></span></label>
+				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span> <strong class="required">(obligatoire)</strong></label>
 		    		 <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required/>
 		  					 <option value="">Sélectionnez Oui ou Non</option>
 		  					 <option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
@@ -402,7 +402,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              </div>
              <div class="row">
                 <div class="col-sm-10"> 
-                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description de l'incident : <strong class="required">(obligatoire)</strong></span></label>
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description de l'incident :</span> <strong class="required">(obligatoire)</strong></label><br>
                          <small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
                          <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description de l'incident" aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>
                     </div>
@@ -413,7 +413,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <h2>Produit de consommation - Section 4</h2>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom et marque du produit : <strong class="required">(obligatoire)</strong></span></label>
+                    <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom et marque du produit :</span> <strong class="required">(obligatoire)</strong></label>
                          <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom et marque du produit" rows="1" cols="40" maxlength="100"></textarea>
                     </div>
                 </div>
@@ -457,7 +457,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
              	  <div class="col-sm-10">                
-                  	  <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) : <strong class="required">(obligatoire)</strong></span></label>
+                  	  <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) :</span> <strong class="required">(obligatoire)</strong></span></label><br>
                             <small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
                             <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>                            
                        </div>

@@ -138,7 +138,7 @@
 
  <div class="wb-frmvld" common-message-display>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  	      novalidate ng-submit="submitForm(hcform)">
+  	      novalidate ng-submit="submitForm()">
    	  
    	<div class="report">   	      	  		 	
    	 		<h2>Déclaration - Section 1</h2>
@@ -185,7 +185,7 @@
 		   			<div class="panel-heading"><h3 class="panel-title">Autres noms du produit {{$index + 1}} </h3></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Autre nom du produit :</span></label>					
-			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" required placeholder="Autre nom du produit" rows="1" cols="40" maxlength="100"></textarea>
+			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" placeholder="Autre nom du produit" rows="1" cols="40" maxlength="100"></textarea>
 			    		</div>
 			    		<div ng-show="{{product.otherProducts.otherProduct.length > 1}}">
 			    			<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
@@ -368,12 +368,12 @@
 		    	</div>
 		</div>
 		<div class="row">
-			<div class="col-md-6 pull-right">
+			<div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
                      <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
                 </div>
             </div>
-            <div class="col-md-6 pull-left">
+            <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
                      <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                 </div>
