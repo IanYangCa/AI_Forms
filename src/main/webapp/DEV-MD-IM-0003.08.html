@@ -460,8 +460,8 @@
 	                    <small>Characters remaining: <span>{{1500-incident.incidentDescription.length}}</span></small>
 	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Reason of Recall" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
 	               </div>    
-	               </div>    
               </div>
+        </div>
         <div class="row">
              <div class="col-sm-10">
                    <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated:</span></label><br>
@@ -729,8 +729,8 @@
                          <small>Characters remaining: <span>{{1500-investigation.incidentDescription.length}}</span></small>
                          <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk" rows="5" cols="100" maxlength="1500" required></textarea>
                     </div>
-                    </div>
                 </div>
+            </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification:</span> <strong class="required">(required)</strong></label>
@@ -747,8 +747,8 @@
                          <small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small>
                          <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
-                    </div>
                 </div>
+            </div>
             <div class="row">
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Results of Recall and Actions Taken to Prevent Recurrence:</span></label><br>
@@ -810,13 +810,13 @@
 									<h3>{{docTypeReminderMsg}}</h3>
 										<p></p>
 									</section>
-									<label for="document_documentType_{{index}}" class="required"><span class="field-name">{{documentType}}</span><strong class="required">(required)</strong></label>
+									<label for="document_documentType_{{index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
                                 	<select class="form-control" id="document_documentType_{{index}}" name="document_documentType_{{index}}" ng-model="document.lkpInfoResourceTypeId" check-document-type required>                                    
                                         <option value="">Select Document Type</option>
                                         <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                             </div>
-                            <div class="form-group"><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span><strong class="required">(required)</strong></label>
+                            <div class="form-group"><label for="document_documentTitle" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
                                     <textarea class="form-control" id="document_documentTitle" name="document_documentTitle" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>

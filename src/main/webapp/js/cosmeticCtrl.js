@@ -903,8 +903,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.submitForm = function() {
    	 	$("#hcform").data("validator").settings.submitHandler = function () {
-        	$scope.exportModel();
-    };
+   	 		$scope.exportModel();
+   	 	};
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);

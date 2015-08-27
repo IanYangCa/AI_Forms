@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -392,7 +392,7 @@
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
-	                        </div>
+	                    </div>
                         <div ng-show="complainant.lstCountry=='Other'"><label for="complainant_otherCountry"><span class="field-name">Other Country:</span></label>
                                 <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
                                           ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country')" 
@@ -456,7 +456,7 @@
 		                  <div class="form-group"><label for="incident_lstCountry" class="required"><span class="field-name">Identify the country where the incident occurred:</span> <strong class="required">(required)</strong></label>
 		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" required ng-model="incident.lstCountry" 
 		                                    ng-change="populateObjectProperty('incident.lstCountry', 'incident.country');
-		                                                   resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
+		                                               resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
 		                                    <option value="">Select Country</option>
 		                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                             		</select>
