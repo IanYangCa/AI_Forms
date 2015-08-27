@@ -81,20 +81,23 @@ formApp.directive('checkCountry', function(){
 			    	  var countryValue = ele.val();
 		    	   var language = $("html").attr("lang");
 			      	var lstCountriesObject;  
+			      	var requiredMessage;
 			      	if (language == "en") 
 					{
 			      		lstCountriesObject = scope.lstCountries;
+			      		requiredMessage=scope.requiredMessageE;
 			   	 	} 
 					else 
 					{	   	 		
 						lstCountriesObject = scope.lstCountriesF;
+						requiredMessage=scope.requiredMessageF;
 			   	 	}
 			   	 	angular.forEach(lstCountriesObject,function(val,key)
 			 			{
 			 				if(val.id==countryValue)
 			 				{
 								angular.element("#incident_otherCountry").prop("required",true);
-								angular.element("label[for='incident_otherCountry'] strong").html("(required)");
+								angular.element("label[for='incident_otherCountry'] strong").html(requiredMessage);
 								if(!angular.element("label[for='incident_otherCountry']").hasClass("required"))
 								{
 									angular.element("label[for='incident_otherCountry']").addClass("required");
@@ -250,6 +253,7 @@ formApp.directive('checkReportType', function() {
 							 angular.element("input[id='report_purpose_5']").prop("disabled", true);
 							 angular.element("input[id='report_purpose_6']").prop("disabled", true);
 						}	
+						 isShowFinalDateField=true;
 				}	
 				// incident report 
 				else if(arrayIdsMap[0] == "545655")
@@ -260,7 +264,7 @@ formApp.directive('checkReportType', function() {
 					angular.element("input[id='report_purpose_3']").prop("disabled", true);
 					angular.element("input[id='report_purpose_5']").prop("disabled", true);
 				 	angular.element("input[id='report_purpose_6']").prop("disabled", true);
-				 	isShowFinalDateField=true;
+				 
 				}
 				//voluntary report
 				else if(arrayIdsMap[0] == "545656")
@@ -271,7 +275,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
 					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-					 isShowFinalDateField=true;
+					
 				}
 				//prelim 10-day
 				else if(arrayIdsMap[0] == "545651"  )
@@ -282,7 +286,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-					isShowFinalDateField=true;
+					
 				}
 				else if(arrayIdsMap[0] == "545652")
 				{
@@ -292,7 +296,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-					isShowFinalDateField=true;
+					
 				}
 				else if(arrayIdsMap[0] == "545653"  )
 				{
@@ -302,7 +306,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-							isShowFinalDateField=true;
+							
 				}
 				else if(arrayIdsMap[0] =="545654")
 				{
@@ -312,6 +316,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
+				 	 isShowFinalDateField=true;
 					
 				}				
 				//CMDSNet
@@ -323,7 +328,7 @@ formApp.directive('checkReportType', function() {
 					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
 					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					 isShowFinalDateField=true;
+					
 				}
 			}
 			else if (arrayIdsMap.length==0)
@@ -350,14 +355,14 @@ formApp.directive('checkReportType', function() {
 				if(arrayIdsMap.indexOf("545651")>-1)
 				{
 					if(arrayIdsMap.indexOf("545652")>-1)
-					{						isShowFinalDateField=true; 
+					{						
 						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 						 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 					}
 					else if(arrayIdsMap.indexOf("545653")>-1)
-					{isShowFinalDateField=true;
+					{
 						 angular.element("input[id='report_purpose_1']").prop("disabled", true);						
 						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_0']").prop("disabled", false);						
@@ -369,12 +374,13 @@ formApp.directive('checkReportType', function() {
 						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
+						 isShowFinalDateField=true;
 					}
 				}
 				else if(arrayIdsMap.indexOf("545652")>-1)
 				{
 					if(arrayIdsMap.indexOf("545653")>-1)
-					{isShowFinalDateField=true;
+					{
 						 angular.element("input[id='report_purpose_0']").prop("disabled", true);						
 						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
@@ -386,6 +392,7 @@ formApp.directive('checkReportType', function() {
 						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
 						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
+						 isShowFinalDateField=true;
 					}					
 				}
 				else if(arrayIdsMap.indexOf("545653")>-1)
@@ -396,6 +403,7 @@ formApp.directive('checkReportType', function() {
 						 angular.element("input[id='report_purpose_1']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 						 angular.element("input[id='report_purpose_3']").prop("disabled", false);	
+						 isShowFinalDateField=true;
 					}
 				}
 			}	
@@ -486,16 +494,28 @@ formApp.directive('checkBoxList', function() {
 										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
 										 
 								}
+								else if(isMatch4)
+								{
+								
+									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
+									 
+			    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
+											if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+											 {
+												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
+												
+											 }
+								}
 								else
 								{
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
-									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
-									 
-		    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
-										if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
+										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
+										 
+										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
 										 {
-											 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
+											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
 											
 										 }
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
