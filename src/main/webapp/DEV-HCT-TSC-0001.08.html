@@ -57,7 +57,7 @@
 <div class="row">
 <div class="col-md-12">
 <ul class="list-inline margin-bottom-none">
-<li><a lang="fr" href="DEV-HCT-TSC-0002-008.html">Français</a></li>
+<li><a lang="fr" href="DEV-HCT-TSC-0002.08.html">Français</a></li>
 </ul>
 </div>
 </div>
@@ -177,12 +177,12 @@
       </div>
       <div class="row">
 	   		<div class="col-md-6 pull-left">
-	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email:</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
+	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
 	    				<input class="form-control required_group"  type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
 	    		</div>	    		
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
-				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code):</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
+				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
 	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>	    						
 	    		</div>
 	    	</div>
@@ -309,9 +309,9 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                     </div>
                     <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
                             </div>
                             <div class="form-group"><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
@@ -363,7 +363,7 @@
 		  	<div class="row">
 			  	<div class="col-md-3 pull-right">
 				  		<div class="form-group">
-				  		      	<label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
+				  		      	<label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
 				  		      	<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="HCT-TSC-0001.08" readonly="readonly"><br>
 				  		</div>		
 				</div>
@@ -372,13 +372,13 @@
 			  		<p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
 			  		<div class="col-md-3 pull-left">
                     	   <div class="form-group">
-				  		   		<label for="form_assignCaseNo"><span class="field-name">Case Number:</span></label>  
+				  		   		<label for="form_assignCaseNo"><span class="field-name">Case Number</span></label>  
 				    			<input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
 				    		</div>
 		            </div>
 			  		<div class="col-md-9 pull-right">				  		      	
 				  		  <div class="form-group"> 		     		
-				  		     	<label for="form_submissionNo"><span class="field-name">Submission Number:</span></label> 
+				  		     	<label for="form_submissionNo"><span class="field-name">Submission Number</span></label> 
 				    			<input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly"> 
 				    	  </div>				  		    	
 				  	</div>
