@@ -246,13 +246,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
                                                                           
      $scope.lstProductTypeF= [
-        {"id": "543829", "name": "Cellules, tissus, organes"},
+	    {"id": "543829", "name": "Cellules, tissus, organes"},
 	    {"id": "1", "name": "Instruments médicaux"},	   
         {"id": "543833", "name": "Médicaments à usage humain - Essai clinique"},
         {"id": "538297", "name": "Médicaments pour usage humain"},
         {"id": "538306", "name": "Médicaments vétérinaires"},
-        {"id": "538297", "name": "Médicaments pour usage humain"},
-        {"id": "1", "name": "Instruments médicaux"},
         {"id": "538305", "name": "Produits de santé naturels"},
         {"id": "538304", "name": "Radiopharmaceutiques"},
         {"id": "543830", "name": "Sang et les composantes du sang"},     
