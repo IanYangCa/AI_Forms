@@ -871,7 +871,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					scope.form = form;
 					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
 				}).error(function (data, status, headers, config, scope) {
-					alert("Form submission failed! " + status + data);
+					alert("Form submission failed! " + status);
 				});
 			},
 			
