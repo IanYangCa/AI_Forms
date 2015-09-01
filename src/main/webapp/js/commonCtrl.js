@@ -830,7 +830,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += 'CPS-SPC-003-008\r\n';
+				formData += scope.formIdentifier + "_" + scope.formEnvironment + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
