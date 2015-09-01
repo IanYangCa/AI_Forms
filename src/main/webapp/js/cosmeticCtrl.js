@@ -821,7 +821,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
        	                    
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008";    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08";    
 
     $scope.formDataChange = function() {
     	var language = $("html").attr("lang");	 

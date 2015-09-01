@@ -57,7 +57,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <div class="row">
 <div class="col-md-12">
 <ul class="list-inline margin-bottom-none">
-<li><a lang="en" href="DEV-HCT-TSC-0001-008.html">English</a></li>
+<li><a lang="en" href="DEV-HCT-TSC-0001.08.html">English</a></li>
 </ul>
 </div>
 </div>
@@ -151,7 +151,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				</div>
 				<div class="col-md-6 pull-right">
 					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
-					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas </span> <strong class="required">(obligatoire)</strong></label> 
+					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label> 
             			<input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
             				required  placeholder="ex.2014-000001" maxlength="11"/>
         			</div>
@@ -168,7 +168,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	    		</div>					           
            </div>
            <div class="col-md-6 pull-right">     		
-	      		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom) </span> <strong class="required">(obligatoire)</strong></label> 				
+	      		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label> 				
 	    						<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" maxlength="50"/>
 	    						</textarea>
 	    		</div>
@@ -176,12 +176,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       </div>
       <div class="row">
 	   		<div class="col-md-6 pull-left">
-	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel :</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
+	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
 	    				<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
 	    		</div>	    		
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
-				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) : </span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
+				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
 	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>	    						
 	    		</div>
 	    	</div>
@@ -307,9 +307,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                     </div>
                     <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
                             <div class="form-group" ><label for="document_documentType" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
@@ -361,7 +361,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		  	<div class="row">
 			  	<div class="col-md-3 pull-right">
 				  		<div class="form-group">
-				  		      	<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire :</span></label>
+				  		      	<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
 				  		      	<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="HCT-TSC-0002.08" readonly="readonly">
 				  		</div>		
 				</div>
@@ -370,13 +370,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 			  		<p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
 			  		<div class="col-md-3 pull-left">
 			  			<div class="form-group">
-				  		     	<label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>  
+				  		     	<label for="form_assignCaseNo"><span class="field-name">Nº de cas</span></label>  
 				    			<input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
 				    	</div>
 				    </div>
 			  		<div class="col-md-9 pull-right">				  		      	
 				  		  <div class="form-group"> 		     		
-				  		     	<label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label> 
+				  		     	<label for="form_submissionNo"><span class="field-name">Nº de soumission</span></label> 
 				    			<input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly"/> 
 				    	  </div>				  		    	
 				  	</div>
@@ -395,7 +395,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <br><br><br>
 
     <div class="panel panel-primary">
-          <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
+          <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
           <div class="panel-body">
               <div>
               	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
@@ -409,7 +409,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                   <div id="loadData">
                       <input type="file" id="loadfile"/><br>
                       <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                          Importer les données du formulaire
+                          Importer les données
                       </button>
                   </div>
               </div>
