@@ -74,7 +74,7 @@ formApp.directive('lowerLimit', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
  	         var thisElementVal = ele.val();
- 	         if(thisElementVal!='')
+ 	         if(scope.ingredient.lowerlimit!=undefined)
  	         {
  	        	ele.trigger("focus"); 	        	
  	        	var idStr = ele.attr("id");
@@ -95,7 +95,7 @@ formApp.directive('upperLimit', function() {
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {   
 	         var thisElementVal = ele.val();
-	         if(thisElementVal!='')
+	         if(scope.ingredient.upperlimit!=undefined)
  	         {
 	        	 ele.trigger("focus");
 	 	        	var idStr = ele.attr("id");
