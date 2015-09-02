@@ -473,7 +473,7 @@
     </div>   
     <div id="device">
     	<h2>Device</h2>
-    	<p>Use one sub-form per Device. Click on the Add Device button to add each additional Device. Click on the Remove button to remove a device. One sub-form is already provided.</p>
+    	<p><small>Use one sub-form per Device. Click on the Add Device button to add each additional device. Click on the Remove button to remove a device. One sub-form is already provided.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -571,7 +571,7 @@
 		                  </div>
 	                 </div>	            
 				 </fieldset>
-			     <p>Use one sub-form per Importer. Click on the Add Importer button to add each additional Importer. Click on the Remove button to remove an importer. One sub-form is already provided.</p>
+			     <p><small>Use one sub-form per Importer. Click on the Add Importer button to add each additional importer. Click on the Remove button to remove an importer. One sub-form is already provided.</small></p>
 			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
