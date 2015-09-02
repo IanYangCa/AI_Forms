@@ -282,7 +282,7 @@
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (area code and telephone number)</span> <strong class="required">(required)</strong></label>
+                   <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                              <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50"/>
                    </div>
               </div>
@@ -294,7 +294,7 @@
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (area code and fax number)</span> </label>
+                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
                              <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
                    </div>
               </div>
@@ -337,7 +337,7 @@
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="complainant_telephoneNumber"><span class="field-name">Telephone (area code and telephone number)</span></label>
+                   <div class="form-group"><label for="complainant_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
                              <input class="form-control" type="tel" id="complainant_telephoneNumber" name="complainant_telephoneNumber" ng-model="complainant.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                    </div>
               </div>
@@ -878,7 +878,7 @@
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Telephone (area code and telephone number)</span> <strong class="required">(required)</strong></label>
+									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
 				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" set-required-status required/>
 				                	</div>	    		    		
 						    	</div>
@@ -1013,7 +1013,7 @@
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (area code and telephone number)</span><br></label>
+									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
 				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 				                	</div>	    		    		
 						    	</div>
