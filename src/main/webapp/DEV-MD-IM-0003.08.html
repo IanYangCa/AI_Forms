@@ -142,7 +142,7 @@
             <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type:</span> <strong class="required">(required)</strong></label>
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
@@ -152,7 +152,7 @@
                     </div>          
                  </div>
                  <div class="col-md-6 pull-right">
-                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number:</span></label>
+                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
 	                            <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" placeholder="Reporter file number" maxlength="60"/>
                       </div>      
                  </div>               
@@ -160,7 +160,7 @@
             <div class="row">
 			  <div class="col-lg-4 col-md-6">
     			<fieldset class="checkboxFieldset">
-					<legend class="required">Report Purpose: <strong class="required">(required)</strong></legend>
+					<legend class="required">Report Purpose <strong class="required">(required)</strong></legend>
 					<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >					
 						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" check-report-type required="required"/>
 						<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
@@ -182,7 +182,7 @@
          <h2>Reporter</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you:</span> <strong class="required">(required)</strong></label>
+                   <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
                                 	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-reporter-type required>
                                    	<option value="">Select Reporter Type</option>
@@ -191,38 +191,38 @@
                     </div>
               </div>
               <div class="col-md-6 pull-right">
-                 	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name - no abbreviations):</span> <strong class="required">(required)</strong></label>
+                 	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
                               <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
                		</div>                 
               </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label>
+                   <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada)</span></label>
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true"/>
                    </div>
             </div>      
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">		
-            	   <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Address (number and street): </span> <strong class="required">(required)</strong></label>
+            	   <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
                              <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Address" required rows="1" cols="60" maxlength="100"></textarea>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">City:</span> <strong class="required">(required)</strong></label>
+                   <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
                              <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" required placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
                   </div>
             </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code:</span></label>
+                   <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code</span></label>
                              <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Country:</span> <strong class="required">(required)</strong></label>
+                   <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Country</span> <strong class="required">(required)</strong></label>
                              <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" required ng-model="submitter.lstCountry" 
                                    ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
@@ -236,21 +236,21 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                  <div class="form-group">
-                      <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province:</span> <strong class="required">(required)</strong></label>
+                      <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" required ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Select Province</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                  </div>
-	                  <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState" class="required"><span class="field-name">State:</span> <strong class="required">(required)</strong></label>
+	                  <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
 	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" required ng-model="submitter.lstState" 
 	                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                  </div>
-                      <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry" class="required"><span class="field-name">Other Country:</span> <strong class="required">(required)</strong></label>
+                      <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" required ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
                                           placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>
@@ -260,7 +260,7 @@
              <input type="hidden" id="submitter_country" ng-model="submitter.country" required value="">
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
-                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region" class="required"><span class="field-name">Region:</span> <strong class="required">(required)</strong></label>
+                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" required
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
@@ -271,31 +271,31 @@
          </div>         
          <div class="row">
               <div class="col-md-6 pull-left">
-               <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name): </span> <strong class="required">(required)</strong></label>
+               <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Name" maxlength="50"></textarea>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title:</span></label>
+                 <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
                                 <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
                 </div>
             </div>
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code):</span> <strong class="required">(required)</strong></label>
+                   <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                              <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email: </span></label>
+                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
                            <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
                  </div>
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code):</span> </label>
+                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
                              <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
                    </div>
               </div>
@@ -325,36 +325,36 @@
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='51751'" value="51751">
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="manufacturer_organizationName"  class="required"><span class="field-name required">Business Name (Full legal name - no abbreviations):</span> <strong class="required">(required)</strong></label>
+									 <div class="form-group"><label for="manufacturer_organizationName"  class="required"><span class="field-name required">Business Name (Full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
 					                          <textarea class="form-control" id="manufacturer_organizationName" name="manufacturer_organizationName" ng-model="manufacturer.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
-									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label>
+									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada)</span></label>
 				                               <input class="form-control" id="manufacturer_organizationIdentifier" name="manufacturer_organizationIdentifier" ng-model="manufacturer.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
 		               				 </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_address"class="required" ><span class="field-name">Address (number and street): </span> <strong class="required">(required)</strong></label>
+					                 <div class="form-group"><label for="manufacturer_address"class="required" ><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
 					                           <textarea class="form-control" id="manufacturer_address" name="manufacturer_address" ng-model="manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100" required></textarea>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="manufacturer_city" class="required"><span class="field-name">City:</span> <strong class="required">(required)</strong></label>
+					                 <div class="form-group"><label for="manufacturer_city" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
 					                           <textarea class="form-control" id="manufacturer_city" name="manufacturer_city" ng-model="manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50" required></textarea>
 					                 </div>
 					            </div>
 		          		   </div>
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_postalCode"><span class="field-name">Postal Code:</span></label>
+					                 <div class="form-group"><label for="manufacturer_postalCode"><span class="field-name">Postal Code</span></label>
 					                           <input class="form-control" type="text" id="manufacturer_postalCode" name="manufacturer_postalCode" ng-model="manufacturer.postalCode" placeholder="Postal Code" maxlength="10"/>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="manufacturer_lstCountry" class="required"><span class="field-name">Country:</span> <strong class="required">(required)</strong></label>
+					                 <div class="form-group"><label for="manufacturer_lstCountry" class="required"><span class="field-name">Country</span> <strong class="required">(required)</strong></label>
 					                          <select class="form-control" id="manufacturer_lstCountry_" name="manufacturer_lstCountry" ng-model="manufacturer.lstCountry" 
 					                           ng-change="populateObjectProperty('manufacturer.lstCountry', 'manufacturer.country');
                                                    resetCountryRelatedFields('manufacturer.otherCountry', 'manufacturer.lstProvince', 'manufacturer.lstState', 'manufacturer.region', 'manufacturer.provinceRegion')" required>
@@ -367,20 +367,20 @@
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                  <div class="form-group">
-					                       <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Other Country:</span> <strong class="required">(required)</strong></label>
+					                       <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
 					                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" ng-model="manufacturer.otherCountry" 
                                           					ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
                                           					placeholder="Other Country" rows="1" cols="30" maxlength="50"/>
                                           			</textarea>
 					                       </div>
-					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province:</span> <strong class="required">(required)</strong></label>
+					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
 					                                 <select class="form-control" id="manufacturer_lstProvince" name="manufacturer_lstProvince" ng-model="manufacturer.lstProvince"
 	                                						 ng-change="populateObjectProperty('manufacturer.lstProvince', 'manufacturer.provinceRegion')" required>
 	                                						<option value="">Select Province</option>
 	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                      </div>
-					                      <div ng-show="manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState" class="required"><span class="field-name">State:</span> <strong class="required">(required)</strong></label>
+					                      <div ng-show="manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
 					                                <select class="form-control" id="manufacturer_lstState" name="manufacturer_lstState" ng-model="manufacturer.lstState" 
 	                                					   ng-change="populateObjectProperty('manufacturer.lstState', 'manufacturer.provinceRegion')" required>
 	                                					  <option value="">Select State</option>
@@ -392,7 +392,7 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
-					                    <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_region" class="required" ><span class="field-name">Region:</span></label>
+					                    <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_region" class="required" ><span class="field-name">Region</span></label>
 					                              <textarea class="form-control" id="manufacturer_region" name="manufacturer_region" ng-model="manufacturer.region" 
 	                                     		  			 ng-change="populateObjectProperty('manufacturer.region', 'manufacturer.provinceRegion')"  
 	                                      		  			placeholder="Region" rows="1" cols="30" maxlength="50">
@@ -404,36 +404,36 @@
 				        	</div>				        	
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
-						             <div class="form-group"><label for="manufacturer_personName" class="required"><span class="field-name">Name (first name and last name): </span> <strong class="required">(required)</strong></label>
+						             <div class="form-group"><label for="manufacturer_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
 						                       <textarea class="form-control" type="text" id="manufacturer_personName" name="manufacturer_personName" ng-model="manufacturer.personName"  required placeholder="Name" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
-									 <div class="form-group"><label for="manufacturer_titleWithinOrganization"><span class="field-name">Title:</span> <strong class="required">(required)</strong></label>
+									 <div class="form-group"><label for="manufacturer_titleWithinOrganization"><span class="field-name">Title</span> <strong class="required">(required)</strong></label>
 				                               <textarea class="form-control" id="manufacturer_titleWithinOrganization" name="manufacturer_titleWithinOrganization" ng-model="manufacturer.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
-									 <div class="form-group"><label for="manufacturer_email"><span class="field-name">Email: </span><br></label>
+									 <div class="form-group"><label for="manufacturer_email"><span class="field-name">Email</span><br></label>
 				                                <input class="form-control" type="email" id="manufacturer_email" name="manufacturer_email" ng-model="manufacturer.email" placeholder="email@example.com" maxlength="50"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="manufacturer_telephoneNumber" class="required"><span class="field-name">Telephone (including area code):</span> <strong class="required">(required)</strong></label>
+									<div class="form-group"><label for="manufacturer_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
 				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" required/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>						   
 					    	<div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Fax (including area code):</span> </label>
+                                      <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
                                                 <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Fax" maxlength="50"/>
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer:</span></label>
+                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturer" value="{{obj.id}}">{{obj.name}}</option>
@@ -443,7 +443,7 @@
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="manufacturer_reportedDate"><span class="field-name">Date reported to the manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+                                      <div class="form-group"><label for="manufacturer_reportedDate"><span class="field-name">Date reported to the manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 	                      			 </div>
@@ -456,7 +456,7 @@
          <h2>Recall</h2>         
          <div class="row">
               <div class="col-sm-10">
-                   <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Reason of Recall:</span> <strong class="required">(required)</strong></label><br>
+                   <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Reason of Recall</span> <strong class="required">(required)</strong></label><br>
 	                    <small>Characters remaining: <span>{{1500-incident.incidentDescription.length}}</span></small>
 	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Reason of Recall" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
 	               </div>    
@@ -464,7 +464,7 @@
         </div>
         <div class="row">
              <div class="col-sm-10">
-                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated:</span></label><br>
+                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated</span></label><br>
 	                    <small>Characters remaining: <span>{{1500-incident.otheroRecalloJurisdictionsoTxt.length}}</span></small>
 	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="List the jurisdictions and the dates the recall was initiated" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
 	               </div>    
@@ -473,139 +473,140 @@
     </div>   
     <div id="device">
     	<h2>Device</h2>
+    	<p><small>Use one sub-form per Device. Click on the Add Device button to add each additional device. Click on the Remove button to remove a device. One sub-form is already provided.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Health Canada Case Number:</span></label>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Health Canada Case Number</span></label>
 		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number (assigned by Health Canada when you submit): </span></label>
+		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number</span></label>
 		                                 <input class="form-control" type="text" number_format id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
-	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Device Name (including Model name, if applicable):</span> <strong class="required">(required)</strong></label>
+	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Device Name (including Model name, if applicable)</span> <strong class="required">(required)</strong></label>
 	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" rows="1" cols="40" maxlength="100"></textarea>
 	                      </div>
                      </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada):</span></label>
+	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device Identification no. (assigned by Health Canada)</span></label>
 	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device Identification no." maxlength="50"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference number (known as Device Identifier within Health Canada):</span> <strong class="required">(required)</strong></label>
+	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference number (known as Device Identifier within Health Canada)</span> <strong class="required">(required)</strong></label>
 	                                 <input class="form-control" type="text" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Catalog or Reference number" maxlength="50"/>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version:</span></label>
+	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version</span></label>
 	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" maxlength="60"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number:</span></label>
+	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number</span></label>
 	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45"/>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number:</span></label>
+	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> number</span></label>
 	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature number" maxlength="60"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier:</span></label>
+	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier</span></label>
 		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" maxlength="60"/>
 		                   </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number:</span></label>
+	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
 	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_quantityManufactured_{{$index}}" class="required"><span class="field-name">Number of affected units of the device manufactured in Canada:</span> <strong class="required">(required)</strong></label>
+	                       <div class="form-group"><label for="device_quantityManufactured_{{$index}}" class="required"><span class="field-name">Number of affected units of the device manufactured in Canada</span> <strong class="required">(required)</strong></label>
 	                                 <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                       </div> 
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
-		                   <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Number of affected units of the device imported into Canada:</span></label>
+		                   <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Number of affected units of the device imported into Canada</span></label>
 	                                 <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" placeholder="Number of affected units of the device imported into Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                       </div> 
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                        <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Number of affected units of the device sold in Canada:</span></label>
+	                        <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Number of affected units of the device sold in Canada</span></label>
 	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" placeholder="Number of affected units of the device sold in Canada" rows="1" cols="40" maxlength="255"></textarea>
 	                       </div>  
 	                  </div>
                  </div>
                  <fieldset>
-					<legend>Period during which the affected units of the device were distributed in Canada:</legend>
+					<legend>Period during which the affected units of the device were distributed in Canada</legend>
 	                 <div class="row">
 		                  <div class="col-md-6 pull-left">
-		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                                 <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
 		                                      ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 		                       </div> 
 			                   
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
-		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">End Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">End Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                                 <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
 		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 		                       </div>   
 		                  </div>
 	                 </div>	            
 				 </fieldset>
-			     <p>Use one sub-form per Importer. Click on the Add Importer button to add each additional Importer. Click on the Remove button to remove an importer. One sub-form is already provided.</p>
+			     <p><small>Use one sub-form per Importer. Click on the Add Importer button to add each additional importer. Click on the Remove button to remove an importer. One sub-form is already provided.</small></p>
 			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (Full legal name - no abbreviations):</span></label>
+					                 <div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (Full legal name - no abbreviations)</span></label>
 					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
 					                 </div>
 					            </div>
 								<div class="col-md-6 pull-right"> 
-									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID (assigned by Health Canada):</span></label>
+									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID (assigned by Health Canada)</span></label>
 				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
 		               				 </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="organization_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address (number and street): </span></label>
+					                 <div class="form-group"><label for="organization_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address (number and street)</span></label>
 					                           <textarea class="form-control" id="organization_address_{{$parent.$index}}{{$index}}" name="organization_address_{{$parent.$index}}{{$index}}" ng-model="organization.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
 					                 </div>
 					            </div>
 					             <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="organization_city_{{$parent.$index}}{{$index}}"><span class="field-name">City:</span></label>
+					                 <div class="form-group"><label for="organization_city_{{$parent.$index}}{{$index}}"><span class="field-name">City</span></label>
 					                           <textarea class="form-control" id="organization_city_{{$parent.$index}}{{$index}}" name="organization_city_{{$parent.$index}}{{$index}}" ng-model="organization.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
 					                 </div>
 					            </div>
 		          		   </div>
 		          		   <div class="row">
 					           <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Postal Code:</span></label>
+					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Postal Code</span></label>
 					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Postal Code" maxlength="10"/>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
-					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country:</span></label>
+					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country</span></label>
 					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}" ng-model="organization.lstCountry" 
                                     				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
                                                       resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
@@ -618,7 +619,7 @@
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-right">
 					              	  <div class="form-group">					                       
-					                       <div ng-show="organization.lstCountry=='Other'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region:</span></label>
+					                       <div ng-show="organization.lstCountry=='Other'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region</span></label>
 					                                 <textarea class="form-control" id="organization_region_{{$parent.$index}}{{$index}}" name="organization_region_{{$parent.$index}}{{$index}}" ng-model="organization.region" 
 	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.region)" 
 	                                      		  			placeholder="Region" rows="1" cols="30" maxlength="50">
@@ -629,19 +630,19 @@
 					            </div>
 					            <div class="col-md-6 pull-left">
 					                <div class="form-group">
-					                         <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country:</span></label>
+					                         <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
 					                                   <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
                                           					placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>
 					                        </div>
-					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province:</span></label>
+					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}" ng-model="organization.lstProvince" 
 	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)">
 	                                						<option value="">Select Province</option>
 	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                       </div>
-					                       <div ng-show="organization.lstCountry=='United States'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">State:</span></label>
+					                       <div ng-show="organization.lstCountry=='United States'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">State</span></label>
 					                                 <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}" ng-model="organization.lstState" 
 	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)">
 	                                					  <option value="">Select State</option>
@@ -654,24 +655,24 @@
  				           </div>
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
-						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Name: (first name and last name)</span></label>
+						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Name (first name and last name)</span></label>
 						                       <textarea class="form-control" type="text" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Name" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
-									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title:</span></label>
+									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title</span></label>
 				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						    <div class="col-md-6 pull-left">	    		
-									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code):</span><br></label>
+									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
 				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 				                	</div>	    		    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">  
-									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email: </span><br></label>
+									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
 				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="email@example.com" maxlength="50"/>
 				                	</div>
 						    	</div>
@@ -679,12 +680,12 @@
 						   </div>
 						   <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Fax (including area code):</span> </label>
+                                      <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Fax (including area code)</span> </label>
                                                 <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Fax" maxlength="50"/>
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization:</span></label>
+                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
                             	                    <option value="">Select Was the incident reported</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedImporter" value="{{obj.id}}">{{obj.name}}</option>
@@ -694,7 +695,7 @@
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+                                      <div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 	                      			 </div>
@@ -725,7 +726,7 @@
             <h2>Investigation and Corrective Actions</h2>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk:</span> <strong class="required">(required)</strong></label><br>
+                    <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk</span> <strong class="required">(required)</strong></label><br>
                          <small>Characters remaining: <span>{{1500-investigation.incidentDescription.length}}</span></small>
                          <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk" rows="5" cols="100" maxlength="1500" required></textarea>
                     </div>
@@ -733,7 +734,7 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification:</span> <strong class="required">(required)</strong></label>
+                    <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification</span> <strong class="required">(required)</strong></label>
                             <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
                             	<option value="">Select Health Risk Classification</option>
                             	<option ng-repeat="obj in lstHealthRiskClassification" value="{{obj.id}}">{{obj.name}}</option>
@@ -743,7 +744,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed Recall Strategy and Actions to Prevent Recurrence:</span></label><br>
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed Recall Strategy and Actions to Prevent Recurrence</span></label><br>
                          <small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small>
                          <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
@@ -751,7 +752,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Results of Recall and Actions Taken to Prevent Recurrence:</span></label><br>
+                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Results of Recall and Actions Taken to Prevent Recurrence</span></label><br>
                          <small>Characters remaining: <span>{{1500-investigation.correctiveMeasureExplanation.length}}</span></small>
                          <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Results of Recall and Actions Taken to Prevent Recurrence" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
@@ -759,13 +760,13 @@
            </div> 
            <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Proposed Recall Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+                     <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Proposed Recall Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_proposedRecallStartDate" name="investigation_proposedRecallStartDate" 
                                        ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                     <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Proposed Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+                     <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Proposed Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_proposedRecallCompletnDate" name="investigation_proposedRecallCompletnDate" 
                                        ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
                     </div>
@@ -773,7 +774,7 @@
            </div>
            <div class="row">
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
-                     <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>):</span></label>
+                     <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
                                        ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
                     </div>
@@ -800,9 +801,9 @@
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                     </div>
                     <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
+                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}:</span></label>
+                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
                             </div>                         
                             <div class="form-group">
@@ -859,7 +860,7 @@
                         <div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0003.08" readonly="readonly">
                                 </div>
                              </div>
@@ -868,7 +869,7 @@
                             <p>The submission number is assigned by Health Canada when you submit the form online.</p>
                             <div class="col-md-3 pull-left">
                                  <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
+                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>                            
