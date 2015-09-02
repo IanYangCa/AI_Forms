@@ -477,7 +477,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>   
     <div id="device">
     	<h2>Instrument</h2>
-    	<p>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton Ajouter un instrument pour ajouter un instrument. Cliquez sur le bouton Enlever pour enlever un instrument. Un sous-formulaire est déjà fourni.</p>
+    	<p><small>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton Ajouter un instrument pour ajouter un instrument. Cliquez sur le bouton Enlever pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -575,7 +575,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                  </div>
 	                 </div>	            
 				 </fieldset>
-			     <p>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton Ajouter un importateur pour ajouter un importateur. Cliquez sur le bouton Enlever pour enlever un importateur. Un sous-formulaire est déjà fourni.</p>
+			     <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton Ajouter un importateur pour ajouter un importateur. Cliquez sur le bouton Enlever pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
