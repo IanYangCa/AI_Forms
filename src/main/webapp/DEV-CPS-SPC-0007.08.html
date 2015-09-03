@@ -500,12 +500,12 @@
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="contact_email_{{$index}}" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
-		                                <input class="form-control required_group"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
+		                                <input class="form-control required_group_{{$index}}"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50"/>
 		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">	    		
 							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
-		                                <input class="form-control required_group"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+		                                <input class="form-control required_group_{{$index}}"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50"/>
 		                	</div>
 				    	</div>
 				    </div>
@@ -862,14 +862,9 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    $.validator.addMethod('required_group', function(value, element) {
-        var $module = $(element).parents();
-        return $module.find('.required_group:filled').length;
-    }, 'Please fill out either telephone or email or both.');
-
-    $.validator.addClassRules('required_group', {
-        'required_group': true
-    });
+	validateGroup('required_group', 'An email or telephone is required.');
+	
+	validateGroup('required_group_0', 'An email or telephone is required.');
 });
 </script>
 <!--<![endif]-->

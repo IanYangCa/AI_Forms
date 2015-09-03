@@ -287,6 +287,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
+	
 	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// Set focus on the first element of the newly added contact block.
     	// Note: args[0] is the current index ng repeat (contact).
@@ -295,6 +296,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
+    		validateGroup('required_group_' + + args[0], 'An email or telephone is required.');
     	}
     });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
