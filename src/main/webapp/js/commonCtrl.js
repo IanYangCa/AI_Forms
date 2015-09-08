@@ -636,7 +636,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			checkFileNameLength:function(filename)
 			{
 				var isMatch=false;
-				var maxLength = 10;
+				var maxLength = 128;
 				//angular.forEach(documents, function(value, key) {
 				//    if(value.fileName.length>maxLength)
 				if(filename.length>maxLength)
