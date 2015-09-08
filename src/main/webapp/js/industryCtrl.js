@@ -348,16 +348,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     
     // Note the values in this array are stored in a alphabetical order based on english values
     $scope.reportPurposes = [
-	    {"text":"14(2) - Information regarding incident (Section 7 not required)","id":"518073", "isSelected":false},
-        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)","id":"518074", "isSelected":false},
-        {"text":"Notification - evaluated as not an incident", 	"id":"518075", "isSelected":false}
+	    {"text":"14(2) - Information regarding incident (Section 7 not required)","id":"545623", "isSelected":false},
+        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)","id":"545624", "isSelected":false},
+        {"text":"Notification - evaluated as not an incident", 	"id":"545627", "isSelected":false}
     ];
 	
     // Note the values in this array are stored in a alphabetical order based on french values
 	$scope.reportPurposesF = [
-	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", "id":"518073", "isSelected":false},
-	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 	"id":"518074", "isSelected":false},
-	    {"text":"Déclaration - non-considéré comme un incident","id":"518075", "isSelected":false}
+	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", "id":"545623", "isSelected":false},
+	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 	"id":"545624", "isSelected":false},
+	    {"text":"Déclaration - non-considéré comme un incident","id":"545627", "isSelected":false}
 	];
     
     $scope.lstProductFromWhom = [
