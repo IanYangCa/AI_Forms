@@ -317,6 +317,7 @@ formApp.directive('checkReportType', function() {
 				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
 				 	 isShowFinalDateField=true;
+				 	
 					
 				}				
 				//CMDSNet
@@ -492,6 +493,11 @@ formApp.directive('checkBoxList', function() {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
 										 }
 										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
+										 if(scope.investigation!=undefined || scope.investigation!=null)
+										 {
+											 scope.investigation.predictedFinalDate ="";
+										 }
+										 
 										 
 								}
 								else if(isMatch4)
@@ -521,6 +527,10 @@ formApp.directive('checkBoxList', function() {
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
+										 }
+										 if(scope.investigation!=undefined || scope.investigation!=null)
+										 {
+											 scope.investigation.predictedFinalDate ="";
 										 }
 								}
 	           });
