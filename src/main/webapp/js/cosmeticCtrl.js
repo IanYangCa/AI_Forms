@@ -287,6 +287,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			});
       	}
 	};
+	
 	$scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// Set focus on the first element of the newly added contact block.
     	// Note: args[0] is the current index ng repeat (contact).
