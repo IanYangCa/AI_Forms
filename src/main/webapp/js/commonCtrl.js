@@ -43,6 +43,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
+					$scope.fileNameLengthExceedMsg=commonCtrlMessages.fileNameLengthExceedMsg_en;
 					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_en;
 					
 					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_en;
@@ -72,6 +73,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
+					$scope.fileNameLengthExceedMsg=commonCtrlMessages.fileNameLengthExceedMsg_fr;
 					$scope.fileUploadSuccessMsg=commonCtrlMessages.fileUploadSuccessMsg_fr;
 					
 					$scope.numFileUploadMsg=commonCtrlLabels.numFileUploadMsg_fr;
@@ -459,7 +461,7 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		return {
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
-					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,documents,commonCtrlMethods,scope) {	
+					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				if (files && files.length) 
 				{ 		      	    
 					//store list of rejcted files
@@ -477,6 +479,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 							var errorMessage="";
 						var	isFileRejected=false;
 							fileCheckingError.splice(1);
+							//Check for filename length
+							isMatch =commonCtrlMethods.checkFileNameLength(filename);
+							errorMessage=fileNameLengthExceedMsg;
+							if(isMatch)
+							{
+								//stores a list of file error messages
+								fileCheckingError.push({'errorMessage':errorMessage});
+								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							};						
+							
 							//Check for duplicate files
 							isMatch =commonCtrlMethods.checkDuplicateFiles(filename,documents);
 							errorMessage=duplicationMsg;
@@ -621,6 +633,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		    	// Set focus on the subscribe link in the next section.
 		    	angular.element("#" + idOfFirstElementInNextSection).focus();
 			},
+			checkFileNameLength:function(filename)
+			{
+				var isMatch=false;
+				var maxLength = 10;
+				//angular.forEach(documents, function(value, key) {
+				//    if(value.fileName.length>maxLength)
+				if(filename.length>maxLength)
+				    {		      	   		
+				    	return isMatch=true;
+					}
+			   // });
+				return isMatch;
+			},			
 			//Check for duplicate files based on data url which compares file content
 			checkDuplicateFilesDataURL:function(e,documents)
 			{
@@ -1115,12 +1140,14 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		mimeTypeNotAcceptMsg_en : '******Mimetype is not accepted.  *****',
 		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****',
 		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
-		fileUploadSuccessMsg_en:'************File upload successful***********',
+		fileNameLengthExceedMsg_en : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters ****',
+		fileUploadSuccessMsg_en:'************File upload successful***********',		
 		
 		duplicationMsg_fr : '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)',
 		mimeTypeNotAcceptMsg_fr : '******Type de fichier non accepté.  *****(fr)',
 		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)',
 		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
+		fileNameLengthExceedMsg_fr : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters **** (fr)',
 		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
 	};
 });

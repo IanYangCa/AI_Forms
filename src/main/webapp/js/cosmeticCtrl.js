@@ -208,7 +208,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		//the messages are properly set based on language.  
 		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
 		// Start: handle adding/removing documents  
 		$scope.fileCheckingError=[{'errorMessage':''}];
 		$scope.fileSuccessMessage={'successMessage':''};
@@ -295,6 +295,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
+    		validateGroup('required_group_' + + args[0], 'An email or telephone is required.');
     	}
     });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
