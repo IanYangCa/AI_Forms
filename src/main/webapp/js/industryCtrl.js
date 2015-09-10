@@ -545,6 +545,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     	}
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+	
+    //START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue = function (valueFrom, valueTo) {
@@ -601,11 +606,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
    	 	// Empty previous values from array in order to store the new values.
 	 	$scope.report.reportPurposes.lkpPurposeId = [];
 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
-        
+	    $scope.saveHiddenFieldValues();
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
+    
+    $scope.saveHiddenFieldValues = function()
+    {
+   	$scope.form.formIdentifier="CPS-SPC-0003.08";
+   	var language = $("html").attr("lang");
+     	var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+  	 	} 
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=1;
+   	 $scope.submission.lkpCaseTypeId=51604;
+   	 $scope.submission.subjectDefId=1;
+   	 $scope.submission.lkpSubmissionTypeId=1532;
+    }
 
     $scope.importFormData = function() {
     	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
@@ -626,7 +651,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
    	 	// Empty previous values from array in order to store the new values.
 	 	$scope.report.reportPurposes.lkpPurposeId = [];
 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
-	    
+	    $scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
         											  $scope.nameSpace, $scope, $http);

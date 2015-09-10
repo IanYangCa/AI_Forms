@@ -123,6 +123,8 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	
+	
 	$scope.$on('$locationChangeStart', function( event ) {
 	        var answer = confirm("Are you sure you want to leave this page?")
 	        if (!answer) {
@@ -535,7 +537,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
     //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
-	// CONFIRM BOX MESSAGES
+    // CONFIRM BOX MESSAGES
 	$scope.deleteOtherProductMsg="other product name";
 	$scope.deleteContactMsg="contact";
 	$scope.deleteIngredientMsg="ingredient";
@@ -698,6 +700,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
+		//START OF SUBMISSION AND FORM
+		$scope.submission={};
+		$scope.form={};
+		//END OF SUBMISSION AND FORM
+		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
@@ -809,8 +816,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'product',
                              'contacts',
                              'ingredients',
-                             'documents',
-                             'admin'];
+                             'documents'];
 
 	$scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
@@ -853,11 +859,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
 		$scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
 		$scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
-	
+		$scope.saveHiddenFieldValues();
 		commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 					$scope.exportExclusions,
 					$scope.nameSpace, $scope)
     };
+    
+    $scope.saveHiddenFieldValues = function()
+    {
+   	$scope.form.formIdentifier="CPS-SPC-0007.08";
+   	var language = $("html").attr("lang");
+     	var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+  	 	} 
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=1;
+   	 $scope.submission.lkpCaseTypeId=51609;
+   	 $scope.submission.subjectDefId=1;
+   	 $scope.submission.lkpSubmissionTypeId=1533;
+    }
 
     $scope.importFormData = function() {
 		var checkBoxArrays = 
@@ -896,7 +922,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 $scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
     	 $scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
     	 $scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
- 
+    	 $scope.saveHiddenFieldValues();
 		 var xmlDoc = commonCtrlMethods.submitFormData(
 	   				$scope.exportSections,
 	   				$scope.exportExclusions,

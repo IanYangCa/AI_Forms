@@ -206,6 +206,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
     };
     // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+	//START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
 	$scope.deleteContactMsg = "contact";
@@ -218,8 +222,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
             				 'submitter',
             				 'contacts',           
             				 'product',
-            				 'documents',
-            				 'admin'];
+            				 'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
@@ -232,12 +235,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.formDataChange = function() {
     	var language = $("html").attr("lang");    	
    	 	var reportPurposeObject;
- 	    
+   	 	$scope.saveHiddenFieldValues();
    	 	commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
 
+    $scope.saveHiddenFieldValues = function()
+    {
+   	$scope.form.formIdentifier="FD-DA-0001.08";
+   	var language = $("html").attr("lang");
+     	var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+  	 	} 
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=2;
+   	 $scope.submission.lkpSubmissionTypeId=1535;
+    }
+    
     $scope.importFormData = function() {
     	commonCtrlMethods.formDataImport($scope);
     };
@@ -245,7 +266,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.exportModel = function () {
         var language = $("html").attr("lang");       
    	 	var reportPurposeObject;   	 	
- 	
+   	 	$scope.saveHiddenFieldValues();
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
         											  $scope.nameSpace, $scope, $http);

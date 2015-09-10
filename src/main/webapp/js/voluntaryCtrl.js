@@ -160,7 +160,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
-     
+    
+	//START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
+    
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
@@ -340,8 +345,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                     	     'submitter',         	     
                     	     'incident', 
                     	     'products',                    	     
-                    	     'documents',
-                    	     'admin'];
+                    	     'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
                                {'section': 'products.product', 'fields': [{'name': 'assignCaseNo'}]},
@@ -353,16 +357,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08";
 
     $scope.formDataChange = function() {
+    	$scope.saveHiddenFieldValues();
         commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
     };
+    
+    $scope.saveHiddenFieldValues = function()
+    {
+   	$scope.form.formIdentifier="MD-IM-0005.08";
+   	var language = $("html").attr("lang");
+     	var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+  	 	} 
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=3;
+   	 $scope.submission.lkpCaseTypeId=1;
+   	 $scope.submission.subjectDefId=1;
+   	 $scope.submission.lkpSubmissionTypeId=1;
+    }
 
     $scope.importFormData = function() {     	
      	commonCtrlMethods.formDataImport($scope);         
     };
      
     $scope.exportModel = function () {
+    	$scope.saveHiddenFieldValues();
 		var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
     };
     

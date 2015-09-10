@@ -755,7 +755,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
     //----------------------------END OF DEVICES---------------------------------------------------------------------------
-     
+    
+	//START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
+    
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
      	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
@@ -1215,8 +1220,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                     	     'incident', 
                     	     'devices',
                     	     'investigation',
-                    	     'documents',
-                    	     'admin'];
+                    	     'documents'];
 
      $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
                                {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}, {'name': 'weightOption'}, {'name': 'weightLbs'}]},
@@ -1244,11 +1248,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	 	$scope.report.reportPurposes.lkpPurposeId = [];
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
  	    $scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
+ 	    $scope.saveHiddenFieldValues();
  	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
      };
 
+     $scope.saveHiddenFieldValues = function()
+     {
+    	$scope.form.formIdentifier="MD-IM-0001.08";
+    	var language = $("html").attr("lang");
+      	var languageId;     	 	
+      	if (language == "en")
+      	{ 
+      		languageId = 512051;
+   	 	} 
+      	else
+      	{  
+      		languageId = 512052;
+   	 	} 
+    	 $scope.form.formLang=languageId;
+    	 $scope.submission.prgrmId=3;
+    	 $scope.submission.lkpCaseTypeId=545590;
+    	 $scope.submission.subjectDefId=1;
+    	 $scope.submission.lkpSubmissionTypeId=1537;
+     }
+     
      $scope.importFormData = function() {
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
@@ -1270,7 +1295,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
   	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 		//Method to set case subtype based on report type
 		$scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
-		
+		$scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections, $scope.exportExclusions, $scope.nameSpace, $scope, $http);
      };
      
