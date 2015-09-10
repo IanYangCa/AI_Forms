@@ -378,9 +378,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
   	 	} 
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=3;
-   	 $scope.submission.lkpCaseTypeId=1;
+   	 $scope.submission.lkpCaseTypeId=545590;
    	 $scope.submission.subjectDefId=1;
-   	 $scope.submission.lkpSubmissionTypeId=1;
+   	 $scope.submission.lkpSubmissionTypeId=1538;
     }
 
     $scope.importFormData = function() {     	
