@@ -2,18 +2,18 @@
 <package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08">
     <form>
         <formIdentifier>CPS-SPC-0001.08</formIdentifier>
-        <formLang>en</formLang>
+        <formLang>512051</formLang>
     </form>
     <report>
         <lkpReportTypeId>52386</lkpReportTypeId>
         <lkpProductTypeId>52183</lkpProductTypeId>
     </report>
     <submission>
+        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
         <prgrmId>1</prgrmId>
         <lkpCaseTypeId>51605</lkpCaseTypeId>
         <subjectDefId>1</subjectDefId>
         <lkpSubmissionTypeId>1531</lkpSubmissionTypeId>
-        <lkpCaseSubtypeId>51623</lkpCaseSubtypeId>
     </submission>
     <submitter>
         <lkpContactContextId>51746</lkpContactContextId>
