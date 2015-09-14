@@ -235,10 +235,10 @@
 	                                <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 	                       </select>	                      
 	                  </div>
-                      <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Other Country:</span></label>
+                      <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
                            <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                      ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                     placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>                           
+                                     placeholder="Autre pays" rows="1" cols="30" maxlength="50"/></textarea>                           
                       </div>
                  </div>
              </div>
@@ -328,7 +328,7 @@
 	    </div>
     	<div class="row">
 	         <div class="col-lg-9 pull-left">
-	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date de l'incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date de l'incident </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
 	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />	                  
 	              </div>	              
@@ -593,7 +593,7 @@
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
-					                    <div ng-show="product.retailer.lstCountry=='Autre'"><label for="retailer_region_{{$parent.$index}}{{$index}}"><span class="field-name">R♪0gion:</span></label>
+					                    <div ng-show="product.retailer.lstCountry=='Autre'"><label for="retailer_region_{{$parent.$index}}{{$index}}"><span class="field-name">Région</span></label>
 					                         <textarea class="form-control" id="retailer_region_{{$parent.$index}}{{$index}}" name="retailer_region_{{$parent.$index}}{{$index}}" ng-model="product.retailer.region" 
 	                                     		  		ng-change="populateObjectPropertyNgRepeatSection('products.product.retailer',$index,sectionIndex,'provinceRegion',product.retailer.region)"  
 	                                      		  		placeholder="Région" rows="1" cols="30" maxlength="50">
@@ -765,7 +765,7 @@
                 <div id="loadData">
                     <input type="file" id="loadfile"/><br>
                     <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Téléversez les données
+                        Importer les données
                     </button>
                 </div>
             </div>
