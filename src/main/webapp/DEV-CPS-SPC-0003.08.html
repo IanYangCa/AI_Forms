@@ -383,7 +383,7 @@
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Incident Type</span> <strong class="required">(required)</strong></label>
                                      <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
-                                                ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId')" required>
+                                                ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Select Incident Type</option>
                                                 <option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>

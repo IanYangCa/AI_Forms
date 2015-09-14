@@ -513,8 +513,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//END OF SUBMISSION AND FORM
 	
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
-    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
+    	if (index == 0) {
+    		commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    	}
     };
     
     $scope.populateObjectProperty= function (valueFrom, valueTo) {
