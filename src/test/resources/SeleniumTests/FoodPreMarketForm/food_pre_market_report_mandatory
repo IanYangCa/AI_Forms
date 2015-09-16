@@ -47,6 +47,11 @@
 	<td>label=Canada</td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Yukon</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=submitter_personName</td>
 	<td>Jane Doe</td>
