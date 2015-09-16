@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
         wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Application for Pre-Market Approval of Certain Food Products</title>
+<title>Application for the Approval of Certain Food Products, Prior to Market Entry</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="description" content="Health Canada Forms">
@@ -130,7 +130,7 @@
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Application for Pre-Market Approval of Certain Food Products</h1>
+  <h1 property="name" id="wb-cont">Application for the Approval of Certain Food Products, Prior to Market Entry</h1>
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
@@ -217,7 +217,7 @@
                     <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Country</span> <strong class="required">(required)</strong></label>
                                      <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" required
                                                  ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')" check-country>
                                         <option value="">Select a Country</option>
                                         <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
@@ -225,8 +225,8 @@
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group">
-                             <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
-                                    <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
+                             <div ng-show="submitter.lstCountry=='Other'" class="required"><label for="submitter_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+                                    <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                               ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
                                               placeholder="Other Country" rows="1" cols="30" maxlength="50">
                                     </textarea>
@@ -238,21 +238,21 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group">
-                        <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+                        <div ng-show="submitter.lstCountry=='Canada'" class="required"><label for="submitter_lstProvince"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
                                <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
                                     <option value="">Select a Province</option>
                                     <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
+                        <div ng-show="submitter.lstCountry=='United States'" class="required"><label for="submitter_lstState"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
                                     <option value="">Select a State</option>
                                     <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
+                        <div ng-show="submitter.lstCountry=='Other'" class="required"><label for="submitter_region"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region"
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')"
                                           placeholder="Region" rows="1" cols="30" maxlength="50">
@@ -281,12 +281,12 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
+                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span><br> <strong class="required">(required)</strong></label>
                                 <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
+                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(required)</strong></label>
                                 <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50"/>
                     </div>
                 </div>
@@ -561,7 +561,7 @@
                         <div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier:</span></label>
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="FD-DA-0001.08" readonly="readonly">
                                 </div>
                              </div>
@@ -570,13 +570,13 @@
                             <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
                             <div class="col-md-3 pull-left">
                     	   <div class="form-group">
-                                            <label for="form_assignCaseNo"><span class="field-name">Case Number:</span></label>
+                                            <label for="form_assignCaseNo"><span class="field-name">Case Number</span></label>
                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
                             </div>
 		            </div>
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number:</span></label>
+                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>

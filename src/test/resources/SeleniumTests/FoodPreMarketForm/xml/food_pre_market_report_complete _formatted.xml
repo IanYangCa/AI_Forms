@@ -1,70 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08">
-    <form>
-        <formIdentifier>FD-DA-0001.08</formIdentifier>
-        <formLang>en</formLang>
-        <formEnvironment>DEV</formEnvironment>
-    </form>
-    <submission>
-        <prgrmId>2</prgrmId>
-        <lkpCaseTypeId>527061</lkpCaseTypeId>
-        <lkpCaseSubtypeId>531056</lkpCaseSubtypeId>
-        <subjectDefId>1</subjectDefId>
-    </submission>
-    <submitter>
-        <lkpContactContextId>531062</lkpContactContextId>
-        <organizationName>Loblaws</organizationName>
-        <address>1 Main St.</address>
-        <city>Ottawa</city>
-        <postalCode>K1K 0A0</postalCode>
-        <country>Canada</country>
-        <provinceRegion>Ontario</provinceRegion>
-        <website>www.website.com</website>
-        <personName>Jane Doe</personName>
-        <titleWithinOrganization>Manager</titleWithinOrganization>
-        <email>jane.doe@website.com</email>
-        <telephoneNumber>613-555-0001</telephoneNumber>
-        <faxNumber>613-555-0002</faxNumber>
-    </submitter>
-    <contacts>
-        <contact>
-            <lkpContactContextId>51746</lkpContactContextId>
-            <organizationName>Food Company No. 1</organizationName>
-            <address>100 Noname Rd.</address>
-            <city>New York</city>
-            <postalCode>400555</postalCode>
-            <country>United States</country>
-            <provinceRegion>New York</provinceRegion>
-            <website>www.notexisting.com</website>
-            <personName>John Smith</personName>
-            <titleWithinOrganization>Mr.</titleWithinOrganization>
-            <email>john.smith@notexisting.com</email>
-            <telephoneNumber>555-111-4444</telephoneNumber>
-            <faxNumber>555-111-4445</faxNumber>
-        </contact>
-        <contact>
-            <lkpContactContextId>531063</lkpContactContextId>
-            <organizationName>Food Company No. 2</organizationName>
-            <address>500 Hello Dr.</address>
-            <city>Chengdu</city>
-            <postalCode>300400</postalCode>
-            <country>China</country>
-            <provinceRegion>Sichuan</provinceRegion>
-            <website>www.chengdu.com</website>
-            <personName>Jack Lee</personName>
-            <titleWithinOrganization>Dr.</titleWithinOrganization>
-            <email>jack.lee@chengdu.com</email>
-            <telephoneNumber>86-20-800-7900</telephoneNumber>
-            <faxNumber>86-20-800-7901</faxNumber>
-        </contact>
-    </contacts>
-    <product>
-        <lkpProductTypeId>1</lkpProductTypeId>
-        <productBrandName>Meal to Go</productBrandName>
-        <productDescription>Easy to carry.</productDescription>
-    </product>
-    <documents>
-        <document />
-    </documents>
-    <admin />
+	<form>
+		<formIdentifier>FD-DA-0001.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<submission>
+		<lkpCaseTypeId>527061</lkpCaseTypeId>
+		<lkpCaseSubtypeId>531056</lkpCaseSubtypeId>
+		<subjectDefId>1</subjectDefId>
+		<prgrmId>2</prgrmId>
+		<lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>531062</lkpContactContextId>
+		<organizationName>Loblaws</organizationName>
+		<address>1 Main St.</address>
+		<city>Ottawa</city>
+		<postalCode>K1K 0A0</postalCode>
+		<country>Canada</country>
+		<provinceRegion>Ontario</provinceRegion>
+		<website>www.website.com</website>
+		<personName>Jane Doe</personName>
+		<titleWithinOrganization>Manager</titleWithinOrganization>
+		<email>jane.doe@website.com</email>
+		<telephoneNumber>613-555-0001</telephoneNumber>
+		<faxNumber>613-555-0002</faxNumber>
+	</submitter>
+	<contacts>
+		<contact>
+			<lkpContactContextId>51746</lkpContactContextId>
+			<organizationName>Food Company No. 1</organizationName>
+			<address>100 Noname Rd.</address>
+			<city>New York</city>
+			<postalCode>400555</postalCode>
+			<country>United States</country>
+			<provinceRegion>New York</provinceRegion>
+			<website>www.notexisting.com</website>
+			<personName>John Smith</personName>
+			<titleWithinOrganization>Mr.</titleWithinOrganization>
+			<email>john.smith@notexisting.com</email>
+			<telephoneNumber>555-111-4444</telephoneNumber>
+			<faxNumber>555-111-4445</faxNumber>
+		</contact>
+		<contact>
+			<lkpContactContextId>531063</lkpContactContextId>
+			<organizationName>Food Company No. 2</organizationName>
+			<address>500 Hello Dr.</address>
+			<city>Chengdu</city>
+			<postalCode>300400</postalCode>
+			<country>China</country>
+			<provinceRegion>Sichuan</provinceRegion>
+			<website>www.chengdu.com</website>
+			<personName>Jack Lee</personName>
+			<titleWithinOrganization>Dr.</titleWithinOrganization>
+			<email>jack.lee@chengdu.com</email>
+			<telephoneNumber>86-20-800-7900</telephoneNumber>
+			<faxNumber>86-20-800-7901</faxNumber>
+		</contact>
+	</contacts>
+	<product>
+		<lkpProductTypeId>1</lkpProductTypeId>
+		<productBrandName>Meal to Go</productBrandName>
+		<productDescription>Easy to carry.</productDescription>
+	</product>
+	<documents>
+		<document />
+	</documents>
 </package>
