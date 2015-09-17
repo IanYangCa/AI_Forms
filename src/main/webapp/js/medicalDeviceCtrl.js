@@ -288,7 +288,7 @@ formApp.directive('checkReportType', function() {
 				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
 					
 				}
-				else if(arrayIdsMap[0] == "545634")
+				else if(arrayIdsMap[0] == "545635")
 				{
 					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
 					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
@@ -355,7 +355,7 @@ formApp.directive('checkReportType', function() {
 			{
 				if(arrayIdsMap.indexOf("545634")>-1)
 				{
-					if(arrayIdsMap.indexOf("545634")>-1)
+					if(arrayIdsMap.indexOf("545635")>-1)
 					{						
 						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
 						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
@@ -378,7 +378,7 @@ formApp.directive('checkReportType', function() {
 						 isShowFinalDateField=true;
 					}
 				}
-				else if(arrayIdsMap.indexOf("545634")>-1)
+				else if(arrayIdsMap.indexOf("545635")>-1)
 				{
 					if(arrayIdsMap.indexOf("545636")>-1)
 					{
@@ -885,7 +885,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		// Note the values in this array are stored in a alphabetical order based on english values
      $scope.reportPurposes = [
  	    {"id":"545634","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
-        {"id":"545634","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
+        {"id":"545635","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
         {"id":"545636","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
         {"id":"545637","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
         {"id":"545640","text":"Incident report for devices authorized under Special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
@@ -896,7 +896,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      // Note the values in this array are stored in a alphabetical order based on french values
  	 $scope.reportPurposesF = [
 		{"id":"545634","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
-		{"id":"545634","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
+		{"id":"545635","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
 		{"id":"545636","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
 		{"id":"545637","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
 		{"id":"545640","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},

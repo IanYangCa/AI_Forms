@@ -1080,8 +1080,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 							reverseArrays(jsonDoc);
 							for (var name in jsonDoc.package) {
 								//console.log(name + ':' + JSON.stringify(jsonDoc.package[name]));
-								scope[name] = jsonDoc.package[name];
-							}
+									scope[name] = jsonDoc.package[name];
+								}
 						})
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						scope.$apply();
