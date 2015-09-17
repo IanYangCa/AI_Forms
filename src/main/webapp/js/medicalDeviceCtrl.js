@@ -337,14 +337,14 @@ formApp.directive('checkReportType', function() {
 				 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 				 angular.element("input[id='report_purpose_1']").prop("disabled", false);
 				 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-				 if(reportTypeId=="545600")
-				 {
-					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-				 }
-				 else
-				 {
+//				 if(reportTypeId=="545600")
+//				 {
+//					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
+//				 }
+//				 else
+//				 {
 					 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-				 }
+//				 }
 				 
 				 angular.element("input[id='report_purpose_4']").prop("disabled", false);
 				 angular.element("input[id='report_purpose_5']").prop("disabled", false);
