@@ -13,6 +13,65 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
     }
 });
 
+//watch for changes in the incident country drop down menu.  
+//If selection is 'other' make the 'other country" field mandatory
+formApp.directive('checkCountry', function(){
+	 return {
+		    require: 'ngModel',
+		    link: function(scope, ele, attrs, c) {
+		      scope.$watch(attrs.ngModel, function() {
+			    	  var countryValue = ele.val();
+		    	   var language = $("html").attr("lang");
+			      	var lstCountriesObject;  
+			      	var requiredMessage;
+			      	if (language == "en") 
+					{
+			      		lstCountriesObject = scope.lstCountries;
+			      		requiredMessage=scope.requiredMessageE;
+			   	 	} 
+					else 
+					{	   	 		
+						lstCountriesObject = scope.lstCountriesF;
+						requiredMessage=scope.requiredMessageF;
+			   	 	}
+			      	if(countryValue=='Other' || countryValue=='Autre') 
+			        {
+			      		angular.element("#submitter_otherCountry").prop("required",true);
+						angular.element("label[for='submitter_otherCountry'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_otherCountry']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_otherCountry']").addClass("required");
+						}
+						angular.element("#submitter_region").prop("required",true);
+						angular.element("label[for='submitter_region'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_region']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_region']").addClass("required");
+						}
+			         }
+			      	 else if(countryValue=='Canada') 
+			         {
+			      		angular.element("#submitter_lstProvince").prop("required",true);
+						angular.element("label[for='submitter_lstProvince'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_lstProvince']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_lstProvince']").addClass("required");
+						}						
+			         }
+			      	 else if(countryValue=='United States' || countryValue=='États-Unis') 
+			         {
+			      		angular.element("#submitter_lstState").prop("required",true);
+						angular.element("label[for='submitter_lstState'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_lstState']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_lstState']").addClass("required");
+						}						
+			         }
+		      });
+		    }
+		  }
+	});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------

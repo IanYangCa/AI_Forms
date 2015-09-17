@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08">
+	<form>
+		<caseNo></caseNo>
+		<submissionNo></submissionNo>
+		<formIdentifier>FD-DA-0001.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<submission>
+		<lkpCaseTypeId>527061</lkpCaseTypeId>
+		<lkpCaseSubtypeId>531056</lkpCaseSubtypeId>
+		<subjectDefId>1</subjectDefId>
+		<prgrmId>2</prgrmId>
+		<lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>531062</lkpContactContextId>
+		<organizationName>Loblaws</organizationName>
+		<address>1 Main St.</address>
+		<city>Ottawa</city>
+		<postalCode>K1K 0A0</postalCode>
+		<lstCountry>Canada</lstCountry>
+		<country>Canada</country>
+		<otherCountry></otherCountry>
+		<lstProvince>Yukon</lstProvince>
+		<lstState></lstState>
+		<region></region>
+		<provinceRegion>Yukon</provinceRegion>
+		<personName>Jane Doe</personName>
+		<email>jane.doe@website.com</email>
+		<telephoneNumber>613-555-0001</telephoneNumber>
+	</submitter>
+	<contacts>
+		<contact></contact>
+	</contacts>
+	<product>
+		<lkpProductTypeId>1</lkpProductTypeId>
+		<productBrandName>Meal to Go</productBrandName>
+		<productDescription>Easy to carry.</productDescription>
+	</product>
+	<documents>
+		<document />
+	</documents>
+</package>

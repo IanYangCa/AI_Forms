@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08">
+	<form>
+		<caseNo></caseNo>
+		<submissionNo></submissionNo>
+		<formIdentifier>CPS-SPC-0001.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52386</lkpReportTypeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51605</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1531</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51746</lkpContactContextId>
+		<personName>Jane Doe</personName>
+		<telephoneNumber>222-222-5555</telephoneNumber>
+		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+	</submitter>
+	<incident>
+		<affectedPersons>
+			<affectedPerson>
+				<incidentExperiencedDate>2015-05-01T04:00:00.000Z
+				</incidentExperiencedDate>
+				<lkpIncidentTypeId>51620</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52135</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
+			</affectedPerson>
+		</affectedPersons>
+		<totalAffectedPersons>
+			<size>1</size>
+		</totalAffectedPersons>
+		<incidentDescription>Bad incident.</incidentDescription>
+	</incident>
+	<product>
+		<productBrandName>Product ABC</productBrandName>
+		<productDescription>This is the product description.
+		</productDescription>
+	</product>
+	<productLabel>
+		<lkpContactContextId>51765</lkpContactContextId>
+	</productLabel>
+	<whereGotPrdct />
+	<documents>
+		<document />
+	</documents>
+	<admin>
+		<submitOption>0</submitOption>
+	</admin>
+</package>

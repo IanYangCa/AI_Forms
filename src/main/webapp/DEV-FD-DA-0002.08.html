@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
 wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Demande d'approbation de certains produits alimentaires, avant leur mise en marché</title>
+<title>Demande d'approbation de certains produits alimentaires, avant la mise en marché</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="description" content="Health Canada Forms">
@@ -130,7 +130,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Demande d'approbation de certains produits alimentaires, avant leur mise en marché</h1>
+  <h1 property="name" id="wb-cont">Demande d'approbation de certains produits alimentaires, avant la mise en marché</h1>
  <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
@@ -213,10 +213,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                     <div class="col-md-6 pull-left">
-                        <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Pays </span><strong class="required">(obligatoire)</strong></label> 
+                        <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label> 
                                          <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" required
                                                  ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                                                            resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+                                                            resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')" check-country>
                                             <option value="">Sélectionnez un pays</option>
                                             <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -224,7 +224,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                     <div class="col-md-6 pull-right">
                         <div class="form-group">
-                                 <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
+                                 <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
                                         <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
                                                   ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
                                                   placeholder="Autre pays" rows="1" cols="30" maxlength="50">
@@ -237,21 +237,21 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group">
-                        <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province </span></label>
+                        <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez une province</option>
                                     <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État </span></label>
+                        <div ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
                                     <option value="">Sélectionnez un état</option>
                                     <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région </span></label>
+                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region"
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')"
                                           placeholder="Région" rows="1" cols="30" maxlength="50">
@@ -261,8 +261,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                    <input type="hidden" id="submitter_provinceRegion" name="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
                 </div>
                 <div class="col-md-6 pull-right">
-                        <div class="form-group"><label for="submitter_website"><span class="field-name">Website</span></label>
-                                        <textarea class="form-control" id="submitter_website" name="submitter_website" ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
+                        <div class="form-group"><label for="submitter_website"><span class="field-name">Site Web</span></label>
+                                        <textarea class="form-control" id="submitter_website" name="submitter_website" ng-model="submitter.website" placeholder="Site Web" rows="1" cols="60" maxlength="50"></textarea>
                         </div>
                 </div>
             </div>
@@ -281,12 +281,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel </span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>	
+                    <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel </span><br> <strong class="required">(obligatoire)</strong></label>	
                             <input class="form-control" type="email" id="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
+                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(obligatoire)</strong></label>
                             <input class="form-control" type="tel" id="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50"/>
                     </div>
                 </div>
@@ -345,7 +345,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lstCountry_{{$index}}" class="required"><span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label> 
+                            <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Pays</span></label> 
                                          <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
                                                             resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
@@ -393,8 +393,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                            <input type="hidden" id="contact_provinceRegion_{{$index}}" name="contact_provinceRegion_{{$index}}" ng-model="contact.provinceRegion" value="">
                         </div>
                         <div class="col-md-6 pull-right">
-                                <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website</span></label>
-                                                <textarea class="form-control" id="contact_website_{{$index}}" name="contact_website_{{$index}}" ng-model="contact.website" placeholder="Website" rows="1" cols="60" maxlength="50"></textarea>
+                                <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Site Web</span></label>
+                                                <textarea class="form-control" id="contact_website_{{$index}}" name="contact_website_{{$index}}" ng-model="contact.website" placeholder="Site Web" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
 
                         </div>
@@ -441,7 +441,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     
     <div id="product">
-           <h2>Substance ou un produit - Section 4</h2>
+           <h2>Substance ou produit - Section 4</h2>
            <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est généralement considéré comme étant une substance, une préparation pour nourisson un
             produit; un nouveau produit est un produit.</small></p>
 
@@ -568,7 +568,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       <div class="row">
                             <div class="col-md-3 pull-right">
                                 <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire :</span></label>
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="FD-DA-0002.08" readonly="readonly">
                                 </div>
                              </div>
@@ -577,13 +577,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
                             <div class="col-md-3 pull-left">
 			  			<div class="form-group">
-                                            <label for="form_assignCaseNo"><span class="field-name">Nº de cas :</span></label>
+                                            <label for="form_assignCaseNo"><span class="field-name">Nº de cas</span></label>
                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                             </div>
 				    </div>
                             <div class="col-md-9 pull-right">
                                 <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Nº de soumission :</span></label>
+                                            <label for="form_submissionNo"><span class="field-name">Nº de soumission</span></label>
                                             <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly"/>
                                 </div>
                             </div>
@@ -596,7 +596,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <br><br><br>
 
     <div class="panel panel-primary">
-          <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
+          <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
           <div class="panel-body">
               <div>
               	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
@@ -610,7 +610,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                   <div id="loadData">
                       <input type="file" id="loadfile"/><br>
                       <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                          Importer les données du formulaire
+                          Importer les données
                       </button>
                   </div>
               </div>
