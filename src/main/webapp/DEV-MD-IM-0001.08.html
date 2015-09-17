@@ -198,7 +198,7 @@
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada):</span></label>
+                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID (assigned by Health Canada)</span></label>
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true"/>
                    </div>
             </div>      
@@ -885,15 +885,15 @@
 						    </div>
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
+					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this manufacturer</span></label>
 					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="device.manufacturer.lkpCntctCntxtId">
-					                                <option value="">Select Was it reported to this organization</option>
+					                                <option value="">Select Was it reported to this manufacturer</option>
 					                                <option ng-repeat="obj in lstWasReportedTo" value="{{obj.id}}">{{obj.name}}</option>
 					                            </select>
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this manufacturer</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                                <input class="form-control" id="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" name="manufacturer_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 				                    </div>
@@ -1028,7 +1028,7 @@
 					                    </div>						    		    	
 					    		</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 				                    </div>
@@ -1060,28 +1060,32 @@
     	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
-                <div class="col-md-6 pull-left">                
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline</span> <strong class="required">(required)</strong></label>
-                               	<p><small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small></p>
-                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Investigative actions and timeline" rows="5" cols="40" maxlength="1500" set-required-status required></textarea>
+                <div class="col-sm-10">                
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline</span> <strong class="required">(required)</strong></label><br>
+                               	<small>Characters remaining: <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small>
+                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Investigative actions and timeline" rows="5" cols="100" maxlength="1500" set-required-status required></textarea>
                     </div>
                 </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label>
-                                <p><small>Characters remaining: <span>{{500-investigation.rootCause.length}}</span></small></p>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" placeholder="Root cause" rows="5" cols="40" maxlength="500"></textarea>
+            </div>
+            <div class="row">
+                <div class="col-sm-10"> 
+                    <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label><br>
+                                <small>Characters remaining: <span>{{500-investigation.rootCause.length}}</span></small>
+                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" placeholder="Root cause" rows="5" cols="100" maxlength="500"></textarea>
                     </div>
                 </div>
            </div> 
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Corrective actions</span></label>
-                                <p><small>Characters remaining: <span>{{1500-investigation.correctiveMeasureExplanation.length}}</span></small></p>
-                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Corrective actions" rows="5" cols="40" maxlength="1500"></textarea>
+           <div class="row">
+                <div class="col-sm-10"> 
+                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Corrective actions</span></label><br>
+                                <small>Characters remaining: <span>{{1500-investigation.correctiveMeasureExplanation.length}}</span></small>
+                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Corrective actions" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
                 </div>
-                <div class="col-md-6 pull-right" ng-show="showHideSection.showSection==1">
-                    <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span> <strong class="required">(required)</strong></label>
+           </div>
+           <div class="row">
+                <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
+                    <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span> <strong class="required">(required)</strong></label>
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" set-required-status required/>
                     </div>
