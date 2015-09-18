@@ -894,9 +894,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"545635","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
 		{"id":"545636","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
 		{"id":"545637","text":"Rapport final conformément au paragraphe 61.(1)", "isSelected":false},
-		{"id":"545640","text":"Rapport pour un incident conformément au paragraph 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
-		{"id":"545629","text":"Rapportage volontaire d'un incident", "isSelected":false},
-		{"id":"546558","text":"CMDSNet", "isSelected":false}
+		{"id":"545640","text":"Rapport pour un incident conformément au paragraphe 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
+		{"id":"545629","text":"Rapport volontaire d'un incident", "isSelected":false},
+		{"id":"546558","text":"Rapport du réseau Sentinel canadien pour les matériels médicaux", "isSelected":false}
 		];
      
 	// CONFIRM BOX MESSAGES

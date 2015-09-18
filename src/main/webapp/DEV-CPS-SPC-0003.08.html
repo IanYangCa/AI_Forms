@@ -281,21 +281,21 @@
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                     <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
+                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
+                     <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both is preferred</label>
                      <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
-                     <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
-                </div>
+                 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
+                     <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
+                 </div>
             </div>
         </div>
 
@@ -463,8 +463,8 @@
                    </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="product_serialNumber"><span class="field-name">Serial Number</span></label>
-                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Serial Number" maxlength="45"/>
+                    <div class="form-group"><label for="product_serialNumber"><span class="field-name">Serial Numbers</span></label>
+                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Serial Numbers" maxlength="45"/>
                     </div>
                 </div>
             </div>
@@ -823,7 +823,7 @@
     </div>
 
     <div id="document">
-            <h2>Documents and Pictures - Section 7</h2>
+            <h2>Documents and Pictures - Section 8</h2>
             <p><small>Add any additional information in your control regarding the incident.</small></p>
             <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
             <p><small>To add multiple documents at one time, click on browse button and when in document dialogue box highlight each document using shift key</small></p>

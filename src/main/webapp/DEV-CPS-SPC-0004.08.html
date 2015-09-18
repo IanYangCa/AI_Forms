@@ -281,9 +281,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) </span> </label>					
-			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
-			    </div>
+                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
+		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50"/>
+		    	</div>                
             </div>
         </div>
         <div class="row">
@@ -293,9 +293,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		    	</div>
             </div>
             <div class="col-md-6 pull-right">
-		    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
-		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
-		    		</div>
+		    	 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional) </span> </label>					
+			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+			     </div>	
 		    </div> 
         </div>        	    
         <div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>
@@ -585,7 +585,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Courriel</span></label>
-                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@example.com" maxlength="50"/>
+                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@exemple.com" maxlength="50"/>
                </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -626,7 +626,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="whereGotPrdct_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations</span></label>
+                     <div class="form-group"><label for="whereGotPrdct_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span></label>
                           <textarea class="form-control" id="whereGotPrdct_organizationName" name="whereGotPrdct_organizationName" ng-model="whereGotPrdct.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                     </div>
                 </div>
@@ -704,7 +704,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         	</div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Personne-ressource (prénom et nom)</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_personName"><span class="field-name">Nom (prénom et nom)</span></label>
                          <textarea class="form-control" type="text" id="whereGotPrdct_personName" name="whereGotPrdct_personName" ng-model="whereGotPrdct.personName" placeholder="Personne-ressource" maxlength="50"></textarea>
                     </div>
                 </div>
@@ -717,7 +717,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Courriel</span></label>
-                    <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@example.com" maxlength="50"/>
+                    <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@exemple.com" maxlength="50"/>
                 </div>
                 </div>
                 <div class="col-md-6 pull-right">
