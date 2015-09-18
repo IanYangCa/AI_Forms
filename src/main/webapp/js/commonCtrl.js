@@ -1194,51 +1194,45 @@ function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===un
 
 //Reverses the order of arrays to adjust for XMl conversion process
 function reverseArrays(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				reverseArrays(child);
-				if(child instanceof Array) {
-					child.reverse();
-				}
-
-			}
+	if(target) {
+		for(var property in target) {
+            if(property!=target) {
+                reverseArrays(property);
+                if (property instanceof Array) {
+                    property.reverse();
+                }
+            }
 		}
 	}
 }
 
 //Removes elements with blank values
 function stripBlanks(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				stripBlanks(child);
-				if(child.isEmpty()) {
-					delete parent.children[i];
-				}
-
-			}
+	if(target) {
+		for(var property in target) {
+            if(property != target) {
+                stripBlanks(property);
+               // if (!property.getOwnPropertyNames()) {
+               //     delete target[property.name];
+               // }
+            }
 		}
 	}
-}
+}.0
 
 //Converts dates to formatted strings
 function formatDates(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				formatDates(child);
-				if(child instanceof Date) {
-					var day = child.getDate();
-					var month = child.getMonth() + 1;
-					var year = child.getFullYear();
-					parent.children[i] = year + "-" + month + "-" + day;
-				}
-
-			}
+	if(target) {
+		for(var property in target) {
+            if(property!=target) {
+                formatDates(property);
+                if (property instanceof Date) {
+                    var day = property.getDate();
+                    var month = property.getMonth() + 1;
+                    var year = property.getFullYear();
+                    target[property.name] = year + "-" + month + "-" + day;
+                }
+            }
 		}
 	}
 }
