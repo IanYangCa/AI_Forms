@@ -142,13 +142,11 @@ formApp.directive('checkReportType', function() {
 				if(arrayIdsMap[0]=="545553")
 				{			 
 					//Rule: report purpose number 545553 is not valid on its own when report type is new
+					angular.element("input[id='report_purpose_0']").prop("disabled", false);
+					angular.element("input[id='report_purpose_1']").prop("disabled", false);
 					if(reportTypeId!="545601")
 					{	
-						angular.element("input[id='report_purpose_0']").prop("disabled", true);
-					}
-					else
-					{
-						angular.element("input[id='report_purpose_0']").prop("disabled", false);
+						reportPurposeObject[1].isSelected=false;					
 					}
 					
 					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
