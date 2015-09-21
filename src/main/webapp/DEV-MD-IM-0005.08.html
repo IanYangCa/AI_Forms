@@ -152,7 +152,7 @@
                  </div>
                  <div class="col-md-6 pull-right">
                       <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
-	                       <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" placeholder="Reporter file number" maxlength="60"/>	                       
+	                       <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Reporter file number" rows="1" cols="60" maxlength="60"></textarea>	                       
                       </div>      
                  </div>               
             </div>
@@ -182,20 +182,20 @@
               </div>
               <div class="col-md-6 pull-right">
                  	<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
-                        <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="50" maxlength="60"></textarea>
+                        <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
                		</div>                 
               </div>
          </div>         
          <div class="row">
               <div class="col-md-6 pull-left">		
             	   <div class="form-group"><label for="submitter_address"><span class="field-name">Address (number and street)</span></label>                        
-                        <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Address" rows="1" cols="50" maxlength="100"></textarea>                       
+                        <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>                       
                    		
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_city"><span class="field-name">City</span></label>
-                        <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" placeholder="City" rows="1" cols="50" maxlength="50"></textarea>                       
+                        <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>                       
                   </div>
             </div>
          </div>
@@ -236,7 +236,7 @@
                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                            <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                      ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                     placeholder="Other Country" rows="1" cols="30" maxlength="50"/></textarea>                           
+                                     placeholder="Other Country" rows="1" cols="60" maxlength="50"/></textarea>                           
                       </div>
                  </div>
              </div>
@@ -246,7 +246,7 @@
                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
                             <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-                                          placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>                            
+                                          placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>                            
                        </div>                    
                   </div>
                   <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
@@ -255,31 +255,31 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                <div class="form-group"><label for="submitter_personName"><span class="field-name">Name (first name and last name)</span></label>
-                    <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  placeholder="Name" maxlength="50"></textarea>
+                    <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  placeholder="Name" rows="1" cols="60" maxlength="50"></textarea>
                </div>
             </div>
             <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
-                      <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="40" maxlength="50"></textarea>
+                      <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"></textarea>
                  </div>
             </div>
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
+                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60"/>
                  </div>
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50"/>
+                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="60"/>
                    </div>
               </div>
          </div>         
@@ -337,7 +337,7 @@
 		    <div class="col-sm-10"> 	  
 		     	  <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description</span> <strong class="required">(required)</strong></label><br>
 		                  <small>Characters remaining: <span>{{1500-incident.incidentDescription.length}}</span></small>
-		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description of Incident" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
+		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description of Incident" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
 		          </div>
 		    </div>
 	     </div>	     
@@ -361,7 +361,7 @@
                      </div>
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="product_productBrandName_{{$index}}" class="required"><span class="field-name">Product Name</span> <strong class="required">(required)</strong></label>
-	                           <textarea class="form-control" id="product_productBrandName_{{$index}}" name="product_productBrandName_{{$index}}" ng-model="product.productBrandName" required placeholder="Product Name" rows="1" cols="40" maxlength="100"></textarea>
+	                           <textarea class="form-control" id="product_productBrandName_{{$index}}" name="product_productBrandName_{{$index}}" ng-model="product.productBrandName" required placeholder="Product Name" rows="1" cols="60" maxlength="100"></textarea>
 	                      </div>
                      </div>
                  </div>
@@ -373,19 +373,19 @@
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="product_modelNumber_{{$index}}"><span class="field-name">Model/Catalogue Number</span></label>
-	                            <input class="form-control" type="text" id="product_modelNumber_{{$index}}" name="product_modelNumber_{{$index}}" ng-model="product.modelNumber" placeholder="Model or Catalog number" maxlength="50"/>	                           
+	                            <textarea class="form-control" id="product_modelNumber_{{$index}}" name="product_modelNumber_{{$index}}" ng-model="product.modelNumber" placeholder="Model or Catalog number" rows="1" cols="60" maxlength="50"></textarea>	                           
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="product_serialNumber_{{$index}}"><span class="field-name">Serial Number</span></label>
-	                            <input class="form-control" type="text" id="product_serialNumber_{{$index}}" name="product_serialNumber_{{$index}}" ng-model="product.serialNumber" placeholder="Serial Number" maxlength="45"/>
+	                            <input class="form-control" type="text" id="product_serialNumber_{{$index}}" name="product_serialNumber_{{$index}}" ng-model="product.serialNumber" placeholder="Serial Number" maxlength="45" size="60"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="product_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
-	                            <input class="form-control" type="text" id="product_batchNumber_{{$index}}" name="product_batchNumber_{{$index}}" ng-model="product.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
+	                            <input class="form-control" type="text" id="product_batchNumber_{{$index}}" name="product_batchNumber_{{$index}}" ng-model="product.batchNumber" placeholder="Lot/Batch Number" maxlength="45" size="60"/>
 	                       </div>	                       
 	                  </div>
                  </div>
@@ -397,14 +397,14 @@
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="product_dateCode_{{$index}}"><span class="field-name">Expiry Date</span></label>
-		                        <input class="form-control" type="text" id="product_dateCode_{{$index}}" name="product_dateCode_{{$index}}" ng-model="product.dateCode" placeholder="Expiry Date:" maxlength="50"/>		                        
+		                        <textarea class="form-control" id="product_dateCode_{{$index}}" name="product_dateCode_{{$index}}" ng-model="product.dateCode" placeholder="Expiry Date:" rows="1" cols="60" maxlength="50"></textarea>		                        
 		                   </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="product_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version</span></label>
-	                            <input class="form-control" type="text" id="product_softwareNameAndVersion_{{$index}}" name="product_softwareNameAndVersion_{{$index}}" ng-model="product.softwareNameAndVersion" placeholder="Software Name and Version" maxlength="60"/>	                           
+	                            <textarea class="form-control" id="product_softwareNameAndVersion_{{$index}}" name="product_softwareNameAndVersion_{{$index}}" ng-model="product.softwareNameAndVersion" placeholder="Software Name and Version" rows="1" cols="60" maxlength="60"></textarea>	                           
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -423,19 +423,19 @@
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="manufacturer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.lkpContactContextId" ng-init="product.manufacturer.lkpContactContextId='51751'" value="51751">
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (Full legal name - no abbreviations)</span></label>
-					                     <textarea class="form-control" id="manufacturer_organizationName_{{$parent.$index}}{{$index}}" name="manufacturer_organizationName_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="50" maxlength="60"></textarea>					                    
+					                     <textarea class="form-control" id="manufacturer_organizationName_{{$parent.$index}}{{$index}}" name="manufacturer_organizationName_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>					                    
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="manufacturer_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address (number and street)</span></label>					                      
-					                      <textarea class="form-control" id="manufacturer_address_{{$parent.$index}}{{$index}}" name="manufacturer_address_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.address" placeholder="Address" rows="1" cols="50" maxlength="100"></textarea>					                     
+					                      <textarea class="form-control" id="manufacturer_address_{{$parent.$index}}{{$index}}" name="manufacturer_address_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>					                     
 					                 </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_city_{{$parent.$index}}{{$index}}"><span class="field-name">City</span></label>
-					                      <textarea class="form-control" id="manufacturer_city_{{$parent.$index}}{{$index}}" name="manufacturer_city_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.city" placeholder="City" rows="1" cols="50" maxlength="50"></textarea>					                     
+					                      <textarea class="form-control" id="manufacturer_city_{{$parent.$index}}{{$index}}" name="manufacturer_city_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>					                     
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
@@ -460,7 +460,7 @@
 					                       <div ng-show="product.manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
 					                            <textarea class="form-control" id="manufacturer_otherCountry_{{$parent.$index}}{{$index}}" name="manufacturer_otherCountry_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.otherCountry" 
                                           				  ng-change="populateObjectPropertyNgRepeatSection('products.product.manufacturer',$index,sectionIndex,'country',product.manufacturer.otherCountry)" 
-                                          				  placeholder="Other Country" rows="1" cols="30" maxlength="50">
+                                          				  placeholder="Other Country" rows="1" cols="60" maxlength="50">
                                           		</textarea>
 					                       </div>
 					                       <div ng-show="product.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
@@ -487,7 +487,7 @@
 					                    <div ng-show="product.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region</span></label>
 					                         <textarea class="form-control" id="manufacturer_region_{{$parent.$index}}{{$index}}" name="manufacturer_region_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.region" 
 	                                     		  		ng-change="populateObjectPropertyNgRepeatSection('products.product.manufacturer',$index,sectionIndex,'provinceRegion',product.manufacturer.region)"  
-	                                      		  		placeholder="Region" rows="1" cols="30" maxlength="50">
+	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
 					                </div>
@@ -497,12 +497,12 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="manufacturer_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
-				                          <input class="form-control" type="email" id="manufacturer_email_{{$parent.$index}}{{$index}}" name="manufacturer_email_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.email" placeholder="email@example.com" maxlength="50"/>
+				                          <input class="form-control" type="email" id="manufacturer_email_{{$parent.$index}}{{$index}}" name="manufacturer_email_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.email" placeholder="email@example.com" maxlength="50" size="60"/>
 				                     </div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span></label><br>
-				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50"/>				                         
+				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" name="manufacturer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="product.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>				                         
 				                	</div>	    		    		
 						    	</div>
 						    </div>
@@ -531,19 +531,19 @@
 			   		  	   	    <input type="text" style="display: none;" id="retailer_lkpContactContextId_{{$parent.$index}}{{$index}}" name="retailer_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="product.retailer.lkpContactContextId" ng-init="product.retailer.lkpContactContextId='51751'" value="51751">
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="retailer_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (Full legal name - no abbreviations)</span></label>
-					                     <textarea class="form-control" id="retailer_organizationName_{{$parent.$index}}{{$index}}" name="retailer_organizationName_{{$parent.$index}}{{$index}}" ng-model="product.retailer.organizationName" placeholder="Business Name" rows="1" cols="50" maxlength="60"></textarea>					                     
+					                     <textarea class="form-control" id="retailer_organizationName_{{$parent.$index}}{{$index}}" name="retailer_organizationName_{{$parent.$index}}{{$index}}" ng-model="product.retailer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>					                     
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="retailer_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address (number and street)</span></label>					                      
-					                      <textarea class="form-control" id="retailer_address_{{$parent.$index}}{{$index}}" name="retailer_address_{{$parent.$index}}{{$index}}" ng-model="product.retailer.address" placeholder="Address" rows="1" cols="50" maxlength="100"></textarea>					                     
+					                      <textarea class="form-control" id="retailer_address_{{$parent.$index}}{{$index}}" name="retailer_address_{{$parent.$index}}{{$index}}" ng-model="product.retailer.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>					                     
 					                 </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="retailer_city_{{$parent.$index}}{{$index}}"><span class="field-name">City</span></label>
-					                      <textarea class="form-control" id="retailer_city_{{$parent.$index}}{{$index}}" name="retailer_city_{{$parent.$index}}{{$index}}" ng-model="product.retailer.city" placeholder="City" rows="1" cols="50" maxlength="50"></textarea>					                     
+					                      <textarea class="form-control" id="retailer_city_{{$parent.$index}}{{$index}}" name="retailer_city_{{$parent.$index}}{{$index}}" ng-model="product.retailer.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>					                     
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
@@ -568,7 +568,7 @@
 					                       <div ng-show="product.retailer.lstCountry=='Other'"><label for="retailer_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
 					                            <textarea class="form-control" id="retailer_otherCountry_{{$parent.$index}}{{$index}}" name="retailer_otherCountry_{{$parent.$index}}{{$index}}" ng-model="product.retailer.otherCountry" 
                                           				  ng-change="populateObjectPropertyNgRepeatSection('products.product.retailer',$index,sectionIndex,'country',product.retailer.otherCountry)" 
-                                          				  placeholder="Other Country" rows="1" cols="30" maxlength="50">
+                                          				  placeholder="Other Country" rows="1" cols="60" maxlength="50">
                                           		</textarea>
 					                       </div>
 					                       <div ng-show="product.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
@@ -595,7 +595,7 @@
 					                    <div ng-show="product.retailer.lstCountry=='Other'"><label for="retailer_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region</span></label>
 					                         <textarea class="form-control" id="retailer_region_{{$parent.$index}}{{$index}}" name="retailer_region_{{$parent.$index}}{{$index}}" ng-model="product.retailer.region" 
 	                                     		  		ng-change="populateObjectPropertyNgRepeatSection('products.product.retailer',$index,sectionIndex,'provinceRegion',product.retailer.region)"  
-	                                      		  		placeholder="Region" rows="1" cols="30" maxlength="50">
+	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
 					                </div>
@@ -605,12 +605,12 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="retailer_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
-				                          <input class="form-control" type="email" id="retailer_email_{{$parent.$index}}{{$index}}" name="retailer_email_{{$parent.$index}}{{$index}}" ng-model="product.retailer.email" placeholder="email@example.com" maxlength="50"/>
+				                          <input class="form-control" type="email" id="retailer_email_{{$parent.$index}}{{$index}}" name="retailer_email_{{$parent.$index}}{{$index}}" ng-model="product.retailer.email" placeholder="email@example.com" maxlength="50" size="60"/>
 				                     </div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="retailer_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
-				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$parent.$index}}{{$index}}" name="retailer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="product.retailer.telephoneNumber" placeholder="Telephone" maxlength="50"/>				                         
+				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$parent.$index}}{{$index}}" name="retailer_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="product.retailer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>				                         
 				                	</div>	    		    		
 						    	</div>
 						    </div>

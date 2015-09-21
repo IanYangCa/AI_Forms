@@ -155,7 +155,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  </div>
                  <div class="col-md-6 pull-right">
                       <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Nº de dossier du déclarant</span></label>
-	                            <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" placeholder="Nº de dossier" maxlength="60"/>
+	                            <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Nº de dossier" rows="1" cols="60" maxlength="60"></textarea>
                       </div>      
                  </div>               
             </div>
@@ -255,7 +255,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays </span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" required ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Autre pays" rows="1" cols="30" maxlength="50"/></textarea>
+                                          placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>
                       </div>
                  </div>
              </div>
@@ -265,7 +265,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" required
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-                                          placeholder="Région" rows="1" cols="30" maxlength="50"></textarea>
+                                          placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                        </div>                    
                   </div>
                   <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" required value="">
@@ -274,31 +274,31 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <div class="row">
               <div class="col-md-6 pull-left">
                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name"> Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-                                <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Nom" maxlength="50"></textarea>
+                                <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Titre</span></label>
-                                <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
+                                <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Titre" rows="1" cols="60" maxlength="50"></textarea>
                 </div>
             </div>
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
-                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50"/>
+                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50"/>
+                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
                  </div>
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                             <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+                             <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                    </div>
               </div>
          </div>         
@@ -374,7 +374,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                       <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
 					                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" ng-model="manufacturer.otherCountry" 
                                           					ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
-                                          					placeholder="Autre pays" rows="1" cols="30" maxlength="50"/>
+                                          					placeholder="Autre pays" rows="1" cols="60" maxlength="50"/>
                                           			</textarea>
 					                       </div>
 					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
@@ -399,7 +399,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                    <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_region" class="required" ><span class="field-name">Région:</span></label>
 					                              <textarea class="form-control" id="manufacturer_region" name="manufacturer_region" ng-model="manufacturer.region" 
 	                                     		  			 ng-change="populateObjectProperty('manufacturer.region', 'manufacturer.provinceRegion')"  
-	                                      		  			placeholder="Région" rows="1" cols="30" maxlength="50">
+	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    		  </textarea>
 					                    </div>
 					                </div>
@@ -409,31 +409,31 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="manufacturer_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-						                       <textarea class="form-control" type="text" id="manufacturer_personName" name="manufacturer_personName" ng-model="manufacturer.personName"  required placeholder="Nom" maxlength="50"></textarea>
+						                       <textarea class="form-control" type="text" id="manufacturer_personName" name="manufacturer_personName" ng-model="manufacturer.personName"  required placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
 									 <div class="form-group"><label for="manufacturer_titleWithinOrganization"><span class="field-name">Titre</span></label>
-				                               <textarea class="form-control" id="manufacturer_titleWithinOrganization" name="manufacturer_titleWithinOrganization" ng-model="manufacturer.titleWithinOrganization" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
+				                               <textarea class="form-control" id="manufacturer_titleWithinOrganization" name="manufacturer_titleWithinOrganization" ng-model="manufacturer.titleWithinOrganization" placeholder="Titre" rows="1" cols="60" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="manufacturer_email"><span class="field-name">Courriel</span><br></label>
-				                                <input class="form-control" type="email" id="manufacturer_email" name="manufacturer_email" ng-model="manufacturer.email" placeholder="courriel@exemple.com" maxlength="50"/>
+				                                <input class="form-control" type="email" id="manufacturer_email" name="manufacturer_email" ng-model="manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) </span> <strong class="required">(obligatoire)</strong></label>
-				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" required/>
+				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" required/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>						   
 					    	<div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
@@ -462,7 +462,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
               <div class="col-sm-10">
                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Raison du rappel</span> <strong class="required">(obligatoire)</strong></label><br>
 	                    <small>Caractères restants : <span>{{1500-incident.incidentDescription.length}}</span></small>
-	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Reason of Recall" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
+	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Raison du rappel" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
 	               </div>    
               </div>
         </div>
@@ -470,7 +470,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              <div class="col-sm-10">
                    <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated (FR)</span></label><br>
 	                    <small>Caractères restants : <span>{{1500-incident.otheroRecalloJurisdictionsoTxt.length}}</span></small>
-	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="List the jurisdictions and the dates the recall was initiated (FR)" aria-multiline="true" rows="5" cols="100" maxlength="1500"></textarea>
+	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="List the jurisdictions and the dates the recall was initiated (FR)" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
 	               </div>    
               </div>
          </div>
@@ -493,67 +493,67 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                      </div>
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Nom commercial ou de marque</span> <strong class="required">(obligatoire)</strong></label>
-	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Nom commercial ou de marque" rows="1" cols="40" maxlength="100"></textarea>
+	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Nom commercial ou de marque" rows="1" cols="60" maxlength="100"></textarea>
 	                      </div>
                      </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº d'identification de l'instrument (attribué par Santé Canada) </span></label>
-	                                 <input class="form-control" type="text" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº  d'identification de l'instrument" maxlength="50"/>
+	                                 <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº  d'identification de l'instrument" rows="1" cols="60" maxlength="50"></textarea>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Nº de catalogue ou de modèle du fabricant (connu comme "Device Identifier" à Santé Canada)</span> <strong class="required">(obligatoire)</strong></label>
-	                                 <input class="form-control" type="text" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº  de catalogue ou de modèle" maxlength="50"/>
+	                                 <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº  de catalogue ou de modèle" rows="1" cols="60"  maxlength="50"></textarea>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Nom et version du logiciel</span></label>
-	                                 <input class="form-control" type="text" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" maxlength="60"/>
+	                                 <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" rows="1" cols="60" maxlength="60"></textarea>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Nº de série</span></label>
-	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº  de série" maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº  de série" maxlength="45" size="60"/>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr></span></label>
-	                                  <input class="form-control" type="text" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code GMDN" maxlength="60"/>
+	                                  <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code GMDN" rows="1" cols="60" maxlength="60"></textarea>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Code Unique Device Identifier <abbr title=" Unique Device Identifier">(UDI)</abbr></span></label>
-		                             <input class="form-control" type="text" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code UDI" maxlength="60"/>
+		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code UDI" rows="1" cols="60" maxlength="60"></textarea>
 		                   </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Nº de contrôle ou de lot</span></label>
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle ou de lot " maxlength="45"/>
+	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle/de lot" maxlength="45" size="60"/>
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_quantityManufactured_{{$index}}" class="required"><span class="field-name">Number of affected units of the device manufactured au Canada (FR)</span> <strong class="required">(obligatoire)</strong></label>
-	                                 <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="60" maxlength="255"></textarea>
 	                       </div> 
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Number of affected units of the device importé au Canada (FR)</span></label>
-	                                 <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" placeholder="Number of affected units of the device imported into Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" placeholder="Number of affected units of the device imported into Canada" rows="1" cols="60" maxlength="255"></textarea>
 	                       </div> 
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                        <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Number of affected units of the device vendu au Canada (FR)</span></label>
-	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" placeholder="Number of affected units of the device sold in Canada" rows="1" cols="40" maxlength="255"></textarea>
+	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" placeholder="Number of affected units of the device sold in Canada" rows="1" cols="60" maxlength="255"></textarea>
 	                       </div>  
 	                  </div>
                  </div>
@@ -583,12 +583,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						   		<div class="col-md-6 pull-left">
 						   			 <input type="text" style="display: none;" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId" ng-init="organization.lkpContactContextId='51749'" value="51749">
 					                 <div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span></label>
-					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
+					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
 					                </div>
 					            </div>
 								<div class="col-md-6 pull-right"> 
 									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada</span></label>
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6"/>
+				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -627,7 +627,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                       <div ng-show="organization.lstCountry=='Autre'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Région</span></label>
 					                                 <textarea class="form-control" id="organization_region_{{$parent.$index}}{{$index}}" name="organization_region_{{$parent.$index}}{{$index}}" ng-model="organization.region" 
 	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.region)" 
-	                                      		  			placeholder="Région" rows="1" cols="30" maxlength="50">
+	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    		     </textarea>
 					                       </div>                    
 					               	</div>
@@ -638,7 +638,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                         <div ng-show="organization.lstCountry=='Autre'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Autre pays</span></label>
 					                                   <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Autre pays" rows="1" cols="30" maxlength="50"/></textarea>
+                                          					placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}" ng-model="organization.lstProvince" 
@@ -661,24 +661,24 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Nom (prénom et nom)</span></label>
-						                       <textarea class="form-control" type="text" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Nom" maxlength="50"></textarea>
+						                       <textarea class="form-control" type="text" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
 									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Titre:</span></label>
-				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Titre" rows="1" cols="40" maxlength="50"></textarea>
+				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Titre" rows="1" cols="60" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						    <div class="col-md-6 pull-left">	    		
 									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
-				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
+				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
 				                	</div>	    		    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">  
 									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel @exemple.com" maxlength="50"/>
+				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel @exemple.com" maxlength="50" size="60"/>
 				                	</div>
 						    	</div>
 						    	
@@ -686,7 +686,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						   <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                                                <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+                                                <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
@@ -733,7 +733,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk (FR)</span> <strong class="required">(obligatoire)</strong></label><br>
                          <small>Caractères restants : <span>{{1500-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk (FR)" rows="5" cols="100" maxlength="1500" required></textarea>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk (FR)" rows="5" cols="150" maxlength="1500" required></textarea>
                     </div>
                 </div>
             </div>
@@ -751,7 +751,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed Recall Strategy and Actions to Prevent Recurrence (FR)</span></label><br>
                          <small>Caractères restants : <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small>
-                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence (FR)" rows="5" cols="100" maxlength="1500"></textarea>
+                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence (FR)" rows="5" cols="150" maxlength="1500"></textarea>
                     </div>
                 </div>
             </div>
@@ -759,7 +759,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Results of Recall and Actions Taken to Prevent Recurrence (FR)</span></label><br>
                          <small>Caractères restants : <span>{{1500-investigation.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Results of Recall and Actions Taken to Prevent Recurrence (FR)" rows="5" cols="100" maxlength="1500"></textarea>
+                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Results of Recall and Actions Taken to Prevent Recurrence (FR)" rows="5" cols="150" maxlength="1500"></textarea>
                     </div>
                 </div>
            </div> 
