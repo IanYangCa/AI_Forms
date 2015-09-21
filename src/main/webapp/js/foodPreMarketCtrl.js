@@ -301,17 +301,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
     $scope.saveHiddenFieldValues = function()
     {
-   	$scope.form.formIdentifier="FD-DA-0001.08";
+    var formIdentifier="";	   	
    	var language = $("html").attr("lang");
      	var languageId;     	 	
      	if (language == "en")
      	{ 
      		languageId = 512051;
+     		formIdentifier="FD-DA-0001.08";
   	 	} 
      	else
      	{  
      		languageId = 512052;
+     		formIdentifier="FD-DA-0002.08";
   	 	} 
+     $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=2;
    	 $scope.submission.lkpSubmissionTypeId=1535;

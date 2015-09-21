@@ -866,17 +866,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.saveHiddenFieldValues = function()
     {
-   	$scope.form.formIdentifier="CPS-SPC-0007.08";
+    var formIdentifier="";   	
    	var language = $("html").attr("lang");
-     	var languageId;     	 	
+    var languageId;     	 	
      	if (language == "en")
      	{ 
      		languageId = 512051;
+     		formIdentifier="CPS-SPC-0007.08";
   	 	} 
      	else
      	{  
      		languageId = 512052;
+     		formIdentifier="CPS-SPC-0008.08";
   	 	} 
+     $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
    	 $scope.submission.lkpCaseTypeId=51609;
