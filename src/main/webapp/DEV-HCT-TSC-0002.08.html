@@ -168,38 +168,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	    		</div>					           
            </div>
            <div class="col-md-6 pull-right">     		
-	      		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label> 				
-	    						<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" maxlength="50"/>
-	    						</textarea>
-	    		</div>
+	      		 <div class="form-group"><label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>					
+	    				<textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"/></textarea>
+	    		</div>	      		
 	    	</div>
       </div>
-      <div class="row">
-	   		<div class="col-md-6 pull-left">
-	    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
-	    				<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
-	    		</div>	    		
-	    	</div>
-	    	<div class="col-md-6 pull-right"> 
-				<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
-	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>	    						
-	    		</div>
-	    	</div>
-    	</div>
-	    <div class="row"> 
-	   		<div class="col-md-6 pull-left">  
-				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>					
-		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
-		    	</div>
-	    	</div>	    	
-	  </div>   
-      <div class="row">	   		
-	    	<div class="col-md-6 pull-left">
-	    		<div class="form-group"><label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>					
-	    						<textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"/></textarea>
-	    		</div>
-	    	</div>
-     </div>
       <div class="row">
 	   		<div class="col-md-6 pull-left"> 
 	    		<div class="form-group"><label for="submitter_city"><span class="field-name">Ville</span></label>					
@@ -212,8 +185,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10"/>
 	    		</div>
 	    	</div>
-	    </div> 
-	    <div class="row">
+	  </div>
+      <div class="row">
              <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
                                 <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
@@ -243,25 +216,51 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Pays" rows="1" cols="30" maxlength="50"/>
+                                          placeholder="Pays" rows="1" cols="60" maxlength="50"/>
                                 </textarea>
                         </div>
                 </div>
              </div>
              <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
-        </div>
-		<div class="row">
+     </div>
+	 <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group">                   
                     <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
                             <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-                                      placeholder="Région" rows="1" cols="30" maxlength="50"></textarea>
+                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                     </div>                    
                </div>
                <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
             </div>        
-        </div>   		
+       </div>	     
+       <div class="row">	   		
+	    	<div class="col-md-6 pull-left">
+	    		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label> 				
+	    			<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" rows="1" cols="60" maxlength="50"/></textarea>
+	    		</div>
+	    	</div>
+	    	<div class="col-md-6 pull-right"> 
+				<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
+	    				<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
+	    		</div>
+	    	</div>
+       </div>
+       <div class="row">
+	   		<div class="col-md-6 pull-left">
+	    		<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
+	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>	    						
+	    		</div>	    		
+	    	</div>
+	    	<div class="col-md-6 pull-right"> 
+				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>					
+		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+		    	</div>
+	    	</div>
+    	</div>
+       
+	       		
     	<div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>
 		<div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes
 				sont des renseignements commerciaux confidentiels.</span></label>

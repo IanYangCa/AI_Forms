@@ -179,7 +179,7 @@
 		<div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
-                     <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required maxlength="50"></textarea>
+                     <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required rows="1" cols="60" maxlength="50"></textarea>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -216,7 +216,7 @@
                          <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Other Country" rows="1" cols="30" maxlength="50"></textarea>
+                                          placeholder="Other Country" rows="1" cols="60" maxlength="50"></textarea>
                          </div>
                          <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
                          <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>                            
@@ -242,7 +242,7 @@
                     <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
                             <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region"
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-                                      placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
+                                      placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                     </div>
                  </div>
                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">                
@@ -250,20 +250,20 @@
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong> , both is preferred</label>
-                        <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50"/>
+                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
+                        <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60"/>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong> , both is preferred</label>
-                        <input class="form-control  required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50"/>
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both is preferred</label>
+                        <input class="form-control  required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left"> 
                 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                        <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax Number" maxlength="50"/>
+                        <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax Number" maxlength="50" size="60"/>
                 </div>
             </div>
         </div>
@@ -410,7 +410,7 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Product Brand and Name</span> <strong class="required">(required)</strong></label>
-                         <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Product Brand and Name" rows="1" cols="40" maxlength="100"></textarea>
+                         <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Product Brand and Name" rows="1" cols="60" maxlength="100"></textarea>
                     </div>
                 </div>
             </div>
@@ -418,19 +418,19 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_modelNumber"><span class="field-name">Model Number</span></label>                         
-                         <input class="form-control" type="text" id="product_modelNumber" name="product_modelNumber" ng-model="product.modelNumber" placeholder="Model Number" maxlength="50"/>                         
+                         <input class="form-control" type="text" id="product_modelNumber" name="product_modelNumber" ng-model="product.modelNumber" placeholder="Model Number" maxlength="50" size="60"/>                         
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="product_serialNumber"><span class="field-name">Serial Number</span></label>                        
-                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Serial Number" maxlength="45"/>                         
+                    <div class="form-group"><label for="product_serialNumber"><span class="field-name">Serial Numbers</span></label>                        
+                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Serial Numbers" maxlength="45" size="60"/>                         
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_dateCode"><span class="field-name">Date Codes</span></label>                         
-                          <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Date Codes" maxlength="50"/>                          
+                          <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Date Codes" maxlength="50" size="60"/>                          
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
@@ -442,12 +442,12 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_certification"><span class="field-name">Certification / Standards (e.g. CSA, ULC stickers)</span></label>
-                         <input class="form-control" type="text" id="product_certification" name="product_certification" ng-model="product.certification" placeholder="Certification / Standards" maxlength="50"/>                        
+                         <input class="form-control" type="text" id="product_certification" name="product_certification" ng-model="product.certification" placeholder="Certification / Standards" maxlength="50" size="60"/>                        
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="product_batchNumber"><span class="field-name">Batch Number</span></label>
-                         <input class="form-control" type="text" id="product_batchNumber" name="product_batchNumber" ng-model="product.batchNumber" placeholder="Batch Number" maxlength="45"/>                        
+                         <input class="form-control" type="text" id="product_batchNumber" name="product_batchNumber" ng-model="product.batchNumber" placeholder="Batch Number" maxlength="45" size="60"/>                        
                     </div>
                 </div>
             </div>
@@ -504,7 +504,7 @@
                          <div ng-show="productLabel.lstCountry=='Other'"><label for="productLabel_otherCountry"><span class="field-name">Other Country</span></label>                            
                               <textarea class="form-control" id="productLabel_otherCountry" name="productLabel_otherCountry" ng-model="productLabel.otherCountry" 
                                         ng-change="populateCounty('productLabel.lstCountry', 'productLabel.otherCountry', 'productLabel.country')" 
-                                        placeholder="Country" rows="1" cols="30" maxlength="50"></textarea>
+                                        placeholder="Country" rows="1" cols="60" maxlength="50" size="60"></textarea>
                          </div>
                 </div>
             </div>
@@ -530,7 +530,7 @@
                     <div ng-show="productLabel.lstCountry=='Other'"><label for="productLabel_region"><span class="field-name">Region</span></label>
                          <textarea class="form-control" id="productLabel_region" name="productLabel_region" ng-model="productLabel.region" 
                                    ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion')" 
-                                  placeholder="Region" rows="1" cols="30" maxlength="50"></textarea>
+                                  placeholder="Region" rows="1" cols="60" maxlength="50" size="60"></textarea>
                     </div>                    
                </div>
                <input type="hidden" id="productLabel_provinceRegion" ng-model="productLabel.provinceRegion" value="">
@@ -544,19 +544,19 @@
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Email</span></label>
-                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="email@example.com" maxlength="50"/>                   
+                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="email@example.com" maxlength="50" size="60"/>                   
                 </div>
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                     <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Telephone" maxlength="50"/>                     
+                     <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>                     
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Fax (including area code)</span></label>                     
-                     <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Fax" maxlength="50"/>                    
+                     <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Fax" maxlength="50" size="60"/>                    
                 </div>
             </div>
         </div>
@@ -621,7 +621,7 @@
 	                         <div ng-show="whereGotPrdct.lstCountry=='Other'"><label for="whereGotPrdct_otherCountry"><span class="field-name">Other Country</span></label>
 	                             <textarea class="form-control" id="whereGotPrdct_otherCountry" name="whereGotPrdct_otherCountry" ng-model="whereGotPrdct.otherCountry" 
 	                                          ng-change="populateCounty('whereGotPrdct.lstCountry', 'whereGotPrdct.otherCountry', 'whereGotPrdct.country')" 
-	                                          placeholder="Country" rows="1" cols="30" maxlength="50"></textarea>
+	                                          placeholder="Country" rows="1" cols="60" maxlength="50" size="60"></textarea>
 	                         </div>
 	                </div>
 	            </div>
@@ -647,7 +647,7 @@
 	                    <div ng-show="whereGotPrdct.lstCountry=='Other'"><label for="whereGotPrdct_region"><span class="field-name">Region</span></label>
 	                        <textarea class="form-control" id="whereGotPrdct_region" name="whereGotPrdct_region" ng-model="whereGotPrdct.region" 
 	                                   ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion')" 
-	                                   placeholder="Region" rows="1" cols="30" maxlength="50">
+	                                   placeholder="Region" rows="1" cols="60" maxlength="50" size="60">
 	                        </textarea>
 	                    </div>                    
 	                 </div>
@@ -662,19 +662,19 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Email</span></label>
-                         <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="email@example.com" maxlength="50"/>                        
+                         <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="email@example.com" maxlength="50" size="60"/>                        
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                         <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Telephone" maxlength="50"/>                    
+                         <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>                    
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Fax (including area code)</span></label>
-                         <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Fax" maxlength="50"/>                         
+                         <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Fax" maxlength="50" size="60"/>                         
                     </div>
                 </div>
             </div>

@@ -181,7 +181,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
       	  <div class="row">
 	   	      <div class="col-md-6 pull-left">
 	      		  <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-	    			   <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" maxlength="50"></textarea>
+	    			   <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
 	    		  </div>
 	    	  </div> 
 	    	  <div class="col-md-6 pull-right">
@@ -218,7 +218,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		  				<div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
 		    				<textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
 	                                  ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-	                                  placeholder="Autre pays" rows="1" cols="30" maxlength="50">
+	                                  placeholder="Autre pays" rows="1" cols="60" maxlength="50">
 	                        </textarea>
 		    			</div>
 		    			<input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
@@ -245,7 +245,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		              <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
 	                       <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
 	                                      ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-	                                      placeholder="Région" rows="1" cols="30" maxlength="50">
+	                                      placeholder="Région" rows="1" cols="60" maxlength="50">
 	                       </textarea>
                       </div>
 	              </div>
@@ -255,19 +255,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	   	  <div class="row">
 		   	   <div class="col-md-6 pull-left">
 		    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
-		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50"/>
+		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
 		    		</div>
 		    	</div> 
 		    	<div class="col-md-6 pull-right"> 
 					 <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>					
-		    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
+		    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
 		    		 </div>
 		    	</div>
 	    	</div>
 		    <div class="row"> 
 		   		 <div class="col-md-6 pull-left">  
 					 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+			    		 <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
 			    	 </div>
 		    	 </div>
 		    </div>		    
@@ -414,7 +414,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom et marque du produit</span> <strong class="required">(obligatoire)</strong></label>
-                         <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom et marque du produit" rows="1" cols="40" maxlength="100"></textarea>
+                         <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom et marque du produit" rows="1" cols="60" maxlength="100"></textarea>
                     </div>
                 </div>
             </div>
@@ -422,19 +422,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="product_modelNumber"><span class="field-name">Nº de modèle</span></label>
-                         <input class="form-control" type="text" id="product_modelNumber" name="product_modelNumber" ng-model="product.modelNumber" placeholder="Nº de modèle" maxlength="50"/>
+                         <input class="form-control" type="text" id="product_modelNumber" name="product_modelNumber" ng-model="product.modelNumber" placeholder="Nº de modèle" maxlength="50" size="60"/>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group"><label for="product_serialNumber"><span class="field-name">Nº de série</span></label>
-                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Nº de série" maxlength="45"/>
+                         <input class="form-control" type="text" id="product_serialNumber" name="product_serialNumber" ng-model="product.serialNumber" placeholder="Nº de série" maxlength="45" size="60"/>
                      </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="product_dateCode"><span class="field-name">Codes dateurs</span></label>
-                         <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Codes dateurs" maxlength="50"/>
+                         <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Codes dateurs" maxlength="50" size="60"/>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
@@ -446,12 +446,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="product_certification"><span class="field-name">Certification et normes (ex. CSA, ULC ou autres)</span></label>
-                         <input class="form-control" type="text" id="product_certification" name="product_certification" ng-model="product.certification" placeholder="Certification et normes" maxlength="50"/>
+                         <input class="form-control" type="text" id="product_certification" name="product_certification" ng-model="product.certification" placeholder="Certification et normes" maxlength="50" size="60"/>
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group"><label for="product_batchNumber"><span class="field-name">Nº de lot</span></label>
-                         <input class="form-control" type="text" id="product_batchNumber" name="product_batchNumber" ng-model="product.batchNumber" placeholder="Nº de lot" maxlength="45"/>
+                         <input class="form-control" type="text" id="product_batchNumber" name="product_batchNumber" ng-model="product.batchNumber" placeholder="Nº de lot" maxlength="45" size="60"/>
                      </div>
                 </div>
             </div>
@@ -509,7 +509,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                      <div ng-show="productLabel.lstCountry=='Autre'"><label for="productLabel_otherCountry"><span class="field-name">Autre pays</span></label>
                           <textarea class="form-control" id="productLabel_otherCountry" name="productLabel_otherCountry" ng-model="productLabel.otherCountry" 
 	                                ng-change="populateCounty('productLabel.lstCountry', 'productLabel.otherCountry', 'productLabel.country')" 
-	                                placeholder="Autre pays" rows="1" cols="30" maxlength="50">
+	                                placeholder="Autre pays" rows="1" cols="60" maxlength="50">
 	                     </textarea>                           
                      </div>
                 </div>
@@ -536,7 +536,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div ng-show="productLabel.lstCountry=='Autre'"><label for="productLabel_region"><span class="field-name">Région</span></label>
                          <textarea class="form-control" id="productLabel_region" name="productLabel_region" ng-model="productLabel.region" 
 	                                      ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion')" 
-	                                      placeholder="Région" rows="1" cols="30" maxlength="50">
+	                                      placeholder="Région" rows="1" cols="60" maxlength="50">
 	                     </textarea>
                    </div>                    
                 </div>
@@ -551,19 +551,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Courriel</span></label>
-                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@example.com" maxlength="50"/>
+                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="productLabel_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
-                     <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
+                     <input class="form-control" type="tel" id="productLabel_telephoneNumber" name="productLabel_telephoneNumber" ng-model="productLabel.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span></label>
-                     <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+                     <input class="form-control" type="tel" id="productLabel_faxNumber" name="productLabel_faxNumber" ng-model="productLabel.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                  </div>
             </div>
         </div>
@@ -580,7 +580,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                    </div>
              </div>
              <div class="col-md-6 pull-right">
-                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">Comment avez-vous obtenu le produit</span></label>
+                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">De qui avez-vous obtenu le produit</span></label>
                        <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                <option value="">Sélectionnez de qui avez-vous obtenu le produit</option>
                                <option ng-repeat="obj in lstPrdctFrmWhmConsumerF" value="{{obj.id}}">{{obj.name}}</option>
@@ -590,7 +590,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="whereGotPrdct_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations</span></label>
+                   <div class="form-group"><label for="whereGotPrdct_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span></label>
                         <textarea class="form-control" id="whereGotPrdct_organizationName" name="whereGotPrdct_organizationName" ng-model="whereGotPrdct.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                    </div>
                </div>
@@ -628,7 +628,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                     <div ng-show="whereGotPrdct.lstCountry=='Autre'"><label for="whereGotPrdct_otherCountry"><span class="field-name">Autre pays</span></label>
 	                          <textarea class="form-control" id="whereGotPrdct_otherCountry" name="whereGotPrdct_otherCountry" ng-model="whereGotPrdct.otherCountry" 
 	                               ng-change="populateCounty('whereGotPrdct.lstCountry', 'whereGotPrdct.otherCountry', 'whereGotPrdct.country')" 
-	                               placeholder="Autre pays" rows="1" cols="30" maxlength="50"></textarea>
+	                               placeholder="Autre pays" rows="1" cols="60" maxlength="50"></textarea>
 	                     </div>
 	                </div>
 	            </div>
@@ -654,7 +654,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                        <div ng-show="whereGotPrdct.lstCountry=='Autre'"><label for="whereGotPrdct_region"><span class="field-name">Région</span></label>
                             <textarea class="form-control" id="whereGotPrdct_region" name="whereGotPrdct_region" ng-model="whereGotPrdct.region" 
 	                                   ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion')" 
-	                                   placeholder="Région" rows="1" cols="30" maxlength="50">
+	                                   placeholder="Région" rows="1" cols="60" maxlength="50">
 	                        </textarea>
                        </div>                    
 	                </div>
@@ -669,19 +669,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     		 <div class="row">
 	              <div class="col-md-6 pull-left">
 	                   <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Courriel</span></label>
-	                        <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@example.com" maxlength="50"/>
+	                        <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
 	                   </div>
 	              </div>
 	              <div class="col-md-6 pull-right">
 	                   <div class="form-group"><label for="whereGotPrdct_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
-	                       <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Nº de téléphone" maxlength="50"/>
+	                       <input class="form-control" type="tel" id="whereGotPrdct_telephoneNumber" name="whereGotPrdct_telephoneNumber" ng-model="whereGotPrdct.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
 	                   </div>
 	              </div>
             </div>
             <div class="row">
                  <div class="col-md-6 pull-left">
                       <div class="form-group"><label for="whereGotPrdct_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span></label>
-                           <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Nº de télécopieur" maxlength="50"/>
+                           <input class="form-control" type="tel" id="whereGotPrdct_faxNumber" name="whereGotPrdct_faxNumber" ng-model="whereGotPrdct.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                       </div>    
                  </div>
             </div>
@@ -836,7 +836,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <br><br><br>
 
     <div class="panel panel-primary">
-          <div class="panel-heading"><h3 class="panel-title">Fichier de données</h3></div>
+          <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
           <div class="panel-body">
               <div>
               	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
