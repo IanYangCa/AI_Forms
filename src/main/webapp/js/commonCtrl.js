@@ -1232,7 +1232,7 @@ function stripBlanks(target) {
                 if (value instanceof Date) {
                     var day = ("0" + value.getDate()).slice(-2);
                     var month = ("0" + (value.getMonth() + 1)).slice(-2);
-                    var year = ("0" + value.getFullYear()).slice(-2);
+                    var year = value.getFullYear();
                     target[property] = year + "-" + month + "-" + day;
                 }
 
