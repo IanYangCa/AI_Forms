@@ -845,7 +845,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				stripBlanks(formDataCopy);
-				formatDates(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
@@ -1209,28 +1208,32 @@ function reverseArrays(target) {
 //Removes elements with blank values
 function stripBlanks(target) {
 	if(target) {
-		for(var property in target) {
-            if(property != target) {
-                stripBlanks(property);
-               // if (!property.getOwnPropertyNames()) {
-               //     delete target[property.name];
-               // }
-            }
-		}
-	}
-}.0
+        for(var property in target) {
+            if(target.hasOwnProperty(property)) {
+                console.log("Process:" + property + "::" + target[property]);
+                var value = target[property];
 
-//Converts dates to formatted strings
-function formatDates(target) {
-	if(target) {
-		for(var property in target) {
-            if(property!=target) {
-                formatDates(property);
-                if (property instanceof Date) {
-                    var day = property.getDate();
-                    var month = property.getMonth() + 1;
-                    var year = property.getFullYear();
-                    target[property.name] = year + "-" + month + "-" + day;
+                if(value instanceof Object) {
+                    stripBlanks(value);
+                }
+
+                if(value instanceof Array) {
+                    for(var i=0;i<value.length;i++) {
+                        stripBlanks(value[i]);
+                    }
+                }
+
+                if (value instanceof Date) {
+                    var day = value.getDate();
+                    var month = value.getMonth() + 1;
+                    var year = value.getFullYear();
+                    console.log("Conversion: " + year + "-" + month + "-" + day);
+                    target[property] = year + "-" + month + "-" + day;
+                }
+
+                if(value == null || value === "") {
+                    console.log("Deleting:" + value);
+                    delete value;
                 }
             }
 		}
