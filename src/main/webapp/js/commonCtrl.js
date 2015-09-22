@@ -1215,7 +1215,6 @@ function stripBlanks(target) {
                 if(value instanceof Object) {
                     stripBlanks(value);
                     if(Object.getOwnPropertyNames(value) .length == 0) {
-                        console.log("Deleting object");
                         delete target[property];
                     }
                 }
@@ -1223,7 +1222,6 @@ function stripBlanks(target) {
                 if(value instanceof Array) {
                     if(value.length == 0) {
                         delete target[property];
-                        console.log("Deleting document");
                     } else {
                         for (var i = 0; i < value.length; i++) {
                             stripBlanks(value[i]);
@@ -1239,8 +1237,7 @@ function stripBlanks(target) {
                 }
 
                 if(value == null || value === "") {
-                    console.log("Deleting:" + value);
-                    delete value;
+                    delete target[property];
                 }
             }
 		}
