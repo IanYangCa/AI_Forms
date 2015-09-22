@@ -1210,16 +1210,24 @@ function stripBlanks(target) {
 	if(target) {
         for(var property in target) {
             if(target.hasOwnProperty(property)) {
-                console.log("Process:" + property + "::" + target[property]);
                 var value = target[property];
 
                 if(value instanceof Object) {
                     stripBlanks(value);
+                    if(Object.getOwnPropertyNames(value) .length == 0) {
+                        console.log("Deleting object");
+                        delete target[property];
+                    }
                 }
 
                 if(value instanceof Array) {
-                    for(var i=0;i<value.length;i++) {
-                        stripBlanks(value[i]);
+                    if(value.length == 0) {
+                        delete target[property];
+                        console.log("Deleting document");
+                    } else {
+                        for (var i = 0; i < value.length; i++) {
+                            stripBlanks(value[i]);
+                        }
                     }
                 }
 
@@ -1227,7 +1235,6 @@ function stripBlanks(target) {
                     var day = ("0" + value.getDate()).slice(-2);
                     var month = ("0" + (value.getMonth() + 1)).slice(-2);
                     var year = ("0" + value.getFullYear()).slice(-2);
-                    console.log("Conversion: " + year + "-" + month + "-" + day);
                     target[property] = year + "-" + month + "-" + day;
                 }
 
