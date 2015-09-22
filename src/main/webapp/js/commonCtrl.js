@@ -845,7 +845,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				stripBlanks(formDataCopy);
-				formatDates(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
@@ -1194,51 +1193,49 @@ function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===un
 
 //Reverses the order of arrays to adjust for XMl conversion process
 function reverseArrays(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				reverseArrays(child);
-				if(child instanceof Array) {
-					child.reverse();
-				}
-
-			}
+	if(target) {
+		for(var property in target) {
+            if(property!=target) {
+                reverseArrays(property);
+                if (property instanceof Array) {
+                    property.reverse();
+                }
+            }
 		}
 	}
 }
 
 //Removes elements with blank values
 function stripBlanks(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				stripBlanks(child);
-				if(child.isEmpty()) {
-					delete parent.children[i];
-				}
+	if(target) {
+        for(var property in target) {
+            if(target.hasOwnProperty(property)) {
+                console.log("Process:" + property + "::" + target[property]);
+                var value = target[property];
 
-			}
-		}
-	}
-}
+                if(value instanceof Object) {
+                    stripBlanks(value);
+                }
 
-//Converts dates to formatted strings
-function formatDates(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				formatDates(child);
-				if(child instanceof Date) {
-					var day = child.getDate();
-					var month = child.getMonth() + 1;
-					var year = child.getFullYear();
-					parent.children[i] = year + "-" + month + "-" + day;
-				}
+                if(value instanceof Array) {
+                    for(var i=0;i<value.length;i++) {
+                        stripBlanks(value[i]);
+                    }
+                }
 
-			}
+                if (value instanceof Date) {
+                    var day = value.getDate();
+                    var month = value.getMonth() + 1;
+                    var year = value.getFullYear();
+                    console.log("Conversion: " + year + "-" + month + "-" + day);
+                    target[property] = year + "-" + month + "-" + day;
+                }
+
+                if(value == null || value === "") {
+                    console.log("Deleting:" + value);
+                    delete value;
+                }
+            }
 		}
 	}
 }
