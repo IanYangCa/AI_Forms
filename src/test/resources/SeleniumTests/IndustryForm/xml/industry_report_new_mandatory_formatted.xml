@@ -6,9 +6,6 @@
     </form>
     <report>
         <lkpReportTypeId>52386</lkpReportTypeId>
-        <reportPurposes>
-            <lkpPurposeId />
-        </reportPurposes>
     </report>
     <submission>
         <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
@@ -27,10 +24,10 @@
     <incident>
         <affectedPersons>
             <affectedPerson>
-                <incidentExperiencedDate>2015-05-01T04:00:00.000Z</incidentExperiencedDate>
                 <lkpIncidentTypeId>51620</lkpIncidentTypeId>
                 <lkpInjuryTypeId>52135</lkpInjuryTypeId>
                 <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
+                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
             </affectedPerson>
         </affectedPersons>
         <incidentDescription>Bad incident.</incidentDescription>
@@ -42,10 +39,4 @@
     <productLabel>
         <lkpContactContextId>51765</lkpContactContextId>
     </productLabel>
-    <whereGotPrdct />
-    <measure />
-    <documents>
-        <document />
-    </documents>
-    <admin />
 </package>
