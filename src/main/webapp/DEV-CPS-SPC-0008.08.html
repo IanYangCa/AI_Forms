@@ -175,17 +175,18 @@
 		    						<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
-		    </div>
-		    <div>
+		    </div>		   
+			<h3>Autres noms du produit</h3>
+			 <div>
 			    <p><small>Veuillez utiliser un sous-formulaire par nom de produit. Cliquez sur le bouton Ajouter un autre nom pour ajouter le nom d'un produit. Cliquez sur le bouton Enlever pour enlever un nom de
 				produit. Un sous-formulaire est déjà fourni. La section, Autres noms du produit, est présente pour les variations de couleur, les traductions alternatives, ou les marques multiples.</small></p>
 			</div>
 			<div id="otherProductName">
 	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct" on-finish-render-other-product-names>		   			
-		   			<div class="panel-heading"><h3 class="panel-title">Autres noms du produit {{$index + 1}} </h3></div>
+		   			<div class="panel-heading"><h4 class="panel-title">Autre nom {{$index + 1}} </h4></div>
 		   			<div class="panel-body">	   				 	   				 		
-				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Autre nom du produit</span></label>					
-			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" placeholder="Autre nom du produit" rows="1" cols="100" maxlength="100"></textarea>
+				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Autre nom</span></label>					
+			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" placeholder="Autre nom" rows="1" cols="100" maxlength="100"></textarea>
 			    		</div>
 			    		<div ng-show="{{product.otherProducts.otherProduct.length > 1}}">
 			    			<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
@@ -197,12 +198,13 @@
 	        			<button type="button" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Ajouter un autre nom</button>           			  			
 	        		</div>
 	       		</div>
+	       		<br>
 	       	</div> 
        		<div class="row">
 	   			 <div class="col-sm-10"> 
-	    			<div class="form-group"><label for="product.productDescription" class="required"><span class="field-name">Description du produit</span> <strong class="required">(obligatoire)</strong></label><br>
+	    			<div class="form-group"><label for="product.productDescription"><span class="field-name">Description du produit</span></label><br>
 		   					<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
-		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
+		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
 		   			</div>
 		   		</div>
 		   	</div>		
@@ -502,13 +504,13 @@
 				    </div>
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">
-							 <div class="form-group"><label for="contact_email_{{$index}}" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
-		                          <input class="form-control required_group_{{$index}}"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
+							 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel</span></label>
+		                          <input class="form-control"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
 		                	</div>
 				    	</div>
 				    	<div class="col-md-6 pull-right">
-							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
-		                                <input class="form-control required_group_{{$index}}"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
+							<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
+		                                <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
 		                	</div>
 				    	</div>
 				    </div>
@@ -708,7 +710,7 @@
 	</div>
 
     <div id="submit">
-        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
+        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">        
     </div>
     <br><br><br>
 

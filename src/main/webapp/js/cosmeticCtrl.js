@@ -145,15 +145,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	}
 	$scope.setHiddenSubtype = function(id, submission)
 	{	
-		if(id=="520052")
+		if(id=="545625")
 		{
 			submission.lkpCaseSubtypeId="51680";
 		}
-		else if(id=="520051")
+		else if(id=="545622")
 		{
 			submission.lkpCaseSubtypeId="51679";
 		}
-		else if(id=="520050")
+		else if(id=="545626")
 		{
 			submission.lkpCaseSubtypeId="51678";
 		}
@@ -573,14 +573,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 	//Note the values in this array are stored in a alphabetical order based on english values
     $scope.areaProducts=[
-		 {'text':'body','id':'520059', 'isSelected':false},
-		 {'text':'eyes','id':'520060', 'isSelected':false},
-		 {'text':'face','id':'520061', 'isSelected':false},
-		 {'text':'genitals','id':'520065', 'isSelected':false},
-		 {'text':'hair','id':'520066', 'isSelected':false},
-		 {'text':'lips','id':'520064', 'isSelected':false},
-		 {'text':'nails','id':'520062', 'isSelected':false},
-		 {'text':'oral cavity','id':'520063', 'isSelected':false}];
+		 {'text':'Body','id':'520059', 'isSelected':false},
+		 {'text':'Eyes','id':'520060', 'isSelected':false},
+		 {'text':'Face','id':'520061', 'isSelected':false},
+		 {'text':'Genitals','id':'520065', 'isSelected':false},
+		 {'text':'Hair','id':'520066', 'isSelected':false},
+		 {'text':'Lips','id':'520064', 'isSelected':false},
+		 {'text':'Nails','id':'520062', 'isSelected':false},
+		 {'text':'Oral Cavity','id':'520063', 'isSelected':false}];
     
     //Note the values in this array are stored in a alphabetical order based on french values
     $scope.areaProductsF=[
@@ -595,19 +595,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
 	 //Note the values in this array are stored in a alphabetical order based on english values
     $scope.formProducts=[
-		 {'text':'aerosol','id':'519058', 'isSelected':false},
-		 {'text':'foam','id':'519059','isSelected':false},
-		 {'text':'liquid non-oily','id':'519061', 'isSelected':false},
-		 {'text':'liquid oil','id':'519060', 'isSelected':false},
-		 {'text':'liquid suspension','id':'519062', 'isSelected':false},
-		 {'text':'semi-solid cream','id':'519063', 'isSelected':false},		
-		 {'text':'semi-solid gel','id':'519064', 'isSelected':false},
-		 {'text':'semi-solid lotion','id':'519065', 'isSelected':false},
-		 {'text':'semi-solid ointment/balm','id':'519066', 'isSelected':false},
-		 {'text':'semi-cake','id':'519070', 'isSelected':false},
-		 {'text':'solid granules','id':'519067', 'isSelected':false},
-		 {'text':'solid powder - loose','id':'519068', 'isSelected':false},
-		 {'text':'solid powder - pressed','id':'519069', 'isSelected':false},
+		 {'text':'Aerosol','id':'519058', 'isSelected':false},
+		 {'text':'Foam','id':'519059','isSelected':false},
+		 {'text':'Liquid Non-Oily','id':'519061', 'isSelected':false},
+		 {'text':'Liquid Oil','id':'519060', 'isSelected':false},
+		 {'text':'Liquid Suspension','id':'519062', 'isSelected':false},
+		 {'text':'Semi-solid Cream','id':'519063', 'isSelected':false},		
+		 {'text':'Semi-solid Gel','id':'519064', 'isSelected':false},
+		 {'text':'Semi-solid Lotion','id':'519065', 'isSelected':false},
+		 {'text':'Semi-solid Ointment/Balm','id':'519066', 'isSelected':false},		 
+		 {'text':'Solid Granules','id':'519067', 'isSelected':false},
+		 {'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},
+		 {'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
+		 {'text':'Solid-Cake','id':'519070', 'isSelected':false},
 		 {'text':'kit- see guide','id':'519071', 'isSelected':false}];		
 			
     //Note the values in this array are stored in a alphabetical order based on french values
@@ -629,39 +629,39 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
-		 {'text':'adhesive','id':'518073', 'isSelected':false},
-		 {'text':'adhesive remover','id':'518074', 'isSelected':false},
-		 {'text':'bath product','id':'518077', 'isSelected':false},	  
-		 {'text':'bleach','id':'518077', 'isSelected':false},
-		 {'text':'breath Freshener','id':'518078', 'isSelected':false},
-		 {'text':'cleanser','id':'518079', 'isSelected':false},
-		 {'text':'conditioner','id':'518083', 'isSelected':false},
-		 {'text':'deodorant','id':'518075', 'isSelected':false},
-		 {'text':'depilator','id':'518084', 'isSelected':false},
-		 {'text':'douche','id':'518085', 'isSelected':false},
-		 {'text':'epilator','id':'518086', 'isSelected':false},
-		 {'text':'exofoliant-chemical','id':'518087', 'isSelected':false},
-		 {'text':'exofoliant-mechanical','id':'518088', 'isSelected':false},
-		 {'text':'fragrance product','id':'518097','isSelected':false},
-		 {'text':'hair colour - permanent','id':'518080', 'isSelected':false},
-		 {'text':'hair colour - temporary','id':'518081', 'isSelected':false},
-		 {'text':'hair removal after-care','id':'518089', 'isSelected':false},
+		 {'text':'Adhesive','id':'518073', 'isSelected':false},
+		 {'text':'Adhesive Remover','id':'518074', 'isSelected':false},
+		 {'text':'Antiperspirant/Deodorant','id':'518075', 'isSelected':false},
+		 {'text':'Bath Product','id':'518076', 'isSelected':false},	  
+		 {'text':'Bleach','id':'518077', 'isSelected':false},
+		 {'text':'Breath Freshener','id':'518078', 'isSelected':false},
+		 {'text':'Cleanser','id':'518079', 'isSelected':false},
+		 {'text':'Conditioner','id':'518083', 'isSelected':false},		 
+		 {'text':'Depilator','id':'518084', 'isSelected':false},
+		 {'text':'Douche','id':'518085', 'isSelected':false},
+		 {'text':'Epilator','id':'518086', 'isSelected':false},
+		 {'text':'Exofoliant-Chemical','id':'518087', 'isSelected':false},
+		 {'text':'Exofoliant-Mechanical','id':'518088', 'isSelected':false},
+		 {'text':'Fragrance Product','id':'518097','isSelected':false},
+		 {'text':'Hair Colour - Permanent','id':'518080', 'isSelected':false},
+		 {'text':'Hair Colour - Temporary','id':'518081', 'isSelected':false},
+		 {'text':'Hair Removal After-Care','id':'518089', 'isSelected':false},
 		 {'text':'Lubricant (non-spermicidal, not for use with condoms)','id':'518090', 'isSelected':false},
-		 {'text':'make-up (non-permanent)','id':'518091', 'isSelected':false},
-		 {'text':'make-up (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
-		 {'text':'mmake-up remover','id':'518093', 'isSelected':false},
-		 {'text':'massage product','id':'518094', 'isSelected':false},
-		 {'text':'moisturizer','id':'518095', 'isSelected':false},
-		 {'text':'mouth wash','id':'518096', 'isSelected':false},
-		 {'text':'polish','id':'518098', 'isSelected':false},
-		 {'text':'polish remover','id':'518099', 'isSelected':false},
-		 {'text':'shampoo','id':'518050', 'isSelected':false},
-		 {'text':'shaving product','id':'519051', 'isSelected':false},
-		 {'text':'straightening, waving and curling products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
-		 {'text':'styling product','id':'519053', 'isSelected':false},
-		 {'text':'sunless tanning product (non-SPF)','id':'519054', 'isSelected':false},
-		 {'text':'toothpaste - non-fluorinated','id':'519056', 'isSelected':false},
-		 {'text':'tooth whitener','id':'519055', 'isSelected':false}];
+		 {'text':'Make-Up (non-permanent)','id':'518091', 'isSelected':false},
+		 {'text':'Make-Up (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
+		 {'text':'Make-Up Remover','id':'518093', 'isSelected':false},
+		 {'text':'Massage Product','id':'518094', 'isSelected':false},
+		 {'text':'Moisturizer','id':'518095', 'isSelected':false},
+		 {'text':'Mouth Wash','id':'518096', 'isSelected':false},
+		 {'text':'Polish','id':'518098', 'isSelected':false},
+		 {'text':'Polish Remover','id':'518099', 'isSelected':false},
+		 {'text':'Shampoo','id':'519050', 'isSelected':false},
+		 {'text':'Shaving Product','id':'519051', 'isSelected':false},
+		 {'text':'Straightening, Waving and Curling Products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
+		 {'text':'Styling Product','id':'519053', 'isSelected':false},
+		 {'text':'Sunless Tanning Product (non-SPF)','id':'519054', 'isSelected':false},
+		 {'text':'Toothpaste - Non-Fluorinated','id':'519056', 'isSelected':false},
+		 {'text':'Tooth Whitener','id':'519055', 'isSelected':false}];
 	 
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
@@ -685,7 +685,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Nettoyant','id':'518079', 'isSelected':false},
 	   {'text':'Produit autobronzant (sans FPS)','id':'519054', 'isSelected':false},
 	   {'text':'Produit coiffant','id':'519053', 'isSelected':false},
-	   {'text':'Produit de bain','id':'518077', 'isSelected':false},	                 		
+	   {'text':'Produit de bain','id':'518076', 'isSelected':false},	                 		
 	   {'text':'Produit de blanchiment des dents','id':'519055', 'isSelected':false},
 	   {'text':'Produits de défrisage et de mise \n en plis  (permanent/semi-permanent)','id':'519052', 'isSelected':false},
 	   {'text':'Produit de massage','id':'518094', 'isSelected':false},
@@ -695,8 +695,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':"Rafraîchisseur d'haleine",'id':'518078', 'isSelected':false},
 	   {'text':'Revitalisant','id':'518083', 'isSelected':false},
 	   {'text':'Rince-bouche','id':'518096', 'isSelected':false},
-	   {'text':'Shampooing','id':'518050', 'isSelected':false},
-	   {'text':'hairRemoval','id':'518089', 'isSelected':false},
+	   {'text':'Shampooing','id':'519050', 'isSelected':false},
+	   {'text':'Soins après épilation','id':'518089', 'isSelected':false},
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
@@ -738,15 +738,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstNotificationTypes= [
-	{"id": "520050", "name": "New"},
-    {"id": "520051", "name": "Amendment"},                
-    {"id": "520052", "name": "Discontinue Sale"}    
+	{"id": "545626", "name": "New"},
+    {"id": "545622", "name": "Amendment"},                
+    {"id": "545625", "name": "Discontinue Sale"}    
     ];
   
     $scope.lstNotificationTypesF= [
-    {"id": "520050", "name": "Nouvelle"},
-    {"id": "520051", "name": "Modification"},                
-    {"id": "520052", "name": "Arrêt de la vente"}
+    {"id": "545626", "name": "Nouvelle"},
+    {"id": "545622", "name": "Modification"},                
+    {"id": "545625", "name": "Arrêt de la vente"}
     ];
   
     $scope.lstContactTypes= [

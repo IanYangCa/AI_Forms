@@ -200,7 +200,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada</span></label>
+                   <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6" data-rule-digits="true"/>
                    </div>
             </div>      
@@ -333,9 +333,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
-									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada</span></label>
+									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
 				                               <input class="form-control" id="manufacturer_organizationIdentifier" name="manufacturer_organizationIdentifier" ng-model="manufacturer.organizationIdentifier" type="text" 
-				                               				placeholder="Nº d’identification de l’établissement" maxlength="6"/>
+				                               				placeholder="Nº l’établissement" maxlength="6" data-rule-digits="true"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -384,7 +384,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                               	 						<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                      </div>
-					                      <div ng-show="manufacturer.lstCountry=='États-Unis'"><label for="manufacturer_lstState" class="required"><span class="field-name">État:</span> <strong class="required">(obligatoire)</strong></label>
+					                      <div ng-show="manufacturer.lstCountry=='États-Unis'"><label for="manufacturer_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
 					                                <select class="form-control" id="manufacturer_lstState" name="manufacturer_lstState" ng-model="manufacturer.lstState" 
 	                                					   ng-change="populateObjectProperty('manufacturer.lstState', 'manufacturer.provinceRegion')" required>
 	                                					  <option value="">Sélectionnez un état</option>
@@ -396,7 +396,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
-					                    <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_region" class="required" ><span class="field-name">Région:</span></label>
+					                    <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_region" class="required" ><span class="field-name">Région</span></label>
 					                              <textarea class="form-control" id="manufacturer_region" name="manufacturer_region" ng-model="manufacturer.region" 
 	                                     		  			 ng-change="populateObjectProperty('manufacturer.region', 'manufacturer.provinceRegion')"  
 	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
@@ -500,7 +500,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº d'identification de l'instrument (attribué par Santé Canada) </span></label>
-	                                 <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº  d'identification de l'instrument" rows="1" cols="60" maxlength="50"></textarea>
+	                                 <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº de l'instrument" rows="1" cols="60" maxlength="50"></textarea>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -587,8 +587,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                </div>
 					            </div>
 								<div class="col-md-6 pull-right"> 
-									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada</span></label>
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6"/>
+									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
+				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6" data-rule-digits="true"/>
 		               				 </div>
 							    </div>
 						   </div>
