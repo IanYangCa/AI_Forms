@@ -1211,10 +1211,10 @@ function stripBlanks(target) {
         for(var property in target) {
             if(target.hasOwnProperty(property)) {
                 var value = target[property];
-				console.log("Property:" + property);
-				if(property == "organization" || property == "organizations") {
-					console.log("BRAVO 1");
-				}
+//				console.log("Property:" + property);
+//				if(property == "organization" || property == "organizations") {
+//					console.log("BRAVO 1");
+//				}
 
                 if(value instanceof Object) {
                     stripBlanks(value);
@@ -1225,7 +1225,7 @@ function stripBlanks(target) {
 
                 if(value instanceof Array) {
                     if(value.length == 0) {
-						console.log("Zero length:" + property);
+//						console.log("Zero length:" + property);
                         delete target[property];
                     } else {
                         for (var i = 0; i < value.length; i++) {
@@ -1246,7 +1246,7 @@ function stripBlanks(target) {
                 }
 
                 if(value == undefined || value == null || value === "") {
-					console.log("Undefined:" + property);
+//					console.log("Undefined:" + property);
                     delete target[property];
                 }
             }
