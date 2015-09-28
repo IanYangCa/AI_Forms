@@ -1211,6 +1211,10 @@ function stripBlanks(target) {
         for(var property in target) {
             if(target.hasOwnProperty(property)) {
                 var value = target[property];
+				console.log("Property:" + property);
+				if(property == "organization" || property == "organizations") {
+					console.log("BRAVO 1");
+				}
 
                 if(value instanceof Object) {
                     stripBlanks(value);
@@ -1221,12 +1225,17 @@ function stripBlanks(target) {
 
                 if(value instanceof Array) {
                     if(value.length == 0) {
+						console.log("Zero length:" + property);
                         delete target[property];
                     } else {
                         for (var i = 0; i < value.length; i++) {
-                            stripBlanks(value[i]);
+							if(value[i] == undefined) {
+								delete target[property];
+							} else {
+								stripBlanks(value[i]);
+							}
                         }
-                    }
+					}
                 }
 
                 if (value instanceof Date) {
@@ -1236,7 +1245,8 @@ function stripBlanks(target) {
                     target[property] = year + "-" + month + "-" + day;
                 }
 
-                if(value == null || value === "") {
+                if(value == undefined || value == null || value === "") {
+					console.log("Undefined:" + property);
                     delete target[property];
                 }
             }
