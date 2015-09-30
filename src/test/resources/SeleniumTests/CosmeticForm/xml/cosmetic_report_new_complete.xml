@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-007-008">
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08">
     <form>
         <formIdentifier>CPS-SPC-0007.08</formIdentifier>
-        <formLang>en</formLang>
+        <formLang>512051</formLang>
     </form>
     <report>
-        <lkpReportTypeId>520050</lkpReportTypeId>
+        <lkpReportTypeId>545626</lkpReportTypeId>
     </report>
     <submission>
+        <lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
         <prgrmId>1</prgrmId>
         <lkpCaseTypeId>51609</lkpCaseTypeId>
         <subjectDefId>1</subjectDefId>
         <lkpSubmissionTypeId>1533</lkpSubmissionTypeId>
-        <lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
     </submission>
     <submitter>
         <lkpContactContextId>51753</lkpContactContextId>
@@ -87,11 +87,7 @@
             <ingredientName>water</ingredientName>
             <lowerlimit>30</lowerlimit>
             <upperlimit>100</upperlimit>
-            <mayContain>true</mayContain>
+            <mayContain>1</mayContain>
         </ingredient>
     </ingredients>
-    <documents>
-        <document />
-    </documents>
-    <admin />
 </package>
