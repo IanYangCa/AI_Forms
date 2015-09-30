@@ -867,7 +867,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				for(var i = 0; i < documents.length; i++) {
 					var document = documents[i];
 					formData += boundary + '\r\n';
-					formData += 'Content-Disposition: attachment; filename="' + document.fileName + '"\r\n';
+					formData += 'Content-Disposition: form-data; name="attachments"; filename="' + document.fileName + '"\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
 					formData += 'Content-Transfer-Encoding: BASE64\r\n';
 					formData += '\r\n';
@@ -875,7 +875,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}
 				formData += '\r\n';
 				
-				//console.log(formData);
+				console.log(formData);
 				//alert(formData);
 
 				http({
@@ -893,7 +893,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}).success(function (data, status, headers, config) {
 					var caseNo = data.caseNumber;
 					var submissionNo = data.submissionNumber;
-					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
 					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
 				}).error(function (data, status, headers, config, scope) {
