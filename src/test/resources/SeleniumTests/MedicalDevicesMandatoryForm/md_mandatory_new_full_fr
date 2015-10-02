@@ -1,0 +1,786 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>md_mandatory_new_importer</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">md_mandatory_new_importer</td></tr>
+</thead><tbody>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>abcé22222222222222222222222222222222222222222222222222222222</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_3</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Entreprise Noname avec des caractères grecs ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationIdentifier</td>
+	<td>287245</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>100 rue principale mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Gatineau nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>K1K 0A0 00</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Nunavut</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jean_marc Bellemare Croc mort dddddddddddddddddddd</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Chef de bande d'indien ddddddddddddddddddddddddddd</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>1-222-222-5555-66666666666666666666666666666666666</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>1-222-222-5555-77777777777777777777777777777777777</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>chefdebande@symapatico.caaaaaaaaaaaaaaaaaaaaaaaaaa</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lkpContactContextId</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_personName</td>
+	<td>John Smith autre plaignant ddddddddddddddddddddddd</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_telephoneNumber</td>
+	<td>333-333-4444-6666666666666666666666666666666666666</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_email</td>
+	<td>john.smith@email.commmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_address</td>
+	<td>200 Avenue du lac cccccccccccccccccccc laccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lstCountry</td>
+	<td>label=États-Unis</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lstState</td>
+	<td>label=Alaska</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_city</td>
+	<td>Akawsasneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentOccuredDate</td>
+	<td>2013-01-27</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Secteur Burgham – Le 27 janvier 2013 vers 12 h 35, les pompiers de la ville de Gatineau ont été appelés à répondre pour de la fumée résidentielle au 145 rue Albert. À l’arrivée des premières unités sur les lieux, ils ont vérifié activement la résidence afin de trouver la provenance de celle-ci. Ils ont rapidement constaté qu’un foyer d’incendie faisait rage dans la résidence avoisinante soit le 147 rue Albert. Par chance, le travail rapide et efficace des intervenants sur les lieux à limiter les dommages a un seul logement. Le montant des dommages demeure toujours inconnu pour le moment. Plus d’information à venir. L’incendie a causé 65 000$ de dommage. Personne n’a été blessé. Le couple a été pris en charge par la Croix Rouge.&nbsp;&nbsp;&nbsp;Le service des incendies, désire rappeler qu’il est important d’utiliser une friteuse et de ne jamais laisser sans surveillance une cuisinière en marche. Les locataires doivent s’assurer du bon fonctionnement de l’avertisseur de fumée de leur logement. Vingt-quatre personnes ont été évacués de leurs logements après qu’un brasier est éclaté dans leur immeuble à logements. Les pompiers de Gatineau ont été appelés vers 00 h 50, dans la nuit de jeudi à vendredi, à se rendre au 50 rue Georges-Bilodeau pour un début d’incendie.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Lorsque les pompiers sont arrivés sur place, l’incendie était en progression dans l’appartement #4. Une vérification a été effectuée afin de s’assurer que les locataires étaient tous évacués. Une attaque agressive a permis de limiter la propagation de l’élément destructeur au logement d’origine.&nbsp;&nbsp;&nbsp;Au total, 24 personnes furent évacuées. La croix rouge a été demandée sur place afin de reloger trois personnes. Personne n’a été blessé. L’incendie a été déclaré sous contrôle vers 1 h 40. L’incendie est d’origine accidentelle et les dommages sont évalués à 31 125 $.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lkpEnvironmentId</td>
+	<td>label=Domicile</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_awareOfIncidentDate</td>
+	<td>2013-01-27</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lstCountry</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_otherCountry</td>
+	<td>Birmingham fffffffffffffffffffffffffffffffffffffff</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_region</td>
+	<td>région de Birmingham fffffffffffffffffffffffffffff</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentContributingFactors</td>
+	<td>Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_deviceContributingFactors</td>
+	<td>Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux,Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecte</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpReltnshipToIncidentId_0</td>
+	<td>label=Patient</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[2]</td>
+	<td>label=Blessure grave</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_0</td>
+	<td>label=Plus de 2 ans</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageMths_temp_0</td>
+	<td>45</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_weightOption_0</td>
+	<td>label=Kilogrammes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_weightKgs_0</td>
+	<td>89</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
+	<td>label=Homme</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=affectedPerson_addPerson</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpReltnshipToIncidentId_1</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_1[2]</td>
+	<td>label=Inconnu</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_1</td>
+	<td>label=2 ans et moins</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageYear_1</td>
+	<td>5</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_weightOption_1</td>
+	<td>label=Livres</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_weightLbs_1</td>
+	<td>12</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_1</td>
+	<td>label=Femme</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Instrument 1 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_0</td>
+	<td>ident 23333333333333333333333333333333333333333333</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>cat no 8888888888888888888888888888888888888888888</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductRegulatoryId_0</td>
+	<td>label=IV</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_0</td>
+	<td>logicu ver 4.55555555555555555555555555555555555555555555555</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_0</td>
+	<td>série 745638955555555555555555555555555555555</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_0</td>
+	<td>GMDN 4290765421111111111111111111111111111111111111111111111</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_0</td>
+	<td>code uni 777777777777777777777777777777777777777777777777777</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_0</td>
+	<td>lot 42309765444444444444444444444444444444444</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductStatusId_0</td>
+	<td>label=Non visé par la licence</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_0</td>
+	<td>homo 333333333333333</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_emittingRadiation_0</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_singleUse_0</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.device_reprocessedFlg_0[1]</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_availableForEvaluationFlg_0</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_0</td>
+	<td>Fabricant principal JJKTRE</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier_0</td>
+	<td>234678</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_0</td>
+	<td>400 Carling Ave.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_0</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_0</td>
+	<td>K1K 0A0</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_0</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstProvince_0</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName_0</td>
+	<td>Bill Owen</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization_0</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_0</td>
+	<td>bill.owen@webemail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_0</td>
+	<td>444-888-9999</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_0</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_0</td>
+	<td>2015-03-01</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_00</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_00</td>
+	<td>Importateur ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_00</td>
+	<td>36099</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_00</td>
+	<td>500 March Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_00</td>
+	<td>Montréal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_00</td>
+	<td>B3L 3K3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_00</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_00</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Paméla Beauséjour</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_00</td>
+	<td>Commis</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_00</td>
+	<td>pam.bausejour@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_00</td>
+	<td>514-777-9999</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_00</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_00</td>
+	<td>2015-03-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=organization_addOrganization_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_01</td>
+	<td>label=Fabricant</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_01</td>
+	<td>Fabricant 2 - produit 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_01</td>
+	<td>294</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_01</td>
+	<td>420 Eagleson St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_01</td>
+	<td>Calgary</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_01</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_01</td>
+	<td>label=Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_01</td>
+	<td>Emily Clay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_01</td>
+	<td>Madame</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_01</td>
+	<td>emily.clay@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_01</td>
+	<td>1-361-444-6666</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_01</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_01</td>
+	<td>2015-04-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_addDevice</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_1</td>
+	<td>Instrument no&nbsp;&nbsp;2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_1</td>
+	<td>35440</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_1</td>
+	<td>mod♪le:589</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductRegulatoryId_1</td>
+	<td>label=II</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_1</td>
+	<td>spec 45</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_1</td>
+	<td>005-999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_1</td>
+	<td>251-486</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_1</td>
+	<td>987456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_1</td>
+	<td>Lot 530</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductStatusId_1</td>
+	<td>label=Accès spécial</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_1</td>
+	<td>486</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_emittingRadiation_1</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_singleUse_1</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.device_reprocessedFlg_1[2]</td>
+	<td>label=Pas applicable</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_availableForEvaluationFlg_1</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_1</td>
+	<td>Fabicant principal -instrument 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier_1</td>
+	<td>789</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_1</td>
+	<td>200 </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_1</td>
+	<td>200 Queen St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_1</td>
+	<td>Victoria</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_1</td>
+	<td>O2O 9L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_1</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstProvince_1</td>
+	<td>label=Manitoba</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName_1</td>
+	<td>Jessy Cook</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization_1</td>
+	<td>Directeur général</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_1</td>
+	<td>jessy.cook@hotmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_1</td>
+	<td>1-983-489-4444</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_1</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_1</td>
+	<td>2015-04-08</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_10</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_10</td>
+	<td>Importateur du deuxième instrument</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_10</td>
+	<td>456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_10</td>
+	<td>230 Cooper St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_10</td>
+	<td>Saskatoon</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_10</td>
+	<td>P0P 3P3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_10</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_10</td>
+	<td>label=Manitoba</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben Day</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_10</td>
+	<td>Monsieur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_10</td>
+	<td>ben.day@gmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_10</td>
+	<td>1-333-888-4561</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_10</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_10</td>
+	<td>2015-04-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>Une enquête du Service de police de la Ville de Gatineau, par l’entremise du Service de contrôle animalier, est en cours pour faire la lumière sur un incident où un homme s’est fait attaquer par deux chiens.Alors que l’homme de 30 ans marchait paisiblement en direction est sur la rue Booth vers 11 h le vendredi 18 septembre, il s’est subitement fait attaquer par deux chiens en face du 8, rue Booth, dans le secteur de Hull. À leur arrivée, les premiers policiers constatent le sérieux des blessures. En effet, bien qu’on ne craint pas pour la vie de la victime, les lacérations et morsures nécessitent un transport d’urgence à l’hôpital de Hull. Les premières constatations sur les lieux nous portent à croire qu’un des deux chiens, un mâle, était plus actif dans l’agression. Celui-ci n’est pas enregistré comme chien potentiellement dangereux, et ce, contrairement à la règlementation municipale. L’autre chien, une femelle, moins active dans l’attaque, était enregistré.&nbsp;&nbsp;&nbsp;&nbsp;Une enquête du Service de police de la Ville de Gatineau, par l’entremise du Service de contrôle animalier, est en cours pour faire la lumière sur un incident où un homme s’est fait attaquer par deux chiens.Alors que l’homme de 30 ans marchait paisiblement en direction est sur la rue Booth vers 11 h le vendredi 18 septembre, il s’est subitement fait attaquer par deux chiens en face du 8, rue Booth, dans le secteur de Hull. À leur arrivée, les premiers policiers constatent le sérieux des blessures. Mais il est trop </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_rootCause</td>
+	<td>Un appel a été reçu vers 2h00 dans la nuit de vendredi à samedi concernant un accident sur le boulevard des Allumettières à la hauteur du boulevard Saint-Raymond. Un seul véhicule a été impliqué dans l’accident.Lorsque les pompiers sont arrivés sur les lieux, une voiture était sur le toit dans le terre-plein central. La victime était déjà sortie de la voiture. Les paramédics ont transporté une personne qui aurait subi des blessures mineures au Centre Hospitalier de Hull. La chaussée, qui était l</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_correctiveMeasureExplanation</td>
+	<td>Gatineau, le 25 mai 2012. – Après l’analyse de la preuve soumise dans le dossier d’enquête pour homicides menée par les policiers du Service de police de la Ville de Gatineau (SPVG) au sujet du drame familial survenu le jeudi 24 mai au 64, rue Félix-Leclerc, à Gatineau (secteur Aylmer), le Directeur des poursuites criminelles et pénales (DPCP) a confirmé que des accusations seront déposées contre le suspect détenu depuis hier au Quartier général du SPVG. Monsieur Shakti Ramsurrun, résident à cette même adresse, sera accusé cet après-midi des meurtres prémédités de madame Louise Leboeuf, 63 ans, son conjoint monsieur Claude Lévesque, 58 ans, et madame Anne-Katherine Powers, 21 ans (fille de madame Leboeuf). Shakti Ramsurrun, 28 ans, était l’ex-conjoint de madame Powers et résidait toujours à la même adresse que les trois victimes. Le drame serait lié à la rupture conjugale de la victime et du suspect. Monsieur Ramsurrun, originaire de l’Île Maurice, a obtenu un statut de résident permanent au Canada au mois de décembre 2011. Monsieur Ramsurrun et madame Powers ont un fils âgé de 15 mois. Il n’a subi aucune blessure et a été confié au Directeur de la protection de la jeunesse (DPJ).Shakti Ramsurrun, 28 ans, était l’ex-conjoint de madame Powers et résidait toujours à la même adresse que les trois victimes. Le drame serait lié à la rupture conjugale de la victime et du suspect. Monsieur Ramsurrun, originaire de l’Île Maurice, a obtenu un statut de résident permanent au Canada</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_predictedFinalDate</td>
+	<td>2015-06-30</td>
+</tr>
+</tbody></table>
+</body>
+</html>
