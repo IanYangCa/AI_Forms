@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08">
+	<form>
+		<formIdentifier>CPS-SPC-0002.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52386</lkpReportTypeId>
+		<lkpProductTypeId>52182</lkpProductTypeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51605</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1531</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51746</lkpContactContextId>
+		<lkpReltnshpAffctdPrsnId>51755</lkpReltnshpAffctdPrsnId>
+		<personName>Marie-Christine Lapointe</personName>
+		<address>100 Bouillonnette</address>
+		<city>Embrun</city>
+		<postalCode>J7T5k9f8hr</postalCode>
+		<country>Canada</country>
+		<provinceRegion>Ontario</provinceRegion>
+		<faxNumber>222-222-6666</faxNumber>
+		<telephoneNumber>222-222-5555</telephoneNumber>
+		<email>jane.doe@hotmail.com</email>
+		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+	</submitter>
+	<incident>
+		<affectedPersons>
+			<affectedPerson>
+				<lkpGenderId>52393</lkpGenderId>
+				<ageMths>15</ageMths>
+				<lkpIncidentTypeId>51620</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52146</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52304</lkpTreatmentTypeId>
+				<lkpBodyPartId>51601</lkpBodyPartId>
+				<incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+			</affectedPerson>
+			<affectedPerson>
+				<lkpGenderId>52392</lkpGenderId>
+				<ageMths>480</ageMths>
+				<lkpIncidentTypeId>51625</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52141</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52303</lkpTreatmentTypeId>
+				<lkpBodyPartId>51591</lkpBodyPartId>
+				<incidentExperiencedDate>2015-05-02</incidentExperiencedDate>
+			</affectedPerson>
+			<affectedPerson>
+				<lkpGenderId>52393</lkpGenderId>
+				<ageMths>420</ageMths>
+				<lkpIncidentTypeId>51623</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52158</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52299</lkpTreatmentTypeId>
+				<lkpBodyPartId>51597</lkpBodyPartId>
+				<incidentExperiencedDate>2015-05-03</incidentExperiencedDate>
+			</affectedPerson>
+		</affectedPersons>
+		<numberAffectedPersons>3</numberAffectedPersons>
+		<incidentDescription>Mauvais incident et vu que ce champ a déjà été
+			rempli apleine capacité dans incident je ne le referai pas ici
+		</incidentDescription>
+	</incident>
+	<product>
+		<productBrandName>Product ABC déjà rempli au ma ailleurs
+		</productBrandName>
+		<modelNumber>M007</modelNumber>
+		<serialNumber>111-234-5978</serialNumber>
+		<dateCode>300</dateCode>
+		<upc>987654321</upc>
+		<certification>US Standards</certification>
+		<batchNumber>010</batchNumber>
+		<productDescription>Description du produit déjà rempli au max ailleurs
+		</productDescription>
+	</product>
+	<productLabel>
+		<lkpContactContextId>51765</lkpContactContextId>
+		<organizationName>Manufacturer product label</organizationName>
+		<address>340 Legget Dr.</address>
+		<city>Vancouver</city>
+		<postalCode>K0K 0A1</postalCode>
+		<country>États-Unis</country>
+		<provinceRegion>Arizona</provinceRegion>
+		<website>www.website.com</website>
+		<email>a@b.com</email>
+		<telephoneNumber>140-598-7891</telephoneNumber>
+		<faxNumber>140-598-7880</faxNumber>
+	</productLabel>
+	<whereGotPrdct>
+		<lkpContactContextId>52400</lkpContactContextId>
+		<organizationName>B Company</organizationName>
+		<address>300 5th Ave.</address>
+		<city>Beijing</city>
+		<postalCode>300489</postalCode>
+		<country>China</country>
+		<provinceRegion>B Region</provinceRegion>
+		<website>aaa.net</website>
+		<email>e@b-company.com</email>
+		<telephoneNumber>004-459-7891</telephoneNumber>
+		<faxNumber>004-459-9999</faxNumber>
+		<acquiredProductDate>2015-03-05</acquiredProductDate>
+	</whereGotPrdct>
+	<admin>
+		<lkpHowAwareIncdtId>939</lkpHowAwareIncdtId>
+		<lkpReportedIncidentId>52428</lkpReportedIncidentId>
+	</admin>
+</package>
