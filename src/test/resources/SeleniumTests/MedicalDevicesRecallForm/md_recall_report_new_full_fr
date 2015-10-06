@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>recall_report_new_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">recall_report_new_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Nouveau</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>S.G. : 800 463-5166 8888888888888888888888888888888888888888</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importateur en tant que fabricant</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Médi-Sélect Ltée</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationIdentifier</td>
+	<td>800463</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>670 Bouvier suite 116,</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>G2J 1A7 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Kim Doe</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Ms.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>418 623-3353</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>contactmedi-select@email.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>418 623-1211</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName</td>
+	<td>OEM&amp;ODM </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier</td>
+	<td>250</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address</td>
+	<td>400 Carling Ave.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode</td>
+	<td>K1K 0A0</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_otherCountry</td>
+	<td>Indonésie</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName</td>
+	<td>Bill Owen</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email</td>
+	<td>bill.owen@webemail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber</td>
+	<td>444-888-9999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_faxNumber</td>
+	<td>444-888-8888</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate</td>
+	<td>2015-03-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin. Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantin se joint à lui. Suivant les traces de son père et acquérant son expérience, Philippe deviendra la personne de référence auprès des hôpitaux et cliniques médicales.&nbsp;&nbsp;En 1993, Robert McMartin, a le défi de développer le secteur dentaire. En s’associant avec plusieurs compagnies spécialisées, il dépasse les objectifs qui lui ont été demandés d’atteindre. Aujourd’hui, les cliniques dentaires, maxilio-faciales, parodonties et autres font confiance en notre équipe de professionnels.&nbsp;&nbsp;C’est en 1997 que sa fille, Paule Cantin fait ses débuts chez Médi-Sélect. Travaillant depuis plusieurs années dans un domaine aucunement connexe à celui de son père, elle a su s’intégrer dans l’équipe et s’assurer de continuer à faire progresser l’entreprise. En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin.&nbsp;&nbsp;Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantinil en reste1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_otherRecallJurisdictionsTxt</td>
+	<td>En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin. Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantin se joint à lui. Suivant les traces de son père et acquérant son expérience, Philippe deviendra la personne de référence auprès des hôpitaux et cliniques médicales.&nbsp;&nbsp;En 1993, Robert McMartin, a le défi de développer le secteur dentaire. En s’associant avec plusieurs compagnies spécialisées, il dépasse les objectifs qui lui ont été demandés d’atteindre. Aujourd’hui, les cliniques dentaires, maxilio-faciales, parodonties et autres font confiance en notre équipe de professionnels.&nbsp;&nbsp;C’est en 1997 que sa fille, Paule Cantin fait ses débuts chez Médi-Sélect. Travaillant depuis plusieurs années dans un domaine aucunement connexe à celui de son père, elle a su s’intégrer dans l’équipe et s’assurer de continuer à faire progresser l’entreprise. En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin.&nbsp;&nbsp;Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantinil en reste1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Device 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_0</td>
+	<td>101</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>201</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_0</td>
+	<td>3</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_0</td>
+	<td>000100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_0</td>
+	<td>CE&amp;ISO13485</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_0</td>
+	<td>ABC001</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_0</td>
+	<td>Lot 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityManufactured_0</td>
+	<td>100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityImported_0</td>
+	<td>200</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantitySold_0</td>
+	<td>300</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionBeginDate_0</td>
+	<td>2015-06-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionEndDate_0</td>
+	<td>2015-06-30</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_00</td>
+	<td>Importer ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_00</td>
+	<td>360</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_00</td>
+	<td>500 March Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_00</td>
+	<td>Montreal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_00</td>
+	<td>L3L 3L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_00</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_00</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Wilson </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Wilson Church</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_00</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_00</td>
+	<td>wilson.church@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_00</td>
+	<td>888-777-9999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_faxNumber_00</td>
+	<td>888-777-0000</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_00</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_00</td>
+	<td>2015-03-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=organization_addOrganization_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_01</td>
+	<td>Manufacturer 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_01</td>
+	<td>294</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_01</td>
+	<td>420 Eagleson St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_01</td>
+	<td>Calgary</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_01</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_01</td>
+	<td>label=Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_01</td>
+	<td>Emily Clay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_01</td>
+	<td>Ms.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_01</td>
+	<td>emily.clay@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_01</td>
+	<td>333-444-6666</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_faxNumber_01</td>
+	<td>333-444-7777</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_01</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_01</td>
+	<td>2015-04-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_addDevice</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_1</td>
+	<td>Device 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_1</td>
+	<td>354</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_1</td>
+	<td>589</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_1</td>
+	<td>4</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_1</td>
+	<td>005-999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_1</td>
+	<td>251-486</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_1</td>
+	<td>987456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_1</td>
+	<td>Lot 530</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_quantityManufactured_1</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityManufactured_1</td>
+	<td>900</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityImported_1</td>
+	<td>800</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantitySold_1</td>
+	<td>700</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionBeginDate_1</td>
+	<td>2015-08-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionEndDate_1</td>
+	<td>2015-08-31</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_10</td>
+	<td>Importer Q</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_10</td>
+	<td>456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_10</td>
+	<td>230 Cooper St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_10</td>
+	<td>Saskatoon</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_10</td>
+	<td>P0P 3P3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_10</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_10</td>
+	<td>label=Saskatchewan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben Day</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_10</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_10</td>
+	<td>ben.day@gmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_10</td>
+	<td>333-888-4561</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_10</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_10</td>
+	<td>2015-06-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_incidentDescription</td>
+	<td>En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin. Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantin se joint à lui. Suivant les traces de son père et acquérant son expérience, Philippe deviendra la personne de référence auprès des hôpitaux et cliniques médicales.&nbsp;&nbsp;En 1993, Robert McMartin, a le défi de développer le secteur dentaire. En s’associant avec plusieurs compagnies spécialisées, il dépasse les objectifs qui lui ont été demandés d’atteindre. Aujourd’hui, les cliniques dentaires, maxilio-faciales, parodonties et autres font confiance en notre équipe de professionnels.&nbsp;&nbsp;C’est en 1997 que sa fille, Paule Cantin fait ses débuts chez Médi-Sélect. Travaillant depuis plusieurs années dans un domaine aucunement connexe à celui de son père, elle a su s’intégrer dans l’équipe et s’assurer de continuer à faire progresser l’entreprise. En 1984 Médi-Sélect voit le jour grâce au professionnalisme et aux efforts soutenus de son président et fondateur Gérald Cantin.&nbsp;&nbsp;Fort de son expérience au niveau hospitalier et clinique, monsieur Cantin saura se démarquer auprès de la compétition. Au fil des ans, il a su s’entourer d’une équipe d’expérience et fidèle à son entreprise.&nbsp;&nbsp;En 1991 son fils, Philippe Cantinil en reste1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=investigation_healthRiskClassification</td>
+	<td>label=Type I</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>En vertu des règlements, tous les instruments médicaux sont répartis en quatre classes selon deux systèmes de classification distincts, l'un pour les instruments diagnostiques in vitro et l'autre pour tous les autres types d'instruments. La classe I regroupe les instruments qui présentent le moins de risque, tandis que la classe IV régit les instruments les plus dangereux. Les instruments médicaux autres que in vitro qui appartiennent à la classe I comprennent, entre autres, les instruments qui entrent en contact uniquement de façon non effractive avec le patient et qui ne lui transmettent aucune énergie. Les classes II, III et IV comprennent des instruments dont le degré de risque va croissant, degré que l'on détermine au moyen de facteurs comme l'importance de l'effraction, les dangers liés à la transmission d'énergie et les conséquences potentielles, pour le patient, d'une défaillance ou d'une panne complète de l'instrument.Tous les instruments médicaux des classes II, III et IV vendus au Canada doivent avoir une homologation en bonne et due forme délivrée par la Direction des produits thérapeutiques de Santé Canada avant de pouvoir être vendus. Dans le cas des instruments médicaux de classe I, l'homologation n'est pas exigée.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_correctiveMeasureExplanation</td>
+	<td>La déclaration des problèmes liés aux instruments médicaux est un élément essentiel des efforts constants déployés par Santé Canada pour protéger la santé et la sécurité de la population canadienne. Bien que seuls les fabricants soient tenus, par le Règlement, de déclarer les problèmes liés aux instruments médicaux, toutes les personnes qui achètent, utilisent ou entretiennent des instruments médicaux sont encouragées à signaler les problèmes qu'elles rencontrent.&nbsp;&nbsp;Pour ce faire, il suffit simplement de composer le numéro sans frais d'interurbain 1-800-267-9675. Vous pouvez obtenir des renseignements supplémentaires sur les instruments médicaux homologués ou sur les mécanismes d'homologation prévus dans le Règlement sur les instruments médicaux en communiquant avec Don Boyer, Chef de service, Division des services d'homologation des instruments, Bureau des matériels médicaux : Tél. : 613- 957-7090; télécopieur : 613-957-7318; courrier électronique </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_proposedRecallStartDate</td>
+	<td>2015-08-15</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_proposedRecallCompletnDate</td>
+	<td>2015-08-25</td>
+</tr>
+</tbody></table>
+</body>
+</html>

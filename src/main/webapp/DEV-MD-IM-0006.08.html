@@ -628,7 +628,7 @@
 					                    <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à cette entreprise</span></label>
 					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="retailer_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="product.retailer.lkpCntctCntxtId">
 					                                <option value="">Sélectionnez si l'incident a été rapporté à cette entreprise</option>
-					                                <option ng-repeat="obj in lstIncidentReportedOrganization" value="{{obj.id}}">{{obj.name}}</option>
+					                                <option ng-repeat="obj in lstIncidentReportedOrganizationF" value="{{obj.id}}">{{obj.name}}</option>
 					                        </select>					                        
 					                    </div>						    		    	
 					    	    </div>

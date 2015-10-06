@@ -27,24 +27,29 @@
 	<td>Bougie</td>
 </tr>
 <tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
-	<td>á, â, ã, ä, å, æ, ç, é, ê, </td>
+	<td>nom entreprise âãäåæϡ&nbsp;&nbsp;Ϣ&nbsp;&nbsp;ϣ</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_address</td>
-	<td>Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê,</td>
+	<td>addresse ὮῶϼϽ </td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_city</td>
-	<td>£, ¤, ¥, ¦, §, ¨, ©, </td>
+	<td>city £ ¤ ¥ ¦ § ¨ ©</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_postalCode</td>
-	<td>´, µ, ¶, ·</td>
+	<td> Δ754</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -54,12 +59,12 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_otherCountry</td>
-	<td>·, ¸, º, », ¼, ½, ¿.Ā, ā, Ă,</td>
+	<td>¥païen</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_region</td>
-	<td>Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, </td>
+	<td>¼ ½ ¿.Hull</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -129,7 +134,7 @@
 <tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
-	<td>ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ,&nbsp;&nbsp;Ν,&nbsp;&nbsp;Ξ,&nbsp;&nbsp;Ο,&nbsp;&nbsp;Π, Ρ,&nbsp;&nbsp;Σ, Τ, Υ,&nbsp;&nbsp;Φ,&nbsp;&nbsp;Χ,&nbsp;&nbsp;Ψ,&nbsp;&nbsp;Ω,&nbsp;&nbsp;Ϊ,&nbsp;&nbsp;Ϋ,&nbsp;&nbsp;ά,&nbsp;&nbsp;έ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ί.&nbsp;&nbsp;ΰ,&nbsp;&nbsp;α,&nbsp;&nbsp;β, γ, Δ, ε,&nbsp;&nbsp;ζ,&nbsp;&nbsp;η,&nbsp;&nbsp;θ,&nbsp;&nbsp;ι,&nbsp;&nbsp;κ,&nbsp;&nbsp;λ,&nbsp;&nbsp;μ,&nbsp;&nbsp;ν,&nbsp;&nbsp;ξ,&nbsp;&nbsp;ο,&nbsp;&nbsp;π,&nbsp;&nbsp;ρ,&nbsp;&nbsp;ς,&nbsp;&nbsp;σ,&nbsp;&nbsp;τ,&nbsp;&nbsp;υ,&nbsp;&nbsp;φ. χ,&nbsp;&nbsp;ψ,&nbsp;&nbsp;ω,&nbsp;&nbsp;ϊ,&nbsp;&nbsp;ϋ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ύ, Ώ,&nbsp;&nbsp;ϐ, ϑ,&nbsp;&nbsp;ϒ,&nbsp;&nbsp;ϓ,&nbsp;&nbsp;ϔ,&nbsp;&nbsp;ϕ,&nbsp;&nbsp;ϖ,&nbsp;&nbsp;ϗ,&nbsp;&nbsp;Ϙ,&nbsp;&nbsp;ϙ,&nbsp;&nbsp;Ϛ,&nbsp;&nbsp;ϛ,&nbsp;&nbsp;Ϝ. ϝ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ,&nbsp;&nbsp;Ϣ,&nbsp;&nbsp;ϣ,&nbsp;&nbsp;Ϥ,&nbsp;&nbsp;ϥ,&nbsp;&nbsp;ϧ,&nbsp;&nbsp;Ϩ,&nbsp;&nbsp;ϩ, . Ϫ,&nbsp;&nbsp;ϫ,&nbsp;&nbsp;Ϭ,&nbsp;&nbsp;ϭ,&nbsp;&nbsp;Ϯ,&nbsp;&nbsp;ϯ,&nbsp;&nbsp;ϰ,&nbsp;&nbsp;ϱ,&nbsp;&nbsp;ϲ. ϳ,&nbsp;&nbsp;ϴ,&nbsp;&nbsp;ϵ,&nbsp;&nbsp;϶,&nbsp;&nbsp;Ϸ,&nbsp;&nbsp;ϸ,&nbsp;&nbsp;Ϲ,&nbsp;&nbsp;Ϻ,&nbsp;&nbsp;ϻ,&nbsp;&nbsp;ϼ,&nbsp;&nbsp;Ͻ,&nbsp;&nbsp;Ͼ,&nbsp;&nbsp;Ͽ,&nbsp;&nbsp;ἀ,&nbsp;&nbsp;ἁ,&nbsp;&nbsp;.,&nbsp;&nbsp;ἃ,&nbsp;&nbsp;ἄ,&nbsp;&nbsp;ἅ,&nbsp;&nbsp;ἆ,&nbsp;&nbsp;ἇ,&nbsp;&nbsp;Ἀ. Ἁ,&nbsp;&nbsp;Ἂ,&nbsp;&nbsp;Ἃ,&nbsp;&nbsp;Ἄ,&nbsp;&nbsp;Ἅ,&nbsp;&nbsp;Ἆ,&nbsp;&nbsp;Ἇ,&nbsp;&nbsp;ἐ,&nbsp;&nbsp;ἑ,&nbsp;&nbsp;ἒ,&nbsp;&nbsp;ἓ,&nbsp;&nbsp;ἔ,&nbsp;&nbsp;ἕ,&nbsp;&nbsp;Ἐ,&nbsp;&nbsp;Ἑ,&nbsp;&nbsp;Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ.,&nbsp;&nbsp;ἲ,&nbsp;&nbsp;ἳ,&nbsp;&nbsp;ἴ,&nbsp;&nbsp;ἵ,&nbsp;&nbsp;ἶ,&nbsp;&nbsp;ἷ,&nbsp;&nbsp;Ἰ. Ἱ,&nbsp;&nbsp;Ἲ,&nbsp;&nbsp;Ἳ,&nbsp;&nbsp;Ἴ,&nbsp;&nbsp;Ἵ,&nbsp;&nbsp;Ἶ,&nbsp;&nbsp;Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ,&nbsp;&nbsp;ὐ,&nbsp;&nbsp;ὑ,&nbsp;&nbsp;ὒ,&nbsp;&nbsp;ὓ. ὔ,&nbsp;&nbsp;ὕ,&nbsp;&nbsp;ὖ,&nbsp;&nbsp;ὗ,&nbsp;&nbsp;Ὑ,&nbsp;&nbsp;Ὓ,&nbsp;&nbsp;Ὕ,&nbsp;&nbsp;Ὗ,&nbsp;&nbsp;ὠ,&nbsp;&nbsp;ὡ,&nbsp;&nbsp;ὢ,&nbsp;&nbsp;ὣ,&nbsp;&nbsp;ὤ,&nbsp;&nbsp;ὥ,&nbsp;&nbsp;ὦ,&nbsp;&nbsp;ὧ,&nbsp;&nbsp;Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ,&nbsp;&nbsp;Ὥ,&nbsp;&nbsp;Ὦ,&nbsp;&nbsp;Ὧ,&nbsp;&nbsp;ὰ,&nbsp;&nbsp;ά,&nbsp;&nbsp;ὲ,&nbsp;&nbsp;έ,&nbsp;&nbsp;ὴ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ὶ,&nbsp;&nbsp;ί,&nbsp;&nbsp;ὸ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ὺ,&nbsp;&nbsp;ύ,&nbsp;&nbsp;ὼ,&nbsp;&nbsp;ώ,&nbsp;&nbsp;ᾰ,&nbsp;&nbsp;ᾱ, ., ᾲ, ᾳ. ᾴ, ᾶ,&nbsp;&nbsp;ᾷ,&nbsp;&nbsp;Ᾰ, Ᾱ,&nbsp;&nbsp;Ὰ,&nbsp;&nbsp;</td>
+	<td>ͻ ͼ ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή Ί Ό Ύ Ώ ΐ, Α Β Γ Δ Ε Ζ Η, Θ, Ι, Κ. Λ, Μ,&nbsp;&nbsp;Ν,&nbsp;&nbsp;Ξ,&nbsp;&nbsp;Ο,&nbsp;&nbsp;Π Ρ&nbsp;&nbsp;Σ Τ Υ&nbsp;&nbsp;Φ,&nbsp;&nbsp;Χ,&nbsp;&nbsp;Ψ,&nbsp;&nbsp;Ω,&nbsp;&nbsp;Ϊ,&nbsp;&nbsp;Ϋ,&nbsp;&nbsp;ά,&nbsp;&nbsp;έ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ί.&nbsp;&nbsp;ΰ&nbsp;&nbsp;α&nbsp;&nbsp;β γ Δ, ε,&nbsp;&nbsp;ζ,&nbsp;&nbsp;η&nbsp;&nbsp;θ&nbsp;&nbsp;ι&nbsp;&nbsp;κ&nbsp;&nbsp;λ&nbsp;&nbsp;μ,&nbsp;&nbsp;ν,&nbsp;&nbsp;ξ,&nbsp;&nbsp;ο,&nbsp;&nbsp;π,&nbsp;&nbsp;ρ&nbsp;&nbsp;ς,&nbsp;&nbsp;σ,&nbsp;&nbsp;τ,&nbsp;&nbsp;υ,&nbsp;&nbsp;φ. χ&nbsp;&nbsp;ψ&nbsp;&nbsp;ω&nbsp;&nbsp;ϊ,&nbsp;&nbsp;ϋ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ύ, Ώ,&nbsp;&nbsp;ϐ, ϑ&nbsp;&nbsp;ϒ&nbsp;&nbsp;ϓ&nbsp;&nbsp;ϔ&nbsp;&nbsp;ϕ&nbsp;&nbsp;ϖ&nbsp;&nbsp;ϗ,&nbsp;&nbsp;Ϙ&nbsp;&nbsp;ϙ&nbsp;&nbsp;Ϛ&nbsp;&nbsp;ϛ,&nbsp;&nbsp;Ϝ. ϝ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ,&nbsp;&nbsp;Ϣ,&nbsp;&nbsp;ϣ,&nbsp;&nbsp;Ϥ,&nbsp;&nbsp;ϥ,&nbsp;&nbsp;ϧ,&nbsp;&nbsp;Ϩ,&nbsp;&nbsp;ϩ, . Ϫ,&nbsp;&nbsp;ϫ,&nbsp;&nbsp;Ϭ&nbsp;&nbsp;ϭ,&nbsp;&nbsp;Ϯ,&nbsp;&nbsp;ϯ&nbsp;&nbsp;ϰ,&nbsp;&nbsp;ϱ,&nbsp;&nbsp;ϲ. ϳ&nbsp;&nbsp;ϴ&nbsp;&nbsp;ϵ&nbsp;&nbsp;϶&nbsp;&nbsp;Ϸ&nbsp;&nbsp;ϸ&nbsp;&nbsp;Ϲ&nbsp;&nbsp;Ϻ&nbsp;&nbsp;ϻ&nbsp;&nbsp;ϼ&nbsp;&nbsp;Ͻ&nbsp;&nbsp;Ͼ&nbsp;&nbsp;Ͽ&nbsp;&nbsp;ἀ&nbsp;&nbsp;ἁ&nbsp;&nbsp;.,&nbsp;&nbsp;ἃ&nbsp;&nbsp;ἄ&nbsp;&nbsp;ἅ&nbsp;&nbsp;ἆ&nbsp;&nbsp;ἇ&nbsp;&nbsp;Ἀ. Ἁ,&nbsp;&nbsp;Ἂ,&nbsp;&nbsp;Ἃ,&nbsp;&nbsp;Ἄ,&nbsp;&nbsp;Ἅ,&nbsp;&nbsp;Ἆ,&nbsp;&nbsp;Ἇ,&nbsp;&nbsp;ἐ,&nbsp;&nbsp;ἑ,&nbsp;&nbsp;ἒ,&nbsp;&nbsp;ἓ,&nbsp;&nbsp;ἔ,&nbsp;&nbsp;ἕ </td>
 </tr>
 <tr>
 	<td>type</td>
@@ -229,12 +234,17 @@
 <tr>
 	<td>type</td>
 	<td>id=measure_correctiveMeasureExplanation</td>
-	<td>mesure correctives:&nbsp;&nbsp;là, château, vrai, faite, baisser, aiguille, maître, chaîne, naïf, août, exécuter, clé, </td>
+	<td>Ἁ&nbsp;&nbsp;Ἂ&nbsp;&nbsp;Ἃ&nbsp;&nbsp;Ἄ&nbsp;&nbsp;Ἅ&nbsp;&nbsp;Ἆ&nbsp;&nbsp;Ἇ&nbsp;&nbsp;ἐ&nbsp;&nbsp;ἑ&nbsp;&nbsp;ἒ&nbsp;&nbsp;ἓ&nbsp;&nbsp;ἔ&nbsp;&nbsp;ἕ&nbsp;&nbsp;Ἐ&nbsp;&nbsp;Ἑ&nbsp;&nbsp;Ἒ ., Ἓ Ἔ Ἕ ἠ. ἡ ἢ ἣ ἤ ἥ ἦ ἧ Ἠ Ἡ Ἢ Ἣ Ἤ Ἥ Ἦ Ἧ ἰ ἱ&nbsp;&nbsp;ἲ&nbsp;&nbsp;ἳ&nbsp;&nbsp;ἴ&nbsp;&nbsp;&nbsp;ἶ&nbsp;&nbsp;ἷ&nbsp;&nbsp;Ἰ. Ἱ&nbsp;&nbsp;Ἲ&nbsp;&nbsp;Ἳ&nbsp;&nbsp;Ἴ&nbsp;&nbsp;Ἵ&nbsp;&nbsp;Ἶ Ἷ ὀ ὁ ὃ ὄ ὅ Ὀ Ὁ Ὂ Ὃ Ὄ. Ὅ&nbsp;&nbsp;ὐ&nbsp;&nbsp;ὑ&nbsp;&nbsp;ὒ&nbsp;&nbsp;ὓ.ὔ&nbsp;&nbsp;ὕ&nbsp;&nbsp;ὖ&nbsp;&nbsp;ὗ&nbsp;&nbsp;Ὑ&nbsp;&nbsp;Ὓ&nbsp;&nbsp;Ὕ&nbsp;&nbsp;Ὗ&nbsp;&nbsp;ὠ&nbsp;&nbsp;ὡ&nbsp;&nbsp;ὢ&nbsp;&nbsp;ὣ&nbsp;&nbsp;ὤ&nbsp;&nbsp;ὥ&nbsp;&nbsp;ὦ&nbsp;&nbsp;ὧ&nbsp;&nbsp;Ὠ . Ὡ Ὢ ὫὬ&nbsp;&nbsp;Ὥ&nbsp;&nbsp;Ὦ&nbsp;&nbsp;Ὧ&nbsp;&nbsp;ὰ&nbsp;&nbsp;ά&nbsp;&nbsp;ὲ&nbsp;&nbsp;έ&nbsp;&nbsp;ὴ&nbsp;&nbsp;ή&nbsp;&nbsp;ὶ&nbsp;&nbsp;ί&nbsp;&nbsp;ὸ&nbsp;&nbsp;ό&nbsp;&nbsp;ὺ&nbsp;&nbsp;ύ&nbsp;&nbsp;ὼ&nbsp;&nbsp;ώ&nbsp;&nbsp;ᾰ&nbsp;&nbsp;ᾱ ., ᾲ ᾳ.ᾴ ᾶ&nbsp;&nbsp;ᾷ Ᾰ Ᾱ&nbsp;&nbsp;Ὰ Ά&nbsp;&nbsp;ᾼ&nbsp;&nbsp;᾽᾿&nbsp;&nbsp;῀&nbsp;&nbsp;῁&nbsp;&nbsp;ῂ ῃ&nbsp;&nbsp;ῄ&nbsp;&nbsp;ῆ&nbsp;&nbsp;ῇ&nbsp;&nbsp;Ὲ&nbsp;&nbsp;Έ&nbsp;&nbsp;Ὴ&nbsp;&nbsp;Ή.ῌ ῍ ῎ ῏ ῑ ῒ ΐ ῖ ῗ Ῐ Ῑ Ὶ Ί ῝ ῞ ῟ ῠ</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=measure_otherProductsIncident</td>
-	<td>autre incident ê| }Ά,&nbsp;&nbsp;ᾼ,&nbsp;&nbsp;᾽,&nbsp;&nbsp;ι,&nbsp;&nbsp;᾿,&nbsp;&nbsp;῀,&nbsp;&nbsp;῁,&nbsp;&nbsp;ῂ,&nbsp;&nbsp;ῃ,&nbsp;&nbsp;ῄ,&nbsp;&nbsp;ῆ,&nbsp;&nbsp;ῇ,&nbsp;&nbsp;Ὲ,&nbsp;&nbsp;Έ,&nbsp;&nbsp;Ὴ,&nbsp;&nbsp;Ή. , ῌ, ῍, ῎, ῏, ῐ, ῑ, ῒ, ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ, ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ,&nbsp;&nbsp;῭,&nbsp;&nbsp;΅,&nbsp;&nbsp;`,&nbsp;&nbsp;ῲ,&nbsp;&nbsp;ῳ,&nbsp;&nbsp;ῴ,&nbsp;&nbsp;ῶ,&nbsp;&nbsp;ῷ,&nbsp;&nbsp;Ὸ,&nbsp;&nbsp;Ό,&nbsp;&nbsp;Ὼ,&nbsp;&nbsp;Ώ,&nbsp;&nbsp;ῼ, ô </td>
+	<td> ῡ ῢ ΰ ῤ ῥ ῦ ῧ Ῠ Ῡ Ὺ Ύ.ῲ&nbsp;&nbsp;ῳ&nbsp;&nbsp;ῴ&nbsp;&nbsp;ῶ&nbsp;&nbsp;ῷ&nbsp;&nbsp;Ὸ&nbsp;&nbsp;Ό&nbsp;&nbsp;Ὼ&nbsp;&nbsp;Ώ&nbsp;&nbsp;ῼ&nbsp;&nbsp;´&nbsp;&nbsp;῾εζ η&nbsp;&nbsp;θ&nbsp;&nbsp;ι κ λ μ ν ξ ο π&nbsp;&nbsp;ρ&nbsp;&nbsp;ς σ τ υ φκ&nbsp;&nbsp;λ&nbsp;&nbsp;μ&nbsp;&nbsp;ν&nbsp;&nbsp;ξ&nbsp;&nbsp;ο&nbsp;&nbsp;π&nbsp;&nbsp;ρ&nbsp;&nbsp;ς&nbsp;&nbsp;σ&nbsp;&nbsp;τ&nbsp;&nbsp;υ&nbsp;&nbsp;φ.χ&nbsp;&nbsp;ψ&nbsp;&nbsp;ω&nbsp;&nbsp;ϊ&nbsp;&nbsp;ϋ&nbsp;&nbsp;ό&nbsp;&nbsp;ύ Ώ&nbsp;&nbsp;ϐ ϑ</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_lkpHowAwareIncdtId</td>
+	<td>label=Expérience directe</td>
 </tr>
 <tr>
 	<td>select</td>
