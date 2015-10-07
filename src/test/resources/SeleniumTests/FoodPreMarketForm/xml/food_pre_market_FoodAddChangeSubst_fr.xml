@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08">
+	<form>
+		<formIdentifier>FD-DA-0002.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<submission>
+		<lkpCaseTypeId>527061</lkpCaseTypeId>
+		<lkpCaseSubtypeId>532061</lkpCaseSubtypeId>
+		<subjectDefId>2</subjectDefId>
+		<prgrmId>2</prgrmId>
+		<lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>531062</lkpContactContextId>
+		<organizationName>PRODUITS ALIMENTAIRES BERTHELET</organizationName>
+		<address>1805 rue Berlier</address>
+		<city>Laval</city>
+		<postalCode>H7L 3S4</postalCode>
+		<country>Canada</country>
+		<provinceRegion>Québec</provinceRegion>
+		<website>www.website.com</website>
+		<personName>Jane Doe</personName>
+		<titleWithinOrganization>Manager</titleWithinOrganization>
+		<email>jane.doe@website.com</email>
+		<telephoneNumber>613-555-0001</telephoneNumber>
+		<faxNumber>613-555-0002</faxNumber>
+	</submitter>
+	<contacts>
+		<contact>
+			<lkpContactContextId>51751</lkpContactContextId>
+			<organizationName>Food Company No. 1</organizationName>
+			<address>100 Noname Rd.</address>
+			<city>New York</city>
+			<postalCode>400555</postalCode>
+			<country>États-Unis</country>
+			<provinceRegion>New York</provinceRegion>
+			<website>www.notexisting.com</website>
+			<personName>John Smith</personName>
+			<titleWithinOrganization>Mr.</titleWithinOrganization>
+			<email>info@berthelet.com</email>
+			<telephoneNumber>514 334 5503, 1 800 361 9326</telephoneNumber>
+			<faxNumber>514 334 3584, 1 888 400 1101</faxNumber>
+		</contact>
+		<contact>
+			<lkpContactContextId>531063</lkpContactContextId>
+			<organizationName>Food Company No. 2</organizationName>
+			<address>500 Hello Dr.</address>
+			<city>Chengdu</city>
+			<postalCode>300400</postalCode>
+			<country>China</country>
+			<provinceRegion>Sichuan</provinceRegion>
+			<website>www.chengdu.com</website>
+			<personName>Jack Lee</personName>
+			<titleWithinOrganization>Dr.</titleWithinOrganization>
+			<email>jack.lee@chengdu.com</email>
+			<telephoneNumber>86-20-800-7900</telephoneNumber>
+			<faxNumber>86-20-800-7901</faxNumber>
+		</contact>
+	</contacts>
+	<product>
+		<lkpProductTypeId>2</lkpProductTypeId>
+		<productBrandName>Berthelet Depuis 1960, la marque Berthelet et ses
+			fameux emballages rouges et jaunes font partie de la vie en cuisine
+			pour des dizaines de milliers de cuisines québécoises et canadiennes.
+		</productBrandName>
+		<productDescription>Après un départ modeste dédié principalement à la
+			vente de produits et de fournitures pour bouchers, la compagnie
+			s’incorpore au début des années 60 et devient assez rapidement l’un
+			des plus importants fabricants de produits alimentaires déshydratés
+			au Canada.</productDescription>
+	</product>
+</package>

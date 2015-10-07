@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>food_report_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">food_report_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=submission_lkpCaseTypeId</td>
+	<td>label=Additifs alimentaires</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.submission_lkpCaseSubtypeId[1]</td>
+	<td>label=Élargissement d'utilisation</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>PRODUITS ALIMENTAIRES BERTHELET</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>1805 rue Berlier</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Laval</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>H7L 3S4</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>www.website.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jane Doe</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Manager</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>jane.doe@website.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-555-0001</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>613-555-0002</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Consommateurs</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_0</td>
+	<td>Food Company No. 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_0</td>
+	<td>100 Noname Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_0</td>
+	<td>New York</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_0</td>
+	<td>400555</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_0</td>
+	<td>label=États-Unis</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstState_0</td>
+	<td>label=New York</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_0</td>
+	<td>www.notexisting.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_0</td>
+	<td>John Smith</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_0</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_0</td>
+	<td>info@berthelet.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_0</td>
+	<td>514 334 5503, 1 800 361 9326</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_0</td>
+	<td>514 334 3584, 1 888 400 1101&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_1</td>
+	<td>label=Consultant</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_1</td>
+	<td>Food Company No. 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_1</td>
+	<td>500 Hello Dr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_1</td>
+	<td>Chengdu</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_1</td>
+	<td>300400</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_1</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_otherCountry_1</td>
+	<td>China</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_region_1</td>
+	<td>Sichuan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_1</td>
+	<td>www.chengdu.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_1</td>
+	<td>Jack Lee</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_1</td>
+	<td>Dr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_1</td>
+	<td>jack.lee@chengdu.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_1</td>
+	<td>86-20-800-7900</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_1</td>
+	<td>86-20-800-7901</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=product_lkpProductTypeId</td>
+	<td>label=Produit</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Berthelet Depuis 1960, la marque Berthelet et ses fameux emballages rouges et jaunes font partie de la vie en cuisine pour des dizaines de milliers de cuisines québécoises et canadiennes. Berthelet c’est synonyme de bon goût, de constance, de facilité de préparation et de valeur. Au fil des ans, nous avons ajouté des centaines de produits afin de répondre aux besoins changeants de nos clients utilisateurs et distributeurs. Toujours frais. Toujours bons, et toujours fiables, Berthelet est un allié précieux en cuisine et une fixture dans l’univers alimentaire canadien. Souvent copié mais jamais égalé. Nappe Blanche&nbsp;&nbsp;Depuis toujours Berthelet entretien des liens avec des chefs de toutes sortes d’établissements. Pour répondre aux besoins des chefs qui oeuvrent au sein des meilleures cuisines du pays, nous avons travaillé pour leur offrir une gamme de bouillons et de fonds déshydratés de très grande qualité. Évidemment il n’y a rien d’aussi bon qu’une demi-glace préparée maison mais rares sont ceux qui ont le luxe de pouvoir cuire des os pendant des heures. Notre gamme de produits de marque Nappe Blanche vise à leur donner des produits de base exceptionnels qui laisseront place à leur propre créativité. Lors de tests à l’aveugle, nos produits sont jugés supérieurs à ceux de la marque européenne bien connue. Essayez-les et vous serez convertis. Ciel qu’ils sont bons ! Le Saucier&nbsp;&nbsp;Les produits Le Saucier sont essentiellement les versions les plus savoureuses de nos plus grands classiques. Que ce soit notre sauce bar-b-q, notre fameuse sauce poutine ou un classique comme notre sauce « à la king » Le Saucier, ils sont devenus au fil des ans le choix préféré des restaurants qui servent le meilleur de la cuisine familiale d’ici. Le Saucier, une vraie tradition de bon goût ! S-Sens&nbsp;&nbsp;S-Sens est une marque reconnue de thés, de tisanes et d’infusions de grande qualité. Fabriqués ici même au Québec, nous les proposons aux restaurateurs qui veulent servir ce qu’il y a de meilleur à </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Après un départ modeste dédié principalement à la vente de produits et de fournitures pour bouchers, la compagnie s’incorpore au début des années 60 et devient assez rapidement l’un des plus importants fabricants de produits alimentaires déshydratés au Canada.&nbsp;&nbsp;Quelques années plus tard, l’entreprise, qui croit en un dialogue franc et constructif, va rencontrer M. René Léger, propriétaire et exploitant de trois rôtisseries montréalaises appelées St-Hubert Bar-B-Q. La jeune chaîne de restaurants familiaux est alors en pleine expansion et est déjà célèbre grâce à ses publicités télévisées du samedi soir et la qualité de ses produits. Mais la fameuse sauce St- Hubert comme on l’appelle est difficile à préparer et à conserver. Les frères Berthelet proposent donc à M. Léger de leur donner la chance de reproduire la recette secrète de la populaire sauce St-Hubert sous forme déshydratée. L’homme d’affaires accepte leur proposition.&nbsp;&nbsp;Après beaucoup de travail et quelques expériences mal tournées, ils réussissent le pari et créent une version déshydratée de la sauce qui fera l’un des plus grands succès en restauration dans notre histoire. Loin de se contenter de ce succès, Berthelet décide d’aller plus loin et de proposer une version « grand public » de la fameuse sauce St-Hubert dans les supermarchés québécois. Pour la première fois, les familles peuvent acheter, pour la modique somme de 9 cents, un sachet de sauce qu’il pourront préparer rapidement et simplement à la maison.&nbsp;&nbsp;Cette réalisation témoigne de l’esprit entrepreneurial de l’entreprise qui est la première à introduire une marque de restaurant sur le marché grand-public québécois. En 1991, les familles Berthelet et Léger construisent une nouvelle usine de production à Blainville pour appuyer l’usine de Laval, qui fonctionne au maximum de sa capacité. La nouvelle entreprise, appelée Berthelet&nbsp;&nbsp;&amp; Léger inc., dessert le marché grand-public et fabrique, entre autres, les produits destinés aux supermarchés ainsi qu’aux</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Soumettez-le en ligne.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

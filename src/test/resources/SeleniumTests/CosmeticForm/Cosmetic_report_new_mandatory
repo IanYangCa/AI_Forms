@@ -58,16 +58,6 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=contact_email_0</td>
-	<td>dan@lan.com</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=contact_telephoneNumber_0</td>
-	<td>613-777-4444</td>
-</tr>
-<tr>
-	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
 	<td>water</td>
 </tr>

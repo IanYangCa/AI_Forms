@@ -55,13 +55,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1", "name": "Cosmetics"},
         {"id": "2", "name": "Pre-market Food"},
         {"id": "3", "name": "Drugs and Natural Health Products"},
-        {"id": "5", "name": "Medical Devices"}
+        {"id": "3", "name": "Medical Devices"}
     ];
     
     $scope.lstProgramsF= [
         {"id": "2", "name": "Alimentation pré-marché"},
         {"id": "1", "name": "Cosmétiques"},
-        {"id": "5", "name": "Instruments médicaux"},
+        {"id": "3", "name": "Instruments médicaux"},
         {"id": "3", "name": "Médicaments et produits de santé naturels"},
         {"id": "1", "name": "Sécurité des produits de consommation"}               
     ];

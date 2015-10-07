@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08">
+	<form>
+		<caseNo></caseNo>
+		<formIdentifier>MD-IM-0001.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>545600</lkpReportTypeId>
+		<reportPurposes>
+			<lkpPurposeId>546558</lkpPurposeId>
+		</reportPurposes>
+		<submitterFileNumber>001</submitterFileNumber>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>545591</lkpCaseSubtypeId>
+		<prgrmId>3</prgrmId>
+		<lkpCaseTypeId>545590</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>538276</lkpContactContextId>
+		<organizationIdentifier></organizationIdentifier>
+		<organizationName>Noname Importer Company</organizationName>
+		<personName>Jane Doe</personName>
+		<telephoneNumber>222-222-5555</telephoneNumber>
+		<lkpPersonalInfoReleaseId>1502</lkpPersonalInfoReleaseId>
+	</submitter>
+	<complainant />
+	<incident>
+		<affectedPersons>
+			<affectedPerson></affectedPerson>
+		</affectedPersons>
+		<incidentDescription>This is an incident that just happened over the
+			weekend.</incidentDescription>
+		<awareOfIncidentDate>2015-01-05T05:00:00.000Z</awareOfIncidentDate>
+		<country>China</country>
+		<provinceRegion></provinceRegion>
+	</incident>
+	<devices>
+		<device>
+			<organizations>
+				<organization></organization>
+			</organizations>
+			<manufacturer />
+			<productBrandName>Device 1</productBrandName>
+			<modelNumber>201</modelNumber>
+			<lkpProductStatusId>543877</lkpProductStatusId>
+		</device>
+	</devices>
+	<investigation>
+		<predictedFinalDate></predictedFinalDate>
+		<investigativeActionsTimeline>Need to add a comment here
+		</investigativeActionsTimeline>
+	</investigation>
+	<documents>
+		<document />
+	</documents>
+</package>

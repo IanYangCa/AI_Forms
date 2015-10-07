@@ -845,7 +845,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
 				stripBlanks(formDataCopy);
-				formatDates(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
@@ -868,7 +867,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				for(var i = 0; i < documents.length; i++) {
 					var document = documents[i];
 					formData += boundary + '\r\n';
-					formData += 'Content-Disposition: attachment; filename="' + document.fileName + '"\r\n';
+					formData += 'Content-Disposition: form-data; name="attachments"; filename="' + document.fileName + '"\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
 					formData += 'Content-Transfer-Encoding: BASE64\r\n';
 					formData += '\r\n';
@@ -894,7 +893,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				}).success(function (data, status, headers, config) {
 					var caseNo = data.caseNumber;
 					var submissionNo = data.submissionNumber;
-					var form = {'caseNo': caseNo, 'submissionNo': submissionNo};
+					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
 					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
 				}).error(function (data, status, headers, config, scope) {
@@ -1194,51 +1193,63 @@ function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===un
 
 //Reverses the order of arrays to adjust for XMl conversion process
 function reverseArrays(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				reverseArrays(child);
-				if(child instanceof Array) {
-					child.reverse();
-				}
-
-			}
+	if(target) {
+		for(var property in target) {
+            if(property!=target) {
+                reverseArrays(property);
+                if (property instanceof Array) {
+                    property.reverse();
+                }
+            }
 		}
 	}
 }
 
 //Removes elements with blank values
 function stripBlanks(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				stripBlanks(child);
-				if(child.isEmpty()) {
-					delete parent.children[i];
-				}
+	if(target) {
+        for(var property in target) {
+            if(target.hasOwnProperty(property)) {
+                var value = target[property];
+//				console.log("Property:" + property);
+//				if(property == "organization" || property == "organizations") {
+//					console.log("BRAVO 1");
+//				}
 
-			}
-		}
-	}
-}
+                if(value instanceof Object) {
+                    stripBlanks(value);
+                    if(Object.getOwnPropertyNames(value) .length == 0) {
+                        delete target[property];
+                    }
+                }
 
-//Converts dates to formatted strings
-function formatDates(target) {
-	if(target && target.children) {
-		if(target.children) {
-			for(var i=0 ; i < parent.children.length; i ++) {
-				var child = parent.children[i];
-				formatDates(child);
-				if(child instanceof Date) {
-					var day = child.getDate();
-					var month = child.getMonth() + 1;
-					var year = child.getFullYear();
-					parent.children[i] = year + "-" + month + "-" + day;
-				}
+                if(value instanceof Array) {
+                    if(value.length == 0) {
+//						console.log("Zero length:" + property);
+                        delete target[property];
+                    } else {
+                        for (var i = 0; i < value.length; i++) {
+							if(value[i] == undefined) {
+								delete target[property];
+							} else {
+								stripBlanks(value[i]);
+							}
+                        }
+					}
+                }
 
-			}
+                if (value instanceof Date) {
+                    var day = ("0" + value.getDate()).slice(-2);
+                    var month = ("0" + (value.getMonth() + 1)).slice(-2);
+                    var year = value.getFullYear();
+                    target[property] = year + "-" + month + "-" + day;
+                }
+
+                if(value == undefined || value == null || value === "") {
+//					console.log("Undefined:" + property);
+                    delete target[property];
+                }
+            }
 		}
 	}
 }

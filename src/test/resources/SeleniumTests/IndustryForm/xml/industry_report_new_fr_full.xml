@@ -1,167 +1,128 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08">
-	<form>
-		<formIdentifier>CPS-SPC-0004.08</formIdentifier>
-		<formLang>512052</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>52386</lkpReportTypeId>
-		<reportPurposes>
-			<lkpPurposeId>545627</lkpPurposeId>
-		</reportPurposes>
-		<submitterFileNumber>fre11111111</submitterFileNumber>
-		<lkpProductTypeId>52200</lkpProductTypeId>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>51622</lkpCaseSubtypeId>
-		<prgrmId>1</prgrmId>
-		<lkpCaseTypeId>51604</lkpCaseTypeId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<organizationName>Entreprise nom mis nombre complet possible de
-			charactères da</organizationName>
-		<address>Adresse nom mis nombre complet possible de charactères
-			daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</address>
-		<city>Ottawa max enter fffffffffffffffffffffffffffffffff</city>
-		<postalCode>j8rj8rj8rj</postalCode>
-		<country>Canada</country>
-		<provinceRegion>Ontario</provinceRegion>
-		<website>maxcharactersqqqqqqqqqqqqqqqqqqnoname-importer.com</website>
-		<lkpContactContextId>51749</lkpContactContextId>
-		<personName>nom importateur max characters qqqqqqqqqqqqqqqqqqq
-		</personName>
-		<titleWithinOrganization>titre importateur max characters
-			sssssssssssssssss</titleWithinOrganization>
-		<faxNumber>88888888888888888888</faxNumber>
-		<telephoneNumber>44444444444444444444</telephoneNumber>
-		<email>courrielavec&#x27;etmaxxxxxxxxxxxxxxxxxxxxx@special.com</email>
-		<lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
-		<lkpPersonalInfoReleaseId>1502</lkpPersonalInfoReleaseId>
-	</submitter>
-	<incident>
-		<affectedPersons>
-			<affectedPerson>
-				<incidentExperiencedDate>2015-05-01T04:00:00.000Z
-				</incidentExperiencedDate>
-				<lkpGenderId>52392</lkpGenderId>
-				<ageMths>15</ageMths>
-				<lkpIncidentTypeId>51622</lkpIncidentTypeId>
-				<lkpInjuryTypeId>52141</lkpInjuryTypeId>
-				<lkpTreatmentTypeId>52303</lkpTreatmentTypeId>
-				<lkpBodyPartId>51602</lkpBodyPartId>
-			</affectedPerson>
-			<affectedPerson>
-				<incidentExperiencedDate>2015-05-02T04:00:00.000Z
-				</incidentExperiencedDate>
-				<lkpGenderId>52392</lkpGenderId>
-				<ageMths>480</ageMths>
-				<lkpIncidentTypeId>52457</lkpIncidentTypeId>
-				<lkpInjuryTypeId>52135</lkpInjuryTypeId>
-				<lkpTreatmentTypeId>52299</lkpTreatmentTypeId>
-				<lkpBodyPartId>51597</lkpBodyPartId>
-			</affectedPerson>
-			<affectedPerson>
-				<incidentExperiencedDate>2015-05-03T04:00:00.000Z
-				</incidentExperiencedDate>
-				<lkpGenderId>52393</lkpGenderId>
-				<ageMths>420</ageMths>
-				<lkpIncidentTypeId>51621</lkpIncidentTypeId>
-				<lkpInjuryTypeId>511050</lkpInjuryTypeId>
-				<lkpTreatmentTypeId>52306</lkpTreatmentTypeId>
-				<lkpBodyPartId>51586</lkpBodyPartId>
-			</affectedPerson>
-		</affectedPersons>
-		<numberAffectedPersons>3</numberAffectedPersons>
-		<incidentDescription>Doit décrire cet incident et mettre le nombre de
-			caractères maximum afin de faire un test pour la base de données.
-			aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-		</incidentDescription>
-	</incident>
-	<product>
-		<productBrandName>nom et marque du produit avec max caractères
-			aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-		</productBrandName>
-		<modelNumber>modèle max xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-		</modelNumber>
-		<serialNumber>Série max ggggggggggggggggggggggggggggggggggg
-		</serialNumber>
-		<dateCode>code dates 456 max yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
-		</dateCode>
-		<upc>987654321 UPC ssssss</upc>
-		<certification>certi US Standards aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-		</certification>
-		<batchNumber>Lot 96f43 ggggggggggggggggggggggggggggggggggg
-		</batchNumber>
-		<productDescription>description du produit avec max possible dedans
-			999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwww
-		</productDescription>
-	</product>
-	<productLabel>
-		<lkpContactContextId>51765</lkpContactContextId>
-		<organizationName>Étiquette ou emballage entreprise max
-			hhhhhhhhManufacturer M</organizationName>
-		<address>340 Legget Dr. adresse de l&#x27;entreprise ou l&#x27;item a
-			été emballévvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv</address>
-		<city>Vancouver</city>
-		<postalCode>K0K 0A1</postalCode>
-		<country>États-Unis</country>
-		<provinceRegion>Géorgie</provinceRegion>
-		<website>www.website.com</website>
-		<email>a@b.com</email>
-		<telephoneNumber>140-598-7891</telephoneNumber>
-		<faxNumber>140-598-7880</faxNumber>
-	</productLabel>
-	<whereGotPrdct>
-		<acquiredProductDate>2015-03-05T05:00:00.000Z</acquiredProductDate>
-		<lkpContactContextId>52431</lkpContactContextId>
-		<organizationName>Obtenu le produit distributeur
-			ddddddddddddddddddddddddddddd</organizationName>
-		<address>300 5th Ave.</address>
-		<city>Beijing</city>
-		<postalCode>300489</postalCode>
-		<country>China</country>
-		<provinceRegion>B Region</provinceRegion>
-		<website>aaa.net</website>
-		<personName>Nom dans la section obtenu le produit et max aaass
-		</personName>
-		<titleWithinOrganization>titre dans la section obtenu le produit et
-			max aaa</titleWithinOrganization>
-		<email>e@b-company.commaxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</email>
-		<telephoneNumber>11144444444477777766666666666666666666666666666666
-		</telephoneNumber>
-		<faxNumber>11144444444477777777777777777777777777777777777777
-		</faxNumber>
-		<quantityOfProduct>100</quantityOfProduct>
-		<countryOfOrigin>Japon ajout max mmmm</countryOfOrigin>
-		<productionBeginDate>2015-05-01T04:00:00.000Z</productionBeginDate>
-		<productionEndDate>2015-05-03T04:00:00.000Z</productionEndDate>
-		<distributionBeginDate>2015-05-02T04:00:00.000Z
-		</distributionBeginDate>
-		<distributionEndDate>2015-05-04T04:00:00.000Z</distributionEndDate>
-		<retailSaleBeginDate>2015-05-05T04:00:00.000Z</retailSaleBeginDate>
-		<retailSaleEndDate>2015-05-09T04:00:00.000Z</retailSaleEndDate>
-	</whereGotPrdct>
-	<measure>
-		<correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg>
-		<correctiveMeasureExplanation>Mesures correctives à prendre Autre
-			incident avec ce produit il y en a eu plusieurs. Mets le nombre de
-			caractères maximum afin de faire un test pour la base de données.
-			sssssssaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-			dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
-			uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu
-		</correctiveMeasureExplanation>
-		<otherProductsIncident>Autre incident avec ce produit il y en a eu
-			plusieurs. Mets le nombre de caractères maximum afin de faire un test
-			pour la base de données.
-			sssssssaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-		</otherProductsIncident>
-	</measure>
-	<documents>
-		<document />
-	</documents>
-	<admin>
-		<lkpHowAwareIncdtId>1184</lkpHowAwareIncdtId>
-	</admin>
+    <form>
+        <formIdentifier>CPS-SPC-0004.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545624</lkpPurposeId>
+            <lkpPurposeId>545627</lkpPurposeId>
+        </reportPurposes>
+        <submitterFileNumber>fre11111111</submitterFileNumber>
+        <lkpProductTypeId>52200</lkpProductTypeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51622</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51604</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <organizationName>Entreprise nom mis nombre complet possible de charactères da</organizationName>
+        <address>Adresse nom mis nombre complet possible de charactères daaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</address>
+        <city>Ottawa max enter fffffffffffffffffffffffffffffffff</city>
+        <postalCode>j8rj8rj8rj</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <website>maxcharactersqqqqqqqqqqqqqqqqqqnoname-importer.com</website>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <personName>nom importateur max characters qqqqqqqqqqqqqqqqqqq</personName>
+        <titleWithinOrganization>titre importateur max characters sssssssssssssssss</titleWithinOrganization>
+        <faxNumber>88888888888888888888</faxNumber>
+        <telephoneNumber>44444444444444444444</telephoneNumber>
+        <email>courrielavec'etmaxxxxxxxxxxxxxxxxxxxxx@special.com</email>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+        <lkpPersonalInfoReleaseId>1502</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpGenderId>52392</lkpGenderId>
+                <ageMths>15</ageMths>
+                <lkpIncidentTypeId>51622</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52141</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52303</lkpTreatmentTypeId>
+                <lkpBodyPartId>51602</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52392</lkpGenderId>
+                <ageMths>480</ageMths>
+                <lkpIncidentTypeId>52457</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52135</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52299</lkpTreatmentTypeId>
+                <lkpBodyPartId>51597</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-02</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52393</lkpGenderId>
+                <ageMths>420</ageMths>
+                <lkpIncidentTypeId>51621</lkpIncidentTypeId>
+                <lkpInjuryTypeId>511050</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52306</lkpTreatmentTypeId>
+                <lkpBodyPartId>51586</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-03</incidentExperiencedDate>
+            </affectedPerson>
+        </affectedPersons>
+        <numberAffectedPersons>3</numberAffectedPersons>
+        <incidentDescription>Doit décrire cet incident et mettre le nombre de caractères maximum afin de faire un test pour la base de données. aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</incidentDescription>
+    </incident>
+    <product>
+        <productBrandName>nom et marque du produit avec max caractères aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</productBrandName>
+        <modelNumber>modèle max xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</modelNumber>
+        <serialNumber>Série max ggggggggggggggggggggggggggggggggggg</serialNumber>
+        <dateCode>code dates 456 max yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy</dateCode>
+        <upc>987654321 UPC ssssss</upc>
+        <certification>certi US Standards aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</certification>
+        <batchNumber>Lot 96f43 ggggggggggggggggggggggggggggggggggg</batchNumber>
+        <productDescription>description du produit avec max possible dedans 999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww000000000000000000000000000000000mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm999999999999999999999999999999999999999999999999fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffwwwwwwwwwwwwwwww</productDescription>
+    </product>
+    <productLabel>
+        <lkpContactContextId>51765</lkpContactContextId>
+        <organizationName>Étiquette ou emballage entreprise max hhhhhhhhManufacturer M</organizationName>
+        <address>340 Legget Dr. adresse de l'entreprise ou l'item a été emballévvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv</address>
+        <city>Vancouver</city>
+        <postalCode>K0K 0A1</postalCode>
+        <country>États-Unis</country>
+        <provinceRegion>Géorgie</provinceRegion>
+        <website>www.website.com</website>
+        <email>a@b.com</email>
+        <telephoneNumber>140-598-7891</telephoneNumber>
+        <faxNumber>140-598-7880</faxNumber>
+    </productLabel>
+    <whereGotPrdct>
+        <lkpContactContextId>52431</lkpContactContextId>
+        <organizationName>Obtenu le produit distributeur ddddddddddddddddddddddddddddd</organizationName>
+        <address>300 5th Ave.</address>
+        <city>Beijing</city>
+        <postalCode>300489</postalCode>
+        <country>China</country>
+        <provinceRegion>B Region</provinceRegion>
+        <website>aaa.net</website>
+        <personName>Nom dans la section obtenu le produit et max aaass</personName>
+        <titleWithinOrganization>titre dans la section obtenu le produit et max aaa</titleWithinOrganization>
+        <email>e@b-company.commaxaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</email>
+        <telephoneNumber>11144444444477777766666666666666666666666666666666</telephoneNumber>
+        <faxNumber>11144444444477777777777777777777777777777777777777</faxNumber>
+        <quantityOfProduct>100</quantityOfProduct>
+        <countryOfOrigin>Japon ajout max mmmm</countryOfOrigin>
+        <acquiredProductDate>2015-03-05</acquiredProductDate>
+        <productionBeginDate>2015-05-01</productionBeginDate>
+        <productionEndDate>2015-05-03</productionEndDate>
+        <distributionBeginDate>2015-05-02</distributionBeginDate>
+        <distributionEndDate>2015-05-04</distributionEndDate>
+        <retailSaleBeginDate>2015-05-05</retailSaleBeginDate>
+        <retailSaleEndDate>2015-05-09</retailSaleEndDate>
+    </whereGotPrdct>
+    <measure>
+        <correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg>
+        <correctiveMeasureExplanation>Mesures correctives à prendre Autre incident avec ce produit il y en a eu plusieurs. Mets le nombre de caractères maximum afin de faire un test pour la base de données. sssssssaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu</correctiveMeasureExplanation>
+        <otherProductsIncident>Autre incident avec ce produit il y en a eu plusieurs. Mets le nombre de caractères maximum afin de faire un test pour la base de données. sssssssaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</otherProductsIncident>
+    </measure>
+    <admin>
+        <lkpHowAwareIncdtId>1184</lkpHowAwareIncdtId>
+    </admin>
 </package>

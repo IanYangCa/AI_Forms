@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>md_mandatory_new_importer</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">md_mandatory_new_importer</td></tr>
+</thead><tbody>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>001</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_3</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importer as Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Novo Surgical, Inc.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationIdentifier</td>
+	<td>267435</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>700 Commerce Drive Suite 500 – No 118</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Oak Brook</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>60523</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstState</td>
+	<td>label=Illinois</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>James Cooper</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>877.860.NOVO (6686)</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>877.880.NOVO (6686)</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>info@novosurgical.com</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lkpContactContextId</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_personName</td>
+	<td>Elizabeth Smith</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_telephoneNumber</td>
+	<td>1-333-333-4444</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_email</td>
+	<td>eli.smith@email.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_address</td>
+	<td>200 Bay Dr.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lstCountry</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=complainant_lstState</td>
+	<td>label=Alaska</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=complainant_city</td>
+	<td>Juneau</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentOccuredDate</td>
+	<td>2015-03-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>This is an incident that just happened over the weekend.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lkpEnvironmentId</td>
+	<td>label=Hospital</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_awareOfIncidentDate</td>
+	<td>2015-01-05</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lstCountry</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_otherCountry</td>
+	<td>China</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_region</td>
+	<td>Beijing</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentContributingFactors</td>
+	<td>If your child has congenital heart disease, the team may decide that she requires heart surgery. The child then has a clinic appointment to be seen by the health care professionals from the hospital who look after children with cardiac conditions. During this pre-operative visit, you and your child will meet with a number of health professionals including surgeons, anaesthesiologists, nurses, and others.&nbsp;&nbsp;The anaesthesiologist will discuss general issues around having an anaesthetic and specific issues about your child. These will include things like pre-operative sedation, blood transfusion, and monitoring procedures during the surgery.&nbsp;&nbsp;Most children who need heart surgery will need blood products during their surgery. This can involve transfusing red blood cells (to improve the amount of oxygen in the blood), platelets (to help blood clotting), and plasma. It is sometimes possible for parents to donate blood for their child, but it does need to be arranged ahead of time and should be discussed with the doctor.&nbsp;&nbsp;The surgeons will discuss with you the specific type of surgery that your child needs and the risks and benefits of the procedure. They will tell you if the operation will require the use of cardiopulmonary bypass (heart-lung machine).&nbsp;&nbsp;My child is having open-heart surgery; what does that mean?&nbsp;&nbsp;Open-heart surgery involves using a machine to support the child while the heart is prevented from beating, opened, and repaired. This is major surgery and most children.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_deviceContributingFactors</td>
+	<td>Is it possible that your child will wake up or feel pain during the procedure?&nbsp;&nbsp;&nbsp;No. The drugs given to children put them into a very deep sleep. Very rarely, some older children may hear things but even if this is the case, they will not feel any pain because of the pain medication.&nbsp;&nbsp;&nbsp;Will your child have a lot of tubes and lines?&nbsp;&nbsp;&nbsp;Various tubes and procedures are needed to support your child and monitor their condition:&nbsp;&nbsp;&nbsp;an endotracheal tube (breathing tube) through the nose or mouth&nbsp;&nbsp;&nbsp;&nbsp;an arterial catheter to continuously measure blood pressure&nbsp;&nbsp;&nbsp;&nbsp;a central line, often in the neck to measure pressures in the heart and give drugs&nbsp;&nbsp;&nbsp;&nbsp;a catheter in the bladder to monitor kidney function&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;What happens after the surgery?&nbsp;&nbsp;&nbsp;When the team is happy that the repair is good, heart function is adequate and stable, and your child is doing well on the ventilator, the child is transferred to the cardiac critical care unit (CCCU) by the anaesthesiologist and care is handed over to the team in that unit. For some simpler procedures, the child is taken to the recovery room and then the cardiac ward after surgery without the need for a ventilator or stay in the CCCU.&nbsp;&nbsp;&nbsp;Most heart surgery takes between 3 and 6 hours.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpReltnshipToIncidentId_0</td>
+	<td>label=Patient</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[2]</td>
+	<td>label=Serious Injury</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_0</td>
+	<td>label=2 years old and less</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageMths_temp_0</td>
+	<td>6</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_weightOption_0</td>
+	<td>label=Kg</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_weightKgs_0</td>
+	<td>9</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
+	<td>label=Male</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=affectedPerson_addPerson</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpReltnshipToIncidentId_1</td>
+	<td>label=Patient</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_1[2]</td>
+	<td>label=Unknown</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_1</td>
+	<td>label=2 years old and less</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageMths_temp_1</td>
+	<td>11</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_weightOption_1</td>
+	<td>label=Lbs</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_weightLbs_1</td>
+	<td>21</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_1</td>
+	<td>label=Female</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Castaneda Clamp </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_0</td>
+	<td>5501</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>201</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductRegulatoryId_0</td>
+	<td>label=I</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_0</td>
+	<td>Clamp ver5</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_0</td>
+	<td>000100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_0</td>
+	<td>500</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_0</td>
+	<td>ABC001</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_0</td>
+	<td>Lot 1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductStatusId_0</td>
+	<td>label=Licensed</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_0</td>
+	<td>900</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_emittingRadiation_0</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_singleUse_0</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_availableForEvaluationFlg_0</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_0</td>
+	<td>Novo Surgical, Inc.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier_0</td>
+	<td>267466</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_0</td>
+	<td>700 Commerce Drive Suite 500 – No2818</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_0</td>
+	<td>Oak Brook</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_0</td>
+	<td>60527</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_0</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstState_0</td>
+	<td>label=Illinois</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName_0</td>
+	<td>Bill Owen</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization_0</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_0</td>
+	<td>bill.owen@novo.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_0</td>
+	<td>877.860.NOVO</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_0</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_0</td>
+	<td>2015-03-01</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_00</td>
+	<td>label=Importer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_00</td>
+	<td>Sleboda Medical Sales </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_00</td>
+	<td>36068</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_00</td>
+	<td>147 Casterfield Cercle</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_00</td>
+	<td>Tucson</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_00</td>
+	<td>L3L 3L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_00</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstState_00</td>
+	<td>label=Arizona</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Wilson Slebo</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_00</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_00</td>
+	<td>slebodamed@cox.net</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_00</td>
+	<td>480.502.2825 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_00</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_00</td>
+	<td>2015-03-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=organization_addOrganization_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_01</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_01</td>
+	<td>Surgical Equipment Resources </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_01</td>
+	<td>29438</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_01</td>
+	<td>3422 N. College ave</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_01</td>
+	<td>Fayetteville</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_01</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstState_01</td>
+	<td>label=Arkansas</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_01</td>
+	<td>Emily Clay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_01</td>
+	<td>Ms.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_01</td>
+	<td>ser@sersales.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_01</td>
+	<td>1 479-442-9099‎</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_01</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_addDevice</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_1</td>
+	<td>Cooley Multi Purpose Clamp</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_1</td>
+	<td>39564</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_1</td>
+	<td>589</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductRegulatoryId_1</td>
+	<td>label=II</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_1</td>
+	<td>cooley ver8</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_1</td>
+	<td>005-999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_1</td>
+	<td>251-486</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_1</td>
+	<td>987456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_1</td>
+	<td>Lot 530</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductStatusId_1</td>
+	<td>label=Special Access</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_1</td>
+	<td>486</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_emittingRadiation_1</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_singleUse_1</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.device_reprocessedFlg_1[2]</td>
+	<td>label=Not applicable</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_availableForEvaluationFlg_1</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_1</td>
+	<td>Midwest Surgical </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier_1</td>
+	<td>789</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_1</td>
+	<td>200 Queen St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_1</td>
+	<td>Ash Grove</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_1</td>
+	<td>O2O 9L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_1</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstState_1</td>
+	<td>label=Missouri</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName_1</td>
+	<td>Drew Heel</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization_1</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_1</td>
+	<td>drewh@midwest.net</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_1</td>
+	<td>314.402.819</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_1</td>
+	<td>label=No</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_1</td>
+	<td>2015-04-08</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpContactContextId_10</td>
+	<td>label=Importer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_10</td>
+	<td>AJ Medical</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_10</td>
+	<td>456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_10</td>
+	<td>230 Cooper St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_10</td>
+	<td>Saskatoon</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_10</td>
+	<td>P0P 3P3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_10</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstState_10</td>
+	<td>label=North Dakota</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben J Day</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_10</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_10</td>
+	<td>ben.day@agmedical.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_10</td>
+	<td>612-251-3847 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_10</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_10</td>
+	<td>2015-06-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>As healthcare professionals and institutions learn to cope with the changing dynamics of medicine in the 21st century, it’s clear the status quo will not work forever. Now, more than ever before, healthcare providers need ways to streamline their operations and deal with increasing cost pressures, all while maintaining the excellent levels of care afforded to their patients.&nbsp;&nbsp;Novo is a partner dedicated to helping its customers deal with these realities. From employing the latest technology platforms for interacting with our customers, to benchmarking our business practices against those of “best-in-class” customer service organizations, we are constantly searching for ways to enhance our value proposition.&nbsp;&nbsp;&nbsp;Here are some of the unique ways in which we offer value to our customers:&nbsp;&nbsp;■Empower our customer base to independently manage everyday tasks, from quote-building to order placement and tracking through an easy-to-use, online interface ■Leverage close relationships with leading manufacturers to provide customers direct access to instruments at some of the most competitive prices in the industry</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_rootCause</td>
+	<td>Current News&nbsp;&nbsp;&nbsp;07.01.2011 - Novo Surgical Inc. has signed an agreement with Mid-Atlantic Group Network of Shared Services Cooperative (MAGNET), one of the oldest and largest non-profit group purchasing organizations (GPOs) in the U.S. serving approximately 9,500 healthcare providers, to supply its full line of premium surgical instrumentation.&nbsp;&nbsp;Novo Surgical is pleased to be partnering with one of the most experienced and recognized shared service organizations in the country to offer quality su</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_correctiveMeasureExplanation</td>
+	<td>Novo Surgical Inc. is a retailer of premium German stainless surgical instrumentation to hospitals, surgery centers, physicians’ offices and teaching institutions across North America.&nbsp;&nbsp;The company’s product portfolio includes a full line of more than 7,000 instruments across all specialties.&nbsp;&nbsp;It also specializes in the custom manufacture of hard-to-find and discontinued instrument patterns.&nbsp;&nbsp;&nbsp;--------------------------------------------------------------------------------&nbsp;&nbsp;03.01.2011 - The much-anticipated re-launch of www.novosurgical.com is finally here!&nbsp;&nbsp;The updated website provides an industry-leading e-commerce shopping experience, allowing Novo customers to browse products, create an account, place orders, manage account details, view order status and track packages, among other tasks.&nbsp;&nbsp;Please peruse the site and direct any feedback to our web team at hostmaster@novosurgical.com - we'd love to hear your thoughts on how we can improve your experience!&nbsp;&nbsp;&nbsp;--------------------------------------------------------------------------------&nbsp;&nbsp;12.01.2010 - Novo Surgical is proud to announce its exhibitor schedule at a number of conferences for the first half of 2011!</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_predictedFinalDate</td>
+	<td>2015-06-30</td>
+</tr>
+</tbody></table>
+</body>
+</html>

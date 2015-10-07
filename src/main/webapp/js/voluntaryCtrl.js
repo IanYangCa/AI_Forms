@@ -271,7 +271,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
 
      $scope.lstLevelHarmF= [
-        {"id": "1501", "name": "oui"},                
+        {"id": "1501", "name": "Oui"},                
         {"id": "1502", "name": "Non"},
         {"id": "1503", "name": "Inconnu"}
      ];                    

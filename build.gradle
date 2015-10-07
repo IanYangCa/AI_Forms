@@ -32,9 +32,12 @@ targetCompatibility = 1.7
         outputs.upToDateWhen { false }
     }
 
-    repositories {
-        maven {
-            url "http://jenkins/artifactory/repo/"
+repositories {
+    maven {
+        url radar_repository_uri
+        credentials {
+            username radar_repository_username
+            password radar_repository_password
         }
     }
-
+}

@@ -1,1 +1,128 @@
-<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08"><form><formIdentifier>CPS-SPC-0003.08</formIdentifier><formLang>512051</formLang></form><report><lkpReportTypeId>52386</lkpReportTypeId><reportPurposes><lkpPurposeId>545624</lkpPurposeId><lkpPurposeId>545627</lkpPurposeId></reportPurposes><submitterFileNumber>123456</submitterFileNumber><lkpProductTypeId>52183</lkpProductTypeId></report><submission><lkpCaseSubtypeId>51620</lkpCaseSubtypeId><prgrmId>1</prgrmId><lkpCaseTypeId>51604</lkpCaseTypeId><subjectDefId>1</subjectDefId><lkpSubmissionTypeId>1532</lkpSubmissionTypeId></submission><submitter><organizationName>Noname Importer Company</organizationName><address>100 Main St.</address><city>Ottawa</city><postalCode>K1K 0A0</postalCode><country>Canada</country><provinceRegion>Ontario</provinceRegion><website>www.noname-importer.com</website><lkpContactContextId>51749</lkpContactContextId><personName>Jane Doe</personName><titleWithinOrganization>Mr.</titleWithinOrganization><faxNumber>222-222-6666</faxNumber><telephoneNumber>222-222-5555</telephoneNumber><email>jane.doe@hotmail.com</email><lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId><lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId></submitter><incident><affectedPersons><affectedPerson><incidentExperiencedDate>2015-05-01T04:00:00.000Z</incidentExperiencedDate><lkpGenderId>52393</lkpGenderId><ageMths>15</ageMths><lkpIncidentTypeId>51620</lkpIncidentTypeId><lkpInjuryTypeId>52135</lkpInjuryTypeId><lkpTreatmentTypeId>52300</lkpTreatmentTypeId><lkpBodyPartId>51581</lkpBodyPartId></affectedPerson><affectedPerson><incidentExperiencedDate>2015-05-02T04:00:00.000Z</incidentExperiencedDate><lkpGenderId>52392</lkpGenderId><ageMths>480</ageMths><lkpIncidentTypeId>51622</lkpIncidentTypeId><lkpInjuryTypeId>52144</lkpInjuryTypeId><lkpTreatmentTypeId>52305</lkpTreatmentTypeId><lkpBodyPartId>51587</lkpBodyPartId></affectedPerson><affectedPerson><incidentExperiencedDate>2015-05-03T04:00:00.000Z</incidentExperiencedDate><lkpGenderId>52393</lkpGenderId><ageMths>420</ageMths><lkpIncidentTypeId>51623</lkpIncidentTypeId><lkpInjuryTypeId>52146</lkpInjuryTypeId><lkpTreatmentTypeId>52304</lkpTreatmentTypeId><lkpBodyPartId>51596</lkpBodyPartId></affectedPerson></affectedPersons><numberAffectedPersons>3</numberAffectedPersons><incidentDescription>Bad incident.</incidentDescription></incident><product><productBrandName>Product ABC</productBrandName><modelNumber>M007</modelNumber><serialNumber>111-234-5978</serialNumber><dateCode>300</dateCode><upc>987654321</upc><certification>US Standards</certification><batchNumber>010</batchNumber><productDescription>This is the product description.</productDescription></product><productLabel><lkpContactContextId>51765</lkpContactContextId><organizationName>Manufacturer M</organizationName><address>340 Legget Dr.</address><city>Vancouver</city><postalCode>K0K 0A1</postalCode><country>United States</country><provinceRegion>Arizona</provinceRegion><website>www.website.com</website><email>a@b.com</email><telephoneNumber>140-598-7891</telephoneNumber><faxNumber>140-598-7880</faxNumber></productLabel><whereGotPrdct><acquiredProductDate>2015-03-05T05:00:00.000Z</acquiredProductDate><lkpContactContextId>52430</lkpContactContextId><organizationName>B Company</organizationName><address>300 5th Ave.</address><city>Beijing</city><postalCode>300489</postalCode><country>China</country><provinceRegion>B Region</provinceRegion><website>aaa.net</website><personName>John Smith</personName><titleWithinOrganization>Doctor</titleWithinOrganization><email>e@b-company.com</email><telephoneNumber>004-459-7891</telephoneNumber><faxNumber>004-459-9999</faxNumber><quantityOfProduct>100</quantityOfProduct><countryOfOrigin>Japan</countryOfOrigin><productionBeginDate>2015-05-01T04:00:00.000Z</productionBeginDate><productionEndDate>2015-05-03T04:00:00.000Z</productionEndDate><distributionBeginDate>2015-05-02T04:00:00.000Z</distributionBeginDate><distributionEndDate>2015-05-04T04:00:00.000Z</distributionEndDate><retailSaleBeginDate>2015-05-05T04:00:00.000Z</retailSaleBeginDate><retailSaleEndDate>2015-05-09T04:00:00.000Z</retailSaleEndDate></whereGotPrdct><measure><correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg><correctiveMeasureExplanation>We have to do this.</correctiveMeasureExplanation><otherProductsIncident>Many other products, such as ABC.</otherProductsIncident></measure><documents><document/></documents><admin><lkpHowAwareIncdtId>1182</lkpHowAwareIncdtId></admin></package>
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08">
+    <form>
+        <formIdentifier>CPS-SPC-0003.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545624</lkpPurposeId>
+            <lkpPurposeId>545627</lkpPurposeId>
+        </reportPurposes>
+        <submitterFileNumber>123456</submitterFileNumber>
+        <lkpProductTypeId>52183</lkpProductTypeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51604</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <organizationName>Noname Importer Company</organizationName>
+        <address>100 Main St.</address>
+        <city>Ottawa</city>
+        <postalCode>K1K 0A0</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <website>www.noname-importer.com</website>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <personName>Jane Doe</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <faxNumber>222-222-6666</faxNumber>
+        <telephoneNumber>222-222-5555</telephoneNumber>
+        <email>jane.doe@hotmail.com</email>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpGenderId>52393</lkpGenderId>
+                <ageMths>15</ageMths>
+                <lkpIncidentTypeId>51620</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52135</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
+                <lkpBodyPartId>51581</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52392</lkpGenderId>
+                <ageMths>480</ageMths>
+                <lkpIncidentTypeId>51622</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52144</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52305</lkpTreatmentTypeId>
+                <lkpBodyPartId>51587</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-02</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52393</lkpGenderId>
+                <ageMths>420</ageMths>
+                <lkpIncidentTypeId>51623</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52146</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52304</lkpTreatmentTypeId>
+                <lkpBodyPartId>51596</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-03</incidentExperiencedDate>
+            </affectedPerson>
+        </affectedPersons>
+        <numberAffectedPersons>3</numberAffectedPersons>
+        <incidentDescription>Bad incident.</incidentDescription>
+    </incident>
+    <product>
+        <productBrandName>Product ABC</productBrandName>
+        <modelNumber>M007</modelNumber>
+        <serialNumber>111-234-5978</serialNumber>
+        <dateCode>300</dateCode>
+        <upc>987654321</upc>
+        <certification>US Standards</certification>
+        <batchNumber>010</batchNumber>
+        <productDescription>This is the product description.</productDescription>
+    </product>
+    <productLabel>
+        <lkpContactContextId>51765</lkpContactContextId>
+        <organizationName>Manufacturer M</organizationName>
+        <address>340 Legget Dr.</address>
+        <city>Vancouver</city>
+        <postalCode>K0K 0A1</postalCode>
+        <country>United States</country>
+        <provinceRegion>Arizona</provinceRegion>
+        <website>www.website.com</website>
+        <email>a@b.com</email>
+        <telephoneNumber>140-598-7891</telephoneNumber>
+        <faxNumber>140-598-7880</faxNumber>
+    </productLabel>
+    <whereGotPrdct>
+        <lkpContactContextId>52430</lkpContactContextId>
+        <organizationName>B Company</organizationName>
+        <address>300 5th Ave.</address>
+        <city>Beijing</city>
+        <postalCode>300489</postalCode>
+        <country>China</country>
+        <provinceRegion>B Region</provinceRegion>
+        <website>aaa.net</website>
+        <personName>John Smith</personName>
+        <titleWithinOrganization>Doctor</titleWithinOrganization>
+        <email>e@b-company.com</email>
+        <telephoneNumber>004-459-7891</telephoneNumber>
+        <faxNumber>004-459-9999</faxNumber>
+        <quantityOfProduct>100</quantityOfProduct>
+        <countryOfOrigin>Japan</countryOfOrigin>
+        <acquiredProductDate>2015-03-05</acquiredProductDate>
+        <productionBeginDate>2015-05-01</productionBeginDate>
+        <productionEndDate>2015-05-03</productionEndDate>
+        <distributionBeginDate>2015-05-02</distributionBeginDate>
+        <distributionEndDate>2015-05-04</distributionEndDate>
+        <retailSaleBeginDate>2015-05-05</retailSaleBeginDate>
+        <retailSaleEndDate>2015-05-09</retailSaleEndDate>
+    </whereGotPrdct>
+    <measure>
+        <correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg>
+        <correctiveMeasureExplanation>We have to do this.</correctiveMeasureExplanation>
+        <otherProductsIncident>Many other products, such as ABC.</otherProductsIncident>
+    </measure>
+    <admin>
+        <lkpHowAwareIncdtId>1182</lkpHowAwareIncdtId>
+    </admin>
+</package>

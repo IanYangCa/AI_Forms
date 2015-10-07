@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=New</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_industryProductIdentifier</td>
+	<td>UPC 123456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Bald as aBaby Dandruff Shampoo</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_0</td>
+	<td>Hair Today Gone Tomorrow Shampoo</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=otherProduct_addAnotherName</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_1</td>
+	<td>I Used to have Hair Shampoo</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>The newest and most radical Dandruff Treatment Shampoo on the market.&nbsp;&nbsp;Rid yourself of the unsightly look of unwanted flakes.</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_4</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_26</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Hair Be Gone Grooming</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>1120 Field Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>K1A 6V1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>www.nomorhair.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Agatha Christie</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>CEO and Mystery Writer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>CherHair@hotmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-221-1200</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>613-221-1202</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_sameAsNotifier_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_1</td>
+	<td>label=Distributor</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_1</td>
+	<td>Anything for a Buck or Two</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_1</td>
+	<td>Sam Spade Street</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_1</td>
+	<td>ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_1</td>
+	<td>K1A 6J1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_1</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstProvince_1</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_1</td>
+	<td>n/a</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_1</td>
+	<td>null</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>water</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=ingredient_mayContain_0</td>
+	<td></td>
+</tr>
+</tbody></table>
+</body>
+</html>

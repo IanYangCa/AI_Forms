@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08">
+	<form>
+		<formIdentifier>CPS-SPC-0004.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52386</lkpReportTypeId>
+		<submitterFileNumber>là2château</submitterFileNumber>
+		<lkpProductTypeId>52182</lkpProductTypeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>52457</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51604</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51748</lkpContactContextId>
+		<organizationName>á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó,
+			ô, õ, ö.</organizationName>
+		<address>Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö.
+		</address>
+		<city>£, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´</city>
+		<postalCode>´, µ, ¶, ·</postalCode>
+		<country>·, ¸, º, », ¼, ½, ¿.Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċċ, Č,</country>
+		<provinceRegion>Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ.
+		</provinceRegion>
+		<website>Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ,xxxxxx</website>
+		<personName>Jane Doeĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ,
+		</personName>
+		<titleWithinOrganization>astéroïdevvvvvvvvvvvvvvvvv333333333333333
+		</titleWithinOrganization>
+		<telephoneNumber>222-222-5555Ń, ń, Ņ, ņ, Ň, ň.</telephoneNumber>
+		<lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+		<lkpPersonalInfoReleaseId>1502</lkpPersonalInfoReleaseId>
+		<email>valid`{|}~=?^_+-&#x2F;!#$%&#x27;*zlejane&#x27;doe@hotmail.com
+		</email>
+	</submitter>
+	<incident>
+		<affectedPersons>
+			<affectedPerson>
+				<lkpIncidentTypeId>52457</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52135</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52308</lkpTreatmentTypeId>
+				<lkpBodyPartId>51602</lkpBodyPartId>
+				<incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+			</affectedPerson>
+		</affectedPersons>
+		<numberAffectedPersons>3</numberAffectedPersons>
+		<incidentDescription>ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α,
+			Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω,
+			Ϊ, Ϋ, ά, έ, ή, ί. ΰ, α, β, γ, Δ, ε, ζ, η, θ, ι, κ, λ, μ, ν, ξ, ο, π,
+			ρ, ς, σ, τ, υ, φ. χ, ψ, ω, ϊ, ϋ, ό, ύ, Ώ, ϐ, ϑ, ϒ, ϓ, ϔ, ϕ, ϖ, ϗ, Ϙ,
+			ϙ, Ϛ, ϛ, Ϝ. ϝ, Ϟ, ϟ, Ϡ, ϡ, Ϣ, ϣ, Ϥ, ϥ, ϧ, Ϩ, ϩ, . Ϫ, ϫ, Ϭ, ϭ, Ϯ, ϯ,
+			ϰ, ϱ, ϲ. ϳ, ϴ, ϵ, ϶, Ϸ, ϸ, Ϲ, Ϻ, ϻ, ϼ, Ͻ, Ͼ, Ͽ, ἀ, ἁ, ., ἃ, ἄ, ἅ, ἆ,
+			ἇ, Ἀ. Ἁ, Ἂ, Ἃ, Ἄ, Ἅ, Ἆ, Ἇ, ἐ, ἑ, ἒ, ἓ, ἔ, ἕ, Ἐ, Ἑ, Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ.
+			ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ., ἲ, ἳ, ἴ, ἵ, ἶ, ἷ,
+			Ἰ. Ἱ, Ἲ, Ἳ, Ἴ, Ἵ, Ἶ, Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ, ὐ, ὑ, ὒ,
+			ὓ. ὔ, ὕ, ὖ, ὗ, Ὑ, Ὓ, Ὕ, Ὗ, ὠ, ὡ, ὢ, ὣ, ὤ, ὥ, ὦ, ὧ, Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ,
+			Ὥ, Ὦ, Ὧ, ὰ, ά, ὲ, έ, ὴ, ή, ὶ, ί, ὸ, ό, ὺ, ύ, ὼ, ώ, ᾰ, ᾱ, ., ᾲ, ᾳ. ᾴ,
+			ᾶ, ᾷ, Ᾰ, Ᾱ, Ὰ, Ά, ᾼ, ᾽, ι, ᾿, ῀, ῁, ῂ, ῃ, ῄ, ῆ, ῇ, Ὲ, Έ, Ὴ, Ή. , ῌ,
+			῍, ῎, ῏, ῐ, ῑ, ῒ, ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ,
+			ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ, ῭, ΅, `, ῲ, ῳ, ῴ, ῶ, ῷ, Ὸ, Ό, Ὼ, Ώ, ῼ, ´, ῾, . là,
+			château, vrai, faite, baisser, aiguille, maître, chaîne, naïf, août,
+			exécuter, clé, échapper. idée, relève, zèle, tête, crêpe, forêt,
+			prêt, reître, jeûne, gîte, épître, aïeul, païen, tôt, poêle. Noël,
+			coït, astéroïde, coût, goût. á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î,
+			ï, ñ, ò, ó, ô, õ, ö. Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó,
+			Ô, Õ, Ö.</incidentDescription>
+	</incident>
+	<product>
+		<productBrandName>Space before Produit ABC et aussi des espaces après
+			ê| } ô ╬</productBrandName>
+		<modelNumber>!#$%&#x27;*+-&#x2F;=?^_`{|}~ 1256</modelNumber>
+		<serialNumber>Noël, coït, astéroïde333333333333333333333333
+		</serialNumber>
+		<dateCode>coûttôt, poêle 99873333333333333333333333333333333
+		</dateCode>
+		<upc>Ā, ā, Ă, ă, Ć,234</upc>
+		<certification>Ϻ, ϻ, ϼ, Ͻ, Ͼ, 33333076hhhhhhh</certification>
+		<batchNumber>aiguille, maître, chaîne 34566666666666</batchNumber>
+		<productDescription>Les caractères insérés dans le courriel du
+			submitter avant le @ sont supposées être acceptés. Si on met un
+			accent français dedans comme é janeé&#x27;doe@hotmail.com on aura une
+			erreur de validation</productDescription>
+	</product>
+	<productLabel>
+		<lkpContactContextId>51765</lkpContactContextId>
+	</productLabel>
+	<whereGotPrdct>
+		<lkpContactContextId>52432</lkpContactContextId>
+		<quantityOfProduct>123 païens</quantityOfProduct>
+		<countryOfOrigin>reître, jeûne, gîte,</countryOfOrigin>
+		<acquiredProductDate>2015-05-06</acquiredProductDate>
+	</whereGotPrdct>
+	<measure>
+		<correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg>
+		<correctiveMeasureExplanation>mesure correctives: là, château, vrai,
+			faite, baisser, aiguille, maître, chaîne, naïf, août, exécuter, clé,
+			échapper. idée, relève, zèle, tête, crêpe, forêt, prêt, reître,
+			jeûne, gîte, épître, aïeul, païen, tôt, poêle. Noël, coït, astéroïde,
+			coût, goût. á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ,
+			ö. Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö. £, ¤, ¥,
+			¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´, µ, ¶, ·, ¸, º, », ¼, ½, ¿.
+			Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċ, ċ, Č, č, Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę,
+			Ě, ě, Ĝ, ĝ, Ğ, ğ. Ġ, ġ, Ģ, ģ. Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ,
+			I, Ĳ, ĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ, Ł, ł. Ń, ń, Ņ, ņ, Ň,
+			ň. ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η,
+			Θ, Ι, Κ. Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, Ϊ, Ϋ, ά, έ, ή, ί.
+			ΰ, α, β, γ, Δ, ε, ζ, η, θ, ι, κ, λ, μ, ν, ξ, ο, π, ρ, ς, σ, τ, υ, φ.
+			χ, ψ, ω, ϊ, ϋ, ό, ύ, Ώ, ϐ, ϑ, ϒ, ϓ, ϔ, ϕ, ϖ, ϗ, Ϙ, ϙ, Ϛ, ϛ, Ϝ. ϝ, Ϟ,
+			ϟ, Ϡ, ϡ, Ϣ, ϣ, Ϥ, ϥ, ϧ, Ϩ, ϩ, . Ϫ, ϫ, Ϭ, ϭ, Ϯ, ϯ, ϰ, ϱ, ϲ. ϳ, ϴ, ϵ,
+			϶, Ϸ, ϸ, Ϲ, Ϻ, ϻ, ϼ, Ͻ, Ͼ, Ͽ, ἀ, ἁ, ., ἃ, ἄ, ἅ, ἆ, ἇ, Ἀ. Ἁ, Ἂ, Ἃ, Ἄ,
+			Ἅ, Ἆ, Ἇ, ἐ, ἑ, ἒ, ἓ, ἔ, ἕ, Ἐ, Ἑ, Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ,
+			ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ., ἲ, ἳ, ἴ, ἵ, ἶ, ἷ, Ἰ. Ἱ, Ἲ, Ἳ, Ἴ, Ἵ,
+			Ἶ, Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ, ὐ, ὑ, ὒ, ὓ. ὔ, ὕ, ὖ, ὗ, Ὑ,
+			Ὓ, Ὕ, Ὗ, ὠ, ὡ, ὢ, ὣ, ὤ, ὥ, ὦ, ὧ, Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ, Ὥ, Ὦ, Ὧ, ὰ, ά, ὲ,
+			έ, ὴ, ή, ὶ, ί, ὸ, ό, ὺ, ύ, ὼ, ώ, ᾰ, ᾱ, ., ᾲ, ᾳ. ᾴ, ᾶ, ᾷ, Ᾰ, Ᾱ, Ὰ, Ά,
+			ᾼ, ᾽, ι, ᾿, ῀, ῁, ῂ, ῃ, ῄ, ῆ, ῇ, Ὲ, Έ, Ὴ, Ή. , ῌ, ῍, ῎, ῏, ῐ, ῑ, ῒ,
+			ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ, ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ,
+			῭, ΅, `, ῲ, ῳ, ῴ, ῶ, ῷ, Ὸ, Ό, Ὼ, Ώ, ῼ, ´, ῾, .
+		</correctiveMeasureExplanation>
+		<otherProductsIncident>là, château, vrai, faite, baisser, aiguille,
+			maître, chaîne, naïf, août, exécuter, clé, échapper. idée, relève,
+			zèle, tête, crêpe, forêt, prêt, reître, jeûne, gîte, épître, aïeul,
+			païen, tôt, poêle. Noël, coït, astéroïde, coût, goût. á, â, ã, ä, å,
+			æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. Á, Â, Ã, Ä, Å, Æ,Ç, É,
+			Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö. £, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®,
+			¯, °, ±, ², ³, ´, µ, ¶, ·, ¸, º, », ¼, ½, ¿. Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ,
+			Ċ, ċ, Č, č, Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ. Ġ, ġ,
+			Ģ, ģ. Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ, ĳ, Ĵ, ĵ, Ķ, ķ, ĸ,
+			Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ, Ł, ł. Ń, ń, Ņ, ņ, Ň, ň. ͻ, ͼ, ͽ, ;, ΄, ΅, Ά,
+			·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ, Ν, Ξ, Ο,
+			Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, Ϊ, Ϋ, ά, έ, ή, ί. ΰ, α, β, γ, Δ, ε, ζ, η,
+			θ, ι, κ, λ, μ, ν, ξ, ο, π, ρ, ς, σ, τ, υ, φ. χ, ψ, ω, ϊ, ϋ, ό, ύ, Ώ,
+			ϐ, ϑ, ϒ, ϓ, ϔ, ϕ, ϖ, ϗ, Ϙ, ϙ, Ϛ, ϛ, Ϝ. ϝ, Ϟ, ϟ, Ϡ, ϡ, Ϣ, ϣ, Ϥ, ϥ, ϧ,
+			Ϩ, ϩ, . Ϫ, ϫ, Ϭ, ϭ, Ϯ, ϯ, ϰ, ϱ, ϲ. ϳ, ϴ, ϵ, ϶, Ϸ, ϸ, Ϲ, Ϻ, ϻ, ϼ, Ͻ,
+			Ͼ, Ͽ, ἀ, ἁ, ., ἃ, ἄ, ἅ, ἆ, ἇ, Ἀ. Ἁ, Ἂ, Ἃ, Ἄ, Ἅ, Ἆ, Ἇ, ἐ, ἑ, ἒ, ἓ, ἔ,
+			ἕ, Ἐ, Ἑ, Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ,
+			Ἧ, ἰ, ἱ., ἲ, ἳ, ἴ, ἵ, ἶ, ἷ, Ἰ. Ἱ, Ἲ, Ἳ, Ἴ, Ἵ, Ἶ, Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ,
+			Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ, ὐ, ὑ, ὒ, ὓ. ὔ, ὕ, ὖ, ὗ, Ὑ, Ὓ, Ὕ, Ὗ, ὠ, ὡ, ὢ, ὣ, ὤ,
+			ὥ, ὦ, ὧ, Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ, Ὥ, Ὦ, Ὧ, ὰ, ά, ὲ, έ, ὴ, ή, ὶ, ί, ὸ,
+		</otherProductsIncident>
+	</measure>
+</package>
