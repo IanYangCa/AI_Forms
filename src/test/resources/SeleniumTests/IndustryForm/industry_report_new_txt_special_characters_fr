@@ -127,6 +127,16 @@
 	<td>label=Poignet</td>
 </tr>
 <tr>
+	<td>click</td>
+	<td>id=affectedPerson_addPerson</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_1</td>
+	<td>2013-05-24</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=incident_numberAffectedPersons</td>
 	<td>3</td>
