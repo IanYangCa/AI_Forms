@@ -849,8 +849,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
-				var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';
-				
+                //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
+                var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';
+
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
