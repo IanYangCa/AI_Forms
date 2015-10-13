@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Arrêt de la vente</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>report_regulatoryIdentifier</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Hypnôse Star de Lancôme Paris</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>Lancôme révèle le secret d’un regard cinéma. Les cils prennent un volume intense à la racine et se recourbent sensuellement sur toute la longueur.&nbsp;&nbsp;Jamais surchargé. Décrochez les étoiles avec des cils de star, grâce à une brosse double face. Les faces plates de la brosse chargent vos cils d’un volume intense et les côtés arrondis les recourbent de manière spectaculaire. Un effet « Noir Diamant » pare les cils d’un éclat profond et glamour.</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_7</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_6</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_16</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>THE BAY STL #1633</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Lise Bazinet</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>t@bay.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>(999) 999-9999 </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_0</td>
+	<td>Lancôme Paris</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_0</td>
+	<td>lancome.ca</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_0</td>
+	<td>Dan Watier</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_0</td>
+	<td>1-800-LANCOME (1-800-526-2663). </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>water</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=4 = 1%-3%</td>
+</tr>
+</tbody></table>
+</body>
+</html>

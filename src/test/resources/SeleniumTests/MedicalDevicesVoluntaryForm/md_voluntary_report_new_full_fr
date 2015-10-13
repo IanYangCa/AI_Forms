@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>md_voluntary_report_new_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">md_voluntary_report_new_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Nouveau</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>123456</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpProductTypeId</td>
+	<td>label=Médicaments vétérinaires</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Fournisseur de soins de santé</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Manufacturer 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Importer ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>500 March Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Montreal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>L3L 3L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Wilson Church</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>888-777-9999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>wilson.church@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>888-777-0000</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_natureOfComplaint</td>
+	<td>label=Qualité du produit</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lkpIncidentTypeId</td>
+	<td>label=Inconnu</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentOccuredDate</td>
+	<td>2015-01-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Je viens de voir le reportage de La Facture concernant le prix des médicaments pour usage vétérinaire et l'énorme différence qu'il y a entre le prix que le vétérinaire charge aux clients et le prix que la pharmacie charge aux clients.C'est de l'abus!&nbsp;&nbsp;J'ai vécu les 2 situations, de l'arrière du comptoir. Je suis technicienne en santé animale de formation, j'ai travaillé 1 an dans mon domaine. Je n'ai pas de souvenir des prix des médicaments précisément sauf que je sais très bien que c'est très cher. Maintenant, je suis technicienne au laboratoire dans une pharmacie. Je suis plus au courant des prix disons. Quand ils ont fait les comparatifs j'en revenais pas. C'est affreux de charger aussi cher aux clients. Je veux bien croire que les vétérinaires propriétaires ont beaucoup de dépenses, que les équipements coûtent cher, que le temps des vétérinaires coûte cher (mais ceux des tech on en parlera pas disons) mais il y a une limite.&nbsp;&nbsp;Et c'est de voir la vétérinaire patiner pour répondre aux questions du reporter. J'étais crampée de rire mais en même temps outrée. C'est certain que s'ils perdaient leurs droits de vendre les médicaments ils se reprendraient sur les honoraires et les autres services. À quoi ça va les mener? Les gens n'auront plus les moyens de faire soigner leurs animaux, ça va résulter en de plus en plus d'animaux malades ou euthanasiés. Après ça ils iront me dire qu'ils aiment les animaux... Je veux bien croire qu'ils veulent vivre de leur profession au détriment.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName_0</td>
+	<td>Rimadyl</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productLicenseNumber_0</td>
+	<td>123654</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_modelNumber_0</td>
+	<td>Model A</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_serialNumber_0</td>
+	<td>111222555</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_batchNumber_0</td>
+	<td>250</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_upc_0</td>
+	<td>456485138515</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_dateCode_0</td>
+	<td>2015-10-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_softwareNameAndVersion_0</td>
+	<td>5</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=product_availableForEvaluationFlg_0</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_0</td>
+	<td>Guangxy Nanning Taoyuan Veterinary Drugs Factory</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_0</td>
+	<td>B-9 Iraq Ling clusters</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_0</td>
+	<td>Mainland</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_0</td>
+	<td>530104 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_0</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_otherCountry_0</td>
+	<td>Chine</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_region_0</td>
+	<td>Guangxi</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_0</td>
+	<td>guangxy@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_0</td>
+	<td>86-0771-6395502 - 13978852554 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_0</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_0</td>
+	<td>2015-05-20</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_organizationName_0</td>
+	<td>Importer Q</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_address_0</td>
+	<td>230 Cooper St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_city_0</td>
+	<td>Saskatoon</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_postalCode_0</td>
+	<td>P0P 3P3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lstCountry_0</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lstProvince_0</td>
+	<td>label=Saskatchewan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_email_0</td>
+	<td>ben.day@gmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_telephoneNumber_0</td>
+	<td>555-888-7777</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_productAcquiredDate_0</td>
+	<td>2015-04-30</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lkpCntctCntxtId_0</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_reportedDate_0</td>
+	<td>2015-05-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_addProduct</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName_1</td>
+	<td>Gabapentin en solution orale - Neurontin</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productLicenseNumber_1</td>
+	<td>7654321</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_modelNumber_1</td>
+	<td>NBC 31722-221-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_serialNumber_1</td>
+	<td>sdfsdf</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_batchNumber_1</td>
+	<td>500</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_upc_1</td>
+	<td>456485138515</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_dateCode_1</td>
+	<td>2015-10-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_softwareNameAndVersion_1</td>
+	<td>5</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=product_availableForEvaluationFlg_1</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_1</td>
+	<td>Camber</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address_1</td>
+	<td>1031 Centennial Avenue</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city_1</td>
+	<td>Victoria</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode_1</td>
+	<td>O2O 9L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_1</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstProvince_1</td>
+	<td>label=Colombie-Britannique</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email_1</td>
+	<td>customerservice@camberpharma.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_1</td>
+	<td>(732) 529-0430</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId_1</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate_1</td>
+	<td>2015-05-20</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_organizationName_1</td>
+	<td>Hôpital Vétérinaire de l'Est</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_address_1</td>
+	<td>8700, Chaumont</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_city_1</td>
+	<td>Montréal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_postalCode_1</td>
+	<td>H1K 1N6</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lstCountry_1</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lstProvince_1</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_email_1</td>
+	<td>communicationhve@ymail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_telephoneNumber_1</td>
+	<td>555-888-7777</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=retailer_productAcquiredDate_1</td>
+	<td>2015-04-30</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=retailer_lkpCntctCntxtId_1</td>
+	<td>label=Non</td>
+</tr>
+</tbody></table>
+</body>
+</html>
