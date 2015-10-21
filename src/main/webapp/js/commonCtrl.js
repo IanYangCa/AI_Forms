@@ -872,7 +872,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					formData += 'Content-Type: application/octet-stream\r\n';
 					formData += 'Content-Transfer-Encoding: BASE64\r\n';
 					formData += '\r\n';
-					formData += document.fileDataUrl.substring(37)  + '\r\n';
+					formData += document.fileDataUrl.substring(23)  + '\r\n';
 				}
 				formData += '\r\n';
 				
@@ -911,11 +911,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
-
-				var x2js = new X2JS();
-				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
-				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
+                console.log("Dump:" + JSON.stringify(formData));
+				scope.exportLink = "data:application/json," + JSON.stringify(formData);
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -1074,17 +1071,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					var reader = new FileReader();
 					reader.onload = function() {
 						scope.$apply(function () {
-							var content = reader.result;
-							var x2js = new X2JS();
-							var jsonDoc = x2js.xml_str2json(content);
-							reverseArrays(jsonDoc);
-							for (var name in jsonDoc.package) {
-								//console.log(name + ':' + JSON.stringify(jsonDoc.package[name]));
-									scope[name] = jsonDoc.package[name];
-								}
+							var jsonBuffer = reader.result;
+                            var jsonDoc = JSON.parse(jsonBuffer);
+							for (var name in jsonDoc) {
+                                console.log("Name:" + name);
+                                if(jsonDoc.hasOwnProperty(name)) {
+                                    console.log("NDump:" + JSON.stringify(jsonDoc[name]));
+                                    scope[name] = jsonDoc[name];
+                                    console.log("PDump:" + JSON.stringify(scope[name]));
+                                    //scope.$apply();
+                                }
+                            }
 						})
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-						scope.$apply();
+                        scope.$apply();
 						alert("Form data loaded from file");
 					}
 					reader.onerror = function() {

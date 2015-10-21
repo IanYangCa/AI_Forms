@@ -639,7 +639,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 
     $scope.importFormData = function() {
     	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
-    	
+
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
 
