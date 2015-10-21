@@ -870,9 +870,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					formData += boundary + '\r\n';
 					formData += 'Content-Disposition: form-data; name="attachments"; filename="' + document.fileName + '"\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
-					formData += 'Content-Transfer-Encoding: BASE64\r\n';
+					formData += 'Content-Transfer-Encoding: base64\r\n';
 					formData += '\r\n';
-					formData += document.fileDataUrl.substring(23)  + '\r\n';
+					var dataBlock = document.fileDataUrl;
+					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
 				}
 				formData += '\r\n';
 				
