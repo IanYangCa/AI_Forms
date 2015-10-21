@@ -875,6 +875,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					var dataBlock = document.fileDataUrl;
 					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
 				}
+				formData += boundary + '--\r\n';
 				formData += '\r\n';
 				
 				//console.log(formData);
