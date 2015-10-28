@@ -402,8 +402,8 @@
 									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}"  name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
 						</div>
 						<div class="col-md-6 pull-right"> 
-							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Contact Type</span></label>
-				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId" required/>
 				  									<option value="">Select Contact Type</option>
 				  									<option ng-repeat="obj in lstContactTypes" value="{{obj.id}}">{{obj.name}}</option>
 											</select>

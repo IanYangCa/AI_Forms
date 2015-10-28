@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>md_mandatory_new_importer</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">md_mandatory_new_importer</td></tr>
+</thead><tbody>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>001</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_1</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Angelus Medical &amp; Optical Co. Inc</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Angelus </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>310-769-6060</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Cet incident est arrivé durant la fin de semaine, rapporté par l'importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_awareOfIncidentDate</td>
+	<td>2015-01-05</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=incident_lstCountry</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_otherCountry</td>
+	<td>Chine</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Phoroptère manuel RTE 060</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>060</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_lkpProductStatusId_0</td>
+	<td>label=Instrument médical de classe I</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName_0</td>
+	<td>Essilor Suisse</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier_0</td>
+	<td>1196</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName_0</td>
+	<td>Marc Essilor</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber_0</td>
+	<td>8005 Zürich</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>Le phoroptère de grande précision pour la pratique complète et rapide des examens de vue - Ecart interpupillaire réglable entre 48 et 75mm. - Verre compensé pour distance verre-oeil 13,75mm. - Avance des verres par simple bouton avec entraînement automatique des disques. - Sphères de +16.75 D à -19.00 D par 0.25 D et 3.00 D. - Cylindres -0.25 D à -6.00 D par 0.25 D (-8 D avec bonnettes). - Convergence automatique en VI et VP. - Accessoires fixes incorporés (obturateurs, verres à skiascopie + 1.50 D, filtres polarisés, filtres rouge/vert, filtres de maddox, trous sténopéïques, Cylindres croisés fixes +/- 0.50 D, prismes dissociants 10 Delta I et 6 Delta U). - Accessoires mobiles (Cylindres croisés +/- 0.25 D, prismes tournants de 0 à 20 Delta). - Dimensions : L350 x P99 x H292 mm. - Poids net : 5kg. - Option : cylindres croisés +/- 0.50 D en accessoire mobile. - Conforme au marquage CE. </td>
+</tr>
+</tbody></table>
+</body>
+</html>

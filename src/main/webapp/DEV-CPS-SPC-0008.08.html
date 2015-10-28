@@ -405,8 +405,8 @@
 									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}" name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Même que le déclarant</label>
 						</div>
 						<div class="col-md-6 pull-right"> 
-							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"> <span class="field-name">Type de personne-ressource</span></label>
-				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId" required/>
 				  									<option value="">Sélectionnez un type de personne-ressource</option>
 				  									<option ng-repeat="obj in lstContactTypesF" value="{{obj.id}}">{{obj.name}}</option>
 											</select>
@@ -545,12 +545,12 @@
 			   			<div class="col-md-9 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom</span> <strong class="required">(obligatoire)</strong></label>
 				    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
-				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" ng-model="ingredient.name" required placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000">
+				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" ng-model="ingredient.ingredientName" required placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000">
 					    			</textarea>
 				    		</div>
 				    	</div>
 				    	<div class="col-md-3 pull-right"> 	
-				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.name,$index)">Rechercher l'ingrédient
+				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher l'ingrédient
 		            	 		</button>
 		            	 	</div>
 		            	</div>
@@ -863,9 +863,8 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	validateGroup('required_group', 'An email or telephone is required.');
+	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');	
 	
-	validateGroup('required_group_0', 'An email or telephone is required.');
 });
 </script>
 <!--<![endif]-->

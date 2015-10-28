@@ -17,11 +17,6 @@
 	<td>label=Mise à jour</td>
 </tr>
 <tr>
-	<td>type</td>
-	<td>id=report_caseNo</td>
-	<td></td>
-</tr>
-<tr>
 	<td>select</td>
 	<td>id=report_lkpProductTypeId</td>
 	<td>label=Sucette</td>

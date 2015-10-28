@@ -28,6 +28,21 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>otherProduct_name_0</td>
+	<td>autre nom 1</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>otherProduct_addAnotherName</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>otherProduct_name_1</td>
+	<td>autre nom 2</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=product.productDescription</td>
 	<td>Lancôme révèle le secret d’un regard cinéma. Les cils prennent un volume intense à la racine et se recourbent sensuellement sur toute la longueur.&nbsp;&nbsp;Jamais surchargé. Décrochez les étoiles avec des cils de star, grâce à une brosse double face. Les faces plates de la brosse chargent vos cils d’un volume intense et les côtés arrondis les recourbent de manière spectaculaire. Un effet « Noir Diamant » pare les cils d’un éclat profond et glamour.</td>
 </tr>
@@ -67,6 +82,11 @@
 	<td>(999) 999-9999 </td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Fabricant</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=contact_organizationName_0</td>
 	<td>Lancôme Paris</td>
@@ -89,7 +109,7 @@
 <tr>
 	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
-	<td>water</td>
+	<td>eau</td>
 </tr>
 <tr>
 	<td>select</td>
