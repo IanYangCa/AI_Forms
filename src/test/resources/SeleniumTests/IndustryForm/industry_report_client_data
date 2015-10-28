@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>industry_rachel</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">industry_rachel</td></tr>
+</thead><tbody>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_1</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>123456</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpProductTypeId</td>
+	<td>label=Booster Seat</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Boost your bottom</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>1 Parlimentary Drive</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Mountaintop</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>A1A 1A1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>www.websiteno3.com</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Retailer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Da cool SU</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Capn SU</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>heinrick.krueger@hc-sc.gc.ca</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-12</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_0</td>
+	<td>label=Male</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_0</td>
+	<td>label=More than 2 years old</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageYear_0</td>
+	<td>35</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
+	<td>label=Other/Not Stated</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
+	<td>label=None</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpBodyPartId_0</td>
+	<td>label=25-50% of body</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_numberAffectedPersons</td>
+	<td>1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Why is pinching available on the consumer form but not the Industry Form?</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Boost your bottom</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_modelNumber</td>
+	<td>1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_serialNumber</td>
+	<td>0101011</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_dateCode</td>
+	<td>2015-08-25</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_upc</td>
+	<td>010101010101</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_certification</td>
+	<td>All</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_batchNumber</td>
+	<td>1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Lifts your bottom so you can be higher in your seat</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_organizationName</td>
+	<td>Boost Your Bottom Inc</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_address</td>
+	<td>1 Parlimentary Drive</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_city</td>
+	<td>Mountaintop</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_postalCode</td>
+	<td>A1A 1A1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=productLabel_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=productLabel_lstProvince</td>
+	<td>label=Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_website</td>
+	<td>www.websisteno4.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_email</td>
+	<td>heinrick.krueger@hc-sc.gc.ca</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_telephoneNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_faxNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_acquiredProductDate</td>
+	<td>2015-05-18</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_organizationName</td>
+	<td>Boost your bottom Inc</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_address</td>
+	<td>2 Parlimentary Drive</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_city</td>
+	<td>Mountaintop</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_postalCode</td>
+	<td>A1A 1A1</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=whereGotPrdct_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_lstProvince</td>
+	<td>Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_website</td>
+	<td>www.websiteno5.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_personName</td>
+	<td>Heinrick Krueger</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_titleWithinOrganization</td>
+	<td>Capn SU</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_email</td>
+	<td>heinrick.krueger@hc-sc.gc.ca</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_telephoneNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_faxNumber</td>
+	<td>613-946-8022</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_quantityOfProduct</td>
+	<td>1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_countryOfOrigin</td>
+	<td>Canada</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_productionBeginDate</td>
+	<td>2015-05-03</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_productionEndDate</td>
+	<td>2015-05-14</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_distributionBeginDate</td>
+	<td>2015-05-12</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_distributionEndDate</td>
+	<td>2015-05-27</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_retailSaleBeginDate</td>
+	<td>2015-05-19</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_retailSaleEndDate</td>
+	<td>2015-05-20</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=measure_correctiveMeasureRquiredFlg</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=measure_correctiveMeasureExplanation</td>
+	<td>Bottoms need to be boosted more, MORE MORE MORE!</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=measure_otherProductsIncident</td>
+	<td>Old School Phonebooks</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_lkpHowAwareIncdtId</td>
+	<td>label=Direct Experience</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Submit online.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

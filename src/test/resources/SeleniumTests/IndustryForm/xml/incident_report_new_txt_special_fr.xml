@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08">
+	<form>
+		<formIdentifier>CPS-SPC-0004.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52386</lkpReportTypeId>
+		<reportPurposes>
+			<lkpPurposeId>545623</lkpPurposeId>
+		</reportPurposes>
+		<submitterFileNumber>là2château</submitterFileNumber>
+		<lkpProductTypeId>52182</lkpProductTypeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>52457</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51604</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51748</lkpContactContextId>
+		<organizationName>nom entreprise âãäåæϡ Ϣ ϣ</organizationName>
+		<address>addresse ὮῶϼϽ</address>
+		<city>city £ ¤ ¥ ¦ § ¨ ©</city>
+		<postalCode>Δ754</postalCode>
+		<country>¥païen</country>
+		<provinceRegion>¼ ½ ¿.Hull</provinceRegion>
+		<website>Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ,xxxxxx</website>
+		<personName>Jane Doeĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ,
+		</personName>
+		<titleWithinOrganization>astéroïdevvvvvvvvvvvvvvvvv333333333333333
+		</titleWithinOrganization>
+		<telephoneNumber>222-222-5555Ń, ń, Ņ, ņ, Ň, ň.</telephoneNumber>
+		<lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+		<lkpPersonalInfoReleaseId>1502</lkpPersonalInfoReleaseId>
+		<email>valid`{|}~=?^_+-&#x2F;!#$%&#x27;*zlejane&#x27;doe@hotmail.com
+		</email>
+	</submitter>
+	<incident>
+		<affectedPersons>
+			<affectedPerson>
+				<lkpIncidentTypeId>52457</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52135</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52308</lkpTreatmentTypeId>
+				<lkpBodyPartId>51602</lkpBodyPartId>
+				<incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+			</affectedPerson>
+		</affectedPersons>
+		<numberAffectedPersons>3</numberAffectedPersons>
+		<incidentDescription>ͻ ͼ ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή Ί Ό Ύ Ώ ΐ, Α Β Γ Δ Ε Ζ
+			Η, Θ, Ι, Κ. Λ, Μ, Ν, Ξ, Ο, Π Ρ Σ Τ Υ Φ, Χ, Ψ, Ω, Ϊ, Ϋ, ά, έ, ή, ί. ΰ
+			α β γ Δ, ε, ζ, η θ ι κ λ μ, ν, ξ, ο, π, ρ ς, σ, τ, υ, φ. χ ψ ω ϊ, ϋ,
+			ό, ύ, Ώ, ϐ, ϑ ϒ ϓ ϔ ϕ ϖ ϗ, Ϙ ϙ Ϛ ϛ, Ϝ. ϝ, Ϟ, ϟ, Ϡ, ϡ, Ϣ, ϣ, Ϥ, ϥ, ϧ,
+			Ϩ, ϩ, . Ϫ, ϫ, Ϭ ϭ, Ϯ, ϯ ϰ, ϱ, ϲ. ϳ ϴ ϵ ϶ Ϸ ϸ Ϲ Ϻ ϻ ϼ Ͻ Ͼ Ͽ ἀ ἁ ., ἃ ἄ
+			ἅ ἆ ἇ Ἀ. Ἁ, Ἂ, Ἃ, Ἄ, Ἅ, Ἆ, Ἇ, ἐ, ἑ, ἒ, ἓ, ἔ, ἕ</incidentDescription>
+	</incident>
+	<product>
+		<productBrandName>Space before Produit ABC et aussi des espaces après
+		</productBrandName>
+		<modelNumber>!#$%&#x27;*+-&#x2F;=?^_`{|}~ 1256</modelNumber>
+		<serialNumber>Noël, coït, astéroïde</serialNumber>
+		<dateCode>coûttôt, poêle 998</dateCode>
+		<upc>Ā, ā, Ă, ă, Ć,234</upc>
+		<certification>Ϻ, ϻ, ϼ, Ͻ, Ͼ, 3</certification>
+		<batchNumber>aiguille, maître, chaîne</batchNumber>
+		<productDescription>Les caractères insérés dans le courriel du
+			submitter avant le @ sont supposées être acceptés. Si on met un
+			accent français dedans comme é janeé&#x27;doe@hotmail.com on aura une
+			erreur de validation</productDescription>
+	</product>
+	<productLabel>
+		<lkpContactContextId>51765</lkpContactContextId>
+		<organizationName>ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö.</organizationName>
+		<address>Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö.</address>
+		<city>ª, «,, ¬, ®, ¯, °, ±, ², ³, ´</city>
+		<country>ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċċ, Č,</country>
+		<provinceRegion>ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ.</provinceRegion>
+	</productLabel>
+	<whereGotPrdct>
+		<lkpContactContextId>52432</lkpContactContextId>
+		<quantityOfProduct>123 païens</quantityOfProduct>
+		<countryOfOrigin>reître,</countryOfOrigin>
+		<acquiredProductDate>2015-05-06</acquiredProductDate>
+	</whereGotPrdct>
+	<measure>
+		<correctiveMeasureRquiredFlg>1501</correctiveMeasureRquiredFlg>
+		<correctiveMeasureExplanation>Ἁ Ἂ Ἃ Ἄ Ἅ Ἆ Ἇ ἐ ἑ ἒ ἓ ἔ ἕ Ἐ Ἑ Ἒ ., Ἓ Ἔ Ἕ
+			ἠ. ἡ ἢ ἣ ἤ ἥ ἦ ἧ Ἠ Ἡ Ἢ Ἣ Ἤ Ἥ Ἦ Ἧ ἰ ἱ ἲ ἳ ἴ ἶ ἷ Ἰ. Ἱ Ἲ Ἳ Ἴ Ἵ Ἶ Ἷ ὀ ὁ ὃ
+			ὄ ὅ Ὀ Ὁ Ὂ Ὃ Ὄ. Ὅ ὐ ὑ ὒ ὓ.ὔ ὕ ὖ ὗ Ὑ Ὓ Ὕ Ὗ ὠ ὡ ὢ ὣ ὤ ὥ ὦ ὧ Ὠ . Ὡ Ὢ ὫὬ Ὥ
+			Ὦ Ὧ ὰ ά ὲ έ ὴ ή ὶ ί ὸ ό ὺ ύ ὼ ώ ᾰ ᾱ ., ᾲ ᾳ.ᾴ ᾶ ᾷ Ᾰ Ᾱ Ὰ Ά ᾼ ᾽᾿ ῀ ῁ ῂ ῃ
+			ῄ ῆ ῇ Ὲ Έ Ὴ Ή.ῌ ῍ ῎ ῏ ῑ ῒ ΐ ῖ ῗ Ῐ Ῑ Ὶ Ί ῝ ῞ ῟ ῠ
+		</correctiveMeasureExplanation>
+		<otherProductsIncident>ῡ ῢ ΰ ῤ ῥ ῦ ῧ Ῠ Ῡ Ὺ Ύ.ῲ ῳ ῴ ῶ ῷ Ὸ Ό Ὼ Ώ ῼ ´ ῾εζ
+			η θ ι κ λ μ ν ξ ο π ρ ς σ τ υ φκ λ μ ν ξ ο π ρ ς σ τ υ φ.χ ψ ω ϊ ϋ ό
+			ύ Ώ ϐ ϑ</otherProductsIncident>
+	</measure>
+	<admin>
+		<lkpHowAwareIncdtId>1182</lkpHowAwareIncdtId>
+	</admin>
+</package>

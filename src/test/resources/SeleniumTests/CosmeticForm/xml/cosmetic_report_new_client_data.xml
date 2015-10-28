@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08">
+	<form>
+		<formIdentifier>CPS-SPC-0007.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>545626</lkpReportTypeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51609</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1533</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51753</lkpContactContextId>
+		<organizationName>Hair Be Gone Grooming</organizationName>
+		<address>1120 Field Rd.</address>
+		<city>ottawa</city>
+		<postalCode>K1A 6V1</postalCode>
+		<country>Canada</country>
+		<provinceRegion>Ontario</provinceRegion>
+		<website>www.nomorhair.com</website>
+		<personName>Agatha Christie</personName>
+		<titleWithinOrganization>CEO and Mystery Writer
+		</titleWithinOrganization>
+		<email>CherHair@hotmail.com</email>
+		<telephoneNumber>613-221-1200</telephoneNumber>
+		<faxNumber>613-221-1202</faxNumber>
+	</submitter>
+	<product>
+		<otherProducts>
+			<otherProduct>
+				<name>Hair Today Gone Tomorrow Shampoo</name>
+			</otherProduct>
+			<otherProduct>
+				<name>I Used to have Hair Shampoo</name>
+			</otherProduct>
+		</otherProducts>
+		<areas>
+			<lkpProductCategoryId>520059</lkpProductCategoryId>
+			<lkpProductCategoryId>520066</lkpProductCategoryId>
+		</areas>
+		<prdctForms>
+			<lkpProductCategoryId>519061</lkpProductCategoryId>
+		</prdctForms>
+		<prdctFunctions>
+			<lkpProductCategoryId>519050</lkpProductCategoryId>
+		</prdctFunctions>
+		<industryProductIdentifier>UPC 123456</industryProductIdentifier>
+		<productBrandName>Bald as aBaby Dandruff Shampoo</productBrandName>
+		<productDescription>The newest and most radical Dandruff Treatment
+			Shampoo on the market. Rid yourself of the unsightly look of unwanted
+			flakes.</productDescription>
+	</product>
+	<contacts>
+		<contact>
+			<sameAsNotifier>true</sameAsNotifier>
+			<lkpContactContextId>51751</lkpContactContextId>
+			<organizationName>Hair Be Gone Grooming</organizationName>
+			<address>1120 Field Rd.</address>
+			<city>ottawa</city>
+			<postalCode>K1A 6V1</postalCode>
+			<country>Canada</country>
+			<provinceRegion>Ontario</provinceRegion>
+			<website>www.nomorhair.com</website>
+			<personName>Agatha Christie</personName>
+			<titleWithinOrganization>CEO and Mystery Writer
+			</titleWithinOrganization>
+			<email>CherHair@hotmail.com</email>
+			<telephoneNumber>613-221-1200</telephoneNumber>
+			<faxNumber>613-221-1202</faxNumber>
+		</contact>
+		<contact>
+			<lkpContactContextId>51748</lkpContactContextId>
+			<organizationName>Anything for a Buck or Two</organizationName>
+			<address>Sam Spade Street</address>
+			<city>ottawa</city>
+			<postalCode>K1A 6J1</postalCode>
+			<country>Canada</country>
+			<provinceRegion>Ontario</provinceRegion>
+			<website>n&#x2F;a</website>
+			<personName>null</personName>
+		</contact>
+	</contacts>
+	<ingredients>
+		<ingredient>
+			<lkpIngredientValidationId>520068</lkpIngredientValidationId>
+			<ingredientName>water</ingredientName>
+			<lowerlimit>30</lowerlimit>
+			<upperlimit>100</upperlimit>
+			<mayContain>1</mayContain>
+		</ingredient>
+	</ingredients>
+</package>
