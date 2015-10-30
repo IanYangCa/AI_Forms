@@ -67,6 +67,11 @@
 	<td>(999) 999-9999 </td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Fabricant</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=contact_organizationName_0</td>
 	<td>Lancôme Paris</td>
@@ -89,7 +94,7 @@
 <tr>
 	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
-	<td>water</td>
+	<td>eau</td>
 </tr>
 <tr>
 	<td>select</td>

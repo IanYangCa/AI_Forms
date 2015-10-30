@@ -87,6 +87,21 @@
 	<td>Les matériaux isolants ROXUL vous offrent bien plus que la plupart des isolants traditionnels. L'ingrédient premier de l'isolant ROXUL étant la roche, il procure des avantages très nets. Résistance au feu : Retarde la propagation du feu et procure à vous et à votre famille les minutes précieuses supplémentaires vous permettant de vous mettre à l'abri. Ne brûle pas et ne relâche ni gaz ni fumées toxiques à haute température. Résiste à des températures allant jusqu'à 1177°C (2150°F), bien au-delà des niveaux de chaleur que peuvent atteindre des incendies de bâtiments types. Résistance à l’eau :Même après avoir été exposé à l'eau et à l'humidité, il ne s'affaisse pas dans la cavité interne du mur comme bien d'autres matelas isolants traditionnels le font. Et sa valeur « R » n'en est pas affectée.Cette substance inerte ne favorise pas la croissance de moisissures et de champignons : votre environnement intérieur est donc plus sécuritaire. Fabriqué à partir de roche :L'isolant ROXUL est fabriqué à partir d'une combinaison unique de roche et de scories recyclées, sous-produit de production de l'acier normalement envoyé à l'enfouissement. Sa structure de fibres non directionnelles et sa très forte densité lui confèrent une meilleure stabilité dimensionnelle et constituent une barrière efficace contre le bruit. Facile à installer :Se coupe facilement et avec précision à l’aide d’un couteau dentelé, comme un couteau à pain. Absorption sonore: Les fibres réduisent le bruit.</td>
 </tr>
 <tr>
+	<td>type</td>
+	<td>id=product_modelNumber</td>
+	<td>M3497</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_serialNumber</td>
+	<td>28-E112</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_dateCode</td>
+	<td></td>
+</tr>
+<tr>
 	<td>select</td>
 	<td>id=admin_submitOption</td>
 	<td>label=Soumettez-le en ligne.</td>
