@@ -1063,7 +1063,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					}				
 			},
 			
-			formDataImport: function(scope,checkBoxArrays) {
+			formDataImport: function(scope, checkBoxArrays) {
 				
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
@@ -1072,7 +1072,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				if(!!file) {
 					var reader = new FileReader();
 					reader.onload = function() {
-						scope.$apply(function () {
 							var jsonBuffer = reader.result;
                             var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
                                 if(key.indexOf("Date") != -1) {
@@ -1080,6 +1079,24 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                                 }
                                 return value;
                             });
+
+                        scope.$apply(function () {
+
+                            //Set repeat blocks
+                            for (var name in scope.repeatSections) {
+                                var sectionNames = scope.repeatSections[name];
+                                var repeater = getArbitraryProperty(scope, sectionNames);
+                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
+                                for (var item in newData) {
+                                    repeater.push(newData[item]);
+                                }
+                                console.log("Done push");
+                            }
+                        })
+
+                        scope.$apply(function () {
+
+                            //Load data
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
@@ -1380,3 +1397,11 @@ alertObj.style.display = "block";
 function removeCustomAlert() {
 	document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
 };
+
+function getArbitraryProperty(target, propertyName) {
+    var buffer = target;
+    for(var nameId in propertyName) {
+        buffer = buffer[propertyName[nameId]];
+    }
+    return buffer;
+}
