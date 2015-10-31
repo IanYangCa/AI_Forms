@@ -1074,7 +1074,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					reader.onload = function() {
 						scope.$apply(function () {
 							var jsonBuffer = reader.result;
-                            var jsonDoc = JSON.parse(jsonBuffer);
+                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
+                                if(key.indexOf("Date") != -1) {
+                                    value = new Date(value);
+                                }
+                                return value;
+                            });
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
