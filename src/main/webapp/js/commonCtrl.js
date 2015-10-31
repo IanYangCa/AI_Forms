@@ -913,7 +913,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
-                console.log("Dump:" + JSON.stringify(formData));
                 var encodedBuffer = btoa(JSON.stringify(formData));
 				scope.exportLink = "data:application/json;base64," + encodedBuffer;
 			},
@@ -1077,12 +1076,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 							var jsonBuffer = reader.result;
                             var jsonDoc = JSON.parse(jsonBuffer);
 							for (var name in jsonDoc) {
-                                console.log("Name:" + name);
                                 if(jsonDoc.hasOwnProperty(name)) {
-                                    console.log("NDump:" + JSON.stringify(jsonDoc[name]));
                                     scope[name] = jsonDoc[name];
-                                    console.log("PDump:" + JSON.stringify(scope[name]));
-                                    //scope.$apply();
                                 }
                             }
 						})
