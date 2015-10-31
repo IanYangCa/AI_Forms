@@ -914,7 +914,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					}
 				}
                 console.log("Dump:" + JSON.stringify(formData));
-				scope.exportLink = "data:application/json," + JSON.stringify(formData);
+                var encodedBuffer = btoa(JSON.stringify(formData));
+				scope.exportLink = "data:application/json;base64," + encodedBuffer;
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -1086,7 +1087,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                             }
 						})
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-                        scope.$apply();
 						alert("Form data loaded from file");
 					}
 					reader.onerror = function() {
