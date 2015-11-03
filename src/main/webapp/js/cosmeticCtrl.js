@@ -298,7 +298,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
-    		validateGroup('required_group_' + + args[0], 'An email or telephone is required.');
     	}
     });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
