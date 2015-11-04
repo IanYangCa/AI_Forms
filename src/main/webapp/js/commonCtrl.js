@@ -868,7 +868,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				for(var i = 0; i < documents.length; i++) {
 					var document = documents[i];
 					formData += boundary + '\r\n';
-					formData += 'Content-Disposition: form-data; name="attachments"; filename="' + document.fileName + '"\r\n';
+					//"filename*=UTF-8''%e4%b8%96%e7%95%8c%e3%83%bc%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab.txt"
+					formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
 					formData += 'Content-Transfer-Encoding: base64\r\n';
 					formData += '\r\n';
