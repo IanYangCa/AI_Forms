@@ -137,6 +137,21 @@
 	<td>2013-05-24</td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_1</td>
+	<td>label=Blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_1</td>
+	<td>label=Aucune blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_1</td>
+	<td>label=Aucun</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=incident_numberAffectedPersons</td>
 	<td>3</td>

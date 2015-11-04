@@ -59,17 +59,17 @@
 <tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
-	<td>Bad incident.</td>
+	<td>Mauvais incident.</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=product_productBrandName</td>
-	<td>Product ABC</td>
+	<td>Produit ABC</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=product_productDescription</td>
-	<td>This is the product description.</td>
+	<td>Description de ce produit</td>
 </tr>
 <tr>
 	<td>select</td>
