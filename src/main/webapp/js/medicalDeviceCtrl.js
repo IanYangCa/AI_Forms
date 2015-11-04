@@ -694,6 +694,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedDevices', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+		}
+    	
     	// Set focus on the first element of the newly added device block.
     	// Note: args[0] is the current index ng repeat (device).
     	
@@ -706,6 +715,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	      	} else if (reportTypeId == "545601") {
     			angular.element("#device_caseNo_" + args[0]).focus();
     		}
+	      	
+	      	validateOrganizationContactContext(args[0], "0", errorMessage);
     	}
     });
     
@@ -733,6 +744,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedOrganizations', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+		}
+    	
     	// Set focus on the first element of the newly added affected person block.
     	// Note: args[0] is the parent index of ng repeat (device), 
     	// args[1] is the current index ng repeat (organization).
@@ -741,6 +761,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[1] != 0) {
     		angular.element("#organization_lkpContactContextId_" + args[0] + args[1]).focus();
+    		validateOrganizationContactContext(args[0], args[1], errorMessage);
     	}
     });
     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
@@ -1319,7 +1340,64 @@ function validateDeviceCaseNumber(caseNoId, errorMessage) {
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
 	});
-}	
+}
+
+function validateComplainantTypeContactContext(errorMessage) {
+	$("#complainant_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#complainant_personName").val().length !== 0 ||
+				       $("#complainant_telephoneNumber").val().length !== 0 ||
+				       $("#complainant_email").val().length !== 0 ||
+				       $("#complainant_address").val().length !== 0 ||
+				       $("#complainant_city").val().length !== 0 ||
+				       $("#complainant_postalCode").val().length !== 0 ||
+				       $("#complainant_lstCountry").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
+
+function validateOrganizationContactContext(parentIndex, index, errorMessage) {
+	var contactContextId 	= "#organization_lkpContactContextId_" + parentIndex + index;
+	var organizationName 	= "#organization_organizationName_" + parentIndex + index;
+	var identifier 			= "#organization_organizationIdentifier_" + parentIndex + index;
+	var address 			= "#organization_address_" + parentIndex + index;
+	var city 				= "#organization_city_" + parentIndex + index;
+	var postalCode 			= "#organization_postalCode_" + parentIndex + index;
+	var lstCountry 			= "#organization_lstCountry_" + parentIndex + index;	
+	var personName 			= "#organization_personName_" + parentIndex + index;
+	var titleWithinOrg		= "#organization_titleWithinOrganization_" + parentIndex + index;
+	var email 				= "#organization_email_" + parentIndex + index;
+	var telphoneNumber 		= "#organization_telephoneNumber_" + parentIndex + index;
+	var lkpCntctCntxtId 	= "#organization_lkpCntctCntxtId_" + parentIndex + index;
+	var reportedDate 		= "#organization_reportedDate_" + parentIndex + index;
+	
+	$(contactContextId).each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $(organizationName).val().length !== 0 ||
+				       $(identifier).val().length !== 0 ||
+				       $(address).val().length !== 0 ||
+				       $(city).val().length !== 0 ||
+				       $(postalCode).val().length !== 0 ||
+				       $(lstCountry).val().length !== 0 ||
+				       $(personName).val().length !== 0 ||
+				       $(titleWithinOrg).val().length !== 0 ||
+				       $(email).val().length !== 0 ||
+				       $(telphoneNumber).val().length !== 0 ||
+				       $(lkpCntctCntxtId).val().length !== 0 ||
+				       $(reportedDate).val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

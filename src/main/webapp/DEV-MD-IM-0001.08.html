@@ -912,7 +912,7 @@
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"><span class="field-name">Select manufacturer or importer</span></label>
+									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Select manufacturer or importer</span><br><strong class="required">(required if some fields in this section are filled)</strong></label>
 						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId">
 						  							<option value="">Select manufacturer or importer</option>
 						  							<option ng-repeat="obj in lstOrganizationType" value="{{obj.id}}">{{obj.name}}</option>   						 			
@@ -1340,6 +1340,10 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+    
+    validateComplainantTypeContactContext("Required if some fields in this section are filled.");
+    
+    validateOrganizationContactContext("0", "0", "Required if some fields in this section are filled.");
 });
 </script>
 <!--<![endif]-->

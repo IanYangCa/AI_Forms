@@ -915,7 +915,7 @@
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"><span class="field-name">Choisissez fabricant ou importateur</span></label>
+									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Choisissez fabricant ou importateur</span><br><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
 						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId">
 						  							<option value="">Sélectionnez si fabricant ou importateur</option>
 						  							<option ng-repeat="obj in lstOrganizationTypeF" value="{{obj.id}}">{{obj.name}}</option>
@@ -1345,6 +1345,10 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber('number_format', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+    
+    validateComplainantTypeContactContext("Obligatoire si d'autre champs de cette section sont remplis.");
+    
+    validateOrganizationContactContext("0", "0", "Obligatoire si d'autre champs de cette section sont remplis.");
 });
 </script>
 <!--<![endif]-->
