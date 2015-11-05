@@ -1089,10 +1089,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                                 var sectionNames = scope.repeatSections[name];
                                 var repeater = getArbitraryProperty(scope, sectionNames);
                                 var newData = getArbitraryProperty(jsonDoc, sectionNames);
+                                repeater.splice(0,repeater.length);
                                 for (var item in newData) {
+                                    var tyco = newData[item];
                                     repeater.push(newData[item]);
                                 }
-                                console.log("Done push");
                             }
                         })
 
