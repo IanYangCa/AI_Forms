@@ -914,7 +914,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
-                var encodedBuffer = btoa(JSON.stringify(formData));
+                var preBuffer = JSON.stringify(formData);
+                var encodedBuffer = utf8_to_b64(preBuffer);
 				scope.exportLink = "data:application/json;base64," + encodedBuffer;
 			},
 			//Retrieves the selected section object
@@ -1088,10 +1089,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                                 var sectionNames = scope.repeatSections[name];
                                 var repeater = getArbitraryProperty(scope, sectionNames);
                                 var newData = getArbitraryProperty(jsonDoc, sectionNames);
+                                repeater.splice(0,repeater.length);
                                 for (var item in newData) {
+                                    var tyco = newData[item];
                                     repeater.push(newData[item]);
                                 }
-                                console.log("Done push");
                             }
                         })
 
@@ -1405,4 +1407,12 @@ function getArbitraryProperty(target, propertyName) {
         buffer = buffer[propertyName[nameId]];
     }
     return buffer;
+}
+
+function utf8_to_b64(str) {
+    return window.btoa(unescape(encodeURIComponent(str)));
+}
+
+function b64_to_utf8(str) {
+    return decodeURIComponent(escape(window.atob(str)));
 }
