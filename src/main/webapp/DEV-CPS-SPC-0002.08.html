@@ -580,7 +580,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                    </div>
              </div>
              <div class="col-md-6 pull-right">
-                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">De qui avez-vous obtenu le produit</span></label>
+                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">De qui avez-vous obtenu le produit</span><br/><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
                        <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                <option value="">Sélectionnez de qui avez-vous obtenu le produit</option>
                                <option ng-repeat="obj in lstPrdctFrmWhmConsumerF" value="{{obj.id}}">{{obj.name}}</option>
@@ -987,6 +987,8 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
 	
     validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+    
+    validateWhereGotPrdctContactContext("Obligatoire si d'autre champs de cette section sont remplis.");
 });
 </script>
 <!--<![endif]-->

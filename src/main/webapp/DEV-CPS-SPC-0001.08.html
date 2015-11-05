@@ -573,7 +573,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">From whom did you get the product</span></label>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">From whom did you get the product</span><br/><strong class="required">(required if some fields in this section are filled)</strong></label>
                          <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                  <option value="">Select From whom did you get the Product</option>
                                  <option ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
@@ -982,6 +982,8 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateGroup('required_group', 'An email or telephone is required.');
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+    
+    validateWhereGotPrdctContactContext("Required if some fields in this section are filled.");
 });
 </script>
 <!--<![endif]-->
