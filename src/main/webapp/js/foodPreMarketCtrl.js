@@ -342,6 +342,42 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
+function validateContactContext(index, errorMessage) {
+	var contactContextId 	= "#contact_lkpContactContextId_" + index;
+	var organizationName 	= "#contact_organizationName_" + index;
+	var address 			= "#contact_address_" + index;
+	var city 				= "#contact_city_" + index;
+	var postalCode			= "#contact_postalCode_" + index;
+	var lstCountry 			= "#contact_lstCountry_" + index;
+	var website 			= "#contact_website_" + index;	
+	var personName 			= "#contact_personName_" + index;
+	var titleWithinOrg		= "#contact_titleWithinOrganization_" + index;
+	var email 				= "#contact_email_" + index;
+	var telphoneNumber 		= "#contact_telephoneNumber_" + index;
+	var faxNumber 			= "#contact_faxNumber_" + index;
+	
+	$(contactContextId).each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $(organizationName).val().length !== 0 ||
+				       $(address).val().length !== 0 ||
+				       $(city).val().length !== 0 ||
+				       $(postalCode).val().length !== 0 ||
+				       $(lstCountry).val().length !== 0 ||
+				       $(website).val().length !== 0 ||
+				       $(personName).val().length !== 0 ||
+				       $(titleWithinOrg).val().length !== 0 ||
+				       $(email).val().length !== 0 ||
+				       $(telphoneNumber).val().length !== 0 ||
+				       $(faxNumber).val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
+
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
     if (typeof event == 'undefined') {

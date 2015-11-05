@@ -311,7 +311,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Who are you</span></label>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span><br><strong class="required">(required if some fields in this section are filled)</strong></label>
                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
                                                 <option value="">Select Contact Type</option>
                                                 <option ng-repeat="obj in lstWhoAreYouFd" value="{{obj.id}}">{{obj.name}}</option>
@@ -735,6 +735,11 @@
 <!--[if gte IE 9 | !IE ]><!-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
 <script src="./wet-boew/js/wet-boew.js"></script>
+<script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+    validateContactContext("0", "Required if some fields in this section are filled.");
+});
+</script>
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
