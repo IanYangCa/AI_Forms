@@ -673,6 +673,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
+function validateWhereGotPrdctContactContext(errorMessage) {
+	$("#whereGotPrdct_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#whereGotPrdct_acquiredProductDate").val().length !== 0 ||
+				       $("#whereGotPrdct_organizationName").val().length !== 0 ||
+				       $("#whereGotPrdct_address").val().length !== 0 ||
+				       $("#whereGotPrdct_city").val().length !== 0 ||
+				       $("#whereGotPrdct_postalCode").val().length !== 0 ||
+				       $("#whereGotPrdct_lstCountry").val().length !== 0 ||
+				       $("#whereGotPrdct_website").val().length !== 0 ||
+				       $("#whereGotPrdct_personName").val().length !== 0 ||
+				       $("#whereGotPrdct_titleWithinOrganization").val().length !== 0 ||
+				       $("#whereGotPrdct_email").val().length !== 0 ||
+				       $("#whereGotPrdct_telephoneNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_faxNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_quantityOfProduct").val().length !== 0 ||
+				       $("#whereGotPrdct_countryOfOrigin").val().length !== 0 ||
+				       $("#whereGotPrdct_productionBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_productionEndDate").val().length !== 0 ||
+				       $("#whereGotPrdct_distributionBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_distributionEndDate").val().length !== 0 ||
+				       $("#whereGotPrdct_retailSaleBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_retailSaleEndDate").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
+
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
     if (typeof event == 'undefined') {
