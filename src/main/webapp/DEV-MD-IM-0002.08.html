@@ -323,7 +323,7 @@
          <h2>Qui vous a informé de l'incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="complainant_lkpContactContextId"><span class="field-name">Type de plaignant</span></label>
+                   <div class="form-group"><label for="complainant_lkpContactContextId" class="required"><span class="field-name">Type de plaignant</span><br/><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
                              <select class="form-control" id="complainant_lkpContactContextId" name="complainant_lkpContactContextId" ng-model="complainant.lkpContactContextId">
                                     <option value="">Sélectionnez un type de plaignant</option>
                                     <option ng-repeat="obj in lstComplainantTypeF" value="{{obj.id}}">{{obj.name}}</option>
