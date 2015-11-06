@@ -39,7 +39,7 @@
 <tr>
 	<td>select</td>
 	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
-	<td>label=Aucune blessure</td>
+	<td>label=Commotion</td>
 </tr>
 <tr>
 	<td>select</td>
