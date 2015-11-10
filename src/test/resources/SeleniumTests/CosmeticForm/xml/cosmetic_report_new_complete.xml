@@ -59,7 +59,6 @@
     </product>
     <contacts>
         <contact>
-            <sameAsNotifier>true</sameAsNotifier>
             <lkpContactContextId>51748</lkpContactContextId>
             <organizationName>Olay Company</organizationName>
             <address>1 Main St.</address>
