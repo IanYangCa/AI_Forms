@@ -16,15 +16,15 @@
     </submission>
     <submitter>
         <lkpContactContextId>51753</lkpContactContextId>
-        <organizationName>business name1</organizationName>
-        <address>address1</address>
-        <city>ottawa</city>
-        <postalCode>k13 2m3</postalCode>
+        <organizationName>Olay Company</organizationName>
+        <address>1 Main St.</address>
+        <city>Ottawa</city>
+        <postalCode>K2M 2M3</postalCode>
         <country>Canada</country>
         <provinceRegion>Prince Edward Island</provinceRegion>
-        <website>website 1</website>
+        <website>website1.com</website>
         <personName>Tracy Lim</personName>
-        <titleWithinOrganization>supervisor</titleWithinOrganization>
+        <titleWithinOrganization>Supervisor</titleWithinOrganization>
         <email>t@lim.com</email>
         <telephoneNumber>613-999-4444</telephoneNumber>
         <faxNumber>613-999-4445</faxNumber>
@@ -32,50 +32,59 @@
     <product>
         <otherProducts>
             <otherProduct>
-                <name>other name</name>
+                <name>Olay #2</name>
+            </otherProduct>
+            <otherProduct>
+                <name>Olay #3</name>
             </otherProduct>
         </otherProducts>
         <areas>
             <lkpProductCategoryId>520059</lkpProductCategoryId>
+            <lkpProductCategoryId>520061</lkpProductCategoryId>
         </areas>
         <prdctForms>
             <lkpProductCategoryId>519058</lkpProductCategoryId>
+            <lkpProductCategoryId>519060</lkpProductCategoryId>
+            <lkpProductCategoryId>519070</lkpProductCategoryId>
         </prdctForms>
         <prdctFunctions>
             <lkpProductCategoryId>518073</lkpProductCategoryId>
+            <lkpProductCategoryId>518079</lkpProductCategoryId>
+            <lkpProductCategoryId>518098</lkpProductCategoryId>
+            <lkpProductCategoryId>519050</lkpProductCategoryId>
         </prdctFunctions>
-        <industryProductIdentifier>reference</industryProductIdentifier>
-        <productBrandName>brand name</productBrandName>
-        <productDescription>description</productDescription>
+        <industryProductIdentifier>Reference ABC</industryProductIdentifier>
+        <productBrandName>Olay</productBrandName>
+        <productDescription>A popular cosmetic brand used by many women.</productDescription>
     </product>
     <contacts>
         <contact>
             <sameAsNotifier>true</sameAsNotifier>
-            <lkpContactContextId>51753</lkpContactContextId>
-            <organizationName>business name1</organizationName>
-            <address>address1</address>
-            <city>ottawa</city>
-            <postalCode>k13 2m3</postalCode>
+            <lkpContactContextId>51748</lkpContactContextId>
+            <organizationName>Olay Company</organizationName>
+            <address>1 Main St.</address>
+            <city>Ottawa</city>
+            <postalCode>K2M 2M3</postalCode>
             <country>Canada</country>
             <provinceRegion>Prince Edward Island</provinceRegion>
-            <website>website 1</website>
+            <website>website1.com</website>
             <personName>Tracy Lim</personName>
-            <titleWithinOrganization>supervisor</titleWithinOrganization>
+            <titleWithinOrganization>Supervisor</titleWithinOrganization>
             <email>t@lim.com</email>
             <telephoneNumber>613-999-4444</telephoneNumber>
             <faxNumber>613-999-4445</faxNumber>
         </contact>
         <contact>
-            <lkpContactContextId>51749</lkpContactContextId>
-            <organizationName>business</organizationName>
-            <address>address1</address>
-            <city>ottawa</city>
-            <postalCode>k3m 2m6</postalCode>
+            <lkpContactContextId>51747</lkpContactContextId>
+            <organizationName>Bayshore</organizationName>
+            <address>100 Richmond Rd.</address>
+            <city>Boston</city>
+            <postalCode>K3M 2M6</postalCode>
             <country>United States</country>
             <provinceRegion>Indiana</provinceRegion>
-            <website>webstie1</website>
+            <website>website2.com</website>
             <personName>Dan Lan</personName>
-            <titleWithinOrganization>supervisor</titleWithinOrganization>
+            <titleWithinOrganization>Saleman</titleWithinOrganization>
             <email>dan@lan.com</email>
             <telephoneNumber>613-777-4444</telephoneNumber>
             <faxNumber>613-777-4445</faxNumber>
@@ -84,7 +93,7 @@
     <ingredients>
         <ingredient>
             <lkpIngredientValidationId>520068</lkpIngredientValidationId>
-            <ingredientName>water</ingredientName>
+            <ingredientName>Water</ingredientName>
             <lowerlimit>30</lowerlimit>
             <upperlimit>100</upperlimit>
             <mayContain>1</mayContain>

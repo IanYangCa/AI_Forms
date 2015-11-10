@@ -19,26 +19,41 @@
 <tr>
 	<td>type</td>
 	<td>id=product_industryProductIdentifier</td>
-	<td>reference</td>
+	<td>Reference ABC</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=product_productBrandName</td>
-	<td>brand name</td>
+	<td>Olay</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=otherProduct_name_0</td>
-	<td>other name</td>
+	<td>Olay #2</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=product.productDescription</td>
-	<td>description</td>
+	<td>A popular cosmetic brand used by many women.</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=otherProduct_addAnotherName</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_1</td>
+	<td>Olay #3</td>
 </tr>
 <tr>
 	<td>click</td>
 	<td>id=product_area_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_2</td>
 	<td></td>
 </tr>
 <tr>
@@ -48,33 +63,53 @@
 </tr>
 <tr>
 	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_3</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_12</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
 	<td>id=product_prdctFunction_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_6</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_26</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_24</td>
 	<td></td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
-	<td>business name</td>
+	<td>Olay Company</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_address</td>
-	<td>address1</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=submitter_organizationName</td>
-	<td>business name1</td>
+	<td>1 Main St.</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_city</td>
-	<td>ottawa</td>
+	<td>Ottawa</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_postalCode</td>
-	<td>k13 2m3</td>
+	<td>K2M 2M3</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -89,7 +124,7 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_website</td>
-	<td>website 1</td>
+	<td>website1.com</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -99,7 +134,7 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_titleWithinOrganization</td>
-	<td>supervisor</td>
+	<td>Supervisor</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -122,6 +157,11 @@
 	<td></td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Distributor</td>
+</tr>
+<tr>
 	<td>click</td>
 	<td>id=contact_addContact</td>
 	<td></td>
@@ -129,27 +169,27 @@
 <tr>
 	<td>select</td>
 	<td>id=contact_lkpContactContextId_1</td>
-	<td>label=Importer</td>
+	<td>label=Retailer</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=contact_organizationName_1</td>
-	<td>business</td>
+	<td>Bayshore</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=contact_address_1</td>
-	<td>address1</td>
+	<td>100 Richmond Rd.</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=contact_city_1</td>
-	<td>ottawa</td>
+	<td>Boston</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=contact_postalCode_1</td>
-	<td>k3m 2m6</td>
+	<td>K3M 2M6</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -164,7 +204,7 @@
 <tr>
 	<td>type</td>
 	<td>id=contact_website_1</td>
-	<td>webstie1</td>
+	<td>website2.com</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -174,7 +214,7 @@
 <tr>
 	<td>type</td>
 	<td>id=contact_titleWithinOrganization_1</td>
-	<td>supervisor</td>
+	<td>Saleman</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -194,7 +234,7 @@
 <tr>
 	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
-	<td>water</td>
+	<td>Water</td>
 </tr>
 <tr>
 	<td>select</td>
