@@ -9,7 +9,11 @@
 <title>Cosmetic or Consumer Product Incident Report - Form for Industry</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Information and forms from Health Canada for reporting health and safety 
+          incidents related to consumer products; includes links for reporting on other products 
+          (drug products, adverse reactions to drug products, food, labelling and packaging, 
+          medical devices (such as pacemakers, hip implants, test kits for diagnosis), natural 
+          health products, pesticides, unfair trade">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -140,7 +144,7 @@
         <h2>Report - Section 1</h2>
         <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
         <div class="row">
-               <div class="col-md-6 pull-left">
+             <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
                          <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
@@ -153,26 +157,32 @@
                          <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
                                    placeholder="ex.2014-000001" maxlength="11"/>
                     </div>
+              </div>
+              <div class="col-md-6 pull-right">     
                     <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Internal Number</span></label>
                          <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" 
                                    placeholder="Internal Number" maxlength="11"/>
-                    </div>
-                    <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Product Type</span></label>
-                         <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
+                    </div>                    
+              </div>
+        </div>
+        <div class="row">
+             <div class="col-md-6 pull-left">
+               		<div class="form-group"><label for="report_lkpGovernanceId"><span class="field-name">Product Type</span></label>
+                         <select class="form-control" id="report_lkpGovernanceId" name="report_lkpGovernanceId" ng-model="report.lkpGovernanceId">
                                 <option value="">Select Product Type</option>
                                 <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>
-                </div>
-            	<div class="col-md-6 pull-right">
-                    <fieldset class="checkboxFieldset">
-                        <legend><span class="field-name">Purpose of Report</span></legend>
-                        <div ng-repeat ="reportPurpose in reportPurposes" >
-                            <input type="checkbox" name="report_purpose_{{$index}}" id="report_purpose_{{$index}}" ng-model="reportPurpose.isSelected"/>
-                            <label for="report_purpose_{{$index}}" format-txt-to-html-report-purpose class="alignCheckboxLabel"></label>
-                        </div>
-            	   </fieldset>
-                </div>
+             </div>
+             <div class="col-md-6 pull-right">
+                  <div class="form-group"><label for="report_reportPurposes_lkpPurposeId" class="required"><span class="field-name">Purpose of Report</span> <strong class="required">(required)</strong></label>
+                         <select class="form-control" id="report_reportPurposes_lkpPurposeId" name="report_reportPurposes_lkpPurposeId" 
+                                    ng-model="report.reportPurposes.lkpPurposeId" required>
+                                <option value="">Select Purpose of Report</option>
+                                <option ng-repeat="obj in lstReportPurposes" value="{{obj.id}}">{{obj.name}}</option>
+                          </select>
+                  </div>                    
+              </div>
         </div>
         <br>
         <p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
@@ -300,8 +310,8 @@
         </div>
 
         <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
-        <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
-            basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). </span> <strong class="required">(required)</strong></label>
+        <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information.
+            </span> <strong class="required"> (required)</strong></label>
                    <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" required>
                                 <option value="">Select Yes or No</option>
                                 <option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>
@@ -319,12 +329,11 @@
                 <p><small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr> manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
                 information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
                 prosecution.</small></p>
-                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this report is collected under the authority of the
-                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to consumer product safety, including monitoring product safety trends.
+                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this submission is collected under the authority of the
+                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.
                 Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives
                 you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
-                Reporting System" (HC PPU 088).</small></p>
-                <p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>        
+                Reporting System" (HC PPU 088).</small></p>                        
          </div>
     </div>
 
@@ -868,9 +877,7 @@
     <div id="admin">
             <h2>Administrative Information - Section 9</h2>
 
-            <p>Health Canada invites you to <a id="subscribe_link" href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" title="Subscribe to our consumer product safety newsletter. (external link)">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p>
-
-                    <div class="form-group">
+                   <div class="form-group">
                          <label for="admin_lkpHowAwareIncdtId"><span class="field-name">How were you made aware of the incident</span></label>
                           <select class="form-control" id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId" ng-model="admin.lkpHowAwareIncdtId">
                                   <option value="">Select How were you made aware</option>
@@ -884,23 +891,14 @@
                                        <option value="">Select Submit Option</option>
                                        <option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>                        
-                    </div>
-                    <div  ng-show="admin.submitOption==1">
-                            <p> Mail/courier the CD/DVD to:<br><br>
-                                Incident Report - Consumer Product Safety Directorate<br>
-                                Health Canada<br>
-                                269 Laurier Avenue West<br>
-                                Ottawa, ON, Canada, K1A 0K9<br>
-                                Address Locator: 4909A<br>
-                            </p>
-                    </div>
+                    </div>                    
                     <div  ng-show="admin.submitOption==2">
                             <p> Mail/courier the printed report to:
                                 Incident Report - Consumer Product Safety Directorate<br>
                                 Health Canada<br>
                                 269 Laurier Avenue West<br>
                                 Ottawa, ON, Canada, K1A 0K9<br>
-                                Address Locator: 4909A<br>
+                                Address Locator: 4907E<br>
                             <p>
                     </div>
                     <div  ng-show="admin.submitOption==0">
@@ -961,17 +959,17 @@
     <br><br><br>
 
     <div class="panel panel-primary">
-        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
         <div class="panel-body">
             <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
                 <div id="saveData">
                     <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                 </div>
             </div>
             <br><br><br>
             <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <p>To load previously saved form data into the current form please select the file using the Browse button, and then click on the Import Form Data button. Note this will overwrite the data on the current form.</p>
                 <div id="loadData">
                     <input type="file" id="loadfile"/><br>
                     <button ng-click="importFormData()" class="btn btn-primary" type="button">

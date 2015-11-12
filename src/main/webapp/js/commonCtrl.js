@@ -437,13 +437,11 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Wisconsin", "name": "Wisconsin"},
        {"id": "Wyoming", "name": "Wyoming"}
        ], 
-	 	lstSubmitOptions : [
-	    {"id": "1", "name": "Burn to CD/DVD and submit by post."},                
+	 	lstSubmitOptions : [	                   
 	    {"id": "2", "name": "Print and submit by post."},   
 	    {"id": "0", "name": "Submit online."}
 	   ], 
-	   lstSubmitOptionsF : [
-	   {"id": "1", "name": "Gravez-le sur un CD/DVD et envoyez-le par courrier."},                
+	   lstSubmitOptionsF : [	                 
 	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
 	   {"id": "0", "name": "Soumettez-le en ligne."}
 	   ], 
