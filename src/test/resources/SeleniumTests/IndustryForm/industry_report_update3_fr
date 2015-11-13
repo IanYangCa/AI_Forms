@@ -13,13 +13,18 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</td>
+</tr>
+<tr>
+	<td>select</td>
 	<td>report_lkpReportTypeId</td>
 	<td>label=Mise à jour</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpProductTypeId</td>
-	<td>label=Sucette</td>
+	<td>id=report_lkpGovernanceId</td>
+	<td>label=Sucettes</td>
 </tr>
 <tr>
 	<td>select</td>

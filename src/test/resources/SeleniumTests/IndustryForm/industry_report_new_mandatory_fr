@@ -13,6 +13,11 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</td>
+</tr>
+<tr>
+	<td>select</td>
 	<td>id=submitter_lkpContactContextId</td>
 	<td>label=Importateur</td>
 </tr>
