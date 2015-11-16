@@ -8,10 +8,9 @@
         <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
             <lkpPurposeId>545624</lkpPurposeId>
-            <lkpPurposeId>545627</lkpPurposeId>
         </reportPurposes>
         <submitterFileNumber>123456</submitterFileNumber>
-        <lkpProductTypeId>52183</lkpProductTypeId>
+        <lkpGovernanceId>50518</lkpGovernanceId>
     </report>
     <submission>
         <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
@@ -94,7 +93,7 @@
         <faxNumber>140-598-7880</faxNumber>
     </productLabel>
     <whereGotPrdct>
-        <lkpContactContextId>52430</lkpContactContextId>
+        <lkpContactContextId>51747</lkpContactContextId>
         <organizationName>B Company</organizationName>
         <address>300 5th Ave.</address>
         <city>Beijing</city>

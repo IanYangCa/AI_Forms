@@ -7,11 +7,10 @@
     <report>
         <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
-            <lkpPurposeId>545624</lkpPurposeId>
-            <lkpPurposeId>545627</lkpPurposeId>
+            <lkpPurposeId>545623</lkpPurposeId>
         </reportPurposes>
         <submitterFileNumber>fre11111111</submitterFileNumber>
-        <lkpProductTypeId>52200</lkpProductTypeId>
+        <lkpGovernanceId>50536</lkpGovernanceId>
     </report>
     <submission>
         <lkpCaseSubtypeId>51622</lkpCaseSubtypeId>
@@ -94,7 +93,7 @@
         <faxNumber>140-598-7880</faxNumber>
     </productLabel>
     <whereGotPrdct>
-        <lkpContactContextId>52431</lkpContactContextId>
+        <lkpContactContextId>51748</lkpContactContextId>
         <organizationName>Obtenu le produit distributeur ddddddddddddddddddddddddddddd</organizationName>
         <address>300 5th Ave.</address>
         <city>Beijing</city>
