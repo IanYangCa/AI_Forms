@@ -565,7 +565,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
+    
+    $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");   	 	
