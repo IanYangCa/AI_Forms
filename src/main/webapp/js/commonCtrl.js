@@ -815,7 +815,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
-	
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") { 
+		     		alertMsg1 = "Form submission was successful, this has been assigned a case number of: ";
+		     		alertMsg2 = " and a submission number of: ";
+		     		alertMsg3 = "Form submission failed! ";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Form submission was successful, this has been assigned a case number of: -FR";
+		  	 		alertMsg2 = " and a submission number of: -FR";
+		     		alertMsg3 = "Form submission failed! -FR";
+		  	 	}
+		     	
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -897,12 +908,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					var submissionNo = data.submissionNumber;
 					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
-					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 				}).error(function (data, status, headers, config, scope) {
-					alert("Form submission failed! " + status);
+					alert(alertMsg3 + status + ".");
 				});
-			},
-			
+			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var arrayLength;
@@ -1064,7 +1074,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},
 			
 			formDataImport: function(scope, checkBoxArrays) {
-				
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") { 
+		     		alertMsg1 = "Form data loaded from file.";
+		     		alertMsg2 = "Unable to read data file.";
+		     		alertMsg3 = "No data file selected!";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Form data loaded from file.-FR";
+		  	 		alertMsg2 = "Unable to read data file.-FR";
+		     		alertMsg3 = "No data file selected!-FR";
+		  	 	}
+		     	
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
 				var thisTemp = this;			
@@ -1079,9 +1100,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                                 }
                                 return value;
                             });
-
+                            
                         scope.$apply(function () {
-
+                        	
                             //Set repeat blocks
                             for (var name in scope.repeatSections) {
                                 var sectionNames = scope.repeatSections[name];
@@ -1105,14 +1126,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                             }
 						})
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-						alert("Form data loaded from file");
+						alert(alertMsg1);
 					}
 					reader.onerror = function() {
-						alert("Unable to read data file");
+						alert(alertMsg2);
 					}
 					reader.readAsText(file);
 				} else {
-					alert("No data file selected!");
+					alert(alertMsg3);
 				}
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
