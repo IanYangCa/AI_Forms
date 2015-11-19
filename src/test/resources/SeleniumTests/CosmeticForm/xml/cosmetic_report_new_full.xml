@@ -95,13 +95,13 @@
             <ingredientName>Water</ingredientName>
             <lowerlimit>30</lowerlimit>
             <upperlimit>100</upperlimit>
-            <mayContain>1</mayContain>
         </ingredient>
         <ingredient>
             <lkpIngredientValidationId>520068</lkpIngredientValidationId>
             <ingredientName>Chlorine</ingredientName>
             <lowerlimit>1</lowerlimit>
             <upperlimit>3</upperlimit>
+            <mayContain>1</mayContain>
         </ingredient>
     </ingredients>
 </package>
