@@ -97,5 +97,11 @@
             <upperlimit>100</upperlimit>
             <mayContain>1</mayContain>
         </ingredient>
+        <ingredient>
+            <lkpIngredientValidationId>520068</lkpIngredientValidationId>
+            <ingredientName>Chlorine</ingredientName>
+            <lowerlimit>1</lowerlimit>
+            <upperlimit>3</upperlimit>
+        </ingredient>
     </ingredients>
 </package>
