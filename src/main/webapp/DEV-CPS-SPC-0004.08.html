@@ -344,7 +344,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render-affected-persons>
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
                 <div class="panel-body">
                         <div class="row">
@@ -357,7 +357,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpGenderId_{{$index}}"><span class="field-name">Genre</span></label>
-                                     <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}" ng-model="affectedPerson.lkpGenderId">
+                                     <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}"
+                                             ng-model="affectedPerson.lkpGenderId"
+                                             ng-options="obj.id as obj.name for obj in lstSexF">
                                                 <option value="">Sélectionnez le genre</option>
                                                 <option ng-repeat="obj in lstSexF" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
@@ -368,9 +370,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                              <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Barème d'âge</span></label>
                                      <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
-                                                ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
+                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)"
+                                             ng-options="obj.id as obj.name for obj in lstAgeRangeF">
                                                 <option value="">Sélectionnez un barème d'âge</option>
-                                                <option ng-repeat="obj in lstAgeRangeF" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                  </div>
                              </div>
@@ -391,19 +393,21 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Type d'incident</span> <strong class="required">(obligatoire)</strong></label>
-                                    <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
-                                                 ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
+                                    <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                                            ng-model="affectedPerson.lkpIncidentTypeId"
+                                            ng-options="obj.id as obj.name for obj in lstIncidentTypeF"
+                                            ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Sélectionnez un type d'incident</option>
-                                                <option ng-repeat="obj in lstIncidentTypeF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                                     <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value=""/>
                                  </div>
                              </div>
                              <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Type de blessure</span> <strong class="required">(obligatoire)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
+                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpInjuryTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstInjuryF" required>
                                                 <option value="">Sélectionnez le type de blessure</option>
-                                                <option ng-repeat="obj in lstInjuryF" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                  </div>
                               </div>
@@ -411,23 +415,26 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Traitement</span> <strong class="required">(obligatoire)</strong></label>
-                                    <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
+                                    <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}"
+                                            ng-model="affectedPerson.lkpTreatmentTypeId"
+                                            ng-options="obj.id as obj.name for obj in lstTreatmentF" required>
                                                 <option value="">Sélectionnez un traitement</option>
-                                                <option ng-repeat="obj in lstTreatmentF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpBodyPartId_{{$index}}"><span class="field-name">Partie du corps</span></label>
-                                      <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}" ng-model="affectedPerson.lkpBodyPartId">
+                                      <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}"
+                                              ng-model="affectedPerson.lkpBodyPartId"
+                                              ng-options="obj.id as obj.name for obj in lstBodyPartF">
                                                 <option value="">Sélectionnez une partie du corps</option>
-                                                <option ng-repeat="obj in lstBodyPartF" value="{{obj.id}}">{{obj.name}}</option>
                                       </select>
                                 </div>
                              </div>
                     </div>
-                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}
-                    </button></div>
+                    <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
+                        <button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}</button>
+                    </div>
               </div>
             </div>
             <div class="row">
