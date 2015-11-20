@@ -291,12 +291,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
             				 'submitter',
             				 'contacts',           
             				 'product',
-            				 'documents'];
+            				 'documents',
+            				 'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
 
@@ -311,8 +313,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
     $scope.saveHiddenFieldValues = function()
     {
-    var formIdentifier="";	   	
-   	var language = $("html").attr("lang");
+    	var formIdentifier="";	   	
+    	var language = $("html").attr("lang");
      	var languageId;     	 	
      	if (language == "en")
      	{ 
@@ -324,10 +326,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		languageId = 512052;
      		formIdentifier="FD-DA-0002.08";
   	 	} 
-     $scope.form.formIdentifier=formIdentifier;
-   	 $scope.form.formLang=languageId;
-   	 $scope.submission.prgrmId=2;
-   	 $scope.submission.lkpSubmissionTypeId=1535;
+     	$scope.form.formIdentifier=formIdentifier;
+     	$scope.form.formLang=languageId;
+     	$scope.submission.prgrmId=2;
+     	$scope.submission.lkpSubmissionTypeId=1535;
     }
     
     $scope.importFormData = function() {

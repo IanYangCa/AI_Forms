@@ -306,15 +306,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton Ajouter un contact pour ajouter un contact additionnel. Cliquez sur le
                     bouton Enlever pour ôter un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
-            <div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index"" on-finish-render-contacts>
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
                             <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Qui êtes-vous</span><br><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
-                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+                                                 ng-model="contact.lkpContactContextId"
+                                                 ng-options="obj.id as obj.name for obj in lstWhoAreYouFdF">
                                                 <option value="">Sélectionnez qui vous êtes</option>
-                                                <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                             </div>
                         </div>
@@ -346,11 +347,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div class="row">
                         <div class="col-md-6 pull-left">
                             <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Pays</span></label> 
-                                         <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
+                                         <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+                                                 ng-model="contact.lstCountry" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
-                                                            resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
+                                                            resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                 ng-options="obj.id as obj.name for obj in lstCountriesF">
                                             <option value="">Sélectionnez un pays</option>
-                                            <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                             </div>
                         </div>
@@ -370,15 +372,18 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div class="col-md-6 pull-left">
                              <div class="form-group">
                                 <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
-                                          <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}" ng-model="contact.lstProvince" 
-                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)">
+                                          <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}"
+                                                  ng-model="contact.lstProvince" 
+                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
+                                                  ng-options="obj.id as obj.name for obj in lstProvincesF">
                                             <option value="">Sélectionnez une province</option>
-                                            <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                                 </div>
                                 <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
-                                         <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
-                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)">
+                                         <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+                                                 ng-model="contact.lstState" 
+                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)"
+                                                 ng-options="obj.id as obj.name for obj in lstStatesF">
                                             <option value="">Sélectionnez un état</option>
                                             <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
