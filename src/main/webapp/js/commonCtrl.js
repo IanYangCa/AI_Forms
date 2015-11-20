@@ -1035,48 +1035,53 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},
 			updateCheckBoxValue: function(scope, checkBoxArrays)
 			{				
-					if (!!checkBoxArrays) 
-					{			
-						var arrayLength = checkBoxArrays.length;
-						for (var i = 0; i < arrayLength; i++) {
-							var fields = checkBoxArrays[i].fields;
-							var sectionLst = checkBoxArrays[i].section;
-							var scopeArrayE = checkBoxArrays[i].scopeArrayE;
-							var scopeArrayF = checkBoxArrays[i].scopeArrayF;
-							
-						 	var sectionsArr = sectionLst.split('.');
-						 	var section= scope[sectionsArr[0]];
-						 	var subSection;
-						 	sectionsArr[0]="";
-							//Retrieve scope section based on section string e.g (report.reportPurpose)
-						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
-							//Retrieve list of fields to updated (set is isSelected to true)				
-							//Retrieve reference to checkbox and set isSelected to true
-								var scopeArray = scope[scopeArrayE];
-								$(fields).each(function()
-								{
-									var idList = section[this.name];	
-										$(scopeArray).each(function()
-										{	 
-											var outerThis = this;	
-											//Loop through array of retreived list of selected ids
-											$(idList).each(function()
-											{
-												if(outerThis.id==this)
-												{
-													outerThis.isSelected=true;
-												}
-											});
-										});
-								});
+				if (!!checkBoxArrays) {
+					var language = $("html").attr("lang");
+					
+					for (var i = 0; i < checkBoxArrays.length; i++) {
+						var fields = checkBoxArrays[i].fields;
+						var sectionLst = checkBoxArrays[i].section;
+						
+						var scopeArrayName;
+						if (language == "en") {
+							scopeArrayName = checkBoxArrays[i].scopeArrayE;
+						} else {
+							scopeArrayName = checkBoxArrays[i].scopeArrayF;
 						}
-					}				
+						
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section = scope[sectionsArr[0]];
+					 	var subSection;
+					 	sectionsArr[0] = "";
+					 	
+						// Retrieve scope section based on section string e.g (report.reportPurpose)
+					 	section = this.retrieveLastSectionInSectionList(sectionsArr, section, null, null);
+					 	
+						// Retrieve list of fields to updated (set is isSelected to true)				
+						// Retrieve reference to checkbox and set isSelected to true
+						var scopeArray = scope[scopeArrayName];
+						$(fields).each(function() {
+							var idList = section[this.name];
+							
+							$(scopeArray).each(function() {
+								var outerThis = this;
+								
+								// Loop through array of retreived list of selected ids
+								$(idList).each(function() {
+									if (outerThis.id == this) {
+										outerThis.isSelected = true;
+									}
+								});
+							});
+						});
+					}
+				}
+				scope.$apply();
 			},
-			
 			formDataImport: function(scope, checkBoxArrays) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
-		     	if (language == "en") { 
+		     	if (language == "en") {
 		     		alertMsg1 = "Form data loaded from file.";
 		     		alertMsg2 = "Unable to read data file.";
 		     		alertMsg3 = "No data file selected!";
