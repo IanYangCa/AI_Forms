@@ -6,7 +6,7 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedContacts');
+    				scope.$emit('ngRepeatFinishedContacts', [scope.$index]);
     			});
     		}
     	}
@@ -223,17 +223,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         }
     };
     
-    $scope.$on('ngRepeatFinishedContacts', function() {
+    $scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// No need to apply "wb-init.wb-date" because there are no date types.
     	//$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+		}
+    	
     	// Set focus on the first element of the newly contact block.
-    	var indexOfLastElement = $scope.contacts.contact.length - 1;
+    	//var indexOfLastElement = $scope.contacts.contact.length - 1;
     	
     	// Note if there is only one contact block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
-    	if (indexOfLastElement != 0) {
-    		angular.element("#contact_lkpContactContextId_" + indexOfLastElement).focus();
+    	if (args[0] != 0) {
+    		angular.element("#contact_lkpContactContextId_" + + args[0]).focus();
+    		validateContactContext(args[0], errorMessage);
     	}
     });
     //----------------------------END OF ADDING/REMOVING CONTACTS---------------------------------------------------------------------------  
