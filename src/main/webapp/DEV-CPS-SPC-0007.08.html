@@ -180,7 +180,7 @@
 					already provided. Other product names are shade/colour variations, alternate language translations or multiple brandings.</small></p>
 			</div>
 			<div id="otherProductName">
-	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct" on-finish-render-other-product-names>	
+	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>	
 		   			<div class="panel-heading"><h4 class="panel-title">Other Name {{$index + 1}} </h4></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Other Name</span></label>					
@@ -394,7 +394,7 @@
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
     		</div>
     		
-    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
+    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 		    		<div class="row">
@@ -403,9 +403,10 @@
 						</div>
 						<div class="col-md-6 pull-right"> 
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
-				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId" required/>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+				    						        ng-model="contact.lkpContactContextId"
+				    						        ng-options="obj.id as obj.name for obj in lstContactTypes" required/>
 				  									<option value="">Select Contact Type</option>
-				  									<option ng-repeat="obj in lstContactTypes" value="{{obj.id}}">{{obj.name}}</option>
 											</select>
 							</div>
 					    </div>
@@ -437,11 +438,12 @@
         			<div class="row">
 			            <div class="col-md-6 pull-left">
 			                <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Country</span></label>
-			                                    <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
-			                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-			                                                   resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+			                                    <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+			                                            ng-model="contact.lstCountry"
+			                                            ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
+			                                                       resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+			                                            ng-options="obj.id as obj.name for obj in lstCountries">
 			                                    <option value="">Select Country</option>
-			                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 			                                </select>
 			                </div>
 			            </div>
@@ -460,17 +462,19 @@
 			            <div class="col-md-6 pull-left">
 			                 <div class="form-group">
 			                    <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince"><span class="field-name">Province</span></label>
-			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}" ng-model="contact.lstProvince" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)">
+			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
+			                                    ng-model="contact.lstProvince"
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
+			                                    ng-options="obj.id as obj.name for obj in lstProvinces">
 			                                <option value="">Select Province</option>
-			                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState"><span class="field-name">State</span></label>
-			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)">
+			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+			                                    ng-model="contact.lstState" 
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)"
+			                                    ng-options="obj.id as obj.name for obj in lstStates">
 			                                <option value="">Select State</option>
-			                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='Other'"><label for="contact_region"><span class="field-name">Region</span></label>
@@ -555,9 +559,12 @@
             	 	<div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
-    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
-    							  	<option value="">Select Range Code</option> 
-    							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
+    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
+    							          ng-model="ingredient.range"
+    							          ng-change="rangeChange(ingredient,ingredient.range)"
+    							          ng-options="obj.id as obj.name for obj in lstRange"
+    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
+    							  	<option value="">Select Range Code</option>
 								  </select>
 							</div>
 					 	</div>
