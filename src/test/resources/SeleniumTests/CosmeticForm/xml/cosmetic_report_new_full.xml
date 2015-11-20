@@ -88,6 +88,21 @@
             <telephoneNumber>613-777-4444</telephoneNumber>
             <faxNumber>613-777-4445</faxNumber>
         </contact>
+        <contact>
+            <lkpContactContextId>51751</lkpContactContextId>
+            <organizationName>Manufacturer 007</organizationName>
+            <address>007 Carling Ave.</address>
+            <city>Beijing</city>
+            <postalCode>300100</postalCode>
+            <country>China</country>
+            <provinceRegion>Huabei District</provinceRegion>
+            <website>www.m007.cn</website>
+            <personName>Jack Li</personName>
+            <titleWithinOrganization>Manager</titleWithinOrganization>
+            <email>jack.li@m007.cn</email>
+            <telephoneNumber>86-10-1234567</telephoneNumber>
+            <faxNumber>86-10-9654321</faxNumber>
+        </contact>
     </contacts>
     <ingredients>
         <ingredient>

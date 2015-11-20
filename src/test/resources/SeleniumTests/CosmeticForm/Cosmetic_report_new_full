@@ -232,6 +232,81 @@
 	<td>613-777-4445</td>
 </tr>
 <tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_2</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_2</td>
+	<td>Manufacturer 007</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_2</td>
+	<td>007 Carling Ave.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_2</td>
+	<td>Beijing</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_2</td>
+	<td>300100</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_2</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_otherCountry_2</td>
+	<td>China</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_region_2</td>
+	<td>Huabei District</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_2</td>
+	<td>www.m007.cn</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_2</td>
+	<td>Jack Li</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_2</td>
+	<td>Manager</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_2</td>
+	<td>jack.li@m007.cn</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_2</td>
+	<td>86-10-1234567</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_2</td>
+	<td>86-10-9654321</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=ingredient_ingredientName_0</td>
 	<td>Water</td>
