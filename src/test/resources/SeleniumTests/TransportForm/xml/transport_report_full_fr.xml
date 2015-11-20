@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08">
+    <form>
+        <formIdentifier>HCT-TSC-0002.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52387</lkpReportTypeId>
+        <caseNo>2015-000082</caseNo>
+    </report>
+    <submission>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>535062</lkpCaseTypeId>
+        <lkpCaseSubtypeId>535063</lkpCaseSubtypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1534</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51752</lkpContactContextId>
+        <organizationName>Marie-Christine Lapointe</organizationName>
+        <personName>Marie-Christine Lapointe</personName>
+        <telephoneNumber>222-222-5555</telephoneNumber>
+        <email>mchristine.lapointe@hotmail.com</email>
+        <faxNumber>222-222-6666</faxNumber>
+        <address>100 Bouillonnette</address>
+        <city>Embrun</city>
+        <postalCode>J7T5k9</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+</package>
