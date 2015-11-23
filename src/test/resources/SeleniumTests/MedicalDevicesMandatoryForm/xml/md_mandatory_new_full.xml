@@ -8,6 +8,7 @@
         <lkpReportTypeId>545600</lkpReportTypeId>
         <reportPurposes>
             <lkpPurposeId>545634</lkpPurposeId>
+            <lkpPurposeId>545637</lkpPurposeId>
         </reportPurposes>
         <submitterFileNumber>001</submitterFileNumber>
     </report>
