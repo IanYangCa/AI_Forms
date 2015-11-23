@@ -1184,14 +1184,14 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
 		duplicationMsg_en : '******Duplicate file found.  File(s) have not been uploaded*****',
 		mimeTypeNotAcceptMsg_en : '******Mimetype is not accepted.  *****',
-		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****',
+		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 70MB****',
 		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
 		fileNameLengthExceedMsg_en : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters ****',
 		fileUploadSuccessMsg_en:'************File upload successful***********',		
 		
 		duplicationMsg_fr : '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)',
 		mimeTypeNotAcceptMsg_fr : '******Type de fichier non accepté.  *****(fr)',
-		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s).  Taille maximale permise ne peut excéder 100Mo****(fr)',
+		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s).  Taille maximale permise ne peut excéder 70Mo****(fr)',
 		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
 		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** (fr)',
 		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
@@ -1216,7 +1216,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		fileNameMsg_fr:'Nom de fichier',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
-		docTypeReminderMsg_fr:'Reminder'
+		docTypeReminderMsg_fr:'Rappel'
 	};
 });
 
