@@ -679,9 +679,10 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Canadian Device Risk Classification</span></label>
-							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId_{{$index}}" ng-model="device.lkpProductRegulatoryId">
+							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId_{{$index}}"
+							    	         ng-model="device.lkpProductRegulatoryId"
+							    	         ng-options="obj.id as obj.name for obj in lstDeviceClassifications">
 							  				<option value="">Select Device Risk Classification</option>
-							  				<option ng-repeat="obj in lstDeviceClassifications" value="{{obj.id}}">{{obj.name}}</option>   						 			
 									 </select>
 						   </div>	
 	                  </div>
@@ -718,9 +719,10 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
 		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either</span> <strong class="required">(required)</strong></label>
-							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}" ng-model="device.lkpProductStatusId" required>
+							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}"
+							                 ng-model="device.lkpProductStatusId"
+							                 ng-options="obj.id as obj.name for obj in lstDeviceStatus" required>
 							  			   <option value="">Select Identify the involved Device</option>
-							  			   <option ng-repeat="obj in lstDeviceStatus" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
 		                   </div>
 	                  </div>
@@ -733,18 +735,20 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                  	   <div class="form-group"><label for="device_emittingRadiation_{{$index}}"><span class="field-name">Is the device a radiation emitting device</span></label>
-							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation_{{$index}}" ng-model="device.emittingRadiation">
+							         <select class="form-control" id="device_emittingRadiation_{{$index}}" name="device_emittingRadiation_{{$index}}"
+							                 ng-model="device.emittingRadiation"
+							                 ng-options="obj.id as obj.name for obj in lstEmittingRadiation">
 							  			  <option value="">Select Is Device Emitting Radiation</option>
-							  			  <option ng-repeat="obj in lstEmittingRadiation" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								     </select>
 		                   </div>		                   
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device</span></label>
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse_{{$index}}" 
-							                 ng-model="device.singleUse" ng-change="resetDeviceReprocessedFlg($index)">
+							                 ng-model="device.singleUse"
+							                 ng-change="resetDeviceReprocessedFlg($index)"
+							                 ng-options="obj.id as obj.name for obj in lstSingleUse">
 							  			  <option value="">Select Is a single-use Device</option>
-							  			  <option ng-repeat="obj in lstSingleUse" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
 	                       </div>    
 	                  </div>
@@ -753,35 +757,40 @@
 	            	  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed</span></label>
 							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">							     
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+                            			        ng-model="device.reprocessedFlg">
                                 			<option value="">Select Was the device reprocessed</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==1501">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+                            			        ng-model="device.reprocessedFlg"
+                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseYes">
                                 			<option value="">Select Was the device reprocessed</option>
-                                			<option ng-repeat="obj in lstReprocessedSingleUseYes" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==1502">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+                            			        ng-model="device.reprocessedFlg"
+                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseNo">
                                 			<option value="">Select Was the device reprocessed</option>
-                                			<option ng-repeat="obj in lstReprocessedSingleUseNo" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>
                           			<div ng-show="device.singleUse==1503">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}" ng-model="device.reprocessedFlg">
+                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+                            			        ng-model="device.reprocessedFlg"
+                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseUnknown">
                                 			<option value="">Select Was the device reprocessed</option>
-                                			<option ng-repeat="obj in lstReprocessedSingleUseUnknown" value="{{obj.id}}">{{obj.name}}</option>
                             			</select>
                           			</div>                          			
 		                   </div>                      
 	                  </div>
 	                  <div class="col-md-6 pull-right">                    
 		                   <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the device available for evaluation</span></label>
-							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}" ng-model="device.availableForEvaluationFlg">
+							        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
+							                ng-model="device.availableForEvaluationFlg"
+							                ng-options="obj.id as obj.name for obj in lstAvailableEvaluation">
 							  			  <option value="">Select Available for evaluation</option>
-							  			  <option ng-repeat="obj in lstAvailableEvaluation" value="{{obj.id}}">{{obj.name}}</option>   						 			
 								    </select>
 		                   </div>
 	                  </div>                
@@ -824,11 +833,12 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
-					                          <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}" ng-model="device.manufacturer.lstCountry" 
-                                    				 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
-                                                   resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+					                          <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}"
+					                                  ng-model="device.manufacturer.lstCountry" 
+                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
+                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                      ng-options="obj.id as obj.name for obj in lstCountries">
 	                                    			  <option value="">Select Country</option>
-	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
 					                </div>
 					            </div>
@@ -843,17 +853,19 @@
                                           			</textarea>
 					                       	</div>
 					                       	<div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
-					                                 <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}" ng-model="device.manufacturer.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)">
+					                                 <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
+					                                         ng-model="device.manufacturer.lstProvince" 
+	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
+	                                    					 ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                						<option value="">Select Province</option>
-	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					</select>
 					                    	</div>
 					                    	<div ng-show="device.manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">State</span></label>
-					                              <select class="form-control" id="manufacturer_lstState_{{$index}}" name="manufacturer_lstState_{{$index}}" ng-model="device.manufacturer.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)">
+					                              <select class="form-control" id="manufacturer_lstState_{{$index}}" name="manufacturer_lstState_{{$index}}"
+					                                      ng-model="device.manufacturer.lstState" 
+	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
+	                                    				  ng-options="obj.id as obj.name for obj in lstStates">
 	                                					  <option value="">Select State</option>
-	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				  </select>
 					                    	</div>
 					              	  </div>
@@ -898,9 +910,10 @@
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
 					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the incident reported to this manufacturer</span></label>
-					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}" ng-model="device.manufacturer.lkpCntctCntxtId">
+					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
+					                                    ng-model="device.manufacturer.lkpCntctCntxtId"
+					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
 					                                <option value="">Select Was it reported to this manufacturer</option>
-					                                <option ng-repeat="obj in lstWasReportedTo" value="{{obj.id}}">{{obj.name}}</option>
 					                            </select>
 					                    </div>			            	    		
 						    	</div>
@@ -915,15 +928,16 @@
 			   		  </div>
 			         </div>	
 			     <p><small>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</small></p>
-                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
+                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Select manufacturer or importer</span><br><strong class="required">(required if some fields in this section are filled)</strong></label>
-						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId">
+						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"
+						    				           ng-model="organization.lkpContactContextId"
+						    				           ng-options="obj.id as obj.name for obj in lstOrganizationType">
 						  							<option value="">Select manufacturer or importer</option>
-						  							<option ng-repeat="obj in lstOrganizationType" value="{{obj.id}}">{{obj.name}}</option>   						 			
 											   </select>
 									 </div>	
 								</div>
@@ -960,11 +974,12 @@
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country</span></label>
-					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}" ng-model="organization.lstCountry" 
+					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}"
+					                                  ng-model="organization.lstCountry" 
                                     				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
-                                                   resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
-	                                    				                                    			  <option value="">Select Country</option>
-	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                      ng-options="obj.id as obj.name for obj in lstCountries">
+	                                    			 <option value="">Select Country</option>
 	                            			 </select>
 					                </div>
 					            </div>
@@ -976,17 +991,19 @@
                                           					placeholder="Other Country" rows="1" cols="60" maxlength="50"/></textarea>
 					                        </div>					           
 					                       	<div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
-					                                 <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}" ng-model="organization.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)">
+					                                 <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
+					                                         ng-model="organization.lstProvince" 
+	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
+	                                    					 ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                						<option value="">Select Province</option>
-	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					</select>
 					                    	</div>
 					                    	<div ng-show="organization.lstCountry=='United States'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">State</span></label>
-					                              <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}" ng-model="organization.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)">
+					                              <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}"
+					                                      ng-model="organization.lstState" 
+	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)"
+	                                    				  ng-options="obj.id as obj.name for obj in lstStates">
 	                                					  <option value="">Select State</option>
-	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				  </select>
 					                   	 	</div>
 									</div>
@@ -1033,9 +1050,10 @@
  							<div class="row">						   
 				               	 <div class="col-md-6 pull-left">
 					                    <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
-					                            <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId">
+					                            <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
+					                                    ng-model="organization.lkpCntctCntxtId"
+					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
 					                                <option value="">Select Was it reported to this organization</option>
-					                                <option ng-repeat="obj in lstWasReportedTo" value="{{obj.id}}">{{obj.name}}</option>
 					                            </select>
 					                    </div>						    		    	
 					    		</div>
