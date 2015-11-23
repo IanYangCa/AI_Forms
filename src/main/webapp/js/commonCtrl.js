@@ -822,9 +822,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		     		alertMsg2 = " and a submission number of: ";
 		     		alertMsg3 = "Form submission failed! ";
 		  	 	} else	{  
-		  	 		alertMsg1 = "Form submission was successful, this has been assigned a case number of: -FR";
-		  	 		alertMsg2 = " and a submission number of: -FR";
-		     		alertMsg3 = "Form submission failed! -FR";
+		  	 		alertMsg1 = "Succès de la soumission de ce formulaire, ceci est le Nº de cas assigné: ";
+		  	 		alertMsg2 = " et le Nº de soumission: ";
+		     		alertMsg3 = "Échec de la soumission de ce formulaire! ";
 		  	 	}
 		     	
 				var formData = {};
@@ -1086,9 +1086,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 		     		alertMsg2 = "Unable to read data file.";
 		     		alertMsg3 = "No data file selected!";
 		  	 	} else	{  
-		  	 		alertMsg1 = "Form data loaded from file.-FR";
-		  	 		alertMsg2 = "Unable to read data file.-FR";
-		     		alertMsg3 = "No data file selected!-FR";
+		  	 		alertMsg1 = "Les données ont été importées dans le formulaire.";
+		  	 		alertMsg2 = "Ce fichier ne peut être lu.";
+		     		alertMsg3 = "Aucun fichier n'a été sélectionné!";
 		  	 	}
 		     	
 				var fileControl = document.getElementById("loadfile");
@@ -1191,9 +1191,9 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		
 		duplicationMsg_fr : '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)',
 		mimeTypeNotAcceptMsg_fr : '******Type de fichier non accepté.  *****(fr)',
-		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)',
+		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s).  Taille maximale permise ne peut excéder 100Mo****(fr)',
 		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
-		fileNameLengthExceedMsg_fr : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters **** (fr)',
+		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** (fr)',
 		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
 	};
 });
