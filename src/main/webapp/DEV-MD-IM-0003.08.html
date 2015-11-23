@@ -474,7 +474,7 @@
     <div id="device">
     	<h2>Device</h2>
     	<p><small>Use one sub-form per Device. Click on the Add Device button to add each additional device. Click on the Remove button to remove a device. One sub-form is already provided.</small></p>
-    	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
+    	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
@@ -572,7 +572,7 @@
 	                 </div>	            
 				 </fieldset>
 			     <p><small>Use one sub-form per Importer. Click on the Add Importer button to add each additional importer. Click on the Remove button to remove an importer. One sub-form is already provided.</small></p>
-			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
+			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -608,11 +608,12 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country</span></label>
-					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}" ng-model="organization.lstCountry" 
+					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}"
+					                                  ng-model="organization.lstCountry" 
                                     				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
-                                                      resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                      ng-options="obj.id as obj.name for obj in lstCountries">
 	                                    			  <option value="">Select Country</option>
-	                                    			  <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
 					                </div>
 					            </div>
@@ -637,17 +638,19 @@
                                           					placeholder="Other Country" rows="1" cols="60" maxlength="50"/></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
-					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}" ng-model="organization.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)">
+					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
+					                                          ng-model="organization.lstProvince" 
+	                                    					  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
+	                                    					  ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                						<option value="">Select Province</option>
-	                               	 						<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                       </div>
 					                       <div ng-show="organization.lstCountry=='United States'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">State</span></label>
-					                                 <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}" ng-model="organization.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)">
+					                                 <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}"
+					                                         ng-model="organization.lstState" 
+	                                    				     ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)"
+	                                    				     ng-options="obj.id as obj.name for obj in lstStates">
 	                                					  <option value="">Select State</option>
-	                                					  <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                            				    </select>
 					                      </div>
 					               </div>
@@ -687,9 +690,10 @@
                                  </div>
                                  <div class="col-md-6 pull-right">
                                       <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
-                                                <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
+                                                <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
+                                                        ng-model="organization.lkpCntctCntxtId"
+                                                        ng-options="obj.id as obj.name for obj in lstIncidentReportedImporter">
                             	                    <option value="">Select Was the incident reported</option>
-                            	                    <option ng-repeat="obj in lstIncidentReportedImporter" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
                                       </div>
                                 </div>
@@ -888,7 +892,7 @@
             <div>
                 <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
                 <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
                 </div>
             </div>
             <br><br><br>
