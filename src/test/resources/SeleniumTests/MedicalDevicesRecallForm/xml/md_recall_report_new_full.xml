@@ -2,7 +2,7 @@
 <package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08">
     <form>
         <formIdentifier>MD-IM-0003.08</formIdentifier>
-        <formLang>en</formLang>
+        <formLang>512051</formLang>
     </form>
     <report>
         <lkpReportTypeId>545600</lkpReportTypeId>
@@ -14,7 +14,7 @@
     <submission>
         <prgrmId>3</prgrmId>
         <lkpCaseTypeId>545590</lkpCaseTypeId>
-        <lkpCaseSubypeId>545592</lkpCaseSubypeId>
+        <lkpCaseSubtypeId>545592</lkpCaseSubtypeId>
         <subjectDefId>1</subjectDefId>
         <lkpSubmissionTypeId>1539</lkpSubmissionTypeId>
     </submission>
@@ -34,6 +34,25 @@
         <faxNumber>333-999-7891</faxNumber>
         <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
     </submitter>
+    <manufacturer>
+        <lkpContactContextId>51751</lkpContactContextId>
+        <organizationName>Manufacturer 1</organizationName>
+        <organizationIdentifier>250</organizationIdentifier>
+        <address>400 Carling Ave.</address>
+        <city>Ottawa</city>
+        <postalCode>K1K 0A0</postalCode>
+        <lstCountry>Canada</lstCountry>
+        <country>Canada</country>
+        <lstProvince>British Columbia</lstProvince>
+        <provinceRegion>British Columbia</provinceRegion>
+        <personName>Bill Owen</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <email>bill.owen@webemail.com</email>
+        <telephoneNumber>444-888-9999</telephoneNumber>
+        <faxNumber>444-888-8888</faxNumber>
+        <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+        <reportedDate>2015-03-01</reportedDate>
+    </manufacturer>
     <incident>
         <incidentDescription>I don't know the reason.</incidentDescription>
         <otherRecallJurisdictionsTxt>No jurisdiction.</otherRecallJurisdictionsTxt>
@@ -56,9 +75,10 @@
                     <telephoneNumber>888-777-9999</telephoneNumber>
                     <faxNumber>888-777-0000</faxNumber>
                     <lkpCntctCntxtId>1501</lkpCntctCntxtId>
-                    <reportedDate>2015-03-05T05:00:00.000Z</reportedDate>
+                    <reportedDate>2015-03-05</reportedDate>
                 </organization>
                 <organization>
+                    <lkpContactContextId>51749</lkpContactContextId>
                     <organizationName>Manufacturer 2</organizationName>
                     <organizationIdentifier>294</organizationIdentifier>
                     <address>420 Eagleson St.</address>
@@ -71,7 +91,7 @@
                     <telephoneNumber>333-444-6666</telephoneNumber>
                     <faxNumber>333-444-7777</faxNumber>
                     <lkpCntctCntxtId>1501</lkpCntctCntxtId>
-                    <reportedDate>2015-04-05T04:00:00.000Z</reportedDate>
+                    <reportedDate>2015-04-05</reportedDate>
                 </organization>
             </organizations>
             <productBrandName>Device 1</productBrandName>
@@ -85,8 +105,8 @@
             <quantityManufactured>100</quantityManufactured>
             <quantityImported>200</quantityImported>
             <quantitySold>300</quantitySold>
-            <distributionBeginDate>2015-06-01T04:00:00.000Z</distributionBeginDate>
-            <distributionEndDate>2015-06-30T04:00:00.000Z</distributionEndDate>
+            <distributionBeginDate>2015-06-01</distributionBeginDate>
+            <distributionEndDate>2015-06-30</distributionEndDate>
         </device>
         <device>
             <organizations>
@@ -104,7 +124,7 @@
                     <email>ben.day@gmail.com</email>
                     <telephoneNumber>333-888-4561</telephoneNumber>
                     <lkpCntctCntxtId>1501</lkpCntctCntxtId>
-                    <reportedDate>2015-06-05T04:00:00.000Z</reportedDate>
+                    <reportedDate>2015-06-05</reportedDate>
                 </organization>
             </organizations>
             <productBrandName>Device 2</productBrandName>
@@ -118,8 +138,8 @@
             <quantityManufactured>900</quantityManufactured>
             <quantityImported>800</quantityImported>
             <quantitySold>700</quantitySold>
-            <distributionBeginDate>2015-08-01T04:00:00.000Z</distributionBeginDate>
-            <distributionEndDate>2015-08-31T04:00:00.000Z</distributionEndDate>
+            <distributionBeginDate>2015-08-01</distributionBeginDate>
+            <distributionEndDate>2015-08-31</distributionEndDate>
         </device>
     </devices>
     <investigation>
@@ -127,11 +147,7 @@
         <healthRiskClassification>542168</healthRiskClassification>
         <investigativeActionsTimeline>No strategies.</investigativeActionsTimeline>
         <correctiveMeasureExplanation>No results.</correctiveMeasureExplanation>
-        <proposedRecallStartDate>2015-08-15T04:00:00.000Z</proposedRecallStartDate>
-        <proposedRecallCompletnDate>2015-08-25T04:00:00.000Z</proposedRecallCompletnDate>
+        <proposedRecallStartDate>2015-08-15</proposedRecallStartDate>
+        <proposedRecallCompletnDate>2015-08-25</proposedRecallCompletnDate>
     </investigation>
-    <documents>
-        <document />
-    </documents>
-    <admin />
 </package>
