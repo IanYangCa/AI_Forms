@@ -160,7 +160,7 @@
             <div class="row">
 			 	<div class="col-lg-4 col-md-6">
     				<fieldset class="checkboxFieldset">
-						<legend class="required">Report Purpose <strong class="required">(required)</strong></legend>
+						<legend class="required"><span class="field-name">Report Purpose </span> <strong class="required">(required)</strong></legend>
 						<div ng-repeat ="reportPurpose in reportPurposes" ng-if="$index<reportPurposes.length/2" >
 							<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" checked check-report-type check-box-list required="required"/>
 							<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
