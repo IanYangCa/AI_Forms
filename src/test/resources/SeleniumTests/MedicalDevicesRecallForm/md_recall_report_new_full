@@ -342,6 +342,11 @@
 	<td>Calgary</td>
 </tr>
 <tr>
+	<td>type</td>
+	<td>id=organization_postalCode_01</td>
+	<td>U3Q 3M5</td>
+</tr>
+<tr>
 	<td>select</td>
 	<td>id=organization_lstCountry_01</td>
 	<td>label=Canada</td>
