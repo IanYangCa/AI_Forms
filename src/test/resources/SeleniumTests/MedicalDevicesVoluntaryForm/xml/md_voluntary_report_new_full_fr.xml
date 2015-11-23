@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08">
+    <form>
+        <formIdentifier>MD-IM-0006.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>545600</lkpReportTypeId>
+        <submitterFileNumber>123456</submitterFileNumber>
+        <lkpProductTypeId>538306</lkpProductTypeId>
+    </report>
+    <submission>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>545590</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>538274</lkpContactContextId>
+        <organizationName>Importer ABC</organizationName>
+        <address>500 March Rd.</address>
+        <city>Montreal</city>
+        <postalCode>L3L 3L3</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Québec</provinceRegion>
+        <personName>Wilson Church</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <telephoneNumber>888-777-9999</telephoneNumber>
+        <email>wilson.church@outlook.com</email>
+        <faxNumber>888-777-0000</faxNumber>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <natureOfComplaint>542395</natureOfComplaint>
+        <lkpIncidentTypeId>1503</lkpIncidentTypeId>
+        <incidentDescription>Je viens de voir le reportage de La Facture concernant le prix des médicaments pour usage vétérinaire et l'énorme différence qu'il y a entre le prix que le vétérinaire charge aux clients et le prix que la pharmacie charge aux clients.C'est de l'abus!  J'ai vécu les 2 situations, de l'arrière du comptoir. Je suis technicienne en santé animale de formation, j'ai travaillé 1 an dans mon domaine. Je n'ai pas de souvenir des prix des médicaments précisément sauf que je sais très bien que c'est très cher. Maintenant, je suis technicienne au laboratoire dans une pharmacie. Je suis plus au courant des prix disons. Quand ils ont fait les comparatifs j'en revenais pas. C'est affreux de charger aussi cher aux clients. Je veux bien croire que les vétérinaires propriétaires ont beaucoup de dépenses, que les équipements coûtent cher, que le temps des vétérinaires coûte cher (mais ceux des tech on en parlera pas disons) mais il y a une limite.  Et c'est de voir la vétérinaire patiner pour répondre aux questions du reporter. J'étais crampée de rire mais en même temps outrée. C'est certain que s'ils perdaient leurs droits de vendre les médicaments ils se reprendraient sur les honoraires et les autres services. À quoi ça va les mener? Les gens n'auront plus les moyens de faire soigner leurs animaux, ça va résulter en de plus en plus d'animaux malades ou euthanasiés. Après ça ils iront me dire qu'ils aiment les animaux... Je veux bien croire qu'ils veulent vivre de leur profession au détriment.</incidentDescription>
+        <incidentOccuredDate>2015-01-05</incidentOccuredDate>
+    </incident>
+    <products>
+        <product>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Guangxy Nanning Taoyuan Veterinary Drugs Factory</organizationName>
+                <address>B-9 Iraq Ling clusters</address>
+                <city>Mainland</city>
+                <postalCode>530104</postalCode>
+                <country>Chine</country>
+                <provinceRegion>Guangxi</provinceRegion>
+                <email>guangxy@outlook.com</email>
+                <telephoneNumber>86-0771-6395502 - 13978852554</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51747</lkpContactContextId>
+                <organizationName>Importer Q</organizationName>
+                <address>230 Cooper St.</address>
+                <city>Saskatoon</city>
+                <postalCode>P0P 3P3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Saskatchewan</provinceRegion>
+                <email>ben.day@gmail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <productAcquiredDate>2015-04-30</productAcquiredDate>
+                <reportedDate>2015-05-05</reportedDate>
+            </retailer>
+            <productBrandName>Rimadyl</productBrandName>
+            <productLicenseNumber>123654</productLicenseNumber>
+            <modelNumber>Model A</modelNumber>
+            <serialNumber>111222555</serialNumber>
+            <batchNumber>250</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>5</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </product>
+        <product>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Camber</organizationName>
+                <address>1031 Centennial Avenue</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Colombie-Britannique</provinceRegion>
+                <email>customerservice@camberpharma.com</email>
+                <telephoneNumber>(732) 529-0430</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51747</lkpContactContextId>
+                <organizationName>Hôpital Vétérinaire de l'Est</organizationName>
+                <address>8700, Chaumont</address>
+                <city>Montréal</city>
+                <postalCode>H1K 1N6</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Québec</provinceRegion>
+                <email>communicationhve@ymail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                <productAcquiredDate>2015-04-30</productAcquiredDate>
+            </retailer>
+            <productBrandName>Gabapentin en solution orale - Neurontin</productBrandName>
+            <productLicenseNumber>7654321</productLicenseNumber>
+            <modelNumber>NBC 31722-221-05</modelNumber>
+            <serialNumber>sdfsdf</serialNumber>
+            <batchNumber>500</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>5</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </product>
+    </products>
+</package>
