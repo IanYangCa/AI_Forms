@@ -495,10 +495,10 @@
 			            </div>
 			        </div>
 			   		<div class="row">
-				   		<div class="col-md-6 pull-left">   		  		
+				   		<div class="col-md-6 pull-left">
 				   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-				    				<textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName" ng-model="contact.personName" required placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50"></textarea>
-				    		</div>
+				                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50" required></textarea>
+				           </div>
 						</div>
 						<div class="col-md-6 pull-right"> 	
 							<div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Titre</span></label>
@@ -561,28 +561,28 @@
             	 	</div>
             	 	 <div class="row">
 				   		<div class="col-md-6 pull-left">  
-							 <div class="form-group"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
+							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
     							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
     							          ng-model="ingredient.range"
     							          ng-change="rangeChange(ingredient,ingredient.range)"
     							          ng-options="obj.id as obj.name for obj in lstRangeF"
-    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits"/>
+    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
     							  	<option value="">Sélectionnez un code de plage</option>
 								  </select>
-							</div>
+							</div>							
 				    	</div>
 				    </div>	
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Niveau de concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration inférieure" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
 		   					</div>				    		    		
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Niveau de concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration supérieure" required min="0" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Niveau de concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Niveau de concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
 		   					</div>
 				    	</div>
 				    </div>

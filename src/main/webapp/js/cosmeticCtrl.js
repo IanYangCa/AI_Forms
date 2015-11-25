@@ -80,8 +80,8 @@ formApp.directive('lowerLimit', function() {
  	        	var idStr = ele.attr("id");
  	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
  	        	var range = idStr.replace("lowerlimit","range");
- 	        	angular.element("#" + upperLimit).focus();
- 	        	angular.element("#" + range).focus();  
+ 	        	//angular.element("#" + upperLimit).focus();
+ 	        	//angular.element("#" + range).focus();  
  	         }
  	        	   
 	      });
@@ -101,8 +101,8 @@ formApp.directive('upperLimit', function() {
 	 	        	var idStr = ele.attr("id");
 	 	        	var lowerLimit = idStr.replace("upperlimit","lowerlimit");
 	 	        	var range = idStr.replace("upperlimit","range");	 	        	 	        	
-	 	        	angular.element("#" + lowerLimit).focus();
-	 	        	angular.element("#" + range).focus();
+	 	        	//angular.element("#" + lowerLimit).focus();
+	 	        	//angular.element("#" + range).focus();
  	         }
 	      });
 	    }
