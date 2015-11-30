@@ -13,29 +13,47 @@ formApp.directive('onFinishRenderProducts', function ($timeout) {
     }
 });
 
+formApp.directive('checkAssignCaseNo', function() {
+	return {
+		require: 'ngModel',
+		link: function(scope, ele, attrs) {
+			scope.$watch(attrs.ngModel, function() {
+				var assignCaseNoValue = ele.val();
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var productArrayLength = scope.products.product.length;
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (productArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							scope.products.product[i].assignCaseNo = caseNumbers[i];
+						}
+					}
+				}
+			});
+		}
+	}
+});
+
 //Watch for changes in the drop down menu for who is reporting on voluntary
 formApp.directive('checkReporterType', function() {
-	  return {
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();		      
-	      			//consumer
-	         if(thisElementVal=='51746')
-	    	 { 
-        	   //case sub=type = 545593  (Complaint-Consumer)                                       	
-        	     	
-	    	 }
-	         
-	         else 
-	         {
-			// //case sub=type = 545594  (Complaint-Trade)  
-        
-	         }
-	      });
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+	    		
+	    		//consumer
+	    		if(thisElementVal=='51746') {
+	    			//case sub=type = 545593  (Complaint-Consumer)
+	    		} else  {
+	    			//case sub=type = 545594  (Complaint-Trade)
+	    		}
+	    	});
 	    }
-	  }
-	});
+	}
+});
 
 //Watch for changes in the drop down menu for product type on voluntary
 formApp.directive('checkProductType', function() {
@@ -64,18 +82,37 @@ formApp.directive('checkProductType', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
 	$scope.populateCaseNumber = function (value) {
-		if ($scope.product != undefined)
-		{
-			if ((value != null) && (value == 52387)) {
+		if ($scope.products != undefined) {
+			var productArrayLength = $scope.products.product.length;
+			
+			if ((value != null) && (value == 545601)) {
 	    		// Report type: "Update".
-	    		$scope.product.caseNoAssigned = $scope.product.caseNo;
+				
+	    		var assignCaseNoValue = $scope.form.assignCaseNo;
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (productArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							$scope.products.product[i].caseNo = caseNumbers[i];
+						}
+					}
+				}
 	    	} else {
 	    		// Report type: "New".
-	    		$scope.product.caseNoAssigned = "";
+	    		
+	    		// Do nothing now.
 	    	}
-		}
+		}	    	
 	};
 	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 	
@@ -136,6 +173,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedProducts', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
+		}
+		else {
+			errorMessage = "Wrong format for this field. Use this format: ex. 2014-000001.";
+		}
+    	
     	// Set focus on the first element of the newly added product block.
     	// Note: args[0] is the current index ng repeat (product).
     	
@@ -148,6 +194,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	      	} else if (reportTypeId == "545601") {
     			angular.element("#product_caseNo_" + args[0]).focus();
     		}
+    		
+    		validateProductCaseNumber(args[0], errorMessage);
     	}
     });
     
@@ -351,7 +399,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                                {'section': 'products.product', 'fields': [{'name': 'assignCaseNo'}]},
                                {'section': 'products.product.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'products.product.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'form', 'fields': [{'name': 'submissionNo'}, {'name': 'formEnvironment'}]},
+                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}, {'name': 'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08";
@@ -406,12 +454,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 // YYYY-xxxxxx, ex. 2014-000001.
-function validateProductCaseNumber(caseNoId, errorMessage) {
+function validateProductCaseNumber(index, errorMessage) {
 	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
 	    return this.optional(element) || regexpr.test(value);
 	}, errorMessage);
 	
-	$("#" + caseNoId).each(function () {
+	$("#product_caseNo_" + index).each(function () {
 		$(this).rules('add', {
 			required: true,
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
