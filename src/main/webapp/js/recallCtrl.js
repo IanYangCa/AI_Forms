@@ -105,6 +105,29 @@ formApp.directive('checkDocumentType', function() {
 	  }
 	});
 
+formApp.directive('checkAssignCaseNo', function() {
+	return {
+		require: 'ngModel',
+		link: function(scope, ele, attrs) {
+			scope.$watch(attrs.ngModel, function() {
+				var assignCaseNoValue = ele.val();
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var deviceArrayLength = scope.devices.device.length;
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (deviceArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							scope.devices.device[i].assignCaseNo = caseNumbers[i];
+						}
+					}
+				}
+			});
+		}
+	}
+});
+
 //Watch for changes in the drop down menu value for report type 
 formApp.directive('checkReportType', function() {
 	  return {		
@@ -220,21 +243,38 @@ formApp.directive('checkReportType', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
-
 	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 	$scope.showHideSection={'showSection':0};
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
 
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
 	$scope.populateCaseNumber = function (value) {
-		if($scope.device!=undefined)
-		{
-			if ((value != null) && (value == 52387)) {
+		if ($scope.devices != undefined) {
+			var deviceArrayLength = $scope.devices.device.length;
+			
+			if ((value != null) && (value == 545601)) {
 	    		// Report type: "Update".
-	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
+				
+	    		var assignCaseNoValue = $scope.form.assignCaseNo;
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (deviceArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							$scope.devices.device[i].caseNo = caseNumbers[i];
+						}
+					}
+				}
 	    	} else {
 	    		// Report type: "New".
-	    		$scope.device.caseNoAssigned = "";
+	    		
+	    		// Do nothing now.
 	    	}
 		}
 	};
@@ -314,6 +354,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedDevices', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
+		}
+		else {
+			errorMessage = "Wrong format for this field. Use this format: ex. 2014-000001.";
+		}
+    	
     	// Set focus on the first element of the newly added device block.
     	// Note: args[0] is the current index ng repeat (device).
     	
@@ -326,6 +375,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	      	} else if (reportTypeId == "545601") {
     			angular.element("#device_caseNo_" + args[0]).focus();
     		}
+    		
+    		validateDeviceCaseNumber(args[0], errorMessage);
     	}
     });
     
@@ -559,7 +610,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                                 {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                 {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                 {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                                {'section': 'form', 'fields': [{'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08";
@@ -640,12 +691,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 // YYYY-xxxxxx, ex. 2014-000001.
-function validateDeviceCaseNumber(caseNoId, errorMessage) {
+function validateDeviceCaseNumber(index, errorMessage) {
 	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
 	    return this.optional(element) || regexpr.test(value);
 	}, errorMessage);
 	
-	$("#" + caseNoId).each(function () {
+	$("#device_caseNo_" + index).each(function () {
 		$(this).rules('add', {
 			required: true,
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
