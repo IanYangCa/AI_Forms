@@ -83,6 +83,11 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>id=device_quantityManufactured_0</td>
+	<td>100</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=investigation_incidentDescription</td>
 	<td>No risk.</td>
 </tr>
