@@ -125,8 +125,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
 	
-	$scope.$on('$locationChangeStart', function( event ) {
-	        var answer = confirm("Are you sure you want to leave this page?")
+	$scope.$on('$locationChangeStart', function( event ) {			
+			var answer = confirm("Are you sure you want to leave this page?")		
+	        
 	        if (!answer) {
 	            event.preventDefault();
 	        }
@@ -143,19 +144,33 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		
 	}
-	$scope.setHiddenSubtype = function(id, submission)
+	//$scope.setHiddenSubtypeAndPurpose = function(id, submission)
+	$scope.setHiddenValues = function(report, submission)
 	{	
-		if(id=="545625")
+		
+		//Discontinue
+		if(report.lkpReportTypeId=="545625")
 		{
-			submission.lkpCaseSubtypeId="51680";
+			report.lkpPurposeId="545625";
+			submission.lkpCaseSubtypeId="51680";			
 		}
-		else if(id=="545622")
+		//Amendment
+		else if(report.lkpReportTypeId=="545622")
 		{
-			submission.lkpCaseSubtypeId="51679";
+			report.lkpPurposeId="545622";
+			submission.lkpCaseSubtypeId="51679";			
 		}
-		else if(id=="545626")
+		//New
+		else if(report.lkpReportTypeId=="545626")
 		{
+			report.lkpPurposeId="545626";
 			submission.lkpCaseSubtypeId="51678";
+			report.regulatoryIdentifier = "";
+		}
+		else{
+			report.regulatoryIdentifier = "";
+			submission.lkpCaseSubtypeId="";
+			report.lkpPurposeId="";
 		}
 	}
 
@@ -699,10 +714,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
-		//START OF SUBMISSION AND FORM
-		$scope.submission={};
+		//START OF SUBMISSION REPORT AND FORM
+	 	$scope.report = {};
+	 	
+	 	//$scope.report.reportPurposes=[{'lkpPurposeId':'0'}];  	
+		//$scope.report.reportPurposes = $scope.reportPurposes[0].lkpPurposeId;	 	
+	 	$scope.submission={};
 		$scope.form={};
-		//END OF SUBMISSION AND FORM
+		//END OF SUBMISSION REPORT AND FORM
 		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
@@ -883,7 +902,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.prgrmId=1;
    	 $scope.submission.lkpCaseTypeId=51609;
    	 $scope.submission.subjectDefId=1;
-   	 $scope.submission.lkpSubmissionTypeId=1533;
+   	 $scope.submission.lkpSubmissionTypeId=52463;
     }
 
     $scope.importFormData = function() {
