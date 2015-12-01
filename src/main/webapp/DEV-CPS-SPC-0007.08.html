@@ -145,11 +145,14 @@
    	  		<div class="row">
    				<div class="col-md-6 pull-left">
     		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Notification Type</span> <strong class="required">(required)</strong></label>
-    							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenSubtype(report.lkpReportTypeId,submission)" required>
+    							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenValues(report,submission)" required>
     							  	<option value="">Select Notification Type</option>
 		  							<option ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
+							<label >Purpose</label>	
+							<input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">						
 							<input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">
+							
 					</div>
 				</div>					
 				<div class="col-md-6 pull-right">
@@ -213,7 +216,7 @@
     	 		<div class="row">
 					<div class="col-lg-4 col-md-6">
 		    			<fieldset class="checkboxFieldset">
-							<legend>Area of application</legend>
+							<legend>Area of application</legend>																	
 							<div ng-repeat ="areaProduct in areaProducts" ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
@@ -230,32 +233,11 @@
 						</fieldset>
 					</div>
          		</div>
-         		<br>
-          		<div class="row">  
-	                <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>Form of Product</legend>
-	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-	                        </div>
-	                    </fieldset>	
-	                </div>
-	                 <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>&nbsp;</legend>
-	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-	                            <label for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-	                        </div>
-	                    </fieldset>	
-	                </div>
-           		</div>
-           		<br>
+         		<br>          		
            		<div class="row">
 	                <div class="col-lg-4 col-md-6">
 	                    <fieldset class="checkboxFieldset">
-	                        <legend>Function of Product</legend>
+	                        <legend>Function of Product</legend>	                        
 	                        <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2" >
 	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
 	                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
@@ -270,9 +252,30 @@
 								<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
-				</div>
-			</div> 			
-      </div>   			
+				    </div>
+			   </div>
+			   <br> 
+			   <div class="row">  
+	                <div class="col-lg-4 col-md-6">
+	                    <fieldset class="checkboxFieldset">
+	                        <legend>Form of Product</legend>	                        
+	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" >
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+	                        </div>
+	                    </fieldset>	
+	                </div>
+	                <div class="col-lg-4 col-md-6">
+	                    <fieldset class="checkboxFieldset">
+	                        <legend>&nbsp;</legend>
+	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" >
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <label for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+	                        </div>
+	                    </fieldset>	
+	               </div>
+           	</div>		
+       </div>   			
    	</div>   
     <div class="submitter">
     	<h2>Notifier - Section 3</h2>
