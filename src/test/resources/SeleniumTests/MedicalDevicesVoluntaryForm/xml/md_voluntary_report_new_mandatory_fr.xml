@@ -19,17 +19,17 @@
         <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
     </submitter>
     <incident>
-        <incidentDescription>Incidents happened.</incidentDescription>
+        <incidentDescription>C'est un mauvais incident.</incidentDescription>
     </incident>
-    <products>
-        <product>
+    <devices>
+        <device>
             <manufacturer>
                 <lkpContactContextId>51751</lkpContactContextId>
             </manufacturer>
             <retailer>
                 <lkpContactContextId>51747</lkpContactContextId>
             </retailer>
-            <productBrandName>Product 001</productBrandName>
-        </product>
-    </products>
+            <productBrandName>Produit 001</productBrandName>
+        </device>
+    </devices>
 </package>

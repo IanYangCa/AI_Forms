@@ -118,47 +118,47 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_productBrandName_0</td>
+	<td>id=device_productBrandName_0</td>
 	<td>Product 001</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_productLicenseNumber_0</td>
+	<td>id=device_productLicenseNumber_0</td>
 	<td>123654</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_modelNumber_0</td>
+	<td>id=device_modelNumber_0</td>
 	<td>Model A</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_serialNumber_0</td>
+	<td>id=device_serialNumber_0</td>
 	<td>111222555</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_batchNumber_0</td>
+	<td>id=device_batchNumber_0</td>
 	<td>250</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_upc_0</td>
+	<td>id=device_upc_0</td>
 	<td>456485138515</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_dateCode_0</td>
+	<td>id=device_dateCode_0</td>
 	<td>2015-10-01</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_softwareNameAndVersion_0</td>
+	<td>id=device_softwareNameAndVersion_0</td>
 	<td>5</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=product_availableForEvaluationFlg_0</td>
+	<td>id=device_availableForEvaluationFlg_0</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -268,52 +268,52 @@
 </tr>
 <tr>
 	<td>click</td>
-	<td>id=product_addProduct</td>
+	<td>id=device_addDevice</td>
 	<td></td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_productBrandName_1</td>
+	<td>id=device_productBrandName_1</td>
 	<td>Product 002</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_productLicenseNumber_1</td>
+	<td>id=device_productLicenseNumber_1</td>
 	<td>7654321</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_modelNumber_1</td>
+	<td>id=device_modelNumber_1</td>
 	<td>Model B</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_serialNumber_1</td>
+	<td>id=device_serialNumber_1</td>
 	<td>sdfsdf</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_batchNumber_1</td>
+	<td>id=device_batchNumber_1</td>
 	<td>500</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_upc_1</td>
+	<td>id=device_upc_1</td>
 	<td>456485138515</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_dateCode_1</td>
+	<td>id=device_dateCode_1</td>
 	<td>2015-10-01</td>
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=product_softwareNameAndVersion_1</td>
+	<td>id=device_softwareNameAndVersion_1</td>
 	<td>100</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=product_availableForEvaluationFlg_1</td>
+	<td>id=device_availableForEvaluationFlg_1</td>
 	<td>label=Yes</td>
 </tr>
 <tr>

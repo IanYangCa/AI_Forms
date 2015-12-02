@@ -1,12 +1,12 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-formApp.directive('onFinishRenderProducts', function ($timeout) {
+formApp.directive('onFinishRenderDevices', function ($timeout) {
     return {
     	restrict: 'A',
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedProducts', [scope.$index]);
+    				scope.$emit('ngRepeatFinishedDevices', [scope.$index]);
     			});
     		}
     	}
@@ -21,13 +21,13 @@ formApp.directive('checkAssignCaseNo', function() {
 				var assignCaseNoValue = ele.val();
 				
 				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
-					var productArrayLength = scope.products.product.length;
+					var deviceArrayLength = scope.devices.device.length;
 					var caseNumbers = assignCaseNoValue.split(",");
 					var caseNoArrayLength = caseNumbers.length;
 					
-					if (productArrayLength === caseNoArrayLength) {
+					if (deviceArrayLength === caseNoArrayLength) {
 						for (var i = 0; i < caseNoArrayLength; i++) {
-							scope.products.product[i].assignCaseNo = caseNumbers[i];
+							scope.devices.device[i].assignCaseNo = caseNumbers[i];
 						}
 					}
 				}
@@ -57,28 +57,21 @@ formApp.directive('checkReporterType', function() {
 
 //Watch for changes in the drop down menu for product type on voluntary
 formApp.directive('checkProductType', function() {
-	  return {
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-	         var thisElementVal = ele.val();		      
-	      			
-	         if (thisElementVal=='')
-	    	 { 
-        	   //case type =   ()                                       	
-        	     	
-	    	 }
-	         
-	         
-	         else if (thisElementVal=='')
-	         {
-	        	//case type =   ()      
-        
-	         }
-	      });
+	    	scope.$watch(attrs.ngModel, function() {
+		        var thisElementVal = ele.val();
+		      	
+		        if (thisElementVal=='') {
+		        	//case type = () 
+		    	} else if (thisElementVal=='') {
+		    		//case type = () 
+		        }
+	    	});
 	    }
-	  }
-	});
+	}
+});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
@@ -89,8 +82,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	// when the report type is "Update".
 	// Reset it when the report type is "New".
 	$scope.populateCaseNumber = function (value) {
-		if ($scope.products != undefined) {
-			var productArrayLength = $scope.products.product.length;
+		if ($scope.devices != undefined) {
+			var deviceArrayLength = $scope.devices.device.length;
 			
 			if ((value != null) && (value == 545601)) {
 	    		// Report type: "Update".
@@ -101,9 +94,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					var caseNumbers = assignCaseNoValue.split(",");
 					var caseNoArrayLength = caseNumbers.length;
 					
-					if (productArrayLength === caseNoArrayLength) {
+					if (deviceArrayLength === caseNoArrayLength) {
 						for (var i = 0; i < caseNoArrayLength; i++) {
-							$scope.products.product[i].caseNo = caseNumbers[i];
+							$scope.devices.device[i].caseNo = caseNumbers[i];
 						}
 					}
 				}
@@ -140,37 +133,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
        
-    //----------------------------START OF PRODUCTS---------------------------------------------------------------------------    
-    // Start: handle adding/removing products.
-    $scope.products = {};
+    //----------------------------START OF DEVICES/PRODUCTS---------------------------------------------------------------------------    
+    // Start: handle adding/removing device/products.
+    $scope.devices = {};
     
-    $scope.products.product = [{}];	
-    $scope.addProduct = function () {
-    	$scope.products.product.push({});
+    $scope.devices.device = [{}];	
+    $scope.addDevice = function () {
+    	$scope.devices.device.push({});
     };    
          
-    $scope.deleteProduct = function (index) {
-    	$scope.products.product.splice(index, 1);
+    $scope.deleteDevice = function (index) {
+    	$scope.devices.device.splice(index, 1);
     	
-    	var currentSize = $scope.products.product.length;
+    	var currentSize = $scope.devices.device.length;
       	
-      	// Set focus to the first element of the next product block.
+      	// Set focus to the first element of the next device/product block.
       	// If there is no next block, set focus on the "Add Product" button.
       	if (index == currentSize) {
-      		angular.element("#product_addProduct").focus();
+      		angular.element("#device_addDevice").focus();
       	} else {
       		$timeout(function () {
       			var reportTypeId= $scope.report.lkpReportTypeId;
 	   	      	if (reportTypeId == "545600") {
-	   	      		angular.element("#product_assignCaseNo_" + index).focus();
+	   	      		angular.element("#device_assignCaseNo_" + index).focus();
 	   	      	} else if (reportTypeId == "545601") {
-	       			angular.element("#product_caseNo_" + index).focus();
+	       			angular.element("#device_caseNo_" + index).focus();
 	       		}
 			});
       	}
     };     
     
-    $scope.$on('ngRepeatFinishedProducts', function(event, args) {
+    $scope.$on('ngRepeatFinishedDevices', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
     	var language = $("html").attr("lang");
@@ -182,32 +175,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			errorMessage = "Wrong format for this field. Use this format: ex. 2014-000001.";
 		}
     	
-    	// Set focus on the first element of the newly added product block.
-    	// Note: args[0] is the current index ng repeat (product).
+    	// Set focus on the first element of the newly added device/product block.
+    	// Note: args[0] is the current index ng repeat (device/product).
     	
-    	// Note if there is only one product block, don't set focus on its first element
+    	// Note if there is only one device/product block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		var reportTypeId= $scope.report.lkpReportTypeId;
     		if (reportTypeId == "545600") {
-	      		angular.element("#product_assignCaseNo_" + args[0]).focus();
+	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
 	      	} else if (reportTypeId == "545601") {
-    			angular.element("#product_caseNo_" + args[0]).focus();
+    			angular.element("#device_caseNo_" + args[0]).focus();
     		}
     		
-    		validateProductCaseNumber(args[0], errorMessage);
+    		validateDeviceCaseNumber(args[0], errorMessage);
     	}
     });
     
     //----------------------------START RETAILER---------------------------------------------------------------------------
-    $scope.products.product.retailer = {};
+    $scope.devices.device.retailer = {};
     //----------------------------END OF RETAILER-----------------------------------------------------------------------
      
     //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-    $scope.products.product.manufacturer = {};
+    $scope.devices.device.manufacturer = {};
     //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
      
-    //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
+    //----------------------------END OF DEVICES/PRODUCTS---------------------------------------------------------------------------
     
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
@@ -392,13 +385,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                     	     'submission',
                     	     'submitter',         	     
                     	     'incident', 
-                    	     'products',                    	     
+                    	     'devices',                    	     
                     	     'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
-                               {'section': 'products.product', 'fields': [{'name': 'assignCaseNo'}]},
-                               {'section': 'products.product.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'products.product.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
+                               {'section': 'devices.device.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'}, {'name': 'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
@@ -411,27 +404,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	    									$scope.nameSpace, $scope)
     };
     
-    $scope.saveHiddenFieldValues = function()
-    {
-    var formIdentifier="";   	
-   	var language = $("html").attr("lang");
+    $scope.saveHiddenFieldValues = function() {
+    	var formIdentifier="";   	
+    	var language = $("html").attr("lang");
      	var languageId;     	 	
-     	if (language == "en")
-     	{ 
+     	if (language == "en") { 
      		languageId = 512051;
      		formIdentifier="MD-IM-0005.08";
-  	 	} 
-     	else
-     	{  
+  	 	} else {  
      		languageId = 512052;
      		formIdentifier="MD-IM-0006.08";
   	 	}
-     $scope.form.formIdentifier=formIdentifier;
-   	 $scope.form.formLang=languageId;
-   	 $scope.submission.prgrmId=3;
-   	 $scope.submission.lkpCaseTypeId=545590;
-   	 $scope.submission.subjectDefId=1;
-   	 $scope.submission.lkpSubmissionTypeId=1538;
+	    $scope.form.formIdentifier=formIdentifier;
+	   	$scope.form.formLang=languageId;
+	   	$scope.submission.prgrmId=3;
+	   	$scope.submission.lkpCaseTypeId=545590;
+	   	$scope.submission.subjectDefId=1;
+	   	$scope.submission.lkpSubmissionTypeId=1538;
     }
 
     $scope.importFormData = function() {     	
@@ -454,12 +443,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 // YYYY-xxxxxx, ex. 2014-000001.
-function validateProductCaseNumber(index, errorMessage) {
+function validateDeviceCaseNumber(index, errorMessage) {
 	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
 	    return this.optional(element) || regexpr.test(value);
 	}, errorMessage);
 	
-	$("#product_caseNo_" + index).each(function () {
+	$("#device_caseNo_" + index).each(function () {
 		$(this).rules('add', {
 			required: true,
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/

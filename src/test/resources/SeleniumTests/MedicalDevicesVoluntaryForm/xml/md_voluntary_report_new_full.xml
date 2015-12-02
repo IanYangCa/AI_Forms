@@ -36,8 +36,8 @@
         <incidentDescription>Incidents happened.</incidentDescription>
         <incidentOccuredDate>2015-01-05</incidentOccuredDate>
     </incident>
-    <products>
-        <product>
+    <devices>
+        <device>
             <manufacturer>
                 <lkpContactContextId>51751</lkpContactContextId>
                 <organizationName>Manufacturer 1</organizationName>
@@ -74,8 +74,8 @@
             <dateCode>2015-10-01</dateCode>
             <softwareNameAndVersion>5</softwareNameAndVersion>
             <availableForEvaluationFlg>1501</availableForEvaluationFlg>
-        </product>
-        <product>
+        </device>
+        <device>
             <manufacturer>
                 <lkpContactContextId>51751</lkpContactContextId>
                 <organizationName>Manufacturer 1</organizationName>
@@ -112,6 +112,6 @@
             <dateCode>2015-10-01</dateCode>
             <softwareNameAndVersion>100</softwareNameAndVersion>
             <availableForEvaluationFlg>1501</availableForEvaluationFlg>
-        </product>
-    </products>
+        </device>
+    </devices>
 </package>

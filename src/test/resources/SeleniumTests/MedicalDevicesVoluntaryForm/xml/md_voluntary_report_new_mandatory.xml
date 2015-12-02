@@ -21,8 +21,8 @@
     <incident>
         <incidentDescription>Incidents happened.</incidentDescription>
     </incident>
-    <products>
-        <product>
+    <devices>
+        <device>
             <manufacturer>
                 <lkpContactContextId>51751</lkpContactContextId>
             </manufacturer>
@@ -30,6 +30,6 @@
                 <lkpContactContextId>51747</lkpContactContextId>
             </retailer>
             <productBrandName>Product 001</productBrandName>
-        </product>
-    </products>
+        </device>
+    </devices>
 </package>
