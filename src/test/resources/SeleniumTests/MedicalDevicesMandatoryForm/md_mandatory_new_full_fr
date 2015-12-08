@@ -198,7 +198,7 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=affectedPerson_ageMths_temp_0</td>
+	<td>id=affectedPerson_ageYear_0</td>
 	<td>45</td>
 </tr>
 <tr>
@@ -238,7 +238,7 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=affectedPerson_ageYear_1</td>
+	<td>id=affectedPerson_ageMths_temp_1</td>
 	<td>5</td>
 </tr>
 <tr>
