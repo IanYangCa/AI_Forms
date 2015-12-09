@@ -422,7 +422,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-	         url: 'http://10.224.4.21:8086/cosmetic/service/substance/findSubstance',
+	         url: 'http://cosmetic-cosmetique-service.hc-sc.gc/CosmeticValidation/Proxy_Service?wsdl',
 	         async: true,
 	         type:'GET',
 	         map:map,
