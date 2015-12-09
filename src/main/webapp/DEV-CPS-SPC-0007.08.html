@@ -148,8 +148,7 @@
     							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenValues(report,submission)" required>
     							  	<option value="">Select Notification Type</option>
 		  							<option ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>
-								  </select>
-							<label >Purpose</label>	
+								  </select>							
 							<input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">						
 							<input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">
 							
