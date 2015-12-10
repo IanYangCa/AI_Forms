@@ -24,12 +24,12 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
-	<td>black photography</td>
+	<td>Black Photography</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_personName</td>
-	<td>Jeff</td>
+	<td>Jeff Bourne</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -49,17 +49,17 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_address</td>
-	<td>40 blacks road</td>
+	<td>40 Blacks Road</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_city</td>
-	<td>ottawa</td>
+	<td>Ottawa</td>
 </tr>
 <tr>
 	<td>type</td>
 	<td>id=submitter_postalCode</td>
-	<td>k13 m2m</td>
+	<td>K2M M2M</td>
 </tr>
 <tr>
 	<td>select</td>
