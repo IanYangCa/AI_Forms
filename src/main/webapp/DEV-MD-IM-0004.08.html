@@ -162,7 +162,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
 			  <div class="col-lg-4 col-md-6">
     			<fieldset class="checkboxFieldset">
-					<legend class="required">But du rapport <strong class="required">(obligatoire)</strong></legend>
+					<legend class="required"><span class="field-name">But du rapport</span> <strong class="required">(obligatoire)</strong></legend>
 					<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index<reportPurposes.length/2" >					
 						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" check-report-type required="required"/>
 						<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
@@ -478,7 +478,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <div id="device">
     	<h2>Instrument</h2>
     	<p><small>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton Ajouter un instrument pour ajouter un instrument. Cliquez sur le bouton Enlever pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
-    	<div class="panel panel-primary" ng-repeat="device in devices.device" ng-init="sectionIndex = $index" on-finish-render-devices>
+    	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
@@ -488,7 +488,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                   </div>
 		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas</span></label>
-		                                 <input class="form-control" type="text" number_format id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
@@ -576,7 +576,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                 </div>	            
 				 </fieldset>
 			     <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton Ajouter un importateur pour ajouter un importateur. Cliquez sur le bouton Enlever pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
-			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization" on-finish-render-organizations>
+			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -612,11 +612,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Pays</span></label>
-					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}" ng-model="organization.lstCountry" 
+					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}"
+					                                  ng-model="organization.lstCountry" 
                                     				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
-                                                      resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                      ng-options="obj.id as obj.name for obj in lstCountriesF">
 	                                    			  <option value="">Sélectionnez un pays</option>
-	                                    			  <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
 					                </div>
 					            </div>
@@ -641,17 +642,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                           					placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
-					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}" ng-model="organization.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)">
+					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
+					                                          ng-model="organization.lstProvince" 
+	                                    					  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
+	                                    					  ng-options="obj.id as obj.name for obj in lstProvincesF">
 	                                						<option value="">Sélectionnez une province</option>
-	                               	 						<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                       </div>
 					                       <div ng-show="organization.lstCountry=='États-Unis'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">État</span></label>
-					                                 <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}" ng-model="organization.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)">
+					                                 <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}"
+					                                         ng-model="organization.lstState" 
+	                                    				     ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)"
+	                                    				     ng-options="obj.id as obj.name for obj in lstStatesF">
 	                                					  <option value="">Sélectionnez un état</option>
-	                                					  <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            				    </select>
 					                      </div>
 					               </div>
@@ -691,9 +694,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                  </div>
                                  <div class="col-md-6 pull-right">
                                       <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à cet importateur </span></label>
-                                                <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpCntctCntxtId"/>
+                                                <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
+                                                        ng-model="organization.lkpCntctCntxtId"
+                                                        ng-options="obj.id as obj.name for obj in lstIncidentReportedImporterF">
                             	                    <option value="">Sélectionnez si l'incident a été rapporté à cet importateur</option>
-                            	                    <option ng-repeat="obj in lstIncidentReportedImporterF" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
                                       </div>
                                 </div>
@@ -806,16 +810,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                          <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                          <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>                    
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}:</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}} :</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
-                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                         ng-options="obj.id as obj.name for obj in lstDocumentTypesF">
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
                                  </select>
                             </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
@@ -863,6 +867,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 <div class="form-group">
                                         <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0004.08" readonly="readonly">
+                                        <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;">
                                 </div>
                              </div>
                          </div>
@@ -886,18 +891,18 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
         <div class="panel-body">
             <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
                 <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
                 </div>
             </div>
             <br><br><br>
             <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
                 <div id="loadData">
                     <input type="file" id="loadfile"/><br>
                     <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Téléversez les données
+                        Importer les données
                     </button>
                 </div>
             </div>
@@ -1031,7 +1036,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	validateDeviceCaseNumber('number_format', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+	validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
 });
 </script>
 <!--<![endif]-->

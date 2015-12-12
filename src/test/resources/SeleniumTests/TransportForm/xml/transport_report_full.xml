@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08">
+    <form>
+        <formIdentifier>HCT-TSC-0001.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52387</lkpReportTypeId>
+        <caseNo>2014-999999</caseNo>
+    </report>
+    <submission>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>535062</lkpCaseTypeId>
+        <lkpCaseSubtypeId>535063</lkpCaseSubtypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1534</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51752</lkpContactContextId>
+        <organizationName>Black Photography</organizationName>
+        <personName>Jeff Bourne</personName>
+        <telephoneNumber>613-999-9999</telephoneNumber>
+        <email>j@j.com</email>
+        <faxNumber>613-888-8888</faxNumber>
+        <address>40 Blacks Road</address>
+        <city>Ottawa</city>
+        <postalCode>K2M M2M</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+</package>

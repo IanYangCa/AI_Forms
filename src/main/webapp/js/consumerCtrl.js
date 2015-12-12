@@ -555,7 +555,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
-   
+
+    $scope.repeatSections = ['incident.affectedPersons.affectedPerson'];
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
@@ -609,6 +610,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
+function validateWhereGotPrdctContactContext(errorMessage) {
+	$("#whereGotPrdct_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#whereGotPrdct_acquiredProductDate").val().length !== 0 ||
+				       $("#whereGotPrdct_organizationName").val().length !== 0 ||
+				       $("#whereGotPrdct_address").val().length !== 0 ||
+				       $("#whereGotPrdct_city").val().length !== 0 ||
+				       $("#whereGotPrdct_postalCode").val().length !== 0 ||
+				       $("#whereGotPrdct_lstCountry").val().length !== 0 ||
+				       $("#whereGotPrdct_website").val().length !== 0 ||
+				       $("#whereGotPrdct_email").val().length !== 0 ||
+				       $("#whereGotPrdct_telephoneNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_faxNumber").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

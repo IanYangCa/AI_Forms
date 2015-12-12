@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>industry_rachel</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">industry_rachel</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Mise à jour</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpProductTypeId</td>
+	<td>label=Lits d'enfant et berceaux</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpReltnshpAffctdPrsnId</td>
+	<td>label=Mon enfant</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Janette Dore</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>819-222-5555</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-01</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
+	<td>label=Blessure grave</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
+	<td>label=Aucune blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
+	<td>label=Premiers soins</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Le bébé est resté coincé car&nbsp;&nbsp;l'espace entre le lit et le produit est trop grand; même lorsque les lits semblent collés, un espace peut se créer lorsque l'adulte s'allonge,&nbsp;&nbsp;Si la housse en tissu n'est pas bien fixée, elle peut plisser lorsque le côté est abaissé, créant ainsi un vide entre le tissu et le cadre du produit, dans lequel l'enfant pourrait tomber ou se retrouver coincé et suffoquer. </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Lits d'enfants de type « cododo »</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Le présent rappel vise des lits d'enfants de type « cododo » de marque Bednest, fabriqués par Bednest Ltd. Un des côtés du lit d'enfants est plus bas que les autres afin qu'il puisse être placé près d'un lit et qu'il soit facile de prendre soin d'un bébé ou de le nourrir.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_organizationName</td>
+	<td>Bednest Ltd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_address</td>
+	<td>49 Featherstone Street</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_postalCode</td>
+	<td>EC1Y 8SY</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=productLabel_lstCountry</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_otherCountry</td>
+	<td>England</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
+	<td>label=Achat neuf</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_organizationName</td>
+	<td>Walmart</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_address</td>
+	<td>640, boul. Maloney Ouest</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_city</td>
+	<td>Gatineau</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_telephoneNumber</td>
+	<td>819-246-8808 </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_postalCode</td>
+	<td>J8P 7M4</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_lkpReportedIncidentId</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Soumettez-le en ligne.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

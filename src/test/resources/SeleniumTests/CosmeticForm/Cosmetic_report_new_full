@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=New</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_industryProductIdentifier</td>
+	<td>Reference ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Olay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_0</td>
+	<td>Olay #2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>A popular cosmetic brand used by many women.</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=otherProduct_addAnotherName</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_1</td>
+	<td>Olay #3</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_3</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_12</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_6</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_26</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_24</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Olay Company</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>1 Main St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>K2M 2M3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Prince Edward Island</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>website1.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Tracy Lim</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Supervisor</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>t@lim.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-999-4444</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>613-999-4445</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_sameAsNotifier_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Distributor</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_1</td>
+	<td>label=Retailer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_1</td>
+	<td>Bayshore</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_1</td>
+	<td>100 Richmond Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_1</td>
+	<td>Boston</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_1</td>
+	<td>K3M 2M6</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_1</td>
+	<td>label=United States</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstState_1</td>
+	<td>label=Indiana</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_1</td>
+	<td>website2.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_1</td>
+	<td>Dan Lan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_1</td>
+	<td>Saleman</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_1</td>
+	<td>dan@lan.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_1</td>
+	<td>613-777-4444</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_1</td>
+	<td>613-777-4445</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_2</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_2</td>
+	<td>Manufacturer 007</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_2</td>
+	<td>007 Carling Ave.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_2</td>
+	<td>Beijing</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_2</td>
+	<td>300100</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_2</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_otherCountry_2</td>
+	<td>China</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_region_2</td>
+	<td>Huabei District</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_2</td>
+	<td>www.m007.cn</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_2</td>
+	<td>Jack Li</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_2</td>
+	<td>Manager</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_2</td>
+	<td>jack.li@m007.cn</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_2</td>
+	<td>86-10-1234567</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_2</td>
+	<td>86-10-9654321</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>Water</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=ingredient_addIngredient</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_1</td>
+	<td>Chlorine</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_1</td>
+	<td>label=4 = 1%-3%</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=ingredient_mayContain_1</td>
+	<td></td>
+</tr>
+</tbody></table>
+</body>
+</html>

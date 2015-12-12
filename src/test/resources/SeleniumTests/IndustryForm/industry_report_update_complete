@@ -22,14 +22,9 @@
 	<td>2013-000002</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>id=report_purpose_1</td>
-	<td></td>
-</tr>
-<tr>
-	<td>click</td>
-	<td>id=report_purpose_2</td>
-	<td></td>
+	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=14(2) - Information regarding incident (Section 7 not required)</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -38,8 +33,8 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpProductTypeId</td>
-	<td>label=Carpet</td>
+	<td>id=report_lkpGovernanceId</td>
+	<td>label=Carpets</td>
 </tr>
 <tr>
 	<td>type</td>

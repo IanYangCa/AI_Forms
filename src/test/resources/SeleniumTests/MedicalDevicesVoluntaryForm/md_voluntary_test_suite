@@ -9,7 +9,9 @@
 <table id="suiteTable" cellpadding="1" cellspacing="1" border="1" class="selenium"><tbody>
 <tr><td><b>Test Suite</b></td></tr>
 <tr><td><a href="md_voluntary_report_new_mandatory">md_voluntary_report_new_mandatory</a></td></tr>
-<tr><td><a href="md_voluntary_report_new_complete">md_voluntary_report_new_complete</a></td></tr>
+<tr><td><a href="md_voluntary_report_new_full">md_voluntary_report_new_full</a></td></tr>
+<tr><td><a href="md_voluntary_report_new_full_fr">md_voluntary_report_new_full_fr</a></td></tr>
+<tr><td><a href="md_voluntary_report_new_mandatory_fr">md_voluntary_report_new_mandatory_fr</a></td></tr>
 </tbody></table>
 </body>
 </html>

@@ -298,7 +298,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render-affected-persons>
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}}</h3></div>
                 <div class="panel-body">
                      <div class="row">
@@ -580,7 +580,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                    </div>
              </div>
              <div class="col-md-6 pull-right">
-                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId"><span class="field-name">De qui avez-vous obtenu le produit</span></label>
+                  <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">De qui avez-vous obtenu le produit</span><br/><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
                        <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                <option value="">Sélectionnez de qui avez-vous obtenu le produit</option>
                                <option ng-repeat="obj in lstPrdctFrmWhmConsumerF" value="{{obj.id}}">{{obj.name}}</option>
@@ -707,16 +707,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                          <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                          <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>                    
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}} </span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
-                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                         ng-options="obj.id as obj.name for obj in lstDocumentTypesF">
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesF" value="{{obj.id}}">{{obj.name}}</option>
                                  </select>
                             </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
@@ -987,6 +987,8 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
 	
     validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+    
+    validateWhereGotPrdctContactContext("Obligatoire si d'autre champs de cette section sont remplis.");
 });
 </script>
 <!--<![endif]-->

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08">
+    <form>
+        <formIdentifier>CPS-SPC-0001.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <lkpProductTypeId>52183</lkpProductTypeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51605</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1531</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51746</lkpContactContextId>
+        <lkpReltnshpAffctdPrsnId>51759</lkpReltnshpAffctdPrsnId>
+        <personName>Jane Doe</personName>
+        <address>100 Main St.</address>
+        <city>Ottawa</city>
+        <postalCode>K1K 0A0</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <faxNumber>222-222-6666</faxNumber>
+        <telephoneNumber>222-222-5555</telephoneNumber>
+        <email>jane.doe@hotmail.com</email>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpGenderId>52393</lkpGenderId>
+                <ageMths>15</ageMths>
+                <lkpIncidentTypeId>51620</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52135</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
+                <lkpBodyPartId>51581</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52392</lkpGenderId>
+                <ageMths>480</ageMths>
+                <lkpIncidentTypeId>51622</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52144</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52305</lkpTreatmentTypeId>
+                <lkpBodyPartId>51587</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-02</incidentExperiencedDate>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpGenderId>52393</lkpGenderId>
+                <ageMths>420</ageMths>
+                <lkpIncidentTypeId>51623</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52146</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52304</lkpTreatmentTypeId>
+                <lkpBodyPartId>51596</lkpBodyPartId>
+                <incidentExperiencedDate>2015-05-03</incidentExperiencedDate>
+            </affectedPerson>
+        </affectedPersons>
+        <numberAffectedPersons>3</numberAffectedPersons>
+        <incidentDescription>Bad incident.</incidentDescription>
+    </incident>
+    <product>
+        <productBrandName>Product ABC</productBrandName>
+        <modelNumber>M007</modelNumber>
+        <serialNumber>111-234-5978</serialNumber>
+        <dateCode>300</dateCode>
+        <upc>987654321</upc>
+        <certification>US Standards</certification>
+        <batchNumber>010</batchNumber>
+        <productDescription>This is the product description.</productDescription>
+    </product>
+    <productLabel>
+        <lkpContactContextId>51765</lkpContactContextId>
+        <organizationName>Manufacturer M</organizationName>
+        <address>340 Legget Dr.</address>
+        <city>Vancouver</city>
+        <postalCode>K0K 0A1</postalCode>
+        <country>United States</country>
+        <provinceRegion>Arizona</provinceRegion>
+        <website>www.website.com</website>
+        <email>a@b.com</email>
+        <telephoneNumber>140-598-7891</telephoneNumber>
+        <faxNumber>140-598-7880</faxNumber>
+    </productLabel>
+    <whereGotPrdct>
+        <lkpContactContextId>52397</lkpContactContextId>
+        <organizationName>B Company</organizationName>
+        <address>300 5th Ave.</address>
+        <city>Beijing</city>
+        <postalCode>300489</postalCode>
+        <country>China</country>
+        <provinceRegion>B Region</provinceRegion>
+        <website>aaa.net</website>
+        <email>e@b-company.com</email>
+        <telephoneNumber>004-459-7891</telephoneNumber>
+        <faxNumber>004-459-9999</faxNumber>
+        <acquiredProductDate>2015-03-05</acquiredProductDate>
+    </whereGotPrdct>
+    <admin>
+        <lkpHowAwareIncdtId>937</lkpHowAwareIncdtId>
+        <lkpReportedIncidentId>52428</lkpReportedIncidentId>
+    </admin>
+</package>

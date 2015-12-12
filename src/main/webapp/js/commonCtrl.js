@@ -437,13 +437,11 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Wisconsin", "name": "Wisconsin"},
        {"id": "Wyoming", "name": "Wyoming"}
        ], 
-	 	lstSubmitOptions : [
-	    {"id": "1", "name": "Burn to CD/DVD and submit by post."},                
+	 	lstSubmitOptions : [	                   
 	    {"id": "2", "name": "Print and submit by post."},   
 	    {"id": "0", "name": "Submit online."}
 	   ], 
-	   lstSubmitOptionsF : [
-	   {"id": "1", "name": "Gravez-le sur un CD/DVD et envoyez-le par courrier."},                
+	   lstSubmitOptionsF : [	                 
 	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
 	   {"id": "0", "name": "Soumettez-le en ligne."}
 	   ], 
@@ -817,7 +815,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
-	
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") { 
+		     		alertMsg1 = "Form submission was successful, this has been assigned a case number of: ";
+		     		alertMsg2 = " and a submission number of: ";
+		     		alertMsg3 = "Form submission failed! ";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Succès de la soumission de ce formulaire, ceci est le Nº de cas assigné: ";
+		  	 		alertMsg2 = " et le Nº de soumission: ";
+		     		alertMsg3 = "Échec de la soumission de ce formulaire! ";
+		  	 	}
+		     	
 				var formData = {};
 				var arrayLength;
 				if (!!sections) {
@@ -850,8 +859,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
                 //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
-				var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';
-				
+                var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
@@ -899,12 +907,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					var submissionNo = data.submissionNumber;
 					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
-					alert("Form submission was successful, this has been assigned a case number of: " + caseNo + " and a submission number of: " + submissionNo);
+					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 				}).error(function (data, status, headers, config, scope) {
-					alert("Form submission failed! " + status);
+					alert(alertMsg3 + status + ".");
 				});
-			},
-			
+			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var arrayLength;
@@ -1025,56 +1032,64 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					});
 				});	
 			},
-			updateCheckBoxValue: function(scope, checkBoxArrays,language)
+			updateCheckBoxValue: function(scope, checkBoxArrays)
 			{				
-					if (!!checkBoxArrays) 
-					{			
-						var arrayLength = checkBoxArrays.length;
-						for (var i = 0; i < arrayLength; i++) {
-							var fields = checkBoxArrays[i].fields;
-							var sectionLst = checkBoxArrays[i].section;
-							var scopeArrayE = checkBoxArrays[i].scopeArrayE;
-							var scopeArrayF = checkBoxArrays[i].scopeArrayF;
-							
-						 	var sectionsArr = sectionLst.split('.');
-						 	var section= scope[sectionsArr[0]];
-						 	var subSection;
-						 	sectionsArr[0]="";
-							//Retrieve scope section based on section string e.g (report.reportPurpose)
-						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
-							//Retrieve list of fields to updated (set is isSelected to true)				
-							//Retrieve reference to checkbox and set isSelected to true
-							var scopeArray =scope[scopeArrayE];
-						 	if(language=="en")
-						 	{
-						 		 scopeArray =scope[scopeArrayE];
-						 	}
-						 	else if(language=="fr")
-						 	{
-						 		 scopeArray =scope[scopeArrayF];
-						 	}
-								$(fields).each(function()
-								{
-									var idList = section[this.name];	
-										$(scopeArray).each(function()
-										{	 
-											var outerThis = this;	
-											//Loop through array of retreived list of selected ids
-											$(idList).each(function()
-											{
-												if(outerThis.id==this)
-												{
-													outerThis.isSelected=true;
-												}
-											});
-										});
-								});
+				if (!!checkBoxArrays) {
+					var language = $("html").attr("lang");
+					
+					for (var i = 0; i < checkBoxArrays.length; i++) {
+						var fields = checkBoxArrays[i].fields;
+						var sectionLst = checkBoxArrays[i].section;
+						
+						var scopeArrayName;
+						if (language == "en") {
+							scopeArrayName = checkBoxArrays[i].scopeArrayE;
+						} else {
+							scopeArrayName = checkBoxArrays[i].scopeArrayF;
 						}
-					}				
+						
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section = scope[sectionsArr[0]];
+					 	var subSection;
+					 	sectionsArr[0] = "";
+					 	
+						// Retrieve scope section based on section string e.g (report.reportPurpose)
+					 	section = this.retrieveLastSectionInSectionList(sectionsArr, section, null, null);
+					 	
+						// Retrieve list of fields to updated (set is isSelected to true)				
+						// Retrieve reference to checkbox and set isSelected to true
+						var scopeArray = scope[scopeArrayName];
+						$(fields).each(function() {
+							var idList = section[this.name];							
+
+							$(scopeArray).each(function() {
+								var outerThis = this;
+								
+								// Loop through array of retreived list of selected ids
+								$(idList).each(function() {
+									if (outerThis.id == this) {
+										outerThis.isSelected = true;
+									}
+								});
+							});
+						});
+					}
+				}
+				scope.$apply();
 			},
-			
-			formDataImport: function(scope,checkBoxArrays,language) {
-				
+			formDataImport: function(scope, checkBoxArrays) {
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") {
+		     		alertMsg1 = "Form data loaded from file.";
+		     		alertMsg2 = "Unable to read data file.";
+		     		alertMsg3 = "No data file selected!";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Les données ont été importées dans le formulaire.";
+		  	 		alertMsg2 = "Ce fichier ne peut être lu.";
+		     		alertMsg3 = "Aucun fichier n'a été sélectionné!";
+		  	 	}
+
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
 				var thisTemp = this;			
@@ -1089,118 +1104,41 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
                                 }
                                 return value;
                             });
-                          //  scope.$apply(function () {
-//                            for(var i=0,len=jsonDoc.contacts.contact.length;i<len;i++)
-//                            	{
-                         //   	scope.cont = jsonDoc.contacts.contact[i];
-                            //	var contact2=jsonDoc.contacts.contact[i+1];
-                            //	scope.$apply(function(){
-                            	
-//                            	scope.contacts.contact[i]=jsonDoc.contacts.contact[i];
-//                            	scope.$apply();
-//form now                            	for(var j=0,len=scope.contacts.contact.length;j<len;j++)
-//                            	{
-//                            		scope.contacts.contact[j].lstCountry=scope.contacts.contact[i].lstCountry;
-//                            	}
-////         good                   	 angular.forEach(scope.contacts.contact, function(cont, key) {
-////                            		 if(cont==contact)
-////                            			 {
-////                            			 cont.lstCountry=contact.lstCountry;
-////                                		 cont.lkpContactContextId=contact.lkpContactContextId;
-////                            			 }
-////                            		  });                            
-//                            	// scope.contacts.contact[i].lstCountry=contact.lstCountry;
-//                            		//contact1.lstCountry=contact.lstCountry+i;
-//                            	
-//                            	 
-//                            //	$scoscope.contacts.contact.push(contact2);
-//                            //	});
-//                        //    	alert("asdf" +cont.country);
-//--forn ow                            	}
-                        //    });
-//                            for(var i=0,len=jsonDoc.ingredients.ingredient.length;i<len;i++)
-//                        	{
-//                            	//var ingred1=jsonDoc.ingredients.ingredient[i];
-//                        	//scope.ingred=;
-//                        //	var contact2=jsonDoc.contacts.contact[i+1];
-//                        //	scope.$apply(function(){
-//                        	scope.ingredients.ingredient.push(jsonDoc.ingredients.ingredient[i]);
-//                        	scope.ingredients
-//                        	scope.$apply();
-//                        	for(var j=0,len=scope.ingredients.ingredient.length;j<=i;j++)
-//                        	{
-//                        		scope.ingredients.ingredient[j].range=j;
-//                        	}
-//                        	 angular.forEach(scope.ingredients.ingredient, function(ingred, key) {
-//                        		 
-//                        		 ingred.lkpIngredientValidationId=ingredient.lkpIngredientValidationId;
-//                        	    });
-                        //	scope.ingredients.ingredient[i].range=ingredient.range;
-                        //	ingred.lkpIngredientValidationId=ingredient.lkpIngredientValidationId+i;
-                        	
-                        //	$scoscope.contacts.contact.push(contact2);
-                        //	});
-                        //	alert("asdf"+i);
-                      //  	}
-                     //   }); //end of scope aply
-                          //  var contacts=scope.contacts;
-                       //     alert("keyf",jsonDoc["contacts"].contact);
                             
-//                        scope.$apply(function () {
-//                        	var t=jsonDoc["contacts"];
-//                        	angular.forEach(t,function(value,key)
-//                        			{
-//	                        	angular.forEach(t["contact"],function(value,key)
-//	                        			{
-//	                        	//	console.log("key:"+key);
-//	                        	//	console.log("value:"+value);
-//	                        			});
-//                        });
-//                        	
-//                       // 	scope["contacts"]=jsonDoc["contacts"]
-//                        //    Set repeat blocks
-////                            for (var name in scope.repeatSections) {
-////                                var sectionNames = scope.repeatSections[name];
-////                                var repeater = getArbitraryProperty(scope, sectionNames);
-////                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
-////                                repeater.splice(0,repeater.length);
-////                                for (var item in newData) {
-////                                    var tyco = newData[item];
-////                                    repeater.push(newData[item]);
-////                                }
-////                            }
-//                        });
+                        scope.$apply(function () {
+                        	
+                            //Set repeat blocks
+                            for (var name in scope.repeatSections) {
+                                var sectionNames = scope.repeatSections[name];
+                                var repeater = getArbitraryProperty(scope, sectionNames);
+                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
+                                repeater.splice(0,repeater.length);
+                                for (var item in newData) {
+                                    var tyco = newData[item];
+                                    repeater.push(newData[item]);
+                                }
+                            }
+                        })
 
-						scope.$apply(function () {
+                        scope.$apply(function () {
 
                             //Load data
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
-                                	//if(name!="contacts" && name!='ingredients')
                                     scope[name] = jsonDoc[name];
-                                    //scope[name].contact[i]
-                                    if(name==="contacts")
-                                    {
-                                    	for(var i=0;i<scope[name].contact.length; i++)
-                                    		{
-                                    		scope[name].contact[i].lstCountry="Canada";
-                                    		scope[name].contact[i].lstProvince="ontario";
-                                    		alert("indsie" +scope[name].contact[i].lstCountry);//var i=i+jsonDoc[name].contact[i].lstCountry;
-                                    		}
-                                    }
                                 }
-							}
-						});
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays,language);
-						alert("Form data loaded from file");
+                            }
+						})
+						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+						alert(alertMsg1);
 					}
 					
 					reader.onerror = function() {
-						alert("Unable to read data file");
+						alert(alertMsg2);
 					}
 					reader.readAsText(file);
 				} else {
-					alert("No data file selected!");
+					alert(alertMsg3);
 				}
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
@@ -1246,16 +1184,16 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
 		duplicationMsg_en : '******Duplicate file found.  File(s) have not been uploaded*****',
 		mimeTypeNotAcceptMsg_en : '******Mimetype is not accepted.  *****',
-		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 100MB****',
+		totalFileSizeMaxExceedMsg_en : '****Maximum size limit has occured.  File(s) have not been uploaded.  Total file size cannot be greater than 70MB****',
 		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
 		fileNameLengthExceedMsg_en : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters ****',
 		fileUploadSuccessMsg_en:'************File upload successful***********',		
 		
 		duplicationMsg_fr : '******Un double de ce fichier a été trouvté.  Fichier(s) ne peut pas être téléchargé(s)***** (fr)',
 		mimeTypeNotAcceptMsg_fr : '******Type de fichier non accepté.  *****(fr)',
-		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s) .  Taille maximale permise ne peut excéder 100Mo****(fr)',
+		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s).  Taille maximale permise ne peut excéder 70Mo****(fr)',
 		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
-		fileNameLengthExceedMsg_fr : '****Maximum filename length has occured.  File(s) have not been uploaded. Single file name cannot be greater than 128 characters **** (fr)',
+		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** (fr)',
 		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
 	};
 });
@@ -1278,7 +1216,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		fileNameMsg_fr:'Nom de fichier',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
-		docTypeReminderMsg_fr:'Reminder'
+		docTypeReminderMsg_fr:'Rappel'
 	};
 });
 

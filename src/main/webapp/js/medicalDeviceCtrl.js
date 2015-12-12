@@ -71,6 +71,29 @@ formApp.directive('setRequiredStatus', [
         }
     ]);
 
+formApp.directive('checkAssignCaseNo', function() {
+	return {
+		require: 'ngModel',
+		link: function(scope, ele, attrs) {
+			scope.$watch(attrs.ngModel, function() {
+				var assignCaseNoValue = ele.val();
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var deviceArrayLength = scope.devices.device.length;
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (deviceArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							scope.devices.device[i].assignCaseNo = caseNumbers[i];
+						}
+					}
+				}
+			});
+		}
+	}
+});
+
 //watch for changes in the incident country drop down menu.  
 //If selection is 'other' make the 'other country" field mandatory
 formApp.directive('checkCountry', function(){
@@ -545,18 +568,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF REPORTER TYPE AND REPORT TYPE FUNCTIONS---------------------------------------------------------------------------
 	
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
 	$scope.populateCaseNumber = function (value) {
-		if($scope.device!=undefined)
-		{
-			if ((value != null) && (value == 52387)) {
+		if ($scope.devices != undefined) {
+			var deviceArrayLength = $scope.devices.device.length;
+			
+			if ((value != null) && (value == 545601)) {
 	    		// Report type: "Update".
-	    		$scope.device.caseNoAssigned = $scope.device.caseNo;
+				
+	    		var assignCaseNoValue = $scope.form.assignCaseNo;
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (deviceArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							$scope.devices.device[i].caseNo = caseNumbers[i];
+						}
+					}
+				}
 	    	} else {
 	    		// Report type: "New".
-	    		$scope.device.caseNoAssigned = "";
+	    		
+	    		// Do nothing now.
 	    	}
 		}	    	
 	};
+	
 	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
@@ -694,6 +736,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedDevices', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+    		errorMessage2 = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+			errorMessage2 = "Wrong format for this field. Use this format: ex. 2014-000001.";
+		}
+    	
     	// Set focus on the first element of the newly added device block.
     	// Note: args[0] is the current index ng repeat (device).
     	
@@ -706,6 +759,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	      	} else if (reportTypeId == "545601") {
     			angular.element("#device_caseNo_" + args[0]).focus();
     		}
+	      	
+	      	validateOrganizationContactContext(args[0], "0", errorMessage);
+	      	validateDeviceCaseNumber(args[0], errorMessage2);
     	}
     });
     
@@ -733,6 +789,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.$on('ngRepeatFinishedOrganizations', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+		}
+    	
     	// Set focus on the first element of the newly added affected person block.
     	// Note: args[0] is the parent index of ng repeat (device), 
     	// args[1] is the current index ng repeat (organization).
@@ -741,6 +806,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[1] != 0) {
     		angular.element("#organization_lkpContactContextId_" + args[0] + args[1]).focus();
+    		validateOrganizationContactContext(args[0], args[1], errorMessage);
     	}
     });
     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------
@@ -1224,7 +1290,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                                {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'form', 'fields': [{'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
      
      $scope.nameSpace="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08";
@@ -1309,18 +1375,75 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 // YYYY-xxxxxx, ex. 2014-000001.
-function validateDeviceCaseNumber(caseNoId, errorMessage) {
+function validateDeviceCaseNumber(index, errorMessage) {
 	$.validator.addMethod("caseNoRegex", function(value, element, regexpr) {
 	    return this.optional(element) || regexpr.test(value);
 	}, errorMessage);
 	
-	$("#" + caseNoId).each(function () {
+	$("#device_caseNo_" + index).each(function () {
 		$(this).rules('add', {
 			required: true,
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
 		});
 	});
-}	
+}
+
+function validateComplainantTypeContactContext(errorMessage) {
+	$("#complainant_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#complainant_personName").val().length !== 0 ||
+				       $("#complainant_telephoneNumber").val().length !== 0 ||
+				       $("#complainant_email").val().length !== 0 ||
+				       $("#complainant_address").val().length !== 0 ||
+				       $("#complainant_city").val().length !== 0 ||
+				       $("#complainant_postalCode").val().length !== 0 ||
+				       $("#complainant_lstCountry").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
+
+function validateOrganizationContactContext(parentIndex, index, errorMessage) {
+	var contactContextId 	= "#organization_lkpContactContextId_" + parentIndex + index;
+	var organizationName 	= "#organization_organizationName_" + parentIndex + index;
+	var identifier 			= "#organization_organizationIdentifier_" + parentIndex + index;
+	var address 			= "#organization_address_" + parentIndex + index;
+	var city 				= "#organization_city_" + parentIndex + index;
+	var postalCode 			= "#organization_postalCode_" + parentIndex + index;
+	var lstCountry 			= "#organization_lstCountry_" + parentIndex + index;	
+	var personName 			= "#organization_personName_" + parentIndex + index;
+	var titleWithinOrg		= "#organization_titleWithinOrganization_" + parentIndex + index;
+	var email 				= "#organization_email_" + parentIndex + index;
+	var telphoneNumber 		= "#organization_telephoneNumber_" + parentIndex + index;
+	var lkpCntctCntxtId 	= "#organization_lkpCntctCntxtId_" + parentIndex + index;
+	var reportedDate 		= "#organization_reportedDate_" + parentIndex + index;
+	
+	$(contactContextId).each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $(organizationName).val().length !== 0 ||
+				       $(identifier).val().length !== 0 ||
+				       $(address).val().length !== 0 ||
+				       $(city).val().length !== 0 ||
+				       $(postalCode).val().length !== 0 ||
+				       $(lstCountry).val().length !== 0 ||
+				       $(personName).val().length !== 0 ||
+				       $(titleWithinOrg).val().length !== 0 ||
+				       $(email).val().length !== 0 ||
+				       $(telphoneNumber).val().length !== 0 ||
+				       $(lkpCntctCntxtId).val().length !== 0 ||
+				       $(reportedDate).val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

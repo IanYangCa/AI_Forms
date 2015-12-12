@@ -1,356 +1,198 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08">
-	<form>
-		<formIdentifier>MD-IM-0002.08</formIdentifier>
-		<formLang>512052</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>545600</lkpReportTypeId>
-		<reportPurposes>
-			<lkpPurposeId>545634</lkpPurposeId>
-			<lkpPurposeId>545637</lkpPurposeId>
-		</reportPurposes>
-		<submitterFileNumber>abcé22222222222222222222222222222222222222222222222222222222
-		</submitterFileNumber>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
-		<prgrmId>3</prgrmId>
-		<lkpCaseTypeId>545590</lkpCaseTypeId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<lkpContactContextId>51749</lkpContactContextId>
-		<organizationName>Entreprise Noname avec des caractères grecs , Ϟ, ϟ,
-			Ϡ, ϡ</organizationName>
-		<organizationIdentifier>287245</organizationIdentifier>
-		<address>100 rue principale
-			mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm
-		</address>
-		<city>Gatineau nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</city>
-		<postalCode>K1K 0A0 00</postalCode>
-		<country>Canada</country>
-		<provinceRegion>Nunavut</provinceRegion>
-		<personName>Jean_marc Bellemare Croc mort dddddddddddddddddddd
-		</personName>
-		<titleWithinOrganization>Chef de bande d&#x27;indien
-			ddddddddddddddddddddddddddd</titleWithinOrganization>
-		<telephoneNumber>1-222-222-5555-66666666666666666666666666666666666
-		</telephoneNumber>
-		<faxNumber>1-222-222-5555-77777777777777777777777777777777777
-		</faxNumber>
-		<email>chefdebande@symapatico.caaaaaaaaaaaaaaaaaaaaaaaaaa</email>
-		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
-	</submitter>
-	<complainant>
-		<lkpContactContextId>51769</lkpContactContextId>
-		<personName>John Smith autre plaignant ddddddddddddddddddddddd
-		</personName>
-		<telephoneNumber>333-333-4444-6666666666666666666666666666666666666
-		</telephoneNumber>
-		<email>john.smith@email.commmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</email>
-		<address>200 Avenue du lac cccccccccccccccccccc
-			laccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-		</address>
-		<country>États-Unis</country>
-		<provinceRegion>Alaska</provinceRegion>
-		<city>Akawsasneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</city>
-	</complainant>
-	<incident>
-		<affectedPersons>
-			<affectedPerson>
-				<lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
-				<lkpIncidentTypeId>546608</lkpIncidentTypeId>
-				<weightKgs>89</weightKgs>
-				<lkpGenderId>52393</lkpGenderId>
-			</affectedPerson>
-			<affectedPerson>
-				<lkpReltnshipToIncidentId>546648</lkpReltnshipToIncidentId>
-				<lkpIncidentTypeId>546609</lkpIncidentTypeId>
-				<ageMths>60</ageMths>
-				<weightKgs>5.44</weightKgs>
-				<lkpGenderId>52392</lkpGenderId>
-			</affectedPerson>
-		</affectedPersons>
-		<incidentDescription>Secteur Burgham – Le 27 janvier 2013 vers 12 h
-			35, les pompiers de la ville de Gatineau ont été appelés à répondre
-			pour de la fumée résidentielle au 145 rue Albert. À l’arrivée des
-			premières unités sur les lieux, ils ont vérifié activement la
-			résidence afin de trouver la provenance de celle-ci. Ils ont
-			rapidement constaté qu’un foyer d’incendie faisait rage dans la
-			résidence avoisinante soit le 147 rue Albert. Par chance, le travail
-			rapide et efficace des intervenants sur les lieux à limiter les
-			dommages a un seul logement. Le montant des dommages demeure toujours
-			inconnu pour le moment. Plus d’information à venir. L’incendie a
-			causé 65 000$ de dommage. Personne n’a été blessé. Le couple a été
-			pris en charge par la Croix Rouge. Le service des incendies, désire
-			rappeler qu’il est important d’utiliser une friteuse et de ne jamais
-			laisser sans surveillance une cuisinière en marche. Les locataires
-			doivent s’assurer du bon fonctionnement de l’avertisseur de fumée de
-			leur logement. Vingt-quatre personnes ont été évacués de leurs
-			logements après qu’un brasier est éclaté dans leur immeuble à
-			logements. Les pompiers de Gatineau ont été appelés vers 00 h 50,
-			dans la nuit de jeudi à vendredi, à se rendre au 50 rue
-			Georges-Bilodeau pour un début d’incendie. Lorsque les pompiers sont
-			arrivés sur place, l’incendie était en progression dans l’appartement
-			#4. Une vérification a été effectuée afin de s’assurer que les
-			locataires étaient tous évacués. Une attaque agressive a permis de
-			limiter la propagation de l’élément destructeur au logement
-			d’origine. Au total, 24 personnes furent évacuées. La croix rouge a
-			été demandée sur place afin de reloger trois personnes. Personne n’a
-			été blessé. L’incendie a été déclaré sous contrôle vers 1 h 40.
-			L’incendie est d’origine accidentelle et les dommages sont évalués à
-			31 125 $.</incidentDescription>
-		<lkpEnvironmentId>545502</lkpEnvironmentId>
-		<country>Birmingham fffffffffffffffffffffffffffffffffffffff</country>
-		<provinceRegion>région de Birmingham fffffffffffffffffffffffffffff
-		</provinceRegion>
-		<incidentContributingFactors>Manque d&#x27;attention et insouciance,
-			Manque d&#x27;attention et insouciance, Manque d&#x27;attention et
-			insouciance, Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance,Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance, Manque d&#x27;attention et
-			insouciance, Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance,Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance, Manque d&#x27;attention et
-			insouciance, Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance,Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance, Manque d&#x27;attention et
-			insouciance, Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance,Manque
-			d&#x27;attention et insouciance,Manque d&#x27;attention et
-			insouciance,Manque d&#x27;attention et insouciance, Manque
-			d&#x27;attention et insouciance, Manque d&#x27;attention et
-			insouciance, Manque d&#x27;attention et insouciance,
-		</incidentContributingFactors>
-		<deviceContributingFactors>Détecteur de fumée défectueux, Détecteur de
-			fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux,Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée
-			défectueux, Détecteur de fumée défectueux, Détecteur de fumée
-			défectueux, Détecte</deviceContributingFactors>
-		<incidentOccuredDate>2013-01-27</incidentOccuredDate>
-		<awareOfIncidentDate>2013-01-27</awareOfIncidentDate>
-	</incident>
-	<devices>
-		<device>
-			<organizations>
-				<organization>
-					<lkpContactContextId>51749</lkpContactContextId>
-					<organizationName>Importateur ABC</organizationName>
-					<organizationIdentifier>36099</organizationIdentifier>
-					<address>500 March Rd.</address>
-					<city>Montréal</city>
-					<postalCode>B3L 3K3</postalCode>
-					<country>Canada</country>
-					<provinceRegion>Québec</provinceRegion>
-					<personName>Paméla Beauséjour</personName>
-					<titleWithinOrganization>Commis</titleWithinOrganization>
-					<email>pam.bausejour@outlook.com</email>
-					<telephoneNumber>514-777-9999</telephoneNumber>
-					<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-					<reportedDate>2015-03-05</reportedDate>
-				</organization>
-				<organization>
-					<lkpContactContextId>51751</lkpContactContextId>
-					<organizationName>Fabricant 2 - produit 1</organizationName>
-					<organizationIdentifier>294</organizationIdentifier>
-					<address>420 Eagleson St.</address>
-					<city>Calgary</city>
-					<country>Canada</country>
-					<provinceRegion>Alberta</provinceRegion>
-					<personName>Emily Clay</personName>
-					<titleWithinOrganization>Madame</titleWithinOrganization>
-					<email>emily.clay@outlook.com</email>
-					<telephoneNumber>1-361-444-6666</telephoneNumber>
-					<lkpCntctCntxtId>1502</lkpCntctCntxtId>
-					<reportedDate>2015-04-05</reportedDate>
-				</organization>
-			</organizations>
-			<manufacturer>
-				<lkpContactContextId>51751</lkpContactContextId>
-				<organizationName>Fabricant principal JJKTRE</organizationName>
-				<organizationIdentifier>234678</organizationIdentifier>
-				<address>400 Carling Ave.</address>
-				<city>Ottawa</city>
-				<postalCode>K1K 0A0</postalCode>
-				<country>Canada</country>
-				<provinceRegion>Ontario</provinceRegion>
-				<personName>Bill Owen</personName>
-				<titleWithinOrganization>Mr.</titleWithinOrganization>
-				<email>bill.owen@webemail.com</email>
-				<telephoneNumber>444-888-9999</telephoneNumber>
-				<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-				<reportedDate>2015-03-01</reportedDate>
-			</manufacturer>
-			<productBrandName>Instrument 1
-				ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd
-			</productBrandName>
-			<regulatoryIdentifier>ident
-				23333333333333333333333333333333333333333333</regulatoryIdentifier>
-			<modelNumber>cat no 8888888888888888888888888888888888888888888
-			</modelNumber>
-			<lkpProductRegulatoryId>545612</lkpProductRegulatoryId>
-			<softwareNameAndVersion>logicu ver
-				4.55555555555555555555555555555555555555555555555
-			</softwareNameAndVersion>
-			<serialNumber>série 745638955555555555555555555555555555555
-			</serialNumber>
-			<gmdnIdentifier>GMDN
-				4290765421111111111111111111111111111111111111111111111
-			</gmdnIdentifier>
-			<uniqueProductIdentifier>code uni
-				777777777777777777777777777777777777777777777777777
-			</uniqueProductIdentifier>
-			<batchNumber>lot 42309765444444444444444444444444444444444
-			</batchNumber>
-			<lkpProductStatusId>543878</lkpProductStatusId>
-			<productLicenseNumber>homo 333333333333333</productLicenseNumber>
-			<emittingRadiation>1502</emittingRadiation>
-			<singleUse>1501</singleUse>
-			<reprocessedFlg>1502</reprocessedFlg>
-			<availableForEvaluationFlg>1502</availableForEvaluationFlg>
-		</device>
-		<device>
-			<organizations>
-				<organization>
-					<lkpContactContextId>51749</lkpContactContextId>
-					<organizationName>Importateur du deuxième instrument
-					</organizationName>
-					<organizationIdentifier>456</organizationIdentifier>
-					<address>230 Cooper St.</address>
-					<city>Saskatoon</city>
-					<postalCode>P0P 3P3</postalCode>
-					<country>Canada</country>
-					<provinceRegion>Manitoba</provinceRegion>
-					<personName>Ben Day</personName>
-					<titleWithinOrganization>Monsieur</titleWithinOrganization>
-					<email>ben.day@gmail.com</email>
-					<telephoneNumber>1-333-888-4561</telephoneNumber>
-					<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-					<reportedDate>2015-04-05</reportedDate>
-				</organization>
-			</organizations>
-			<manufacturer>
-				<lkpContactContextId>51751</lkpContactContextId>
-				<organizationName>Fabicant principal -instrument 2
-				</organizationName>
-				<organizationIdentifier>789</organizationIdentifier>
-				<address>200 Queen St.</address>
-				<city>Victoria</city>
-				<postalCode>O2O 9L3</postalCode>
-				<country>Canada</country>
-				<provinceRegion>Manitoba</provinceRegion>
-				<personName>Jessy Cook</personName>
-				<titleWithinOrganization>Directeur général</titleWithinOrganization>
-				<email>jessy.cook@hotmail.com</email>
-				<telephoneNumber>1-983-489-4444</telephoneNumber>
-				<lkpCntctCntxtId>1502</lkpCntctCntxtId>
-				<reportedDate>2015-04-08</reportedDate>
-			</manufacturer>
-			<productBrandName>Instrument no 2</productBrandName>
-			<regulatoryIdentifier>35440</regulatoryIdentifier>
-			<modelNumber>mod♪le:589</modelNumber>
-			<lkpProductRegulatoryId>545610</lkpProductRegulatoryId>
-			<softwareNameAndVersion>spec 45</softwareNameAndVersion>
-			<serialNumber>005-999</serialNumber>
-			<gmdnIdentifier>251-486</gmdnIdentifier>
-			<uniqueProductIdentifier>987456</uniqueProductIdentifier>
-			<batchNumber>Lot 530</batchNumber>
-			<lkpProductStatusId>538227</lkpProductStatusId>
-			<productLicenseNumber>486</productLicenseNumber>
-			<emittingRadiation>1502</emittingRadiation>
-			<singleUse>1502</singleUse>
-			<reprocessedFlg>545658</reprocessedFlg>
-			<availableForEvaluationFlg>1502</availableForEvaluationFlg>
-		</device>
-	</devices>
-	<investigation>
-		<investigativeActionsTimeline>Une enquête du Service de police de la
-			Ville de Gatineau, par l’entremise du Service de contrôle animalier,
-			est en cours pour faire la lumière sur un incident où un homme s’est
-			fait attaquer par deux chiens.Alors que l’homme de 30 ans marchait
-			paisiblement en direction est sur la rue Booth vers 11 h le vendredi
-			18 septembre, il s’est subitement fait attaquer par deux chiens en
-			face du 8, rue Booth, dans le secteur de Hull. À leur arrivée, les
-			premiers policiers constatent le sérieux des blessures. En effet,
-			bien qu’on ne craint pas pour la vie de la victime, les lacérations
-			et morsures nécessitent un transport d’urgence à l’hôpital de Hull.
-			Les premières constatations sur les lieux nous portent à croire qu’un
-			des deux chiens, un mâle, était plus actif dans l’agression. Celui-ci
-			n’est pas enregistré comme chien potentiellement dangereux, et ce,
-			contrairement à la règlementation municipale. L’autre chien, une
-			femelle, moins active dans l’attaque, était enregistré. Une enquête
-			du Service de police de la Ville de Gatineau, par l’entremise du
-			Service de contrôle animalier, est en cours pour faire la lumière sur
-			un incident où un homme s’est fait attaquer par deux chiens.Alors que
-			l’homme de 30 ans marchait paisiblement en direction est sur la rue
-			Booth vers 11 h le vendredi 18 septembre, il s’est subitement fait
-			attaquer par deux chiens en face du 8, rue Booth, dans le secteur de
-			Hull. À leur arrivée, les premiers policiers constatent le sérieux
-			des blessures. Mais il est trop</investigativeActionsTimeline>
-		<rootCause>Un appel a été reçu vers 2h00 dans la nuit de vendredi à
-			samedi concernant un accident sur le boulevard des Allumettières à la
-			hauteur du boulevard Saint-Raymond. Un seul véhicule a été impliqué
-			dans l’accident.Lorsque les pompiers sont arrivés sur les lieux, une
-			voiture était sur le toit dans le terre-plein central. La victime
-			était déjà sortie de la voiture. Les paramédics ont transporté une
-			personne qui aurait subi des blessures mineures au Centre Hospitalier
-			de Hull. La chaussée, qui était l</rootCause>
-		<correctiveMeasureExplanation>Gatineau, le 25 mai 2012. – Après
-			l’analyse de la preuve soumise dans le dossier d’enquête pour
-			homicides menée par les policiers du Service de police de la Ville de
-			Gatineau (SPVG) au sujet du drame familial survenu le jeudi 24 mai au
-			64, rue Félix-Leclerc, à Gatineau (secteur Aylmer), le Directeur des
-			poursuites criminelles et pénales (DPCP) a confirmé que des
-			accusations seront déposées contre le suspect détenu depuis hier au
-			Quartier général du SPVG. Monsieur Shakti Ramsurrun, résident à cette
-			même adresse, sera accusé cet après-midi des meurtres prémédités de
-			madame Louise Leboeuf, 63 ans, son conjoint monsieur Claude Lévesque,
-			58 ans, et madame Anne-Katherine Powers, 21 ans (fille de madame
-			Leboeuf). Shakti Ramsurrun, 28 ans, était l’ex-conjoint de madame
-			Powers et résidait toujours à la même adresse que les trois victimes.
-			Le drame serait lié à la rupture conjugale de la victime et du
-			suspect. Monsieur Ramsurrun, originaire de l’Île Maurice, a obtenu un
-			statut de résident permanent au Canada au mois de décembre 2011.
-			Monsieur Ramsurrun et madame Powers ont un fils âgé de 15 mois. Il
-			n’a subi aucune blessure et a été confié au Directeur de la
-			protection de la jeunesse (DPJ).Shakti Ramsurrun, 28 ans, était
-			l’ex-conjoint de madame Powers et résidait toujours à la même adresse
-			que les trois victimes. Le drame serait lié à la rupture conjugale de
-			la victime et du suspect. Monsieur Ramsurrun, originaire de l’Île
-			Maurice, a obtenu un statut de résident permanent au Canada
-		</correctiveMeasureExplanation>
-		<predictedFinalDate>2015-06-30</predictedFinalDate>
-	</investigation>
+    <form>
+        <formIdentifier>MD-IM-0002.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>545600</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545634</lkpPurposeId>
+            <lkpPurposeId>545637</lkpPurposeId>
+        </reportPurposes>
+        <submitterFileNumber>abcé22222222222222222222222222222222222222222222222222222222</submitterFileNumber>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>545590</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <organizationName>Entreprise Noname avec des caractères grecs ,  Ϟ,  ϟ,  Ϡ,  ϡ</organizationName>
+        <organizationIdentifier>287245</organizationIdentifier>
+        <address>100 rue principale mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</address>
+        <city>Gatineau nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn</city>
+        <postalCode>K1K 0A0 00</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Nunavut</provinceRegion>
+        <personName>Jean_marc Bellemare Croc mort dddddddddddddddddddd</personName>
+        <titleWithinOrganization>Chef de bande d'indien ddddddddddddddddddddddddddd</titleWithinOrganization>
+        <telephoneNumber>1-222-222-5555-66666666666666666666666666666666666</telephoneNumber>
+        <faxNumber>1-222-222-5555-77777777777777777777777777777777777</faxNumber>
+        <email>chefdebande@symapatico.caaaaaaaaaaaaaaaaaaaaaaaaaa</email>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <complainant>
+        <lkpContactContextId>51769</lkpContactContextId>
+        <personName>John Smith autre plaignant ddddddddddddddddddddddd</personName>
+        <telephoneNumber>333-333-4444-6666666666666666666666666666666666666</telephoneNumber>
+        <email>john.smith@email.commmmmmmmmmmmmmmmmmmmmmmmmmmmmmm</email>
+        <address>200 Avenue du lac cccccccccccccccccccc laccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc</address>
+        <country>États-Unis</country>
+        <provinceRegion>Alaska</provinceRegion>
+        <city>Akawsasneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee</city>
+    </complainant>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546608</lkpIncidentTypeId>
+                <weightKgs>89</weightKgs>
+                <lkpGenderId>52393</lkpGenderId>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpReltnshipToIncidentId>546648</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546609</lkpIncidentTypeId>
+                <ageMths>60</ageMths>
+                <weightKgs>5.44</weightKgs>
+                <lkpGenderId>52392</lkpGenderId>
+            </affectedPerson>
+        </affectedPersons>
+        <incidentDescription>Secteur Burgham – Le 27 janvier 2013 vers 12 h 35, les pompiers de la ville de Gatineau ont été appelés à répondre pour de la fumée résidentielle au 145 rue Albert. À l’arrivée des premières unités sur les lieux, ils ont vérifié activement la résidence afin de trouver la provenance de celle-ci. Ils ont rapidement constaté qu’un foyer d’incendie faisait rage dans la résidence avoisinante soit le 147 rue Albert. Par chance, le travail rapide et efficace des intervenants sur les lieux à limiter les dommages a un seul logement. Le montant des dommages demeure toujours inconnu pour le moment. Plus d’information à venir. L’incendie a causé 65 000$ de dommage. Personne n’a été blessé. Le couple a été pris en charge par la Croix Rouge.   Le service des incendies, désire rappeler qu’il est important d’utiliser une friteuse et de ne jamais laisser sans surveillance une cuisinière en marche. Les locataires doivent s’assurer du bon fonctionnement de l’avertisseur de fumée de leur logement. Vingt-quatre personnes ont été évacués de leurs logements après qu’un brasier est éclaté dans leur immeuble à logements. Les pompiers de Gatineau ont été appelés vers 00 h 50, dans la nuit de jeudi à vendredi, à se rendre au 50 rue Georges-Bilodeau pour un début d’incendie.     Lorsque les pompiers sont arrivés sur place, l’incendie était en progression dans l’appartement #4. Une vérification a été effectuée afin de s’assurer que les locataires étaient tous évacués. Une attaque agressive a permis de limiter la propagation de l’élément destructeur au logement d’origine.   Au total, 24 personnes furent évacuées. La croix rouge a été demandée sur place afin de reloger trois personnes. Personne n’a été blessé. L’incendie a été déclaré sous contrôle vers 1 h 40. L’incendie est d’origine accidentelle et les dommages sont évalués à 31 125 $.</incidentDescription>
+        <lkpEnvironmentId>545502</lkpEnvironmentId>
+        <country>Birmingham fffffffffffffffffffffffffffffffffffffff</country>
+        <provinceRegion>région de Birmingham fffffffffffffffffffffffffffff</provinceRegion>
+        <incidentContributingFactors>Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,                            Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,                            Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,                            Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,                            Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance,Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance, Manque d'attention et insouciance,</incidentContributingFactors>
+        <deviceContributingFactors>Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux,Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, vvDétecteur de fumée défectueux, Détecteur de fumée défectueux, Détecteur de fumée défectueux, Détecte</deviceContributingFactors>
+        <incidentOccuredDate>2013-01-27</incidentOccuredDate>
+        <awareOfIncidentDate>2013-01-27</awareOfIncidentDate>
+    </incident>
+    <devices>
+        <device>
+            <organizations>
+                <organization>
+                    <lkpContactContextId>51749</lkpContactContextId>
+                    <organizationName>Importateur ABC</organizationName>
+                    <organizationIdentifier>36099</organizationIdentifier>
+                    <address>500 March Rd.</address>
+                    <city>Montréal</city>
+                    <postalCode>B3L 3K3</postalCode>
+                    <country>Canada</country>
+                    <provinceRegion>Québec</provinceRegion>
+                    <personName>Paméla Beauséjour</personName>
+                    <titleWithinOrganization>Commis</titleWithinOrganization>
+                    <email>pam.bausejour@outlook.com</email>
+                    <telephoneNumber>514-777-9999</telephoneNumber>
+                    <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                    <reportedDate>2015-03-05</reportedDate>
+                </organization>
+                <organization>
+                    <lkpContactContextId>51751</lkpContactContextId>
+                    <organizationName>Fabricant 2 - produit 1</organizationName>
+                    <organizationIdentifier>294</organizationIdentifier>
+                    <address>420 Eagleson St.</address>
+                    <city>Calgary</city>
+                    <country>Canada</country>
+                    <provinceRegion>Alberta</provinceRegion>
+                    <personName>Emily Clay</personName>
+                    <titleWithinOrganization>Madame</titleWithinOrganization>
+                    <email>emily.clay@outlook.com</email>
+                    <telephoneNumber>1-361-444-6666</telephoneNumber>
+                    <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                    <reportedDate>2015-04-05</reportedDate>
+                </organization>
+            </organizations>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Fabricant principal JJKTRE</organizationName>
+                <organizationIdentifier>234678</organizationIdentifier>
+                <address>400 Carling Ave.</address>
+                <city>Ottawa</city>
+                <postalCode>K1K 0A0</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Ontario</provinceRegion>
+                <personName>Bill Owen</personName>
+                <titleWithinOrganization>Mr.</titleWithinOrganization>
+                <email>bill.owen@webemail.com</email>
+                <telephoneNumber>444-888-9999</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-03-01</reportedDate>
+            </manufacturer>
+            <productBrandName>Instrument 1 ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd</productBrandName>
+            <regulatoryIdentifier>ident 23333333333333333333333333333333333333333333</regulatoryIdentifier>
+            <modelNumber>cat no 8888888888888888888888888888888888888888888</modelNumber>
+            <lkpProductRegulatoryId>545612</lkpProductRegulatoryId>
+            <softwareNameAndVersion>logicu ver 4.55555555555555555555555555555555555555555555555</softwareNameAndVersion>
+            <serialNumber>série 745638955555555555555555555555555555555</serialNumber>
+            <gmdnIdentifier>GMDN 4290765421111111111111111111111111111111111111111111111</gmdnIdentifier>
+            <uniqueProductIdentifier>code uni 777777777777777777777777777777777777777777777777777</uniqueProductIdentifier>
+            <batchNumber>lot 42309765444444444444444444444444444444444</batchNumber>
+            <lkpProductStatusId>543878</lkpProductStatusId>
+            <productLicenseNumber>homo 333333333333333</productLicenseNumber>
+            <emittingRadiation>1502</emittingRadiation>
+            <singleUse>1501</singleUse>
+            <reprocessedFlg>1502</reprocessedFlg>
+            <availableForEvaluationFlg>1502</availableForEvaluationFlg>
+        </device>
+        <device>
+            <organizations>
+                <organization>
+                    <lkpContactContextId>51749</lkpContactContextId>
+                    <organizationName>Importateur du deuxième instrument</organizationName>
+                    <organizationIdentifier>456</organizationIdentifier>
+                    <address>230 Cooper St.</address>
+                    <city>Saskatoon</city>
+                    <postalCode>P0P 3P3</postalCode>
+                    <country>Canada</country>
+                    <provinceRegion>Manitoba</provinceRegion>
+                    <personName>Ben Day</personName>
+                    <titleWithinOrganization>Monsieur</titleWithinOrganization>
+                    <email>ben.day@gmail.com</email>
+                    <telephoneNumber>1-333-888-4561</telephoneNumber>
+                    <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                    <reportedDate>2015-04-05</reportedDate>
+                </organization>
+            </organizations>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Fabicant principal -instrument 2</organizationName>
+                <organizationIdentifier>789</organizationIdentifier>
+                <address>200 Queen St.</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Manitoba</provinceRegion>
+                <personName>Jessy Cook</personName>
+                <titleWithinOrganization>Directeur général</titleWithinOrganization>
+                <email>jessy.cook@hotmail.com</email>
+                <telephoneNumber>1-983-489-4444</telephoneNumber>
+                <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                <reportedDate>2015-04-08</reportedDate>
+            </manufacturer>
+            <productBrandName>Instrument no  2</productBrandName>
+            <regulatoryIdentifier>35440</regulatoryIdentifier>
+            <modelNumber>mod♪le:589</modelNumber>
+            <lkpProductRegulatoryId>545610</lkpProductRegulatoryId>
+            <softwareNameAndVersion>spec 45</softwareNameAndVersion>
+            <serialNumber>005-999</serialNumber>
+            <gmdnIdentifier>251-486</gmdnIdentifier>
+            <uniqueProductIdentifier>987456</uniqueProductIdentifier>
+            <batchNumber>Lot 530</batchNumber>
+            <lkpProductStatusId>538227</lkpProductStatusId>
+            <productLicenseNumber>486</productLicenseNumber>
+            <emittingRadiation>1502</emittingRadiation>
+            <singleUse>1502</singleUse>
+            <reprocessedFlg>545658</reprocessedFlg>
+            <availableForEvaluationFlg>1502</availableForEvaluationFlg>
+        </device>
+    </devices>
+    <investigation>
+        <investigativeActionsTimeline>Une enquête du Service de police de la Ville de Gatineau, par l’entremise du Service de contrôle animalier, est en cours pour faire la lumière sur un incident où un homme s’est fait attaquer par deux chiens.Alors que l’homme de 30 ans marchait paisiblement en direction est sur la rue Booth vers 11 h le vendredi 18 septembre, il s’est subitement fait attaquer par deux chiens en face du 8, rue Booth, dans le secteur de Hull. À leur arrivée, les premiers policiers constatent le sérieux des blessures. En effet, bien qu’on ne craint pas pour la vie de la victime, les lacérations et morsures nécessitent un transport d’urgence à l’hôpital de Hull. Les premières constatations sur les lieux nous portent à croire qu’un des deux chiens, un mâle, était plus actif dans l’agression. Celui-ci n’est pas enregistré comme chien potentiellement dangereux, et ce, contrairement à la règlementation municipale. L’autre chien, une femelle, moins active dans l’attaque, était enregistré.    Une enquête du Service de police de la Ville de Gatineau, par l’entremise du Service de contrôle animalier, est en cours pour faire la lumière sur un incident où un homme s’est fait attaquer par deux chiens.Alors que l’homme de 30 ans marchait paisiblement en direction est sur la rue Booth vers 11 h le vendredi 18 septembre, il s’est subitement fait attaquer par deux chiens en face du 8, rue Booth, dans le secteur de Hull. À leur arrivée, les premiers policiers constatent le sérieux des blessures. Mais il est trop</investigativeActionsTimeline>
+        <rootCause>Un appel a été reçu vers 2h00 dans la nuit de vendredi à samedi concernant un accident sur le boulevard des Allumettières à la hauteur du boulevard Saint-Raymond. Un seul véhicule a été impliqué dans l’accident.Lorsque les pompiers sont arrivés sur les lieux, une voiture était sur le toit dans le terre-plein central. La victime était déjà sortie de la voiture. Les paramédics ont transporté une personne qui aurait subi des blessures mineures au Centre Hospitalier de Hull. La chaussée, qui était l</rootCause>
+        <correctiveMeasureExplanation>Gatineau, le 25 mai 2012. – Après l’analyse de la preuve soumise dans le dossier d’enquête pour homicides menée par les policiers du Service de police de la Ville de Gatineau (SPVG) au sujet du drame familial survenu le jeudi 24 mai au 64, rue Félix-Leclerc, à Gatineau (secteur Aylmer), le Directeur des poursuites criminelles et pénales (DPCP) a confirmé que des accusations seront déposées contre le suspect détenu depuis hier au Quartier général du SPVG. Monsieur Shakti Ramsurrun, résident à cette même adresse, sera accusé cet après-midi des meurtres prémédités de madame Louise Leboeuf, 63 ans, son conjoint monsieur Claude Lévesque, 58 ans, et madame Anne-Katherine Powers, 21 ans (fille de madame Leboeuf). Shakti Ramsurrun, 28 ans, était l’ex-conjoint de madame Powers et résidait toujours à la même adresse que les trois victimes. Le drame serait lié à la rupture conjugale de la victime et du suspect. Monsieur Ramsurrun, originaire de l’Île Maurice, a obtenu un statut de résident permanent au Canada au mois de décembre 2011. Monsieur Ramsurrun et madame Powers ont un fils âgé de 15 mois. Il n’a subi aucune blessure et a été confié au Directeur de la protection de la jeunesse (DPJ).Shakti Ramsurrun, 28 ans, était l’ex-conjoint de madame Powers et résidait toujours à la même adresse que les trois victimes. Le drame serait lié à la rupture conjugale de la victime et du suspect. Monsieur Ramsurrun, originaire de l’Île Maurice, a obtenu un statut de résident permanent au Canada</correctiveMeasureExplanation>
+        <predictedFinalDate>2015-06-30</predictedFinalDate>
+    </investigation>
 </package>

@@ -145,11 +145,13 @@
    	  		<div class="row">
    				<div class="col-md-6 pull-left">
     		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Notification Type</span> <strong class="required">(required)</strong></label>
-    							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenSubtype(report.lkpReportTypeId,submission)" required>
+    							  <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenValues(report,submission)" required>
     							  	<option value="">Select Notification Type</option>
 		  							<option ng-repeat="obj in lstNotificationTypes" value="{{obj.id}}">{{obj.name}}</option>
-								  </select>
+								  </select>							
+							<input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">						
 							<input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">
+							
 					</div>
 				</div>					
 				<div class="col-md-6 pull-right">
@@ -213,7 +215,7 @@
     	 		<div class="row">
 					<div class="col-lg-4 col-md-6">
 		    			<fieldset class="checkboxFieldset">
-							<legend>Area of application</legend>
+							<legend>Area of application</legend>																	
 							<div ng-repeat ="areaProduct in areaProducts" ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
 								<label for="product_area_lkpProductCategoryId_{{$index}}" format-txt-to-html-area-product class="alignCheckboxLabel"></label>
@@ -230,32 +232,11 @@
 						</fieldset>
 					</div>
          		</div>
-         		<br>
-          		<div class="row">  
-	                <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>Form of Product</legend>
-	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-	                        </div>
-	                    </fieldset>	
-	                </div>
-	                 <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>&nbsp;</legend>
-	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-	                            <label for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-	                        </div>
-	                    </fieldset>	
-	                </div>
-           		</div>
-           		<br>
+         		<br>          		
            		<div class="row">
 	                <div class="col-lg-4 col-md-6">
 	                    <fieldset class="checkboxFieldset">
-	                        <legend>Function of Product</legend>
+	                        <legend>Function of Product</legend>	                        
 	                        <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2" >
 	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
 	                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
@@ -270,9 +251,30 @@
 								<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
-				</div>
-			</div> 			
-      </div>   			
+				    </div>
+			   </div>
+			   <br> 
+			   <div class="row">  
+	                <div class="col-lg-4 col-md-6">
+	                    <fieldset class="checkboxFieldset">
+	                        <legend>Form of Product</legend>	                        
+	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index<formProducts.length/2" >
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+	                        </div>
+	                    </fieldset>	
+	                </div>
+	                <div class="col-lg-4 col-md-6">
+	                    <fieldset class="checkboxFieldset">
+	                        <legend>&nbsp;</legend>
+	                        <div ng-repeat ="formProduct in formProducts" ng-if="$index>=formProducts.length/2" >
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <label for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+	                        </div>
+	                    </fieldset>	
+	               </div>
+           	</div>		
+       </div>   			
    	</div>   
     <div class="submitter">
     	<h2>Notifier - Section 3</h2>
@@ -388,7 +390,7 @@
 		</div>
    	</div>
  	<div class="contact"> 
-    		<h2>Manufacturing and distribution - Section 4</h2>
+    		<h2>Manufacturing and Distribution - Section 4</h2>
     		<div>
     			<p>List the manufacturer as it appears on the product label. Also list any additional manufacturers and Canadian distributors.</p>
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
@@ -531,7 +533,7 @@
         	</div>        	
    	</div>     
    	<div id="ingredient">   		
-   		  <h2>Product ingredients - Section 5</h2>
+   		  <h2>Product Ingredients - Section 5</h2>
    			<p>Enter ingredients in accordance with the Guide for Completing Cosmetic Notification Forms. Use the International Nomenclature of Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible.
 			Use one sub-form per ingredient. Click on the Add an Ingredient button to add each additional ingredient. Click on the Remove button to remove an ingredient. One sub-form is already provided.<p>
 			<p>Type in your ingredient name, then click on the Search Ingredient button to validate the ingredient. As you validate, the status of the ingredient will appear in the box below the Search
@@ -572,14 +574,14 @@
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Limit%</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0.000000" max="100.000000" pattern="^[1-9]\d*(\.\d{6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Lower Concentration Limit%: Value between 0 and 100, accepts decimal points"/>
 		   					</div>
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Limit%</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0.000000" max="100.000000" pattern="^[1-9]\d*(\.\d+)?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Upper Concentration Limit%: Value between 0 and 100, accepts decimal points" />
 		   					</div>
 				    	</div>
 				    </div>
@@ -659,7 +661,7 @@
             </div>        
     </div>  
    	<div id="admin">  	 	
-   			<h2>Submitting the cosmetic notification form - Section 7</h2>  		    
+   			<h2>Submitting the Cosmetic Notification Form - Section 7</h2>  		    
   		   
 		  		    <p>To submit online follow these steps:<br><br>
 						Before you begin, ensure your internet connection is active.<br>

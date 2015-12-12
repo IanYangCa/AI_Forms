@@ -6,7 +6,7 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedContacts');
+    				scope.$emit('ngRepeatFinishedContacts', [scope.$index]);
     			});
     		}
     	}
@@ -223,17 +223,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         }
     };
     
-    $scope.$on('ngRepeatFinishedContacts', function() {
+    $scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// No need to apply "wb-init.wb-date" because there are no date types.
     	//$("input[type=date]").trigger("wb-init.wb-date");
     	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+		}
+		else {
+			errorMessage = "Required if some fields in this section are filled.";
+		}
+    	
     	// Set focus on the first element of the newly contact block.
-    	var indexOfLastElement = $scope.contacts.contact.length - 1;
+    	//var indexOfLastElement = $scope.contacts.contact.length - 1;
     	
     	// Note if there is only one contact block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
-    	if (indexOfLastElement != 0) {
-    		angular.element("#contact_lkpContactContextId_" + indexOfLastElement).focus();
+    	if (args[0] != 0) {
+    		angular.element("#contact_lkpContactContextId_" + + args[0]).focus();
+    		validateContactContext(args[0], errorMessage);
     	}
     });
     //----------------------------END OF ADDING/REMOVING CONTACTS---------------------------------------------------------------------------  
@@ -281,12 +291,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
             				 'submitter',
             				 'contacts',           
             				 'product',
-            				 'documents'];
+            				 'documents',
+            				 'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
                                {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
 
@@ -301,8 +313,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
     $scope.saveHiddenFieldValues = function()
     {
-    var formIdentifier="";	   	
-   	var language = $("html").attr("lang");
+    	var formIdentifier="";	   	
+    	var language = $("html").attr("lang");
      	var languageId;     	 	
      	if (language == "en")
      	{ 
@@ -314,10 +326,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      		languageId = 512052;
      		formIdentifier="FD-DA-0002.08";
   	 	} 
-     $scope.form.formIdentifier=formIdentifier;
-   	 $scope.form.formLang=languageId;
-   	 $scope.submission.prgrmId=2;
-   	 $scope.submission.lkpSubmissionTypeId=1535;
+     	$scope.form.formIdentifier=formIdentifier;
+     	$scope.form.formLang=languageId;
+     	$scope.submission.prgrmId=2;
+     	$scope.submission.lkpSubmissionTypeId=1535;
     }
     
     $scope.importFormData = function() {
@@ -341,6 +353,42 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
+function validateContactContext(index, errorMessage) {
+	var contactContextId 	= "#contact_lkpContactContextId_" + index;
+	var organizationName 	= "#contact_organizationName_" + index;
+	var address 			= "#contact_address_" + index;
+	var city 				= "#contact_city_" + index;
+	var postalCode			= "#contact_postalCode_" + index;
+	var lstCountry 			= "#contact_lstCountry_" + index;
+	var website 			= "#contact_website_" + index;	
+	var personName 			= "#contact_personName_" + index;
+	var titleWithinOrg		= "#contact_titleWithinOrganization_" + index;
+	var email 				= "#contact_email_" + index;
+	var telphoneNumber 		= "#contact_telephoneNumber_" + index;
+	var faxNumber 			= "#contact_faxNumber_" + index;
+	
+	$(contactContextId).each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $(organizationName).val().length !== 0 ||
+				       $(address).val().length !== 0 ||
+				       $(city).val().length !== 0 ||
+				       $(postalCode).val().length !== 0 ||
+				       $(lstCountry).val().length !== 0 ||
+				       $(website).val().length !== 0 ||
+				       $(personName).val().length !== 0 ||
+				       $(titleWithinOrg).val().length !== 0 ||
+				       $(email).val().length !== 0 ||
+				       $(telphoneNumber).val().length !== 0 ||
+				       $(faxNumber).val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

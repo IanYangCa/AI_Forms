@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>recall_report_new_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">recall_report_new_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=New</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>123456</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Costco</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationIdentifier</td>
+	<td>123</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>100 Silver St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>K2K 0L0</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Kim Doe</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>Ms.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>333-888-7894</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>kim.doe@email.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>333-999-7891</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName</td>
+	<td>Manufacturer 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationIdentifier</td>
+	<td>250</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address</td>
+	<td>400 Carling Ave.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_postalCode</td>
+	<td>K1K 0A0</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstProvince</td>
+	<td>label=British Columbia</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName</td>
+	<td>Bill Owen</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_titleWithinOrganization</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_email</td>
+	<td>bill.owen@webemail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber</td>
+	<td>444-888-9999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_faxNumber</td>
+	<td>444-888-8888</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lkpCntctCntxtId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_reportedDate</td>
+	<td>2015-03-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>I don't know the reason.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_otherRecallJurisdictionsTxt</td>
+	<td>No jurisdiction.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Device 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_0</td>
+	<td>101</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>201</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_0</td>
+	<td>3</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_0</td>
+	<td>000100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_0</td>
+	<td>500</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_0</td>
+	<td>ABC001</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_0</td>
+	<td>Lot 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityManufactured_0</td>
+	<td>100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityImported_0</td>
+	<td>200</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantitySold_0</td>
+	<td>300</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionBeginDate_0</td>
+	<td>2015-06-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionEndDate_0</td>
+	<td>2015-06-30</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_00</td>
+	<td>Importer ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_00</td>
+	<td>360</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_00</td>
+	<td>500 March Rd.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_00</td>
+	<td>Montreal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_00</td>
+	<td>L3L 3L3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_00</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_00</td>
+	<td>label=Quebec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Wilson </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_00</td>
+	<td>Wilson Church</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_00</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_00</td>
+	<td>wilson.church@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_00</td>
+	<td>888-777-9999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_faxNumber_00</td>
+	<td>888-777-0000</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_00</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_00</td>
+	<td>2015-03-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=organization_addOrganization_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_01</td>
+	<td>Manufacturer 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_01</td>
+	<td>294</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_01</td>
+	<td>420 Eagleson St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_01</td>
+	<td>Calgary</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_01</td>
+	<td>U3Q 3M5</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_01</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_01</td>
+	<td>label=Alberta</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_01</td>
+	<td>Emily Clay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_01</td>
+	<td>Ms.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_01</td>
+	<td>emily.clay@outlook.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_01</td>
+	<td>333-444-6666</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_faxNumber_01</td>
+	<td>333-444-7777</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_01</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_01</td>
+	<td>2015-04-05</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_addDevice</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_1</td>
+	<td>Device 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_regulatoryIdentifier_1</td>
+	<td>354</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_1</td>
+	<td>589</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_softwareNameAndVersion_1</td>
+	<td>4</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_serialNumber_1</td>
+	<td>005-999</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_gmdnIdentifier_1</td>
+	<td>251-486</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_uniqueProductIdentifier_1</td>
+	<td>987456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_batchNumber_1</td>
+	<td>Lot 530</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=device_quantityManufactured_1</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityManufactured_1</td>
+	<td>900</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityImported_1</td>
+	<td>800</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantitySold_1</td>
+	<td>700</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionBeginDate_1</td>
+	<td>2015-08-01</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_distributionEndDate_1</td>
+	<td>2015-08-31</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationName_10</td>
+	<td>Importer Q</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_organizationIdentifier_10</td>
+	<td>456</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_address_10</td>
+	<td>230 Cooper St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_city_10</td>
+	<td>Saskatoon</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_10</td>
+	<td>P0P 3P3</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstCountry_10</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lstProvince_10</td>
+	<td>label=Saskatchewan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_personName_10</td>
+	<td>Ben Day</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_titleWithinOrganization_10</td>
+	<td>Mr.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_email_10</td>
+	<td>ben.day@gmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_telephoneNumber_10</td>
+	<td>333-888-4561</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=organization_lkpCntctCntxtId_10</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_reportedDate_10</td>
+	<td>2015-06-05</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_incidentDescription</td>
+	<td>No risk.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=investigation_healthRiskClassification</td>
+	<td>label=Type I</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>No strategies.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_correctiveMeasureExplanation</td>
+	<td>No results.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_proposedRecallStartDate</td>
+	<td>2015-08-15</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_proposedRecallCompletnDate</td>
+	<td>2015-08-25</td>
+</tr>
+</tbody></table>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>industry_rachel</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">industry_rachel</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Distributeur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jane Dogen Roxul</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>1-800-265-6878</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>submitter_email</td>
+	<td>jane.dogen@roxull.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-01</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
+	<td>label=Incident sans dommage</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
+	<td>label=Aucune blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
+	<td>label=Inconnu</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>Incident mineur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>ROXUL®</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Les matériaux isolants ROXUL vous offrent bien plus que la plupart des isolants traditionnels. L'ingrédient premier de l'isolant ROXUL étant la roche, il procure des avantages très nets. Résistance au feu : Retarde la propagation du feu et procure à vous et à votre famille les minutes précieuses supplémentaires vous permettant de vous mettre à l'abri. Ne brûle pas et ne relâche ni gaz ni fumées toxiques à haute température. Résiste à des températures allant jusqu'à 1177°C (2150°F), bien au-delà des niveaux de chaleur que peuvent atteindre des incendies de bâtiments types. Résistance à l’eau :Même après avoir été exposé à l'eau et à l'humidité, il ne s'affaisse pas dans la cavité interne du mur comme bien d'autres matelas isolants traditionnels le font. Et sa valeur « R » n'en est pas affectée.Cette substance inerte ne favorise pas la croissance de moisissures et de champignons : votre environnement intérieur est donc plus sécuritaire. Fabriqué à partir de roche :L'isolant ROXUL est fabriqué à partir d'une combinaison unique de roche et de scories recyclées, sous-produit de production de l'acier normalement envoyé à l'enfouissement. Sa structure de fibres non directionnelles et sa très forte densité lui confèrent une meilleure stabilité dimensionnelle et constituent une barrière efficace contre le bruit. Facile à installer :Se coupe facilement et avec précision à l’aide d’un couteau dentelé, comme un couteau à pain. Absorption sonore: Les fibres réduisent le bruit.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Soumettez-le en ligne.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

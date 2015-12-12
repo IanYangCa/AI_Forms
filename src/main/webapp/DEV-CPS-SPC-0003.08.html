@@ -9,7 +9,9 @@
 <title>Cosmetic or Consumer Product Incident Report - Form for Industry</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Health Canada's role in consumer product safety; links to health risk and 
+safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical 
+content related to children's, household, cosmetic and recreational products">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -140,7 +142,7 @@
         <h2>Report - Section 1</h2>
         <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
         <div class="row">
-               <div class="col-md-6 pull-left">
+             <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
                          <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
@@ -153,10 +155,12 @@
                          <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
                                    placeholder="ex.2014-000001" maxlength="11"/>
                     </div>
+              </div>
+              <div class="col-md-6 pull-right">     
                     <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Internal Number</span></label>
                          <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" type="text" 
                                    placeholder="Internal Number" maxlength="11"/>
-                    </div>
+                    </div>                    
               </div>
         </div>
         <div class="row">
@@ -167,16 +171,16 @@
                                 <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>
-                </div>
-            	<div class="col-md-6 pull-right">
+             </div>
+             <div class="col-md-6 pull-right">
                   <div class="form-group"><label for="report_reportPurposes_lkpPurposeId" class="required"><span class="field-name">Purpose of Report</span> <strong class="required">(required)</strong></label>
                          <select class="form-control" id="report_reportPurposes_lkpPurposeId" name="report_reportPurposes_lkpPurposeId" 
                                     ng-model="report.reportPurposes.lkpPurposeId" required>
                                 <option value="">Select Purpose of Report</option>
                                 <option ng-repeat="obj in lstReportPurposes" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
-                        </div>
-                </div>
+                  </div>                    
+              </div>
         </div>
         <br>
         <p><small>NOTE: If you have received this report from a customer, you will find your information in section 6. If you want to report to Health Canada with no changes to the content of the report, go to</small>
@@ -304,8 +308,8 @@
         </div>
 
         <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
-        <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information on the
-            basis of the definition under Section 2 of the <em>Canada Consumer Product Safety Act</em> (CCPSA). </span> <strong class="required">(required)</strong></label>
+        <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information.
+            </span> <strong class="required"> (required)</strong></label>
                    <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" required>
                                 <option value="">Select Yes or No</option>
                                 <option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>
@@ -327,7 +331,7 @@
                 <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.
                 Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives
                 you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
-                Reporting System" (HC PPU 088).</small></p>
+                Reporting System" (HC PPU 088).</small></p>                        
          </div>
     </div>
 
@@ -338,7 +342,7 @@
             </div>
             <p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
 
-            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson" on-finish-render-affected-persons>
+            <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
                 <div class="panel-heading"><h3 class="panel-title">Affected Person {{$index + 1}} </h3></div>
                 <div class="panel-body">
                         <div class="row">
@@ -351,9 +355,10 @@
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpGenderId_{{$index}}"><span class="field-name">Gender</span></label>
-                                     <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}" ng-model="affectedPerson.lkpGenderId">
+                                     <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}"
+                                             ng-model="affectedPerson.lkpGenderId"
+                                             ng-options="obj.id as obj.name for obj in lstSex">
                                                 <option value="">Select Gender</option>
-                                                <option ng-repeat="obj in lstSex" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                 </div>
                              </div>
@@ -361,10 +366,10 @@
                         <div class="row">
                              <div class="col-md-6 pull-left">
                                  <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label>
-                                     <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
-                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
+                                     <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}"
+                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)"
+                                             ng-options="obj.id as obj.name for obj in lstAgeRange">
                                                 <option value="">Select Age Range</option>
-                                                <option ng-repeat="obj in lstAgeRange" value="{{obj.id}}">{{obj.name}}</option>
                                       </select>
                                  </div>
                              </div>
@@ -385,19 +390,21 @@
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Incident Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
-                                                ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
+                                     <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpIncidentTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstIncidentType"
+                                             ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Select Incident Type</option>
-                                                <option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                      <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value=""/>
                                  </div>
                              </div>
                              <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Injury Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
+                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpInjuryTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstInjury" required>
                                                 <option value="">Select Injury Type</option>
-                                                <option ng-repeat="obj in lstInjury" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                 </div>
                              </div>
@@ -405,17 +412,19 @@
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Treatment Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
+                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpTreatmentTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstTreatment" required>
                                                 <option value="">Select Treatment Type</option>
-                                                <option ng-repeat="obj in lstTreatment" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpBodyPartId_{{$index}}"><span class="field-name">Body Part</span></label>
-                                      <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}" ng-model="affectedPerson.lkpBodyPartId">
+                                      <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}"
+                                              ng-model="affectedPerson.lkpBodyPartId"
+                                              ng-options="obj.id as obj.name for obj in lstBodyPart">
                                                 <option value="">Select Body Part</option>
-                                                <option ng-repeat="obj in lstBodyPart" value="{{obj.id}}">{{obj.name}}</option>
                                       </select>
                                 </div>
                              </div>
@@ -845,16 +854,16 @@
                          <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                          <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>                       
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index+1}}</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                  <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span>  </div>                                
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
-                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                         ng-options="obj.id as obj.name for obj in lstDocumentTypes">
                                         <option value="">Select Document Type</option>
-                                        <option ng-repeat="obj in lstDocumentTypes" value="{{obj.id}}">{{obj.name}}</option>
                                  </select>
                             </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
@@ -870,10 +879,8 @@
     
     <div id="admin">
             <h2>Administrative Information - Section 9</h2>
-
-            <p>Health Canada invites you to <a id="subscribe_link" href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" title="Subscribe to our consumer product safety newsletter. (external link)">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p>
-
-                    <div class="form-group">
+		    <p>Health Canada invites you to  <a id="subscribe_link" href="http://www.hc-sc.gc.ca/cps-spc/advisories-avis/_subscribe-abonnement/index-eng.php" title="Subscribe to our consumer product safety newsletter. (external link)">subscribe to our consumer product safety newsletter</a> so you can receive the latest news and information.</p>
+                   <div class="form-group">
                          <label for="admin_lkpHowAwareIncdtId"><span class="field-name">How were you made aware of the incident</span></label>
                           <select class="form-control" id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId" ng-model="admin.lkpHowAwareIncdtId">
                                   <option value="">Select How were you made aware</option>
@@ -887,23 +894,14 @@
                                        <option value="">Select Submit Option</option>
                                        <option ng-repeat="obj in lstSubmitOptions" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>                        
-                    </div>
-                    <div  ng-show="admin.submitOption==1">
-                            <p> Mail/courier the CD/DVD to:<br><br>
-                                Incident Report - Consumer Product Safety Directorate<br>
-                                Health Canada<br>
-                                269 Laurier Avenue West<br>
-                                Ottawa, ON, Canada, K1A 0K9<br>
-                                Address Locator: 4909A<br>
-                            </p>
-                    </div>
+                    </div>                    
                     <div  ng-show="admin.submitOption==2">
                             <p> Mail/courier the printed report to:
                                 Incident Report - Consumer Product Safety Directorate<br>
                                 Health Canada<br>
                                 269 Laurier Avenue West<br>
                                 Ottawa, ON, Canada, K1A 0K9<br>
-                                Address Locator: 4909A<br>
+                                Address Locator: 4907E<br>
                             <p>
                     </div>
                     <div  ng-show="admin.submitOption==0">
@@ -964,17 +962,17 @@
     <br><br><br>
 
     <div class="panel panel-primary">
-        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
         <div class="panel-body">
             <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
                 <div id="saveData">
                     <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                 </div>
             </div>
             <br><br><br>
             <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <p>To load previously saved form data into the current form please select the file using the Browse button, and then click on the Import Form Data button. Note this will overwrite the data on the current form.</p>
                 <div id="loadData">
                     <input type="file" id="loadfile"/><br>
                     <button ng-click="importFormData()" class="btn btn-primary" type="button">
@@ -1115,6 +1113,8 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateGroup('required_group', 'An email or telephone is required.');
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
+    
+    validateWhereGotPrdctContactContext("Required if some fields in this section are filled.");
 });
 </script>
 <!--<![endif]-->

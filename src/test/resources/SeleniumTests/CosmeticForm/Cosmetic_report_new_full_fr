@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Nouvelle</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_industryProductIdentifier</td>
+	<td>ref 234567 Découvrez les nouveaux produits Vichy pour le bien-être et la santé de votre peau. Découv</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>AQUALIA THERMAL CRÈME LÉGÈRE Là je veux mettre tous les charactères possibles dans ce champ. Là je v</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=otherProduct_name_0</td>
+	<td>AQUALIA THERMAL CRÈMIA LÉGÈRE Là je veux mettre tous les charactères possibles dans ce champ. Là je</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>Il a été cliniquement prouvé que l'Eau Thermale de Vichy a la capacité d'ouvrir les passerelles intercellulaires afin d'améliorer la circulation de l'eau entre les cellules. Pour la toute première fois, elle est associée à 3 actifs énergisants de nouvelle génération: - Acide hyaluronique : l'un des principaux ingrédients repulpants de la peau. - AquabiorylMC : molécule brevetée qui a la capacité de créer une barrière protectrice à la surface de la peau. 1. Appliquer matin et soir sur une peau parfaitement démaquillée en répartissant quelques touches de crème sur l’ensemble du visage. 2. Étaler par mouvements allant de l’intérieur vers l’extérieur, sans trop appuyer pour ne pas échauffer la peau. 1. Appliquer matin et soir sur une peau parfaitement démaquillée en répartissant quelques touches de crème sur l’ensemble du visage. 2. Étaler par mouvements allant de l’intérieur vers l’extérieur, sans trop appuyer pour ne pas échauffer la peau 1. Appliquer matin et soir sur une peau parfaitement démaquillée en répartissant quelques touches de crème sur l’ensemble du visage. 2. Étaler par mouvements allant de l’intérieur vers l’extérieur, sans trop appuyer pour ne pas échauffer la peau 1. Appliquer matin et soir sur une peau parfaitement démaquillée en répartissant quelques touches de crème sur l’ensemble du visage. 2. Étaler par mouvements allant de l’intérieur vers l’extérieur, sans trop appuyer pour ne pas échauffer la peau 1. Appliquer matin et soir sur une peau parfaitement déma</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_area_lkpProductCategoryId_6</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_13</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Laboratoire Vichy Canada</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>1500 University - Suite 600</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Montréal</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>H3A 3S7 </td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Québec</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>http://www.fr.vichy.ca</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Marie meilleur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>agente de communication</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>dgcontactvichy@info-ccc.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>1 888 45 VICHY (1 888 458 4249)</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_faxNumber</td>
+	<td>1 888 46 VICHY (1 888 468 4249)</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_sameAsNotifier_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Fabricant</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=contact_addContact</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_1</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_1</td>
+	<td>business</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_address_1</td>
+	<td>address1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_city_1</td>
+	<td>ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_postalCode_1</td>
+	<td>k3m 2m6</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstCountry_1</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lstProvince_1</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_website_1</td>
+	<td>webstie1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_1</td>
+	<td>Dan Lan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_titleWithinOrganization_1</td>
+	<td>supervisor</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_email_1</td>
+	<td>dan@lan.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_telephoneNumber_1</td>
+	<td>613-777-4444</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_faxNumber_1</td>
+	<td>613-777-4445</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>Acide hyaluronique</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
+</tr>
+</tbody></table>
+</body>
+</html>

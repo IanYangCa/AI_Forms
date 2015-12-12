@@ -281,20 +281,20 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel </span><br> <strong class="required">(obligatoire)</strong></label>	
-                            <input class="form-control" type="email" id="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60"/>
+                    <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(obligatoire)</strong></label>	
+                            <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(obligatoire)</strong></label>
-                            <input class="form-control" type="tel" id="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
+                            <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                            <input class="form-control" type="tel" id="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+                            <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber"ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
                     </div>
                 </div>
             </div>
@@ -306,15 +306,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton Ajouter un contact pour ajouter un contact additionnel. Cliquez sur le
                     bouton Enlever pour ôter un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
-            <div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index"" on-finish-render-contacts>
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Qui êtes-vous</span></label>
-                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Qui êtes-vous</span><br><strong class="required">(obligatoire si d'autre champs de cette section sont remplis)</strong></label>
+                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+                                                 ng-model="contact.lkpContactContextId"
+                                                 ng-options="obj.id as obj.name for obj in lstWhoAreYouFdF">
                                                 <option value="">Sélectionnez qui vous êtes</option>
-                                                <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                             </div>
                         </div>
@@ -346,11 +347,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div class="row">
                         <div class="col-md-6 pull-left">
                             <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Pays</span></label> 
-                                         <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
+                                         <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+                                                 ng-model="contact.lstCountry" 
                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
-                                                            resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')">
+                                                            resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                 ng-options="obj.id as obj.name for obj in lstCountriesF">
                                             <option value="">Sélectionnez un pays</option>
-                                            <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                             </div>
                         </div>
@@ -370,15 +372,18 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div class="col-md-6 pull-left">
                              <div class="form-group">
                                 <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
-                                          <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}" ng-model="contact.lstProvince" 
-                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)">
+                                          <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}"
+                                                  ng-model="contact.lstProvince" 
+                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
+                                                  ng-options="obj.id as obj.name for obj in lstProvincesF">
                                             <option value="">Sélectionnez une province</option>
-                                            <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
                                 </div>
                                 <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
-                                         <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
-                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)">
+                                         <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+                                                 ng-model="contact.lstState" 
+                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)"
+                                                 ng-options="obj.id as obj.name for obj in lstStatesF">
                                             <option value="">Sélectionnez un état</option>
                                             <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
                                         </select>
@@ -485,16 +490,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
 
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
                             <div class="form-group" ><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span><strong class="required">(obligatoire)</strong></label> 
-                                    <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                    <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                            ng-options="obj.id as obj.name for obj in lstDocumentTypesFdF">
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesFdF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                             </div>
                             <div class="form-group" ><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span><strong class="required">(obligatoire)</strong></label> 
@@ -742,6 +747,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <!--[if gte IE 9 | !IE ]><!-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
 <script src="./wet-boew/js/wet-boew.js"></script>
+<script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	validateContactContext("0", "Obligatoire si d'autre champs de cette section sont remplis.");
+});
+</script>
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>

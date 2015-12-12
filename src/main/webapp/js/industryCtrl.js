@@ -1,7 +1,7 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
-    return {
+    return {>
     	restrict: 'A',
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
@@ -565,12 +565,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
+    
+    $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
     $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
     $scope.formDataChange = function() {
-    	var language = $( "html" ).attr("lang");
+    	var language = $( "html" ).attr("lang");   	 	
+
 	    $scope.saveHiddenFieldValues();
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
@@ -605,7 +608,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     };
 
     $scope.exportModel = function () {
-        var language = $("html").attr("lang");        
+        var language = $("html").attr("lang");
 	    $scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,

@@ -23,13 +23,13 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpProductTypeId</td>
-	<td>Bougie</td>
+	<td>id=report_lkpGovernanceId</td>
+	<td>label=Bougies</td>
 </tr>
 <tr>
-	<td>click</td>
-	<td>id=report_purpose_0</td>
-	<td></td>
+	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -125,6 +125,31 @@
 	<td>select</td>
 	<td>id=affectedPerson_lkpBodyPartId_0</td>
 	<td>label=Poignet</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=affectedPerson_addPerson</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_1</td>
+	<td>2013-05-24</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_1</td>
+	<td>label=Blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_1</td>
+	<td>label=Aucune blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_1</td>
+	<td>label=Aucun</td>
 </tr>
 <tr>
 	<td>type</td>

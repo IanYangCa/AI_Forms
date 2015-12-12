@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>industry_rachel</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">industry_rachel</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>label=Déclaration - non-considéré comme un incident</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Mise à jour</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_submitterFileNumber</td>
+	<td>25634èê</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Distributeur</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpGovernanceId</td>
+	<td>label=Bougies</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>£, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>´, µ, ¶, ·</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_otherCountry</td>
+	<td>·, ¸, º, », ¼, ½, ¿.Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċċ, Č,</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_region</td>
+	<td>Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_website</td>
+	<td>Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ,xxxxxx</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jane Doeĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ, </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_titleWithinOrganization</td>
+	<td>astéroïdevvvvvvvvvvvvvvvvv333333333333333</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>222-222-5555Ń, ń, Ņ, ņ, Ň, ň.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Non</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>submitter_email</td>
+	<td>valid`{|}~=?^_+-/!#$%'*zlejane'doe@hotmail.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_incidentExperiencedDate_0</td>
+	<td>2015-05-01</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpIncidentTypeId_0</td>
+	<td>label=Incident sans dommage</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpInjuryTypeId_0</td>
+	<td>label=Aucune blessure</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpTreatmentTypeId_0</td>
+	<td>label=Inconnu</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpBodyPartId_0</td>
+	<td>label=Poignet</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_numberAffectedPersons</td>
+	<td>3</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ,&nbsp;&nbsp;Ν,&nbsp;&nbsp;Ξ,&nbsp;&nbsp;Ο,&nbsp;&nbsp;Π, Ρ,&nbsp;&nbsp;Σ, Τ, Υ,&nbsp;&nbsp;Φ,&nbsp;&nbsp;Χ,&nbsp;&nbsp;Ψ,&nbsp;&nbsp;Ω,&nbsp;&nbsp;Ϊ,&nbsp;&nbsp;Ϋ,&nbsp;&nbsp;ά,&nbsp;&nbsp;έ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ί.&nbsp;&nbsp;ΰ,&nbsp;&nbsp;α,&nbsp;&nbsp;β, γ, Δ, ε,&nbsp;&nbsp;ζ,&nbsp;&nbsp;η,&nbsp;&nbsp;θ,&nbsp;&nbsp;ι,&nbsp;&nbsp;κ,&nbsp;&nbsp;λ,&nbsp;&nbsp;μ,&nbsp;&nbsp;ν,&nbsp;&nbsp;ξ,&nbsp;&nbsp;ο,&nbsp;&nbsp;π,&nbsp;&nbsp;ρ,&nbsp;&nbsp;ς,&nbsp;&nbsp;σ,&nbsp;&nbsp;τ,&nbsp;&nbsp;υ,&nbsp;&nbsp;φ. χ,&nbsp;&nbsp;ψ,&nbsp;&nbsp;ω,&nbsp;&nbsp;ϊ,&nbsp;&nbsp;ϋ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ύ, Ώ,&nbsp;&nbsp;ϐ, ϑ,&nbsp;&nbsp;ϒ,&nbsp;&nbsp;ϓ,&nbsp;&nbsp;ϔ,&nbsp;&nbsp;ϕ,&nbsp;&nbsp;ϖ,&nbsp;&nbsp;ϗ,&nbsp;&nbsp;Ϙ,&nbsp;&nbsp;ϙ,&nbsp;&nbsp;Ϛ,&nbsp;&nbsp;ϛ,&nbsp;&nbsp;Ϝ. ϝ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ,&nbsp;&nbsp;Ϣ,&nbsp;&nbsp;ϣ,&nbsp;&nbsp;Ϥ,&nbsp;&nbsp;ϥ,&nbsp;&nbsp;ϧ,&nbsp;&nbsp;Ϩ,&nbsp;&nbsp;ϩ, . Ϫ,&nbsp;&nbsp;ϫ,&nbsp;&nbsp;Ϭ,&nbsp;&nbsp;ϭ,&nbsp;&nbsp;Ϯ,&nbsp;&nbsp;ϯ,&nbsp;&nbsp;ϰ,&nbsp;&nbsp;ϱ,&nbsp;&nbsp;ϲ. ϳ,&nbsp;&nbsp;ϴ,&nbsp;&nbsp;ϵ,&nbsp;&nbsp;϶,&nbsp;&nbsp;Ϸ,&nbsp;&nbsp;ϸ,&nbsp;&nbsp;Ϲ,&nbsp;&nbsp;Ϻ,&nbsp;&nbsp;ϻ,&nbsp;&nbsp;ϼ,&nbsp;&nbsp;Ͻ,&nbsp;&nbsp;Ͼ,&nbsp;&nbsp;Ͽ,&nbsp;&nbsp;ἀ,&nbsp;&nbsp;ἁ,&nbsp;&nbsp;.,&nbsp;&nbsp;ἃ,&nbsp;&nbsp;ἄ,&nbsp;&nbsp;ἅ,&nbsp;&nbsp;ἆ,&nbsp;&nbsp;ἇ,&nbsp;&nbsp;Ἀ. Ἁ,&nbsp;&nbsp;Ἂ,&nbsp;&nbsp;Ἃ,&nbsp;&nbsp;Ἄ,&nbsp;&nbsp;Ἅ,&nbsp;&nbsp;Ἆ,&nbsp;&nbsp;Ἇ,&nbsp;&nbsp;ἐ,&nbsp;&nbsp;ἑ,&nbsp;&nbsp;ἒ,&nbsp;&nbsp;ἓ,&nbsp;&nbsp;ἔ,&nbsp;&nbsp;ἕ,&nbsp;&nbsp;Ἐ,&nbsp;&nbsp;Ἑ,&nbsp;&nbsp;Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ.,&nbsp;&nbsp;ἲ,&nbsp;&nbsp;ἳ,&nbsp;&nbsp;ἴ,&nbsp;&nbsp;ἵ,&nbsp;&nbsp;ἶ,&nbsp;&nbsp;ἷ,&nbsp;&nbsp;Ἰ. Ἱ,&nbsp;&nbsp;Ἲ,&nbsp;&nbsp;Ἳ,&nbsp;&nbsp;Ἴ,&nbsp;&nbsp;Ἵ,&nbsp;&nbsp;Ἶ,&nbsp;&nbsp;Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ,&nbsp;&nbsp;ὐ,&nbsp;&nbsp;ὑ,&nbsp;&nbsp;ὒ,&nbsp;&nbsp;ὓ. ὔ,&nbsp;&nbsp;ὕ,&nbsp;&nbsp;ὖ,&nbsp;&nbsp;ὗ,&nbsp;&nbsp;Ὑ,&nbsp;&nbsp;Ὓ,&nbsp;&nbsp;Ὕ,&nbsp;&nbsp;Ὗ,&nbsp;&nbsp;ὠ,&nbsp;&nbsp;ὡ,&nbsp;&nbsp;ὢ,&nbsp;&nbsp;ὣ,&nbsp;&nbsp;ὤ,&nbsp;&nbsp;ὥ,&nbsp;&nbsp;ὦ,&nbsp;&nbsp;ὧ,&nbsp;&nbsp;Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ,&nbsp;&nbsp;Ὥ,&nbsp;&nbsp;Ὦ,&nbsp;&nbsp;Ὧ,&nbsp;&nbsp;ὰ,&nbsp;&nbsp;ά,&nbsp;&nbsp;ὲ,&nbsp;&nbsp;έ,&nbsp;&nbsp;ὴ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ὶ,&nbsp;&nbsp;ί,&nbsp;&nbsp;ὸ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ὺ,&nbsp;&nbsp;ύ,&nbsp;&nbsp;ὼ,&nbsp;&nbsp;ώ,&nbsp;&nbsp;ᾰ,&nbsp;&nbsp;ᾱ, ., ᾲ, ᾳ. ᾴ, ᾶ,&nbsp;&nbsp;ᾷ,&nbsp;&nbsp;Ᾰ, Ᾱ,&nbsp;&nbsp;Ὰ,&nbsp;&nbsp;Ά,&nbsp;&nbsp;ᾼ,&nbsp;&nbsp;᾽,&nbsp;&nbsp;ι,&nbsp;&nbsp;᾿,&nbsp;&nbsp;῀,&nbsp;&nbsp;῁,&nbsp;&nbsp;ῂ,&nbsp;&nbsp;ῃ,&nbsp;&nbsp;ῄ,&nbsp;&nbsp;ῆ,&nbsp;&nbsp;ῇ,&nbsp;&nbsp;Ὲ,&nbsp;&nbsp;Έ,&nbsp;&nbsp;Ὴ,&nbsp;&nbsp;Ή. , ῌ, ῍, ῎, ῏, ῐ, ῑ, ῒ, ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ, ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ,&nbsp;&nbsp;῭,&nbsp;&nbsp;΅,&nbsp;&nbsp;`,&nbsp;&nbsp;ῲ,&nbsp;&nbsp;ῳ,&nbsp;&nbsp;ῴ,&nbsp;&nbsp;ῶ,&nbsp;&nbsp;ῷ,&nbsp;&nbsp;Ὸ,&nbsp;&nbsp;Ό,&nbsp;&nbsp;Ὼ,&nbsp;&nbsp;Ώ,&nbsp;&nbsp;ῼ,&nbsp;&nbsp;´,&nbsp;&nbsp;῾, . là, château, vrai, faite, baisser, aiguille, maître, chaîne, naïf, août, exécuter, clé, échapper. idée, relève, zèle, tête, crêpe, forêt, prêt, reître, jeûne, gîte, épître, aïeul, païen, tôt, poêle.&nbsp;&nbsp;Noël, coït, astéroïde, coût, goût. á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Space before Produit ABC et aussi des espaces après ê| } ô ╬&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_modelNumber</td>
+	<td>!#$%'*+-/=?^_`{|}~ 1256</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_serialNumber</td>
+	<td>Noël, coït, astéroïde333333333333333333333333</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_dateCode</td>
+	<td>coûttôt, poêle 99873333333333333333333333333333333</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_upc</td>
+	<td>Ā, ā, Ă, ă, Ć,234</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_certification</td>
+	<td>Ϻ,&nbsp;&nbsp;ϻ,&nbsp;&nbsp;ϼ,&nbsp;&nbsp;Ͻ,&nbsp;&nbsp;Ͼ,&nbsp;&nbsp;33333076hhhhhhh</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_batchNumber</td>
+	<td>aiguille, maître, chaîne 34566666666666</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Les caractères insérés dans le courriel du submitter avant le @ sont supposées être acceptés. Si on met un accent français dedans comme é janeé'doe@hotmail.com on aura une erreur de validation</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_organizationName</td>
+	<td>Organisation étiquette du produit</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_address</td>
+	<td>1245 Montreal Road</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=productLabel_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_acquiredProductDate</td>
+	<td>2015-05-06</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=whereGotPrdct_lkpContactContextId</td>
+	<td>label=Importateur</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_quantityOfProduct</td>
+	<td>123 païens</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=whereGotPrdct_countryOfOrigin</td>
+	<td>reître, jeûne, gîte,</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=measure_correctiveMeasureRquiredFlg</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=measure_correctiveMeasureExplanation</td>
+	<td>mesure correctives:&nbsp;&nbsp;là, château, vrai, faite, baisser, aiguille, maître, chaîne, naïf, août, exécuter, clé, échapper. idée, relève, zèle, tête, crêpe, forêt, prêt, reître, jeûne, gîte, épître, aïeul, païen, tôt, poêle.&nbsp;&nbsp;Noël, coït, astéroïde, coût, goût. á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö. £, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´, µ, ¶, ·, ¸, º, », ¼, ½, ¿. Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċ, ċ, Č, č, Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ. Ġ, ġ, Ģ, ģ. Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ, ĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ, Ł, ł. Ń, ń, Ņ, ņ, Ň, ň. ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ,&nbsp;&nbsp;Ν,&nbsp;&nbsp;Ξ,&nbsp;&nbsp;Ο,&nbsp;&nbsp;Π, Ρ,&nbsp;&nbsp;Σ, Τ, Υ,&nbsp;&nbsp;Φ,&nbsp;&nbsp;Χ,&nbsp;&nbsp;Ψ,&nbsp;&nbsp;Ω,&nbsp;&nbsp;Ϊ,&nbsp;&nbsp;Ϋ,&nbsp;&nbsp;ά,&nbsp;&nbsp;έ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ί.&nbsp;&nbsp;ΰ,&nbsp;&nbsp;α,&nbsp;&nbsp;β, γ, Δ, ε,&nbsp;&nbsp;ζ,&nbsp;&nbsp;η,&nbsp;&nbsp;θ,&nbsp;&nbsp;ι,&nbsp;&nbsp;κ,&nbsp;&nbsp;λ,&nbsp;&nbsp;μ,&nbsp;&nbsp;ν,&nbsp;&nbsp;ξ,&nbsp;&nbsp;ο,&nbsp;&nbsp;π,&nbsp;&nbsp;ρ,&nbsp;&nbsp;ς,&nbsp;&nbsp;σ,&nbsp;&nbsp;τ,&nbsp;&nbsp;υ,&nbsp;&nbsp;φ. χ,&nbsp;&nbsp;ψ,&nbsp;&nbsp;ω,&nbsp;&nbsp;ϊ,&nbsp;&nbsp;ϋ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ύ, Ώ,&nbsp;&nbsp;ϐ, ϑ,&nbsp;&nbsp;ϒ,&nbsp;&nbsp;ϓ,&nbsp;&nbsp;ϔ,&nbsp;&nbsp;ϕ,&nbsp;&nbsp;ϖ,&nbsp;&nbsp;ϗ,&nbsp;&nbsp;Ϙ,&nbsp;&nbsp;ϙ,&nbsp;&nbsp;Ϛ,&nbsp;&nbsp;ϛ,&nbsp;&nbsp;Ϝ. ϝ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ,&nbsp;&nbsp;Ϣ,&nbsp;&nbsp;ϣ,&nbsp;&nbsp;Ϥ,&nbsp;&nbsp;ϥ,&nbsp;&nbsp;ϧ,&nbsp;&nbsp;Ϩ,&nbsp;&nbsp;ϩ, . Ϫ,&nbsp;&nbsp;ϫ,&nbsp;&nbsp;Ϭ,&nbsp;&nbsp;ϭ,&nbsp;&nbsp;Ϯ,&nbsp;&nbsp;ϯ,&nbsp;&nbsp;ϰ,&nbsp;&nbsp;ϱ,&nbsp;&nbsp;ϲ. ϳ,&nbsp;&nbsp;ϴ,&nbsp;&nbsp;ϵ,&nbsp;&nbsp;϶,&nbsp;&nbsp;Ϸ,&nbsp;&nbsp;ϸ,&nbsp;&nbsp;Ϲ,&nbsp;&nbsp;Ϻ,&nbsp;&nbsp;ϻ,&nbsp;&nbsp;ϼ,&nbsp;&nbsp;Ͻ,&nbsp;&nbsp;Ͼ,&nbsp;&nbsp;Ͽ,&nbsp;&nbsp;ἀ,&nbsp;&nbsp;ἁ,&nbsp;&nbsp;.,&nbsp;&nbsp;ἃ,&nbsp;&nbsp;ἄ,&nbsp;&nbsp;ἅ,&nbsp;&nbsp;ἆ,&nbsp;&nbsp;ἇ,&nbsp;&nbsp;Ἀ. Ἁ,&nbsp;&nbsp;Ἂ,&nbsp;&nbsp;Ἃ,&nbsp;&nbsp;Ἄ,&nbsp;&nbsp;Ἅ,&nbsp;&nbsp;Ἆ,&nbsp;&nbsp;Ἇ,&nbsp;&nbsp;ἐ,&nbsp;&nbsp;ἑ,&nbsp;&nbsp;ἒ,&nbsp;&nbsp;ἓ,&nbsp;&nbsp;ἔ,&nbsp;&nbsp;ἕ,&nbsp;&nbsp;Ἐ,&nbsp;&nbsp;Ἑ,&nbsp;&nbsp;Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ.,&nbsp;&nbsp;ἲ,&nbsp;&nbsp;ἳ,&nbsp;&nbsp;ἴ,&nbsp;&nbsp;ἵ,&nbsp;&nbsp;ἶ,&nbsp;&nbsp;ἷ,&nbsp;&nbsp;Ἰ. Ἱ,&nbsp;&nbsp;Ἲ,&nbsp;&nbsp;Ἳ,&nbsp;&nbsp;Ἴ,&nbsp;&nbsp;Ἵ,&nbsp;&nbsp;Ἶ,&nbsp;&nbsp;Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ,&nbsp;&nbsp;ὐ,&nbsp;&nbsp;ὑ,&nbsp;&nbsp;ὒ,&nbsp;&nbsp;ὓ. ὔ,&nbsp;&nbsp;ὕ,&nbsp;&nbsp;ὖ,&nbsp;&nbsp;ὗ,&nbsp;&nbsp;Ὑ,&nbsp;&nbsp;Ὓ,&nbsp;&nbsp;Ὕ,&nbsp;&nbsp;Ὗ,&nbsp;&nbsp;ὠ,&nbsp;&nbsp;ὡ,&nbsp;&nbsp;ὢ,&nbsp;&nbsp;ὣ,&nbsp;&nbsp;ὤ,&nbsp;&nbsp;ὥ,&nbsp;&nbsp;ὦ,&nbsp;&nbsp;ὧ,&nbsp;&nbsp;Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ,&nbsp;&nbsp;Ὥ,&nbsp;&nbsp;Ὦ,&nbsp;&nbsp;Ὧ,&nbsp;&nbsp;ὰ,&nbsp;&nbsp;ά,&nbsp;&nbsp;ὲ,&nbsp;&nbsp;έ,&nbsp;&nbsp;ὴ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ὶ,&nbsp;&nbsp;ί,&nbsp;&nbsp;ὸ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ὺ,&nbsp;&nbsp;ύ,&nbsp;&nbsp;ὼ,&nbsp;&nbsp;ώ,&nbsp;&nbsp;ᾰ,&nbsp;&nbsp;ᾱ, ., ᾲ, ᾳ. ᾴ, ᾶ,&nbsp;&nbsp;ᾷ,&nbsp;&nbsp;Ᾰ, Ᾱ,&nbsp;&nbsp;Ὰ,&nbsp;&nbsp;Ά,&nbsp;&nbsp;ᾼ,&nbsp;&nbsp;᾽,&nbsp;&nbsp;ι,&nbsp;&nbsp;᾿,&nbsp;&nbsp;῀,&nbsp;&nbsp;῁,&nbsp;&nbsp;ῂ,&nbsp;&nbsp;ῃ,&nbsp;&nbsp;ῄ,&nbsp;&nbsp;ῆ,&nbsp;&nbsp;ῇ,&nbsp;&nbsp;Ὲ,&nbsp;&nbsp;Έ,&nbsp;&nbsp;Ὴ,&nbsp;&nbsp;Ή. , ῌ, ῍, ῎, ῏, ῐ, ῑ, ῒ, ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ, ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ,&nbsp;&nbsp;῭,&nbsp;&nbsp;΅,&nbsp;&nbsp;`,&nbsp;&nbsp;ῲ,&nbsp;&nbsp;ῳ,&nbsp;&nbsp;ῴ,&nbsp;&nbsp;ῶ,&nbsp;&nbsp;ῷ,&nbsp;&nbsp;Ὸ,&nbsp;&nbsp;Ό,&nbsp;&nbsp;Ὼ,&nbsp;&nbsp;Ώ,&nbsp;&nbsp;ῼ,&nbsp;&nbsp;´,&nbsp;&nbsp;῾, .</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=measure_otherProductsIncident</td>
+	<td>là, château, vrai, faite, baisser, aiguille, maître, chaîne, naïf, août, exécuter, clé, échapper. idée, relève, zèle, tête, crêpe, forêt, prêt, reître, jeûne, gîte, épître, aïeul, païen, tôt, poêle.&nbsp;&nbsp;Noël, coït, astéroïde, coût, goût. á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö. £, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´, µ, ¶, ·, ¸, º, », ¼, ½, ¿. Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċ, ċ, Č, č, Ď, ď, đ, Ē, ē, Ĕ, ĕ, Ė, ė, Ę, ę, Ě, ě, Ĝ, ĝ, Ğ, ğ. Ġ, ġ, Ģ, ģ. Ĥ, ĥ, Ħ, ħ, Ĩ, ĩ, Ī, ī, Ĭ, ĭ, Į, į, İ, I, Ĳ, ĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ, Ł, ł. Ń, ń, Ņ, ņ, Ň, ň. ͻ, ͼ, ͽ, ;, ΄, ΅, Ά, ·, Έ, Ή, Ί, Ό, Ύ, Ώ, ΐ, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ. Λ, Μ,&nbsp;&nbsp;Ν,&nbsp;&nbsp;Ξ,&nbsp;&nbsp;Ο,&nbsp;&nbsp;Π, Ρ,&nbsp;&nbsp;Σ, Τ, Υ,&nbsp;&nbsp;Φ,&nbsp;&nbsp;Χ,&nbsp;&nbsp;Ψ,&nbsp;&nbsp;Ω,&nbsp;&nbsp;Ϊ,&nbsp;&nbsp;Ϋ,&nbsp;&nbsp;ά,&nbsp;&nbsp;έ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ί.&nbsp;&nbsp;ΰ,&nbsp;&nbsp;α,&nbsp;&nbsp;β, γ, Δ, ε,&nbsp;&nbsp;ζ,&nbsp;&nbsp;η,&nbsp;&nbsp;θ,&nbsp;&nbsp;ι,&nbsp;&nbsp;κ,&nbsp;&nbsp;λ,&nbsp;&nbsp;μ,&nbsp;&nbsp;ν,&nbsp;&nbsp;ξ,&nbsp;&nbsp;ο,&nbsp;&nbsp;π,&nbsp;&nbsp;ρ,&nbsp;&nbsp;ς,&nbsp;&nbsp;σ,&nbsp;&nbsp;τ,&nbsp;&nbsp;υ,&nbsp;&nbsp;φ. χ,&nbsp;&nbsp;ψ,&nbsp;&nbsp;ω,&nbsp;&nbsp;ϊ,&nbsp;&nbsp;ϋ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ύ, Ώ,&nbsp;&nbsp;ϐ, ϑ,&nbsp;&nbsp;ϒ,&nbsp;&nbsp;ϓ,&nbsp;&nbsp;ϔ,&nbsp;&nbsp;ϕ,&nbsp;&nbsp;ϖ,&nbsp;&nbsp;ϗ,&nbsp;&nbsp;Ϙ,&nbsp;&nbsp;ϙ,&nbsp;&nbsp;Ϛ,&nbsp;&nbsp;ϛ,&nbsp;&nbsp;Ϝ. ϝ,&nbsp;&nbsp;Ϟ,&nbsp;&nbsp;ϟ,&nbsp;&nbsp;Ϡ,&nbsp;&nbsp;ϡ,&nbsp;&nbsp;Ϣ,&nbsp;&nbsp;ϣ,&nbsp;&nbsp;Ϥ,&nbsp;&nbsp;ϥ,&nbsp;&nbsp;ϧ,&nbsp;&nbsp;Ϩ,&nbsp;&nbsp;ϩ, . Ϫ,&nbsp;&nbsp;ϫ,&nbsp;&nbsp;Ϭ,&nbsp;&nbsp;ϭ,&nbsp;&nbsp;Ϯ,&nbsp;&nbsp;ϯ,&nbsp;&nbsp;ϰ,&nbsp;&nbsp;ϱ,&nbsp;&nbsp;ϲ. ϳ,&nbsp;&nbsp;ϴ,&nbsp;&nbsp;ϵ,&nbsp;&nbsp;϶,&nbsp;&nbsp;Ϸ,&nbsp;&nbsp;ϸ,&nbsp;&nbsp;Ϲ,&nbsp;&nbsp;Ϻ,&nbsp;&nbsp;ϻ,&nbsp;&nbsp;ϼ,&nbsp;&nbsp;Ͻ,&nbsp;&nbsp;Ͼ,&nbsp;&nbsp;Ͽ,&nbsp;&nbsp;ἀ,&nbsp;&nbsp;ἁ,&nbsp;&nbsp;.,&nbsp;&nbsp;ἃ,&nbsp;&nbsp;ἄ,&nbsp;&nbsp;ἅ,&nbsp;&nbsp;ἆ,&nbsp;&nbsp;ἇ,&nbsp;&nbsp;Ἀ. Ἁ,&nbsp;&nbsp;Ἂ,&nbsp;&nbsp;Ἃ,&nbsp;&nbsp;Ἄ,&nbsp;&nbsp;Ἅ,&nbsp;&nbsp;Ἆ,&nbsp;&nbsp;Ἇ,&nbsp;&nbsp;ἐ,&nbsp;&nbsp;ἑ,&nbsp;&nbsp;ἒ,&nbsp;&nbsp;ἓ,&nbsp;&nbsp;ἔ,&nbsp;&nbsp;ἕ,&nbsp;&nbsp;Ἐ,&nbsp;&nbsp;Ἑ,&nbsp;&nbsp;Ἒ, ., Ἓ, Ἔ, Ἕ, ἠ. ἡ, ἢ, ἣ, ἤ, ἥ, ἦ, ἧ, Ἠ, Ἡ, Ἢ, Ἣ, Ἤ, Ἥ, Ἦ, Ἧ, ἰ, ἱ.,&nbsp;&nbsp;ἲ,&nbsp;&nbsp;ἳ,&nbsp;&nbsp;ἴ,&nbsp;&nbsp;ἵ,&nbsp;&nbsp;ἶ,&nbsp;&nbsp;ἷ,&nbsp;&nbsp;Ἰ. Ἱ,&nbsp;&nbsp;Ἲ,&nbsp;&nbsp;Ἳ,&nbsp;&nbsp;Ἴ,&nbsp;&nbsp;Ἵ,&nbsp;&nbsp;Ἶ,&nbsp;&nbsp;Ἷ, ὀ, ὁ, ὂ, ὃ, ὄ, ὅ, Ὀ, Ὁ, Ὂ, Ὃ, Ὄ,. Ὅ,&nbsp;&nbsp;ὐ,&nbsp;&nbsp;ὑ,&nbsp;&nbsp;ὒ,&nbsp;&nbsp;ὓ. ὔ,&nbsp;&nbsp;ὕ,&nbsp;&nbsp;ὖ,&nbsp;&nbsp;ὗ,&nbsp;&nbsp;Ὑ,&nbsp;&nbsp;Ὓ,&nbsp;&nbsp;Ὕ,&nbsp;&nbsp;Ὗ,&nbsp;&nbsp;ὠ,&nbsp;&nbsp;ὡ,&nbsp;&nbsp;ὢ,&nbsp;&nbsp;ὣ,&nbsp;&nbsp;ὤ,&nbsp;&nbsp;ὥ,&nbsp;&nbsp;ὦ,&nbsp;&nbsp;ὧ,&nbsp;&nbsp;Ὠ, ., Ὡ, Ὢ, Ὣ. Ὤ,&nbsp;&nbsp;Ὥ,&nbsp;&nbsp;Ὦ,&nbsp;&nbsp;Ὧ,&nbsp;&nbsp;ὰ,&nbsp;&nbsp;ά,&nbsp;&nbsp;ὲ,&nbsp;&nbsp;έ,&nbsp;&nbsp;ὴ,&nbsp;&nbsp;ή,&nbsp;&nbsp;ὶ,&nbsp;&nbsp;ί,&nbsp;&nbsp;ὸ,&nbsp;&nbsp;ό,&nbsp;&nbsp;ὺ,&nbsp;&nbsp;ύ,&nbsp;&nbsp;ὼ,&nbsp;&nbsp;ώ,&nbsp;&nbsp;ᾰ,&nbsp;&nbsp;ᾱ, ., ᾲ, ᾳ. ᾴ, ᾶ,&nbsp;&nbsp;ᾷ,&nbsp;&nbsp;Ᾰ, Ᾱ,&nbsp;&nbsp;Ὰ,&nbsp;&nbsp;Ά,&nbsp;&nbsp;ᾼ,&nbsp;&nbsp;᾽,&nbsp;&nbsp;ι,&nbsp;&nbsp;᾿,&nbsp;&nbsp;῀,&nbsp;&nbsp;῁,&nbsp;&nbsp;ῂ,&nbsp;&nbsp;ῃ,&nbsp;&nbsp;ῄ,&nbsp;&nbsp;ῆ,&nbsp;&nbsp;ῇ,&nbsp;&nbsp;Ὲ,&nbsp;&nbsp;Έ,&nbsp;&nbsp;Ὴ,&nbsp;&nbsp;Ή. , ῌ, ῍, ῎, ῏, ῐ, ῑ, ῒ, ΐ, ῖ, ῗ, Ῐ, Ῑ, Ὶ, Ί, ῝, ῞, ῟, ῠ, ῡ, ῢ, ΰ, ῤ, ῥ, ῦ, ῧ, Ῠ, Ῡ, Ὺ, Ύ. Ῥ,&nbsp;&nbsp;῭,&nbsp;&nbsp;΅,&nbsp;&nbsp;`,&nbsp;&nbsp;ῲ,&nbsp;&nbsp;ῳ,&nbsp;&nbsp;ῴ,&nbsp;&nbsp;ῶ,&nbsp;&nbsp;ῷ,&nbsp;&nbsp;Ὸ,&nbsp;&nbsp;Ό,&nbsp;&nbsp;Ὼ,&nbsp;&nbsp;Ώ,&nbsp;&nbsp;ῼ,&nbsp;&nbsp;´,&nbsp;&nbsp;῾, .</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Soumettez-le en ligne.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

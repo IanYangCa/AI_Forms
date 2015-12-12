@@ -80,8 +80,8 @@ formApp.directive('lowerLimit', function() {
  	        	var idStr = ele.attr("id");
  	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
  	        	var range = idStr.replace("lowerlimit","range");
- 	        	angular.element("#" + upperLimit).focus();
- 	        	angular.element("#" + range).focus();  
+ 	        	//angular.element("#" + upperLimit).focus();
+ 	        	//angular.element("#" + range).focus();  
  	         }
  	        	   
 	      });
@@ -101,8 +101,8 @@ formApp.directive('upperLimit', function() {
 	 	        	var idStr = ele.attr("id");
 	 	        	var lowerLimit = idStr.replace("upperlimit","lowerlimit");
 	 	        	var range = idStr.replace("upperlimit","range");	 	        	 	        	
-	 	        	angular.element("#" + lowerLimit).focus();
-	 	        	angular.element("#" + range).focus();
+	 	        	//angular.element("#" + lowerLimit).focus();
+	 	        	//angular.element("#" + range).focus();
  	         }
 	      });
 	    }
@@ -125,8 +125,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
 	
-	$scope.$on('$locationChangeStart', function( event ) {
-	        var answer = confirm("Are you sure you want to leave this page?")
+	$scope.$on('$locationChangeStart', function( event ) {			
+			var answer = confirm("Are you sure you want to leave this page?")		
+	        
 	        if (!answer) {
 	            event.preventDefault();
 	        }
@@ -143,19 +144,33 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		
 	}
-	$scope.setHiddenSubtype = function(id, submission)
+	//$scope.setHiddenSubtypeAndPurpose = function(id, submission)
+	$scope.setHiddenValues = function(report, submission)
 	{	
-		if(id=="545625")
+		
+		//Discontinue
+		if(report.lkpReportTypeId=="545625")
 		{
-			submission.lkpCaseSubtypeId="51680";
+			report.lkpPurposeId="545625";
+			submission.lkpCaseSubtypeId="51680";			
 		}
-		else if(id=="545622")
+		//Amendment
+		else if(report.lkpReportTypeId=="545622")
 		{
-			submission.lkpCaseSubtypeId="51679";
+			report.lkpPurposeId="545622";
+			submission.lkpCaseSubtypeId="51679";			
 		}
-		else if(id=="545626")
+		//New
+		else if(report.lkpReportTypeId=="545626")
 		{
+			report.lkpPurposeId="545626";
 			submission.lkpCaseSubtypeId="51678";
+			report.regulatoryIdentifier = "";
+		}
+		else{
+			report.regulatoryIdentifier = "";
+			submission.lkpCaseSubtypeId="";
+			report.lkpPurposeId="";
 		}
 	}
 
@@ -298,7 +313,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
-    		validateGroup('required_group_' + + args[0], 'An email or telephone is required.');
     	}
     });
     //----------------------------END OF CONTACTS---------------------------------------------------------------------------
@@ -408,7 +422,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-	         url: 'http://10.224.4.21:8086/cosmetic/service/substance/findSubstance',
+	         url: 'http://cosmetic-cosmetique-service.hc-sc.gc/CosmeticValidation/Proxy_Service?wsdl',
 	         async: true,
 	         type:'GET',
 	         map:map,
@@ -621,7 +635,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Liquide non huileux','id':'519061', 'isSelected':false},
 		 {'text':'Lotion semi-solide','id':'519065', 'isSelected':false},	
 		 {'text':'Mousse','id':'519059', 'isSelected':false},
-		 {'text':'Onguent / baume semi-solide','id':'519066', 'isSelected':false},
+		 {'text':'Onguent ou baume semi-solide','id':'519066', 'isSelected':false},
 		 {'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
 		 {'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
 		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
@@ -666,7 +680,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
 	   {'text':'Adhésif','id':'518073', 'isSelected':false},
-	   {'text':'Antisudorifique / désodorisant','id':'518075', 'isSelected':false},
+	   {'text':'Antisudorifique ou désodorisant','id':'518075', 'isSelected':false},
 	   {'text':'Colorant capillaire - permanent','id':'518080', 'isSelected':false},
 	   {'text':'Colorant capillaire - temporaire','id':'518081', 'isSelected':false},
 	   {'text':'Décolorant','id':'518077', 'isSelected':false},
@@ -680,14 +694,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Exfoliant - mécanique','id':'518088', 'isSelected':false},
 	   {'text':'Hydratant','id':'518095', 'isSelected':false},
 	   {'text':'Lubrifiant (sans spermicide, ne pas \n utiliser avec un préservatif)','id':'518090', 'isSelected':false},
-	   {'text':'Maquillage (permanent) / \n encre de tatouage','id':'518092', 'isSelected':false},
+	   {'text':'Maquillage (permanent) ou \n encre de tatouage','id':'518092', 'isSelected':false},
 	   {'text':'Maquillage (temporaire)','id':'518091', 'isSelected':false},
 	   {'text':'Nettoyant','id':'518079', 'isSelected':false},
 	   {'text':'Produit autobronzant (sans FPS)','id':'519054', 'isSelected':false},
 	   {'text':'Produit coiffant','id':'519053', 'isSelected':false},
 	   {'text':'Produit de bain','id':'518076', 'isSelected':false},	                 		
 	   {'text':'Produit de blanchiment des dents','id':'519055', 'isSelected':false},
-	   {'text':'Produits de défrisage et de mise \n en plis  (permanent/semi-permanent)','id':'519052', 'isSelected':false},
+	   {'text':'Produits de défrisage et de mise \n en plis  (permanent ou semi-permanent)','id':'519052', 'isSelected':false},
 	   {'text':'Produit de massage','id':'518094', 'isSelected':false},
 	   {'text':'Produit de parfum','id':'518097', 'isSelected':false},
 	   {'text':'Produit de rasage','id':'519051', 'isSelected':false},
@@ -700,10 +714,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Vernis','id':'518098', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
-		//START OF SUBMISSION AND FORM
-		$scope.submission={};
+		//START OF SUBMISSION REPORT AND FORM
+	 	$scope.report = {};
+	 	
+	 	//$scope.report.reportPurposes=[{'lkpPurposeId':'0'}];  	
+		//$scope.report.reportPurposes = $scope.reportPurposes[0].lkpPurposeId;	 	
+	 	$scope.submission={};
 		$scope.form={};
-		//END OF SUBMISSION AND FORM
+		//END OF SUBMISSION REPORT AND FORM
 		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
@@ -821,7 +839,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportExclusions = [
        	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'},
+       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
        	                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
@@ -884,7 +902,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.prgrmId=1;
    	 $scope.submission.lkpCaseTypeId=51609;
    	 $scope.submission.subjectDefId=1;
-   	 $scope.submission.lkpSubmissionTypeId=1533;
+   	 $scope.submission.lkpSubmissionTypeId=52463;
     }
 
     $scope.importFormData = function() {

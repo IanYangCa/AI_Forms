@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-HCT-TSC-001-008.html#" />
+<title>transport_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">transport_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=submission_prgrmId</td>
+	<td>label=Sécurité des produits de consommation</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=report_caseNo</td>
+	<td>2015-000136</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>á, â, ã, ä, å, æ, ç, é, ê, ë, ì, í, î, ï, ñ, ò, ó, ô, õ, ö. </td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Jane Doeĳ, Ĵ, ĵ, Ķ, ķ, ĸ, Ĺ, ĺ, Ļ, ļ, Ľ, ľ, Ŀ, ŀ,</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>222-222-5555Ń, ń, Ņ, ņ, Ň, ň.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>Á, Â, Ã, Ä, Å, Æ,Ç, É, Ê, Ë, Ì, Í, Î, Ï, Ñ, Ò,Ó, Ô, Õ, Ö.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>£, ¤, ¥, ¦, §, ¨, ©, ª, «,, ¬, ®, ¯, °, ±, ², ³, ´</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>J7T5k9</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Autre</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_otherCountry</td>
+	<td>·, ¸, º, », ¼, ½, ¿.Ā, ā, Ă, ă, Ć, ć, Ĉ, ĉ, Ċċ, Č,</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Oui</td>
+</tr>
+</tbody></table>
+</body>
+</html>
