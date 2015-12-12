@@ -849,6 +849,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
+                //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
 				var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';
 				
 				var boundary = '--13758877493679251113282846'
@@ -867,12 +868,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				for(var i = 0; i < documents.length; i++) {
 					var document = documents[i];
 					formData += boundary + '\r\n';
-					formData += 'Content-Disposition: form-data; name="attachments"; filename="' + document.fileName + '"\r\n';
+					//"filename*=UTF-8''%e4%b8%96%e7%95%8c%e3%83%bc%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab.txt"
+					formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
-					formData += 'Content-Transfer-Encoding: BASE64\r\n';
+					formData += 'Content-Transfer-Encoding: base64\r\n';
 					formData += '\r\n';
-					formData += document.fileDataUrl.substring(37)  + '\r\n';
+					var dataBlock = document.fileDataUrl;
+					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
 				}
+				formData += boundary + '--\r\n';
 				formData += '\r\n';
 				
 				//console.log(formData);
@@ -910,11 +914,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
-
-				var x2js = new X2JS();
-				var xmlDoc = x2js.json2xml_str(angular.copy(formData));
-				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-				scope.exportLink = "data:application/octet-stream;base64," + btoa(unescape(encodeURIComponent(xmlDoc)));
+                var preBuffer = JSON.stringify(formData);
+                var encodedBuffer = utf8_to_b64(preBuffer);
+				scope.exportLink = "data:application/json;base64," + encodedBuffer;
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -1023,7 +1025,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					});
 				});	
 			},
-			updateCheckBoxValue: function(scope, checkBoxArrays)
+			updateCheckBoxValue: function(scope, checkBoxArrays,language)
 			{				
 					if (!!checkBoxArrays) 
 					{			
@@ -1042,7 +1044,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						 	section =this.retrieveLastSectionInSectionList(sectionsArr,section,null,null);
 							//Retrieve list of fields to updated (set is isSelected to true)				
 							//Retrieve reference to checkbox and set isSelected to true
-								var scopeArray = scope[scopeArrayE];
+							var scopeArray =scope[scopeArrayE];
+						 	if(language=="en")
+						 	{
+						 		 scopeArray =scope[scopeArrayE];
+						 	}
+						 	else if(language=="fr")
+						 	{
+						 		 scopeArray =scope[scopeArrayF];
+						 	}
 								$(fields).each(function()
 								{
 									var idList = section[this.name];	
@@ -1063,7 +1073,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 					}				
 			},
 			
-			formDataImport: function(scope,checkBoxArrays) {
+			formDataImport: function(scope,checkBoxArrays,language) {
 				
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
@@ -1072,20 +1082,119 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 				if(!!file) {
 					var reader = new FileReader();
 					reader.onload = function() {
+							var jsonBuffer = reader.result;
+                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
+                                if(key.indexOf("Date") != -1) {
+                                    value = new Date(value);
+                                }
+                                return value;
+                            });
+                          //  scope.$apply(function () {
+//                            for(var i=0,len=jsonDoc.contacts.contact.length;i<len;i++)
+//                            	{
+                         //   	scope.cont = jsonDoc.contacts.contact[i];
+                            //	var contact2=jsonDoc.contacts.contact[i+1];
+                            //	scope.$apply(function(){
+                            	
+//                            	scope.contacts.contact[i]=jsonDoc.contacts.contact[i];
+//                            	scope.$apply();
+//form now                            	for(var j=0,len=scope.contacts.contact.length;j<len;j++)
+//                            	{
+//                            		scope.contacts.contact[j].lstCountry=scope.contacts.contact[i].lstCountry;
+//                            	}
+////         good                   	 angular.forEach(scope.contacts.contact, function(cont, key) {
+////                            		 if(cont==contact)
+////                            			 {
+////                            			 cont.lstCountry=contact.lstCountry;
+////                                		 cont.lkpContactContextId=contact.lkpContactContextId;
+////                            			 }
+////                            		  });                            
+//                            	// scope.contacts.contact[i].lstCountry=contact.lstCountry;
+//                            		//contact1.lstCountry=contact.lstCountry+i;
+//                            	
+//                            	 
+//                            //	$scoscope.contacts.contact.push(contact2);
+//                            //	});
+//                        //    	alert("asdf" +cont.country);
+//--forn ow                            	}
+                        //    });
+//                            for(var i=0,len=jsonDoc.ingredients.ingredient.length;i<len;i++)
+//                        	{
+//                            	//var ingred1=jsonDoc.ingredients.ingredient[i];
+//                        	//scope.ingred=;
+//                        //	var contact2=jsonDoc.contacts.contact[i+1];
+//                        //	scope.$apply(function(){
+//                        	scope.ingredients.ingredient.push(jsonDoc.ingredients.ingredient[i]);
+//                        	scope.ingredients
+//                        	scope.$apply();
+//                        	for(var j=0,len=scope.ingredients.ingredient.length;j<=i;j++)
+//                        	{
+//                        		scope.ingredients.ingredient[j].range=j;
+//                        	}
+//                        	 angular.forEach(scope.ingredients.ingredient, function(ingred, key) {
+//                        		 
+//                        		 ingred.lkpIngredientValidationId=ingredient.lkpIngredientValidationId;
+//                        	    });
+                        //	scope.ingredients.ingredient[i].range=ingredient.range;
+                        //	ingred.lkpIngredientValidationId=ingredient.lkpIngredientValidationId+i;
+                        	
+                        //	$scoscope.contacts.contact.push(contact2);
+                        //	});
+                        //	alert("asdf"+i);
+                      //  	}
+                     //   }); //end of scope aply
+                          //  var contacts=scope.contacts;
+                       //     alert("keyf",jsonDoc["contacts"].contact);
+                            
+//                        scope.$apply(function () {
+//                        	var t=jsonDoc["contacts"];
+//                        	angular.forEach(t,function(value,key)
+//                        			{
+//	                        	angular.forEach(t["contact"],function(value,key)
+//	                        			{
+//	                        	//	console.log("key:"+key);
+//	                        	//	console.log("value:"+value);
+//	                        			});
+//                        });
+//                        	
+//                       // 	scope["contacts"]=jsonDoc["contacts"]
+//                        //    Set repeat blocks
+////                            for (var name in scope.repeatSections) {
+////                                var sectionNames = scope.repeatSections[name];
+////                                var repeater = getArbitraryProperty(scope, sectionNames);
+////                                var newData = getArbitraryProperty(jsonDoc, sectionNames);
+////                                repeater.splice(0,repeater.length);
+////                                for (var item in newData) {
+////                                    var tyco = newData[item];
+////                                    repeater.push(newData[item]);
+////                                }
+////                            }
+//                        });
+
 						scope.$apply(function () {
-							var content = reader.result;
-							var x2js = new X2JS();
-							var jsonDoc = x2js.xml_str2json(content);
-							reverseArrays(jsonDoc);
-							for (var name in jsonDoc.package) {
-								//console.log(name + ':' + JSON.stringify(jsonDoc.package[name]));
-									scope[name] = jsonDoc.package[name];
-								}
-						})
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-						scope.$apply();
+
+                            //Load data
+							for (var name in jsonDoc) {
+                                if(jsonDoc.hasOwnProperty(name)) {
+                                	//if(name!="contacts" && name!='ingredients')
+                                    scope[name] = jsonDoc[name];
+                                    //scope[name].contact[i]
+                                    if(name==="contacts")
+                                    {
+                                    	for(var i=0;i<scope[name].contact.length; i++)
+                                    		{
+                                    		scope[name].contact[i].lstCountry="Canada";
+                                    		scope[name].contact[i].lstProvince="ontario";
+                                    		alert("indsie" +scope[name].contact[i].lstCountry);//var i=i+jsonDoc[name].contact[i].lstCountry;
+                                    		}
+                                    }
+                                }
+							}
+						});
+						thisTemp.updateCheckBoxValue(scope, checkBoxArrays,language);
 						alert("Form data loaded from file");
 					}
+					
 					reader.onerror = function() {
 						alert("Unable to read data file");
 					}
@@ -1377,3 +1486,19 @@ alertObj.style.display = "block";
 function removeCustomAlert() {
 	document.getElementsByTagName("body")[0].removeChild(document.getElementById("dialoxBox")); 
 };
+
+function getArbitraryProperty(target, propertyName) {
+    var buffer = target;
+    for(var nameId in propertyName) {
+        buffer = buffer[propertyName[nameId]];
+    }
+    return buffer;
+}
+
+function utf8_to_b64(str) {
+    return window.btoa(unescape(encodeURIComponent(str)));
+}
+
+function b64_to_utf8(str) {
+    return decodeURIComponent(escape(window.atob(str)));
+}

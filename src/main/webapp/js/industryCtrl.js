@@ -1,17 +1,5 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-//Method to replace label tag with text from the reportPurpose array properly formatted to process html code for <abbr>
-formApp.directive('formatTxtToHtmlReportPurpose', function () {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {  
-    		
-    			element.append(scope.reportPurpose.text);
-    			
-    	}
-    }
-});
-
 formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
     return {
     	restrict: 'A',
@@ -52,83 +40,83 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     ];
     
     $scope.lstProductTypes = [
-        {"id": "52180", "name": "Asbestos"},
-        {"id": "52181", "name": "Booster Seat"},
-        {"id": "52182", "name": "Candle"},
-        {"id": "52183", "name": "Carpet"},
-        {"id": "52184", "name": "Carriage, Stroller"},
-        {"id": "52185", "name": "Cellulose Insulation"},
-        {"id": "52186", "name": "Charcoal"},
-        {"id": "52187", "name": "Chemical Product"},
-        {"id": "52188", "name": "Child Restraint System"},
-        {"id": "52189", "name": "Children's Sleepwear"},
-        {"id": "52190", "name": "Children's Jewellery"},
-        {"id": "52191", "name": "Cosmetic"},
-        {"id": "52192", "name": "Crib, Cradle, Bassinet"},
-        {"id": "52193", "name": "Electrical"},
-        {"id": "52194", "name": "Expansion Gate"},
-        {"id": "52195", "name": "Face Protector"},
-        {"id": "52196", "name": "Glass Door or Enclosure"},
-        {"id": "52197", "name": "Glazed Ceramics or Glassware"},
-        {"id": "52198", "name": "Hockey Helmet"},
-        {"id": "52199", "name": "Infant Feeding Bottle Nipples"},
-        {"id": "52200", "name": "Kettles"},
-        {"id": "52201", "name": "Lead (Contact with Mouth)"},
-        {"id": "52202", "name": "Lighter"},
-        {"id": "52203", "name": "Matches"},
-        {"id": "52204", "name": "Mattress"},
-        {"id": "52205", "name": "Pacifier"},
-        {"id": "52206", "name": "Playpen"},
-        {"id": "52207", "name": "Science Education Set"},
-        {"id": "52208", "name": "Smoke/Fire Alarm/Detector"},
-        {"id": "52209", "name": "Soda Bottle"},
-        {"id": "52210", "name": "Surface Coating"},
-        {"id": "52211", "name": "Tent"},
-        {"id": "52212", "name": "Textile"},
-        {"id": "52213", "name": "Toy"},
-        {"id": "52214", "name": "Vinyl Toy"},
-        {"id": "52215", "name": "Window Covering"},
-        {"id": "52216", "name": "Other-Not On This List"}
+        {"id": "50515", "name": "Asbestos"},
+        {"id": "50516", "name": "Booster Seat"},
+        {"id": "50517", "name": "Candles"},
+        {"id": "50518", "name": "Carpets"},
+        {"id": "50519", "name": "Carriages and Strollers"},
+        {"id": "50522", "name": "Cellulose Insulation"},
+        {"id": "50523", "name": "Charcoal"},
+        {"id": "546572", "name": "Chemical Product"},
+        {"id": "546573", "name": "Child Restraint System"},
+        {"id": "50524", "name": "Children's Jewellery"},
+        {"id": "50525", "name": "Children's Sleepwear"},       
+        {"id": "50527", "name": "Cosmetics"},
+        {"id": "50528", "name": "Cribs, Cradles and Bassinets"},
+        {"id": "546574", "name": "Electrical"},
+        {"id": "50529", "name": "Expansion Gates"},
+        {"id": "50530", "name": "Face Protectors"},
+        {"id": "50532", "name": "Glass Doors and Enclosures"},
+        {"id": "50533", "name": "Glazed Ceramics or Glassware"},
+        {"id": "50534", "name": "Hockey Helmets"},
+        {"id": "50535", "name": "Infant Feeding Bottle Nipples"},
+        {"id": "50536", "name": "Kettles"},
+        {"id": "50537", "name": "Lead (Contact with Mouth)"},
+        {"id": "50538", "name": "Lighters"},
+        {"id": "50539", "name": "Matches"},
+        {"id": "50540", "name": "Mattresses"},
+        {"id": "50541", "name": "Pacifiers"},
+        {"id": "50543", "name": "Playpens"},
+        {"id": "50544", "name": "Science Education Sets"},
+        {"id": "50545", "name": "Smoke/Fire Alarm/Detector"},
+        {"id": "50546", "name": "Soda Bottles"},
+        {"id": "50547", "name": "Surface Coating"},
+        {"id": "50548", "name": "Tents"},
+        {"id": "50549", "name": "Textile Flammability"},
+        {"id": "50550", "name": "Toys"},
+        {"id": "546575", "name": "Vinyl Toy"},
+        {"id": "546576", "name": "Window Covering"},
+        {"id": "546577", "name": "Other-Not On This List"}
     ];
     
     $scope.lstProductTypesF = [
-        {"id": "52208", "name": "Alarme  ou  détecteur de fumée  ou  d'incendie"},
-        {"id": "52203", "name": "Allumettes"},
-        {"id": "52180", "name": "Amiante"},
-        {"id": "52194", "name": "Barrières extensibles"},
-        {"id": "52190", "name": "Bijoux pour enfants"},
-        {"id": "52182", "name": "Bougie"},
-        {"id": "52200", "name": "Bouilloires"},
-        {"id": "52209", "name": "Bouteille de soda"},
-        {"id": "52202", "name": "Briquet"},
-        {"id": "52198", "name": "Casque de hockey"},
-        {"id": "52197", "name": "Céramiques ou verre émaillés"},
-        {"id": "52186", "name": "Charbon de bois"},
-        {"id": "52191", "name": "Cosmétique"},
-        {"id": "52215", "name": "Couvre-fenètres"},
-        {"id": "52193", "name": "Électriques"},
-        {"id": "52188", "name": "Ensemble de retenue d'enfant"},
-        {"id": "52185", "name": "Isolant cellulosique"},
-        {"id": "52213", "name": "Jouet"},
-        {"id": "52214", "name": "Jouets en vinyle"},
-        {"id": "52207", "name": "Kit d'expérience scientifique"},
-        {"id": "52184", "name": "Landaus, poussettes"},
-        {"id": "52192", "name": "Lits d'enfant et berceaux"},
-        {"id": "52204", "name": "Matelas"},
-        {"id": "52206", "name": "Parcs pour enfants"},
-        {"id": "52201", "name": "Plomb (contact avec la bouche)"},
-        {"id": "52196", "name": "Portes contenant du verre"},
-        {"id": "52187", "name": "Produits chimiques"},
-        {"id": "52195", "name": "Protection du visage"},
-        {"id": "52210", "name": "Revêtement de surface"},
-        {"id": "52181", "name": "Siège d'appoint"},
-        {"id": "52205", "name": "Sucette"},
-        {"id": "52183", "name": "Tapis"},
-        {"id": "52211", "name": "Tente"},
-        {"id": "52199", "name": "Tétines de biberon"},
-        {"id": "52212", "name": "Textile"},
-        {"id": "52189", "name": "Vêtements de nuit pour enfants"},
-        {"id": "52216", "name": "Autres - pas sur cette liste"}		
+        {"id": "50545", "name": "Alarme ou détecteur de fumée ou d'incendie"},
+        {"id": "50539", "name": "Allumettes"},
+        {"id": "50515", "name": "Amiante"},
+        {"id": "50529", "name": "Barrières extensibles"},
+        {"id": "50524", "name": "Bijoux pour enfants"},
+        {"id": "50517", "name": "Bougies"},
+        {"id": "50536", "name": "Bouilloires"},
+        {"id": "50546", "name": "Bouteilles de soda"},
+        {"id": "50538", "name": "Briquets"},
+        {"id": "50534", "name": "Casques de hockey"},
+        {"id": "50533", "name": "Céramiques ou verre émaillés"},
+        {"id": "50523", "name": "Charbon de bois"},
+        {"id": "50527", "name": "Cosmétiques"},
+        {"id": "546576", "name": "Couvre-fenètres"},
+        {"id": "546574", "name": "Électriques"},
+        {"id": "546573", "name": "Ensemble de retenue d'enfant"},
+        {"id": "50522", "name": "Isolant cellulosique"},
+        {"id": "50550", "name": "Jouets"},
+        {"id": "546575", "name": "Jouets en vinyle"},        
+        {"id": "50519", "name": "Landaus et poussettes"},
+        {"id": "50528", "name": "Lits d'enfant, berceaux et moïses"},
+        {"id": "50540", "name": "Matelas"},
+        {"id": "50544", "name": "Nécessaires d’expérience scientifique"},
+        {"id": "50543", "name": "Parcs pour enfants"},
+        {"id": "50537", "name": "Plomb (contact avec la bouche)"},
+        {"id": "50532", "name": "Portes et enceintes de verre"},
+        {"id": "546572", "name": "Produits chimiques"},
+        {"id": "50530", "name": "Protecteurs faciaux "},
+        {"id": "50547", "name": "Revêtements"},
+        {"id": "50516", "name": "Siège d'appoint"},
+        {"id": "50541", "name": "Sucettes"},
+        {"id": "50518", "name": "Tapis"},
+        {"id": "50548", "name": "Tentes"},
+        {"id": "50535", "name": "Tétines de biberon"},
+        {"id": "50549", "name": "Textile d'inflammabilité"},
+        {"id": "50525", "name": "Vêtements de nuit pour enfants"},
+        {"id": "546577", "name": "Autres - pas sur cette liste"}		
     ];
     
     $scope.lstSex = [
@@ -346,32 +334,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
    
     // Industry
     
-    // Note the values in this array are stored in a alphabetical order based on english values
-    $scope.reportPurposes = [
-	    {"text":"14(2) - Information regarding incident (Section 7 not required)","id":"545623", "isSelected":false},
-        {"text":"14(3) - Manufacturer/Importer report (Section 7 required)","id":"545624", "isSelected":false},
-        {"text":"Notification - evaluated as not an incident", 	"id":"545627", "isSelected":false}
+    
+    $scope.lstReportPurposes = [
+	    {"id": "545623", "name": "14(2) - Information regarding incident (Section 7 not required)"},
+        {"id": "545624", "name": "14(3) - Manufacturer/Importer report (Section 7 required)"},
+        {"id": "545627", "name": "Notification - evaluated as not an incident"}	    
     ];
 	
-    // Note the values in this array are stored in a alphabetical order based on french values
-	$scope.reportPurposesF = [
-	    {"text":"14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)", "id":"545623", "isSelected":false},
-	    {"text":"14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)", 	"id":"545624", "isSelected":false},
-	    {"text":"Déclaration - non-considéré comme un incident","id":"545627", "isSelected":false}
+    
+	$scope.lstReportPurposesF = [
+	    {"id": "545623", "name": "14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)"},
+        {"id": "545624", "name": "14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)"},
+        {"id": "545627", "name": "Déclaration - non-considéré comme un incident"}
 	];
     
     $scope.lstProductFromWhom = [
-        {"id": "52431", "name": "Distributor"},
-        {"id": "52432", "name": "Importer"},
-        {"id": "52433", "name": "Manufacturer"},
-        {"id": "52430", "name": "Retailer"}
+        {"id": "51748", "name": "Distributor"},
+        {"id": "51749", "name": "Importer"},
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "51747", "name": "Retailer"}
     ];
     
     $scope.lstProductFromWhomF = [
-        {"id": "52430", "name": "Détaillant"},
-        {"id": "52431", "name": "Distributeur"},
-        {"id": "52433", "name": "Fabricant"},
-        {"id": "52432", "name": "Importateur"}
+        {"id": "51747", "name": "Détaillant"},
+        {"id": "51748", "name": "Distributeur"},
+        {"id": "51751", "name": "Fabricant"},
+        {"id": "51749", "name": "Importateur"}
     ];
     
     $scope.lstcbiClaim = [
@@ -445,22 +433,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	
 	// Set the default value to the report type.
 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
-	
-	// Need to do this to manually save the ids of the checkboxes to the model.
-	$scope.report.reportPurposes = {};
-	$scope.report.reportPurposes.lkpPurposeId = [];
-	
-	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-		$scope.addCategory(object, objectCat);
-	}
-		
-	$scope.addCategory = function(object, objectCat) {
-		angular.forEach(object, function(value, key) {
-			if (value.isSelected) {	
-				objectCat.push(value.id);
-			}
-    	});	
-    }
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
@@ -595,19 +567,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";    
 
+    $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
+
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");
-   	 	var reportPurposeObject;
-   	 	
-   	 	if (language == "en") {		 	
-		 	reportPurposeObject = $scope.reportPurposes;
-	 	} else {	 		
-	 		reportPurposeObject = $scope.reportPurposesF;
-	 	}
- 	
-   	 	// Empty previous values from array in order to store the new values.
-	 	$scope.report.reportPurposes.lkpPurposeId = [];
-	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 	    $scope.saveHiddenFieldValues();
 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
 	    									$scope.exportExclusions,
@@ -638,24 +601,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     }
 
     $scope.importFormData = function() {
-    	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
-    	
-        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+    	commonCtrlMethods.formDataImport($scope);
     };
 
     $scope.exportModel = function () {
         var language = $("html").attr("lang");        
-   	 	var reportPurposeObject;
-   	 	
-   	 	if (language == "en") {
-		 	reportPurposeObject = $scope.reportPurposes;
-	 	} else {
-	 		reportPurposeObject = $scope.reportPurposesF;
-	 	}
- 	
-   	 	// Empty previous values from array in order to store the new values.
-	 	$scope.report.reportPurposes.lkpPurposeId = [];
-	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
 	    $scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
@@ -670,6 +620,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
+function validateWhereGotPrdctContactContext(errorMessage) {
+	$("#whereGotPrdct_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#whereGotPrdct_acquiredProductDate").val().length !== 0 ||
+				       $("#whereGotPrdct_organizationName").val().length !== 0 ||
+				       $("#whereGotPrdct_address").val().length !== 0 ||
+				       $("#whereGotPrdct_city").val().length !== 0 ||
+				       $("#whereGotPrdct_postalCode").val().length !== 0 ||
+				       $("#whereGotPrdct_lstCountry").val().length !== 0 ||
+				       $("#whereGotPrdct_website").val().length !== 0 ||
+				       $("#whereGotPrdct_personName").val().length !== 0 ||
+				       $("#whereGotPrdct_titleWithinOrganization").val().length !== 0 ||
+				       $("#whereGotPrdct_email").val().length !== 0 ||
+				       $("#whereGotPrdct_telephoneNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_faxNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_quantityOfProduct").val().length !== 0 ||
+				       $("#whereGotPrdct_countryOfOrigin").val().length !== 0 ||
+				       $("#whereGotPrdct_productionBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_productionEndDate").val().length !== 0 ||
+				       $("#whereGotPrdct_distributionBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_distributionEndDate").val().length !== 0 ||
+				       $("#whereGotPrdct_retailSaleBeginDate").val().length !== 0 ||
+				       $("#whereGotPrdct_retailSaleEndDate").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

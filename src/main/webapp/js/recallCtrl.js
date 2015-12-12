@@ -609,9 +609,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      }
 
      $scope.importFormData = function() {
+    	 var language = $("html").attr("lang");
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
-        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays,language);
      };
 
      $scope.exportModel = function () {

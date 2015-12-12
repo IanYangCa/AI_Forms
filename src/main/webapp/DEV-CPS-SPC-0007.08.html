@@ -12,16 +12,16 @@
 <meta name="description" content="Health Canada Forms">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
-<link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
-<link rel="stylesheet" href="css/wet-boew.min.css">
+<link href="http://localhost:8080/testingXMLExtract/GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
+<link rel="stylesheet" href="http://localhost:8080/testingXMLExtract/css/wet-boew.min.css">
 <!--<![endif]-->
-<link rel="stylesheet" href="./GCWeb/css/theme.min.css">
-<link rel="stylesheet" href="css/radarForms.css">
+<link rel="stylesheet" href="http://localhost:8080/testingXMLExtract/GCWeb/css/theme.min.css">
+<link rel="stylesheet" href="http://localhost:8080/testingXMLExtract/css/radarForms.css">
 <!--[if lt IE 9]>
-<link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
-<link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
+<link href="http://localhost:8080/testingXMLExtract/GCWeb/assets/favicon.ico" rel="shortcut icon" />
+<link rel="stylesheet" href="http://localhost:8080/testingXMLExtract/GCWeb/css/ie8-theme.min.css" />
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-<script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/wet-boew/js/ie8-wet-boew.min.js"></script>
 <![endif]-->
 <!--[if lte IE 9]>
 <![endif]-->
@@ -30,12 +30,12 @@
 <script src="http://jqueryvalidation.org/files/dist/additional-methods.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
-<script src="js/commonCtrl.js"></script>
-<script src="js/cosmeticCtrl.js"></script>
-<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
-<script src="js/fileUpload/angular-file-upload.min.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/js/commonCtrl.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/js/cosmeticCtrl.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/js/fileUpload/angular-file-upload-shim.min.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/js/fileUpload/angular-file-upload.min.js"></script>
 <noscript>
-<link rel="stylesheet" href="./wet-boew/css/noscript.min.css" />
+<link rel="stylesheet" href="http://localhost:8080/testingXMLExtract/wet-boew/css/noscript.min.css" />
 </noscript>
 <!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
 <script>dataLayer1 = [];</script>
@@ -64,7 +64,7 @@
 </section>
 <div class="row">
 <div class="brand col-xs-8 col-sm-9 col-md-6"><a href="http://www.canada.ca/en/index.html">
-<object type="image/svg+xml" tabindex="-1" data="./GCWeb/assets/sig-blk-en.svg">
+<object type="image/svg+xml" tabindex="-1" data="http://localhost:8080/testingXMLExtract/GCWeb/assets/sig-blk-en.svg">
 </object>
 <span class="wb-inv">Government of Canada</span></a></div>
 <section class="wb-mb-links col-xs-4 col-sm-3 visible-sm visible-xs" id="wb-glb-mn">
@@ -92,7 +92,7 @@
 </section>
 </div>
 </div>
-<nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-fetch="./ajax/sitemenu-en.html" typeof="SiteNavigationElement">
+<nav role="navigation" id="wb-sm" class="wb-menu visible-md visible-lg" data-trgt="mb-pnl" data-ajax-fetch="http://localhost:8080/testingXMLExtract/ajax/sitemenu-en.html" typeof="SiteNavigationElement">
 <h2 class="wb-inv">Topics menu</h2>
 <div class="container nvbar">
 <div class="row">
@@ -153,7 +153,7 @@
 					</div>
 				</div>					
 				<div class="col-md-6 pull-right">
-					<div class="form-group" ng-show="report.lkpReportTypeId==520051 || report.lkpReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Cosmetic Number (one to seven-digit number)</span></label>
+					<div class="form-group" ng-show="report.lkpReportTypeId==545622 || report.lkpReportTypeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Cosmetic Number (one to seven-digit number)</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/>
         			</div>					
@@ -180,7 +180,7 @@
 					already provided. Other product names are shade/colour variations, alternate language translations or multiple brandings.</small></p>
 			</div>
 			<div id="otherProductName">
-	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct" on-finish-render-other-product-names>	
+	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>	
 		   			<div class="panel-heading"><h4 class="panel-title">Other Name {{$index + 1}} </h4></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Other Name</span></label>					
@@ -394,7 +394,7 @@
     			<p>Use one sub-form per contact. Click on the Add Contact button to add each additional contact. Click on the Remove button to remove a contact. One sub-form is already provided.</p>
     		</div>
     		
-    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
+    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 		    		<div class="row">
@@ -402,10 +402,11 @@
 									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}"  name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Same as Notifier</label>
 						</div>
 						<div class="col-md-6 pull-right"> 
-							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"><span class="field-name">Contact Type</span></label>
-				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+				    						        ng-model="contact.lkpContactContextId"
+				    						        ng-options="obj.id as obj.name for obj in lstContactTypes" required/>
 				  									<option value="">Select Contact Type</option>
-				  									<option ng-repeat="obj in lstContactTypes" value="{{obj.id}}">{{obj.name}}</option>
 											</select>
 							</div>
 					    </div>
@@ -437,11 +438,12 @@
         			<div class="row">
 			            <div class="col-md-6 pull-left">
 			                <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Country</span></label>
-			                                    <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
-			                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-			                                                   resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+			                                    <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+			                                            ng-model="contact.lstCountry"
+			                                            ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
+			                                                       resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+			                                            ng-options="obj.id as obj.name for obj in lstCountries">
 			                                    <option value="">Select Country</option>
-			                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 			                                </select>
 			                </div>
 			            </div>
@@ -460,17 +462,19 @@
 			            <div class="col-md-6 pull-left">
 			                 <div class="form-group">
 			                    <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince"><span class="field-name">Province</span></label>
-			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}" ng-model="contact.lstProvince" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)">
+			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
+			                                    ng-model="contact.lstProvince"
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
+			                                    ng-options="obj.id as obj.name for obj in lstProvinces">
 			                                <option value="">Select Province</option>
-			                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState"><span class="field-name">State</span></label>
-			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)">
+			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+			                                    ng-model="contact.lstState" 
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)"
+			                                    ng-options="obj.id as obj.name for obj in lstStates">
 			                                <option value="">Select State</option>
-			                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='Other'"><label for="contact_region"><span class="field-name">Region</span></label>
@@ -555,9 +559,12 @@
             	 	<div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Range Code</span></label>
-    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
-    							  	<option value="">Select Range Code</option> 
-    							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
+    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
+    							          ng-model="ingredient.range"
+    							          ng-change="rangeChange(ingredient,ingredient.range)"
+    							          ng-options="obj.id as obj.name for obj in lstRange"
+    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
+    							  	<option value="">Select Range Code</option>
 								  </select>
 							</div>
 					 	</div>
@@ -629,16 +636,16 @@
                             <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
-                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                	        ng-options="obj.id as obj.name for obj in lstDocumentTypesCosme">
                                         <option value="">Select Document Type</option>
-                                        <option ng-repeat="obj in lstDocumentTypesCosme" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                             </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
@@ -757,21 +764,21 @@
 <section class="col-lg-4 col-md-6 mrgn-bttm-md">
 <a rel="external" href="#">
 <h3 class="h5">[Activities and initiatives hyperlink text]</h3>
-<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="http://localhost:8080/testingXMLExtract/img/features/355x113.png" alt="">
 </a>
 <p>Brief description of the initiative, task or information being promoted.</p>
 </section>
 <section class="col-lg-4 col-md-6 mrgn-bttm-md">
 <a rel="external" href="#">
 <h3 class="h5">[Activities and initiatives hyperlink text]</h3>
-<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="http://localhost:8080/testingXMLExtract/img/features/355x113.png" alt="">
 </a>
 <p>Brief description of the initiative, task or information being promoted.</p>
 </section>
 <section class="col-lg-4 col-md-6 mrgn-bttm-md">
 <a rel="external" href="#">
 <h3 class="h5">[Activities and initiatives hyperlink text]</h3>
-<img class="img-responsive thumbnail mrgn-bttm-sm" src="./img/features/355x113.png" alt="">
+<img class="img-responsive thumbnail mrgn-bttm-sm" src="http://localhost:8080/testingXMLExtract/img/features/355x113.png" alt="">
 </a>
 <p>Brief description of the initiative, task or information being promoted.</p>
 </section>
@@ -829,25 +836,25 @@
 <div class="col-sm-3 col-lg-3 brdr-lft">
 <section>
 <h3>Feedback</h3>
-<p><a href="http://www.canada.ca/en/contact/feedback.html"><img src="./GCWeb/assets/feedback.png" alt="Feedback about this Web site"></a></p>
+<p><a href="http://www.canada.ca/en/contact/feedback.html"><img src="http://localhost:8080/testingXMLExtract/GCWeb/assets/feedback.png" alt="Feedback about this Web site"></a></p>
 </section>
 <section>
 <h3>Social media</h3>
-<p><a href="http://www.canada.ca/en/social"><img src="./GCWeb/assets/social.png" alt="Social media"></a></p>
+<p><a href="http://www.canada.ca/en/social"><img src="http://localhost:8080/testingXMLExtract/GCWeb/assets/social.png" alt="Social media"></a></p>
 </section>
 <section>
 <h3>Mobile centre</h3>
-<p><a href="http://www.canada.ca/en/mobile"><img src="./GCWeb/assets/mobile.png" alt="Mobile centre"></a></p>
+<p><a href="http://www.canada.ca/en/mobile"><img src="http://localhost:8080/testingXMLExtract/GCWeb/assets/mobile.png" alt="Mobile centre"></a></p>
 </section>
 </div>
 </div>
 </nav>
-<div class="brand">
+<div class="brand">ng-
 <div class="container">
 <div class="row">
 <div class="col-xs-6 visible-sm visible-xs tofpg"><a href="#wb-cont">Top of Page <span class="glyphicon glyphicon-chevron-up"></span></a></div>
 <div class="col-xs-6 col-md-12 text-right">
-<object type="image/svg+xml" tabindex="-1" role="img" data="./GCWeb/assets/wmms-blk.svg" aria-label="Symbol of the Government of Canada"></object>
+<object type="image/svg+xml" tabindex="-1" role="img" data="http://localhost:8080/testingXMLExtract/GCWeb/assets/wmms-blk.svg" aria-label="Symbol of the Government of Canada"></object>
 </div>
 </div>
 </div>
@@ -855,17 +862,15 @@
 </footer>
 <!--[if gte IE 9 | !IE ]><!-->
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
-<script src="./wet-boew/js/wet-boew.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateGroup('required_group', 'An email or telephone is required.');
-	
-	validateGroup('required_group_0', 'An email or telephone is required.');
 });
 </script>
 <!--<![endif]-->
 <!--[if lt IE 9]>
-<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+<script src="http://localhost:8080/testingXMLExtract/wet-boew/js/ie8-wet-boew2.min.js"></script>
 <![endif]-->
 </body>
 </html>

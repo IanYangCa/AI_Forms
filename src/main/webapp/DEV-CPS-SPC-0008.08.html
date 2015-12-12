@@ -155,7 +155,7 @@
 					</div>					
 				</div>					
 				<div class="col-md-6 pull-right">
-					<div class="form-group" ng-show="report.lkpReportTypeId==520051 || report.lkpReportTypeId==520052"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
+					<div class="form-group" ng-show="report.lkpReportTypeId==545622 || report.lkpReportTypeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
             			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
             				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/>
         			</div>					
@@ -166,8 +166,8 @@
    			<h2>Produit - Section 2</h2>
    			<div class="row">
 	   			<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_notifierRef"><span class="field-name">Référence du déclarant</span></label>					
-		    						<textarea class="form-control" id="product_notifierRef" name="product_notifierRef" ng-model="product.notifierRef" placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100"></textarea>
+		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>					
+		    						<textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
 		    	<div class="col-md-6 pull-left">
@@ -182,7 +182,7 @@
 				produit. Un sous-formulaire est déjà fourni. La section, Autres noms du produit, est présente pour les variations de couleur, les traductions alternatives, ou les marques multiples.</small></p>
 			</div>
 			<div id="otherProductName">
-	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct" on-finish-render-other-product-names>		   			
+	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>		   			
 		   			<div class="panel-heading"><h4 class="panel-title">Autre nom {{$index + 1}} </h4></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="form-group"><label for="otherProduct_name"><span class="field-name">Autre nom</span></label>					
@@ -397,7 +397,7 @@
 					personne-ressource. Un sous-formulaire est déjà fourni.</p>
     		</div>
     		
-    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact" on-finish-render-contacts>
+    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Personne-ressource {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
 		    		<div class="row">
@@ -405,10 +405,11 @@
 									<input type="checkbox" id="contact_sameAsNotifier_{{$index}}" name="contact_sameAsNotifier_{{$index}}" ng-model="contact.sameAsNotifier" ng-change="sameNotifierChange($index,submitter,contact)" ><label for="contact_sameAsNotifier_{{$index}}" >&#160;&#160;Même que le déclarant</label>
 						</div>
 						<div class="col-md-6 pull-right"> 
-							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}"> <span class="field-name">Type de personne-ressource</span></label>
-				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId"/>
+							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
+				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+				    						        ng-model="contact.lkpContactContextId"
+				    						        ng-options="obj.id as obj.name for obj in lstContactTypesF" required/>
 				  									<option value="">Sélectionnez un type de personne-ressource</option>
-				  									<option ng-repeat="obj in lstContactTypesF" value="{{obj.id}}">{{obj.name}}</option>
 											</select>
 							</div>
 					    </div>
@@ -440,11 +441,12 @@
 	 				<div class="row">
 			            <div class="col-md-6 pull-left">
 			                <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Pays</span></label>
-			                              <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}" ng-model="contact.lstCountry" 
+			                              <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+			                                      ng-model="contact.lstCountry" 
 			                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-			                                                   resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')">
+			                                                 resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+			                                      ng-options="obj.id as obj.name for obj in lstCountriesF">
 			                                    <option value="">Sélectionnez un pays</option>
-			                                    <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 			                                </select>
 			                </div>
 			            </div>
@@ -463,17 +465,19 @@
             			<div class="col-md-6 pull-left">
 		                 	<div class="form-group">
 			                    <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince"><span class="field-name">Province</span></label>
-			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}" ng-model="contact.lstProvince" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)">
+			                            <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvinces_{{$index}}"
+			                                    ng-model="contact.lstProvince"
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
+			                                    ng-options="obj.id as obj.name for obj in lstProvincesF">
 			                                <option value="">Sélectionnez une province</option>
-			                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState"><span class="field-name">État</span></label>
-			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}" ng-model="contact.lstState" 
-			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)">
+			                            <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+			                                    ng-model="contact.lstState" 
+			                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstState)"
+			                                    ng-options="obj.id as obj.name for obj in lstStatesF">
 			                                <option value="">Sélectionnez un état</option>
-			                                <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 			                            </select>
 			                    </div>
 			                    <div ng-show="contact.lstCountry=='Autre'"><label for="contact_region"><span class="field-name">Région</span></label>
@@ -545,12 +549,12 @@
 			   			<div class="col-md-9 pull-left"> 
 					   		<div class="form-group"><label for="ingredient_ingredientName_{{$index}}" class="required"><span class="field-name">Nom</span> <strong class="required">(obligatoire)</strong></label>
 				    			 <div class="errorMessageClr"> {{ingredient.errorMessage}}</div>
-				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" ng-model="ingredient.name" required placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000">
+				    				<textarea class="form-control" id="ingredient_ingredientName_{{$index}}" name="ingredient_ingredientName_{{$index}}" ng-model="ingredient.ingredientName" required placeholder="Nom de l'ingrédient" rows="1" cols="100" maxlength="2000">
 					    			</textarea>
 				    		</div>
 				    	</div>
 				    	<div class="col-md-3 pull-right"> 	
-				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.name,$index)">Rechercher l'ingrédient
+				    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher l'ingrédient
 		            	 		</button>
 		            	 	</div>
 		            	</div>
@@ -558,9 +562,12 @@
             	 	 <div class="row">
 				   		<div class="col-md-6 pull-left">  
 							 <div class="form-group"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
-    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}" ng-model="ingredient.range" ng-change="rangeChange(ingredient,ingredient.range)" title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits"/>
+    							  <select class="form-control" id="ingredient_range_{{$index}}" name="ingredient_range_{{$index}}"
+    							          ng-model="ingredient.range"
+    							          ng-change="rangeChange(ingredient,ingredient.range)"
+    							          ng-options="obj.id as obj.name for obj in lstRangeF"
+    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits"/>
     							  	<option value="">Sélectionnez un code de plage</option> 
-    							  	<option ng-repeat="obj in lstRange" value="{{obj.id}}">{{obj.name}}</option>
 								  </select>
 							</div>
 				    	</div>
@@ -632,16 +639,16 @@
                             <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
                             <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document" ng-show="{{documents.document.length > 0}}">
+                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
                         <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
                         <div class="panel-body">
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                    <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
-                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+                                	        ng-options="obj.id as obj.name for obj in lstDocumentTypesCosmeF">
                                         <option value="">Sélectionnez un type de document</option>
-                                        <option ng-repeat="obj in lstDocumentTypesCosmeF" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                             </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
@@ -863,9 +870,7 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	validateGroup('required_group', 'An email or telephone is required.');
-	
-	validateGroup('required_group_0', 'An email or telephone is required.');
+	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');		
 });
 </script>
 <!--<![endif]-->
