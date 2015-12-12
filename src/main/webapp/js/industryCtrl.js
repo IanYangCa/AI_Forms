@@ -1,7 +1,7 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
-    return {>
+    return {
     	restrict: 'A',
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
@@ -567,8 +567,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
     
-    $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
-
     $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
     $scope.formDataChange = function() {

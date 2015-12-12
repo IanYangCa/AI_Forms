@@ -906,13 +906,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
 
     $scope.importFormData = function() {
-    	var language = $("html").attr("lang");
 		var checkBoxArrays = 
 			[ {'section': 'product.areas', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
 			  {'section': 'product.prdctForms', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
 			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
-        commonCtrlMethods.formDataImport($scope,checkBoxArrays,language);
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
     
     $scope.exportModel = function () {
@@ -951,7 +950,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function() {
-    	angular.element("#contact_addContact").focus();
    	 	$("#hcform").data("validator").settings.submitHandler = function () {
    	 		$scope.exportModel();
    	 	};
