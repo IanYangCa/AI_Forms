@@ -116,8 +116,8 @@ formApp.filter('getIngredientRangeById', function() {
 	}
 });
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods','$q', 
-                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods,$q) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
@@ -148,7 +148,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
 		    			angular.element('#caseNoSubmissionNo').remove();
 		    			angular.element('#report_lkpReportTypeId').focus();
-		    			//fnRebindValidator();
 		    		});
 	
 		}//end of if
