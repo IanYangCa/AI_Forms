@@ -69,57 +69,52 @@ formApp.directive('formatTxtToHtmlFunctionProduct', function () {
 });
 
 formApp.directive('lowerLimit', function() {
-	  return {
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
- 	         var thisElementVal = ele.val();
- 	         if(scope.ingredient.lowerlimit!=undefined)
- 	         {
- 	        	ele.trigger("focus"); 	        	
- 	        	var idStr = ele.attr("id");
- 	        	var upperLimit = idStr.replace("lowerlimit","upperlimit");
- 	        	var range = idStr.replace("lowerlimit","range");
- 	        	//angular.element("#" + upperLimit).focus();
- 	        	//angular.element("#" + range).focus();  
- 	         }
- 	        	   
-	      });
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+	    		if(scope.ingredient.lowerlimit != undefined)
+	    		{
+	    			ele.trigger("focus"); 	        	
+	    			var idStr = ele.attr("id");
+	    			var upperLimit = idStr.replace("lowerlimit","upperlimit");
+	    			var range = idStr.replace("lowerlimit","range");
+	    		}
+	    	});
 	    }
-	  }
-	});
+	}
+});
 
 formApp.directive('upperLimit', function() {
-	  return {
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {   
-	         var thisElementVal = ele.val();
-	         if(scope.ingredient.upperlimit!=undefined)
- 	         {
-	        	 ele.trigger("focus");
-	 	        	var idStr = ele.attr("id");
-	 	        	var lowerLimit = idStr.replace("upperlimit","lowerlimit");
-	 	        	var range = idStr.replace("upperlimit","range");	 	        	 	        	
-	 	        	//angular.element("#" + lowerLimit).focus();
-	 	        	//angular.element("#" + range).focus();
- 	         }
-	      });
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+	    		if(scope.ingredient.upperlimit != undefined)
+	    		{
+	    			ele.trigger("focus");
+	    			var idStr = ele.attr("id");
+	    			var lowerLimit = idStr.replace("upperlimit","lowerlimit");
+	    			var range = idStr.replace("upperlimit","range");
+	    		}
+	    	});
 	    }
-	  }
-	});
+	}
+});
 
 formApp.filter('getIngredientRangeById', function() {
-	  return function(input, id) {	    
+	return function(input, id) {
 	    var len=input.length;
 	    for (var count=0; count<len; count++) {
-	      if (input[count].id == id) {	    	  
-	        return input[count];
-	      }
+	    	if (input[count].id == id) {
+	    		return input[count];
+	    	}
 	    }
 	    return null;
-	  }
-	});
+	}
+});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods','$q', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods,$q) {
@@ -193,10 +188,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		
 	}
+	
 	//$scope.setHiddenSubtypeAndPurpose = function(id, submission)
 	$scope.setHiddenValues = function(report, submission)
 	{	
-		
 		//Discontinue
 		if(report.lkpReportTypeId=="545625")
 		{
@@ -216,7 +211,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			submission.lkpCaseSubtypeId="51678";
 			report.regulatoryIdentifier = "";
 		}
-		else{
+		else {
 			report.regulatoryIdentifier = "";
 			submission.lkpCaseSubtypeId="";
 			report.lkpPurposeId="";
@@ -373,29 +368,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.ajaxIngredientSearchErrorMessage={'errorMessage':''};
     
     $scope.ingredientSearchErrorMessage= [
-     {"id": "1", "value": "Error connecting to the cosmetic validation service"},
-     {"id": "2", "value": "Please enter an ingredient name"}
+	    {"id": "1", "value": "Error connecting to the cosmetic validation service"},
+        {"id": "2", "value": "Please enter an ingredient name"}
     ];
  
     $scope.ingredientSearchErrorMessageF= [
-     {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
-     {"id": "2", "value": "Please enter an ingredient name (fr)"}
+        {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
+        {"id": "2", "value": "Please enter an ingredient name (fr)"}
     ];
         
     $scope.ingredients = {};
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068'}];
+    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
     
     $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068'});
+       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
     };
     
     $scope.deleteIngredient = function (index) {
-    $scope.ingredients.ingredient.splice(index, 1);
-
-        
+    	$scope.ingredients.ingredient.splice(index, 1);
+    	
         var currentSize = $scope.ingredients.ingredient.length;
       	
       	// Set focus to the first element of the next ingredient block.
@@ -426,8 +420,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
     	var mapIngredientLst = {};
     	
-    	angular.forEach($scope.ingredients.ingredient, function(value, key) 
-        		{
+    	angular.forEach($scope.ingredients.ingredient, function(value, key) {
     		if(value.name!="")
     		{
     			mapIngredientLst[key] = value.name;
@@ -443,7 +436,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			 $scope.callAjax(name,index,language);  
 		}
-		 else
+		else
 	        {
 	            if(language=="en")
 	            {
