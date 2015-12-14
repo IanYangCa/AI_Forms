@@ -456,8 +456,41 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	};
 });
 
-angular.module('commonCtrl').factory('commonCtrlMethods', function () {
+angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
+			retrieveCaseNoAndSubmissionNo:function()
+			{
+				var caseNo="";
+				var submissionNo="";
+				var mapLst = {}
+					
+				if(angular.element('#caseNoSubmissionNo').length)
+					{		
+					var caseNoSubmissionNo=null;
+					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
+					if(caseNoSubmissionNo!=null)
+						{
+						var arrayStr = caseNoSubmissionNo.toString().split(":");
+						var caseNo=arrayStr[0];
+						var submissionNo=arrayStr[1];
+						}
+					console.log("removed");
+					mapLst['caseNo']=caseNo;
+			    	mapLst['submissionNo']=submissionNo;
+					}
+				return mapLst;
+			},
+			retrieveDataAjaxDatabase:function(caseNo,submissionNo)
+			{
+				var promise =$http.get("./JsonObjectDocRetrieval?caseNo="+caseNo+"&submissionNo="+submissionNo).then(function (response) {
+			        // The then function here is an opportunity to modify the response
+			        console.log(response);
+			        // The return value gets picked up by the then in the controller.
+			        return response.data;
+			      });
+			      // Return the promise to the controller
+			      return promise;
+			},
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				if (files && files.length) 
@@ -921,6 +954,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function () {
 						formData[sections[i]] = scope[sections[i]];
 					}
 				}
+				formData["totalFileSize"]=scope["totalFileSize"];
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
 				scope.exportLink = "data:application/json;base64," + encodedBuffer;

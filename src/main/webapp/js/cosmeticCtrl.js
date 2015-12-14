@@ -121,9 +121,42 @@ formApp.filter('getIngredientRangeById', function() {
 	  }
 	});
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
-                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods','$q', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods,$q) {
 	
+	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
+	    $scope.caseNoTemp=mapLstNo["caseNo"];
+	    $scope.submissionNoTemp=mapLstNo["submissionNo"];
+    if(angular.element('#caseNoSubmissionNo').length)
+	   	{
+ 
+    	commonCtrlMethods.retrieveDataAjaxDatabase($scope.caseNoTemp,$scope.submissionNoTemp).then(function(data){
+		     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+		    			 if(key.indexOf("Date") != -1) {
+		    			   value = new Date(value);
+		    			  }
+		    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+	    			     {
+	    			       	value=value.toString();
+	    			     }
+		    			 return value;
+		    		});//end of parse
+		    		for (var name in jsonDoc) {
+		    		     if(jsonDoc.hasOwnProperty(name)) {
+		    		    	$scope[name] = jsonDoc[name];
+		    		     }    		     
+		    		}//end of for
+		    		}).then(function(){
+		    			
+		    			$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProducts);
+		    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
+		    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
+		    			angular.element('#caseNoSubmissionNo').remove();
+		    			angular.element('#report_lkpReportTypeId').focus();
+		    			//fnRebindValidator();
+		    		});
+	
+		}//end of if
 	
 	$scope.$on('$locationChangeStart', function( event ) {			
 			var answer = confirm("Are you sure you want to leave this page?")		
@@ -131,7 +164,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	        if (!answer) {
 	            event.preventDefault();
 	        }
-	});
+	});    
+	//This method is only used for autofilling the form
+    //valuesArray contains the selected product forms, areas or functions retrieved from the case
+    //productArray contains the values for the checkboxes on the form for product forms, areas and functions
+   $scope.loadAreaFormFunctionChkbx=function(valuesArray,productArray)
+   {
+	   JSON.parse(JSON.stringify(valuesArray), function(key, value) {			    			
+			  var lkpProductCategoryId=value;
+			   angular.forEach(productArray, function(value1, key1) 
+				{
+				   	if(value1.id==lkpProductCategoryId.toString())
+				 	{	
+				   	   	value1.isSelected=true;
+				 	}
+				 });
+		});
+   }
   
     //update the upper and lower limit range values based on  selected value from the range code drop down menu
 	$scope.rangeChange = function(ingredient,range)
@@ -422,7 +471,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-	         url: 'http://cosmetic-cosmetique-service.hc-sc.gc/CosmeticValidation/Proxy_Service?wsdl',
+			 url: 'http://localhost:20170/cosmetic/api/v1/substance/findSubstance',
 	         async: true,
 	         type:'GET',
 	         map:map,
@@ -481,12 +530,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var lkpIngredientValidationIds;
 		if(language=='en')
 		{
-			conditionText = data.conditions.text.en;
+			conditionText = data.conditions.cosTextEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
 		}
 		else if(language=="fr")
 		{
-			conditionText = data.conditions.text.fr;
+			conditionText = data.conditions.cosTextFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
 		}
     	$scope.$apply(function() {    		
@@ -534,11 +583,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var lkpIdVal;
     	 angular.forEach(lkpIngredientValidationIds, function(value, key) 
     		 		{
+    		 	if(valueStr!=null && valueStr!=undefined)
+    		 	{
     		 		    if(value.name.toUpperCase() == valueStr.toUpperCase())    		 		    	
     		 		    {	
     		 		    	lkpIdVal=value.lkpId;
     		 		    	return lkpIdVal;
     		 		    }
+    		 	}
+    		 		  
     		 		});	
     	return lkpIdVal;
     },
@@ -949,10 +1002,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   				$scope.nameSpace, $scope, $http);
     };
     
-    $scope.submitForm = function() {
-   	 	$("#hcform").data("validator").settings.submitHandler = function () {
-   	 		$scope.exportModel();
-   	 	};
+    $scope.submitForm = function(event) {
+
+   	  if(!angular.element("#hcform").valid())
+     {
+    	 angular.element("#hcform").validate();
+     }
+     else
+     {
+    	 $scope.exportModel();
+  	 }
+   	 	
+      	event.preventDefault();
+
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
