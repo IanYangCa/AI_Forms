@@ -6,13 +6,14 @@
     </form>
     <report>
         <lkpReportTypeId>545626</lkpReportTypeId>
+        <lkpPurposeId>545626</lkpPurposeId>
     </report>
     <submission>
         <lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
         <prgrmId>1</prgrmId>
         <lkpCaseTypeId>51609</lkpCaseTypeId>
         <subjectDefId>1</subjectDefId>
-        <lkpSubmissionTypeId>1533</lkpSubmissionTypeId>
+        <lkpSubmissionTypeId>52463</lkpSubmissionTypeId>
     </submission>
     <submitter>
         <lkpContactContextId>51753</lkpContactContextId>
@@ -83,6 +84,7 @@
     <ingredients>
         <ingredient>
             <lkpIngredientValidationId>520068</lkpIngredientValidationId>
+            <mayContain>0</mayContain>
             <ingredientName>Acide hyaluronique</ingredientName>
             <lowerlimit>30</lowerlimit>
             <upperlimit>100</upperlimit>
