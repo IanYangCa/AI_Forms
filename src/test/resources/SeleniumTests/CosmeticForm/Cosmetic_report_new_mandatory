@@ -27,6 +27,16 @@
 	<td>description</td>
 </tr>
 <tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_4</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_15</td>
+	<td></td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
 	<td>my business</td>
