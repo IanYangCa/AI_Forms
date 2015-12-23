@@ -169,7 +169,7 @@
 <tr>
 	<td>select</td>
 	<td>id=contact_lkpContactContextId_1</td>
-	<td>label=Retailer</td>
+	<td>label=Distributor</td>
 </tr>
 <tr>
 	<td>type</td>

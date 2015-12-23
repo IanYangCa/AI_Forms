@@ -9,7 +9,9 @@
 <title>Déclaration de cosmétique - Formulaire</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; 
+liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, 
+les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques et les produits pour les sports et les loisirs">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -133,7 +135,7 @@
 </div>	 
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Déclaration de cosmétique - Formulaire</h1>
-  	<p>Conformément au paragraphe 30.(1) du Règlement sur les cosmétiques pris en vertu de la <em>Loi sur les aliments et drogues</em></p>
+  	<p>Conformément aux paragraphes 30 et 31 du Règlement sur les cosmétiques pris en vertu de la <em>Loi sur les aliments et drogues</em></p>
 <!--    	<p><small>Les champs qui portent un astérisque (*) doivent être remplis.</small></p> -->
 
  <div class="wb-frmvld" common-message-display>
@@ -141,7 +143,7 @@
   	      novalidate ng-submit="submitForm($event)">
    	  
 	   	<div class="report">   	      	  		 	
-	   	 		<h2>Déclaration - Section 1</h2>
+	   	 		<h2>Type de déclaration - Section 1</h2>
 	   	 		<p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>    		   
 	   	  		
 	   	  		<div class="row">
@@ -168,20 +170,21 @@
    			<h2>Produit - Section 2</h2>
    			<div class="row">
 	   			<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>					
-		    						<textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100"></textarea>
-		    		</div>
+		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque primaire et nom commun du produit (tel qu'il apparaît sur l'emballage)</span> <strong class="required">(obligatoire)</strong></label>					
+		    			<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="60" maxlength="100"></textarea>
+		    		</div>		   			
 		    	</div>
 		    	<div class="col-md-6 pull-left">
-		   			<div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de marque primaire et nom commun du produit</span> <strong class="required">(obligatoire)</strong></label>					
-		    						<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="60" maxlength="100"></textarea>
+		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>					
+		    			<textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
 		    </div>		   
 			<h3>Autres noms du produit</h3>
 			 <div>
-			    <p><small>Veuillez utiliser un sous-formulaire par nom de produit. Cliquez sur le bouton Ajouter un autre nom pour ajouter le nom d'un produit. Cliquez sur le bouton Enlever pour enlever un nom de
-				produit. Un sous-formulaire est déjà fourni. La section, Autres noms du produit, est présente pour les variations de couleur, les traductions alternatives, ou les marques multiples.</small></p>
+			    <p>Les autres noms du produit inclus les variations de couleur, parfum/fragrance et arôme/saveur ou les traductions alternatives. Entrez un nom de produit par ligne. 
+			    Cliquez sur le bouton « Ajouter un autre nom » pour ajouter un autre nom de produit. 
+			    Cliquez sur le bouton « Enlever » pour enlever un nom de produit.</p>
 			</div>
 			<div id="otherProductName">
 	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>		   			
@@ -212,11 +215,11 @@
 		   	</div>		
  			<div id="areafuncform">
 	    		<br>
-	    		<p>Les 3 sous-sections du produit, soit Zone d'application, Fonction et Forme, contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée, pour chaque sous-section. Si plus d'un
-					choix est approprié pour une sous-section, veuillez choisir tous ceux qui s'appliquent.</p>
+	    		<p>Les trois sections ci-dessous contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée pour chaque section : zone d'application, fonction du produit et forme du produit. 
+	    		Choisissez toutes les cases qui s’appliquent.</p>
 		    	<div class="row">
 					<div class="col-lg-4 col-md-6">
-		    			<fieldset class="checkboxFieldset">
+		    			<fieldset class="checkboxFieldset">							
 							<legend>Zone d'application</legend>
 							<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index<areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
@@ -225,7 +228,7 @@
 						</fieldset>
 					</div>	
 					<div class="col-lg-4 col-md-6">
-		    			<fieldset class="checkboxFieldset">
+		    			<fieldset class="checkboxFieldset">							
 							<legend>&nbsp;</legend>		
 							<div ng-repeat ="areaProduct in areaProductsF" ng-if="$index>=areaProducts.length/2" >
 								<input type="checkbox" name="product_area_lkpProductCategoryId_{{$index}}" ng-model="areaProduct.isSelected"  id="product_area_lkpProductCategoryId_{{$index}}" />
@@ -237,10 +240,10 @@
          		<br>
          		<div class="row">
 	                <div class="col-lg-4 col-md-6"> 			 					
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>Fonction du produit</legend>
+	                    <fieldset class="checkboxFieldset">	                        
+	                        <legend class="required"><span class="field-name">Fonction du produit </span> <strong class="required">(obligatoire)</strong></legend>
 	                        <div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index<functionProducts.length/2" >
-	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
+	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/>
 	                            <label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
 	                        </div>
 	                    </fieldset>
@@ -249,7 +252,7 @@
 						<fieldset class="checkboxFieldset">
 							<legend>&nbsp;</legend>   	
 							<div  ng-repeat ="functionProduct in functionProductsF" ng-if="$index>=functionProducts.length/2" >
-								<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId_{{$index}}" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
+								<input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}"  />
 								<label for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product class="alignCheckboxLabel"></label>
 							</div>
 						</fieldset>
@@ -258,10 +261,10 @@
 				<br> 		
 	            <div class="row">  
 	                <div class="col-lg-4 col-md-6">
-	                    <fieldset class="checkboxFieldset">
-	                        <legend>Forme du produit</legend>
+	                    <fieldset class="checkboxFieldset">	                        
+	                        <legend class="required"><span class="field-name">Forme du produit </span> <strong class="required">(obligatoire)</strong></legend>
 	                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index<formProducts.length/2">
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" required="required"/>
 	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"  format-txt-to-html-form-product class="alignCheckboxLabel"></label>
 	                        </div>
 	                    </fieldset>	
@@ -270,7 +273,7 @@
 	                    <fieldset class="checkboxFieldset">
 	                        <legend>&nbsp;</legend>
 	                        <div ng-repeat ="formProduct in formProductsF" ng-if="$index>=formProducts.length/2">
-	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId_{{$index}}" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
+	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
 	                            <label  for="product_prdctForm_lkpProductCategoryId_{{$index}}"  format-txt-to-html-form-product class="alignCheckboxLabel"></label>
 	                        </div>
 	                    </fieldset>	
@@ -281,11 +284,13 @@
    		</div>   
 	    <div class="submitter">    	
 			<h2>Déclarant - Section 3</h2>
+			<p>Le déclarant peut être le fabricant, un importateur ou la personne responsable désignée. Toute correspondance sera envoyée au déclarant. Indiquez la dénomination sociale officielle complète, 
+			l'adresse postale en entier et les coordonnées de la personne/entreprise qui soumet la déclaration.</p>
 			<input type="hidden" id="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51753'" value="51753">
 	     		
 		    <div class="row">
 			   		<div class="col-md-6 pull-left">     		
-			      		 <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation)</span> <strong class="required">(obligatoire)</strong></label>
+			      		 <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label>
 			    						<textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60" required></textarea>
 			    		</div>
 			    	</div>
@@ -374,13 +379,13 @@
 			</div>
 			<div class="row">
 				<div class="col-md-6 pull-left">
-	                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
-	                     <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
+	                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
+	                     <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60"/>
 	                </div>
 	            </div>
 	            <div class="col-md-6 pull-right">
-	                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
-	                     <input class="form-control required_group"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
+	                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
+	                     <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60"/>
 	                </div>
 	        	</div>
 			</div>
@@ -391,14 +396,12 @@
 				    	</div>		    		
 			    	</div>	    	
 		    	</div>
-
 	   	</div>
 	   	<div class="contact">    	
 	      	    <h2>Fabrication et distribution - Section 4</h2>
 	    		<div>
-	    			<p>Fournir le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournir également tous les noms des fabricants additionnels et distributeurs canadiens.</p>
-	    			<p>Utilisez un sous-formulaire par personne-ressource. Cliquez sur le bouton Ajouter une personne-ressource pour ajouter une personne-ressource. Cliquez sur le bouton Enlever pour enlever une
-						personne-ressource. Un sous-formulaire est déjà fourni.</p>
+	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tous les noms des fabricants additionnels et distributeurs canadiens. Une des personne-ressource doit être située au Canada.</p>
+	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une personne-ressource. Cliquez sur le bouton « Enlever » pour enlever une personne-ressource.</p>
 	    		</div>
 	    		
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
@@ -420,7 +423,7 @@
 					  	</div>
 				      	<div class="row">
 					   		<div class="col-md-6 pull-left">     		
-					      		 <div class="form-group"><label for="contact_organizationName_{{$index}}" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation)</span> <strong class="required">(obligatoire)</strong></label>
+					      		 <div class="form-group"><label for="contact_organizationName_{{$index}}" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle)</span> <strong class="required">(obligatoire)</strong></label>
 					    			  <textarea class="form-control" id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}" ng-model="contact.organizationName" required placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60" required></textarea>
 					    		</div>
 					    	</div>
@@ -503,7 +506,6 @@
 					   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
 					                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50" required></textarea>
 					           </div>
-
 							</div>
 							<div class="col-md-6 pull-right"> 	
 								<div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Titre</span></label>
@@ -540,13 +542,15 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
-	   			<p>Entrez les ingrédients conformément au Guide de rédaction des formulaires de déclaration des cosmétiques. Il est préférable de fournir les noms tels qu'utilisés par l'International Nomenclature
-				of Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>). Utilisez un sous-formulaire par ingrédient. Cliquez sur Ajouter un ingrédient pour ajouter un ingrédient. Cliquez sur le bouton Enlever pour enlever un ingrédient.
-				Un sous-formulaire est déjà fourni. <p>
-				<p>Inscrivez le nom de l'ingrédient et cliquez sur le bouton Rechercher l'ingrédient pour valider l'ingrédient. Au moment de la validation, le statut de l'ingrédient
-				apparaîtra dans la boîte située sous le bouton Rechercher l'ingrédient. Dans le champ Note, la condition s'appliquant à l'ingrédient apparaîtra.</p>
-				<p>Entrez les niveaux de concentration inférieure (<abbr title="Niveau de concentration inférieure">NI</abbr>) et supérieure (<abbr title="Niveau de concentration supérieure">NS</abbr>) de l'ingrédient ou sélectionnez un code de plage dans la liste déroulante. Lorsqu'une plage de concentration est sélectionnée, les niveaux inférieurs et supérieurs seront
-				automatiquement inscrits. Cochez Peut contenir si l'ingrédient est variable.</p>
+	   			<p>Entrez un ingrédient par ligne. Utilisez les noms tels qu’utilisés par l'«International Nomenclature of Cosmetic Ingredients 
+	   			(<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>)» si possible. Cliquez sur le bouton « Rechercher l’ingrédient » 
+	   			pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ “Statut de l’ingrédient”. La condition s’appliquant 
+	   			à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Vérifiez l’orthographe, les espaces et la ponctuation si le statut 
+	   			de l’ingrédient est  « Inconnu » ou « Non_Trouvé ». Pour indiquer une concentration exacte, entrez la même valeur dans les champs 
+	   			« concentration inférieure » et « concentration supérieure » OU sélectionnez une plage de concentration de la liste déroulante. Lorsqu’une 
+	   			plage de concentration est sélectionnée, les concentrations inférieures et supérieures seront automatiquement inscrites. 
+	   			Cochez « Peut contenir » si l’ingrédient est variable.</p>
+	   			
 	   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient" on-finish-render-ingredients>		   			
 		   			<div class="panel-heading"><h3 class="panel-title">Ingrédient {{$index + 1}} </h3></div>
 		   			<div class="panel-body">	   				 	   				 		
@@ -564,6 +568,16 @@
 			            	 	</div>
 			            	</div>
 	            	 	</div>
+	            	 	 <div class="row">	
+					    	<div class="col-md-6 pull-left">				    		
+									<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">Peut contenir</span>
+											<input type="checkbox" name="mayContain" id="ingredient_mayContain" name="ingredient_mayContain" 
+											ng-model="ingredient.mayContain" ng-true-value="'1'" ng-false-value="'0'" 
+											title="Peut contenir : Cochez si l'ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques"/></label>
+									</div>
+									  		
+							</div>
+					    </div>
 	            	 	<div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$index}}"><span class="field-name">Code de plage</span></label>
@@ -579,28 +593,18 @@
 					    </div>	
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">	    		
-								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Niveau de concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Niveau de concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
+								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
+					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">  
-								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Niveau de concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Niveau de concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Niveau de concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
+								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
+					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
 			   					</div>
 					    	</div>
-					    </div>
-					    <div class="row">	
-					    	<div class="col-md-6 pull-left">				    		
-									<div class="form-group"><label for="ingredient_mayContain"><span class="field-name">Peut contenir</span></label>
-											<input type="checkbox" name="mayContain" value="1" id="ingredient_mayContain" name="ingredient_mayContain" 
-											       ng-model="ingredient.mayContain" ng-true-value="'1'" ng-false-value="'0'" 
-											       title="Peut contenir : Cochez si l'ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques"/>&#160;&#160;Peut contenir</label>
-									</div>
-									  		
-							</div>
-					    </div>
+					    </div>					   
 					    <div class="row">
 					    	<div class="col-md-6 pull-left"> 				    	
 							    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr"><span class="field-name">Résultat de recherche</span></label>					
@@ -610,7 +614,7 @@
 						</div>
 						 <div class="row">
 						 	 <div class="col-sm-10"> 				    			    	
-							    <div class="form-group"><label for="ingredient_conditionTextF"><span class="field-name">Note</span></label>					
+							    <div class="form-group"><label for="ingredient_conditionTextF"><span class="field-name">Condition d’utilisation</span></label>					
 							    	 <textarea class="form-control" id="ingredient_conditionTextF" name="ingredient_conditionTextF_{{$index}}" ng-model="ingredient.conditionTextF" rows="1" cols="150" readonly="readonly"></textarea>
 						    	</div>
 						    </div>					   			    					    
@@ -627,7 +631,7 @@
 	       		</div>
 	   </div>    
 	   <div id="document">
-	          <h2>Documents et photographies - Section 6</h2>
+	          <h2>Documents - Section 6</h2>
 	            <p><small>Ajouter toute information supplémentaire sous votre contrôle sur l'incident.</small></p>
 	            <p><small>N'utilisez qu'un sous-formulaire par pièce jointe. Cliquez sur le bouton Parcourir pour chercher un fichier que vous désirez joindre au formulaire. Un message apparaîtra si le nom de votre fichier
 	            comprend plus de 50 caractères. Si tel est le cas, vous devrez le renommer à partir de votre ordinateur puis vous devriez arriver à le joindre au formulaire. Veuillez noter que si vous joignez un
@@ -669,9 +673,8 @@
 	            </div>        
 	    </div>  
 	   	<div id="admin">
-	  	 	<h2>Soumission de Déclaration de cosmétique - Formulaire - Section 7</h2>
+	  	 	<h2>Soumettre et enregistrer la déclaration de cosmétique - Section 7</h2>
 	   		      		    
-
 		  		      	<p>	Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
 								Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
 								<ol>
@@ -697,19 +700,26 @@
 								Il est recommandé de conserver une copie pour vos dossiers.<br>
 								S'il vous plaît noter que si vous choisissez de soumettre ce formulaire en ligne, Santé Canada ne garantit pas la sécurité de vos renseignements pendant qu'ils se déplacent
 								sur Internet.<br>			
-							</p>		
+							</p>
+						 <div id="submit">
+	        					<input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">        
+	   					 </div>
+						<br><br>		
 		  		      	<div class="row">
-			  		      	<div class="col-md-3 pull-right">
+		  		      		<div class="col-md-6 pull-left">
+		  		      		      <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
+		  		      		</div>
+			  		      	<div class="col-md-6 pull-right">				  		      	
 				  		      	<div class="form-group">
 				  		      			<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0008.08" readonly="readonly">
 				  		      	</div>		
 			  		      	 </div>
 			  		     </div>
-			  		      <div class="row">
-                            <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
+			  		     <div class="row">
+                            
                             <div class="col-md-3 pull-left">
-                                <div class="col-sm-10">
+                                <div class="form-group">
                                             <label for="form_assignCaseNo"><span class="field-name">Nº de cas</span></label>
                                             <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                                 </div>
@@ -722,25 +732,22 @@
                             </div>
                         </div> 
 
-		</div>							
-
-	    <div id="submit">
-	        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">        
-	    </div>
-	    <br><br><br>
+		</div>	   
+	    <br>
 
 	    <div class="panel panel-primary">
-	          <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
+	          <div class="panel-heading"><h3 class="panel-title">Données de la soumission</h3></div>
 	          <div class="panel-body">
 	              <div>
-	              	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
+	              	<p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. 
+	              	Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
 	                  <div id="saveData">
 	                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
 	                  </div>
 	              </div>
 	              <br><br><br>
 	              <div>
-	                  <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
+	                  <p>Pour charger les données du formulaire enregistrées précédemment dans le formulaire actuel, veuillez sélectionner le fichier en utilisant le bouton « Parcourir », puis cliquez sur le bouton « Importer les données » . Veuillez noter que cela remplacera les données sur le formulaire actuel.</p>
 	                  <div id="loadData">
 	                      <input type="file" id="loadfile"/><br>
 	                      <button ng-click="importFormData()" class="btn btn-primary" type="button">
@@ -873,7 +880,7 @@
 </div>
 </footer>
 <!--[if gte IE 9 | !IE ]><!-->
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+<!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>!-->
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
