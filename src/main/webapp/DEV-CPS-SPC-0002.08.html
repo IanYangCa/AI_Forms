@@ -146,7 +146,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     					<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
 		                        ng-model="report.lkpReportTypeId" 
 		                        ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-		                        ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
+		                        ng-change="populateCaseNumber(report.lkpReportTypeId)" 
+		                        required>
 		                       <option value="">Sélectionnez un type de rapport</option>
 		                 </select>
 					</div>
@@ -156,12 +157,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         			</div>
 			  </div>
 			  <div class="col-md-6 pull-right">
-				   <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Type de produit</span></label>
-    					 <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
-    						 <option value="">Sélectionnez un type de produit</option>
-  							 <option ng-repeat="obj in lstProductTypesF" value="{{obj.id}}">{{obj.name}}</option>
-  						 </select>
-					</div>
+				   <div class="form-group"><label for="report_lkpGovernanceId"><span class="field-name">Type de produit</span> </label>
+                        <select class="form-control" id="report_lkpGovernanceId" name="report_lkpGovernanceId" ng-model="report.lkpGovernanceId">
+                               <option value="">Sélectionnez un type de produit</option>
+                                <option ng-repeat="obj in lstProductTypesF" value="{{obj.id}}">{{obj.name}}</option>
+                        </select>
+                    </div>
    			  </div>
      	 </div>
       </div>
@@ -805,16 +806,23 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 								sur Internet.<br>
 							</p>
 		  		      </div>
-		  		      <div class="row">
-			  		      	<div class="col-md-3 pull-right">
+		  		      <div id="submit">
+        					<input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
+   					 </div>
+    				 <br><br>
+		  		     <div class="row">
+			  		      	 <div class="col-md-6 pull-left">
+			  		      	      <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
+			  		      	 </div> 
+			  		      	<div class="col-md-6 pull-right">
 				  		      	<div class="form-group">
 				  		      			<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
 				  		      			<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
 				  		      	</div>
 			  		      	 </div>
+			  		      	
 			  		    </div>
-			  		    <div class="row">
-                             <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
+			  		    <div class="row">                             
                              <div class="col-md-3 pull-left">
                             	<div class="form-group">                              
                                   	 <label for="form_assignCaseNo"><span class="field-name">Nº de cas</span></label>
@@ -829,32 +837,27 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             </div>
                         </div>
 	</div>
-
-    <div id="submit">
-        <input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">
-    </div>
-    <br><br><br>
-
-    <div class="panel panel-primary">
-          <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
-          <div class="panel-body">
-              <div>
-              	<p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
-                  <div id="saveData">
-                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
-                  </div>
-              </div>
-              <br><br><br>
-              <div>
-                  <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
-                  <div id="loadData">
-                      <input type="file" id="loadfile"/><br>
-                      <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                          Importer les données
-                      </button>
-                  </div>
-              </div>
-          </div>
+    <br>
+	<div class="panel panel-primary">
+        <div class="panel-heading"><h3 class="panel-title">Données de la soumission</h3></div>
+        <div class="panel-body">
+            <div>
+                <p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
+                <div id="saveData">
+                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données du formulaire (format hcxfd)</a>
+                </div>
+            </div>
+            <br><br><br>
+            <div>
+                <p>Pour charger les données du formulaire enregistrées précédemment dans le formulaire actuel, veuillez sélectionner le fichier en utilisant le bouton « Parcourir » , puis cliquez sur le bouton « Importer les données  ». Veuillez noter que cela remplacera les données sur le formulaire actuel.</p>
+                <div id="loadData">
+                    <input type="file" id="loadfile"/><br>
+                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                        Importer les données
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
     
     </form>
