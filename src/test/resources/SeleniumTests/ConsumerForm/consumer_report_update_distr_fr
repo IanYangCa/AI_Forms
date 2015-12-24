@@ -18,8 +18,8 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpProductTypeId</td>
-	<td>label=Lits d'enfant et berceaux</td>
+	<td>id=report_lkpGovernanceId</td>
+	<td>label=Lits d'enfant, berceaux et moïses</td>
 </tr>
 <tr>
 	<td>select</td>
