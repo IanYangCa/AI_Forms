@@ -252,13 +252,20 @@ formApp.directive('checkReportType', function() {
 		      			angular.element("input[id='report_purpose_0']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_1']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_2']").prop("disabled", false);
-		      			angular.element("input[id='report_purpose_3']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_4']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_5']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_6']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_7']").prop("disabled", false);
+		      			
+		      			if (reportTypeId == "545600") {
+		      				// report type is "new", final report is NOT valid on its own.
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", true);
+		      			} else {
+		      				// report type is "update", final report is valid on its own.
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      			}
 		      		} else if (arrayIdsMap.length == 1 && arrayIdsMap[0] == "545637") {
-			      			// final report
+		      				// final report
 		      				if (reportTypeId == "545601") {
 		      					// report type is "update", final report is valid on its own.
 		      					angular.element("input[id='report_purpose_0']").prop("disabled", true);
@@ -271,10 +278,11 @@ formApp.directive('checkReportType', function() {
 		      					//reportPurposeObject[3].isSelected = false;
 		      				} else {
 		      					// report type is "new", final report is NOT valid on its own.
+		      					reportPurposeObject[3].isSelected = false;
 		      					angular.element("input[id='report_purpose_0']").prop("disabled", false);
 		      					angular.element("input[id='report_purpose_1']").prop("disabled", false);
 		      					angular.element("input[id='report_purpose_2']").prop("disabled", false);
-		      					angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      					angular.element("input[id='report_purpose_3']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_4']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
@@ -339,7 +347,7 @@ formApp.directive('checkReportType', function() {
 	      				}
 		      		}
 			
-		      		//Display the investigation final date field if checkbox 545637 (final) has not been selected
+		      		// Display the investigation final date field if checkbox 545637 (final) has not been selected
 		      		if (isShowFinalDateField) {
 		      			scope.showHideSection.showSection=1;
 		      		} else {
