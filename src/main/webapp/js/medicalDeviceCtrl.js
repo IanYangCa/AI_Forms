@@ -224,224 +224,140 @@ formApp.directive('checkReporterType', function() {
 //Watch for changes in the drop down menu value for report type 
 //Disable or enable report purpose checkboxes based on checkbox selection combination and report type
 formApp.directive('checkReportType', function() {
-	  return {
-		
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-	    	  var language = $("html").attr("lang");
-			  var arrayIdsMap = [];
-		      var reportPurposeObject;  
-				var isShowFinalDateField = false;
-		      	if (language == "en") 
-				{
-		   		 	reportPurposeObject = scope.reportPurposes;
-		   	 	} 
-				else 
-				{	   	 		
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var language = $("html").attr("lang");
+	    		var arrayIdsMap = [];
+	    		var reportPurposeObject;  
+	    		var isShowFinalDateField = false;
+		      	if (language == "en") {
+		      		reportPurposeObject = scope.reportPurposes;
+		   	 	} else {	   	 		
 		   	 		reportPurposeObject = scope.reportPurposesF;
 		   	 	} 	
-	      	var reportTypeId= scope.report.lkpReportTypeId;
-	      	if(reportTypeId=="545600" || reportTypeId=="545601")
-	         {
-			//Add all selected checkbox ids into the array
-			angular.forEach(reportPurposeObject,function(val,key)
-			{
-				if(val.isSelected)
-				{
-					arrayIdsMap.push(val.id);	
-				}
-			});
-			if(arrayIdsMap.length==1)
-			{
-				//final report
-				if(arrayIdsMap[0]=="545637")
-				{
-						if(reportTypeId!="545601")
-						{
-							 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_0']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_1']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-							 reportPurposeObject[3].isSelected=false;							
-						}		
-						else
-						{
-							 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-							 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-							 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-							 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-							 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-						}	
-						 isShowFinalDateField=true;
-				}	
-				// incident report 
-				else if(arrayIdsMap[0] == "545640")
-				{
-					angular.element("input[id='report_purpose_0']").prop("disabled", true);
-					angular.element("input[id='report_purpose_1']").prop("disabled", true);
-					angular.element("input[id='report_purpose_2']").prop("disabled", true);
-					angular.element("input[id='report_purpose_3']").prop("disabled", true);
-					angular.element("input[id='report_purpose_5']").prop("disabled", true);
-				 	angular.element("input[id='report_purpose_6']").prop("disabled", true);
-				 
-				}
-				//voluntary report
-				else if(arrayIdsMap[0] == "545629")
-				{
-					 angular.element("input[id='report_purpose_0']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-					
-				}
-				//prelim 10-day
-				else if(arrayIdsMap[0] == "545634"  )
-				{
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-					
-				}
-				else if(arrayIdsMap[0] == "545635")
-				{
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_6']").prop("disabled", true);					 
-					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-					
-				}
-				else if(arrayIdsMap[0] == "545636"  )
-				{
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-							
-				}
-				else if(arrayIdsMap[0] =="545637")
-				{
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_6']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-				 	 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-				 	 isShowFinalDateField=true;
-				 	
-					
-				}				
-				//CMDSNet
-				else if(arrayIdsMap[0]=="546558")
-				{
-					 angular.element("input[id='report_purpose_0']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_4']").prop("disabled", true);
-					 angular.element("input[id='report_purpose_5']").prop("disabled", true);
-					
-				}
-			}
-			else if (arrayIdsMap.length==0)
-			{
-				 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-				 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-				 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-
-				angular.element("input[id='report_purpose_3']").prop("disabled", false);
-				 
-				 angular.element("input[id='report_purpose_4']").prop("disabled", false);
-				 angular.element("input[id='report_purpose_5']").prop("disabled", false);
-				 angular.element("input[id='report_purpose_6']").prop("disabled", false);
-				 angular.element("input[id='report_purpose_7']").prop("disabled", false);
-			}
-			else
-			{
-				if(arrayIdsMap.indexOf("545634")>-1)
-				{
-					if(arrayIdsMap.indexOf("545635")>-1)
-					{						
-						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-						 angular.element("input[id='report_purpose_1']").prop("disabled", false);
-					}
-					else if(arrayIdsMap.indexOf("545636")>-1)
-					{
-						 angular.element("input[id='report_purpose_1']").prop("disabled", true);						
-						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_0']").prop("disabled", false);						
-						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-					}
-					else if(arrayIdsMap.indexOf("545637")>-1)
-					{
-						 angular.element("input[id='report_purpose_1']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_0']").prop("disabled", false);
-						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-						 isShowFinalDateField=true;
-					}
-				}
-				else if(arrayIdsMap.indexOf("545635")>-1)
-				{
-					if(arrayIdsMap.indexOf("545636")>-1)
-					{
-						 angular.element("input[id='report_purpose_0']").prop("disabled", true);						
-						 angular.element("input[id='report_purpose_3']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
-						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-					}
-					else if(arrayIdsMap.indexOf("545637")>-1)
-					{
-						 angular.element("input[id='report_purpose_0']").prop("disabled", true);						
-						 angular.element("input[id='report_purpose_2']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_1']").prop("disabled", false);						
-						 angular.element("input[id='report_purpose_3']").prop("disabled", false);
-						 isShowFinalDateField=true;
-					}					
-				}
-				else if(arrayIdsMap.indexOf("545636")>-1)
-				{
-					if(arrayIdsMap.indexOf("545637")>-1)
-					{
-						 angular.element("input[id='report_purpose_0']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_1']").prop("disabled", true);
-						 angular.element("input[id='report_purpose_2']").prop("disabled", false);
-						 angular.element("input[id='report_purpose_3']").prop("disabled", false);	
-						 isShowFinalDateField=true;
-					}
-				}
-			}	
-			//Display the investigation final date field if checkbox 545637 (final) has not been selected
-			if(isShowFinalDateField)
-			{
-				scope.showHideSection.showSection=1;
-			}
-			else
-			{
-				scope.showHideSection.showSection=0;
-			}
+		      	
+		      	var reportTypeId= scope.report.lkpReportTypeId;
+		      	if (reportTypeId == "545600" || reportTypeId == "545601") {
+		      		// Add all selected checkbox ids into the array
+		      		angular.forEach(reportPurposeObject, function(val,key) {
+		      			if (val.isSelected)
+		      			{
+		      				arrayIdsMap.push(val.id);
+		      			}
+		      		});
+		      		
+		      		if (arrayIdsMap.length == 0) {
+		      			angular.element("input[id='report_purpose_0']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_1']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_2']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_4']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_5']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_6']").prop("disabled", false);
+		      			angular.element("input[id='report_purpose_7']").prop("disabled", false);
+		      			
+		      			if (reportTypeId == "545600") {
+		      				// report type is "new", final report is NOT valid on its own.
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", true);
+		      			} else {
+		      				// report type is "update", final report is valid on its own.
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      			}
+		      		} else if (arrayIdsMap.length == 1 && arrayIdsMap[0] == "545637") {
+		      				// final report
+		      				if (reportTypeId == "545601") {
+		      					// report type is "update", final report is valid on its own.
+		      					angular.element("input[id='report_purpose_0']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_1']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_2']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      					angular.element("input[id='report_purpose_4']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
+		      					//reportPurposeObject[3].isSelected = false;
+		      				} else {
+		      					// report type is "new", final report is NOT valid on its own.
+		      					reportPurposeObject[3].isSelected = false;
+		      					angular.element("input[id='report_purpose_0']").prop("disabled", false);
+		      					angular.element("input[id='report_purpose_1']").prop("disabled", false);
+		      					angular.element("input[id='report_purpose_2']").prop("disabled", false);
+		      					angular.element("input[id='report_purpose_3']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_4']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
+		      				}	
+		      				isShowFinalDateField = true;
+		      		} else {
+		      			if (arrayIdsMap.indexOf("545640") > -1) {
+			      			// incident report 
+							angular.element("input[id='report_purpose_0']").prop("disabled", true);
+							angular.element("input[id='report_purpose_1']").prop("disabled", true);
+							angular.element("input[id='report_purpose_2']").prop("disabled", true);
+							angular.element("input[id='report_purpose_3']").prop("disabled", true);
+							angular.element("input[id='report_purpose_5']").prop("disabled", true);
+						 	angular.element("input[id='report_purpose_6']").prop("disabled", true);
+		      			} else if(arrayIdsMap.indexOf("545629") > -1) {
+			      			// voluntary report
+							angular.element("input[id='report_purpose_0']").prop("disabled", true);
+							angular.element("input[id='report_purpose_1']").prop("disabled", true);
+							angular.element("input[id='report_purpose_2']").prop("disabled", true);
+							angular.element("input[id='report_purpose_3']").prop("disabled", true);
+							angular.element("input[id='report_purpose_4']").prop("disabled", true);
+							angular.element("input[id='report_purpose_6']").prop("disabled", true);					
+		      			} else if (arrayIdsMap.indexOf("546558") > -1) {
+		      				// CMDSNet
+		      				angular.element("input[id='report_purpose_0']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_1']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_2']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      			} else if (arrayIdsMap.indexOf("545634") > -1) {
+		      				// prelim 10-day
+							angular.element("input[id='report_purpose_4']").prop("disabled", true);
+							angular.element("input[id='report_purpose_5']").prop("disabled", true);
+							angular.element("input[id='report_purpose_6']").prop("disabled", true);
+							angular.element("input[id='report_purpose_0']").prop("disabled", false);
+							angular.element("input[id='report_purpose_1']").prop("disabled", true);
+						 	angular.element("input[id='report_purpose_2']").prop("disabled", true);
+						 	angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      			} else if (arrayIdsMap.indexOf("545635") > -1) {
+		      				// prelim 30-day
+		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_6']").prop("disabled", true);					 
+		      				angular.element("input[id='report_purpose_0']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_1']").prop("disabled", false);
+		      				angular.element("input[id='report_purpose_2']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      			} else if (arrayIdsMap.indexOf("545636") > -1) {
+		      				// outside Canada
+		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_6']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_0']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_1']").prop("disabled", true);
+		      				angular.element("input[id='report_purpose_2']").prop("disabled", false);
+		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      			} 
+		      			
+		      			if (arrayIdsMap.indexOf("545637") > -1) {
+	      					isShowFinalDateField = true;
+	      				}
+		      		}
 			
-         }
-	         
-	      });
+		      		// Display the investigation final date field if checkbox 545637 (final) has not been selected
+		      		if (isShowFinalDateField) {
+		      			scope.showHideSection.showSection=1;
+		      		} else {
+		      			scope.showHideSection.showSection=0;
+		      		}
+		      	}
+	    	});
 	    }
-	  }
-	});
+	}
+});
 	
 //Watch for changes in the report purpose checkboxes 
 //if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
@@ -916,46 +832,46 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstReportTypes = [                           
         {"id": "545600", "name": "New"},
         {"id": "545601", "name": "Update"}
-     ];  
-                          
-     $scope.lstReportTypesF = [                           
+    ];  
+                      
+    $scope.lstReportTypesF = [                           
         {"id": "545600", "name": "Nouveau"},
         {"id": "545601", "name": "Mise à jour"}
-     ];
+    ];
    
-     $scope.report = {};
-	 	// Set the default value to the report type.
-	 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
-	 	
-	 	// Need to do this to manually save the ids of the checkboxes to the model.
-	 	$scope.report.reportPurposes = {};
-	 	$scope.report.reportPurposes.lkpPurposeId = [];
-	 	
-	 	$scope.addCategoryForXml = function(object, objectCat) {	 	 
-			$scope.addCategory(object, objectCat);
-		}
-			
-		$scope.addCategory = function(object, objectCat) {
-			angular.forEach(object, function(value, key) {
-				if (value.isSelected) {	
-					
-					objectCat.push(value.id);
-				}
-	    	});	
-	    }
-		// Note the values in this array are stored in a alphabetical order based on english values
-     $scope.reportPurposes = [
- 	    {"id":"545634","text":"Preliminary report for incident IN Canada (10-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
-        {"id":"545635","text":"Preliminary report for incident IN Canada (30-day). <abbr title='World Health Organization'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
-        {"id":"545636","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='World Health Organization'>MDR</abbr> 60.(1)(b)", "isSelected":false},
+    $scope.report = {};
+ 	// Set the default value to the report type.
+ 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+ 	
+ 	// Need to do this to manually save the ids of the checkboxes to the model.
+ 	$scope.report.reportPurposes = {};
+ 	$scope.report.reportPurposes.lkpPurposeId = [];
+ 	
+ 	$scope.addCategoryForXml = function(object, objectCat) {
+		$scope.addCategory(object, objectCat);
+	}
+		
+	$scope.addCategory = function(object, objectCat) {
+		angular.forEach(object, function(value, key) {
+			if (value.isSelected) {
+				objectCat.push(value.id);
+			}
+    	});	
+    }
+	
+	// Note the values in this array are stored in a alphabetical order based on english values
+    $scope.reportPurposes = [
+ 	    {"id":"545634","text":"Preliminary report for incident IN Canada (10-day). <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
+        {"id":"545635","text":"Preliminary report for incident IN Canada (30-day). <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
+        {"id":"545636","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(b)", "isSelected":false},
         {"id":"545637","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
         {"id":"545640","text":"Incident report for devices authorized under Special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
         {"id":"545629","text":"Voluntary report", "isSelected":false},
         {"id":"546558","text":"CMDSNet", "isSelected":false}
-        ];
+    ];
  	
-     // Note the values in this array are stored in a alphabetical order based on french values
- 	 $scope.reportPurposesF = [
+    // Note the values in this array are stored in a alphabetical order based on french values
+ 	$scope.reportPurposesF = [
 		{"id":"545634","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(i) (10-jours)",  "isSelected":false},
 		{"id":"545635","text":"Rapport préliminaire pour un incident qui s'est produit AU Canada conformément au paragraphe 60.(1)(a)(ii) (30-jours)", "isSelected":false},
 		{"id":"545636","text":"Rapport préliminaire pour un incident qui s'est produit à l’étranger conformément au paragraphe 60.(1)(b)", "isSelected":false},
@@ -963,7 +879,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"545640","text":"Rapport pour un incident conformément au paragraphe 77 (pour instruments médicaux autorisés sous Accès Spécial)", "isSelected":false},
 		{"id":"545629","text":"Rapport volontaire d'un incident", "isSelected":false},
 		{"id":"546558","text":"Rapport du réseau Sentinel canadien pour les matériels médicaux", "isSelected":false}
-		];
+	];
      
 	// CONFIRM BOX MESSAGES
 	$scope.deleteAffectedPersonMsg="affected person";

@@ -190,6 +190,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.lkpCaseSubtypeId=535063;
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1534;
+   	 $scope.report.lkpPurposeId=545628;
     }
      
     $scope.exportModel = function () {

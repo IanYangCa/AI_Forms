@@ -414,8 +414,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
  
     $scope.ingredientSearchErrorMessageF= [
-        {"id": "1", "value": "Error connecting to the cosmetic validation service (fr)"},
-        {"id": "2", "value": "Please enter an ingredient name (fr)"}
+        {"id": "1", "value": "Erreur de connection au service de validation d'ingrédient"},
+        {"id": "2", "value": "Veuillez insérer un nom d'ingrédient"}
     ];
         
     $scope.ingredients = {};
@@ -709,7 +709,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},
 		 {'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
 		 {'text':'Solid-Cake','id':'519070', 'isSelected':false},
-		 {'text':'kit- see guide','id':'519071', 'isSelected':false}];		
+		 {'text':'Kit (Two or more components which are mixed together)' ,'id':'519071', 'isSelected':false}];	
 			
     //Note the values in this array are stored in a alphabetical order based on french values
 	$scope.formProductsF=[
@@ -726,7 +726,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
 		 {'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
 		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
-		 {'text':'Trousse - Consultez le guide','id':'519071', 'isSelected':false}];
+		 {'text':'Trousse (Deux composants ou plus qui doivent être mélangés ensemble)','id':'519071', 'isSelected':false}];
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
@@ -747,15 +747,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Hair Colour - Permanent','id':'518080', 'isSelected':false},
 		 {'text':'Hair Colour - Temporary','id':'518081', 'isSelected':false},
 		 {'text':'Hair Removal After-Care','id':'518089', 'isSelected':false},
-		 {'text':'Lubricant (non-spermicidal, not for use with condoms)','id':'518090', 'isSelected':false},
+		 {'text':'Lubricant (personal, non-spermicidal)','id':'518090', 'isSelected':false},
 		 {'text':'Make-Up (non-permanent)','id':'518091', 'isSelected':false},
 		 {'text':'Make-Up (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
 		 {'text':'Make-Up Remover','id':'518093', 'isSelected':false},
 		 {'text':'Massage Product','id':'518094', 'isSelected':false},
 		 {'text':'Moisturizer','id':'518095', 'isSelected':false},
 		 {'text':'Mouth Wash','id':'518096', 'isSelected':false},
-		 {'text':'Polish','id':'518098', 'isSelected':false},
-		 {'text':'Polish Remover','id':'518099', 'isSelected':false},
+		 {'text':'Nail Polish','id':'518098', 'isSelected':false},
+		 {'text':'Nail Polish Remover','id':'518099', 'isSelected':false},
 		 {'text':'Shampoo','id':'519050', 'isSelected':false},
 		 {'text':'Shaving Product','id':'519051', 'isSelected':false},
 		 {'text':'Straightening, Waving and Curling Products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
@@ -775,12 +775,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Dentifrice sans fluorure','id':'519056', 'isSelected':false},
 	   {'text':'Dépilatoire','id':'518084', 'isSelected':false},
 	   {'text':"Dissolvant d'adhésif",'id':'518074', 'isSelected':false},
-	   {'text':'Dissolvant de vernis','id':'518099', 'isSelected':false},
+	   {'text':'Dissolvant de vernis à ongles','id':'518099', 'isSelected':false},
 	   {'text':'Douche vaginale','id':'518085', 'isSelected':false},	 
 	   {'text':'Exfoliant - chimique','id':'518087', 'isSelected':false},
 	   {'text':'Exfoliant - mécanique','id':'518088', 'isSelected':false},
 	   {'text':'Hydratant','id':'518095', 'isSelected':false},
-	   {'text':'Lubrifiant (sans spermicide, ne pas \n utiliser avec un préservatif)','id':'518090', 'isSelected':false},
+	   {'text':'Lubrifiant (personnel, sans spermicide)','id':'518090', 'isSelected':false},
 	   {'text':'Maquillage (permanent) ou \n encre de tatouage','id':'518092', 'isSelected':false},
 	   {'text':'Maquillage (temporaire)','id':'518091', 'isSelected':false},
 	   {'text':'Nettoyant','id':'518079', 'isSelected':false},
@@ -798,7 +798,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   {'text':'Rince-bouche','id':'518096', 'isSelected':false},
 	   {'text':'Shampooing','id':'519050', 'isSelected':false},
 	   {'text':'Soins après épilation','id':'518089', 'isSelected':false},
-	   {'text':'Vernis','id':'518098', 'isSelected':false}];
+	   {'text':'Vernis à ongles','id':'518098', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
 		//START OF SUBMISSION REPORT AND FORM
@@ -857,12 +857,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstContactTypes= [
      {"id": "51748", "name": "Distributor"},
      {"id": "51749", "name": "Importer"},                
-     {"id": "51751", "name": "Manufacturer"},     
-     {"id": "51747", "name": "Retailer"}
+     {"id": "51751", "name": "Manufacturer"}
     ];
   
-    $scope.lstContactTypesF= [	
-	{"id": "51747", "name": "Détaillant"},
+    $scope.lstContactTypesF= [		
     {"id": "51748", "name": "Distributeur"},                    
     {"id": "51751", "name": "Fabricant"},
     {"id": "51749", "name": "Importateur"}   

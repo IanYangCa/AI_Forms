@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08">
+	<form>
+		<formIdentifier>CPS-SPC-0008.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>545626</lkpReportTypeId>
+		<lkpPurposeId>545626</lkpPurposeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51609</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>52463</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51753</lkpContactContextId>
+		<organizationName>THE BAY STL #1633</organizationName>
+		<personName>Lise Bazinet</personName>
+		<email>t@lim.com</email>
+		<telephoneNumber>(999) 999-9999</telephoneNumber>
+	</submitter>
+	<product>
+		<prdctForms>
+			<lkpProductCategoryId>519064</lkpProductCategoryId>
+		</prdctForms>
+		<prdctFunctions>
+			<lkpProductCategoryId>519054</lkpProductCategoryId>
+		</prdctFunctions>
+		<productBrandName>Hypnôse Star de Lancôme Paris</productBrandName>
+	</product>
+	<contacts>
+		<contact>
+			<lkpContactContextId>51751</lkpContactContextId>
+			<organizationName>Lancôme Paris</organizationName>
+			<personName>Dan Watier</personName>
+		</contact>
+	</contacts>
+	<ingredients>
+		<ingredient>
+			<lkpIngredientValidationId>520068</lkpIngredientValidationId>
+			<mayContain>0</mayContain>
+			<ingredientName>eau</ingredientName>
+			<lowerlimit>1</lowerlimit>
+			<upperlimit>3</upperlimit>
+		</ingredient>
+	</ingredients>
+</package>

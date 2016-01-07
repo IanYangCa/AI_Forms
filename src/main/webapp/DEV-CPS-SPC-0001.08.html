@@ -144,7 +144,8 @@
                             <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
+                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" 
+                                    required>                                    
                                     <option value="">Select Report Type</option>                                                                
                             </select>
                     </div>
@@ -154,11 +155,11 @@
                     </div>
                 </div>
              	<div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="report_lkpProductTypeId"><span class="field-name">Product Type</span></label>
-                        <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId">
-                            <option value="">Select Product Type</option>                                                        
-                            <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
-                        </select>
+                    <div class="form-group"><label for="report_lkpGovernanceId"><span class="field-name">Product Type</span></label>
+                         <select class="form-control" id="report_lkpGovernanceId" name="report_lkpGovernanceId" ng-model="report.lkpGovernanceId">
+                                <option value="">Select Product Type</option>
+                                <option ng-repeat="obj in lstProductTypes" value="{{obj.id}}">{{obj.name}}</option>
+                          </select>
                     </div>
                 </div>               
 			</div>		  	
@@ -798,17 +799,22 @@
                                Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
                           </p>
                     </div>
-                    
+                    <div id="submit">
+        				<input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
+    				</div>
+   					 <br><br>
                     <div class="row">
-                         <div class="col-md-3 pull-right">
+                         <div class="col-md-6 pull-left">
+                              <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
+                         </div>
+                         <div class="col-md-6 pull-right">
                               <div class="form-group">                                    
                                    <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
                                    <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0001.08" readonly="readonly"><br>
                               </div>
                          </div>
                     </div>
-                    <div class="row">
-                         <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
+                    <div class="row">                         
                          <div class="col-md-3 pull-left">
                          	   <div class="form-group">
 		                            <label for="form_assignCaseNo"><span class="field-name">Case Number</span></label>
@@ -822,25 +828,20 @@
                                 </div>
                           </div>
                     </div>
-    </div>
-
-    <div id="submit">
-        <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-    </div>
-    <br><br><br>
-
-    <div class="panel panel-primary">
-        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
+     </div>
+     <br>
+	 <div class="panel panel-primary">
+        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
         <div class="panel-body">
             <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
+                <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
                 <div id="saveData">
                     <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
                 </div>
             </div>
             <br><br><br>
             <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
+                <p>To load previously saved form data into the current form please select the file using the “Browse” button, and then click on the “Import Form Data” button. Note this will overwrite the data on the current form.</p>
                 <div id="loadData">
                     <input type="file" id="loadfile"/><br>
                     <button ng-click="importFormData()" class="btn btn-primary" type="button">
@@ -849,7 +850,7 @@
                 </div>
             </div>
         </div>
-    </div>
+     </div>
     
     </form>
   </div>
