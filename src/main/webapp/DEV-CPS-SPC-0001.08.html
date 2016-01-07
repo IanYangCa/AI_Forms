@@ -144,10 +144,11 @@
                             <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" 
+                                    ng-change="populateCaseNumber(report.lkpReportTypeId); setHiddenValues(report.lkpReportTypeId, report)" 
                                     required>                                    
                                     <option value="">Select Report Type</option>                                                                
                             </select>
+                            <input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">
                     </div>
                     <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
                           <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"

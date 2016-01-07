@@ -278,6 +278,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
+	$scope.report={};
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
@@ -287,6 +288,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = ['form',
+                             'report',
             				 'submission',
             				 'submitter',
             				 'contacts',           
@@ -315,21 +317,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {
     	var formIdentifier="";	   	
     	var language = $("html").attr("lang");
-     	var languageId;     	 	
+     	var languageId;
+     	var purposeId=545626;
      	if (language == "en")
      	{ 
      		languageId = 512051;
-     		formIdentifier="FD-DA-0001.08";
+     		formIdentifier="FD-DA-0001.08";     		
   	 	} 
      	else
      	{  
      		languageId = 512052;
      		formIdentifier="FD-DA-0002.08";
-  	 	} 
+  	 	}     	
      	$scope.form.formIdentifier=formIdentifier;
      	$scope.form.formLang=languageId;
      	$scope.submission.prgrmId=2;
      	$scope.submission.lkpSubmissionTypeId=1535;
+     	$scope.report.lkpPurposeId=purposeId;
     }
     
     $scope.importFormData = function() {
