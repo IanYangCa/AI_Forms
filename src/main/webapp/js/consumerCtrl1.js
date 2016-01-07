@@ -1,0 +1,676 @@
+var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
+formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    			});
+    		}
+    	}
+    }
+});
+
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+                         function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	 //new
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.caseIdTemp=tempMap["caseId"];
+//new
+if(angular.element('#uuid').length)
+	{
+
+commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.caseIdTemp).then(function(data){
+     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+    			 if(key.indexOf("Date") != -1) {
+    			   value = new Date(value);
+    			  }
+    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+			     {
+			       	value=value.toString();
+			     }
+    			 return value;
+    		});//end of parse
+    		for (var name in jsonDoc) {
+    		     if(jsonDoc.hasOwnProperty(name)) {
+    		    	$scope[name] = jsonDoc[name];
+    		     }    		     
+    		}//end of for
+    		}).then(function(){ 		
+    			//new
+    			angular.element('#uuid').remove();
+    			
+    			//angular.element('#report_lkpReportTypeId').focus();
+    		});
+	}
+$scope.$on('$locationChangeStart', function( event ) {
+    var answer = confirm("Are you sure you want to leave this page?")
+    if (!answer) {
+        event.preventDefault();
+    }
+});
+	// CONFIRM BOX MESSAGES
+	$scope.deleteAffectedPersonMsg = "affected person";
+	$scope.deleteAffectedPersonMsgF ="personne affectée";
+	//END OF CONFIRM BOX MESSAGES
+	
+
+    //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+    $scope.lstReportTypes = [
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
+    ];
+    
+    $scope.lstReportTypesF = [
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
+    ];
+    
+    $scope.lstProductTypes = [
+        {"id": "52180", "name": "Asbestos"},
+        {"id": "52181", "name": "Booster Seat"},
+        {"id": "52182", "name": "Candle"},
+        {"id": "52183", "name": "Carpet"},
+        {"id": "52184", "name": "Carriage, Stroller"},
+        {"id": "52185", "name": "Cellulose Insulation"},
+        {"id": "52186", "name": "Charcoal"},
+        {"id": "52187", "name": "Chemical Product"},
+        {"id": "52188", "name": "Child Restraint System"},
+        {"id": "52189", "name": "Children's Sleepwear"},
+        {"id": "52190", "name": "Children's Jewellery"},
+        {"id": "52191", "name": "Cosmetic"},
+        {"id": "52192", "name": "Crib, Cradle, Bassinet"},
+        {"id": "52193", "name": "Electrical"},
+        {"id": "52194", "name": "Expansion Gate"},
+        {"id": "52195", "name": "Face Protector"},
+        {"id": "52196", "name": "Glass Door or Enclosure"},
+        {"id": "52197", "name": "Glazed Ceramics or Glassware"},
+        {"id": "52198", "name": "Hockey Helmet"},
+        {"id": "52199", "name": "Infant Feeding Bottle Nipples"},
+        {"id": "52200", "name": "Kettles"},
+        {"id": "52201", "name": "Lead (Contact with Mouth)"},
+        {"id": "52202", "name": "Lighter"},
+        {"id": "52203", "name": "Matches"},
+        {"id": "52204", "name": "Mattress"},
+        {"id": "52205", "name": "Pacifier"},
+        {"id": "52206", "name": "Playpen"},
+        {"id": "52207", "name": "Science Education Set"},
+        {"id": "52208", "name": "Smoke/Fire Alarm/Detector"},
+        {"id": "52209", "name": "Soda Bottle"},
+        {"id": "52210", "name": "Surface Coating"},
+        {"id": "52211", "name": "Tent"},
+        {"id": "52212", "name": "Textile"},
+        {"id": "52213", "name": "Toy"},
+        {"id": "52214", "name": "Vinyl Toy"},
+        {"id": "52215", "name": "Window Covering"},
+        {"id": "52216", "name": "Other-Not On This List"}
+    ];
+    
+    $scope.lstProductTypesF = [
+        {"id": "52208", "name": "Alarme  ou  détecteur de fumée  ou  d'incendie"},
+        {"id": "52203", "name": "Allumettes"},
+        {"id": "52180", "name": "Amiante"},
+        {"id": "52194", "name": "Barrières extensibles"},
+        {"id": "52190", "name": "Bijoux pour enfants"},
+        {"id": "52182", "name": "Bougie"},
+        {"id": "52200", "name": "Bouilloires"},
+        {"id": "52209", "name": "Bouteille de soda"},
+        {"id": "52202", "name": "Briquet"},
+        {"id": "52198", "name": "Casque de hockey"},
+        {"id": "52197", "name": "Céramiques ou verre émaillés"},
+        {"id": "52186", "name": "Charbon de bois"},
+        {"id": "52191", "name": "Cosmétique"},
+        {"id": "52215", "name": "Couvre-fenètres"},
+        {"id": "52193", "name": "Électriques"},
+        {"id": "52188", "name": "Ensemble de retenue d'enfant"},
+        {"id": "52185", "name": "Isolant cellulosique"},
+        {"id": "52213", "name": "Jouet"},
+        {"id": "52214", "name": "Jouets en vinyle"},
+        {"id": "52207", "name": "Kit d'expérience scientifique"},
+        {"id": "52184", "name": "Landaus, poussettes"},
+        {"id": "52192", "name": "Lits d'enfant et berceaux"},
+        {"id": "52204", "name": "Matelas"},
+        {"id": "52206", "name": "Parcs pour enfants"},
+        {"id": "52201", "name": "Plomb (contact avec la bouche)"},
+        {"id": "52196", "name": "Portes contenant du verre"},
+        {"id": "52187", "name": "Produits chimiques"},
+        {"id": "52195", "name": "Protection du visage"},
+        {"id": "52210", "name": "Revêtement de surface"},
+        {"id": "52181", "name": "Siège d'appoint"},
+        {"id": "52205", "name": "Sucette"},
+        {"id": "52183", "name": "Tapis"},
+        {"id": "52211", "name": "Tente"},
+        {"id": "52199", "name": "Tétines de biberon"},
+        {"id": "52212", "name": "Textile"},
+        {"id": "52189", "name": "Vêtements de nuit pour enfants"},
+        {"id": "52216", "name": "Autres - pas sur cette liste"}		
+    ];
+    
+    $scope.lstSex = [
+        {"id": "52392", "name": "Female"},
+        {"id": "52393", "name": "Male"}
+    ];
+    
+    $scope.lstSexF = [
+        {"id": "52392", "name": "Femme"},
+        {"id": "52393", "name": "Homme"}
+    ];
+    
+    $scope.lstIncidentType = [
+        {"id": "51619", "name": "Death"},
+        {"id": "51620", "name": "Serious Injury"},
+        {"id": "51621", "name": "Injury"},
+        {"id": "51622", "name": "Product Defect"},
+        {"id": "51623", "name": "Incorrect/Insufficient Information"},
+        {"id": "51624", "name": "Recall"},
+        {"id": "51625", "name": "Property Damage"},
+        {"id": "52457", "name": "Incident, No Injury"},
+        {"id": "51626", "name": "Other"}
+    ];
+
+    $scope.lstIncidentTypeF = [
+        {"id": "51619", "name": "Mort"},
+        {"id": "51620", "name": "Blessure grave"},
+        {"id": "51621", "name": "Blessure"},
+        {"id": "51622", "name": "Défectuosité du produit"},
+        {"id": "51623", "name": "Information inexacte ou insuffisante"},
+        {"id": "51624", "name": "Rappel"},
+        {"id": "51625", "name": "Dommages matériaux"},
+        {"id": "52457", "name": "Incident sans dommage"},
+        {"id": "51626", "name": "Autre"}
+    ];
+	
+    $scope.lstInjury = [
+        {"id": "52135", "name": "No Injury"},
+        {"id": "52136", "name": "Amputation"},
+        {"id": "52138", "name": "Bruise/Abrasion/Contusion/Pinching"},
+        {"id": "52139", "name": "Burn/Scald"},
+        {"id": "52151", "name": "Choking"},
+        {"id": "52140", "name": "Concussion"},
+        {"id": "52141", "name": "Cut/Laceration"},
+        {"id": "52144", "name": "Dislocation"},
+        {"id": "52145", "name": "Drowning"},
+        {"id": "52146", "name": "Electric Shock"},
+        {"id": "52137", "name": "Fracture"},
+        {"id": "511050", "name": "Inflammation/Irritation/Dermatitis"},
+        {"id": "52152", "name": "Ingested Object"},
+        {"id": "52148", "name": "Internal Organ Injury"},
+        {"id": "52147", "name": "Piercing/puncturing/penetration"},
+        {"id": "52153", "name": "Poisoning"},
+        {"id": "52157", "name": "Strain / Sprain"},
+        {"id": "52149", "name": "Strangulation"},
+        {"id": "511051", "name": "Suffocation"},
+        {"id": "52158", "name": "Other/Not Stated"}
+    ];
+
+    $scope.lstInjuryF = [
+        {"id": "52135", "name": "Aucune blessure"},
+        {"id": "52136", "name": "Amputation"},
+        {"id": "52139", "name": "Brûlure, ébouillantement"},
+        {"id": "52146", "name": "Choc électrique"},
+        {"id": "52140", "name": "Commotion"},
+        {"id": "52141", "name": "Coupure, lacération"},
+        {"id": "52138", "name": "Ecchymose, éraflure, contusion, pincement"},
+        {"id": "52153", "name": "Empoisonnement"},
+        {"id": "52151", "name": "Étouffement"},
+        {"id": "52149", "name": "Étranglement"},
+        {"id": "52157", "name": "Foulure, entorse"},
+        {"id": "52137", "name": "Fracture"},
+        {"id": "511050", "name": "Inflammation, irritation, dermatite"},
+        {"id": "52148", "name": "Lésion d'organe interne"},
+        {"id": "52144", "name": "Luxation"},
+        {"id": "52145", "name": "Noyade"},
+        {"id": "52152", "name": "Objet ingéré"},
+        {"id": "52147", "name": "Perçage, perforation, pénétration"},
+        {"id": "511051", "name": "Suffocation"},
+        {"id": "52158", "name": "Autre, non spécifié"}
+    ];
+    
+    $scope.lstTreatment = [
+        {"id": "52299", "name": "None"},
+        {"id": "52300", "name": "First Aid"},
+        {"id": "52301", "name": "Provincial Health Care Info Service"},
+        {"id": "52302", "name": "Poison Control Centre"},
+        {"id": "52303", "name": "Family Doctor"},
+        {"id": "52304", "name": "Hospital-Emergency Room"},
+        {"id": "52305", "name": "Hospital-Other"},
+        {"id": "52306", "name": "Other Medical Professional"},
+        {"id": "52307", "name": "Other"},
+        {"id": "52308", "name": "Unknown"}
+    ];
+    
+    $scope.lstTreatmentF = [
+        {"id": "52299", "name": "Aucun"},
+        {"id": "52305", "name": "Autre service d'un hôpital"},
+        {"id": "52306", "name": "Autre professionnel de la santé"},
+        {"id": "52302", "name": "Centre anti-poison"},
+        {"id": "52303", "name": "Médecin de famille"},
+        {"id": "52300", "name": "Premiers soins"},
+        {"id": "52301", "name": "Service infosanté provincial"},
+        {"id": "52304", "name": "Urgence d'un hôpital"},
+        {"id": "52307", "name": "Autre"},
+        {"id": "52308", "name": "Inconnu"}
+    ];
+    
+    $scope.lstBodyPart = [
+        {"id": "51581", "name": "25-50% of body"},
+        {"id": "51582", "name": "All parts of the body"},
+        {"id": "51583", "name": "Ankle"},
+        {"id": "51584", "name": "Arm"},
+        {"id": "51585", "name": "Ear"},
+        {"id": "51586", "name": "Elbow"},
+        {"id": "51587", "name": "Eyeball"},
+        {"id": "51588", "name": "Face (including eyelid, eye area and nose)"},
+        {"id": "51589", "name": "Finger"},
+        {"id": "51590", "name": "Foot"},
+        {"id": "51591", "name": "Hand"},
+        {"id": "51592", "name": "Internal (use with aspiration and ingestion)"},
+        {"id": "51593", "name": "Knee"},
+        {"id": "51594", "name": "Leg"},
+        {"id": "51595", "name": "Mouth"},
+        {"id": "51596", "name": "Neck"},
+        {"id": "51598", "name": "Pubic Region"},
+        {"id": "51599", "name": "Shoulder (including clavicle, collarbone)"},
+        {"id": "51600", "name": "Toe"},
+        {"id": "51601", "name": "Trunk"},
+        {"id": "51602", "name": "Wrist"},
+        {"id": "51597", "name": "Not Recorded"}
+    ];
+
+    $scope.lstBodyPartF = [
+        {"id": "51581", "name": "25-50% Du corps"},
+        {"id": "51582", "name": "Toutes les parties du corps"},
+        {"id": "51584", "name": "Bras"},
+        {"id": "51595", "name": "Bouche"},
+        {"id": "51583", "name": "Cheville"},
+        {"id": "51596", "name": "Cou"},
+        {"id": "51586", "name": "Coude"},
+        {"id": "51589", "name": "Doigt"},
+        {"id": "51599", "name": "Épaule (y compris la clavicule)"},
+        {"id": "51593", "name": "Genou"},
+        {"id": "51587", "name": "Globe oculaire"},
+        {"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)"},
+        {"id": "51594", "name": "Jambe"},
+        {"id": "51591", "name": "Main"},
+        {"id": "51585", "name": "Oreille"},
+        {"id": "51600", "name": "Orteil"},
+        {"id": "51590", "name": "Pied"},
+        {"id": "51602", "name": "Poignet"},
+        {"id": "51598", "name": "Région pubienne"},
+        {"id": "51601", "name": "Tronc"},
+        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
+        {"id": "51597", "name": "Pas enregistré"}
+    ];
+    
+    $scope.lstDocumentTypes = [
+        {"id": "52020", "name": "Advertisement"},
+        {"id": "52023", "name": "Correspondence"},
+        {"id": "52027", "name": "Distribution Records (S13)"},
+        {"id": "52052", "name": "Image - Incident"},
+        {"id": "52053", "name": "Image - Location"},
+        {"id": "52054", "name": "Image - Product"},
+        {"id": "52055", "name": "Import Information"},
+        {"id": "52056", "name": "Incident Report - Consumer"},
+        {"id": "52057", "name": "Incident Report - Industry"},
+        {"id": "52060", "name": "Label - Marketplace"},
+        {"id": "52061", "name": "Label - Text"},
+        {"id": "52069", "name": "Product Specifications"},
+        {"id": "52070", "name": "Proof of Accreditation"},
+        {"id": "52071", "name": "Proof of Certification"},
+        {"id": "52072", "name": "Proof of Standards Compliance"},
+        {"id": "52074", "name": "Recall - Foreign"},
+        {"id": "52086", "name": "Storage Information"},
+        {"id": "52087", "name": "Test data"},
+        {"id": "52088", "name": "Transport Information"},
+        {"id": "52089", "name": "Other"}
+    ];
+    
+    $scope.lstDocumentTypesF = [
+        {"id": "52023", "name": "Correspondance"},
+        {"id": "52087", "name": "Données d'essai"},
+        {"id": "52027", "name": "Dossiers de distribution (S13)"},
+        {"id": "52060", "name": "Étiquette - Marché"},
+        {"id": "52061", "name": "Étiquette - Texte"},
+        {"id": "52052", "name": "Image - Incident"},
+        {"id": "52053", "name": "Image - Localisation"},
+        {"id": "52054", "name": "Image - Produit"},
+        {"id": "52086", "name": "Information sur le stockage"},
+        {"id": "52088", "name": "Information sur le transport"},
+        {"id": "52055", "name": "Information sur l'importation"},
+        {"id": "52070", "name": "Preuve d'accréditation"},
+        {"id": "52071", "name": "Preuve de certification"},
+        {"id": "52072", "name": "Preuve de conformité aux normes"},
+        {"id": "52020", "name": "Publicité"},
+        {"id": "52074", "name": "Rappel - Affaires Étrangères"},
+        {"id": "52056", "name": "Rapport d'incident - Consommateur"},
+        {"id": "52057", "name": "Rapport d'incident - Industrie"},
+        {"id": "52069", "name": "Spécifications du produit"},
+        {"id": "52089", "name": "Autre"}
+    ];
+    
+    $scope.lstReleaseInfo = [
+        {"id": "1501", "name": "Yes"},
+        {"id": "1502", "name": "No"}
+    ];
+    
+    $scope.lstReleaseInfoF = [
+        {"id": "1501", "name": "Oui"},
+        {"id": "1502", "name": "Non"}
+    ];
+    
+    // Consumer
+    
+    $scope.lstRelationshipTypes = [
+        {"id": "51754", "name": "Self"},
+        {"id": "51755", "name": "My child"},
+        {"id": "51756", "name": "My parent"},
+        {"id": "51757", "name": "My Spouse"},
+        {"id": "51758", "name": "Other Relative"},
+        {"id": "51759", "name": "My friend / neighbour / co-worker"},
+        {"id": "51760", "name": "Professional relationship (client, student, patient)"},
+        {"id": "51761", "name": "No relationship"}
+    ];
+    
+    $scope.lstRelationshipTypesF = [
+        {"id": "51754", "name": "Personne elle-même"},
+        {"id": "51759", "name": "Mon ami  ou  voisin  ou  collègue"},
+        {"id": "51757", "name": "Mon conjoint"},
+        {"id": "51755", "name": "Mon enfant"},
+        {"id": "51756", "name": "Mes parents"},
+        {"id": "51758", "name": "Autre personne apparentée"},
+        {"id": "51760", "name": "Relations professionnelles (client, étudiants, patients)"},
+        {"id": "51761", "name": "Aucune relation"}
+    ];
+    
+    $scope.lstPrdctFrmWhmConsumer = [
+        {"id": "52401", "name": "Gift"},
+        {"id": "52400", "name": "Promotional Item"},
+        {"id": "52397", "name": "Purchased New"},
+        {"id": "52398", "name": "Purchased Used From Retailer"},
+        {"id": "52399", "name": "Purchased Used From Person e.g. yard Sale"},
+        {"id": "52402", "name": "Other"}
+    ];
+    
+    $scope.lstPrdctFrmWhmConsumerF = [
+       {"id": "52397", "name": "Achat neuf"},
+       {"id": "52398", "name": "Achat usagé chez un détaillant"},
+       {"id": "52399", "name": "Achat usagé d'une personne ex. vente de garage"},
+       {"id": "52400", "name": "Article promotionnel"},
+       {"id": "52401", "name": "Cadeau"},
+       {"id": "52402", "name": "Autre"}
+    ];
+    
+    $scope.lstAwarePrograms = [
+        {"id": "937", "name": "Health Canada Website"},
+        {"id": "938", "name": "Other Web Search"},
+        {"id": "939", "name": "Health Care Professional"},
+        {"id": "940", "name": "Public Promotion e.g. Teddybear Picnic"},
+        {"id": "941", "name": "Other"}
+    ];
+    
+    $scope.lstAwareProgramsF = [
+        {"id": "940", "name": "Activité de promotion publique"},
+        {"id": "939", "name": "Professionnel de la santé"},
+        {"id": "938", "name": "Recherche sur un autre site Web"},
+        {"id": "937", "name": "Site Web de Santé Canada"},
+        {"id": "941", "name": "Autre"}
+    ];
+    
+    $scope.lstIncidentReportedTo = [
+        {"id": "52427", "name": "No"},
+        {"id": "52428", "name": "Yes - Manufacturer"},
+        {"id": "52429", "name": "Yes - Retailer"}
+    ];
+    
+    $scope.lstIncidentReportedToF = [
+        {"id": "52427", "name": "Non"},
+        {"id": "52428", "name": "Oui - fabricant"},
+        {"id": "52429", "name": "Oui - détaillant"}
+    ];
+	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+    
+    //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+    $scope.report = {};
+    
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+    $scope.populateCaseNumber = function (value) {
+    	if ((value != null) && (value == 52387)) {
+    		// Report type: "Update".
+    		$scope.report.caseNo = $scope.form.assignCaseNo;  
+    	} else {
+    		// Report type: "New".
+    		$scope.report.caseNo = "";
+    	}
+	};
+	
+	// Set the default value to the report type.
+	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+	
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+	// Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+	//		 the messages are properly set based on language.   
+	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+	
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+            						  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  $scope.totalFileSize,$scope.documents.document,
+            						  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  'admin_lkpHowAwareIncdtId');}
+
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'admin_lkpHowAwareIncdtId');}
+	// End: handle adding/removing documents.
+		
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+    
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};
+	$scope.incident.affectedPersons = {};
+    $scope.incident.affectedPersons.affectedPerson = [{}];
+    $scope.incident.totalAffectedPersons = {size: 1};
+    
+    $scope.addAffectedPerson = function () {
+    	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
+    	$scope.incident.affectedPersons.affectedPerson.push({});
+        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
+    };
+    
+    $scope.deleteAffectedPerson = function (index) {
+        $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
+        var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
+        $scope.incident.totalAffectedPersons.size = currentSize;
+        
+        $scope.incident.totalAffectedPersons.size = currentSize;
+        
+        // Set focus to the first element of the next affected person block.
+        // If there is no next block, set focus on the "Add a Person" button.
+        if (index == currentSize) {
+        	angular.element("#affectedPerson_addPerson").focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#affectedPerson_incidentExperiencedDate_" + index).focus();
+			});
+        }
+    };
+    
+    $scope.resetAgeInMonthsAndYears = function (index) {
+    	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
+    	$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = '';
+    }
+    
+    $scope.populateAgeInMonths = function (type, value, index) {
+		if (type == 'year') {
+    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
+    	} else if (type == 'month') {
+    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
+    	}
+	};
+    
+    $scope.$on('ngRepeatFinishedAffectedPersons', function() {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly added affected person block.
+    	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    	
+    	// Note if there is only one element, don't set focus 
+    	// because it is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#affectedPerson_incidentExperiencedDate_" + indexOfLastElement).focus();
+    	}
+    });
+    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    
+	//START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
+	
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
+    	if (index == 0) {
+    		commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    	}
+    };
+    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };
+    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };
+	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+    
+	//----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.exportSections = ['form',
+                             'report',
+                             'submission',
+                             'submitter',
+                             'incident',
+                             'product',
+                             'productLabel',
+                             'whereGotPrdct',
+                             'documents',
+                             'admin'
+        ];
+
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+              				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+              				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+              				   {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
+
+    $scope.repeatSections = ['incident.affectedPersons.affectedPerson'];
+
+    $scope.formDataChange = function() {
+    	var language = $( "html" ).attr("lang");
+    	
+    	$scope.saveHiddenFieldValues();
+	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+	    									$scope.exportExclusions,
+	    									$scope.nameSpace, $scope)
+    };
+    
+    $scope.saveHiddenFieldValues = function()
+    {
+   	var formIdentifier="";
+   	var language = $("html").attr("lang");
+    var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+     		formIdentifier="CPS-SPC-0001.08";
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+     		formIdentifier="CPS-SPC-0002.08";
+  	 	}
+     $scope.form.formIdentifier=formIdentifier;
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=1;
+   	 $scope.submission.lkpCaseTypeId=51605;
+   	 $scope.submission.subjectDefId=1;
+   	 $scope.submission.lkpSubmissionTypeId=1531;
+    }
+
+    $scope.importFormData = function() {
+        commonCtrlMethods.formDataImport($scope);
+    };
+
+    $scope.exportModel = function () {
+        var language = $( "html" ).attr("lang");       
+        $scope.saveHiddenFieldValues();
+        var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+        				                              $scope.exportExclusions,
+        				                              $scope.nameSpace, $scope, $http);
+        //console.log(xmlDoc);
+    };
+    
+    $scope.submitForm = function() {
+   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+   	 		$scope.exportModel();
+   	 	};
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+}]);
+
+function validateWhereGotPrdctContactContext(errorMessage) {
+	$("#whereGotPrdct_lkpContactContextId").each(function () {
+		$(this).rules('add', {
+			required: function(element) {
+				return $("#whereGotPrdct_acquiredProductDate").val().length !== 0 ||
+				       $("#whereGotPrdct_organizationName").val().length !== 0 ||
+				       $("#whereGotPrdct_address").val().length !== 0 ||
+				       $("#whereGotPrdct_city").val().length !== 0 ||
+				       $("#whereGotPrdct_postalCode").val().length !== 0 ||
+				       $("#whereGotPrdct_lstCountry").val().length !== 0 ||
+				       $("#whereGotPrdct_website").val().length !== 0 ||
+				       $("#whereGotPrdct_email").val().length !== 0 ||
+				       $("#whereGotPrdct_telephoneNumber").val().length !== 0 ||
+				       $("#whereGotPrdct_faxNumber").val().length !== 0;
+			},
+		    messages: {
+		    	required: errorMessage
+		    }
+		});
+	});
+}
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};

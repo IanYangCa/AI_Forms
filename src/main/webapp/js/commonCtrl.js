@@ -480,6 +480,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 				return mapLst;
 			},
+			retrieveUuid:function()
+			{
+				var uuid="";
+				var mapLst = {}
+					
+				if(angular.element('#uuid').length)
+					{		
+					var uuidStr=null;
+					uuidStr=angular.element('#uuid').html();
+					console.log("removed1");
+					mapLst['uuid']=uuidStr;
+					}
+				return mapLst;
+			},
 			retrieveDataAjaxDatabase:function(caseNo,submissionNo)
 			{
 				var promise =$http.get("./JsonObjectDocRetrieval?caseNo="+caseNo+"&submissionNo="+submissionNo).then(function (response) {
@@ -491,6 +505,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			      // Return the promise to the controller
 			      return promise;
 			},
+//			retrieveDataAjaxXml:function(uuid)
+//			{
+//				var promise =$http.get("./JsonObjectDocRetrieval1?uuid).then(function (response) {
+//			        // The then function here is an opportunity to modify the response
+//			        console.log(response);
+//			        // The return value gets picked up by the then in the controller.
+//			        return response.data;
+//			      });
+//			      // Return the promise to the controller
+//			      return promise;
+//			},
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				if (files && files.length) 

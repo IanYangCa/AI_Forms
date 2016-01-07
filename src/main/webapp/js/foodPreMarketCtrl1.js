@@ -1,0 +1,385 @@
+var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+
+formApp.directive('onFinishRenderContacts', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedContacts');
+    			});
+    		}
+    	}
+    }
+});
+
+//watch for changes in the incident country drop down menu.  
+//If selection is 'other' make the 'other country" field mandatory
+formApp.directive('checkCountry', function(){
+	 return {
+		    require: 'ngModel',
+		    link: function(scope, ele, attrs, c) {
+		      scope.$watch(attrs.ngModel, function() {
+			    	  var countryValue = ele.val();
+		    	   var language = $("html").attr("lang");
+			      	var lstCountriesObject;  
+			      	var requiredMessage;
+			      	if (language == "en") 
+					{
+			      		lstCountriesObject = scope.lstCountries;
+			      		requiredMessage=scope.requiredMessageE;
+			   	 	} 
+					else 
+					{	   	 		
+						lstCountriesObject = scope.lstCountriesF;
+						requiredMessage=scope.requiredMessageF;
+			   	 	}
+			      	if(countryValue=='Other' || countryValue=='Autre') 
+			        {
+			      		angular.element("#submitter_otherCountry").prop("required",true);
+						angular.element("label[for='submitter_otherCountry'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_otherCountry']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_otherCountry']").addClass("required");
+						}
+						angular.element("#submitter_region").prop("required",true);
+						angular.element("label[for='submitter_region'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_region']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_region']").addClass("required");
+						}
+			         }
+			      	 else if(countryValue=='Canada') 
+			         {
+			      		angular.element("#submitter_lstProvince").prop("required",true);
+						angular.element("label[for='submitter_lstProvince'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_lstProvince']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_lstProvince']").addClass("required");
+						}						
+			         }
+			      	 else if(countryValue=='United States' || countryValue=='États-Unis') 
+			         {
+			      		angular.element("#submitter_lstState").prop("required",true);
+						angular.element("label[for='submitter_lstState'] strong").html(requiredMessage);
+						if(!angular.element("label[for='submitter_lstState']").hasClass("required"))
+						{
+							angular.element("label[for='submitter_lstState']").addClass("required");
+						}						
+			         }
+		      });
+		    }
+		  }
+	});
+
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods',          
+                                  function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.caseIdTemp=tempMap["caseId"];
+	//new
+	if(angular.element('#uuid').length)
+		{
+
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.caseIdTemp).then(function(data){
+	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+	    			 if(key.indexOf("Date") != -1) {
+	    			   value = new Date(value);
+	    			  }
+	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+				     {
+				       	value=value.toString();
+				     }
+	    			 return value;
+	    		});//end of parse
+	    		for (var name in jsonDoc) {
+	    		     if(jsonDoc.hasOwnProperty(name)) {
+	    		    	$scope[name] = jsonDoc[name];
+	    		     }    		     
+	    		}//end of for
+	    		}).then(function(){ 		
+	    			//new
+	    			angular.element('#uuid').remove();
+	    			
+	    			//angular.element('#report_lkpReportTypeId').focus();
+	    		});
+		}
+	//----------------------------START FOOD LIST---------------------------------------------------------------------------
+    $scope.lstFoodTypes= [
+        {"id": "527061", "name": "Food Additives"},                
+        {"id": "531125", "name": "Infant Formula"},
+        {"id": "531124", "name": "Novel Foods"},
+        {"id": "531057", "name": "Supplemented Foods"}
+    ];
+    
+    $scope.lstFoodTypesF= [
+        {"id": "527061", "name": "Additifs alimentaires"},
+        {"id": "531057", "name": "Aliments enrichis"},
+        {"id": "531125", "name": "Formules pour enfant"},
+        {"id": "531124", "name": "Nouveaux aliments"}       
+    ];
+    
+    $scope.lstFdSubTypesAdditive= [
+        {"id": "531056", "name": "New Food Additive"},                
+        {"id": "527063", "name": "Extension of Use"},
+        {"id": "532061", "name": "Level of Use Change"}
+    ];
+    
+    $scope.lstFdSubTypesAdditiveF= [
+        {"id": "531056", "name": "Additif alimentaire nouveau"},                
+        {"id": "527063", "name": "Élargissement d'utilisation"},
+        {"id": "532061", "name": "Niveau de changement d'utilisation"}
+    ];
+    
+    $scope.lstFdSubTypesFormula= [
+        {"id": "531129", "name": "New Infant Formula"},                
+        {"id": "531130", "name": "Major Change"},
+        {"id": "531131", "name": "Minor Change"}
+    ];
+	              
+    $scope.lstFdSubTypesFormulaF= [
+        {"id": "531129", "name": "Nouvelle préparation pour nourrisson"},                
+        {"id": "531130", "name": "Changement majeur"},
+        {"id": "531131", "name": "Changement mineur"}
+    ];
+    
+    $scope.lstFdSubTypesNovelFd= [
+        {"id": "531126", "name": "GMO"},                
+        {"id": "531128", "name": "New Novel Food"},
+        {"id": "531127", "name": "Novel Process"}
+    ]; 
+	                                           
+    $scope.lstFdSubTypesNovelFdF= [
+        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},                
+        {"id": "531127", "name": "Processus pour produits nouveaux"},
+        {"id": "531128", "name": "Produit nouveau"}
+    ];
+    
+    $scope.lstFdSubTypesSuppFd= [
+        {"id": "531058", "name": "CED"},                
+        {"id": "531059", "name": "Non-CED"},
+        {"id": "531060", "name": "Meal Replacement"},
+        {"id": "531061", "name": "Nutrition Supplements"}
+    ];
+    
+    $scope.lstFdSubTypesSuppFdF= [
+        {"id": "531058", "name": "Boisson énergisante caféinée"},                
+        {"id": "531059", "name": "Boisson énergisante non-caféinée"},
+        {"id": "531061", "name": "Substitut de nutrition"},
+        {"id": "531060", "name": "Substitut de repas"}
+    ];
+    
+    $scope.lstWhoAreYouFd= [
+        {"id": "51746", "name": "Consumer"},                
+        {"id": "531063", "name": "Consultant"},
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "531062", "name": "Petitioner"}
+    ];
+    
+    $scope.lstWhoAreYouFdF= [
+        {"id": "51746", "name": "Consommateurs"},                
+        {"id": "531063", "name": "Consultant"},
+        {"id": "51751", "name": "Fabricant"},
+        {"id": "531062", "name": "Requérant"}
+    ];
+    
+    $scope.lstSubjectTypes= [
+        {"id": "1", "name": "Product"},                
+        {"id": "2", "name": "Substance"}
+    ];
+    
+    $scope.lstSubjectTypesF= [
+        {"id": "1", "name": "Produit"},                
+        {"id": "2", "name": "Substance"}
+    ];
+    
+    $scope.lstDocumentTypesFd= [
+        {"id": "531067", "name": "Response to Deficiency"},                
+        {"id": "531068", "name": "Submission Package"}
+    ];
+    
+    $scope.lstDocumentTypesFdF= [
+        {"id": "531067", "name": "Réponse a une déficience"},                
+        {"id": "531068", "name": "Soumission"}
+    ];
+    //----------------------------END OF LIST----------------------------------------------------------------------------------------
+    
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+		//the messages are properly set based on language. 
+	
+		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		// Start: handle adding/removing documents  
+		$scope.fileCheckingError=[{'errorMessage':''}];
+		$scope.fileSuccessMessage={'successMessage':''};
+		$scope.totalFileSize={'size':0};
+		$scope.filesRejected=[{'filename':''}];
+		$scope.documents={};
+		$scope.documents.document=[];
+		$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+				  																				  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+				  																				  $scope.totalFileSize,$scope.documents.document,
+				  																				  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+				  																				  'form_formIdentifierDisplay');}
+		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																					'form_formIdentifierDisplay');}
+		// End: handle adding/removing documents.
+    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+     
+    //----------------------------START ADDING/REMOVING CONTACTS ---------------------------------------------------------------------------
+	$scope.contacts = {};
+	$scope.contacts.contact = [{}];
+    
+    $scope.addContact = function () {
+        $scope.contacts.contact.push({});
+    };
+    
+    $scope.deleteContact = function (index) {
+        $scope.contacts.contact.splice(index, 1);
+        
+        var currentSize = $scope.contacts.contact.length;
+        
+        // Set focus to the first element of the next contact block.
+        // If there is no next block, set focus on the "Add Contact" button.
+        if (index == currentSize) {
+        	angular.element("#contact_addContact").focus();
+        } else {
+        	$timeout(function () {
+        		angular.element("#contact_lkpContactContextId_" + index).focus();
+			});
+        }
+    };
+    
+    $scope.$on('ngRepeatFinishedContacts', function() {
+    	// No need to apply "wb-init.wb-date" because there are no date types.
+    	//$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	// Set focus on the first element of the newly contact block.
+    	var indexOfLastElement = $scope.contacts.contact.length - 1;
+    	
+    	// Note if there is only one contact block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#contact_lkpContactContextId_" + indexOfLastElement).focus();
+    	}
+    });
+    //----------------------------END OF ADDING/REMOVING CONTACTS---------------------------------------------------------------------------  
+    
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue = function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateObjectProperty = function (valueFrom, valueTo) {
+    	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };
+    
+    $scope.populateCounty = function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };
+    
+    $scope.resetCountryRelatedFields = function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };
+    
+    $scope.resetCountryRelatedFieldsNgRepeatSection = function (sectionLst, index, fieldsToEmpty) {
+    	var parentIndex=null;
+		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst, $scope, index,null, fieldsToEmpty);
+    };
+    
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst, index, fieldsToPopulate, fieldValueToAdd) {
+    	var parentIndex =null;
+    	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
+    };
+    // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+	//START OF SUBMISSION AND FORM
+	$scope.submission={};
+	$scope.form={};
+	//END OF SUBMISSION AND FORM
+    
+    // START OF CONFIRM BOX MESSAGES
+	$scope.deleteContactMsg = "contact";
+	$scope.deleteContactMsgF ="contact";
+	// END OF CONFIRM BOX MESSAGES
+    
+    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.exportSections = ['form',
+            				 'submission',
+            				 'submitter',
+            				 'contacts',           
+            				 'product',
+            				 'documents'];
+
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
+                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                               {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08";
+
+    $scope.formDataChange = function() {
+    	var language = $("html").attr("lang");    	
+   	 	var reportPurposeObject;
+   	 	$scope.saveHiddenFieldValues();
+   	 	commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+	    									$scope.exportExclusions,
+	    									$scope.nameSpace, $scope)
+    };
+
+    $scope.saveHiddenFieldValues = function()
+    {
+    var formIdentifier="";	   	
+   	var language = $("html").attr("lang");
+     	var languageId;     	 	
+     	if (language == "en")
+     	{ 
+     		languageId = 512051;
+     		formIdentifier="FD-DA-0001.08";
+  	 	} 
+     	else
+     	{  
+     		languageId = 512052;
+     		formIdentifier="FD-DA-0002.08";
+  	 	} 
+     $scope.form.formIdentifier=formIdentifier;
+   	 $scope.form.formLang=languageId;
+   	 $scope.submission.prgrmId=2;
+   	 $scope.submission.lkpSubmissionTypeId=1535;
+    }
+    
+    $scope.importFormData = function() {
+    	commonCtrlMethods.formDataImport($scope);
+    };
+
+    $scope.exportModel = function () {
+        var language = $("html").attr("lang");       
+   	 	var reportPurposeObject;   	 	
+   	 	$scope.saveHiddenFieldValues();
+   	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
+        											  $scope.exportExclusions,
+        											  $scope.nameSpace, $scope, $http);
+        //console.log(xmlDoc);
+    };
+    
+    $scope.submitForm = function() {
+   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+   	 		$scope.exportModel();
+   	 	};
+    };
+    //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+}]);
+
+window.onbeforeunload = function (event) {
+    var message = 'Sure you want to leave?';
+    if (typeof event == 'undefined') {
+        event = window.event;
+    }
+    if (event) {
+        event.returnValue = message;
+    }
+    return message;
+};

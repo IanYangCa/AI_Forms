@@ -121,7 +121,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
+	    //new
 	    $scope.submissionNoTemp=mapLstNo["submissionNo"];
+	    $scope.uuidTemp=commonCtrlMethods.retrieveUuid();
+	    
     if(angular.element('#caseNoSubmissionNo').length)
 	   	{
  
@@ -151,6 +154,45 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    		});
 	
 		}//end of if
+    
+    //new
+    if(angular.element('#uuid').length)
+   	{
+
+	commonCtrlMethods.retrieveDataAjaxXML($scope.uuidTemp).then(function(data){
+	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+	    			 if(key.indexOf("Date") != -1) {
+	    			   value = new Date(value);
+	    			  }
+	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+    			     {
+    			       	value=value.toString();
+    			     }
+	    			 return value;
+	    		});//end of parse
+	    		for (var name in jsonDoc) {
+	    		     if(jsonDoc.hasOwnProperty(name)) {
+	    		    	$scope[name] = jsonDoc[name];
+	    		     }    		     
+	    		}//end of for
+	    		}).then(function(){
+	    			//This is for the cosmetic checkboxes
+	    			$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProducts);
+	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
+	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
+	    			
+	    			//This is for the medical mandatory, voluntary and recall forms
+//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProducts);
+//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
+//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
+	    				    			
+	    			//new
+	    			angular.element('#uuid').remove();
+	    			
+	    			//angular.element('#report_lkpReportTypeId').focus();
+	    		});
+
+	}//end of if
 	
 	$scope.$on('$locationChangeStart', function( event ) {			
 			var answer = confirm("Are you sure you want to leave this page?")		
