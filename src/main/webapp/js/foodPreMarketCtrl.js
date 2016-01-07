@@ -74,6 +74,38 @@ formApp.directive('checkCountry', function(){
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	  $scope.isAutoFill=false; 
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.trackIdTemp=tempMap["trackId"];
+	//new
+	if(angular.element('#uuid').length)
+		{
+
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+	    			 if(key.indexOf("Date") != -1) {
+	    			   value = new Date(value);
+	    			  }
+	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+				     {
+				       	value=value.toString();
+				     }
+	    			 return value;
+	    		});//end of parse
+	    		for (var name in jsonDoc) {
+	    		     if(jsonDoc.hasOwnProperty(name)) {
+	    		    	$scope[name] = jsonDoc[name];
+	    		     }    		     
+	    		}//end of for
+	    		}).then(function(){ 		
+	    			//new
+	    			angular.element('#uuid').remove();
+	    			  $scope.isAutoFill=true; 
+	    			//angular.element('#report_lkpReportTypeId').focus();
+	    		});
+		}
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
     $scope.lstFoodTypes= [
         {"id": "527061", "name": "Food Additives"},                

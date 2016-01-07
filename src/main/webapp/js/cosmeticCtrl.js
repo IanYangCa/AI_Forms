@@ -118,17 +118,17 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	
+	$scope.isAutoFill=false; 
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
-	    //new
-	    $scope.submissionNoTemp=mapLstNo["submissionNo"];
-	    $scope.uuidTemp=commonCtrlMethods.retrieveUuid();
+	    $scope.formIdTemp=mapLstNo["formId"];
+	  
 	    
     if(angular.element('#caseNoSubmissionNo').length)
 	   	{
  
-    	commonCtrlMethods.retrieveDataAjaxDatabase($scope.caseNoTemp,$scope.submissionNoTemp).then(function(data){
+
+    	commonCtrlMethods.retrieveDataAjaxDatabase($scope.caseNoTemp,$scope.formIdTemp).then(function(data){
 		     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 		    			 if(key.indexOf("Date") != -1) {
 		    			   value = new Date(value);
@@ -154,12 +154,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    		});
 	
 		}//end of if
-    
     //new
+    //new
+    $scope.isAutoFill=false; 
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.trackIdTemp=tempMap["trackId"];
     if(angular.element('#uuid').length)
    	{
 
-	commonCtrlMethods.retrieveDataAjaxXML($scope.uuidTemp).then(function(data){
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 	    			 if(key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
@@ -181,15 +187,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
 	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
 	    			
-	    			//This is for the medical mandatory, voluntary and recall forms
-//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProducts);
-//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
-//	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
-	    				    			
 	    			//new
 	    			angular.element('#uuid').remove();
-	    			
-	    			//angular.element('#report_lkpReportTypeId').focus();
+	    			$scope.isAutoFill=true; 
 	    		});
 
 	}//end of if
@@ -210,7 +210,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			  var lkpProductCategoryId=value;
 			   angular.forEach(productArray, function(value1, key1) 
 				{
-				   	if(value1.id==lkpProductCategoryId.toString())
+				   	if(value1.id!=null && lkpProductCategoryId!=null && value1.id==lkpProductCategoryId.toString())
 				 	{	
 				   	   	value1.isSelected=true;
 				 	}
@@ -523,6 +523,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 var language = this.map['language'];
     	 var index = this.map['index'];
          $scope.setIngredientsFromCosmeticValidation(data,index,language);
+        // var data1=data;
+         console.log("dddd" + JSON.stringify(data) +  data.conditions[0].cosTextEn);
     };
     
     //Ajax error method
@@ -559,17 +561,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
-    { 
-        var conditionText="";
+    { console.log("cosTextEn" + data.conditions.cosTextEn);
+    
+    
+        var conditionTextE="";
+        var conditionTextF="";
         var lkpIngredientValidationIds;
 		if(language=='en')
 		{
-			conditionText = data.conditions.cosTextEn;
+			
+			//conditionText = data.conditions.textEn;
+			conditionTextE=data.conditions[0].cosTextEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
 		}
 		else if(language=="fr")
 		{
-			conditionText = data.conditions.cosTextFr;
+			//conditionText = data.conditions.textFr;
+			conditionTextF=data.conditions[0].cosTextFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
 		}
     	$scope.$apply(function() {    		
@@ -579,13 +587,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    {	
     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
     		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
-    		    	 lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
+    		    	//	 lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
+    		    	lkpIngredId = $scope.mapStringToId(data.conditions[0].type,lkpIngredientValidationIds);
     		    		value.lkpIngredientValidationId=lkpIngredId;
-    		    		value.lkpIngredientValidationIdStr=data.conditions.type;
-    		    		value.registryConditionIdentE = data.conditions.id;
-    		    		value.registryConditionIdentF = data.conditions.id;
-    		    		value.conditionTextE=conditionText;
-    		    		value.conditionTextF=conditionText;
+    		    		value.lkpIngredientValidationIdStr=data.conditions[0].type;
+    		    		value.registryConditionIdentE =data.conditions[0].cosTextEn;
+    		    		value.registryConditionIdentF = data.conditions[0].cosTextFr;
+    		    		value.conditionTextE=conditionTextE;
+    		    		value.conditionTextF=conditionTextF;
     		    		value.externalIdentifier = data.id;   				    	        
 						value.errorMessage="";
     		    }

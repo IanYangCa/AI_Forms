@@ -194,13 +194,13 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 			    				<textarea class="form-control" id="otherProduct_name_{{$index}}" name="otherProduct_name" ng-model="otherProduct.name" placeholder="Autre nom" rows="1" cols="100" maxlength="100"></textarea>
 			    		</div>
 			    		<div ng-show="{{product.otherProducts.otherProduct.length > 1}}">
-			    			<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
+			    			<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOtherProduct($index)" ng-confirm-box="{{deleteOtherProductMsgF}}:{{$index + 1}}">Enlever nom # {{$index + 1}}</button>
 			    		</div>
 				   	</div>			   	
 				</div>
 				<div>
 		   			<div class="row">
-	        			<button type="button" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Ajouter un autre nom</button>           			  			
+	        			<button type="button" ng-disabled="isAutoFill" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Ajouter un autre nom</button>           			  			
 	        		</div>
 	       		</div>
 	       		<br>
@@ -532,12 +532,12 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 						    	</div>		    		
 					    	</div>	
 					   	</div>
-				    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}</button>       	 	           	 	
+				    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}</button>       	 	           	 	
 	            	 	</div>			    	
 				    </div>
 				</div> 	
 				<div class="row">
-	        			<button type="button" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter une personne-ressource</button>           			  			
+	        			<button type="button" ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter une personne-ressource</button>           			  			
 	        	</div>
 		</div>     
 	  	<div id="ingredient">   		
@@ -563,7 +563,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    		</div>
 					    	</div>
 					    	<div class="col-md-3 pull-right"> 	
-					    		<div><button type="button" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher l'ingrédient
+					    		<div><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-primary pull-right" ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher l'ingrédient
 			            	 		</button>
 			            	 	</div>
 			            	</div>
@@ -620,13 +620,13 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 						    </div>					   			    					    
 					    </div>				    
 						<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
-			    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}
+			    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
 				 </div>
 				 <div>
 		   			<div class="row">
-	        			<button type="button" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Ajouter un ingrédient</button>           			  			
+	        			<button type="button" ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Ajouter un ingrédient</button>           			  			
 	        		</div>
 	       		</div>
 	   </div>    
@@ -642,7 +642,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	                <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
 	                <div class="panel-body">
 	                    <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
-	                            <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
+	                            <input type="file" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
 	                           	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 								<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} Mo {{maximumFileSizeMsg}}</span><br>
 	                            <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
@@ -665,10 +665,10 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	                            <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
 	                                    <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Titre" rows="1" cols="20" maxlength="255" required></textarea>
 	                            </div>
-	                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
+	                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
 	                        </div>                        
 	                    </div>
-	                    <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
+	                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
 	                </div>
 	            </div>        
 	    </div>  
@@ -702,7 +702,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 								sur Internet.<br>			
 							</p>
 						 <div id="submit">
-	        					<input type="submit" value="Procéder à la soumission" class="pull-right btn btn-primary">        
+	        					<input type="submit" ng-disabled="isAutoFill" value="Procéder à la soumission" class="pull-right btn btn-primary">        
 	   					 </div>
 						<br><br>		
 		  		      	<div class="row">
@@ -735,7 +735,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 		</div>	   
 	    <br>
 
-	    <div class="panel panel-primary">
+	    <div class="panel panel-primary" ng-hide="isAutoFill">
 	          <div class="panel-heading"><h3 class="panel-title">Données de la soumission</h3></div>
 	          <div class="panel-body">
 	              <div>

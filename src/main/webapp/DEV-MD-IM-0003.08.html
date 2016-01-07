@@ -707,7 +707,7 @@
                                  </div>
                            </div>    
 						   <div>			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Importer # {{$index + 1}}</button>
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Remove Importer # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
@@ -715,8 +715,8 @@
 			   	 <div>
 				   	 <div>
 				   		  <div>
-			        		   <button type="button" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
+			        		   <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>           			  			
+			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 
@@ -724,7 +724,7 @@
           	</div> 
     	</div> 
     	<div class="row">
-	        <button type="button" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
+	        <button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 		</div>   
     </div>           
     <div id="investigation">    	      
@@ -797,7 +797,7 @@
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
                 <div class="panel-body">
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
-                            <input type="file" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
+                            <input type="file" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                            	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
 							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
                             <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
@@ -825,11 +825,11 @@
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
                                     <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
                             </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
+                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
 
                         </div>                        
                     </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
                 </div>
             </div>        
     </div>
@@ -883,11 +883,11 @@
    </div>
 
     <div id="submit">
-        <input type="submit" value="Proceed to Submit" class="pull-right btn btn-primary"/>
+        <input type="submit" ng-disabled="isAutoFill" value="Proceed to Submit" class="pull-right btn btn-primary"/>
     </div>
     <br><br><br>
 
-    <div class="panel panel-primary">
+    <div class="panel panel-primary" ng-hide="isAutoFill">
         <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
         <div class="panel-body">
             <div>

@@ -462,6 +462,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			{
 				var caseNo="";
 				var submissionNo="";
+				var formId="";
 				var mapLst = {}
 					
 				if(angular.element('#caseNoSubmissionNo').length)
@@ -472,11 +473,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						{
 						var arrayStr = caseNoSubmissionNo.toString().split(":");
 						var caseNo=arrayStr[0];
-						var submissionNo=arrayStr[1];
-						}
-					console.log("removed");
+						var formId=arrayStr[1];	
 					mapLst['caseNo']=caseNo;
-			    	mapLst['submissionNo']=submissionNo;
+			    	mapLst['formId']=formId;
+						}
 					}
 				return mapLst;
 			},
@@ -487,16 +487,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				if(angular.element('#uuid').length)
 					{		
-					var uuidStr=null;
-					uuidStr=angular.element('#uuid').html();
-					console.log("removed1");
-					mapLst['uuid']=uuidStr;
+					uuid=angular.element('#uuid').html();
+					var uuidFormIdStr= uuid.split(":");
+						mapLst['uuid']=uuidFormIdStr[0];
+					mapLst['formId']=uuidFormIdStr[1];
+					mapLst['trackId']=uuidFormIdStr[2];
 					}
 				return mapLst;
 			},
-			retrieveDataAjaxDatabase:function(caseNo,submissionNo)
+			retrieveDataAjaxDatabase:function(caseNo,formId)
 			{
-				var promise =$http.get("./JsonObjectDocRetrieval?caseNo="+caseNo+"&submissionNo="+submissionNo).then(function (response) {
+				
+				var promise =$http.get("./JsonObjectDocRetrieval?caseNo="+caseNo+"&formId=" +formId).then(function (response) {
 			        // The then function here is an opportunity to modify the response
 			        console.log(response);
 			        // The return value gets picked up by the then in the controller.
@@ -505,17 +507,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			      // Return the promise to the controller
 			      return promise;
 			},
-//			retrieveDataAjaxXml:function(uuid)
-//			{
-//				var promise =$http.get("./JsonObjectDocRetrieval1?uuid).then(function (response) {
-//			        // The then function here is an opportunity to modify the response
-//			        console.log(response);
-//			        // The return value gets picked up by the then in the controller.
-//			        return response.data;
-//			      });
-//			      // Return the promise to the controller
-//			      return promise;
-//			},
+			retrieveDataAjaxXml:function(uuid,formId,trackId)
+			{
+				console.log("uuid" + uuid + "formId" + formId);
+				var promise =$http.get("./JsonObjectDocRetrieval1?uuid="+uuid+"&formId="+formId+"&trackId="+trackId).then(function (response) {
+			        // The then function here is an opportunity to modify the response
+			        console.log(response);
+			        // The return value gets picked up by the then in the controller.
+			        return response.data;
+			      });
+			      // Return the promise to the controller
+			      return promise;
+			},
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				if (files && files.length) 

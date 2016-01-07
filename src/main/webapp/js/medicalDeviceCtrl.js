@@ -474,7 +474,60 @@ formApp.directive('checkBoxList', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	$scope.isAutoFill=false;
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.trackIdTemp=tempMap["trackId"];
+
+	//new
+	if(angular.element('#uuid').length)
+		{
+
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+	    			 if(key.indexOf("Date") != -1) {
+	    			   value = new Date(value);
+	    			  }
+	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+				     {
+				       	value=value.toString();
+				     }
+	    			 return value;
+	    		});//end of parse
+	    		for (var name in jsonDoc) {
+	    		     if(jsonDoc.hasOwnProperty(name)) {
+	    		    	$scope[name] = jsonDoc[name];
+	    		     }    		     
+	    		}//end of for
+	    		}).then(function(){ 	
+	    			$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposes);
+	    			//new
+	    			angular.element('#uuid').remove();
+	    			$scope.isAutoFill=true;
+	    			//angular.element('#report_lkpReportTypeId').focus();
+	    		});
+		}
+	   //valuesArray contains the selected product forms, areas or functions retrieved from the case
+    //productArray contains the values for the checkboxes on the form for product forms, areas and functions
+   $scope.loadReportPurposeChkbx=function(valuesArray,productArray)
+   {
+	   JSON.parse(JSON.stringify(valuesArray), function(key, value) {			    			
+			  var lkpPurposeId=value.toString();
+			  var arrayLst=lkpPurposeId.split(",");
+			  angular.forEach(arrayLst,function(value2,key2)
+			  {
+				  angular.forEach(productArray, function(value1, key1) 
+							{
+							   	if(value1.id==value2.toString())
+							 	{	
+							   	   	value1.isSelected=true;
+							 	}
+							 });
+			  });
 	
+		});
+   }
 	//These two variables are used on the UI to add and remove the "(required)" and "(obligatoire)" fields when a field is dynamically set to be mandatory
 	$scope.requiredMessageE="(required)";
 	$scope.requiredMessageF="(obligatoire)";

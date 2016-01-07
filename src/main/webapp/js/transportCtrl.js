@@ -2,6 +2,40 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	 //new
+	  $scope.isAutoFill=false; 
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.trackIdTemp=tempMap["trackId"];
+	
+//new
+if(angular.element('#uuid').length)
+	{
+
+commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+    			 if(key.indexOf("Date") != -1) {
+    			   value = new Date(value);
+    			  }
+    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+			     {
+			       	value=value.toString();
+			     }
+    			 return value;
+    		});//end of parse
+    		for (var name in jsonDoc) {
+    		     if(jsonDoc.hasOwnProperty(name)) {
+    		    	$scope[name] = jsonDoc[name];
+    		     }    		     
+    		}//end of for
+    		}).then(function(){ 		
+    			//new
+    			angular.element('#uuid').remove();
+    			  $scope.isAutoFill=true; 
+    			//angular.element('#report_lkpReportTypeId').focus();
+    		});
+	}
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  

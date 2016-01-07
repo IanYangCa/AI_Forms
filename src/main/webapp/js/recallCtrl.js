@@ -243,6 +243,63 @@ formApp.directive('checkReportType', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
+	//new
+	  $scope.isAutoFill=false; 
+	var tempMap =commonCtrlMethods.retrieveUuid();
+    $scope.uuidTemp=tempMap["uuid"];
+	$scope.formIdTemp=tempMap["formId"];
+	$scope.trackIdTemp=tempMap["trackId"];
+	if(angular.element('#uuid').length)
+		{
+
+	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+	    			 if(key.indexOf("Date") != -1) {
+	    			   value = new Date(value);
+	    			  }
+	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+				     {
+				       	value=value.toString();
+				     }
+	    			 return value;
+	    		});//end of parse
+	    		for (var name in jsonDoc) {
+	    		     if(jsonDoc.hasOwnProperty(name)) {
+	    		    	$scope[name] = jsonDoc[name];
+	    		     }    		     
+	    		}//end of for
+	    		}).then(function(){ 
+	    			$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposes);
+	    			//$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
+	    			//$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
+
+	    			//new
+	    			angular.element('#uuid').remove();
+	    			  $scope.isAutoFill=true; 
+	    			//angular.element('#report_lkpReportTypeId').focus();
+	    		});
+		}
+	   //valuesArray contains the selected product forms, areas or functions retrieved from the case
+    //productArray contains the values for the checkboxes on the form for product forms, areas and functions
+	 $scope.loadReportPurposeChkbx=function(valuesArray,productArray)
+	   {console.log("valuesArray"+valuesArray);
+		   JSON.parse(JSON.stringify(valuesArray), function(key, value) {			    			
+				  var lkpPurposeId=value.toString();
+				  var arrayLst=lkpPurposeId.split(",");
+				  angular.forEach(arrayLst,function(value2,key2)
+				  {
+					  angular.forEach(productArray, function(value1, key1) 
+								{console.log("lkpPurposeId2"+lkpPurposeId);
+								   	if(value1.id==value2.toString())
+								 	{	
+								   		console.log("lkpPurposeId"+lkpPurposeId);
+								   	   	value1.isSelected=true;
+								 	}
+								 });
+				  });
+				 
+			});
+	   }
 	//----------------------------START OF REPORT PURPOSE---------------------------------------------------------------------------
 	$scope.showHideSection={'showSection':0};
 	//----------------------------END OF REPORT PURPOSE---------------------------------------------------------------------------
