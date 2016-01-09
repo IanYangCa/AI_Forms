@@ -206,19 +206,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //productArray contains the values for the checkboxes on the form for product forms, areas and functions
    $scope.loadAreaFormFunctionChkbx=function(valuesArray,productArray)
    {
-	   JSON.parse(JSON.stringify(valuesArray), function(key, value) {
-		   var arrayLst=lkpProductCategoryId.split(",");
-			 // var lkpProductCategoryId=value;
-			  angular.forEach(arrayLst,function(value2,key2)
-			  {
-				  angular.forEach(productArray, function(value1, key1) 
-					{
-					   	if(value1.id!=null && value2!=null && value1.id==value2.toString())
-					 	{	
-					   	   	value1.isSelected=true;
-					 	}
-					});
-			  }
+	    JSON.parse(JSON.stringify(valuesArray), function(key, value) {
+		   if(value!=null)
+			   {
+			   var lkpProductCategoryId=value.toString();
+			   var arrayLst=lkpProductCategoryId.split(",");
+				 // var lkpProductCategoryId=value;
+				  angular.forEach(arrayLst,function(value2,key2)
+				  {
+					  angular.forEach(productArray, function(value1, key1) 
+						{
+						   	if(value1.id!=null && value2!=null && value1.id==value2.toString())
+						 	{	
+						   	   	value1.isSelected=true;
+						 	}
+						});
+				  });
+			   }
+		 
 		});
    }
   
