@@ -146,10 +146,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     					<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
 		                        ng-model="report.lkpReportTypeId" 
 		                        ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-		                        ng-change="populateCaseNumber(report.lkpReportTypeId)" 
+		                        ng-change="populateCaseNumber(report.lkpReportTypeId); setHiddenValues(report.lkpReportTypeId, report)" 
 		                        required>
 		                       <option value="">Sélectionnez un type de rapport</option>
 		                 </select>
+		                 <input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">
 					</div>
 					<div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
             			 <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"

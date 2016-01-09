@@ -437,6 +437,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
     $scope.report = {};
     
+    //$scope.report.lkpPurposeId=purposeId;
+    
 	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
 	// when the report type is "Update".
 	// Reset it when the report type is "New".
@@ -451,8 +453,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	};	
 	
 	
-	// Set the default value to the report type.
+	// Set the default value to the report type and purpose.
 	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	$scope.report.lkpPurposeId="545626";
+	
+	//Reset the report purpose based on the value of the report type
+	$scope.setHiddenValues = function(reportval, report)
+	{	
+		//Update
+		if(reportval=="52387")
+		{
+			report.lkpPurposeId="545622";						
+		}
+		//New
+		else if(reportval=="52386")
+		{
+			report.lkpPurposeId="545626";			
+		}
+		else {			
+			report.lkpPurposeId="";
+		}
+	}
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 	
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
