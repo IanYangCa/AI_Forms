@@ -463,16 +463,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-			 url: 'http://localhost:20170/cosmetic/api/v1/substance/findSubstance',
+			 url: 'http://localhost:20170/cosmetic/api/v1/substance/findSubstance?name='+name,
 	         async: true,
 	         type:'GET',
 	         map:map,
 	         headers: {}, 
-	         data: JSON.stringify({ name: name}),
+	      //   data: JSON.stringify({ name: name}),
 	         dataType: 'json',
 	         success: $scope.ajaxSuccess,
 	         error: $scope.ajaxError	
 		 });
+
     };
     
     //Ajax success method
@@ -517,18 +518,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
-    { 
-        var conditionText="";
+    { console.log("cosTextEn" + data.conditions.cosTextEn);
+    
+    
+        var conditionTextE="";
+        var conditionTextF="";
+        var conditionType="";
         var lkpIngredientValidationIds;
 		if(language=='en')
 		{
-			conditionText = data.conditions.cosTextEn;
+			
+			//conditionText = data.conditions.textEn;
+			conditionTextE=data.conditions[0].textEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
+			conditionType=data.conditions[0].cosTextEn;
 		}
 		else if(language=="fr")
 		{
-			conditionText = data.conditions.cosTextFr;
+			//conditionText = data.conditions.textFr;
+			conditionTextF=data.conditions[0].textFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
+			conditionType=data.conditions[0].cosTextFr;
 		}
     	$scope.$apply(function() {    		
     		angular.forEach($scope.ingredients.ingredient, function(value, key) 
@@ -537,13 +547,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    {	
     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
     		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
-    		    	 lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
+    		    	//	 lkpIngredId = $scope.mapStringToId(data.conditions.type,lkpIngredientValidationIds);
+    		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds);
     		    		value.lkpIngredientValidationId=lkpIngredId;
-    		    		value.lkpIngredientValidationIdStr=data.conditions.type;
-    		    		value.registryConditionIdentE = data.conditions.id;
-    		    		value.registryConditionIdentF = data.conditions.id;
-    		    		value.conditionTextE=conditionText;
-    		    		value.conditionTextF=conditionText;
+    		    		value.lkpIngredientValidationIdStr=conditionType;
+    		    		value.registryConditionIdentE =data.conditions[0].cosTextEn;
+    		    		value.registryConditionIdentF = data.conditions[0].cosTextFr;
+    		    		value.conditionTextE=conditionTextE;
+    		    		value.conditionTextF=conditionTextF;
     		    		value.externalIdentifier = data.id;   				    	        
 						value.errorMessage="";
     		    }
