@@ -1149,8 +1149,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                 var newData = getArbitraryProperty(jsonDoc, sectionNames);
                                 repeater.splice(0,repeater.length);
                                 for (var item in newData) {
-                                    repeater.push({});
-                                    scope.$digest();
+                                    var tyco = newData[item];
+                                    repeater.push(newData[item]);
                                 }
                             }
                         })
