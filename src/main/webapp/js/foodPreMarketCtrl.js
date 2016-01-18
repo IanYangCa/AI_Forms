@@ -85,10 +85,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-	    			 if(key.indexOf("Date") != -1) {
+	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
 	    			  }
-	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+	    			  else if(value!=null && key.indexOf("lkp")!=-1)
 				     {
 				       	value=value.toString();
 				     }
@@ -103,7 +103,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			  $scope.isAutoFill=true; 
-	    			//angular.element('#report_lkpReportTypeId').focus();
+	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
@@ -257,8 +257,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.$on('ngRepeatFinishedContacts', function(event, args) {
     	// No need to apply "wb-init.wb-date" because there are no date types.
-    	//$("input[type=date]").trigger("wb-init.wb-date");
-    	
     	var language = $("html").attr("lang");
     	var errorMessage;
     	if (language == "fr") {
@@ -269,7 +267,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
     	
     	// Set focus on the first element of the newly contact block.
-    	//var indexOfLastElement = $scope.contacts.contact.length - 1;
     	
     	// Note if there is only one contact block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
@@ -379,7 +376,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 	var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
         											  $scope.nameSpace, $scope, $http);
-        //console.log(xmlDoc);
     };
     
     $scope.submitForm = function() {

@@ -6,7 +6,7 @@ formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    				scope.$emit('ngRepeatFinishedAffectedPersons', [scope.$index]);
     			});
     		}
     	}
@@ -30,7 +30,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			 if(key.indexOf("Date") != -1) {
     			   value = new Date(value);
     			  }
-    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("AgeRange")!=-1))
 			     {
 			       	value=value.toString();
 			     }
@@ -45,7 +45,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			//new
     			angular.element('#uuid').remove();
     			$scope.isAutoFill=true;    			
-    			//angular.element('#report_lkpReportTypeId').focus();
+    			angular.element('#report_lkpReportTypeId').focus();
     		});
 	}
 	$scope.$on('$locationChangeStart', function( event ) {
@@ -654,7 +654,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         				                              $scope.exportExclusions,
         				                              $scope.nameSpace, $scope, $http);
-        //console.log(xmlDoc);
+    
     };
     
     $scope.submitForm = function() {

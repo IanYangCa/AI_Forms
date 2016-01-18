@@ -254,10 +254,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-	    			 if(key.indexOf("Date") != -1) {
+	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
 	    			  }
-	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+	    			  else if(value!=null && key.indexOf("lkp")!=-1)
 				     {
 				       	value=value.toString();
 				     }
@@ -269,30 +269,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		     }    		     
 	    		}//end of for
 	    		}).then(function(){ 
+	    			var language = $( "html" ).attr("lang");
+	    			if(language=="en")
+	    			{
 	    			$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposes);
-	    			//$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
-	    			//$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
+	    			}
+	    			else if(language="fr")
+	    			{
+	    				$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposesF);
+	    			}
 
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			  $scope.isAutoFill=true; 
-	    			//angular.element('#report_lkpReportTypeId').focus();
+	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	   //valuesArray contains the selected product forms, areas or functions retrieved from the case
     //productArray contains the values for the checkboxes on the form for product forms, areas and functions
 	 $scope.loadReportPurposeChkbx=function(valuesArray,productArray)
-	   {console.log("valuesArray"+valuesArray);
+	   {
 		   JSON.parse(JSON.stringify(valuesArray), function(key, value) {			    			
 				  var lkpPurposeId=value.toString();
 				  var arrayLst=lkpPurposeId.split(",");
 				  angular.forEach(arrayLst,function(value2,key2)
 				  {
 					  angular.forEach(productArray, function(value1, key1) 
-								{console.log("lkpPurposeId2"+lkpPurposeId);
+								{
 								   	if(value1.id==value2.toString())
 								 	{	
-								   		console.log("lkpPurposeId"+lkpPurposeId);
 								   	   	value1.isSelected=true;
 								 	}
 								 });

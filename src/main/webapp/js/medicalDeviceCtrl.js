@@ -275,7 +275,6 @@ formApp.directive('checkReportType', function() {
 		      					angular.element("input[id='report_purpose_4']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
-		      					//reportPurposeObject[3].isSelected = false;
 		      				} else {
 		      					// report type is "new", final report is NOT valid on its own.
 		      					reportPurposeObject[3].isSelected = false;
@@ -486,10 +485,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-	    			 if(key.indexOf("Date") != -1) {
+	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
 	    			  }
-	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+	    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
 				     {
 				       	value=value.toString();
 				     }
@@ -501,11 +500,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		     }    		     
 	    		}//end of for
 	    		}).then(function(){ 	
+	    			var language = $( "html" ).attr("lang");
+	    			if(language=="en")
+	    			{
 	    			$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposes);
+	    			}
+	    			else if(language="fr")
+	    			{
+		    			$scope.loadReportPurposeChkbx($scope["report"].reportPurposes,$scope.reportPurposesF);
+	    			}
+
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=true;
-	    			//angular.element('#report_lkpReportTypeId').focus();
+	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	   //valuesArray contains the selected product forms, areas or functions retrieved from the case
@@ -653,7 +661,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.$on('ngRepeatFinishedAffectedPersons', function() {
     	// No need to apply "wb-init.wb-date" because there are no date types.
-    	//$("input[type=date]").trigger("wb-init.wb-date");
     	
     	// Set focus on the first element of the newly added affected person block.
     	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;

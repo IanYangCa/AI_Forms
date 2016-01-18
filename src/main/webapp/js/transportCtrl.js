@@ -15,10 +15,10 @@ if(angular.element('#uuid').length)
 
 commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
      		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-    			 if(key.indexOf("Date") != -1) {
+    			 if(value!=null && key.indexOf("Date") != -1) {
     			   value = new Date(value);
     			  }
-    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+    			  else if(value!=null && key.indexOf("lkp")!=-1)
 			     {
 			       	value=value.toString();
 			     }
@@ -33,7 +33,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			//new
     			angular.element('#uuid').remove();
     			  $scope.isAutoFill=true; 
-    			//angular.element('#report_lkpReportTypeId').focus();
+    			angular.element('#report_lkpReportTypeId').focus();
     		});
 	}
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
@@ -200,7 +200,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
          				                              $scope.exportExclusions,
          				                              $scope.nameSpace, $scope, $http);
-        //console.log(xmlDoc);
     };
     
     $scope.saveHiddenFieldValues = function()

@@ -64,9 +64,7 @@ formApp.directive('checkProductType', function() {
 		        var thisElementVal = ele.val();
 		      	
 		        if (thisElementVal=='') {
-		        	//case type = () 
 		    	} else if (thisElementVal=='') {
-		    		//case type = () 
 		        }
 	    	});
 	    }
@@ -87,10 +85,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-	    			 if(key.indexOf("Date") != -1) {
+	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
 	    			  }
-	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
+	    			  else if(value!=null && key.indexOf("lkp")!=-1)
 				     {
 				       	value=value.toString();
 				     }
@@ -105,7 +103,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=true;
-	    			//angular.element('#report_lkpReportTypeId').focus();
+	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
 	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
