@@ -30,6 +30,7 @@
 <script src="http://jqueryvalidation.org/files/dist/additional-methods.min.js"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="js/environment.js"></script>
 <script src="js/commonCtrl.js"></script>
 <script src="js/consumerCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
@@ -309,9 +310,10 @@
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpGenderId_{{$index}}"><span class="field-name">Gender</span></label>                                    
-                                     <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}" ng-model="affectedPerson.lkpGenderId">
+                                      <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}"
+                                             ng-model="affectedPerson.lkpGenderId"
+                                             ng-options="obj.id as obj.name for obj in lstSex">
                                                 <option value="">Select Gender</option>
-                                                <option ng-repeat="obj in lstSex" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>                                   
                                 </div>
                              </div>
@@ -320,9 +322,9 @@
                              <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label>                                     
                                      <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
-                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)">
+                                             ng-model="affectedPerson.ageRange" ng-change="resetAgeInMonthsAndYears($index)"
+                                             ng-options="obj.id as obj.name for obj in lstAgeRange">
                                                 <option value="">Select Age Range</option>
-                                                 <option ng-repeat="obj in lstAgeRange" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>                                    
                                 </div>
                              </div>
@@ -343,19 +345,21 @@
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}" class="required"><span class="field-name">Incident Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}" ng-model="affectedPerson.lkpIncidentTypeId"
+                                     <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpIncidentTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstIncidentType"
                                              ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Select Incident Type</option>
-                                                <option ng-repeat="obj in lstIncidentType" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                      <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value=""/>
                                 </div>
                             </div>
                             <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpInjuryTypeId_{{$index}}" class="required"><span class="field-name">Injury Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}" ng-model="affectedPerson.lkpInjuryTypeId" required>
+                                     <select class="form-control" id="affectedPerson_lkpInjuryTypeId_{{$index}}" name="affectedPerson_lkpInjuryTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpInjuryTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstInjury" required>
                                                 <option value="">Select Injury Type</option>
-                                                <option ng-repeat="obj in lstInjury" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                 </div>
                             </div>
@@ -363,17 +367,19 @@
                         <div class="row">
                             <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Treatment Type</span> <strong class="required">(required)</strong></label>
-                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}" ng-model="affectedPerson.lkpTreatmentTypeId" required>
+                                     <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}"
+                                             ng-model="affectedPerson.lkpTreatmentTypeId"
+                                             ng-options="obj.id as obj.name for obj in lstTreatment" required>
                                                 <option value="">Select Treatment Type</option>
-                                                <option ng-repeat="obj in lstTreatment" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>                                   
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="affectedPerson_lkpBodyPartId_{{$index}}"><span class="field-name">Body Part</span></label>                                    
-                                     <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}" ng-model="affectedPerson.lkpBodyPartId">
+                                     <select class="form-control" id="affectedPerson_lkpBodyPartId_{{$index}}" name="affectedPerson_lkpBodyPartId_{{$index}}"
+                                             ng-model="affectedPerson.lkpBodyPartId"
+                                             ng-options="obj.id as obj.name for obj in lstBodyPart">
                                                 <option value="">Select Body Part</option>
-                                                <option ng-repeat="obj in lstBodyPart" value="{{obj.id}}">{{obj.name}}</option>
                                      </select>
                                 </div>
                              </div>

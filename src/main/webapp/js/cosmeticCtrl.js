@@ -537,11 +537,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	         type:'GET',
 	         map:map,
 	         headers: {}, 
-
 	         dataType: 'json',
 	         success: $scope.ajaxSuccess,
 	         error: $scope.ajaxError	
 		 });
+
     };
     
     //Ajax success method
@@ -586,9 +586,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
-    { 
-    
-    
+    {     
         var conditionTextE="";
         var conditionTextF="";
         var lkpIngredientValidationIds;
@@ -596,11 +594,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			conditionTextE=data.conditions[0].cosTextEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
+			conditionType=data.conditions[0].cosTextEn;
 		}
 		else if(language=="fr")
 		{
 			conditionTextF=data.conditions[0].cosTextFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
+			conditionType=data.conditions[0].cosTextFr;
 		}
     	$scope.$apply(function() {    		
     		angular.forEach($scope.ingredients.ingredient, function(value, key) 

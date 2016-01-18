@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>food_report_mandatory</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">food_report_mandatory</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=submission_lkpCaseTypeId</td>
+	<td>label=Nouveaux aliments</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.submission_lkpCaseSubtypeId[3]</td>
+	<td>label=Produit nouveau</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Abbott</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>100 Abbott Park Road</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Abbott Park</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_postalCode</td>
+	<td>60064-3500</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=États-Unis</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstState</td>
+	<td>label=Illinois</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>LAWRENCE BLYN</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>info@abbott.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>(224) 667-6100</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=product_lkpProductTypeId</td>
+	<td>label=Substance</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Sucralose</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productDescription</td>
+	<td>Le sucralose est un additif alimentaire, autorisé par la Commission Européenne. Il est utilisé dans les aliments sans sucres ajoutés, ou à valeur énergétique réduite. Il est employé pour &quot;sucrer&quot; différentes familles d'aliments comme les produits de boulangerie, les desserts, les glaces, les produits laitiers, les céréales du petit déjeuner et les confiseries7. Il figure dans la liste des ingrédients sous le numéro E955. Au contraire de l'aspartame, il est stable à la chaleur et à pH acide et peut être utilisé dans les produits alimentaires cuits ou de longue durée de consommation. Le sucralose est non calorigène et ne favorise pas la formation de carie dentaire.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=admin_submitOption</td>
+	<td>label=Soumettez-le en ligne.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="http://localhost:8080/" />
+<title>recall_report_new_complete</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">recall_report_new_complete</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=New</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=report_purpose_0</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpContactContextId</td>
+	<td>label=Importer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>Costco</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_address</td>
+	<td>100 Silver St.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_city</td>
+	<td>Ottawa</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lstProvince</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Kim Doe</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>333-888-7894</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=submitter_lkpPersonalInfoReleaseId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_organizationName</td>
+	<td>Manufacturer ABC</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_address</td>
+	<td>1000 Bay Street</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_city</td>
+	<td>Toronto</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry_</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=manufacturer_lstProvince</td>
+	<td>label=Ontario</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_personName</td>
+	<td>Bill Smith</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=manufacturer_telephoneNumber</td>
+	<td>416-555-5678</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=incident_incidentDescription</td>
+	<td>I don't know the reason.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productBrandName_0</td>
+	<td>Device 1</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_modelNumber_0</td>
+	<td>201</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_quantityManufactured_0</td>
+	<td>100</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_incidentDescription</td>
+	<td>No risk.</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=investigation_healthRiskClassification</td>
+	<td>label=Type I</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>No strategies.</td>
+</tr>
+</tbody></table>
+</body>
+</html>

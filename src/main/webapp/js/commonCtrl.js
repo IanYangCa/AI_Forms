@@ -31,12 +31,12 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = "TEST";
+		$scope.formEnvironment = radar_environment_name;
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
 			var language = $( "html" ).attr("lang"); 		
-			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;		
+			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
@@ -464,9 +464,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var submissionNo="";
 				var formId="";
 				var mapLst = {}
-					
+
 				if(angular.element('#caseNoSubmissionNo').length)
-					{		
+					{
 					var caseNoSubmissionNo=null;
 					caseNoSubmissionNo=angular.element('#caseNoSubmissionNo').html();
 					if(caseNoSubmissionNo!=null)
@@ -920,7 +920,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
                 //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
-                var serviceEndPoint = 'http://localhost:20230/external/services/rest/submitXMLForm';
+                var serviceEndPoint = radar_submission_endpoint;
+
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
@@ -1122,7 +1123,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						// Retrieve reference to checkbox and set isSelected to true
 						var scopeArray = scope[scopeArrayName];
 						$(fields).each(function() {
-							var idList = section[this.name];							
+							var idList = section[this.name];
 
 							$(scopeArray).each(function() {
 								var outerThis = this;
@@ -1182,6 +1183,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                             }
                         })
 
+                        scope.$digest();
+
                         scope.$apply(function () {
 
                             //Load data
@@ -1191,10 +1194,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                 }
                             }
 						})
+
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 						alert(alertMsg1);
 					}
-					
+
 					reader.onerror = function() {
 						alert(alertMsg2);
 					}
