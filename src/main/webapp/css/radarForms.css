@@ -1,4 +1,4 @@
-input[type="file"]  {
+.clearFileName{
     color: white!important;
 }
 
@@ -97,4 +97,9 @@ label.alignCheckboxLabel{
 }
 .errorMessageClr{
 color:#FF0000;
+}
+.requiredDocumentCss{
+	color:white!important;
+	 border:0 none;
+	 background:white;
 }

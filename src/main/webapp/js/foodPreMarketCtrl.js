@@ -13,6 +13,8 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
     }
 });
 
+
+
 //watch for changes in the incident country drop down menu.  
 //If selection is 'other' make the 'other country" field mandatory
 formApp.directive('checkCountry', function(){
@@ -74,6 +76,30 @@ formApp.directive('checkCountry', function(){
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	
+	//This is to watch the value changes for the totalFileSize scope variable that tracks the size of the total number of documents uploaded to the form
+	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have atleast one document attached to the form.
+	 $scope.$watch('totalFileSize', function( newValue, oldValue ){		   
+		   angular.element("#document_size_temp").val(newValue.size);		  
+		   if(newValue.size!=oldValue.size)
+		   {
+			   angular.element( "#document_size_temp").focus();
+			   var numberOfDocs=$scope.documents.document.length;
+				if(newValue.size==0)
+				{
+					angular.element("#admin_submitOption").focus();
+				}
+				else
+				{
+					numberOfDocs=numberOfDocs-1;
+					$timeout(function () {		        		
+						angular.element("#document_fileDataUrl_" + numberOfDocs).focus();
+					});
+				}
+
+		   }			
+		  }, true);
+	
 	  $scope.isAutoFill=false; 
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
@@ -212,7 +238,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);
+
+//		$timeout(function () {var validator = $( "#hcform" ).validate();
+//    		validator.element( "#document_size" );
+// 		});
+		}
 		// Start: handle adding/removing documents  
 		$scope.fileCheckingError=[{'errorMessage':''}];
 		$scope.fileSuccessMessage={'successMessage':''};
@@ -223,11 +254,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
 				  																				  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 				  																				  $scope.totalFileSize,$scope.documents.document,
-				  																				  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
-				  																				  'form_formIdentifierDisplay');}
+				  																				  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,'form_formIdentifierDisplay');	
+
+//		$timeout(function () {var validator = $( "#hcform" ).validate();
+//    		validator.element( "#document_size" );
+//		});
+		}
 		$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
 																					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-																					'form_formIdentifierDisplay');}
+																					'form_formIdentifierDisplay');	
+//		$timeout(function () {var validator = $( "#hcform" ).validate();
+//    		validator.element( "#document_size" );
+//		});
+		}
 		// End: handle adding/removing documents.
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
      
@@ -251,6 +290,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         } else {
         	$timeout(function () {
         		angular.element("#contact_lkpContactContextId_" + index).focus();
+        		
 			});
         }
     };
@@ -385,6 +425,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
+function validateTotalNumberDocuments(groupClassName,errorMessage) {
+	console.log("nasdgadgasdgasdgasg");
+	var value=$("#document_size_temp").val();	
+	console.log("ddddddddee"+value);
+	var valueInt=parseInt(value);
+
+	$.validator.addMethod("testing", function(valueInt, element) {
+		if(valueInt==0 || valueInt=="")
+		{console.log("false"+value);
+			return false;
+		}
+		else
+		{
+			console.log("true"+value);
+			return true;
+		}
+		console.log("trusssssssse"+value);
+	}, errorMessage);
+	$("." + groupClassName).each(function () {
+		$(this).rules('add', {	
+			testing:true
+		});
+	});
+
+}
 
 function validateContactContext(index, errorMessage) {
 	var contactContextId 	= "#contact_lkpContactContextId_" + index;

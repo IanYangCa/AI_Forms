@@ -31,7 +31,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -587,6 +587,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						{	
 							//Use fileReader to load the file and store into documents array
 							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope);
+
 							//Use fileReader to read as a dataURL
 							reader.readAsDataURL(this); 
 						}
@@ -611,10 +612,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
 						if(!isFileRejected)
-				      	{	
+				      	{
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size })});
+							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
+					    	
+							});
 				      	}
 			        	else
 			        	{	
@@ -657,7 +660,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        documents.splice(index, 1);
 			        
 			        var currentNumberOfFiles = scope.documents.document.length;
-			        
+
 			        // Set focus on the appropriate element.
 			        // If the document block to be removed is in the middles of the documents section,
 			        // set focus on the first element of the next document block.
@@ -666,15 +669,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        // If only document block is left, set focus on the remove all documents button.
 			        if (index == currentNumberOfFiles) {
 			        	if (currentNumberOfFiles != 0) {
+			        
 				        	angular.element("#remove_all_documents").focus();
 			        	} else {
+			        		
 			        		angular.element("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {
 			        	timeout(function () {
+			        		
 			        		angular.element("#document_fileDataUrl_" + index).focus();
 						});
 			        }
+			        
+			    
 			},
 			//delete all documents from the docuemnt array
 			deleteAllDocuments : function(documents,totalFileSize,fileCheckingError,filesRejected,fileSuccessMessage,idOfFirstElementInNextSection)
@@ -688,10 +696,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
 			    	fileSuccessMessage={'successMessage':''};
-		    	
+			  
 		    	// Set focus on the subscribe link in the next section.
-		    	angular.element("#" + idOfFirstElementInNextSection).focus();
+		    	angular.element("#" + idOfFirstElementInNextSection).focus();	
+		    	
 			},
+//			validateTotalDocumentsUploadedSize: function()
+//			{
+//				
+//		    	if(angular.element("document_size")!==undefined)
+//				{
+//		    		var validator = $( "#hcform" ).validate();
+//		    		validator.element( "#document_size" );
+//				}
+//			},
 			checkFileNameLength:function(filename)
 			{
 				var isMatch=false;
