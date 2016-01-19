@@ -143,7 +143,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type d'aliment </span> <strong class="required">(obligatoire)</strong></label> 
-                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
+                            <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Sélectionnez un type d'aliment</option>
                                 <option ng-repeat="obj in lstFoodTypesF" value="{{obj.id}}">{{obj.name}}</option>
                             </select></div>
@@ -448,8 +448,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     
     <div id="product">
            <h2>Substance ou produit - Section 4</h2>
-           <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est généralement considéré comme étant une substance, une préparation pour nourisson un
-            produit; un nouveau produit est un produit.</small></p>
+           <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est une substance, une formule pour enfant est un produit; des nouveux aliments sont un produit.</small></p>
 
             <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Type de demande </span><strong class="required">(obligatoire)</strong></label> 
                     <select class="form-control" id="product_lkpProductTypeId" name="product_lkpProductTypeId" ng-model="product.lkpProductTypeId"

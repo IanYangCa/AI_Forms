@@ -144,7 +144,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Food Type</span> <strong class="required">(required)</strong></label>
                         
-                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
+                            <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
                                 <option value="">Select Food Type</option>
                                 <option ng-repeat="obj in lstFoodTypes" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
@@ -446,8 +446,8 @@
     
     <div id="product">
            <h2>Substance or Product - Section 4</h2>
-           <p><small>Please choose whether the application is regarding a substance or a product. For example, a Food Additive is usually a substance; an Infant Formula is usually about a product; a Novel Food is
-                usually a product.</small></p>
+           <p><small>Please choose whether the application is regarding a substance or a product. For example, a Food Additive is a substance; an Infant Formula is a product; a Novel Food is
+                is a product.</small></p>
 
         <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Subject Type</span> <strong class="required">(required)</strong></label>
                  <select class="form-control" id="product_lkpProductTypeId" name="product_lkpProductTypeId" ng-model="product.lkpProductTypeId"

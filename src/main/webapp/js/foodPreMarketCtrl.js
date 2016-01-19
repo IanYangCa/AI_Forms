@@ -13,7 +13,41 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
     }
 });
 
+//watch for changes in the food type drop down menu.  
+//Set the subject type drop down accordingly
+formApp.directive('checkFoodType', function(){
+	 return {
+		    require: 'ngModel',
+		    link: function(scope, ele, attrs, c) {
+		      scope.$watch(attrs.ngModel, function() {
+			    	var foodType = ele.val();
+			    	var subjectTypeProduct="1";
+			    	var subjecttTypeSubstance="2";
 
+			    	if(scope.product==null)
+			    	{
+			    		scope.product={};			    		
+			    	}
+			    	if(foodType=='527061') 
+					{
+			    	 	scope.product.lkpProductTypeId=subjecttTypeSubstance;
+					}
+					else if(foodType=='531125')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					}
+					else if(foodType=='531124')
+					{
+					  	scope.product.lkpProductTypeId=subjectTypeProduct;
+					}
+					else if(foodType=='531057')
+					{
+						scope.product.lkpProductTypeId=subjectTypeProduct;
+					}
+		      });
+		    }
+		  }
+	});
 
 //watch for changes in the incident country drop down menu.  
 //If selection is 'other' make the 'other country" field mandatory

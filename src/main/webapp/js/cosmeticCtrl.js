@@ -592,13 +592,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var lkpIngredientValidationIds;
 		if(language=='en')
 		{
-			conditionTextE=data.conditions[0].cosTextEn;
+			conditionTextE=data.conditions[0].textEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
 			conditionType=data.conditions[0].cosTextEn;
 		}
 		else if(language=="fr")
 		{
-			conditionTextF=data.conditions[0].cosTextFr;
+			conditionTextF=data.conditions[0].textFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
 			conditionType=data.conditions[0].cosTextFr;
 		}
@@ -609,9 +609,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    {	
     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
     		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
-    		    	lkpIngredId = $scope.mapStringToId(data.conditions[0].type,lkpIngredientValidationIds);
+    		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds);
     		    		value.lkpIngredientValidationId=lkpIngredId;
-    		    		value.lkpIngredientValidationIdStr=data.conditions[0].type;
+    		    		value.lkpIngredientValidationIdStr=conditionType;
     		    		value.registryConditionIdentE =data.conditions[0].cosTextEn;
     		    		value.registryConditionIdentF = data.conditions[0].cosTextFr;
     		    		value.conditionTextE=conditionTextE;
