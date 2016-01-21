@@ -30,7 +30,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			 if(key.indexOf("Date") != -1) {
     			   value = new Date(value);
     			  }
-    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("AgeRange")!=-1))
+    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
 			     {
 			       	value=value.toString();
 			     }
