@@ -532,7 +532,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-			 url: 'http://localhost:20170/cosmetic/api/v1/substance/findSubstance?name='+name,
+			 url: cosmetic_validation_submission_endpoint+'?name='+name,
 	         async: true,
 	         type:'GET',
 	         map:map,
