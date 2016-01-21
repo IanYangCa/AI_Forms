@@ -485,6 +485,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
     //----------------------------END OF DEVICES---------------------------------------------------------------------------
     
+    //----------------------------START INVESTIGATION---------------------------------------------------------------------------
+    $scope.investigation={};
+    //----------------------------END OF INVESTIGATION-----------------------------------------------------------------------
+    
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
