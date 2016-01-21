@@ -461,22 +461,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 }]);
 
 function validateTotalNumberDocuments(groupClassName,errorMessage) {
-	console.log("nasdgadgasdgasdgasg");
 	var value=$("#document_size_temp").val();	
-	console.log("ddddddddee"+value);
 	var valueInt=parseInt(value);
 
 	$.validator.addMethod("testing", function(valueInt, element) {
 		if(valueInt==0 || valueInt=="")
-		{console.log("false"+value);
+		{
 			return false;
 		}
 		else
 		{
-			console.log("true"+value);
 			return true;
 		}
-		console.log("trusssssssse"+value);
 	}, errorMessage);
 	$("." + groupClassName).each(function () {
 		$(this).rules('add', {	
