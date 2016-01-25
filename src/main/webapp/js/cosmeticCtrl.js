@@ -118,12 +118,12 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	$scope.isAutoFill=false; 
+	$scope.isAutoFill=false;
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
-	  
-	    
+
+
     if(angular.element('#caseNoSubmissionNo').length)
 	   	{
  
@@ -158,7 +158,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProductsF);
 			    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProductsF);
 		    			}
-		    			
+
 		    			angular.element('#caseNoSubmissionNo').remove();
 		    			angular.element('#report_lkpReportTypeId').focus();
 		    		});
@@ -166,9 +166,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}//end of if
     //new
     //new
-    $scope.isAutoFill=false; 
+    $scope.isAutoFill=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
-    
+
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
@@ -189,7 +189,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		for (var name in jsonDoc) {
 	    		     if(jsonDoc.hasOwnProperty(name)) {
 	    		    	$scope[name] = jsonDoc[name];
-	    		     }    		     
+	    		     }
 	    		}//end of for
 	    		}).then(function(){
 	    			//This is for the cosmetic checkboxes
@@ -208,12 +208,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			}
 	    			//new
 	    			angular.element('#uuid').remove();
-	    			$scope.isAutoFill=true; 
+	    			$scope.isAutoFill=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 
 	}//end of if
-	
+
 	$scope.$on('$locationChangeStart', function( event ) {			
 			var answer = confirm("Are you sure you want to leave this page?")		
 	        
@@ -233,16 +233,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   var arrayLst=lkpProductCategoryId.split(",");
 				  angular.forEach(arrayLst,function(value2,key2)
 				  {
-					  angular.forEach(productArray, function(value1, key1) 
+					  angular.forEach(productArray, function(value1, key1)
 						{
 						   	if(value1.id!=null && value2!=null && value1.id==value2.toString())
-						 	{	
+						 	{
 						   	   	value1.isSelected=true;
 						 	}
 						});
 				  });
 			   }
-		 
+
 		});
    }
   
@@ -257,7 +257,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		
 	}
-	
+
 	$scope.setHiddenValues = function(report, submission)
 	{	
 		//Discontinue
@@ -532,11 +532,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	map['language']=language;
     	map['index']=index;
 		 $.ajax({
-			 url: cosmetic_validation_submission_endpoint+'?name='+name,
+			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+name,
 	         async: true,
 	         type:'GET',
 	         map:map,
-	         headers: {}, 
+	         headers: {},
 	         dataType: 'json',
 	         success: $scope.ajaxSuccess,
 	         error: $scope.ajaxError	
@@ -586,7 +586,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //Set the retrieved cosmetic validation values to the hidden fields and the search result constant and note fields on the cosmetic form
     $scope.setIngredientsFromCosmeticValidation = function(data,index,language)
-    {     
+    {
         var conditionTextE="";
         var conditionTextF="";
         var lkpIngredientValidationIds;
