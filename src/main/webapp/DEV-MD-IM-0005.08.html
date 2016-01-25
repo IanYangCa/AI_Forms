@@ -652,7 +652,7 @@
 			   	 </div>
 			   	 <div class="row">
 				   	 <div class="form-group">				   		  
-			        	  <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box>Remove Product # {{$index + 1}}</button></div>
+			        	  <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Product # {{$index + 1}}</button></div>
 			         </div>	 
           		</div>
           	</div>       
