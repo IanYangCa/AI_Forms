@@ -407,11 +407,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1502", "name": "Non"}
      ]; 
      // CONFIRM BOX MESSAGES
- 	$scope.deleteImporterMsg="importer";
  	$scope.deleteDeviceMsg="product";
  	$scope.deleteDeviceMultiSubSectionMsg="product;organization";
   
- 	$scope.deleteImporterMsFg="l'importateur";
  	$scope.deleteDeviceMsgF="produit";	
  	$scope.deleteDeviceMultiSubSectionMsgF="produit;organization";
  	//END OF CONFIRM BOX MESSAGES
