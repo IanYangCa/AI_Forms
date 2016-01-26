@@ -449,16 +449,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <div id="product">
            <h2>Substance ou produit - Section 4</h2>
            <p><small>Choisissez le type de demande (substance ou produit). A titre d'exemple, un additif alimentaire est une substance, une formule pour enfant est un produit; des nouveux aliments sont un produit.</small></p>
+            <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span><strong class="required">(obligatoire)</strong></label><br></div>
+                     <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span><strong class="required">(obligatoire)</strong></label><br></div>
+                     <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span><strong class="required">(obligatoire)</strong></label><br></div>
 
-            <div class="form-group"><label for="product_lkpProductTypeId" class="required"><span class="field-name">Type de demande </span><strong class="required">(obligatoire)</strong></label> 
-                    <select class="form-control" id="product_lkpProductTypeId" name="product_lkpProductTypeId" ng-model="product.lkpProductTypeId"
-                            ng-change="populateObjectPropertyByValue(product.lkpProductTypeId, 'submission.subjectDefId')" required/>
-                            <option value="">Sélectionnez un type de demande</option>
-                            <option ng-repeat="obj in lstSubjectTypesF" value="{{obj.id}}">{{obj.name}}</option>
-                    </select>
-            </div>
-            <input type="hidden" id="submission_subjectDefId" name="submission_subjectDefId" ng-model="submission.subjectDefId" value="">
-            <div class="form-group"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit </span><strong class="required">(obligatoire)</strong></label><br>
                      <small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small>
                       <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="100" maxlength="2000"></textarea>
              </div>
