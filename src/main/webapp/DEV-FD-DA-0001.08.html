@@ -450,7 +450,7 @@
         <div class="form-group">
         <div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Product Name (Title)</span><strong class="required">(required)</strong></label><br></div>
         <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Substance Name (Title)</span><strong class="required">(required)</strong></label><br></div>
-        <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span><strong class="required">(required)</strong></label><br></div>
+        <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span><strong class="required">(required)</strong></label><br></div>
                   <small>Characters remaining: <span>{{2000-product.productBrandName.length}}</span></small>
                   <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Substance or Product Name" rows="5" cols="100" maxlength="2000"></textarea>
         </div>
