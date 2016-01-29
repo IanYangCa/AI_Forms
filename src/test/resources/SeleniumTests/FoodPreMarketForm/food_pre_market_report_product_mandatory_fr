@@ -77,6 +77,21 @@
 	<td>Similac® Protéines fractionnées est notre préparation douce pour le bedon et facile à digérer†. Enrichie d’oméga-3 (DHA) et d’oméga-6 (ARA), elle est faite à 100 % de protéines de lactosérum fractionnées en particules plus petites. Elle est conçue pour être facile à digérer†, même par un petit bedon de bébé. Faite à 100 % de protéines de lactosérum déjà fractionnées en particules plus petites DHA, un acide gras oméga-3 qui favorise le développement physique normal du cerveau et des yeux Mélange breveté de nucléotides (72 mg/L) Sans oléine d'huile de palme Sans gluten Cascher</td>
 </tr>
 <tr>
+	<td>type</td>
+	<td>id=document_fileName</td>
+	<td>C:\Users\hcuser\Desktop\radar_attachment_test.txt</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=document_documentType_0</td>
+	<td>label=Réponse a une déficience</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=document_documentTitle_0</td>
+	<td>Test</td>
+</tr>
+<tr>
 	<td>select</td>
 	<td>id=admin_submitOption</td>
 	<td>label=Soumettez-le en ligne.</td>

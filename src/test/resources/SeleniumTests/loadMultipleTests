@@ -14,13 +14,12 @@
 <tr><td><a href="TransportForm/transport_report_full">transport_report_full</a></td></tr>
 <tr><td><a href="CosmeticForm/Cosmetic_report_new_mandatory">Cosmetic_report_new_mandatory</a></td></tr>
 <tr><td><a href="CosmeticForm/Cosmetic_report_new_full">Cosmetic_report_new_full</a></td></tr>
-<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_mandatory">md_mandatory_new_mandatory</a></td></tr>
-<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_full">md_mandatory_new_full</a></td></tr>
-<tr><td><a href="FoodPreMarketForm/food_pre_market_report_mandatory">food_pre_market_report_mandatory</a></td></tr>
-<tr><td><a href="FoodPreMarketForm/food_pre_market_report_full">food_pre_market_report_full</a></td></tr>
-<tr><td><a href="FoodPreMarketForm/food_pre_market_report_full_fr">food_pre_market_report_full_fr</a></td></tr>
 <tr><td><a href="ConsumerForm/consumer_report_new_mandatory">consumer_report_new_mandatory</a></td></tr>
 <tr><td><a href="ConsumerForm/consumer_report_new_full">consumer_report_new_full</a></td></tr>
+<tr><td><a href="FoodPreMarketForm/food_pre_market_report_mandatory">food_pre_market_report_mandatory</a></td></tr>
+<tr><td><a href="FoodPreMarketForm/food_pre_market_report_full">food_pre_market_report_full</a></td></tr>
+<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_mandatory">md_mandatory_new_mandatory</a></td></tr>
+<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_full">md_mandatory_new_full</a></td></tr>
 <tr><td><a href="MedicalDevicesRecallForm/md_recall_report_new_mandatory">md_recall_report_new_mandatory</a></td></tr>
 <tr><td><a href="MedicalDevicesRecallForm/md_recall_report_new_full">md_recall_report_new_full</a></td></tr>
 <tr><td><a href="MedicalDevicesVoluntaryForm/md_voluntary_report_new_mandatory">md_voluntary_report_new_mandatory</a></td></tr>
