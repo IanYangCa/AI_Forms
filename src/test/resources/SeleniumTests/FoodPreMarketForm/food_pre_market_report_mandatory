@@ -67,11 +67,6 @@
 	<td>613-555-0001</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=product_lkpProductTypeId</td>
-	<td>label=Product</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=product_productBrandName</td>
 	<td>Meal to Go</td>
@@ -80,6 +75,21 @@
 	<td>type</td>
 	<td>id=product_productDescription</td>
 	<td>Easy to carry.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=document_fileName</td>
+	<td>C:\Users\hcuser\Desktop\radar_attachment_test.txt</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=document_documentType_0</td>
+	<td>label=Response to Deficiency</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=document_documentTitle_0</td>
+	<td>Test</td>
 </tr>
 <tr>
 	<td>select</td>

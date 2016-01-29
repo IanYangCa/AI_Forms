@@ -67,11 +67,6 @@
 	<td>613-555-0001</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=product_lkpProductTypeId</td>
-	<td>label=Product</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=product_productBrandName</td>
 	<td>Meal to Go</td>

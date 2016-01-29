@@ -4,10 +4,13 @@
         <formIdentifier>FD-DA-0002.08</formIdentifier>
         <formLang>512052</formLang>
     </form>
+    <report>
+        <lkpPurposeId>545626</lkpPurposeId>
+    </report>
     <submission>
         <lkpCaseTypeId>527061</lkpCaseTypeId>
+        <subjectDefId>2</subjectDefId>
         <lkpCaseSubtypeId>527063</lkpCaseSubtypeId>
-        <subjectDefId>1</subjectDefId>
         <prgrmId>2</prgrmId>
         <lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
     </submission>
@@ -59,8 +62,15 @@
         </contact>
     </contacts>
     <product>
-        <lkpProductTypeId>1</lkpProductTypeId>
+        <lkpProductTypeId>2</lkpProductTypeId>
         <productBrandName>Berthelet Depuis 1960, la marque Berthelet et ses fameux emballages rouges et jaunes font partie de la vie en cuisine pour des dizaines de milliers de cuisines québécoises et canadiennes. Berthelet c’est synonyme de bon goût, de constance, de facilité de préparation et de valeur. Au fil des ans, nous avons ajouté des centaines de produits afin de répondre aux besoins changeants de nos clients utilisateurs et distributeurs. Toujours frais. Toujours bons, et toujours fiables, Berthelet est un allié précieux en cuisine et une fixture dans l’univers alimentaire canadien. Souvent copié mais jamais égalé. Nappe Blanche  Depuis toujours Berthelet entretien des liens avec des chefs de toutes sortes d’établissements. Pour répondre aux besoins des chefs qui oeuvrent au sein des meilleures cuisines du pays, nous avons travaillé pour leur offrir une gamme de bouillons et de fonds déshydratés de très grande qualité. Évidemment il n’y a rien d’aussi bon qu’une demi-glace préparée maison mais rares sont ceux qui ont le luxe de pouvoir cuire des os pendant des heures. Notre gamme de produits de marque Nappe Blanche vise à leur donner des produits de base exceptionnels qui laisseront place à leur propre créativité. Lors de tests à l’aveugle, nos produits sont jugés supérieurs à ceux de la marque européenne bien connue. Essayez-les et vous serez convertis. Ciel qu’ils sont bons ! Le Saucier  Les produits Le Saucier sont essentiellement les versions les plus savoureuses de nos plus grands classiques. Que ce soit notre sauce bar-b-q, notre fameuse sauce poutine ou un classique comme notre sauce « à la king » Le Saucier, ils sont devenus au fil des ans le choix préféré des restaurants qui servent le meilleur de la cuisine familiale d’ici. Le Saucier, une vraie tradition de bon goût ! S-Sens  S-Sens est une marque reconnue de thés, de tisanes et d’infusions de grande qualité. Fabriqués ici même au Québec, nous les proposons aux restaurateurs qui veulent servir ce qu’il y a de meilleur à</productBrandName>
         <productDescription>Après un départ modeste dédié principalement à la vente de produits et de fournitures pour bouchers, la compagnie s’incorpore au début des années 60 et devient assez rapidement l’un des plus importants fabricants de produits alimentaires déshydratés au Canada.  Quelques années plus tard, l’entreprise, qui croit en un dialogue franc et constructif, va rencontrer M. René Léger, propriétaire et exploitant de trois rôtisseries montréalaises appelées St-Hubert Bar-B-Q. La jeune chaîne de restaurants familiaux est alors en pleine expansion et est déjà célèbre grâce à ses publicités télévisées du samedi soir et la qualité de ses produits. Mais la fameuse sauce St- Hubert comme on l’appelle est difficile à préparer et à conserver. Les frères Berthelet proposent donc à M. Léger de leur donner la chance de reproduire la recette secrète de la populaire sauce St-Hubert sous forme déshydratée. L’homme d’affaires accepte leur proposition.  Après beaucoup de travail et quelques expériences mal tournées, ils réussissent le pari et créent une version déshydratée de la sauce qui fera l’un des plus grands succès en restauration dans notre histoire. Loin de se contenter de ce succès, Berthelet décide d’aller plus loin et de proposer une version « grand public » de la fameuse sauce St-Hubert dans les supermarchés québécois. Pour la première fois, les familles peuvent acheter, pour la modique somme de 9 cents, un sachet de sauce qu’il pourront préparer rapidement et simplement à la maison.  Cette réalisation témoigne de l’esprit entrepreneurial de l’entreprise qui est la première à introduire une marque de restaurant sur le marché grand-public québécois. En 1991, les familles Berthelet et Léger construisent une nouvelle usine de production à Blainville pour appuyer l’usine de Laval, qui fonctionne au maximum de sa capacité. La nouvelle entreprise, appelée Berthelet  &amp; Léger inc., dessert le marché grand-public et fabrique, entre autres, les produits destinés aux supermarchés ainsi qu’aux</productDescription>
     </product>
+    <documents>
+        <document>
+            <fileName>radar_attachment_test.txt</fileName>
+            <lkpInfoResourceTypeId>531067</lkpInfoResourceTypeId>
+            <infoResourceTitle>Test</infoResourceTitle>
+        </document>
+    </documents>
 </package>

@@ -67,11 +67,6 @@
 	<td>(224) 667-6100</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=product_lkpProductTypeId</td>
-	<td>label=Produit</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=product_productBrandName</td>
 	<td>Similac® Protéines fractionnées est notre préparation douce pour le bedon et facile à digérer†. </td>

@@ -4,10 +4,13 @@
         <formIdentifier>FD-DA-0001.08</formIdentifier>
         <formLang>512051</formLang>
     </form>
+    <report>
+        <lkpPurposeId>545626</lkpPurposeId>
+    </report>
     <submission>
         <lkpCaseTypeId>527061</lkpCaseTypeId>
+        <subjectDefId>2</subjectDefId>
         <lkpCaseSubtypeId>531056</lkpCaseSubtypeId>
-        <subjectDefId>1</subjectDefId>
         <prgrmId>2</prgrmId>
         <lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
     </submission>
@@ -59,8 +62,15 @@
         </contact>
     </contacts>
     <product>
-        <lkpProductTypeId>1</lkpProductTypeId>
+        <lkpProductTypeId>2</lkpProductTypeId>
         <productBrandName>Meal to Go</productBrandName>
         <productDescription>Easy to carry.</productDescription>
     </product>
+    <documents>
+        <document>
+            <fileName>radar_attachment_test.txt</fileName>
+            <lkpInfoResourceTypeId>531067</lkpInfoResourceTypeId>
+            <infoResourceTitle>Test</infoResourceTitle>
+        </document>
+    </documents>
 </package>
