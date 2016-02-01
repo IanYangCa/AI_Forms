@@ -44,6 +44,7 @@
         <country>United States</country>
         <provinceRegion>Alaska</provinceRegion>
         <city>Juneau</city>
+        <postalCode>789600</postalCode>
     </complainant>
     <incident>
         <affectedPersons>
@@ -96,6 +97,7 @@
                     <organizationIdentifier>294</organizationIdentifier>
                     <address>420 Eagleson St.</address>
                     <city>Calgary</city>
+                    <postalCode>P5P 5Q5</postalCode>
                     <country>Canada</country>
                     <provinceRegion>Alberta</provinceRegion>
                     <personName>Emily Clay</personName>
