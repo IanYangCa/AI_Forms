@@ -1,46 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08">
-    <form>
-        <formIdentifier>CPS-SPC-0004.08</formIdentifier>
-        <formLang>512052</formLang>
-    </form>
-    <report>
-        <lkpReportTypeId>52386</lkpReportTypeId>
-        <reportPurposes>
-            <lkpPurposeId>545627</lkpPurposeId>
-        </reportPurposes>
-    </report>
-    <submission>
-        <lkpCaseSubtypeId>52457</lkpCaseSubtypeId>
-        <prgrmId>1</prgrmId>
-        <lkpCaseTypeId>51604</lkpCaseTypeId>
-        <subjectDefId>1</subjectDefId>
-        <lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
-    </submission>
-    <submitter>
-        <lkpContactContextId>51748</lkpContactContextId>
-        <personName>Jane Doe</personName>
-        <telephoneNumber>222-222-5555</telephoneNumber>
-        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
-        <email>jane'doe@hotmail.com</email>
-    </submitter>
-    <incident>
-        <affectedPersons>
-            <affectedPerson>
-                <lkpIncidentTypeId>52457</lkpIncidentTypeId>
-                <lkpInjuryTypeId>52135</lkpInjuryTypeId>
-                <lkpTreatmentTypeId>52308</lkpTreatmentTypeId>
-                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
-            </affectedPerson>
-        </affectedPersons>
-        <incidentDescription>Incident mineur</incidentDescription>
-    </incident>
-    <product>
-        <productBrandName>Produit ABC</productBrandName>
-        <productDescription>Ceci est une description du produit</productDescription>
-    </product>
-    <productLabel>
-        <lkpContactContextId>51765</lkpContactContextId>
-    </productLabel>
+	<form>
+		<formIdentifier>CPS-SPC-0004.08</formIdentifier>
+		<formLang>512052</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52387</lkpReportTypeId>
+		<lkpPurposeId>545627</lkpPurposeId>
+		<caseNo>2016-000026</caseNo>
+		<lkpGovernanceId>50541</lkpGovernanceId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>52457</lkpCaseSubtypeId>
+		<prgrmId>1</prgrmId>
+		<lkpCaseTypeId>51604</lkpCaseTypeId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1532</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>51748</lkpContactContextId>
+		<personName>Jane Doe</personName>
+		<telephoneNumber>222-222-5555</telephoneNumber>
+		<lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
+		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+		<email>jane&#x27;doe@hotmail.com</email>
+	</submitter>
+	<incident>
+		<affectedPersons>
+			<affectedPerson>
+				<lkpIncidentTypeId>52457</lkpIncidentTypeId>
+				<lkpInjuryTypeId>52135</lkpInjuryTypeId>
+				<lkpTreatmentTypeId>52308</lkpTreatmentTypeId>
+				<incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+			</affectedPerson>
+		</affectedPersons>
+		<incidentDescription>Incident mineur</incidentDescription>
+	</incident>
+	<product>
+		<productBrandName>Produit ABC</productBrandName>
+		<modelNumber>460982</modelNumber>
+		<serialNumber>6E4FA52E</serialNumber>
+		<upc>075020020345</upc>
+		<certification>SCF1701</certification>
+		<productDescription>Ceci est une description du produit
+		</productDescription>
+	</product>
+	<productLabel>
+		<lkpContactContextId>51765</lkpContactContextId>
+	</productLabel>
+	<whereGotPrdct>
+		<lkpContactContextId>51747</lkpContactContextId>
+		<organizationName>Jean Coutu</organizationName>
+		<address>1363, rue Belvédère Sud</address>
+		<city>Sherbrooke</city>
+		<postalCode>J1H 4E4</postalCode>
+		<faxNumber>819 565-2054</faxNumber>
+		<countryOfOrigin>Angleterre</countryOfOrigin>
+	</whereGotPrdct>
+	<measure>
+		<correctiveMeasureRquiredFlg>1502</correctiveMeasureRquiredFlg>
+	</measure>
 </package>

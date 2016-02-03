@@ -18,7 +18,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_reportPurposes_lkpPurposeId</td>
+	<td>id=report_lkpPurposeId</td>
 	<td>label=14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)</td>
 </tr>
 <tr>

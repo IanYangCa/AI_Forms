@@ -6,9 +6,7 @@
     </form>
     <report>
         <lkpReportTypeId>52386</lkpReportTypeId>
-        <reportPurposes>
-            <lkpPurposeId>545623</lkpPurposeId>
-        </reportPurposes>
+        <lkpPurposeId>545623</lkpPurposeId>
         <submitterFileNumber>fre11111111</submitterFileNumber>
         <lkpGovernanceId>50536</lkpGovernanceId>
     </report>
