@@ -595,14 +595,14 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">	    		
 								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals"/>
+					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals."/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals" />
+					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals." />
 			   					</div>
 					    	</div>
 					    </div>					   
@@ -743,7 +743,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	              	<p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. 
 	              	Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
 	                  <div id="saveData">
-	                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxfd)</a>
+	                      <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxs)</a>
 	                  </div>
 	              </div>
 	              <br><br><br>

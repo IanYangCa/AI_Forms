@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/FD-DA-0001.08">
+    <form>
+        <formIdentifier>FD-DA-0002.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpPurposeId>545626</lkpPurposeId>
+    </report>
+    <submission>
+        <lkpCaseTypeId>531125</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpCaseSubtypeId>531130</lkpCaseSubtypeId>
+        <prgrmId>2</prgrmId>
+        <lkpSubmissionTypeId>1535</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>531062</lkpContactContextId>
+        <organizationName>Abbott</organizationName>
+        <address>100 Abbott Park Road</address>
+        <city>Abbott Park</city>
+        <postalCode>60064-3500</postalCode>
+        <country>États-Unis</country>
+        <provinceRegion>Illinois</provinceRegion>
+        <personName>LAWRENCE BLYN</personName>
+        <email>info@abbott.com</email>
+        <telephoneNumber>(224) 667-6100</telephoneNumber>
+    </submitter>
+    <product>
+        <lkpProductTypeId>1</lkpProductTypeId>
+        <productBrandName>Similac® Protéines fractionnées est notre préparation douce pour le bedon et facile à digérer†.</productBrandName>
+        <productDescription>Similac® Protéines fractionnées est notre préparation douce pour le bedon et facile à digérer†. Enrichie d’oméga-3 (DHA) et d’oméga-6 (ARA), elle est faite à 100 % de protéines de lactosérum fractionnées en particules plus petites. Elle est conçue pour être facile à digérer†, même par un petit bedon de bébé. Faite à 100 % de protéines de lactosérum déjà fractionnées en particules plus petites DHA, un acide gras oméga-3 qui favorise le développement physique normal du cerveau et des yeux Mélange breveté de nucléotides (72 mg/L) Sans oléine d'huile de palme Sans gluten Cascher</productDescription>
+    </product>
+    <documents>
+        <document>
+            <fileName>radar_attachment_test.txt</fileName>
+            <lkpInfoResourceTypeId>531067</lkpInfoResourceTypeId>
+            <infoResourceTitle>Test</infoResourceTitle>
+        </document>
+    </documents>
+</package>

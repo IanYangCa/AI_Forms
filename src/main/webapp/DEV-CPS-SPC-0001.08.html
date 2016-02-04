@@ -391,7 +391,7 @@
             </div>
             <div class="row">
                 <div class="form-group">
-                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.affectedPersons"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person
+                    <div ng-show="incident.totalAffectedPersons.size < 10"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person
                     </button></div>
                 </div>
             </div>
@@ -830,7 +830,7 @@
 		                  </div>
                           <div class="col-md-9 pull-right">
                                 <div class="form-group">
-                                     <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
+                                     <label for="form_submissionNo"><span class="field-name">Submission Number</span></label>
                                      <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                           </div>
@@ -842,7 +842,7 @@
             <div>
                 <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
                 <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxs Format)</a>
                 </div>
             </div>
             <br><br><br>

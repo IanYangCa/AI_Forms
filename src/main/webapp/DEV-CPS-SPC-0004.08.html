@@ -139,10 +139,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   <div class="wb-frmvld" common-message-display>
       <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
             novalidate ng-submit="submitForm()">
-
+    <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
     <div class="report">
-         <h2>Rapport - Section 1</h2>
-         <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+         <h2>Rapport - Section 1</h2>         
          <div class="row">
               <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
@@ -175,19 +174,15 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                </div>
                <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="report_reportPurposes_lkpPurposeId" class="required"><span class="field-name">Objet du rapport</span> <strong class="required">(required)</strong></label>
-                         <select class="form-control" id="report_reportPurposes_lkpPurposeId" name="report_reportPurposes_lkpPurposeId" 
-                                    ng-model="report.reportPurposes.lkpPurposeId" required>
-                                <option value="">Sélectionnez un objet du rapport</option>
+                    <div class="form-group"><label for="report_lkpPurposeId" class="required"><span class="field-name">Objet du rapport</span> <strong class="required">(required)</strong></label>
+                         <select class="form-control" id="report_lkpPurposeId" name="report_lkpPurposeId" 
+                                    ng-model="report.lkpPurposeId" required>
+                                <option value="">Sélectionnez l'objet du rapport</option>
                                 <option ng-repeat="obj in lstReportPurposesF" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>                   
                </div>
-          </div>
-        <br>
-        <p><small>Remarque : Si vous avez reçu cette déclaration d'un client, vous trouverez vos renseignements à la section 6. Si vous transmettez cette déclaration à Santé Canada sans en modifier le contenu,</small>
-            <a href="#section6" title="Si vous transmettez cette déclaration à Santé Canada sans en modifier le contenu, rendez-vous à l'Endroit où vous avez obtenu le produit - Section 6. (lien interne)" >rendez-vous à l'Endroit où vous avez obtenu le produit - Section 6.</a>
-        </p>
+          </div>        
     </div>
 
     <div class="submitter">
@@ -244,7 +239,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
                          <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
                                     ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-                                <option value="">Sélectionnez une province</option>
+                                <option value="">Sélectionnez une province ou un territoire</option>
                                 <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>
@@ -328,7 +323,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <p><small>La <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
                 L'information ainsi recueillie doit servir au travail d'évaluation et de réduction des risques pour la santé ou la sécurité humaine associés aux produits de consommation. Le non-respect de la LCSPC
                 peut entraîner des poursuites.</small></p>
-                <p><small>Une partie de l'information à fournir peut constituer des renseignements personnels au sens de la <em>Loi sur la protection des renseignements personnels</em>.  Les renseignements personnels demandés dans le cadre de cette présentation sont recueillis 
+                <p><small>Une partie de l'information à fournir peut constituer des renseignements personnels au sens de la <em>Loi sur la protection des renseignements personnels</em>.  Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis 
                 en vertu de la <em>Loi sur le ministère de la Santé</em> aux fins de l'exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des
                 tendances à cet égard.</small></p>
                 <p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <em>Loi sur la protection des renseignements personnels</em> qui autorise la communication de tels renseignements dans
@@ -343,7 +338,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div id="person">
             <p><small>Vous pouvez rapporter jusqu'à 10 personnes affectées. Veuillez entrer en premier la personne la plus affectée.</small></p>
             </div>
-            <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
+            <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton << Ajouter une personne >> pour ajouter une personne. Cliquez sur le bouton << Enlever personne >> pour enlever une personne.</small></p>
 
             <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
                 <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
@@ -439,7 +434,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="form-group">
-                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.affectedPersons"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+                    <div ng-show="incident.totalAffectedPersons.size < 10"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
                     </button></div>
                 </div>
             </div>
@@ -485,13 +480,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_dateCode"><span class="field-name">Codes dateurs</span></label>
-                         <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Codes dateurs" maxlength="50" size="60"/>
+                    <div class="form-group"><label for="product_dateCode"><span class="field-name">Codes dateur</span></label>
+                         <input class="form-control" type="text" id="product_dateCode" name="product_dateCode" ng-model="product.dateCode" placeholder="Codes dateur" maxlength="50" size="60"/>
                    </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="product_upc"><span class="field-name">Code universel de produit (CUP) -- Code à barres</span></label>
-                         <input class="form-control" type="text" id="product_upc" name="product_upc" ng-model="product.upc" placeholder="CUP / Code à barres" maxlength="20"/>
+                         <input class="form-control" type="text" id="product_upc" name="product_upc" ng-model="product.upc" placeholder="CUP ou Code à barres" maxlength="20"/>
                    </div>
                 </div>
             </div>
@@ -523,7 +518,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                ng-init="productLabel.lkpContactContextId='51765'" value="51765">
         <div class="row">
             <div class="col-md-6 pull-left">
-                 <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Nom de l'entreprise (figurant sur l'étiquette)</span></label>
+                 <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span></label>
                       <textarea class="form-control" id="productLabel_organizationName" name="productLabel_organizationName" ng-model="productLabel.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
                 </div>
             </div>
@@ -573,7 +568,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div ng-show="productLabel.lstCountry=='Canada'"><label for="productLabel_lstProvince"><span class="field-name">Province</span></label>
                          <select class="form-control" id="productLabel_lstProvince" name="productLabel_lstProvince" ng-model="productLabel.lstProvince" 
 		                                    ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
-                                <option value="">Sélectionnez une province</option>
+                                <option value="">Sélectionnez une province ou un territoire</option>
                                 <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>
@@ -692,7 +687,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                    <div ng-show="whereGotPrdct.lstCountry=='Canada'"><label for="whereGotPrdct_lstProvince"><span class="field-name">Province</span></label>
 	                         <select class="form-control" id="whereGotPrdct_lstProvince" name="whereGotPrdct_lstProvince" ng-model="whereGotPrdct.lstProvince" 
 	                                    ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
-	                                <option value="">Sélectionnez une province</option>
+	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                     </div>
@@ -815,7 +810,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <h2>Mesures et d'autres produits - Section 7</h2>
              <div class="form-group"><label for="measure_correctiveMeasureRquiredFlg"><span class="field-name">Selon vous, des mesures correctives doivent-elles être apportées</span></label>
                    <select class="form-control" id="measure_correctiveMeasureRquiredFlg" name="measure_correctiveMeasureRquiredFlg" ng-model="measure.correctiveMeasureRquiredFlg">
-                                <option value="">Sélectionnez si mesures correctives apportées</option>
+                                <option value="">Sélectionnez oui ou non</option>
                                 <option ng-repeat="obj in lstCorrectiveMeasureF" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
              </div>
@@ -823,7 +818,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Expliquez pourquoi aucune mesure corrective n'est requise OU fournissez des précisions concernant les mesures correctives</span></label><br>
                          <small>Caractères restants : <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" placeholder="Expliquez si mesures correctives nécesssaire ou pas" rows="5" cols="100" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" placeholder="Expliquez si des mesures correctives sont nécesssaire ou pas" rows="5" cols="100" maxlength="2000"></textarea>
                      </div>
                 </div>
             </div>
@@ -972,7 +967,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
               <div>
               	<p>Pour télécharger les données du formulaire actuels localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
                   <div id="saveData">
-                      <a id="formDataLink" download="formdata.hcxfd" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données (format hcxfd)</a>
+                      <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données (format hcxs)</a>
                   </div>
               </div>
               <br><br><br>

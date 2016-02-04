@@ -396,7 +396,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="form-group">
-                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
+                    <div ng-show="incident.totalAffectedPersons.size < 10"><button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne
                     </button></div>
                 </div>
             </div>
@@ -851,7 +851,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div>
                 <p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
                 <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données du formulaire (format hcxfd)</a>
+                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données du formulaire (format hcxs)</a>
                 </div>
             </div>
             <br><br><br>

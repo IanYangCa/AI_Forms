@@ -588,14 +588,14 @@ related to children's, household, cosmetic and recreational products">
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration %</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Lower Concentration %: Value between 0 and 100, accepts decimal points"/>
+				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Lower Concentration %: Value between 0 and 100, accepts decimal points."/>
 		   					</div>
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration %</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Upper Concentration %: Value between 0 and 100, accepts decimal points" />
+				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Limit%" required min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Upper Concentration %: Value between 0 and 100, accepts decimal points." />
 		   					</div>
 				    	</div>
 				    </div>				  
@@ -713,7 +713,7 @@ related to children's, household, cosmetic and recreational products">
                               <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
                           </div>                               
                           <div class="col-md-9 pull-right">   
-                               <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
+                               <label for="form_submissionNo"><span class="field-name">Submission Number</span></label>
                                <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                            </div>  
                     </div>                   
@@ -725,7 +725,7 @@ related to children's, household, cosmetic and recreational products">
             <div>
                 <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
                 <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxs Format)</a>
                 </div>
             </div>
             <br><br><br>

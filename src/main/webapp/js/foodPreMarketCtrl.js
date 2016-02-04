@@ -32,7 +32,6 @@ formApp.directive('checkFoodType', function(){
 					{
 			    	 	scope.product.lkpProductTypeId=subjecttTypeSubstance;
 			    	 	scope.submission.subjectDefId=subjecttTypeSubstance;
-			    	 	
 					}
 					else if(foodType=='531125')
 					{
@@ -50,9 +49,9 @@ formApp.directive('checkFoodType', function(){
 						scope.submission.subjectDefId=subjectTypeProduct;
 					}
 					else
-						{
+					{
 						scope.product.lkpProductTypeId="";
-						}
+					}
 		      });
 		    }
 		  }
@@ -121,7 +120,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
 	//This is to watch the value changes for the totalFileSize scope variable that tracks the size of the total number of documents uploaded to the form
-	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have atleast one document attached to the form.
+	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have at least one document attached to the form.
 	 $scope.$watch('totalFileSize', function( newValue, oldValue ){		   
 		   angular.element("#document_size_temp").val(newValue.size);		  
 		   if(newValue.size!=oldValue.size)
@@ -143,16 +142,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   }			
 		  }, true);
 	
-	  $scope.isAutoFill=false; 
+	$scope.isAutoFill=false; 
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
 	//new
 	if(angular.element('#uuid').length)
-		{
-
-	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+	{
+		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);

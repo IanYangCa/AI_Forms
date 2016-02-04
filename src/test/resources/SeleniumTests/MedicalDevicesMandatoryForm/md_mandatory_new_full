@@ -138,6 +138,11 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>id=complainant_postalCode</td>
+	<td>789600</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=incident_incidentOccuredDate</td>
 	<td>2015-03-05</td>
 </tr>
@@ -500,6 +505,11 @@
 	<td>type</td>
 	<td>id=organization_city_01</td>
 	<td>Calgary</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=organization_postalCode_01</td>
+	<td>P5P 5Q5</td>
 </tr>
 <tr>
 	<td>select</td>
