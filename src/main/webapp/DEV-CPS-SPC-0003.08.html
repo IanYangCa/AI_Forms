@@ -888,7 +888,9 @@ content related to children's, household, cosmetic and recreational products">
                                   <option ng-repeat="obj in lstHowAwares" value="{{obj.id}}">{{obj.name}}</option>
                          </select>
                     </div>
-                    <div><h3>How to submit your incident report </h3></div>
+	</div>
+	<div id="submitForm">                    
+                    <div><h2>How to submit your {{submitTitleInsertIND}} report - Section 10</h2></div>
                     <div class="form-group">
                         <label for="admin_submitOption" class="required"><span class="field-name">Submit Options</span> <strong class="required">(required)</strong></label>
                                <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
@@ -897,93 +899,29 @@ content related to children's, household, cosmetic and recreational products">
                                 </select>                        
                     </div>                    
                     <div  ng-show="admin.submitOption==2">
-                            <p> Mail/courier the printed report to:
-                                Incident Report - Consumer Product Safety Directorate<br>
-                                Health Canada<br>
-                                269 Laurier Avenue West<br>
-                                Ottawa, ON, Canada, K1A 0K9<br>
-                                Address Locator: 4907E<br>
-                            <p>
+                    <div common-submit-print></div>
                     </div>
                     <div  ng-show="admin.submitOption==0">
-								<p>	To submit online follow these steps:<br><br>
-									Before you begin, ensure your internet connection is active.<br>
-									<ol>
-										<li> Click the Proceed to Submit button.
-											<ul>  
-												<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
-												<li> A Case and a Submission Number will appear on your form.</li>
-											</ul>
-										</li>
-										<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
-											<ul>  
-												<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
-												<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
-											</ul>
-										</li>
-										<li>Use the Browse button to select your newly saved form and upload it.</li>
-										<li>Click on the Submit Form button.
-											<ul>  
-												<li> Once the confirmation is received, close the browser and the form.</li>												
-											</ul>
-										</li>
-									</ol>
-									It is recommended to keep a copy for your own records.<br>
-									Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
-							</p>
+
+							  <div common-submit-online-incident-report></div>
+								<div common-submit-online-medical-report></div>
+
+
 		  		    </div>
-                    <div class="row">
-                            <div class="col-md-3 pull-right">
+                   <div class="row">
+                            <div class="col-md-3 pull-left">
                                 <div class="form-group">
                                         <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
                                         <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0003.08" readonly="readonly"><br>
                                 </div>
                              </div>
                     </div>
-                    <div class="row">
-                            <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
-                            <div class="col-md-3 pull-left">
-                                <div class="form-group">
-                                            <label for="form_assignCaseNo"><span class="field-name">Case Number</span></label>
-                                            <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
-                                </div>
-                            </div>
-                            <div class="col-md-9 pull-right">
-                                <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
-                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
-                                </div>
-                            </div>
-                    </div>
     </div>
+	<div id="SaveOrExport">
+		<div common-save-view-report-main></div>
+	</div>
+       		
 
-    <div id="submit">
-        <input type="submit" ng-disabled="isAutoFill" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-    </div>
-    <br><br><br>
-
-    <div class="panel panel-primary" ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
-        <div class="panel-body">
-            <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
-                <div id="saveData">
-                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
-                </div>
-            </div>
-            <br><br><br>
-            <div>
-                <p>To load previously saved form data into the current form please select the file using the Browse button, and then click on the Import Form Data button. Note this will overwrite the data on the current form.</p>
-                <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Import Form Data
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
     </form>
   </div>
 

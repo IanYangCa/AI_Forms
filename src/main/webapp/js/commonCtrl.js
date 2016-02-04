@@ -25,13 +25,36 @@ angular.module('commonCtrl').directive('hcformDatepicker', function ($parse,$fil
         });
     }
 });
+angular.module('commonCtrl').directive('commonSubmitOnlineIncidentReport', function() {
+	return{templateUrl:'howToSubmitOnlineOption1a.html'};
+});
+angular.module('commonCtrl').directive('commonSubmitOnlineMedicalReport', function() {
+	return{templateUrl:'howToSubmitOnlineOption1b.html'};
+});
+angular.module('commonCtrl').directive('commonSubmitOnlineExplanation', function() {
+	return{templateUrl:'howToSubmitOptionExplanationAndButton.html'};
+});
+angular.module('commonCtrl').directive('commonSubmitPrint', function() {
+	return{templateUrl:'howToSubmitPrintOption.html'};
+});
+angular.module('commonCtrl').directive('commonSaveReport', function() {
+	return{templateUrl:'saveReportCommon.html'};
+});
+angular.module('commonCtrl').directive('commonViewReport', function() {
+	return{templateUrl:'viewOrEditReport.html'};
+});
+angular.module('commonCtrl').directive('commonSaveViewReportMain', function() {
+	return{templateUrl:'saveViewReportMain.html'};
+});
+
+
 
 angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	return {	
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -65,7 +88,51 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.deleteDocumentMsg = "document";
 					$scope.deleteAllDocumentsMsg ="documents";
 					
-				
+					$scope.submitTitleInsertCOS=commonCtrlMessages.submitTitleInsertCOS_en;
+					$scope.submitTitleInsertIND=commonCtrlMessages.submitTitleInsertIND_en;
+					$scope.submitTitleInsertCOSUM=commonCtrlMessages.submitTitleInsertCOSUM_en;
+					$scope.submitTitleInsertFOOD=commonCtrlMessages.submitTitleInsertFOOD_en;
+					$scope.submitTitleInsertTRANS=	commonCtrlMessages.submitTitleInsertTRANS_en;
+					$scope.submitTitleInsertMAND=commonCtrlMessages.submitTitleInsertMAND_en;
+					$scope.submitTitleInsertRECALL=commonCtrlMessages.submitTitleInsertRECALL_en;
+					$scope.submitTitleInsertVOL=commonCtrlMessages.submitTitleInsertVOL_en;
+					
+					
+					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_en;	
+					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_en;
+					
+					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_en;
+					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
+					$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_en;
+					$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_en;
+					
+					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
+					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
+					$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
+					
+					$scope.howToViewFormMsg1=commonCtrlMessages.howToViewFormMsg1_en;
+					$scope.howToViewFormMsg2=commonCtrlMessages.howToViewFormMsg2_en;
+					$scope.howToViewFormMsg3=commonCtrlMessages.howToViewFormMsg3_en;
+					$scope.howToViewFormMsg4=commonCtrlMessages.howToViewFormMsg4_en;
+					$scope.howToViewFormMsg5=commonCtrlMessages.howToViewFormMsg5_en;
+					$scope.howToViewFormMsg6=commonCtrlMessages.howToViewFormMsg6_en;
+					$scope.howToViewFormMsg7=commonCtrlMessages.howToViewFormMsg7_en;
+					$scope.howToViewFormMsg8=commonCtrlMessages.howToViewFormMsg8_en;
+					
+					$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_en;
+					$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_en;
+					$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_en;
+					$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_en;
+					$scope.howToSaveFormMsg5=commonCtrlMessages.howToSaveFormMsg5_en;
+					$scope.howToSaveFormMsg6=commonCtrlMessages.howToSaveFormMsg6_en;
+					$scope.howToSaveFormLinkMsg=commonCtrlMessages.howToSaveFormLinkMsg_en;
+					$scope.howToViewformButton=commonCtrlMessages.howToViewformButton_en;
+					
+					$scope.TIPSMsg=commonCtrlMessages.TIPSMsg_en;
+					$scope.howToViewFormHeader=commonCtrlMessages.howToViewFormHeader_en;
+					$scope.howToSaveFormHeader=commonCtrlMessages.howToSaveFormHeader_en;
+					$scope.informationTextMsg=commonCtrlMessages.informationTextMsg_en;
+					$scope.reportTextMsg=commonCtrlMessages.reportTextMsg_en;
 				}
 				else if (language=='fr')
 				{
@@ -94,6 +161,54 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					// CONFIRM BOX MESSAGES
 					$scope.deleteDocumentMsg = "document (fr)";
 					$scope.deleteAllDocumentsMsg ="documents (fr)";
+					
+					$scope.submitTitleInsertCOS=commonCtrlMessages.submitTitleInsertCOS_fr;
+					$scope.submitTitleInsertIND=commonCtrlMessages.submitTitleInsertIND_fr;
+					$scope.submitTitleInsertCOSUM=commonCtrlMessages.submitTitleInsertCOSUM_fr;
+					$scope.submitTitleInsertFOOD=commonCtrlMessages.submitTitleInsertFOOD_fr;
+					$scope.submitTitleInsertTRANS=commonCtrlMessages.submitTitleInsertTRANS_fr;
+					$scope.submitTitleInsertMAND=commonCtrlMessages.submitTitleInsertMAND_fr;
+					$scope.submitTitleInsertRECALL=commonCtrlMessages.submitTitleInsertRECALL_fr;
+					$scope.submitTitleInsertVOL=commonCtrlMessages.submitTitleInsertVOL_fr;
+
+					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
+					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
+					
+					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_fr;
+					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
+					$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_fr;
+					$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_fr;
+					
+			
+				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
+				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_fr;
+				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_fr;
+				
+				$scope.howToViewFormMsg1=commonCtrlMessages.howToViewFormMsg1_fr;
+				$scope.howToViewFormMsg2=commonCtrlMessages.howToViewFormMsg2_fr;
+				$scope.howToViewFormMsg3=commonCtrlMessages.howToViewFormMsg3_fr;
+				$scope.howToViewFormMsg4=commonCtrlMessages.howToViewFormMsg4_fr;
+				$scope.howToViewFormMsg5=commonCtrlMessages.howToViewFormMsg5_fr;
+				$scope.howToViewFormMsg6=commonCtrlMessages.howToViewFormMsg6_fr;
+				$scope.howToViewFormMsg7=commonCtrlMessages.howToViewFormMsg7_fr;
+				$scope.howToViewFormMsg8=commonCtrlMessages.howToViewFormMsg8_fr;
+				
+				$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_fr;
+				$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_fr;
+				$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_fr;
+				$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_fr;
+				$scope.howToSaveFormMsg5=commonCtrlMessages.howToSaveFormMsg5_fr;
+				$scope.howToSaveFormMsg6=commonCtrlMessages.howToSaveFormMsg6_fr;
+				$scope.howToSaveFormLinkMsg=commonCtrlMessages.howToSaveFormLinkMsg_fr;
+				$scope.howToViewformButton=commonCtrlMessages.howToViewformButton_fr;
+	
+				$scope.TIPSMsg=commonCtrlMessages.TIPSMsg_fr;
+				$scope.howToViewFormHeader=commonCtrlMessages.howToViewFormHeader_fr;
+				$scope.howToSaveFormHeader=commonCtrlMessages.howToSaveFormHeader_fr;
+				$scope.informationTextMsg=commonCtrlMessages.informationTextMsg_fr;
+
+				$scope.reportTextMsg=ommonCtrlMessages.reportTextMsg_fr;
+				$scope.informationTextMsg=commonCtrlMessages.informationTextMsg_fr;
 				}
 	   		}
 		};
@@ -1278,7 +1393,91 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		totalFileSizeMaxExceedMsg_fr : '****Taille maximale permise atteinte.  Fichier(s) ne peut pas être téléchargé(s).  Taille maximale permise ne peut excéder 70Mo****(fr)',
 		singleFileSizeMaxExceedMsg_fr :'****Taille maximale permise atteinte pour un fichier.  Fichier ne peut pas être téléchargé. Taille maximale permise pour un fichier est de 6Mo****(fr)',
 		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** (fr)',
-		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)'
+		fileUploadSuccessMsg_fr:'************Fichier téléchargé avec succès***********(fr)',
+			
+		submitTitleInsertCOS_en :'Cosmetic Notification',
+	submitTitleInsertIND_en :'Industry',
+	submitTitleInsertCOSUM_en :'Consumer',
+	submitTitleInsertFOOD_en :'Pre-Market Application for Food Products',
+	submitTitleInsertTRANS_en:'Additional documents submission',
+	submitTitleInsertMAND_en:'Medical Devices - Mandatory reporting',
+	submitTitleInsertRECALL_en:'Medical Devices - Complainant',
+	submitTitleInsertVOL_en:'Medical Devices - Recall',
+	
+	caseAndSbmssnNoMsgIncidentForms_en:'The case and submission numbers are assigned by Health Canada when you submit the form online.',	
+	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
+	
+
+	
+	submitTitleInsertCOS_fr:'Cosmetic Notification (fr)',
+	submitTitleInsertIND_fr:'Industry (fr)',
+	submitTitleInsertCOSUM_fr:'Consumer (fr)',
+	submitTitleInsertFOOD_fr:'Pre-Market Application for Food Products (fr)',
+	submitTitleInsertTRANS_fr:'Additional documents submission (fr)',
+	submitTitleInsertMAND_fr:'Medical Devices - Mandatory reporting (fr)',
+	submitTitleInsertRECALL_fr:'Medical Devices - Complainant (fr)',
+	submitTitleInsertVOL_fr:'Medical Devices - Recall (fr)',
+	
+	caseAndSbmssnNoMsgIncidentForms_fr:'The case and submission numbers are assigned by Health Canada when you submit the form online. (fr)',	
+	caseAndSbmssnNoMsgMedicalForms_fr:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.(fr)',
+
+	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
+	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
+	howToSubmitSectionBulletMsg3_en:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.',
+	howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details',
+	
+	howToSubmitSectionBulletMsg1_fr:'Click the "Proceed to Submit" button below.(fr)',
+	howToSubmitSectionBulletMsg2_fr:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.(fr)',
+	howToSubmitSectionBulletMsg3_fr:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.(fr)',
+	howToSubmitSectionBulletMsg4_fr:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details.(fr)',
+	
+	howToViewFormHeader_en:'Viewing Or Editing A Previously Saved',
+	howToViewFormMsg1_en:'As the online form is not saved with the Incident Report&quot s information, ensure that online form for the Incident Report for Industry is presented in your browser',
+	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse" button below.',
+	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',
+	howToViewFormMsg4_en:'Next, click on the "Upload Information" button below.',
+	howToViewFormMsg5_en:'The information previously saved will be presented in the online form.',
+	howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details',
+	howToViewFormMsg7_en:'Ensure the online form is empty (does not contain information from another Incident Report) BEFORE you upload your information file.',
+	howToViewFormMsg8_en:'In order for others to view OR edit the content of your Incident Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file your forwarded to them',
+	howToViewformButton_en:' Upload Information',
+	
+	howToViewFormHeader_fr:'Viewing Or Editing A Previously Saved(fr)',
+	howToViewFormMsg1_fr:'As the online form is not saved with the Incident Report&quot s information, ensure that online form for the Incident Report for Industry is presented in your browser (fr)',
+	howToViewFormMsg2_fr:'Select the information file you previously saved on your computer, using the "Browse" button below.(fr)',
+	howToViewFormMsg3_fr:'The file name of the selected file will be displayed at the right of the "Browse" button.(fr)',
+	howToViewFormMsg4_fr:'Next, click on the "Upload Information" button below.(fr)',
+	howToViewFormMsg5_fr:'The information previously saved will be presented in the online form.(fr)',
+	howToViewFormMsg6_fr:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details(fr)',
+	howToViewFormMsg7_fr:'Ensure the online form is empty (does not contain information from another Incident Report) BEFORE you upload your information file.(fr)',
+	howToViewFormMsg8_fr:'In order for others to view OR edit the content of your Incident Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file your forwarded to them (fr)',
+	howToViewformButton_fr:' Upload Information(fr)',
+	
+	howToSaveFormHeader_en:'Saving Your',
+	howToSaveFormMsg1_en:'To save your online form information on your computer, right click on',
+	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as...',
+	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form&quots information can b e saved on your computer. The file extension used is &quot.hcxs',
+	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time',
+	howToSaveFormMsg5_en:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.',
+	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
+	howToSaveFormLinkMsg_en:'Click here to save current form data (hcxfd Format)',
+	
+	howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
+	howToSaveFormMsg1_fr:'To save your online form information on your computer, right click on(fr)',
+	howToSaveFormMsg2_fr:'From the pop-up menu presented, left click on option "Save as...(fr)',
+	howToSaveFormMsg3_fr:'Using the "Save As" pop-up window now presented, choose where your online form&quots information can b e saved on your computer. The file extension used is &quot.hcxs(fr)',
+	howToSaveFormMsg4_fr:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time(fr)',
+	howToSaveFormMsg5_fr:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.(fr)',
+	howToSaveFormMsg6_fr:'To make it easier to find your file later you can also include the Product Name in the file name.(fr)',
+	howToSaveFormLinkMsg_fr:'Click here to save current form data (hcxfd Format)(fr)',
+	reportTextMsg_en:'Report',
+	reportTextMsg_fr:'Report(fr)',
+	informationTextMsg_en:'Information',
+	informationTextMsg_fr:'Information(fr)',
+	TIPSMsg_en:'TIPS',
+	TIPSMsg_fr:'TIPS(fr)',
+	
+	
 	};
 });
 	
@@ -1300,7 +1499,15 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		fileNameMsg_fr:'Nom de fichier',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
-		docTypeReminderMsg_fr:'Rappel'
+		docTypeReminderMsg_fr:'Rappel',
+			
+			submitProceedBtn_en:'Proceed to Submit',
+			caseNumberTextBox_en:'Case Number',
+			submissionNumberTextBox_en:'Submission Number',
+			
+			submitProceedBtn_fr:'Proceed to Submit(fr)',
+			caseNumberTextBox_fr:'Case Number(fr)',
+			submissionNumberTextBox_fr:'Submission Number(fr)',
 	};
 });
 
