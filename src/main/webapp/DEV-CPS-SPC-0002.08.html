@@ -134,7 +134,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 </div>
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs</h1>
-  <div class="wb-frmvld" common-message-display>
+  <div class="wb-frmvld" common-message-display set-text-consum>
 	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off" 
 	      novalidate ng-submit="submitForm()">
 	      
@@ -697,15 +697,37 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 
     <div id="document">
             <h2>Documents et photographies - Section 7</h2>
-            <p><small>Ajouter toute information supplémentaire sous votre contrôle sur l'incident.</small></p>
-            <p><small>N'utilisez qu'un sous-formulaire par pièce jointe. Cliquez sur le bouton Parcourir pour chercher un fichier que vous désirez joindre au formulaire. Un message apparaîtra si le nom de votre fichier
-            comprend plus de 50 caractères. Si tel est le cas, vous devrez le renommer à partir de votre ordinateur puis vous devriez arriver à le joindre au formulaire. Veuillez noter que si vous joignez un
-            fichier exécutable (*.exe) ou compressé (*.zip) votre soumission sera rejetée sans préavis dans le cadre du processus de sécurité mis en place pour protéger nos systèmes contre les virus et les
-            logiciels malveillants. Cliquez sur le bouton Joindre un autre fichier pour ajouter un fichier. Cliquez sur le bouton Enlever pour enlever un fichier. Un sous-formulaire est déjà fourni.</small></p>
+            <p><small>Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.</small></p>
 
             <div class="panel panel-primary">
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
                 <div class="panel-body">
+                  <div id="DocumentInstructions">
+		                  <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                   		<div common-attach-document></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                    	<div common-document-size></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                    	<div common-documents-not-accepted></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                   		<div common-remove-document></div>
+                     </div>
+                </div>
+            </div>  
+                </div>
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                          <input type="file" class="clearFileName" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                          <span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
@@ -758,114 +780,35 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				  		   </div>
 				     </div>
 				 </div>		  		    	  		   
-		  		 <div><h3>Comment soumettre le rapport d'incident </h3></div> 
-		  		     <div class="form-group"><label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre</span> <strong class="required">(obligatoire)</strong></label>
-		    					<select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
-		    						<option value="">Sélectionnez une option pour soumettre</option>
-		  							<option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
-		  						</select>		  						
-		  		     </div>		  		      
-		  		     <div ng-show="admin.submitOption==1">
-			  		      	<p>	Envoyez-le CD/DVD par courrier ou messagerie à :<br><br>
-								Rapport d'incident - Direction de la sécurité des produits de consommation<br>
-								Santé Canada,<br>
-								269 Avenue Laurier Ouest<br>
-								Ottawa (Ontario)<br>
-								K1A 0K9<br>
-								Indice de l'adresse : 4909A<br>
-							</p>
-		 			 </div>
-					 <div ng-show="admin.submitOption==2">
-							<p>	Envoyez-le par courrier ou messagerie à :<br><br>
-								Rapport d'incident - Direction de la sécurité des produits de consommation<br>
-								Santé Canada,<br>
-								269 Avenue Laurier Ouest<br>
-								Ottawa (Ontario)<br>
-								K1A 0K9<br>
-								Indice de l'adresse : 4909A<br>
-							</p>
-		  		      </div>
-		  		      <div ng-show="admin.submitOption==0">
-							<p>	Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
-								Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
-								<ol>
-									<li> Cliquez sur le bouton Procéder à la soumission.
-										<ul>  
-											<li> Les champs obligatoires du formulaire et la limite maximale de la taille du fichier (70 Mo) seront vérifiés.</li>
-											<li> Un numéro de cas et de soumission apparaîtront sur le formulaire.</li>
-										</ul>
-									</li>
-									<li> Le formulaire devra être enregistré sur votre ordinateur local. Assurez-vous de vous rappeler l'emplacement de votre formulaire sur votre PC ou réseau.<br>
-										<ul>  
-											<li> Le navigateur web ouvrira la page Web sécurisée Santé Canada - Soumettre un formulaire.</li>
-											<li> Si la page web n'ouvre pas, allez au http://10.148.178.152:8083/Upload-Televersement/index-fra.jsp</li>
-										</ul>
-									</li>
-									<li>Cliquez sur le bouton Parcourir et choisissez le formulaire que vous avez enregistré sur votre ordinateur.</li>
-									<li>Cliquez sur le bouton Soumettre le formulaire.
-										<ul>  
-											<li> Une fois la confirmation reçue, fermez le navigateur et le formulaire.</li>
-										</ul>
-									</li>
-								</ol>
-								Il est recommandé de conserver une copie pour vos dossiers.<br>
-								S'il vous plaît noter que si vous choisissez de soumettre ce formulaire en ligne, Santé Canada ne garantit pas la sécurité de vos renseignements pendant qu'ils se déplacent
-								sur Internet.<br>
-							</p>
-		  		      </div>
-		  		      <div id="submit">
-        					<input type="submit" ng-disabled="isAutoFill" value="Procéder à la soumission" class="pull-right btn btn-primary">
-   					 </div>
-    				 <br><br>
-		  		     <div class="row">
-			  		      	 <div class="col-md-6 pull-left">
-			  		      	      <p>Les numéros de cas et de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.</p>
-			  		      	 </div> 
-			  		      	<div class="col-md-6 pull-right">
-				  		      	<div class="form-group">
-				  		      			<label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
-				  		      			<input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
-				  		      	</div>
-			  		      	 </div>
-			  		      	
-			  		    </div>
-			  		    <div class="row">                             
-                             <div class="col-md-3 pull-left">
-                            	<div class="form-group">                              
-                                  	 <label for="form_assignCaseNo"><span class="field-name">Nº de cas</span></label>
-                                     <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly"/>
-                                </div>     
-                        	</div>
-                        	<div class="col-md-9 pull-right">
-                        		<div class="form-group">                          
-                                  	<label for="form_submissionNo"><span class="field-name">Nº de soumission</span></label>
-                                  	<input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
-                            	</div>
-                            </div>
-                        </div>
-	</div>
-    <br>
-	<div class="panel panel-primary" ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">Données de la soumission</h3></div>
-        <div class="panel-body">
-            <div>
-                <p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
-                <div id="saveData">
-                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données du formulaire (format hcxs)</a>
-                </div>
-            </div>
-            <br><br><br>
-            <div>
-                <p>Pour charger les données du formulaire enregistrées précédemment dans le formulaire actuel, veuillez sélectionner le fichier en utilisant le bouton « Parcourir » , puis cliquez sur le bouton « Importer les données  ». Veuillez noter que cela remplacera les données sur le formulaire actuel.</p>
-                <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Importer les données
-                    </button>
-                </div>
-            </div>
-        </div>
+		  </div>
+		  <div id="submitForm" >                    
+                    <div><h2>How to submit your {{submitTitleInsert.value}} report - Section 9</h2></div>
+                    <div class="form-group">
+                        <label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre</span> <strong class="required">(required)</strong></label>
+                               <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
+                                       <option value="">Sélectionnez une option pour soumettre</option>
+                                       <option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>                        
+                    </div>                    
+                    <div  ng-show="admin.submitOption==2">
+                    	<div common-submit-print></div>
+                    </div>
+                    <div  ng-show="admin.submitOption==0">
+						<div common-submit-online-incident-report></div>
+		  		    </div>
+                   <div class="row">
+                            <div class="col-md-3 pull-left">
+                                <div class="form-group">
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
+                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
+                                </div>
+                             </div>
+                    </div>
     </div>
+	<div id="SaveOrExport" >
+	
+		<div common-save-view-report-main></div>
+	</div>
     
     </form>
   </div>

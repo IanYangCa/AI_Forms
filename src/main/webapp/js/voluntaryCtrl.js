@@ -74,7 +74,6 @@ formApp.directive('checkProductType', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	
-		//new
 	  $scope.isAutoFill=false; 
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];

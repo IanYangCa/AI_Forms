@@ -453,6 +453,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     
     //----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+    
     $scope.report = {};
     
 	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 

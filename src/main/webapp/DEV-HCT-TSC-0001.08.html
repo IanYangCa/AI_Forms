@@ -132,7 +132,7 @@
 </div>	
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Form for submitting additional documents to Health Canada</h1>
- <div class="wb-frmvld" common-message-display>
+ <div class="wb-frmvld" common-message-display set-text-trans>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   	      novalidate ng-submit="submitForm()">
   	      
@@ -290,14 +290,36 @@
    	</div>   
     <div id="document">        
             <h2>Documents and Pictures - Section 3</h2>
-            <p><small>Add any additional information in your control regarding the incident.</small></p>
-            <p><small>Click on the browse button to add documents.  A document sub section will be added below for each new document</small></p>
-            <p><small>To add multiple documents at one time, click on browse button and when in document dialogue box highlight each document using shift key</small></p>
-            <p><small>Click on the Remove button to remove a document.</small></p>
-
+    <p>Add any additional information you wish to include in the Incident Report.</p>
             <div class="panel panel-primary">
                 <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
                 <div class="panel-body">
+                  <div id="DocumentInstructions">
+		                  <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                   		<div common-attach-document></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                    	<div common-document-size></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                    	<div common-documents-not-accepted></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                   		<div common-remove-document></div>
+                     </div>
+                </div>
+            </div>  
+                </div>
                     <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
                        
                             <input type="file" class="clearFileName" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
@@ -331,88 +353,23 @@
                 </div>
             </div>        
     </div> 
-   	<div id="admin">  	 	
-   			<h2>Submit the Form - Section 4</h2>
-		  	<div>
-				<p>	To submit online follow these steps:<br><br>
-					Before you begin, ensure your internet connection is active.<br>
-					<ol>
-						<li> Click the Proceed to Submit button.
-							<ul>  
-								<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
-								<li> A Case and a Submission Number will appear on your form.</li>
-							</ul>
-						</li>
-						<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
-							<ul>  
-								<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
-								<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
-							</ul>
-						</li>
-						<li>Use the Browse button to select your newly saved form and upload it.</li>
-						<li>Click on the Submit Form button.
-							<ul>  
-								 <li> Once the confirmation is received, close the browser and the form.</li>												
-							</ul>
-						</li>
-					</ol>									
-						It is recommended to keep a copy for your own records.<br>
-						Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
-				</p>
-		  	</div>
-		  	 <div id="submit">
-        				<input type="submit" ng-disabled="isAutoFill" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-    				</div>
-   					 <br><br>
-                    <div class="row">
-                         <div class="col-md-6 pull-left">
-                              <p>The case and submission numbers are assigned by Health Canada when you submit the form online.</p>
-                         </div>
-                         <div class="col-md-6 pull-right">
-                              <div class="form-group">                                    
-                                   <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
-                                   <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="HCT-TSC-0001.08" readonly="readonly"><br>
-                              </div>
-                         </div>
-                    </div>
-                    <div class="row">                         
-                         <div class="col-md-3 pull-left">
-                         	   <div class="form-group">
-		                            <label for="form_assignCaseNo"><span class="field-name">Case Number</span></label>
-		                            <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" readonly="readonly">
-		                       </div>                          
-		                  </div>
-                          <div class="col-md-9 pull-right">
+   <div id="submitForm" >                    
+                    <div><h2>How to submit your {{submitTitleInsert.value}} report - Section 10</h2></div>
+                  
+						<div common-submit-online-incident-report></div>
+                   <div class="row">
+                            <div class="col-md-3 pull-left">
                                 <div class="form-group">
-                                     <label for="form_submissionNo"><span class="field-name">Submission Number</span></label>
-                                     <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
+                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="HCT-TSC-0001.08" readonly="readonly"><br>
                                 </div>
-                          </div>
+                             </div>
                     </div>
-     </div>
-     <br>
-	 <div class="panel panel-primary" ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
-        <div class="panel-body">
-            <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
-                <div id="saveData">
-                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxs Format)</a>
-                </div>
-            </div>
-            <br><br><br>
-            <div>
-                <p>To load previously saved form data into the current form please select the file using the “Browse” button, and then click on the “Import Form Data” button. Note this will overwrite the data on the current form.</p>
-                <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Import Form Data
-                    </button>
-                </div>
-            </div>
-        </div>
-     </div>
-    
+    </div>
+	<div id="SaveOrExport" >
+	
+		<div common-save-view-report-main></div>
+	</div>
     </form>
   </div>
 
