@@ -1,0 +1,29 @@
+<div>
+ <div><h2>{{submitTitleInsertVal}}</h2></div>
+ 				
+                    <div class="form-group">
+                        <label for="admin_submitOption" class="required"><span class="field-name">{{submitOptionsLbl}} </span> <strong class="required">(required)</strong></label>
+                               <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
+                                       <option value="">{{submitSelectOptionLbl}}</option>
+                                       <option ng-repeat="obj in lstSubmitOption" value="{{obj.id}}">{{obj.name}}</option>
+                                       
+                                </select>  
+                                                      
+                    </div> 
+                      <div  ng-show="admin.submitOption==2">
+                    	<div common-submit-print></div>
+                    </div>
+                    <div  ng-show="admin.submitOption==0">
+						<div common-submit-online></div>
+		  		    </div>
+
+                   <div class="row">
+                            <div class="col-md-3 pull-left">
+                                <div class="form-group">
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">{{formIdentifierLbl}}</span></label>
+                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="{{formIdentifierVal}}" readonly="readonly"><br>
+                                </div>
+                             </div>
+                    </div> 
+
+</div>

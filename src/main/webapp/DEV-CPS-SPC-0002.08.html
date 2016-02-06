@@ -781,29 +781,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				     </div>
 				 </div>		  		    	  		   
 		  </div>
-		  <div id="submitForm" >                    
-                    <div><h2>How to submit your {{submitTitleInsert.value}} report - Section 9</h2></div>
-                    <div class="form-group">
-                        <label for="admin_submitOption" class="required"><span class="field-name">Options pour soumettre</span> <strong class="required">(required)</strong></label>
-                               <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
-                                       <option value="">Sélectionnez une option pour soumettre</option>
-                                       <option ng-repeat="obj in lstSubmitOptionsF" value="{{obj.id}}">{{obj.name}}</option>
-                                </select>                        
-                    </div>                    
-                    <div  ng-show="admin.submitOption==2">
-                    	<div common-submit-print></div>
-                    </div>
-                    <div  ng-show="admin.submitOption==0">
-						<div common-submit-online-incident-report></div>
-		  		    </div>
-                   <div class="row">
-                            <div class="col-md-3 pull-left">
-                                <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
-                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="CPS-SPC-0002.08" readonly="readonly"><br>
-                                </div>
-                             </div>
-                    </div>
+		  	<div id="submitForm" >                    
+                 <div common-submit-online-incident-report></div>                    
+                  
     </div>
 	<div id="SaveOrExport" >
 	
