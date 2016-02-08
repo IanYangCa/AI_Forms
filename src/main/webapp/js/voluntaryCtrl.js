@@ -105,233 +105,84 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
-	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 	
-	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
-	// when the report type is "Update".
-	// Reset it when the report type is "New".
-	$scope.populateCaseNumber = function (value) {
-		if ($scope.devices != undefined) {
-			var deviceArrayLength = $scope.devices.device.length;
-			
-			if ((value != null) && (value == 545601)) {
-	    		// Report type: "Update".
-				
-	    		var assignCaseNoValue = $scope.form.assignCaseNo;
-				
-				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
-					var caseNumbers = assignCaseNoValue.split(",");
-					var caseNoArrayLength = caseNumbers.length;
-					
-					if (deviceArrayLength === caseNoArrayLength) {
-						for (var i = 0; i < caseNoArrayLength; i++) {
-							$scope.devices.device[i].caseNo = caseNumbers[i];
-						}
-					}
-				}
-	    	} else {
-	    		// Report type: "New".
-	    		
-	    		// Do nothing now.
-	    	}
-		}	    	
-	};
-	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
-		
-	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
-	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
-	//the messages are properly set based on language.  
-	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
-	// Start: handle adding/removing documents  
-	$scope.fileCheckingError=[{'errorMessage':''}];
-	$scope.fileSuccessMessage={'successMessage':''};
-	$scope.totalFileSize={'size':0};
-	$scope.filesRejected=[{'filename':''}];
-	$scope.documents={};
-	$scope.documents.document=[];
-	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
-																							  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-																							  $scope.totalFileSize,$scope.documents.document,
-																							  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
-			  																				  'form_formIdentifierDisplay');}
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
-																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-																				'form_formIdentifierDisplay');}
-	// End: handle adding/removing documents.
-	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-       
-    //----------------------------START OF DEVICES/PRODUCTS---------------------------------------------------------------------------    
-    // Start: handle adding/removing device/products.
-    $scope.devices = {};
-    
-    $scope.devices.device = [{}];	
-    $scope.addDevice = function () {
-    	$scope.devices.device.push({});
-    };    
-         
-    $scope.deleteDevice = function (index) {
-    	$scope.devices.device.splice(index, 1);
-    	
-    	var currentSize = $scope.devices.device.length;
-      	
-      	// Set focus to the first element of the next device/product block.
-      	// If there is no next block, set focus on the "Add Product" button.
-      	if (index == currentSize) {
-      		angular.element("#device_addDevice").focus();
-      	} else {
-      		$timeout(function () {
-      			var reportTypeId= $scope.report.lkpReportTypeId;
-	   	      	if (reportTypeId == "545600") {
-	   	      		angular.element("#device_assignCaseNo_" + index).focus();
-	   	      	} else if (reportTypeId == "545601") {
-	       			angular.element("#device_caseNo_" + index).focus();
-	       		}
-			});
-      	}
-    };     
-    
-    $scope.$on('ngRepeatFinishedDevices', function(event, args) {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    	
-    	var language = $("html").attr("lang");
-    	var errorMessage;
-    	if (language == "fr") {
-    		errorMessage = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
-		}
-		else {
-			errorMessage = "Wrong format for this field. Use this format: ex. 2014-000001.";
-		}
-    	
-    	// Set focus on the first element of the newly added device/product block.
-    	// Note: args[0] is the current index ng repeat (device/product).
-    	
-    	// Note if there is only one device/product block, don't set focus on its first element
-    	// because this block is not added by the "Add" button.
-    	if (args[0] != 0) {
-    		var reportTypeId= $scope.report.lkpReportTypeId;
-    		if (reportTypeId == "545600") {
-	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
-	      	} else if (reportTypeId == "545601") {
-    			angular.element("#device_caseNo_" + args[0]).focus();
-    		}
-    		
-    		validateDeviceCaseNumber(args[0], errorMessage);
-    	}
-    });
-    
-    //----------------------------START RETAILER---------------------------------------------------------------------------
-    $scope.devices.device.retailer = {};
-    //----------------------------END OF RETAILER-----------------------------------------------------------------------
-     
-    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
-    $scope.devices.device.manufacturer = {};
-    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
-     
-    //----------------------------END OF DEVICES/PRODUCTS---------------------------------------------------------------------------
-    
-	//START OF SUBMISSION AND FORM
-	$scope.submission={};
-	$scope.form={};
-	//END OF SUBMISSION AND FORM
-    
-    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
-     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
-    };    
-    $scope.populateObjectProperty= function (valueFrom, valueTo) {
-     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-    };    
-    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
-     	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
-    };    
-    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
-     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
-    };	
- 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
- 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
-    };
-    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
-     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
-    };
- 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    
-    //----------------------------START OF LIST------------------------------------------------------------------------------
+	 //----------------------------START OF LIST------------------------------------------------------------------------------
     $scope.lstReportTypes = [                           
-        {"id": "545600", "name": "New"},
-        {"id": "545601", "name": "Update"}
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
     ];  
                           
     $scope.lstReportTypesF = [                           
-        {"id": "545600", "name": "Nouveau"},
-        {"id": "545601", "name": "Mise à jour"}
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
     ];
     
     $scope.report = {};
   	// Set the default value to the report type.
   	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
      
-	$scope.lstReporterType= [
-	   {"id": "51746", "name": "Consumer"},
-	   {"id": "51748", "name": "Distributor"},
-	   {"id": "538274", "name": "Health Care Provider"},
-	   {"id": "51749", "name": "Importer"},		   
-	   {"id": "51751", "name": "Manufacturer"},
-	   {"id": "51747", "name": "Retailer"}
+	 $scope.lstReporterTypes= [
+        {"id": "538270", "name": "Consumer"},
+        {"id": "543879", "name": "Anonymous"},	   	   
+	    {"id": "548667", "name": "Health Care Provider"},	   	   
+	    {"id": "51751", "name": "Manufacturer"},
+	    {"id": "51747", "name": "Retailer"},
+	    {"id": "538271", "name": "Trade"}
 	 ];
 		                                               
-	 $scope.lstReporterTypeF= [
-	    {"id": "51746", "name": "Consommateur"},
-		{"id": "51747", "name": "Détaillant"},
-		{"id": "51748", "name": "Distributeur"},
-		{"id": "51751", "name": "Fabricant"},
-		{"id": "538274", "name": "Fournisseur de soins de santé"},
-		{"id": "51749", "name": "Importateur"}
-	 ];
-		
+	 $scope.lstReporterTypesF= [        
+	    {"id": "538270", "name": "Consommateur"},
+	    {"id": "543879", "name": "Anonyme"},
+		{"id": "51747", "name": "Détaillant"},		
+	    {"id": "51751", "name": "Fabricant"},
+	    {"id": "548667", "name": "Fournisseur de soins de santé"},
+		{"id": "538271", "name": "Industrie"}
+	 ]; 
+	 
 	 $scope.lstNatureOfComplaint= [
-        {"id": "542393", "name": "Advertising"},
-        {"id": "542187", "name": "HC Authorisation(Product, Site, Establishmant, Clinical Trial)"},
+        {"id": "542393", "name": "Advertising"},        
         {"id": "542394", "name": "Labelling or Packaging"},
+        {"id": "548754", "name": "Product Licence or Marketing Authorisation issue"},
         {"id": "542395", "name": "Product Quality"},
+        {"id": "542187", "name": "Site Licence or Estatblishment License Issue"},
         {"id": "545684", "name": "Unknown"}
      ];
                               
      $scope.lstNatureOfComplaintF= [
-        {"id": "542394", "name": "Étiquetage/Emballage"},
-        {"id": "542393", "name": "Publicité"},
+        {"id": "542394", "name": "Étiquetage ou emballage"},
+        {"id": "542393", "name": "Publicité"},        
+        {"id": "542395", "name": "Qualité du produit"},
         {"id": "542187", "name": "Question de licenses d'exploitation ou d'établissement"},
-        {"id": "542395", "name": "Qualité du produit"},     
+        {"id": "548754", "name": "Question de licences ou autorisations de mise en marché"},
         {"id": "545684", "name": "Inconnu"}
      ];
     
      $scope.lstProductType= [
-        {"id": "543830", "name": "Blood and Blood components"},       
-        {"id": "543829", "name": "Cells, Tissues, Organs"},
-        {"id": "543833", "name": "Clinical Trial Health Product"},
-        {"id": "543831", "name": "Donor Semen"},
-        {"id": "538306", "name": "Drugs (Animal use)"},
-        {"id": "538297", "name": "Drugs (Human use including biologics)"},
-        {"id": "1", "name": "Medical Devices"},
-        {"id": "538305", "name": "Natural Health Products"},
-        {"id": "538304", "name": "Radiopharmaceuticals"},
-        {"id": "2", "name": "Xenografts"},
-        {"id": "3", "name": "Unknown"}
+        {"id": "543759", "name": "Blood and Blood components"},       
+        {"id": "543760", "name": "Cells, Tissues, Organs"},
+        {"id": "541051", "name": "Clinical Trial Health Product"},
+        {"id": "543761", "name": "Donor Semen"},
+        {"id": "536068", "name": "Drugs (Animal use)"},
+        {"id": "536066", "name": "Drugs (Human use including biologics)"},
+        {"id": "545590", "name": "Medical Devices"},
+        {"id": "536067", "name": "Natural Health Products"},
+        {"id": "536066", "name": "Radiopharmaceuticals"},
+        {"id": "543760", "name": "Xenografts"},
+        {"id": "536066", "name": "Unknown"}
      ];
                                                                           
      $scope.lstProductTypeF= [
-	    {"id": "543829", "name": "Cellules, tissus, organes"},
-	    {"id": "1", "name": "Instruments médicaux"},	   
-        {"id": "543833", "name": "Médicaments à usage humain - Essai clinique"},
-        {"id": "538297", "name": "Médicaments pour usage humain"},
-        {"id": "538306", "name": "Médicaments vétérinaires"},
-        {"id": "538305", "name": "Produits de santé naturels"},
-        {"id": "538304", "name": "Radiopharmaceutiques"},
-        {"id": "543830", "name": "Sang et les composantes du sang"},     
-	    {"id": "543831", "name": "Sperme de donneur"},
-        {"id": "2", "name": "Xénogreffes"},
-        {"id": "3", "name": "Inconnu"}
+	    {"id": "543760", "name": "Cellules, tissus, organes"},
+	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},
+	    {"id": "545590", "name": "Instruments médicaux"}, 
+        {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques)"},
+        {"id": "536068", "name": "Médicaments (à usage animal)"},
+        {"id": "536067", "name": "Produits de santé naturels"},
+        {"id": "536066", "name": "Produits radiopharmaceutiques"},
+        {"id": "543759", "name": "Sang et les composantes du sang"},     
+	    {"id": "543761", "name": "Sperme de donneur"},
+        {"id": "543760", "name": "Xénogreffes"},
+        {"id": "536066", "name": "Inconnu"}
      ];  
      
      $scope.lstLevelHarm= [
@@ -405,16 +256,190 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"}
      ]; 
+     
+   //START OF SUBMISSION AND FORM AND SUBMITTER
+ 	$scope.submission={};
+ 	$scope.form={};
+ 	$scope.submitter={};
+    // Set the default value to the submitter contact context consumer.
+	$scope.submitter.lkpContactContextId = $scope.lstReporterTypes[0].id;
+	$scope.submission.lkpCaseSubtypeId = "545593";
+	
+ 	//set case subtype based on submitter contact context
+ 	$scope.updateCaseSubtype = function (submitter) {		
+ 		//consumer or anonymous
+ 		if ((submitter.lkpContactContextId ==  538270) || (submitter.lkpContactContextId == 543879)) {		
+ 			$scope.submission.lkpCaseSubtypeId = "545593"; 
+ 			//Consumer
+ 		}else {		
+ 			$scope.submission.lkpCaseSubtypeId = "545594";
+ 			//Trade
+ 		}
+ 	};	
+ 	//END OF SUBMISSION AND FORM AND SUBMITTER    
+     
      // CONFIRM BOX MESSAGES
  	$scope.deleteDeviceMsg="Product";
- 	$scope.deleteDeviceMultiSubSectionMsg="Product;Organization";
+ 	$scope.deleteDeviceMultiSubSectionMsg="Product ;Organization";
   
  	$scope.deleteDeviceMsgF="produit";	
- 	$scope.deleteDeviceMultiSubSectionMsgF="produit;organization";
+ 	$scope.deleteDeviceMultiSubSectionMsgF="le produit ; des entreprises";
  	//END OF CONFIRM BOX MESSAGES
     //----------------------------END OF LIST------------------------------------------------------------------------------
     
-    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+
+	
+	
+	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+	
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Update".
+	// Reset it when the report type is "New".
+	$scope.populateCaseNumber = function (value) {
+		if ($scope.devices != undefined) {
+			var deviceArrayLength = $scope.devices.device.length;
+			
+			if ((value != null) && (value == 52387)) {
+	    		// Report type: "Update".
+				
+	    		var assignCaseNoValue = $scope.form.assignCaseNo;
+				
+				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
+					var caseNumbers = assignCaseNoValue.split(",");
+					var caseNoArrayLength = caseNumbers.length;
+					
+					if (deviceArrayLength === caseNoArrayLength) {
+						for (var i = 0; i < caseNoArrayLength; i++) {
+							$scope.devices.device[i].caseNo = caseNumbers[i];
+						}
+					}
+				}
+	    	} else {
+	    		// Report type: "New".
+	    		
+	    		// Do nothing now.
+	    	}
+		}	    	
+	};
+	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
+		
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+	//the messages are properly set based on language.  
+	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+																							  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																							  $scope.totalFileSize,$scope.documents.document,
+																							  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			  																				  'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'form_formIdentifierDisplay');}
+	// End: handle adding/removing documents.
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+       
+    //----------------------------START OF DEVICES/PRODUCTS---------------------------------------------------------------------------    
+    // Start: handle adding/removing device/products.
+    $scope.devices = {};
+    
+    $scope.devices.device = [{}];	
+    $scope.addDevice = function () {
+    	$scope.devices.device.push({});
+    };    
+         
+    $scope.deleteDevice = function (index) {
+    	$scope.devices.device.splice(index, 1);
+    	
+    	var currentSize = $scope.devices.device.length;
+      	
+      	// Set focus to the first element of the next device/product block.
+      	// If there is no next block, set focus on the "Add Product" button.
+      	if (index == currentSize) {
+      		angular.element("#device_addDevice").focus();
+      	} else {
+      		$timeout(function () {
+      			var reportTypeId= $scope.report.lkpReportTypeId;
+	   	      	if (reportTypeId == "52386") {
+	   	      		angular.element("#device_assignCaseNo_" + index).focus();
+	   	      	} else if (reportTypeId == "52387") {
+	       			angular.element("#device_caseNo_" + index).focus();
+	       		}
+			});
+      	}
+    };     
+    
+    $scope.$on('ngRepeatFinishedDevices', function(event, args) {
+    	$("input[type=date]").trigger("wb-init.wb-date");
+    	
+    	var language = $("html").attr("lang");
+    	var errorMessage;
+    	if (language == "fr") {
+    		errorMessage = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
+		}
+		else {
+			errorMessage = "Wrong format for this field. Use this format: ex. 2014-000001.";
+		}
+    	
+    	// Set focus on the first element of the newly added device/product block.
+    	// Note: args[0] is the current index ng repeat (device/product).
+    	
+    	// Note if there is only one device/product block, don't set focus on its first element
+    	// because this block is not added by the "Add" button.
+    	if (args[0] != 0) {
+    		var reportTypeId= $scope.report.lkpReportTypeId;
+    		if (reportTypeId == "52386") {
+	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
+	      	} else if (reportTypeId == "52387") {
+    			angular.element("#device_caseNo_" + args[0]).focus();
+    		}
+    		
+    		validateDeviceCaseNumber(args[0], errorMessage);
+    	}
+    });
+    
+    //----------------------------START RETAILER---------------------------------------------------------------------------
+    $scope.devices.device.retailer = {};
+    //----------------------------END OF RETAILER-----------------------------------------------------------------------
+     
+    //----------------------------START MANUFACTURER---------------------------------------------------------------------------
+    $scope.devices.device.manufacturer = {};
+    //----------------------------END OF MANUFACTURERS-----------------------------------------------------------------------
+     
+    //----------------------------END OF DEVICES/PRODUCTS---------------------------------------------------------------------------
+    
+	    
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    $scope.populateObjectPropertyByValue= function (valueFrom, valueTo) {
+     	commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateObjectProperty= function (valueFrom, valueTo) {
+     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+    };    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+     	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };	
+ 	$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index,parentIndex, fieldsToEmpty) {
+ 		commonCtrlMethods.resetCountryRelatedFieldsNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToEmpty);
+    };
+    $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
+     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
+    }; 
+ 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    
+       //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+
     $scope.exportSections = ['form',
                      	     'report',
                     	     'submission',
@@ -453,10 +478,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.form.formIdentifier=formIdentifier;
 	   	$scope.form.formLang=languageId;
 	   	$scope.submission.prgrmId=3;
-	   	$scope.submission.lkpCaseTypeId=545590;
-	   	$scope.submission.lkpCaseSubtypeId=545594;
 	   	$scope.submission.subjectDefId=1;
 	   	$scope.submission.lkpSubmissionTypeId=1538;
+	   	$scope.report.lkpPurposeId=545629;
     }
 
     $scope.importFormData = function() {     	
@@ -475,7 +499,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
-	
+
+
+
 // JQuery validation function.
 // Validate the case number: must be mandatory if the report type is "Update", and must be in the format of 
 // YYYY-xxxxxx, ex. 2014-000001.
@@ -491,6 +517,10 @@ function validateDeviceCaseNumber(index, errorMessage) {
 		});
 	});
 }
+
+
+
+	
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';

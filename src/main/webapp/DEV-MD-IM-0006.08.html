@@ -6,10 +6,11 @@
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
         wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Produits de santé - Formulaire de plainte</title>
+<title>Formulaire de plainte d'un produit de santé (FRM-0317)</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux">
+<meta name="keywords" content="medeffet, document d'orientation, déclaration obligatoire des incidents, matériels médicaux, critères, incident, fabricants, importateurs, conformer" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -133,23 +134,22 @@
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Produits de santé - Formulaire de plainte</h1>
+  <h1 property="name" id="wb-cont">Formulaire de plainte d'un produit de santé (FRM-0317)</h1>
 <!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
   <div class="wb-frmvld" common-message-display set-text-vol>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
-    <div class="report">        
-            <h2>Rapport</h2>
-            <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <div class="report">        
+            <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de soumission</span> <strong class="required">(obligatoire)</strong></label>
                          <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
                                     ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
-                                <option value="">Sélectionnez un type de rapport</option>
+                                <option value="">Sélectionnez un type de soumission</option>
                           </select>                       
                     </div>          
                  </div>
@@ -161,9 +161,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                	 <div class="form-group"><label for="report_lkpProductTypeId" class="required"><span class="field-name">Type de produit</span> <strong class="required">(obligatoire)</strong></label>
-                            <select class="form-control" id="report_lkpProductTypeId" name="report_lkpProductTypeId" ng-model="report.lkpProductTypeId"  
-                                	 ng-change="updateCaseType(report.lkpProductTypeId)" check-product-type required>
+                	 <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit</span> <strong class="required">(obligatoire)</strong></label>
+                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" 
+                                    ng-model="submission.lkpCaseTypeId"                                  
+                                	required>
                                    	<option value="">Sélectionnez un type de produit</option>
                                     <option ng-repeat="obj in lstProductTypeF" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
@@ -172,15 +173,16 @@
             </div>      
     </div>
     <div class="submitter">       
-         <h2>Who is reporting</h2>
+         <h2>Auteur du rapport</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
-                            <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="updateCaseSubtype(report.lkpProductTypeId)" check-reporter-type required>
-                                   	<option value="">Sélectionnez qui vous êtes</option>
-                                    <option ng-repeat="obj in lstReporterTypeF" value="{{obj.id}}">{{obj.name}}</option>
-                              </select>                        
+                            <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
+                                    ng-model="submitter.lkpContactContextId"
+                                    ng-options="reporterType.id as reporterType.name for reporterType in lstReporterTypesF"   
+                                	ng-change="updateCaseSubtype(submitter)" check-reporter-type required>  
+                                	<option value="">Sélectionnez qui vous êtes</option>                              	
+                         </select>                
                     </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -225,7 +227,7 @@
                       <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                       <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez une province</option>
+	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                        </select>
 	                  </div>
@@ -239,7 +241,7 @@
                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
                            <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                      ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                     placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>                           
+                                     placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>                           
                       </div>
                  </div>
              </div>
@@ -274,43 +276,45 @@
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
-                 </div>
+                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
+                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+                   </div>                 
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
-                   </div>
+                  <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
+                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
+                  </div>
               </div>
          </div>         
-         <div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>        
+         <div><h3>Énoncé de confidentialité</h3></div>        
           <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span> <strong class="required">(obligatoire)</strong></label>
                         <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
-                                <option value="">Sélectionnez Oui ou Non</option>
+                                <option value="">Sélectionnez oui ou non</option>
                                 <option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
          </div>
          <div class="form-group">
-				<p><small>La présentation des renseignements demandés dans ce formulaire est volontaire.</small></p>
-				<p><small>Les renseignements personnels demandés dans le cadre de cette présentation sont recueillis en vertu de la <em>Loi sur le ministère de la Santé</em> aux fins de l'exécution de diverses activités de Santé Canada en matière de
-				promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small></p>
-				<p><small>Ne pas les fournir peut nuire à ces activités.</small></p>
-				<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <em>Loi sur la protection des renseignements personnels</em> qui autorise la communication de tels renseignements dans
-				certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier. Vous trouverez de l'information sur les renseignements
-				personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d'InfoSource.</p></small>
-				<p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
+			  <p><small>Énoncé de confidentialité : Toute information relative à l’identité du plaignant
+					ou du déclarant, sont protégés comme renseignements personnels en vertu de
+					la <em>Loi sur la protection des renseignements personnels</em> et, dans les cas de
+					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
+					Pour en savoir davantage sur les renseignements personnels recueillis dans le
+					cadre de ce programme, veuillez consulter le document suivant : Fichier de
+					renseignements personnels; Santé Canada; Direction générale des produits
+					de santé et des aliments; Système de déclaration des incidents; SCan PPU
+					415</small>
+				</p>				
 		</div> 
     </div>    
     <div id="incident">
-     	<h2>Incident/Plainte</h2>     	
+     	<h2>Incident ou Plainte</h2>     	
     	<div class="row">
     		 <div class="col-md-6 pull-left">
-	               <div class="form-group"><label for="incident_natureOfComplaint"><span class="field-name">Nature de la plainte</span></label>
-	                     <select class="form-control" id="incident_natureOfComplaint" name="incident_natureOfComplaint" ng-model="incident.natureOfComplaint">
+	               <div class="form-group"><label for="incident_lkpNatureOfComplaintId" class="required"><span class="field-name">Nature de la plainte</span> <strong class="required">(obligatoire)</strong></label>
+	                     <select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" ng-model="incident.lkpNatureOfComplaintId">
 	                              <option value="">Sélectionnez la nature de la plainte</option>
 	                              <option ng-repeat="obj in lstNatureOfComplaintF" value="{{obj.id}}">{{obj.name}}</option>
 	                      </select>
@@ -319,9 +323,9 @@
 	    </div>
 	    <div class="row">
 	    	 <div class="col-md-6 pull-left">
-	          	   <div class="form-group"><label for="incident_lkpIncidentTypeId"><span class="field-name">Est-ce que cette plainte fait suite à une réaction indésirable, une blessure ou la mort</span></label>
-	                     <select class="form-control" id="incident_lkpIncidentTypeId" name="incident_lkpIncidentTypeId" ng-model="incident.lkpIncidentTypeId">
-	                              <option value="">Sélectionnez si cette plainte fait suite à</option>
+	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Est-ce que cette plainte fait suite à une réaction indésirable, une blessure ou la mort</span></label>
+	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" ng-model="incident.lkpReactnInjuryDeathFlgId">
+	                              <option value="">Sélectionnez oui ou non</option>
 	                              <option ng-repeat="obj in lstLevelHarmF" value="{{obj.id}}">{{obj.name}}</option>
 	                      </select>
 	               </div>	               
@@ -331,15 +335,15 @@
 	         <div class="col-lg-9 pull-left">
 	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date de l'incident </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />	                  
+	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />	                  
 	              </div>	              
 	         </div>	         
 	     </div>
 	     <div class="row">	     	
 		    <div class="col-sm-10"> 	  
 		     	  <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description</span> <strong class="required">(obligatoire)</strong></label><br>
-		                  <small>Caractères restants : <span>{{1500-incident.incidentDescription.length}}</span></small>
-		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
+		                  <small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
+		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description de l'incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 		          </div>
 		    </div>
 	     </div>	     
@@ -352,11 +356,11 @@
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de dossier de Santé Canada</span></label>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de cas de Santé Canada</span></label>
 		                       <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600">                                        		
+		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386">                                        		
 		                    	<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas</span></label>
 		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">		                            
 		                   </div>
@@ -369,13 +373,13 @@
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Nº  d’homologation</span></label>
+	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Nº d’homologation</span></label>
 	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Nº d’homologation" maxlength="20"/>	                           
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_modelNumber_{{$index}}"><span class="field-name">Modèle/Nº de catalogue</span></label>
-	                            <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" placeholder="Modèle/Nº de catalogue" rows="1" cols="60" maxlength="50"></textarea>	                           
+	                       <div class="form-group"><label for="device_modelNumber_{{$index}}"><span class="field-name">Modèle, Nº de catalogue ou Nº de référence</span></label>
+	                            <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" placeholder="Modèle, Nº de catalogue ou référence" rows="1" cols="60" maxlength="50"></textarea>	                           
 	                       </div>
 	                  </div>
                  </div>
@@ -394,7 +398,7 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_upc_{{$index}}"><span class="field-name">Code universel de produit (CUP) -- Code à barres</span></label>
-		                        <input class="form-control" type="text" id="device_upc_{{$index}}" name="device_upc_{{$index}}" ng-model="device.upc" placeholder="CUP" maxlength="20"/>
+		                        <input class="form-control" type="text" id="device_upc_{{$index}}" name="device_upc_{{$index}}" ng-model="device.upc" placeholder="CUP -- Code à barres" maxlength="20"/>
 		                   </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -410,11 +414,11 @@
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the Health Product, label or advertising available for evaluation (FR)</span></label>
+	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Le produit de santé, l'étiquette ou la publicité est-il(elle) disponible pour évaluation</span></label>
 		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
 		                                ng-model="device.availableForEvaluationFlg"
 		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF">
-							  			<option value="">Sélectionnez si produit disponible pour évaluation</option>
+							  			<option value="">Sélectionnez oui ou non</option>
 								</select>							  
 		                   </div>       
 	                  </div>
@@ -455,7 +459,7 @@
                                     			  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
                                                   ng-options="obj.id as obj.name for obj in lstCountriesF">
-                                                  <option value="">Sélectectionnez un pays</option>
+                                                  <option value="">Sélectionnez un pays</option>
 	                            		 </select>					                     
 					                </div>
 					            </div>
@@ -464,7 +468,7 @@
 					                       <div ng-show="device.manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
 					                            <textarea class="form-control" id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" ng-model="device.manufacturer.otherCountry" 
                                           				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry)" 
-                                          				  placeholder="Autre pays" rows="1" cols="60" maxlength="50">
+                                          				  placeholder="Pays" rows="1" cols="60" maxlength="50">
                                           		</textarea>
 					                       </div>
 					                       <div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
@@ -472,7 +476,7 @@
 					                                    ng-model="device.manufacturer.lstProvince" 
 	                                    				ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
 	                                    				ng-options="obj.id as obj.name for obj in lstProvincesF">
-	                                    				<option value="">Sélectectionnez une province</option>
+	                                    				<option value="">Sélectionnez une province ou un territoire</option>
 	                            				</select>
 					                    </div>
 					                    <div ng-show="device.manufacturer.lstCountry=='États-Unis'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">État</span></label>
@@ -480,7 +484,7 @@
 					                                 ng-model="device.manufacturer.lstState" 
 	                                    			 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
 	                                    			 ng-options="obj.id as obj.name for obj in lstStatesF">
-	                                    			 <option value="">Sélectectionnez un état</option>
+	                                    			 <option value="">Sélectionnez un état</option>
 	                            			 </select>
 					                    </div>
 					              </div>
@@ -501,31 +505,33 @@
 						        </div>					           				            
 				        	</div>
 						    <div class="row">
-						   		<div class="col-md-6 pull-left">  
-									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
-				                     </div>
+						   		<div class="col-md-6 pull-left">
+						   		     <div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label><br>
+				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>				                         
+				                	 </div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label><br>
-				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>				                         
-				                	</div>	    		    		
+									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
+				                          <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
+				                     </div>   		    		
 						    	</div>
 						    </div>
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à ce manufacturier</span></label>
+					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
 					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                 ng-model="device.manufacturer.lkpCntctCntxtId"
+					                                 ng-change=""
 					                                 ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturerF">
-					                                 <option value="">Sélectionnez si l'incident a été rapporté à ce manufacturier</option>
+					                                 <option value="">Sélectionnez oui ou non</option>
 					                          </select>					                       
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date rapportée au manufacturier </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement au fabricant</span> <span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
+						   			      <strong class="required">(obligatoire)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />				                       
+				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>				                       
 				                    </div>
 						   		</div>
 						   	</div>							   		
@@ -576,7 +582,7 @@
 					                       <div ng-show="device.retailer.lstCountry=='Autre'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
 					                            <textarea class="form-control" id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" ng-model="device.retailer.otherCountry" 
                                           				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry)" 
-                                          				  placeholder="Autre pays" rows="1" cols="60" maxlength="50">
+                                          				  placeholder="Pays" rows="1" cols="60" maxlength="50">
                                           		</textarea>
 					                       </div>
 					                       <div ng-show="device.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
@@ -584,7 +590,7 @@
 					                                    ng-model="device.retailer.lstProvince" 
 	                                    				ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
 	                                    				ng-options="obj.id as obj.name for obj in lstProvincesF">
-	                                    				<option value="">Sélectionnez un province</option>
+	                                    				<option value="">Sélectionnez une province ou un territoire</option>
 	                            				</select>
 					                    </div>
 					                    <div ng-show="device.retailer.lstCountry=='États-Unis'"><label for="retailer_lstState_{{$index}}"><span class="field-name">État</span></label>
@@ -613,42 +619,45 @@
 						        </div>					           				            
 				        	</div>
 						    <div class="row">
-						   		<div class="col-md-6 pull-left">  
-									 <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control" type="email" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
-				                     </div>
+						   		<div class="col-md-6 pull-left">
+						   		     <div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
+				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>				                         
+				                	 </div>	  
+									 
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									<div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
-				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>				                         
-				                	</div>	    		    		
+									 <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
+				                          <input class="form-control" type="email" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
+				                     </div>   		    		
 						    	</div>
 						    </div>
 						    <div class="row">						   
 				               	 <div class="col-md-6 pull-left">
-				               	 		<div class="form-group"><label for="retailer_productAcquiredDate_{{$index}}"><span class="field-name">Date Acquired (FR) </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+				               	 		<div class="form-group"><label for="retailer_productAcquiredDate_{{$index}}"><span class="field-name">Date d'acquisition </span> <span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 				                             <input class="form-control" id="retailer_productAcquiredDate_{{$index}}" name="retailer_productAcquiredDate_{{$index}}" 
-				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date" placeholder="aaaa-mm-aa"  data-rule-dateISO="true" />				                       
+				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />				                       
 				                       </div>
 				                  </div>
+				                  <div class="col-md-6 pull-right">
+				                       <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cet incident à l'entreprise</span></label>
+					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
+					                                ng-model="device.retailer.lkpCntctCntxtId"
+					                                ng-change=""
+					                                ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganizationF">
+					                                <option value="">Sélectionnez oui ou non</option>
+					                        </select>					                        
+					                    </div>						    		    	
+					    	     </div>
 				            </div>
                             <div class="row">						   
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à cette entreprise</span></label>
-					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
-					                                ng-model="device.retailer.lkpCntctCntxtId"
-					                                ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganizationF">
-					                                <option value="">Sélectionnez si l'incident a été rapporté à cette entreprise</option>
-					                        </select>					                        
-					                    </div>						    		    	
-					    	    </div>
-						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="retailer_reportedDate_{{$index}}"><span class="field-name">Date rapportée à l'entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+					                  <div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
+						   			     <strong class="required">(obligatoire)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
-				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />				                       
-				                    </div>
-						   		</div>
-						   	</div>  	   		   		  
+				                          ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>				                       
+				                      </div>						   			
+						   		 </div>
+						  </div>  	   		   		  
 			   		  </div>			   		
 			   	 </div>
 			   	 <div class="row">
@@ -677,6 +686,7 @@
 		<div common-save-view-report-main></div>
 	</div>
     
+
     </form>
 </div>
 <div class="row pagedetails">

@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -9,7 +9,8 @@
 <title>Medical Device Incident Report Form</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada">
+<meta name="keywords" content="medeffect canada, guidance document, mandatory problem reporting, medical devices, criteria, incident, manufacturers, importers, complying" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -137,10 +138,9 @@
   <div class="wb-frmvld" common-message-display set-text-man>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
-    <div class="report">        
-            <h2>Report</h2>
-            <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+       <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+       <div class="report">        
+            <h2>Report</h2>           
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
@@ -634,7 +634,7 @@
               </div>
               <div>
 	                <div class="row">
-	                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.totalAffectedPersons">
+	                    <div ng-show="incident.totalAffectedPersons.size < 10">
 	                    	<button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person</button>
 	                    </div>	                   
 	                </div>
@@ -1125,6 +1125,7 @@
     	</div>               
     </div>
 
+
       <div id="document">
   	<div common-documents-main></div>
   	</div>
@@ -1135,8 +1136,8 @@
 	<div id="SaveOrExport" >
 	
 		<div common-save-view-report-main></div>
-	</div>
-    
+	</div>    
+
     </form>
   </div>
 

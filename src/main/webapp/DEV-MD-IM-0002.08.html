@@ -9,7 +9,8 @@
 <title>Formulaire pour rapporter les incidents liés aux instruments médicaux</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux">
+<meta name="keywords" content="medeffet, document d'orientation, déclaration obligatoire des incidents, matériels médicaux, critères, incident, fabricants, importateurs, conformer" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -137,10 +138,9 @@
   <div class="wb-frmvld" common-message-display set-text-man>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
-    <div class="report">        
-            <h2>Rapport</h2>
-            <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <div class="report">        
+            <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
@@ -637,7 +637,7 @@
               </div>
               <div class="row">
 	                <div class="form-group">
-	                    <div ng-show="incident.totalAffectedPersons.size < 10 || incident.affectedPersons">
+	                    <div ng-show="incident.totalAffectedPersons.size < 10">
 	                    	<button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Ajouter une personne</button>
 	                    </div>	                   
 	                </div>
@@ -1163,13 +1163,13 @@
                  <div common-submit-online-medical-report></div>                    
                   
     </div>
+
 	<div id="SaveOrExport" >
 	
 		<div common-save-view-report-main></div>
-	</div>
-    
+	</div> 
     </form>
-  </div>
+</div>
 
 <div class="row pagedetails">
 <div class="col-sm-5 col-xs-12 datemod">
