@@ -9,7 +9,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <title>Instruments médicaux - Formulaire de rappel</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux">
+<meta name="keywords" content="medeffet, document d'orientation, déclaration obligatoire des incidents, matériels médicaux, critères, incident, fabricants, importateurs, conformer" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -139,10 +140,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
-    <div class="report">        
-            <h2>Rapport</h2>
-            <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+       <div class="report">        
+            <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
@@ -834,81 +834,80 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>       
     </div>    
     <div id="admin">       
-            <h2>Renseignements administratifs</h2>
-                      <div>  
-                        <p>	Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
-								Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
-								<ol>
-									<li> Cliquez sur le bouton Procéder à la soumission.
-										<ul>  
-											<li> Les champs obligatoires du formulaire et la limite maximale de la taille du fichier (70 Mo) seront vérifiés.</li>
-											<li> Un numéro de cas et de soumission apparaîtront sur le formulaire.</li>
-										</ul>
-									</li>
-									<li> Le formulaire devra être enregistré sur votre ordinateur local. Assurez-vous de vous rappeler l'emplacement de votre formulaire sur votre PC ou réseau.<br>
-										<ul>  
-											<li> Le navigateur web ouvrira la page Web sécurisée Santé Canada - Soumettre un formulaire.</li>
-											<li> Si la page web n'ouvre pas, allez au http://10.148.178.152:8083/Upload-Televersement/index-fra.jsp</li>
-										</ul>
-									</li>
-									<li>Cliquez sur le bouton Parcourir et choisissez le formulaire que vous avez enregistré sur votre ordinateur.</li>
-									<li>Cliquez sur le bouton Soumettre le formulaire.
-										<ul>  
-											<li> Une fois la confirmation reçue, fermez le navigateur et le formulaire.</li>
-										</ul>
-									</li>
-								</ol>
-								Il est recommandé de conserver une copie pour vos dossiers.<br>
-								S'il vous plaît noter que si vous choisissez de soumettre ce formulaire en ligne, Santé Canada ne garantit pas la sécurité de vos renseignements pendant qu'ils se déplacent
-								sur Internet.<br>
-							</p>
-						</div>
-                        <div class="row">
-                            <div class="col-md-3 pull-right">
-                                <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
-                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0004.08" readonly="readonly">
-                                        <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;">
-                                </div>
-                             </div>
+         <h2>Renseignements administratifs</h2>
+            <div>  
+                <p>Pour soumettre en ligne, veuillez suivre les étapes suivantes :<br><br>
+					 Avant de commencer, assurez-vous que votre connexion Internet soit active.<br>
+					<ol>
+						<li> Cliquez sur le bouton Procéder à la soumission.
+							<ul>  
+								<li>Les champs obligatoires du formulaire et la limite maximale de la taille du fichier (70 Mo) seront vérifiés.</li>
+								<li>Un numéro de cas et de soumission apparaîtront sur le formulaire.</li>
+							</ul>
+						</li>
+						<li>Le formulaire devra être enregistré sur votre ordinateur local. Assurez-vous de vous rappeler l'emplacement de votre formulaire sur votre PC ou réseau.<br>
+							<ul>  
+								<li>Le navigateur web ouvrira la page Web sécurisée Santé Canada - Soumettre un formulaire.</li>
+								<li>Si la page web n'ouvre pas, allez au http://10.148.178.152:8083/Upload-Televersement/index-fra.jsp</li>
+							</ul>
+						</li>
+						<li>Cliquez sur le bouton Parcourir et choisissez le formulaire que vous avez enregistré sur votre ordinateur.</li>
+						<li>Cliquez sur le bouton Soumettre le formulaire.
+							<ul>  
+								<li>Une fois la confirmation reçue, fermez le navigateur et le formulaire.</li>
+							</ul>
+						</li>
+					</ol>
+						Il est recommandé de conserver une copie pour vos dossiers.<br>
+						S'il vous plaît noter que si vous choisissez de soumettre ce formulaire en ligne, Santé Canada ne garantit pas la sécurité de vos renseignements pendant qu'ils se déplacent
+						sur Internet.<br>
+				  </p>
+			  </div>
+			  <div id="submit">
+        			<input type="submit" ng-disabled="isAutoFill" value="Procéder à la soumission" class="pull-right btn btn-primary"/>
+    		  </div>
+   			  <br><br>
+              <div class="row">
+                   <div class="col-md-6 pull-right">
+                        <div class="form-group">
+                             <label for="form_formIdentifierDisplay"><span class="field-name">Nº de formulaire</span></label>
+                             <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0004.08" readonly="readonly">
+                             <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;">
                          </div>
-                         <div class="row">
-                            <p>Le Nº de soumission est attribué par Santé Canada quand vous soumettez le formulaire en ligne.</p>
-                            <div class="col-md-3 pull-left">
-                                 <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Nº de soumission</span></label>
-                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
+                   </div>
+              </div>
+              <div class="row">
+                   <p>Le Nº de soumission est attribué par Santé Canada quand vous soumettez le formulaire en ligne.</p>
+                      <div class="col-md-3 pull-left">
+                            <div class="form-group">
+                                 <label for="form_submissionNo"><span class="field-name">Nº de soumission</span></label>
+                                 <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
                                 </div>
                             </div>                            
-                        </div>
-   </div>
-
-    <div id="submit">
-        <input type="submit" ng-disabled="isAutoFill" value="Procéder à la soumission" class="pull-right btn btn-primary"/>
-    </div>
-    <br><br><br>
-
-    <div class="panel panel-primary" ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">Données</h3></div>
-        <div class="panel-body">
-            <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.-FR</p>
-                <div id="saveData">
-                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour sauvegarder les données (format hcxs)</a>
-                </div>
-            </div>
-            <br><br><br>
-            <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.-FR</p>
-                <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Importer les données
-                    </button>
-                </div>
-            </div>
+               </div>
         </div>
-    </div>
+	    <br>
+		<div class="panel panel-primary" ng-hide="isAutoFill">
+	        <div class="panel-heading"><h3 class="panel-title">Données de la soumission</h3></div>
+	        <div class="panel-body">
+	            <div>
+	                <p>Pour télécharger les données du formulaire actuel localement sur votre ordinateur, veuillez cliquer sur le lien ci-dessous. Cela vous permettra de garder les données du formulaire entre les sessions et aussi de transmettre les données du formulaire à d'autres utilisateurs.</p>
+	                <div id="saveData">
+	                    <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Cliquez ici pour enregistrer les données du formulaire (format hcxfd)</a>
+	                </div>
+	            </div>
+	            <br><br><br>
+	            <div>
+	                <p>Pour charger les données du formulaire enregistrées précédemment dans le formulaire actuel, veuillez sélectionner le fichier en utilisant le bouton « Parcourir » , puis cliquez sur le bouton « Importer les données  ». Veuillez noter que cela remplacera les données sur le formulaire actuel.</p>
+	                <div id="loadData">
+	                    <input type="file" id="loadfile"/><br>
+	                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
+	                        Importer les données
+	                    </button>
+	                </div>
+	            </div>
+	        </div>
+	    </div>   
     
     </form>
   </div>

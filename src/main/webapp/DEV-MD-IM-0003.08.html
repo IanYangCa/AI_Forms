@@ -9,7 +9,8 @@
 <title>Medical Device - Recall Form</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada">
+<meta name="keywords" content="medeffect canada, guidance document, mandatory problem reporting, medical devices, criteria, incident, manufacturers, importers, complying" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -137,10 +138,9 @@
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
-    <div class="report">        
-            <h2>Report</h2>
-            <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+      <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+      <div class="report">        
+            <h2>Report</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
@@ -833,83 +833,81 @@
                     <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
                 </div>
             </div>        
-    </div>
-    <div id="admin">       
+      </div>
+      <div id="admin">       
             <h2>Administrative Information</h2>
-                        <div>
-								<p>	To submit online follow these steps:<br><br>
-									Before you begin, ensure your internet connection is active.<br>
-									<ol>
-										<li> Click the Proceed to Submit button.
-											<ul>  
-												<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
-												<li> A Case and a Submission Number will appear on your form.</li>
-											</ul>
-										</li>
-										<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
-											<ul>  
-												<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
-												<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
-											</ul>
-										</li>
-										<li>Use the Browse button to select your newly saved form and upload it.</li>
-										<li>Click on the Submit Form button.
-											<ul>  
-												<li> Once the confirmation is received, close the browser and the form.</li>												
-											</ul>
-										</li>
-									</ol>									
-									It is recommended to keep a copy for your own records.<br>
-									Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
-							</p>		  				
-		  		       </div>
-                        <div class="row">
-                            <div class="col-md-3 pull-right">
-                                <div class="form-group">
-                                        <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
-                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0003.08" readonly="readonly">
-                                </div>
-                             </div>
+            <div>
+				<p>	To submit online follow these steps:<br><br>
+					Before you begin, ensure your internet connection is active.<br>
+					<ol>
+						<li> Click the Proceed to Submit button.
+							<ul>  
+								<li> Mandatory fields on the form and maximum size limit (70 MB) will be verified.</li>
+								<li> A Case and a Submission Number will appear on your form.</li>
+							</ul>
+						</li>
+						<li>You will be prompted to save the form on your local computer. Make sure to remember the location of your form on your PC or network.<br>
+							<ul>  
+								<li> The internet browser will then open to the secure web page Health Canada - Submit a form.</li>
+								<li> If the browser does not launch - go to http://10.148.178.152:8083/Upload-Televersement/index-eng.jsp</li>
+							</ul>
+						</li>
+						<li>Use the Browse button to select your newly saved form and upload it.</li>
+						<li>Click on the Submit Form button.
+							<ul>  
+								<li> Once the confirmation is received, close the browser and the form.</li>												
+							</ul>
+						</li>
+					</ol>									
+						It is recommended to keep a copy for your own records.<br>
+						Please note, if you choose to submit this form online, Health Canada does not guarantee the security of your information while it is travelling over the Internet.<br>
+				  </p>		  				
+		  		</div>
+		  		<div id="submit">
+	        		<input type="submit" ng-disabled="isAutoFill" value="Proceed to Submit" class="pull-right btn btn-primary"/>
+	   			</div>   
+	   			<br><br>     
+                <div class="row">
+                        <div class="col-md-6 pull-right">
+                              <div class="form-group">
+                                    <label for="form_formIdentifierDisplay"><span class="field-name">Form Identifier</span></label>
+                                    <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="MD-IM-0003.08" readonly="readonly"><br>
+                               </div>
                          </div>
-                         <div class="row">
-                            <p>The submission number is assigned by Health Canada when you submit the form online.</p>
+                    </div>
+                    <div class="row">
+                         <p>The submission number is assigned by Health Canada when you submit the form online.</p>
                             <div class="col-md-3 pull-left">
-                                 <div class="form-group">
-                                            <label for="form_submissionNo"><span class="field-name">Submisssion Number</span></label>
-                                            <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
-                                            <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;">
+                                <div class="form-group">
+                                     <label for="form_submissionNo"><span class="field-name">Submission Number</span></label>
+                                     <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" ng-model="form.submissionNo" value="" readonly="readonly">
+                                     <input type="text" id="form_assignCaseNo" name="form_assignCaseNo" ng-model="form.assignCaseNo" value="" check-assign-case-no style="display: none;">
                                 </div>
-                            </div>                            
-                        </div>
-   </div>
-
-    <div id="submit">
-        <input type="submit" ng-disabled="isAutoFill" value="Proceed to Submit" class="pull-right btn btn-primary"/>
-    </div>
-    <br><br><br>
-
-    <div class="panel panel-primary" ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">File Data</h3></div>
-        <div class="panel-body">
-            <div>
-                <p>To download the current form data to your local computer, click on the link below. This will allow to to keep the form data between sessions and also forward to form data to other users.</p>
-                <div id="saveData">
-                    <a id="formDataLink" download="formdata.hcxs" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxs Format)</a>
-                </div>
-            </div>
-            <br><br><br>
-            <div>
-                <p>To load previously saved form data into the current form please select the file using the browse button, and then click on the Import Form Data button. Please note this will overwrite the data on the current form.</p>
-                <div id="loadData">
-                    <input type="file" id="loadfile"/><br>
-                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-                        Import Form Data
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    
+                            </div>
+                 </div>	                     
+      </div>
+      <br>
+	  <div class="panel panel-primary" ng-hide="isAutoFill">
+        <div class="panel-heading"><h3 class="panel-title">Submission Data</h3></div>
+          <div class="panel-body">
+              <div>
+                  <p>To download the current form data to your local computer, click on the link below. This will allow you to keep the form data between sessions and also to forward form data to other users.</p>
+                  <div id="saveData">
+                      <a id="formDataLink" download="formdata.radar" href="{{exportLink}}" ng-mousedown="formDataChange()">Click here to save current form data (hcxfd Format)</a>
+                  </div>
+              </div>
+              <br><br><br>
+              <div>
+                  <p>To load previously saved form data into the current form please select the file using the “Browse” button, and then click on the “Import Form Data” button. Note this will overwrite the data on the current form.</p>
+                  <div id="loadData">
+                      <input type="file" id="loadfile"/><br>
+                      <button ng-click="importFormData()" class="btn btn-primary" type="button">
+                          Import Form Data
+                      </button>
+                  </div>
+              </div>
+          </div>
+       </div>
     </form>
   </div>
 
