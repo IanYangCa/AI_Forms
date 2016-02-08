@@ -525,8 +525,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
 				
 					 // CONFIRM BOX MESSAGES
-					$scope.deleteDocumentMsg = "document";
-					$scope.deleteAllDocumentsMsg ="documents";
+					$scope.deleteDocumentMsg = "Document";
+					$scope.deleteAllDocumentsMsg ="Documents";
 					
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_en;	
 					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_en;
