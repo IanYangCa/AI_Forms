@@ -624,25 +624,7 @@ related to children's, household, cosmetic and recreational products">
         		</div>
        		</div>
    	</div>    
-                    <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
-                                   <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
-                            </div>
-                            <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
-                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
-                                	        ng-options="obj.id as obj.name for obj in lstDocumentTypesCosme">
-                                        <option value="">Select Document Type</option>
-                                    </select>
-                            </div>
-                            <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
-                                    <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
-                            </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
-                        </div>                        
-                    </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
-                </div>
-            </div>        
-    </div>  -->
+                  
       <div id="document">
   	<div common-documents-main></div>
   	</div>

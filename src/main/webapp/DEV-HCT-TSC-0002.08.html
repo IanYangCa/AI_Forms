@@ -286,16 +286,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d’InfoSource.</p></small>
 				<p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
    	</div>   
-                <div class="form-group" ><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
-                                    <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Titre" rows="1" cols="20" maxlength="255" required></textarea>
-                            </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
-                        </div>                        
-                    </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
-                </div>
-            </div>       
-    </div>    -->
+              
       <div id="document">
   	<div common-documents-main></div>
   	</div>
