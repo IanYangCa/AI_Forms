@@ -351,94 +351,7 @@ formApp.directive('checkReportType', function() {
 		      			scope.showHideSection.showSection=1;
 		      		} else {
 		      			scope.showHideSection.showSection=0;
-		      			//testing this thing
-						//only used to access other methods
-                     //   {'section': 'devices.device.organizations.organization', 'fields': [{'name': 'adress'}]}, 
-
-                    	var fields =  [{'name': 'address'}];
-						//var sectionLst = 'devices.device.organizations.organization';
-						var sectionLst ='devices.device.manufacturer';
-					 	var sectionsArr = sectionLst.split('.');
-					 	var section= scope[sectionsArr[0]];
-					 	
-					 	//Retrieve reference to last secton in section string
-					 	sectionsArr[0]="";
-						//sectionsArr.slice(0,1);
-						
-                        
-						var arrayLength = sectionsArr.length;
-						var counter=1;	
-						var isArray=false;
-						var tempVar;
-						var tempArray1;
-						var subSection;
-						$(sectionsArr).each(function()
-						{					
-							if(this!=undefined && this!="")
-							{
-								var outerThis = this;
-								if(!isArray)
-								{
-									subSection = section[this];
-									section=subSection;
-									console.log("nnnnnnnnnnnkkllll" +section.manufacturer +section.manufacturer.address);
-								}
-								else
-								{		
-									 tempArray1=[];
-									$(section).each(function()
-									{							
-										if(counter==arrayLength)
-										{
-											$(section).each(function()						
-											{
-												var outerThis1 = this; 					
-												//Remove fields from the scope object
-												$(fields).each(function()
-												{
-													//delete outerThis[this.name];
-													console.log("nnnnnnnnnnnkk" +outerThis1[this.name] + this.name + outerThis1.city);
-													outerThis1[this.name]="";
-												});
-											});
-										}
-										else
-										{ 
-											tempVar = this[outerThis];
-											tempArray1.push(tempVar);
-										}								
-									});
-									section=tempArray1;
-								}
-								if($.isArray(section) && counter!=arrayLength)
-								{	tempArray1=[];
-									$(section).each(function()
-									{	
-										tempVar=this;								
-										tempArray1.push(tempVar);
-									});	
-									section=tempArray1;
-									isArray=true;
-								}			
-							}	
-							if(counter==arrayLength || arrayLength==1)
-							{
-								$(section).each(function()						
-								{
-									var outerThis2 = this; 					
-									//Remove fields from the scope object
-									$(fields).each(function()
-									{
-										//delete outerThis[this.name];
-										console.log("nnnnnnnnnnnjjj" +outerThis2[this.name] + this.name);
-										outerThis2[this.name]="";
-									});
-								});
-							}
-							counter++
-						});
-						//return section;
-		      			//end of testing this thing
+		     
 		      		}
 		      	}
 	    	});
@@ -1030,12 +943,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
      
 	// CONFIRM BOX MESSAGES
-	$scope.deleteAffectedPersonMsg="affected person";
-	$scope.deleteOrganizationMsg="organization";
+	$scope.deleteAffectedPersonMsg="Affected Person";
+	$scope.deleteOrganizationMsg="Organization";
 	//Please note the the semi-colon ";" is used to indicate the subsections within the section
 	//This is only used for messages.  
-	$scope.deleteDeviceMsg="device";
-	$scope.deleteDeviceMultiSubSectionMsg="device;organization";
+	$scope.deleteDeviceMsg="Device";
+	$scope.deleteDeviceMultiSubSectionMsg="Device;Organization";
 	
 	$scope.deleteAffectedPersonMsgF="personne affectée";
 	$scope.deleteOrganizationMsgF="l'entreprise";

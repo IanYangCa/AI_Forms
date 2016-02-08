@@ -286,61 +286,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d’InfoSource.</p></small>
 				<p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
    	</div>   
-    <div id="document">       
-            <h2>Documents et photographies - Section 3</h2>
-            <p><small>Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.</small></p>
-
-            <div class="panel panel-primary">
-                <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
-                <div class="panel-body">
-                  <div id="DocumentInstructions">
-		                  <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group">
-                   		<div common-attach-document></div>
-                    </div>
-                </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group">
-                    	<div common-document-size></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group">
-                    	<div common-documents-not-accepted></div>
-                    </div>
-                </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group">
-                   		<div common-remove-document></div>
-                     </div>
-                </div>
-            </div>  
-                </div>
-                    <div class="form-group"><label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>
-                                        <input type="file" class="clearFileName" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                           	<span class="field-name">{{numFileUploadMsg}} {{documents.document.length}}</span><br>
-							<span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} Mo {{maximumFileSizeMsg}}</span><br>
-                            <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
-                            <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
-                            <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
-                            <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
-                    </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index +1}}</h3></div>
-                        <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
-                                   <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} Mo)</span></div>
-                            </div>
-                            <div class="form-group" ><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(obligatoire)</strong></label>
-                                	<select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
-                                	        ng-options="obj.id as obj.name for obj in lstDocumentTypesTransportF">
-                                        <option value="">Sélectionnez un type de document</option>
-                                    </select>
-                            </div>
-                            <div class="form-group" ><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
+                <div class="form-group" ><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(obligatoire)</strong></label>
                                     <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Titre" rows="1" cols="20" maxlength="255" required></textarea>
                             </div>
                             <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Enlever document {{$index +1}}</button></div>
@@ -349,7 +295,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Enlever tout</button></div>
                 </div>
             </div>       
-    </div>    
+    </div>    -->
+      <div id="document">
+  	<div common-documents-main></div>
+  	</div>
   	<div id="submitForm" >                    
                  <div common-submit-online-only-incident-report></div>                     
                   

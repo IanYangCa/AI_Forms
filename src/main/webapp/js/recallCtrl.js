@@ -516,9 +516,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
  	
     // CONFIRM BOX MESSAGES
-	$scope.deleteImporterMsg="importer";
-	$scope.deleteDeviceMsg="device";
-	$scope.deleteDeviceMultiSubSectionMsg="device;organization";
+	$scope.deleteImporterMsg="Importer";
+	$scope.deleteDeviceMsg="Device";
+	$scope.deleteDeviceMultiSubSectionMsg="Device;Organization";
  
 	$scope.deleteImporterMsFg="l'importateur";
 	$scope.deleteDeviceMsgF="l'instrument";	

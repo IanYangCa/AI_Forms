@@ -392,7 +392,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
-	$scope.deleteContactMsg = "contact";
+	$scope.deleteContactMsg = "Contact";
 	$scope.deleteContactMsgF ="contact";
 	// END OF CONFIRM BOX MESSAGES
     

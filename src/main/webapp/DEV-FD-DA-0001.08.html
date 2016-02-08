@@ -459,74 +459,13 @@
          </div>
     </div>
     
-    <div id="document">
-            <h2>Documents and Pictures - Section 5</h2>
-   <p>Add any additional information you wish to include in the Incident Report.</p>
-            <div class="panel panel-primary">
-                <div class="panel-heading"><h3 class="panel-title">Documents</h3></div>
-                <div class="panel-body"> 
-                  <div id="DocumentInstructions">
-		                  <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group">
-                   		<div common-attach-document></div>
-                    </div>
-                </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group">
-                    	<div common-document-size></div>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                    <div class="form-group">
-                    	<div common-documents-not-accepted></div>
-                    </div>
-                </div>
-                <div class="col-md-6 pull-right">
-                    <div class="form-group">
-                   		<div common-remove-document></div>
-                     </div>
-                </div>
-            </div>  
-                </div>             
-                    <div class="form-group"><label for="document_size_temp"></label><br><label for="document_file" class="required"><span class="field-name">{{fileNameMsg}}</span></label> 
-                             <input type="text" class="required_document requiredDocumentCss" id="document_size_temp" name="document_size_temp" value="{{totalFileSize.size/1000}}"/><br>        
-                            <input type="file" class="clearFileName" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
-                            <span class="field-name">{{numFileUploadMsg}}{{documents.document.length}}</span><br>
-                            <span class="field-name">{{totalFileSizeUploadMsg}} {{totalFileSize.size/1000}} KB {{maximumFileSizeMsg}}</span><br>
-                            <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
-                            <span ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
-                            <div ng-show="filesRejected.length>1 && file.filename!=''" ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
-                            <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>
-                    </div>
   
-                      <div class="panel panel-primary" ng-repeat="document in documents.document track by $index">
-                        <div class="panel-heading"><h3 class="panel-title">Document {{$index + 1}}</h3></div>
-                        <div class="panel-body">
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
-                                   <div><a id="document_fileDataUrl_{{$index}}" ng-href="{{document.fileDataUrl}}" target="_blank" download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name">({{document.fileSize/1000}} KB)</span></div>
-                            </div>
-                            <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">(required)</strong></label>
-                                    <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
-                                            ng-options="obj.id as obj.name for obj in lstDocumentTypesFd">
-                                        <option value="">Select Document Type</option>
-                                    </select>
-                            </div>
-                            <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">(required)</strong></label>
-                                    <textarea class="form-control" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" placeholder="Title" rows="1" cols="20" maxlength="255" required></textarea>
-                            </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">Remove Document {{$index +1}}</button></div>
-                        </div>
-                    </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">Remove All</button></div>
-                </div>
-            </div>
-    </div>
+        <div id="document">
+  	<div common-documents-main-food></div>
+  	</div>
     
    	<div id="submitForm" >                    
-                <div common-submit-online-only-incident-report></div>                  
+                <div common-submit-online-incident-report></div>                  
                   
     </div>
 	<div id="SaveOrExport" >
