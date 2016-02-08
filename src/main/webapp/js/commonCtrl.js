@@ -167,20 +167,24 @@ function() {
 					messageTextBeginning="Are you sure you want to remove ";
 					messageTextRemoveAll="ALL the";
 					textForUnder="under";
-					messageTextNotePart1="Note that";
+					messageTextNotePart1="Note the";
 					messageTextNotePart2="information associated to the";
 					messageTextNotePart3=" selected will also be removed.";
 					textForAnd="and";
-					numberText="#";
+					numberText="# ";
+					 
 				}
 				else if(language=='fr')
 				{
 					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
 					messageTextRemoveAll="TOUS les";
 					textForUnder="apparaissant sous";
-					messageTextNotePart1=" Lorsque les données pour un ";
-					messageTextNotePart2="sont enlevées, les données pour toutes ";
-					messageTextNotePart3="s" + " associées sont aussi enlevées.";
+					//messageTextNotePart1=" Lorsque les données pour ";
+					//messageTextNotePart2="sont enlevées, les données pour toutes ";
+					//messageTextNotePart3="s" + " associées sont aussi enlevées.";
+					messageTextNotePart1=" Attention, les données ";
+					messageTextNotePart2="comprises avec ";
+					messageTextNotePart3="seront elles aussi enlevées.";
 					textForAnd="et";
 					numberText=" numéro ";
 				}	

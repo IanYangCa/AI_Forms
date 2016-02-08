@@ -1,36 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08">
-    <form>
-        <formIdentifier>MD-IM-0005.08</formIdentifier>
-        <formLang>512051</formLang>
-    </form>
-    <report>
-        <lkpReportTypeId>545600</lkpReportTypeId>
-        <lkpProductTypeId>543830</lkpProductTypeId>
-    </report>
-    <submission>
-        <prgrmId>3</prgrmId>
-        <lkpCaseTypeId>545590</lkpCaseTypeId>
-        <lkpCaseSubtypeId>545594</lkpCaseSubtypeId>
-        <subjectDefId>1</subjectDefId>
-        <lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
-    </submission>
-    <submitter>
-        <lkpContactContextId>51751</lkpContactContextId>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
-    </submitter>
-    <incident>
-        <incidentDescription>Incidents happened.</incidentDescription>
-    </incident>
-    <devices>
-        <device>
-            <manufacturer>
-                <lkpContactContextId>51751</lkpContactContextId>
-            </manufacturer>
-            <retailer>
-                <lkpContactContextId>51747</lkpContactContextId>
-            </retailer>
-            <productBrandName>Product 001</productBrandName>
-        </device>
-    </devices>
+	<form>
+		<formIdentifier>MD-IM-0005.08</formIdentifier>
+		<formLang>512051</formLang>
+	</form>
+	<report>
+		<lkpReportTypeId>52386</lkpReportTypeId>
+		<lkpPurposeId>545629</lkpPurposeId>
+	</report>
+	<submission>
+		<lkpCaseSubtypeId>545593</lkpCaseSubtypeId>
+		<lkpCaseTypeId>543759</lkpCaseTypeId>
+		<prgrmId>3</prgrmId>
+		<subjectDefId>1</subjectDefId>
+		<lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
+	</submission>
+	<submitter>
+		<lkpContactContextId>538270</lkpContactContextId>
+		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+	</submitter>
+	<incident>
+		<incidentDescription>Incidents happened.</incidentDescription>
+		<lkpNatureOfComplaintId>542394</lkpNatureOfComplaintId>
+	</incident>
+	<devices>
+		<device>
+			<manufacturer>
+				<lkpContactContextId>51751</lkpContactContextId>
+			</manufacturer>
+			<retailer>
+				<lkpContactContextId>51747</lkpContactContextId>
+			</retailer>
+			<productBrandName>Product 001</productBrandName>
+		</device>
+	</devices>
 </package>
