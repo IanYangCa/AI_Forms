@@ -180,7 +180,7 @@ return {
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Report - Section 8";
 			$scope.sectionNumber="- Section 8"; 
 			$scope.uploadSideBtnMsg="for Incident Report for Cosmetic Notification";
-			$scope.ToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Report";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Report";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Report Information";
 			$scope.saveViewMainTitle1="How To Save Your Cosmetic Notification Report Or Edit A Previously Saved Cosmetic Notification Report - Section 8";
 			$scope.howToViewFormMsg1='As the online form is not saved with the Cosmetic Notification Report\'s information, ensure that online form for the Cosmetic Notification Report is presented in your browser';
@@ -420,7 +420,7 @@ angular.module('commonCtrl').directive('commonSubmitOnlineIncidentReport', funct
 	return{templateUrl:'formTemplates/HowToSubmitOnlineIncidentReport.html'};
 });
 angular.module('commonCtrl').directive('commonSubmitOnlineMedicalReport', function() {
-	return{templateUrl:'formTemplates/formTemHowToSubmitOnlineMedicalReport.html'};
+	return{templateUrl:'formTemplates/HowToSubmitOnlineMedicalReport.html'};
 });
 angular.module('commonCtrl').directive('commonSubmitOnlineExplanation', function() {
 	return{templateUrl:'formTemplates/HowToSubmitOptionExplanationAndButton.html'};
@@ -1679,7 +1679,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}			
 					}	
 					if(counter==arrayLength || arrayLength==1)
-					{
+					{					
 						accessMethodThis.removeFieldsFromSection(section,fields);
 					}
 					counter++

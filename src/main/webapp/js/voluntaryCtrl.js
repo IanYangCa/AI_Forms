@@ -47,6 +47,7 @@ formApp.directive('checkReporterType', function() {
 	    		//consumer
 	    		if(thisElementVal=='51746') {
 	    			//case sub=type = 545593  (Complaint-Consumer)
+		    	  
 	    		} else  {
 	    			//case sub=type = 545594  (Complaint-Trade)
 	    		}
@@ -66,6 +67,8 @@ formApp.directive('checkProductType', function() {
 		        if (thisElementVal=='') {
 		    	} else if (thisElementVal=='') {
 		        }
+		  
+		        
 	    	});
 	    }
 	}
