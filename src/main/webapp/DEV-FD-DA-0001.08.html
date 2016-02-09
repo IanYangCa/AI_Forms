@@ -9,7 +9,7 @@
 <title>Application for the Approval of Certain Food Products, Prior to Market Entry</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Health Canada, Application form for the Approval of Certain Food Products, Prior to Market Entry">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -135,11 +135,10 @@
   <div class="wb-frmvld" common-message-display>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
+    <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
     <div class="report">
-            <h2>Type of Food Product - Section 1</h2>
-            <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
-            <p>Choose both a Food Type and Food Sub-Type. If you do not know the food sub-type, please choose to the best of your knowledge.</p>
+            <h2>Type of Food Product - Section 1</h2>            
+            <p>Choose a Food Type first, then a Food Sub-Type If you do not know the food sub-type, please choose to the best of your knowledge.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Food Type</span> <strong class="required">(required)</strong></label>
@@ -219,7 +218,7 @@
                                      <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" required
                                                  ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')" check-country>
-                                        <option value="">Select a Country</option>
+                                        <option value="">Select Country</option>
                                         <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                                     </select>
                     </div>
@@ -229,7 +228,7 @@
                              <div ng-show="submitter.lstCountry=='Other'" class="required"><label for="submitter_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
                                     <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                               ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
-                                              placeholder="Other Country" rows="1" cols="60" maxlength="50">
+                                              placeholder="Country" rows="1" cols="60" maxlength="50">
                                     </textarea>
                              </div>
                     </div>
@@ -242,14 +241,14 @@
                         <div ng-show="submitter.lstCountry=='Canada'" class="required"><label for="submitter_lstProvince"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
                                <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-                                    <option value="">Select a Province</option>
+                                    <option value="">Select Province or Territory</option>
                                     <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
                         <div ng-show="submitter.lstCountry=='United States'" class="required"><label for="submitter_lstState"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
                                 <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
                                         ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-                                    <option value="">Select a State</option>
+                                    <option value="">Select State</option>
                                     <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
@@ -304,7 +303,7 @@
     <div class="contact">
             <h2>Contact - Section 3 (if different from Section 2)</h2>
             <div>
-                <p>Use one sub-form per contact. If same as Section 2, please leave blank. Click on the Add Contact button to add each additional contacts. Click on the Remove button to remove a contact. One subform
+                <p>Use one sub-form per contact. If same as Section 2, please leave blank. Click on the "Add Contact" button to add each additional contacts. Click on the "Remove Contact" button to remove a contact. One subform
                     is already provided.</p>
             </div>
             <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index"" on-finish-render-contacts>
@@ -316,7 +315,7 @@
                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
                                                 ng-model="contact.lkpContactContextId"
                                                 ng-options="obj.id as obj.name for obj in lstWhoAreYouFd">
-                                                <option value="">Select Contact Type</option>
+                                                <option value="">Select who you are</option>
                                         </select>
                             </div>
                         </div>
@@ -362,7 +361,7 @@
                                  <div ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
                                         <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
                                                   ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry)" 
-                                                  placeholder="Other Country" rows="1" cols="60" maxlength="50">
+                                                  placeholder="Country" rows="1" cols="60" maxlength="50">
                                         </textarea>
                                  </div>
                             </div>
@@ -377,7 +376,7 @@
                                                 ng-model="contact.lstProvince" 
                                                 ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
                                                 ng-options="obj.id as obj.name for obj in lstProvinces">
-                                            <option value="">Select Province</option>
+                                            <option value="">Select Province or Territory</option>
                                         </select>
                                 </div>
                                 <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState_{{$index}}"><span class="field-name">State</span></label>
@@ -447,9 +446,9 @@
     <div id="product" >
            <h2>Substance or Product - Section 4</h2>
         <div class="form-group">
-        <div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Product Name (Title) </span><strong class="required">(required)</strong></label><br></div>
-        <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Substance Name (Title)</span><strong class="required">(required)</strong></label><br></div>
-        <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span><strong class="required">(required)</strong></label><br></div>
+        <div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Product Name (Title) </span> <strong class="required">(required)</strong></label><br></div>
+        <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Substance Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
+        <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
                   <small>Characters remaining: <span>{{2000-product.productBrandName.length}}</span></small>
                   <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Substance or Product Name" rows="5" cols="100" maxlength="2000"></textarea>
         </div>

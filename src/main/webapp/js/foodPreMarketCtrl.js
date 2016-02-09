@@ -225,30 +225,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstFdSubTypesSuppFd= [
-        {"id": "531058", "name": "CED"},                
-        {"id": "531059", "name": "Non-CED"},
+        {"id": "547607", "name": "Beverages (mixes and concentrates)"},
+        {"id": "531058", "name": "CED"},
+        {"id": "547608", "name": "Conventional food"},
         {"id": "531060", "name": "Meal Replacement"},
         {"id": "531061", "name": "Nutrition Supplements"}
     ];
     
     $scope.lstFdSubTypesSuppFdF= [
-        {"id": "531058", "name": "Boisson énergisante caféinée"},                
-        {"id": "531059", "name": "Boisson énergisante non-caféinée"},
+        {"id": "547608", "name": "Aliments traditionnels"},
+        {"id": "531058", "name": "Boisson énergisante caféinée"},
+        {"id": "547607", "name": "Boissons (mix et concentrés)"},
         {"id": "531061", "name": "Substitut de nutrition"},
         {"id": "531060", "name": "Substitut de repas"}
     ];
     
-    $scope.lstWhoAreYouFd= [
-        {"id": "51746", "name": "Consumer"},                
-        {"id": "531063", "name": "Consultant"},
-        {"id": "51751", "name": "Manufacturer"},
+    $scope.lstWhoAreYouFd= [                      
+        {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}
     ];
     
-    $scope.lstWhoAreYouFdF= [
-        {"id": "51746", "name": "Consommateurs"},                
-        {"id": "531063", "name": "Consultant"},
-        {"id": "51751", "name": "Fabricant"},
+    $scope.lstWhoAreYouFdF= [                       
+        {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Requérant"}
     ];
     
@@ -392,8 +390,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
-	$scope.deleteContactMsg = "contact";
-	$scope.deleteContactMsgF ="contact";
+	$scope.deleteContactMsg = "Contact";
+	$scope.deleteContactMsgF ="le contact";
 	// END OF CONFIRM BOX MESSAGES
     
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
@@ -444,6 +442,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	$scope.submission.prgrmId=2;
      	$scope.submission.lkpSubmissionTypeId=1535;
      	$scope.report.lkpPurposeId=purposeId;
+     	$scope.report.lkpReportTypeId=52386;
     }
     
     $scope.importFormData = function() {
