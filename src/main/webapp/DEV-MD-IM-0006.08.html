@@ -177,11 +177,10 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
-                            <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
+                         <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
                                     ng-model="submitter.lkpContactContextId"
                                     ng-options="reporterType.id as reporterType.name for reporterType in lstReporterTypesF"   
-                                	ng-change="updateCaseSubtype(submitter)" check-reporter-type required>  
-                                	<option value="">Sélectionnez qui vous êtes</option>                              	
+                                	ng-change="updateCaseSubtype(submitter)" check-reporter-type required>
                          </select>                
                     </div>
               </div>

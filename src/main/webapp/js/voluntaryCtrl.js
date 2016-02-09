@@ -163,30 +163,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      $scope.lstProductType= [
         {"id": "543759", "name": "Blood and Blood components"},       
-        {"id": "543760", "name": "Cells, Tissues, Organs"},
+        {"id": "543760", "name": "Cells, Tissues, Organs and Xenografts"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "543761", "name": "Donor Semen"},
         {"id": "536068", "name": "Drugs (Animal use)"},
         {"id": "536066", "name": "Drugs (Human use including biologics)"},
         {"id": "545590", "name": "Medical Devices"},
         {"id": "536067", "name": "Natural Health Products"},
-        {"id": "536066", "name": "Radiopharmaceuticals"},
-        {"id": "543760", "name": "Xenografts"},
-        {"id": "536066", "name": "Unknown"}
+        {"id": "548762", "name": "Unknown"}
      ];
                                                                           
      $scope.lstProductTypeF= [
-	    {"id": "543760", "name": "Cellules, tissus, organes"},
+	    {"id": "543760", "name": "Cellules, tissus, organes et xénogreffes"},
 	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},
 	    {"id": "545590", "name": "Instruments médicaux"}, 
         {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques)"},
         {"id": "536068", "name": "Médicaments (à usage animal)"},
         {"id": "536067", "name": "Produits de santé naturels"},
-        {"id": "536066", "name": "Produits radiopharmaceutiques"},
         {"id": "543759", "name": "Sang et les composantes du sang"},     
 	    {"id": "543761", "name": "Sperme de donneur"},
-        {"id": "543760", "name": "Xénogreffes"},
-        {"id": "536066", "name": "Inconnu"}
+        {"id": "548762", "name": "Inconnu"}
      ];  
      
      $scope.lstLevelHarm= [
