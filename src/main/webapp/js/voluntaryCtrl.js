@@ -126,8 +126,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
   	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
      
 	 $scope.lstReporterTypes= [
-        {"id": "538270", "name": "Consumer"},
-        {"id": "543879", "name": "Anonymous"},	   	   
+        {"id": "538270", "name": "Consumer"},           	   
 	    {"id": "548667", "name": "Health Care Provider"},	   	   
 	    {"id": "51751", "name": "Manufacturer"},
 	    {"id": "51747", "name": "Retailer"},
@@ -135,8 +134,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 ];
 		                                               
 	 $scope.lstReporterTypesF= [        
-	    {"id": "538270", "name": "Consommateur"},
-	    {"id": "543879", "name": "Anonyme"},
+	    {"id": "538270", "name": "Consommateur"},	    
 		{"id": "51747", "name": "Détaillant"},		
 	    {"id": "51751", "name": "Fabricant"},
 	    {"id": "548667", "name": "Fournisseur de soins de santé"},
