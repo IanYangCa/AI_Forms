@@ -265,8 +265,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
  	//set case subtype based on submitter contact context
  	$scope.updateCaseSubtype = function (submitter) {		
- 		//consumer or anonymous
- 		if ((submitter.lkpContactContextId ==  538270) || (submitter.lkpContactContextId == 543879)) {		
+ 		//consumer 
+ 		if (submitter.lkpContactContextId ==  538270) {		
  			$scope.submission.lkpCaseSubtypeId = "545593"; 
  			//Consumer
  		}else {		
