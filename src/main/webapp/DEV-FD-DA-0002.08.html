@@ -9,7 +9,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <title>Demande d'approbation de certains produits alimentaires, avant la mise en marché</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Santé Canada, Demande d'approbation de certains produits alimentaires, avant la mise en marché">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -135,11 +135,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
  <div class="wb-frmvld" common-message-display set-text-food>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-
+    <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
     <div class="report">
-            <h2>Type de produit alimentaire - Section 1</h2>
-            <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
-            <p>Veuillez choisir le type d'aliment et le sous-type d'aliment. Si vous ne connaissez pas le sous-type d'aliment, veuillez choisir selon le meilleur de vos connaissances.</p>
+            <h2>Type de produit alimentaire - Section 1</h2>            
+            <p>Veuillez choisir d'abord le type d'aliment et puis le sous-type d'aliment. Si vous ne connaissez pas le sous-type d'aliment, veuillez choisir selon le meilleur de vos connaissances.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type d'aliment </span> <strong class="required">(obligatoire)</strong></label> 
@@ -228,7 +227,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                  <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
                                         <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry"
                                                   ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')"
-                                                  placeholder="Autre pays" rows="1" cols="60" maxlength="50">
+                                                  placeholder="Pays" rows="1" cols="60" maxlength="50">
                                         </textarea>
                                  </div>
                         </div>
@@ -241,7 +240,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                         <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-                                    <option value="">Sélectionnez une province</option>
+                                    <option value="">Sélectionnez une province ou un territoire</option>
                                     <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
@@ -304,8 +303,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <div class="contact">
             <h2>Contact - Section 3 (si différent de la section 2)</h2>
             <div>
-                <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton Ajouter un contact pour ajouter un contact additionnel. Cliquez sur le
-                    bouton Enlever pour ôter un contact. Un sous-formulaire est déjà fourni.</p>
+                <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton << Ajouter un contact >> pour ajouter un contact additionnel. Cliquez sur le
+                    bouton << Enlever contact>> pour enlever un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
             <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index"" on-finish-render-contacts>
                 <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
@@ -362,7 +361,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                      <div ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Autre pays </span></label>
                                              <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
                                                        ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry)" 
-                                                       placeholder="Autre pays" rows="1" cols="60" maxlength="50">
+                                                       placeholder="Pays" rows="1" cols="60" maxlength="50">
                                              </textarea>
                                        </div>
                             </div>
@@ -377,7 +376,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                                   ng-model="contact.lstProvince" 
                                                   ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
                                                   ng-options="obj.id as obj.name for obj in lstProvincesF">
-                                            <option value="">Sélectionnez une province</option>
+                                            <option value="">Sélectionnez une province ou un territoire</option>
                                         </select>
                                 </div>
                                 <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState_{{$index}}"><span class="field-name">État</span></label>
@@ -408,7 +407,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div class="row">
                         <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="contact_personName_{{$index}}"><span class="field-name">Nom de la personne-contact (prénom et nom)</span></label>
-                                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Contact Person" rows="1" cols="60" maxlength="50"></textarea>
+                                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
                         </div>
                         <div class="col-md-6 pull-right">
@@ -448,16 +447,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     
     <div id="product">
            <h2>Substance ou produit - Section 4</h2>
-             <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span><strong class="required">(obligatoire)</strong></label><br></div>
-                     <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span><strong class="required">(obligatoire)</strong></label><br></div>
-                     <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span><strong class="required">(obligatoire)</strong></label><br></div>
+             <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span> <strong class="required">(obligatoire)</strong></label><br></div>
+                     <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span> <strong class="required">(obligatoire)</strong></label><br></div>
+                     <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span> <strong class="required">(obligatoire)</strong></label><br></div>
 
                      <small>Caractères restants : <span>{{2000-product.productBrandName.length}}</span></small>
                       <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de la substance ou du produit" rows="5" cols="100" maxlength="2000"></textarea>
              </div>
-             <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit / substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(obligatoire)</strong></label><br> 
+             <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Veuillez fournir des renseignements additionnels concernant votre produit ou substance. Par exemple, le but d'utilisation ou une description sommaire de votre demande.</span> <strong class="required">(obligatoire)</strong></label><br> 
                        <small>Caractères restants : <span>{{2000-product.productDescription.length}}</span></small>
-                       <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Renseignements additionnels concernant votre produit / substance" rows="5" cols="100" maxlength="2000"></textarea>
+                       <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Renseignements additionnels concernant votre produit ou substance" rows="5" cols="100" maxlength="2000"></textarea>
 
              </div>
     </div>    
