@@ -48,7 +48,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures - Section 8";
+			$scope.DocumentsTitle="Documents and Images - Section 8";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			
 		}
@@ -95,7 +95,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures - Section 7";
+			$scope.DocumentsTitle="Documents and Images - Section 7";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -142,7 +142,7 @@ return {
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
-			$scope.DocumentsTitle="Documents and Pictures - Section 3";
+			$scope.DocumentsTitle="Documents and Images - Section 3";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -189,7 +189,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
-			$scope.DocumentsTitle="Documents and Pictures - Section 6";
+			$scope.DocumentsTitle="Documents and Images - Section 6";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -243,7 +243,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and Pictures - Section 5";
+			$scope.DocumentsTitle="Documents and Images - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 
 		}
@@ -298,7 +298,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and Images";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -345,7 +345,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and Images";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -391,7 +391,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0005.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and Images";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -494,7 +494,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
