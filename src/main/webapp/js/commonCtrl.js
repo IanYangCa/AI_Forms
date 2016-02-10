@@ -1022,13 +1022,15 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Wisconsin", "name": "Wisconsin"},
        {"id": "Wyoming", "name": "Wyoming"}
        ], 
-	 	lstSubmitOptions : [	                   
-	    {"id": "2", "name": "Print and submit by post."},   
-	    {"id": "0", "name": "Submit online."}
+	 	lstSubmitOptions : [
+        {"id": "0", "name": "Submit online."},
+	    {"id": "2", "name": "Print and submit by post."}   
+	    
 	   ], 
-	   lstSubmitOptionsF : [	                 
-	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."},   
-	   {"id": "0", "name": "Soumettez-le en ligne."}
+	   lstSubmitOptionsF : [
+       {"id": "0", "name": "Soumettez-le en ligne."},
+	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."}   
+	   
 	   ], 
 	   lstAgeRange: [
 	   {"id": "1", "name": "2 years old and less"},                

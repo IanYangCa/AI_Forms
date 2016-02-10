@@ -42,12 +42,7 @@ formApp.directive('checkFoodType', function(){
 					{
 					  	scope.product.lkpProductTypeId=subjectTypeProduct;
 					  	scope.submission.subjectDefId=subjectTypeProduct;
-					}
-					else if(foodType=='531057')
-					{
-						scope.product.lkpProductTypeId=subjectTypeProduct;
-						scope.submission.subjectDefId=subjectTypeProduct;
-					}
+					}					
 					else
 					{
 						scope.product.lkpProductTypeId="";
@@ -177,13 +172,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFoodTypes= [
         {"id": "527061", "name": "Food Additives"},                
         {"id": "531125", "name": "Infant Formula"},
-        {"id": "531124", "name": "Novel Foods"},
-        {"id": "531057", "name": "Supplemented Foods"}
+        {"id": "531124", "name": "Novel Foods"}
     ];
     
     $scope.lstFoodTypesF= [
-        {"id": "527061", "name": "Additifs alimentaires"},
-        {"id": "531057", "name": "Aliments enrichis"},
+        {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "531125", "name": "Formules pour enfant"},
         {"id": "531124", "name": "Nouveaux aliments"}       
     ];
@@ -224,22 +217,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531128", "name": "Produit nouveau"}
     ];
     
-    $scope.lstFdSubTypesSuppFd= [
-        {"id": "547607", "name": "Beverages (mixes and concentrates)"},
-        {"id": "531058", "name": "CED"},
-        {"id": "547608", "name": "Conventional food"},
-        {"id": "531060", "name": "Meal Replacement"},
-        {"id": "531061", "name": "Nutrition Supplements"}
-    ];
-    
-    $scope.lstFdSubTypesSuppFdF= [
-        {"id": "547608", "name": "Aliments traditionnels"},
-        {"id": "531058", "name": "Boisson énergisante caféinée"},
-        {"id": "547607", "name": "Boissons (mix et concentrés)"},
-        {"id": "531061", "name": "Substitut de nutrition"},
-        {"id": "531060", "name": "Substitut de repas"}
-    ];
-    
     $scope.lstWhoAreYouFd= [                      
         {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}
@@ -261,7 +238,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstDocumentTypesFd= [
-        {"id": "531067", "name": "Response to Deficiency"},                
+        {"id": "531067", "name": "Petitioner Response to Deficiency"},                
         {"id": "531068", "name": "Submission Package"}
     ];
     
