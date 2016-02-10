@@ -238,7 +238,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstDocumentTypesFd= [
-        {"id": "531067", "name": "Response to Deficiency"},                
+        {"id": "531067", "name": "Petitioner Response to Deficiency"},                
         {"id": "531068", "name": "Submission Package"}
     ];
     
