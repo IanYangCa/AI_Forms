@@ -127,7 +127,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},
-        {"id": "543879", "name": "Anonymous"},	   	   
 	    {"id": "548667", "name": "Health Care Provider"},	   	   
 	    {"id": "51751", "name": "Manufacturer"},
 	    {"id": "51747", "name": "Retailer"},
@@ -136,7 +135,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		                                               
 	 $scope.lstReporterTypesF= [        
 	    {"id": "538270", "name": "Consommateur"},
-	    {"id": "543879", "name": "Anonyme"},
 		{"id": "51747", "name": "Détaillant"},		
 	    {"id": "51751", "name": "Fabricant"},
 	    {"id": "548667", "name": "Fournisseur de soins de santé"},
@@ -163,30 +161,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      $scope.lstProductType= [
         {"id": "543759", "name": "Blood and Blood components"},       
-        {"id": "543760", "name": "Cells, Tissues, Organs"},
+        {"id": "543760", "name": "Cells, Tissues, Organs and Xenografts"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "543761", "name": "Donor Semen"},
         {"id": "536068", "name": "Drugs (Animal use)"},
         {"id": "536066", "name": "Drugs (Human use including biologics)"},
         {"id": "545590", "name": "Medical Devices"},
         {"id": "536067", "name": "Natural Health Products"},
-        {"id": "536066", "name": "Radiopharmaceuticals"},
-        {"id": "543760", "name": "Xenografts"},
-        {"id": "536066", "name": "Unknown"}
+        {"id": "548762", "name": "Unknown"}
      ];
                                                                           
      $scope.lstProductTypeF= [
-	    {"id": "543760", "name": "Cellules, tissus, organes"},
+	    {"id": "543760", "name": "Cellules, tissus, organes et xénogreffes"},
 	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},
 	    {"id": "545590", "name": "Instruments médicaux"}, 
         {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques)"},
         {"id": "536068", "name": "Médicaments (à usage animal)"},
         {"id": "536067", "name": "Produits de santé naturels"},
-        {"id": "536066", "name": "Produits radiopharmaceutiques"},
         {"id": "543759", "name": "Sang et les composantes du sang"},     
 	    {"id": "543761", "name": "Sperme de donneur"},
-        {"id": "543760", "name": "Xénogreffes"},
-        {"id": "536066", "name": "Inconnu"}
+        {"id": "548762", "name": "Inconnu"}
      ];  
      
      $scope.lstLevelHarm= [
@@ -271,8 +265,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
  	//set case subtype based on submitter contact context
  	$scope.updateCaseSubtype = function (submitter) {		
- 		//consumer or anonymous
- 		if ((submitter.lkpContactContextId ==  538270) || (submitter.lkpContactContextId == 543879)) {		
+ 		//consumer 
+ 		if (submitter.lkpContactContextId ==  538270) {		
  			$scope.submission.lkpCaseSubtypeId = "545593"; 
  			//Consumer
  		}else {		
