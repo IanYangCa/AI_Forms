@@ -243,7 +243,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and Images - Section 5";
+			$scope.DocumentsTitle="Documents and Pictures - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 
 		}
