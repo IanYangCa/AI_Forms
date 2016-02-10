@@ -583,7 +583,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the ""Browse"" button to add a document.';
+					$scope.documentAttachBullet1='Click on the "Browse" button to add a document.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
