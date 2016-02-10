@@ -617,8 +617,13 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 					
 					// CONFIRM BOX MESSAGES
+<<<<<<< HEAD
 					$scope.deleteDocumentMsg = "le document";
 					$scope.deleteAllDocumentsMsg ="les documents";		
+=======
+					$scope.deleteDocumentMsg = "document ";
+					$scope.deleteAllDocumentsMsg ="documents ";		
+>>>>>>> ea2ca6a04bbccb2d92dd2a9a8c90bf3607fa1dec
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
 					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
@@ -1870,8 +1875,13 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
+<<<<<<< HEAD
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n\'a pas été ajouté.',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
+=======
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d"ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n"a pas été ajouté.',
+		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** ',
+>>>>>>> ea2ca6a04bbccb2d92dd2a9a8c90bf3607fa1dec
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The case and submission numbers are assigned by Health Canada when you submit the form online.',	
@@ -1883,7 +1893,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
 	howToSubmitSectionBulletMsg3_en:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.',
-	howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details',
+	howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
@@ -1894,7 +1904,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',
 	howToViewFormMsg4_en:'Next, click on the "Upload Information" button below.',
 	howToViewFormMsg5_en:'The information previously saved will be presented in the online form.',
-	howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details',
+	howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details.',
 	howToViewformButton_en:' Upload Information',
 	
 	howToViewFormMsg2_fr:'Sélectionnez le fichier de données préalablement sauvegardé en utilisant le bouton « Parcourir » ci-dessous.',
