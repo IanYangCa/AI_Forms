@@ -1877,11 +1877,11 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
-	caseAndSbmssnNoMsgIncidentForms_en:'The case and submission numbers are assigned by Health Canada when you submit the form online.',	
+	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
 	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
 	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
-	caseAndSbmssnNoMsgMedicalForms_fr:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.(fr)',
+	caseAndSbmssnNoMsgMedicalForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
@@ -1914,8 +1914,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg5_en:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.',
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Download online form information',
-	
-	howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
+
 	howToSaveFormMsg1_fr:'Cliquez à droite sur',
 	howToSaveFormMsg1a_fr:' pour sauvegarder les données de votre formulaire en ligne sur votre ordinateur. ',
 	howToSaveFormMsg2_fr:'Du menu contextuel, cliquez à gauche sur « Enregistrer sous... »',
