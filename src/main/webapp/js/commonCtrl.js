@@ -48,7 +48,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Images - Section 8";
+			$scope.DocumentsTitle="Documents and Pictures - Section 8";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			
 		}
@@ -62,7 +62,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie et modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 11';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour l\'industrie soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -95,7 +95,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Images - Section 7";
+			$scope.DocumentsTitle="Documents and Pictures - Section 7";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -142,7 +142,7 @@ return {
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
-			$scope.DocumentsTitle="Documents and Images - Section 3";
+			$scope.DocumentsTitle="Documents and Pictures - Section 3";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -189,7 +189,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
-			$scope.DocumentsTitle="Documents and Images - Section 6";
+			$scope.DocumentsTitle="Documents and Pictures - Section 6";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -243,7 +243,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and Images - Section 5";
+			$scope.DocumentsTitle="Documents and Pictures - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 
 		}
@@ -298,7 +298,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Images";
+			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -345,7 +345,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Images";
+			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -391,7 +391,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0005.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Images";
+			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 		}
 		else if(language=="fr")
@@ -1484,8 +1484,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		     	if (language == "en") { 
-		     		alertMsg1 = "Online submission was successful, Your submission has been assigned Case Number: ";
-		     		alertMsg2 = " and Submission Number: ";
+		     		alertMsg1 = "Online submission was successful, assigned Case Number is: ";
+		     		alertMsg2 = " and assigned Submission Number: ";
 		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		  	 	} else	{  
 		  	 		alertMsg1 = "La soumission en ligne est un succès,le Nº de cas assigné est :";
@@ -1525,7 +1525,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
                 //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
-                var serviceEndPoint = radar_submission_endpoint;
+                var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm/";//radar_submission_endpoint;
 
 				var boundary = '--13758877493679251113282846'
 
@@ -1860,18 +1860,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
-		duplicationMsg_en : 'Warning: The document you attempted to attached is a duplicate of a document already attached to your online form.	The document was not attached.',
-		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attached has a format that we do not accept. \n	The document was not attached.',
+		duplicationMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form.	The document was not attached.',
+		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
-		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attached has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
+		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached sucessfully to the online form.',		
 		
-		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d"ajouter est un double d"un document déjà ajouté au formulaire en ligne. Le document n"a pas été ajouté.',
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d"ajouter n"a pas un format qui est accepté.<br>	Le document n"a pas été ajouté.',
+		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
+		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d"ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n"a pas été ajouté.',
-		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** (fr)',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n\'a pas été ajouté.',
+		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The case and submission numbers are assigned by Health Canada when you submit the form online.',	
@@ -1906,13 +1906,13 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	
 	howToSaveFormMsg1_en:'To save your online form information on your computer, right click on',
 	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as...',
-	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form"s information can b e saved on your computer. The file extension used is ".hcxs"',
+	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form\'s information can be saved on your computer. The file extension used is ".hcxs"',
 	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time',
 	howToSaveFormMsg5_en:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.',
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Download online form information',
 	
-	howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
+	//howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
 	howToSaveFormMsg1_fr:'Cliquez à droite sur',
 	howToSaveFormMsg1a_fr:' pour sauvegarder les données de votre formulaire en ligne sur votre ordinateur. ',
 	howToSaveFormMsg2_fr:'Du menu contextuel, cliquez à gauche sur « Enregistrer sous... »',
@@ -1948,7 +1948,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	printOptionAddress4_fr:'269 Avenue Laurier Ouest',
 	printOptionAddress5_fr:'Ottawa (Ontario), Canada',
 	printOptionAddress6_fr:'K1A 0K9',
-	printOptionAddress7_fr:'Address Locator:Indice de l\'adresse : 4909A',
+	printOptionAddress7_fr:'Indice de l\'adresse : 4909A',
 	
 	
 	
@@ -1979,9 +1979,9 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
-			submitProceedBtn_fr:'Proceed to Submit(fr)',
-			caseNumberTextBox_fr:'Case Number(fr)',
-			submissionNumberTextBox_fr:'Submission Number(fr)',
+			submitProceedBtn_fr:'Procéder à la soumission',
+			caseNumberTextBox_fr:'Nº de cas',
+			submissionNumberTextBox_fr:'Nº de soumission',
 			
 			submitSelectOptionLbl_en:'Select Submit Option',
 			submitOptionsLbl_en:'Submit Options', 
