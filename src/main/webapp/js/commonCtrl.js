@@ -1979,9 +1979,9 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
-			submitProceedBtn_fr:'Proceed to Submit(fr)',
-			caseNumberTextBox_fr:'Case Number(fr)',
-			submissionNumberTextBox_fr:'Submission Number(fr)',
+			submitProceedBtn_fr:'Procéder à la soumission',
+			caseNumberTextBox_fr:'Nº de cas',
+			submissionNumberTextBox_fr:'Nº de soumission',
 			
 			submitSelectOptionLbl_en:'Select Submit Option',
 			submitOptionsLbl_en:'Submit Options', 
