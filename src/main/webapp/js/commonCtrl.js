@@ -36,15 +36,15 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 11";
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="for Incident Report for Industry";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Industry Report";
-			$scope.howToSaveFormHeader="Saving your Industry Report Information";
-			$scope.saveViewMainTitle1="How To Save Your Incident Report Or Edit A Previously Saved Industry Report - Section 11";
-			$scope.howToViewFormMsg1='As the online form is not saved with the Industry Report\'s information, ensure that online form for the Incident Report for Industry is presented in your browser';
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Incident Report for Industry";
+			$scope.howToSaveFormHeader="Saving your Incident Report for Industry Information";
+			$scope.saveViewMainTitle1="How To Save Your Incident Report for Industry Or Edit A Previously Saved Incident Report for Industry - Section 11";
+			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Industry\'s information, ensure that online form for the Incident Report for Industry is presented in your browser';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Industry Report) BEFORE you upload your information file';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Industry Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
@@ -54,15 +54,15 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de l'industrie - Section 11";
+			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 10";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="for Incident Report for Industry";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de l'industrie préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport de l'industrie";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident et modifier un Rapport d\'incident préalablement sauvegardé - Section 11';
+			$scope.uploadSideBtnMsg="pour un Rapport d'incident pour l'industrie";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'incident pour l'industrie";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie et modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 11';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour l\'industrie soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -494,7 +494,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -583,7 +583,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the ""Browse"" button to add a document.';
+					$scope.documentAttachBullet1='Click on the "Browse" button to add a document.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
@@ -617,8 +617,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 					
 					// CONFIRM BOX MESSAGES
-					$scope.deleteDocumentMsg = "document (fr)";
-					$scope.deleteAllDocumentsMsg ="documents (fr)";		
+					$scope.deleteDocumentMsg = "le document";
+					$scope.deleteAllDocumentsMsg ="les documents";		
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
 					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
@@ -1964,9 +1964,9 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
 
-		numFileUploadMsg_fr :'Nombre de fichiers téléchargés :',
-		totalFileSizeUploadMsg_fr:'Taille des fichiers téléchargés :',
-		maximumFileSizeMsg_fr:'(Taille maximale permise 70 Mo)',
+		numFileUploadMsg_fr :'Nombre de documents ajoutés :',
+		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
+		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsg_fr:'Nom de fichier',
 		documentType_fr:'Type de document ',
