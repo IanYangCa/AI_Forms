@@ -494,7 +494,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = "DEV";
+		$scope.formEnvironment = radar_environment_name;
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -617,13 +617,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.docTypeReminderMsgF = commonCtrlLabels.docTypeReminderMsg_fr;
 					
 					// CONFIRM BOX MESSAGES
-<<<<<<< HEAD
+
 					$scope.deleteDocumentMsg = "le document";
 					$scope.deleteAllDocumentsMsg ="les documents";		
-=======
-					$scope.deleteDocumentMsg = "document ";
-					$scope.deleteAllDocumentsMsg ="documents ";		
->>>>>>> ea2ca6a04bbccb2d92dd2a9a8c90bf3607fa1dec
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
 					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
@@ -1530,7 +1526,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
                 //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
-                var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm/";//radar_submission_endpoint;
+                var serviceEndPoint = radar_submission_endpoint;
 
 				var boundary = '--13758877493679251113282846'
 
@@ -1875,13 +1871,10 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
-<<<<<<< HEAD
+
 		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n\'a pas été ajouté.',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
-=======
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d"ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n"a pas été ajouté.',
-		fileNameLengthExceedMsg_fr : '****Nombre maximum de caractères atteint pour le nom du fichier.  Fichier(s) ne peut pas être téléchargé(s). Un nom de fichier ne peut avoir plus de 128 caractères. **** ',
->>>>>>> ea2ca6a04bbccb2d92dd2a9a8c90bf3607fa1dec
+
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The case and submission numbers are assigned by Health Canada when you submit the form online.',	
@@ -1922,7 +1915,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Download online form information',
 	
-	//howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
+	howToSaveFormHeader_fr:'Saving Your Incident Report Information(fr)',
 	howToSaveFormMsg1_fr:'Cliquez à droite sur',
 	howToSaveFormMsg1a_fr:' pour sauvegarder les données de votre formulaire en ligne sur votre ordinateur. ',
 	howToSaveFormMsg2_fr:'Du menu contextuel, cliquez à gauche sur « Enregistrer sous... »',
