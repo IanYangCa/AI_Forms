@@ -494,7 +494,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -589,6 +589,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.DocumentSubSectionsPanelTitle="Document";
 					$scope.removeSingleDocument="Remove Document";
 					$scope.removeAll="Remove All";
+					$scope.fileUnit="Mb";
 		
 				
 				}
@@ -687,6 +688,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.DocumentSubSectionsPanelTitle="Document";
 				$scope.removeAll="Enlever tout";
 				$scope.removeSingleDocument="Enlever document";
+				$scope.fileUnit="Mo";
 					
 				}
 	   		}
@@ -1124,6 +1126,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var type=this.type;
 							var isMatch=false;		
 							var errorMessage="";
+							var fileUnit=scope.fileUnit;
 						var	isFileRejected=false;
 							fileCheckingError.splice(1);
 							//Check for filename length
@@ -1133,7 +1136,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+fileUnit +')'});
 							};						
 							
 							//Check for duplicate files
@@ -1143,7 +1146,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1152,7 +1155,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize);
@@ -1160,13 +1163,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
-								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
 							}
 							else if(isSizeMaxExceed==2)
 							{
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
-								filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
 							}
 						
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
@@ -1174,7 +1177,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(!isFileRejected)
 						{	
 							//Use fileReader to load the file and store into documents array
-							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope);
+							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit);
 
 							//Use fileReader to read as a dataURL
 							reader.readAsDataURL(this); 
@@ -1183,7 +1186,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				} 
 			},
-			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope)
+			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit)
 			{    	
 			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
@@ -1195,10 +1198,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        	if(isMatch)
 						{
 							fileCheckingError.push({'errorMessage':errorMessage});
-							filesRejected.push({'filename':filename+ ' (' +size/1000+ 'KB)'});
+							filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
 						}  
 
-						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 						if(!isFileRejected)
 				      	{
 			        		totalFileSize.size=totalFileSize.size+ size;
@@ -1215,13 +1218,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				    }    	
 			},
 			//Store list of rejected filenames
-			storeRejectedFilenames: function (filesRejected,filename,size)
+			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)
 			{
 				var isFileRejectedBool=false;
 			//angular array for rejected files
 						angular.forEach(filesRejected, function(value, key) 
 						{						   	
-							if(value.filename==filename+ ' (' +size/1000+ 'KB)')
+							if(value.filename==filename+ ' (' +size/1000000+ ' '+ fileUnit +')')
 							{
 								return isFileRejectedBool=true;
 							}
@@ -1864,7 +1867,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		duplicationMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form.	The document was not attached.',
 		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
-		singleFileSizeMaxExceedMsg_en :'****Single file size limit has occured.  File(s) have not been uploaded. Single file cannot be greater than 6MB   ****',
+		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached sucessfully to the online form.',		
 		
@@ -1872,7 +1875,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
 
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères.	Le document n\'a pas été ajouté.',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le document n\'a pas été ajouté.',
 		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
 
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
