@@ -50,13 +50,14 @@
             <affectedPerson>
                 <lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
                 <lkpIncidentTypeId>546608</lkpIncidentTypeId>
+                <ageMths>540</ageMths>
                 <weightKgs>89</weightKgs>
                 <lkpGenderId>52393</lkpGenderId>
             </affectedPerson>
             <affectedPerson>
                 <lkpReltnshipToIncidentId>546648</lkpReltnshipToIncidentId>
                 <lkpIncidentTypeId>546609</lkpIncidentTypeId>
-                <ageMths>60</ageMths>
+                <ageMths>5</ageMths>
                 <weightKgs>5.44</weightKgs>
                 <lkpGenderId>52392</lkpGenderId>
             </affectedPerson>
