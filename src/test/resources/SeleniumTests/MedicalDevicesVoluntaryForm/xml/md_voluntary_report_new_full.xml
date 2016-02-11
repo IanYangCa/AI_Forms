@@ -1,118 +1,118 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08">
-	<form>
-		<formIdentifier>MD-IM-0005.08</formIdentifier>
-		<formLang>512051</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>52386</lkpReportTypeId>
-		<submitterFileNumber>123456</submitterFileNumber>
-		<lkpPurposeId>545629</lkpPurposeId>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>545594</lkpCaseSubtypeId>
-		<lkpCaseTypeId>543759</lkpCaseTypeId>
-		<prgrmId>3</prgrmId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<lkpContactContextId>538271</lkpContactContextId>
-		<organizationName>Importer ABC</organizationName>
-		<address>500 March Rd.</address>
-		<city>Montreal</city>
-		<postalCode>L3L 3L3</postalCode>
-		<country>Canada</country>
-		<provinceRegion>Quebec</provinceRegion>
-		<personName>Wilson Church</personName>
-		<titleWithinOrganization>Mr.</titleWithinOrganization>
-		<telephoneNumber>888-777-9999</telephoneNumber>
-		<email>wilson.church@outlook.com</email>
-		<faxNumber>888-777-0000</faxNumber>
-		<lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
-	</submitter>
-	<incident>
-		<lkpNatureOfComplaintId>542394</lkpNatureOfComplaintId>
-		<lkpReactnInjuryDeathFlgId>1501</lkpReactnInjuryDeathFlgId>
-		<incidentDescription>Incidents happened.</incidentDescription>
-		<incidentOccuredDate>2015-01-05</incidentOccuredDate>
-	</incident>
-	<devices>
-		<device>
-			<manufacturer>
-				<lkpContactContextId>51751</lkpContactContextId>
-				<organizationName>Manufacturer 1</organizationName>
-				<address>200 Queen St.</address>
-				<city>Victoria</city>
-				<postalCode>O2O 9L3</postalCode>
-				<country>Canada</country>
-				<provinceRegion>British Columbia</provinceRegion>
-				<email>hello@outlook.com</email>
-				<telephoneNumber>235-456-8941</telephoneNumber>
-				<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-				<reportedDate>2015-05-20</reportedDate>
-			</manufacturer>
-			<retailer>
-				<lkpContactContextId>51747</lkpContactContextId>
-				<organizationName>Retailer RRR</organizationName>
-				<address>230 Cooper St.</address>
-				<city>Saskatoon</city>
-				<postalCode>P0P 3P3</postalCode>
-				<country>Canada</country>
-				<provinceRegion>Saskatchewan</provinceRegion>
-				<email>ben.day@gmail.com</email>
-				<telephoneNumber>555-888-7777</telephoneNumber>
-				<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-				<productAcquiredDate>2015-04-30</productAcquiredDate>
-				<reportedDate>2015-05-05</reportedDate>
-			</retailer>
-			<productBrandName>Product 001</productBrandName>
-			<productLicenseNumber>123654</productLicenseNumber>
-			<modelNumber>Model A</modelNumber>
-			<serialNumber>111222555</serialNumber>
-			<batchNumber>250</batchNumber>
-			<upc>456485138515</upc>
-			<dateCode>2015-10-01</dateCode>
-			<softwareNameAndVersion>5</softwareNameAndVersion>
-			<availableForEvaluationFlg>1501</availableForEvaluationFlg>
-		</device>
-		<device>
-			<manufacturer>
-				<lkpContactContextId>51751</lkpContactContextId>
-				<organizationName>Manufacturer 1</organizationName>
-				<address>200 Queen St.</address>
-				<city>Victoria</city>
-				<postalCode>O2O 9L3</postalCode>
-				<country>Canada</country>
-				<provinceRegion>British Columbia</provinceRegion>
-				<email>hello@outlook.com</email>
-				<telephoneNumber>235-456-8941</telephoneNumber>
-				<lkpCntctCntxtId>1501</lkpCntctCntxtId>
-				<reportedDate>2015-05-20</reportedDate>
-			</manufacturer>
-			<retailer>
-				<lkpContactContextId>51747</lkpContactContextId>
-				<organizationName>Retailer QQQ</organizationName>
-				<address>230 Cooper St.</address>
-				<city>Noname</city>
-				<postalCode>P0P 3P3</postalCode>
-				<country>Canada</country>
-				<provinceRegion>Saskatchewan</provinceRegion>
-				<email>ben.day@gmail.com</email>
-				<telephoneNumber>555-888-7777</telephoneNumber>
-				<lkpCntctCntxtId>1502</lkpCntctCntxtId>
-				<productAcquiredDate>2015-04-30</productAcquiredDate>
-				<reportedDate>2015-05-05</reportedDate>
-			</retailer>
-			<productBrandName>Product 002</productBrandName>
-			<productLicenseNumber>7654321</productLicenseNumber>
-			<modelNumber>Model B</modelNumber>
-			<serialNumber>sdfsdf</serialNumber>
-			<batchNumber>500</batchNumber>
-			<upc>456485138515</upc>
-			<dateCode>2015-10-01</dateCode>
-			<softwareNameAndVersion>100</softwareNameAndVersion>
-			<availableForEvaluationFlg>1501</availableForEvaluationFlg>
-		</device>
-	</devices>
+    <form>
+        <formIdentifier>MD-IM-0005.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <submitterFileNumber>123456</submitterFileNumber>
+        <lkpPurposeId>545629</lkpPurposeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>545594</lkpCaseSubtypeId>
+        <lkpCaseTypeId>543759</lkpCaseTypeId>
+        <prgrmId>3</prgrmId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>538271</lkpContactContextId>
+        <organizationName>Importer ABC</organizationName>
+        <address>500 March Rd.</address>
+        <city>Montreal</city>
+        <postalCode>L3L 3L3</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Quebec</provinceRegion>
+        <personName>Wilson Church</personName>
+        <titleWithinOrganization>Mr.</titleWithinOrganization>
+        <telephoneNumber>888-777-9999</telephoneNumber>
+        <email>wilson.church@outlook.com</email>
+        <faxNumber>888-777-0000</faxNumber>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <lkpNatureOfComplaintId>542394</lkpNatureOfComplaintId>
+        <lkpReactnInjuryDeathFlgId>1501</lkpReactnInjuryDeathFlgId>
+        <incidentDescription>Incidents happened.</incidentDescription>
+        <incidentOccuredDate>2015-01-05</incidentOccuredDate>
+    </incident>
+    <devices>
+        <device>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Manufacturer 1</organizationName>
+                <address>200 Queen St.</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>British Columbia</provinceRegion>
+                <email>hello@outlook.com</email>
+                <telephoneNumber>235-456-8941</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51747</lkpContactContextId>
+                <organizationName>Retailer RRR</organizationName>
+                <address>230 Cooper St.</address>
+                <city>Saskatoon</city>
+                <postalCode>P0P 3P3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Saskatchewan</provinceRegion>
+                <email>ben.day@gmail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <productAcquiredDate>2015-04-30</productAcquiredDate>
+                <reportedDate>2015-05-05</reportedDate>
+            </retailer>
+            <productBrandName>Product 001</productBrandName>
+            <productLicenseNumber>123654</productLicenseNumber>
+            <modelNumber>Model A</modelNumber>
+            <serialNumber>111222555</serialNumber>
+            <batchNumber>250</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>5</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </device>
+        <device>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+                <organizationName>Manufacturer 1</organizationName>
+                <address>200 Queen St.</address>
+                <city>Victoria</city>
+                <postalCode>O2O 9L3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>British Columbia</provinceRegion>
+                <email>hello@outlook.com</email>
+                <telephoneNumber>235-456-8941</telephoneNumber>
+                <lkpCntctCntxtId>1501</lkpCntctCntxtId>
+                <reportedDate>2015-05-20</reportedDate>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51747</lkpContactContextId>
+                <organizationName>Retailer QQQ</organizationName>
+                <address>230 Cooper St.</address>
+                <city>Noname</city>
+                <postalCode>P0P 3P3</postalCode>
+                <country>Canada</country>
+                <provinceRegion>Saskatchewan</provinceRegion>
+                <email>ben.day@gmail.com</email>
+                <telephoneNumber>555-888-7777</telephoneNumber>
+                <lkpCntctCntxtId>1502</lkpCntctCntxtId>
+                <productAcquiredDate>2015-04-30</productAcquiredDate>
+                <reportedDate>2015-05-05</reportedDate>
+            </retailer>
+            <productBrandName>Product 002</productBrandName>
+            <productLicenseNumber>7654321</productLicenseNumber>
+            <modelNumber>Model B</modelNumber>
+            <serialNumber>sdfsdf</serialNumber>
+            <batchNumber>500</batchNumber>
+            <upc>456485138515</upc>
+            <dateCode>2015-10-01</dateCode>
+            <softwareNameAndVersion>100</softwareNameAndVersion>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
+        </device>
+    </devices>
 </package>
