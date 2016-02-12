@@ -300,6 +300,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
 		}
 		else if(language=="fr")
 		{
@@ -317,6 +318,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 		}
 	}
 }
@@ -347,6 +349,8 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+
 		}
 		else if(language=="fr")
 		{
@@ -364,6 +368,8 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+
 		}
 	}
 }
@@ -393,6 +399,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 		}
 		else if(language=="fr")
 		{
@@ -410,6 +417,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d'un produit de santé.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
 		}
 	}
 }
@@ -494,7 +502,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -529,7 +537,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.deleteAllDocumentsMsg ="Documents";
 					
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_en;	
-					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_en;
+				//	$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_en;
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_en;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
@@ -623,7 +631,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.deleteAllDocumentsMsg ="les documents";		
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
-					$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
+			//		$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_fr;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
@@ -1882,9 +1890,10 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
 	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
-	
+//	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
+
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
-	caseAndSbmssnNoMsgMedicalForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
+//	caseAndSbmssnNoMsgMedicalForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
@@ -1964,7 +1973,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 	return{	
 		numFileUploadMsg_en :'Number of attached documents: ',
 		totalFileSizeUploadMsg_en:'Cumulative total size of attached documents is: ',
-		maximumFileSizeMsg_en:'(Maximum is: 70MB)',
+		maximumFileSizeMsg_en:'(Maximum is: 70 Mb)',
 		rejectedFilesMsg_en:'Rejected Files: ',
 		fileNameMsg_en:'Filename',
 		documentType_en:'Document Type',
@@ -1988,7 +1997,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 			caseNumberTextBox_fr:'Nº de cas',
 			submissionNumberTextBox_fr:'Nº de soumission',
 			
-			submitSelectOptionLbl_en:'Select Submit Option',
+			submitSelectOptionLbl_en:'Select submit option',
 			submitOptionsLbl_en:'Submit Options', 
 			formIdentifierLbl_en:'Form Identifier',
 			
