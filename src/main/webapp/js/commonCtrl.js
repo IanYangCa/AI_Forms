@@ -225,7 +225,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Pre-market application for Food Product - Section 6";
 			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="for Incident Report for Food";
+			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Pre-market application";
 			$scope.howToSaveFormHeader="Saving your Pre-market application Information";
 			$scope.saveViewMainTitle1='How To Save Your  Pre-market application Or Edit A Previously Saved Pre-market application - Section 7';
@@ -251,10 +251,10 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre la Demande d'approbation de produit alimentaire avant la mise en marché - Section 6";
 			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="for Incident Report for Food";
+			$scope.uploadSideBtnMsg="Demande d'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'une Demande avant la mise en marché préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Demande avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande avant la mise en marché et une Demande avant la mise en marché préalablement sauvegardé - Section 7";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande avant la mise en marché et modifier une Demande avant la mise en marché préalablement sauvegardé - Section 7";
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un formulaire de Demande d\'approbation de certains produits alimentaires, avant la mise en marché soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'une autre Demande avant la mise en marché) AVANT de télécharger les données.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
@@ -270,7 +270,7 @@ return {
 			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
 			$scope.DocumentsTitle="Documents et images - Section 5";
-			$scope.DocumentsSubText="Ajoutez les documents requis. au moins un document est exigé. Consultez le guide.";
+			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
 		}
 	}
 }
@@ -379,37 +379,37 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Medical Device - Complaint Report";
+			$scope.submitTitleInsertVal="How to submit your Health Product Complaint Form";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Complaint";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Complaint Report";
-			$scope.howToSaveFormHeader="Saving your Medical Device - Complaint Report Information";
-			$scope.saveViewMainTitle1='How To Save Your Medical Device - Complaint Report Or Edit A Previously Saved Medical Device - Complaint Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Complaint Report\'s information, ensure that online form for the Medical Device - Complaint Report is presented in your browser';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device - Complaint Report) BEFORE you upload your information file';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device - Complaint Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.uploadSideBtnMsg="Health Product Complaint Form";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Complaint Form";
+			$scope.howToSaveFormHeader="Saving Your Complaint Form Information";
+			$scope.saveViewMainTitle1='How To Save Your Complaint Form Or Edit A Previously Saved Complaint Form';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Compaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser';
+			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Complaint Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0005.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
-			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de plainte pour les Produits de santé";
+			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de plainte d'un produit de santé";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Complaint";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de plainte pour les Produits de santé préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport de plainte pour les Produits de santé";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport de plainte pour les Produits de santé et modifier un Rapport de plainte pour les Produits de santé préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport de plainte pour les Produits de santé soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport de plainte pour les Produits de santé, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.uploadSideBtnMsg="Formulaire de plainte d'un produit de santé";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de plainte préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de plainte";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte et modifier un Formulaire de plainte préalablement sauvegardé';
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de plainte d\'un produit de santé soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé)) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0006.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d'un produit de santé.";
 		}
 	}
 }
@@ -1883,8 +1883,8 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
 	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
 	
-	caseAndSbmssnNoMsgIncidentForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
-	caseAndSbmssnNoMsgMedicalForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
+	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
+	caseAndSbmssnNoMsgMedicalForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
@@ -1894,7 +1894,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	howToSubmitSectionBulletMsg3_fr:'Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.',
-	howToSubmitSectionBulletMsg4_fr:'Sauvegardez les données de votre Rapport d\'incident lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.',
+	howToSubmitSectionBulletMsg4_fr:'Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.',
 	
 	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse" button below.',
 	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',
