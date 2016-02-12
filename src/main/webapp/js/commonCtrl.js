@@ -690,7 +690,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tout ».'; 
 				$scope.documentAttach='Ajouter un document ';
-				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » afin d’ajouter un document .';
+				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » afin d’ajouter un document.';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.DocumentSubSectionsPanelTitle="Document";
