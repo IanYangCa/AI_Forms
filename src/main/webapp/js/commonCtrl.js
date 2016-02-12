@@ -757,7 +757,7 @@ function() {
 				if(language=='en')
 				{
 					messageTextBeginning="Are you sure you want to remove ";
-					messageTextRemoveAll="ALL the";
+					messageTextRemoveAll="ALL";
 					textForUnder="under";
 					messageTextNotePart1="Note the";
 					messageTextNotePart2="information associated to the";
