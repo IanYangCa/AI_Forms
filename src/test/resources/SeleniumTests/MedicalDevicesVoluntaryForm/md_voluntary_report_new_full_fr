@@ -24,7 +24,7 @@
 <tr>
 	<td>select</td>
 	<td>id=submission_lkpCaseTypeId</td>
-	<td>label=Xénogreffes</td>
+	<td>label=Instruments médicaux</td>
 </tr>
 <tr>
 	<td>select</td>
