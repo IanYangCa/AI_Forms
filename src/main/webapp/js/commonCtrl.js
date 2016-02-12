@@ -42,7 +42,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry Information";
 			$scope.saveViewMainTitle1="How To Save Your Incident Report for Industry Or Edit A Previously Saved Incident Report for Industry - Section 11";
-			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Industry\'s information, ensure that online form for the Incident Report for Industry is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Industry\'s information, ensure that online form for the Incident Report for Industry is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Industry Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
@@ -89,7 +89,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Consumer Report";
 			$scope.howToSaveFormHeader="Saving your Consumer Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Consumer Report Or Edit A Previously Saved Consumer Report - Section 10';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Consumer Report\'s information, ensure that online form for the Consumer Report is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Consumer Report\'s information, ensure that online form for the Consumer Report is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Consumer Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Consumer Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
@@ -136,7 +136,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Form for Additional Documents";
 			$scope.howToSaveFormHeader="Saving your Form for Additional Documents Information";
 			$scope.saveViewMainTitle1='How To Save Your Form for Additional Documents Report Or Edit A Previously Saved Form for Additional Documents Report - Section 5';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Form for Additional Documents Report\'s information, ensure that online form for the Form for Additional Documents Report for Industry is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Form for Additional Documents Report\'s information, ensure that online form for the Form for Additional Documents Report for Industry is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Additional Documents Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Additional Documents Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
@@ -183,7 +183,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Report";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Report Information";
 			$scope.saveViewMainTitle1="How To Save Your Cosmetic Notification Report Or Edit A Previously Saved Cosmetic Notification Report - Section 8";
-			$scope.howToViewFormMsg1='As the online form is not saved with the Cosmetic Notification Report\'s information, ensure that online form for the Cosmetic Notification Report is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Cosmetic Notification Report\'s information, ensure that online form for the Cosmetic Notification Report is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Cosmetic Notification Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
@@ -292,7 +292,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Mandatory Report";
 			$scope.howToSaveFormHeader="Saving your Medical Device - Mandatory Reporting Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Medical Device - Mandatory Reporting Report Report Or Edit A Previously Saved Medical Device - Mandatory Reporting Report Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Mandatory Reporting Report Report\'s information, ensure that online form for the Medical Device - Mandatory Reporting Report is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Mandatory Reporting Report Report\'s information, ensure that online form for the Medical Device - Mandatory Reporting Report is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device - Mandatory Reporting Report Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device - Mandatory Reporting Report Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0001.08";
@@ -341,7 +341,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Recall Report";
 			$scope.howToSaveFormHeader="Saving your Medical Device - Recall Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Medical Device - Recall Report Or Edit A Previously Saved Medical Device - Recall Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Recall Report\'s information, ensure that online form for the Medical Device - Recall Report is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Recall Report\'s information, ensure that online form for the Medical Device - Recall Report is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device - Recall Report) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device - Recall Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0003.08";
@@ -391,7 +391,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Complaint Form";
 			$scope.howToSaveFormHeader="Saving Your Complaint Form Information";
 			$scope.saveViewMainTitle1='How To Save Your Complaint Form Or Edit A Previously Saved Complaint Form';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Compaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Compaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Complaint Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0005.08";
@@ -1920,12 +1920,12 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToViewformButton_fr:'Télécharger les données',
 	
 	howToSaveFormMsg1_en:'To save your online form information on your computer, right click on',
-	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as...',
+	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as..."',
 	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form\'s information can be saved on your computer. The file extension used is ".hcxs"',
 	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time',
 	howToSaveFormMsg5_en:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.',
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
-	howToSaveFormLinkMsg_en:'Download online form information',
+	howToSaveFormLinkMsg_en:'Download online form information.',
 
 	howToSaveFormMsg1_fr:'Cliquez à droite sur',
 	howToSaveFormMsg1a_fr:' pour sauvegarder les données de votre formulaire en ligne sur votre ordinateur. ',
@@ -1934,7 +1934,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
 	howToSaveFormMsg5_fr:'Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.',
 	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
-	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne',
+	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne.',
 	reportTextMsg_en:'Report',
 	reportTextMsg_fr:'Rapport',
 	informationTextMsg_en:'Information',
