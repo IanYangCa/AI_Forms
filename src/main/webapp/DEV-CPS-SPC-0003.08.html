@@ -625,7 +625,7 @@ content related to children's, household, cosmetic and recreational products">
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">From whom did you get the product</span><br/><strong class="required">(required if some fields in this section are filled)</strong></label>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">From whom did you get the product</span><br/><strong class="required">(required when this section is completed)</strong></label>
                          <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                  <option value="">Select from whom you got the Product</option>
                                  <option ng-repeat="obj in lstProductFromWhom" value="{{obj.id}}">{{obj.name}}</option>
@@ -985,7 +985,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     
-    validateWhereGotPrdctContactContext("Required if some fields in this section are filled.");
+    validateWhereGotPrdctContactContext("This field is required when this section is completed.");
 });
 </script>
 <!--<![endif]-->
