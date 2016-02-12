@@ -38,7 +38,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="for Incident Report for Industry";
+			$scope.uploadSideBtnMsg="Incident Report for Industry";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry Information";
 			$scope.saveViewMainTitle1="How To Save Your Incident Report for Industry Or Edit A Previously Saved Incident Report for Industry - Section 11";
@@ -56,7 +56,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 10";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="pour un Rapport d'incident pour l'industrie";
+			$scope.uploadSideBtnMsg="Rapport d'incident pour l'industrie";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'incident pour l'industrie";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie et modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 11';
@@ -85,7 +85,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 10";
 			$scope.sectionNumber="- Section 10";
-			$scope.uploadSideBtnMsg="for Incident Report for Consumer";
+			$scope.uploadSideBtnMsg="Incident Report for Cosmetic or Consumer Product";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Consumer Report";
 			$scope.howToSaveFormHeader="Saving your Consumer Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Consumer Report Or Edit A Previously Saved Consumer Report - Section 10';
@@ -100,15 +100,15 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre Rapport du Consummateur - Section 10";
+			$scope.submitTitleInsertVal="Comment soumettre Rapport du Consommateur - Section 10";
 			$scope.sectionNumber="- Section 10";
-			$scope.uploadSideBtnMsg="for Incident Report for Consumer";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport du Consummateur préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport du consummateur";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport du Consummateur et modifier un Rapport du Consummateur préalablement sauvegardé - Section 10';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport du Consummateur soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport du Consummateur) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport du Consummateur, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.uploadSideBtnMsg="Rapport d'incident concernant un produit de consommation ou un produit cosmétique";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport du Consommateur préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport du consommateur";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport du Consommateur et modifier un Rapport du Consommateur préalablement sauvegardé - Section 10';
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport du Consommateur soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport du Consommateur) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport du Consommateur, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -132,7 +132,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Transport - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="for Incident Report for Transport";
+			$scope.uploadSideBtnMsg="Form for submitting additional documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Form for Additional Documents";
 			$scope.howToSaveFormHeader="Saving your Form for Additional Documents Information";
 			$scope.saveViewMainTitle1='How To Save Your Form for Additional Documents Report Or Edit A Previously Saved Form for Additional Documents Report - Section 5';
@@ -149,7 +149,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'un rapport pour soumettre des documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="for Incident Report for Transport";
+			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un formulaire pour soumettre des documents additionnels préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'un rapport pour soumettre des documents additionnels";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport d\'un formulaire pour soumettre des documents additionnels et modifier un Rapport d\'un formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 5";
@@ -179,7 +179,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Report - Section 8";
 			$scope.sectionNumber="- Section 8"; 
-			$scope.uploadSideBtnMsg="for Incident Report for Cosmetic Notification";
+			$scope.uploadSideBtnMsg="Cosmetic Notification";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Report";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Report Information";
 			$scope.saveViewMainTitle1="How To Save Your Cosmetic Notification Report Or Edit A Previously Saved Cosmetic Notification Report - Section 8";
@@ -196,7 +196,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de Déclaration de cosmétique - Section 8";
 			$scope.sectionNumber="- Section 8";
-			$scope.uploadSideBtnMsg="for Incident Report for Cosmetic";
+			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de Déclaration de cosmétique préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre rapport de Déclaration de cosmétique";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport de Déclaration de cosmétique et modifier un Rapport de Déclaration de cosmétique préalablement sauvegardé - Section 8";
@@ -286,15 +286,15 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Medical Device -Mandatory";
+			$scope.submitTitleInsertVal="How to submit your Medical Device Incident Report";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Mandatory";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Mandatory Report";
-			$scope.howToSaveFormHeader="Saving your Medical Device - Mandatory Reporting Report Information";
-			$scope.saveViewMainTitle1='How To Save Your Medical Device - Mandatory Reporting Report Report Or Edit A Previously Saved Medical Device - Mandatory Reporting Report Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Mandatory Reporting Report Report\'s information, ensure that online form for the Medical Device - Mandatory Reporting Report is presented in your browser.';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device - Mandatory Reporting Report Report) BEFORE you upload your information file';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device - Mandatory Reporting Report Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.uploadSideBtnMsg="Medical Device Incident Report";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device Incident Report";
+			$scope.howToSaveFormHeader="Saving your Medical Device Incident Report Reporting Report Information";
+			$scope.saveViewMainTitle1='How To Save Your Medical Device Incident Report Or Edit A Previously Saved Medical Device Incident Report';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device Incident Report\'s information, ensure that online form for the Medical Device Incident Report is presented in your browser.';
+			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Incident Report) BEFORE you upload your information file';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Incident Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
@@ -306,7 +306,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport pour rapporter les incidents liés aux instruments médicaux";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Mandatory";
+			$scope.uploadSideBtnMsg="Rapport pour rapporter les incidents liés aux instruments médicaux";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport pour rapporter les incidents liés aux instruments médicaux";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport pour rapporter les incidents liés aux instruments médicaux";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport pour rapporter les incidents liés aux instruments médicaux et modifier un Rapport pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
@@ -337,7 +337,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Medical Device - Recall Report";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Recall";
+			$scope.uploadSideBtnMsg="Medical Device - Recall";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Recall Report";
 			$scope.howToSaveFormHeader="Saving your Medical Device - Recall Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Medical Device - Recall Report Or Edit A Previously Saved Medical Device - Recall Report';
@@ -356,7 +356,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de rappel les Instruments médicaux";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="for Medical Device - Recall";
+			$scope.uploadSideBtnMsg="Instruments médicaux - Formulaire de rappel";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de rappel les Instruments médicaux préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport de rappel les Instruments médicaux";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport de rappel les Instruments médicaux et modifier un Rapport de rappel les Instruments médicaux préalablement sauvegardé';
