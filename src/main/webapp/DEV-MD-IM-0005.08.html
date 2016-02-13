@@ -515,7 +515,8 @@
 					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was this incident reported to the manufacturer</span></label>
 					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                 ng-model="device.manufacturer.lkpCntctCntxtId"	
-					                                 ng-change=""				                                 
+					                                 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate','');
+                  "				                                 
 					                                 ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
 					                                 <option value="">Select Yes or No</option>
 					                          </select>					                       
@@ -635,7 +636,8 @@
 				                        <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
 					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
 					                                ng-model="device.retailer.lkpCntctCntxtId"
-					                                ng-change=""
+					                               ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate','')"
+ 
 					                                ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
 					                                <option value="">Select Yes or No</option>
 					                        </select>					                        

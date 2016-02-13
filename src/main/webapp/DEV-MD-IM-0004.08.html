@@ -439,7 +439,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                  </div>
                            <div class="col-md-6 pull-right">
                                       <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Est-ce que l'incident a été rapporté à ce fabricant</span></label>
-                                                <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"/>
+                                                <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" 
+                                                ng-model="manufacturer.lkpCntctCntxtId" ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate','')"
+                                                />
                             	                    <option value="">Sélectionnez si l'incident a été rapporté</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturerF" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -697,6 +699,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à cet importateur </span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
                                                         ng-model="organization.lkpCntctCntxtId"
+                                                          ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate','')"
+                                                        
                                                         ng-options="obj.id as obj.name for obj in lstIncidentReportedImporterF">
                             	                    <option value="">Sélectionnez si l'incident a été rapporté à cet importateur</option>
                         						</select>

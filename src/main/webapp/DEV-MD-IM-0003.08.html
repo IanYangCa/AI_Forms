@@ -435,8 +435,10 @@
                                  </div>
                            <div class="col-md-6 pull-right">
                                       <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer</span></label>
-                                                <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"/>
-                            	                    <option value="">Select Was the incident reported</option>
+                                                <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"
+                                                    ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate','')"
+ />
+                            	                    <option value="">Select Was the incident reported</option>                            	                    
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturer" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
                                       </div>
@@ -693,6 +695,8 @@
                                       <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
                                                         ng-model="organization.lkpCntctCntxtId"
+                                                            ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate','')"
+ 
                                                         ng-options="obj.id as obj.name for obj in lstIncidentReportedImporter">
                             	                    <option value="">Select Was the incident reported</option>
                         						</select>
