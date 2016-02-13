@@ -194,18 +194,41 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		}).then(function(){
 	    			//This is for the cosmetic checkboxes
 	    			var language = $( "html" ).attr("lang");
+	    			if($scope["product"]!=null)
+	    			{
 	    			if(language=="en")
 	    			{
+	    					if($scope["product"].areas!=null)
+	    					{	    						
 	    			$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProducts);
+	    					}
+	    					if($scope["product"].prdctForms!=null)
+	    					{
 	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProducts);
+
+	    					}
+	    					if($scope["product"].prdctFunctions!=null)
+	    					{
 	    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProducts);
 	    			}
+		    			}
 	    			else if(language=="fr")
 	    			{
+		    				if($scope["product"].areas!=null)
+		    				{	    						
 	    				$scope.loadAreaFormFunctionChkbx($scope["product"].areas,$scope.areaProductsF);
+	    					}
+	    					if($scope["product"].prdctForms!=null)
+	    					{
 		    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctForms,$scope.formProductsF);
+	    					}
+	    					if($scope["product"].prdctFunctions!=null)
+	    					{
 		    			$scope.loadAreaFormFunctionChkbx($scope["product"].prdctFunctions,$scope.functionProductsF);
 	    			}
+		    			}
+	    			}
+	    			
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=true;

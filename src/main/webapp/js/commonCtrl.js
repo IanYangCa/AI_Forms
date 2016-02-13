@@ -502,7 +502,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
+	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1593,6 +1594,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
+				scope.downloadFileName=scope.formIdentifierVal + new Date() + ".hcxs";
 				var arrayLength;
 				if (!!sections) {
 					arrayLength = sections.length;
