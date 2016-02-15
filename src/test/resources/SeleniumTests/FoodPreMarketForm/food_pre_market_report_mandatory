@@ -84,7 +84,7 @@
 <tr>
 	<td>select</td>
 	<td>id=document_documentType_0</td>
-	<td>label=Response to Deficiency</td>
+	<td>label=Petitioner Response to Deficiency</td>
 </tr>
 <tr>
 	<td>type</td>
