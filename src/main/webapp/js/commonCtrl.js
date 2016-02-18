@@ -286,11 +286,11 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Medical Device Incident Report";
+			$scope.submitTitleInsertVal="How to submit your Medical Device Incident Report Form";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Medical Device Incident Report";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device Incident Report";
-			$scope.howToSaveFormHeader="Saving your Medical Device Incident Report Reporting Report Information";
+			$scope.uploadSideBtnMsg="Medical Device Incident Report Form";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device Incident Report Form";
+			$scope.howToSaveFormHeader="Saving Your Medical Device Incident Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Medical Device Incident Report Or Edit A Previously Saved Medical Device Incident Report';
 			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device Incident Report\'s information, ensure that online form for the Medical Device Incident Report is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Incident Report) BEFORE you upload your information file';
@@ -300,25 +300,25 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport pour rapporter les incidents liés aux instruments médicaux";
+			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Rapport pour rapporter les incidents liés aux instruments médicaux";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport pour rapporter les incidents liés aux instruments médicaux";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport pour rapporter les incidents liés aux instruments médicaux";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport pour rapporter les incidents liés aux instruments médicaux et modifier un Rapport pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport pour rapporter les incidents liés aux instruments médicaux soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.uploadSideBtnMsg="Formulaire pour rapporter les incidents liés aux instruments médicaux";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux et modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire pour rapporter les incidents liés aux instruments médicaux soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 		}
 	}
 }
@@ -349,7 +349,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
 
 		}
 		else if(language=="fr")
@@ -368,7 +368,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 
 		}
 	}
@@ -399,7 +399,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 		}
 		else if(language=="fr")
 		{
@@ -417,7 +417,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d'un produit de santé.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
 		}
 	}
 }
@@ -590,14 +590,14 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the online form.';
 					$scope.documentRemove='Removing a document:';
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
-					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All" button.'; 
+					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
 					$scope.documentAttachBullet1='Click on the "Browse" button to add a document.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
 					$scope.removeSingleDocument="Remove Document";
-					$scope.removeAll="Remove All";
+					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
 		
 				
@@ -629,7 +629,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					// CONFIRM BOX MESSAGES
 
 					$scope.deleteDocumentMsg = "le document";
-					$scope.deleteAllDocumentsMsg ="les documents";		
+					$scope.deleteAllDocumentsMsg ="documents";		
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
 			//		$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
@@ -689,13 +689,13 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentNotAcceptedBullet1='Certains formats de fichiers  tels que .zip et .exe ne peuvent pas être ajoutés au formulaire en ligne.';
 				$scope.documentRemove='Enlever un document :';
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
-				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tout ».'; 
+				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
 				$scope.documentAttach='Ajouter un document ';
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » afin d’ajouter un document.';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.DocumentSubSectionsPanelTitle="Document";
-				$scope.removeAll="Enlever tout";
+				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
 					
