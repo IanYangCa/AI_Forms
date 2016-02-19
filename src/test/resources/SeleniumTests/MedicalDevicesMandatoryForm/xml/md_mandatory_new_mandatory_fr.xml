@@ -5,7 +5,7 @@
         <formLang>512052</formLang>
     </form>
     <report>
-        <lkpReportTypeId>545600</lkpReportTypeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
             <lkpPurposeId>545634</lkpPurposeId>
         </reportPurposes>
@@ -22,8 +22,7 @@
         <lkpContactContextId>538274</lkpContactContextId>
         <organizationName>Noname importateur société</organizationName>
         <personName>Jane Doe</personName>
-        <telephoneNumber>222-222-5555</telephoneNumber>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+        <telephoneNumber>222-222-5555</telephoneNumber>        
     </submitter>
     <incident>
         <incidentDescription>Ceci est un incident qui vient de se passer le week-end.</incidentDescription>

@@ -42,11 +42,6 @@
 	<td>222-222-5555</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Yes</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>This is an incident that just happened over the weekend.</td>

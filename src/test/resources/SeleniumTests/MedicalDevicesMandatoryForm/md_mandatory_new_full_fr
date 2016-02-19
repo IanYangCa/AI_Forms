@@ -93,11 +93,6 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Oui</td>
-</tr>
-<tr>
-	<td>select</td>
 	<td>id=complainant_lkpContactContextId</td>
 	<td>label=Autre</td>
 </tr>
@@ -608,8 +603,8 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.device_reprocessedFlg_1[2]</td>
-	<td>label=Pas applicable</td>
+	<td>document.hcform.device_reprocessedFlg_1[1]</td>
+	<td>label=Non</td>
 </tr>
 <tr>
 	<td>select</td>

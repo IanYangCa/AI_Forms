@@ -5,7 +5,7 @@
         <formLang>512052</formLang>
     </form>
     <report>
-        <lkpReportTypeId>545600</lkpReportTypeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
             <lkpPurposeId>545634</lkpPurposeId>
             <lkpPurposeId>545637</lkpPurposeId>
@@ -32,8 +32,7 @@
         <titleWithinOrganization>Chef de bande d'indien ddddddddddddddddddddddddddd</titleWithinOrganization>
         <telephoneNumber>1-222-222-5555-66666666666666666666666666666666666</telephoneNumber>
         <faxNumber>1-222-222-5555-77777777777777777777777777777777777</faxNumber>
-        <email>chefdebande@symapatico.caaaaaaaaaaaaaaaaaaaaaaaaaa</email>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+        <email>chefdebande@symapatico.caaaaaaaaaaaaaaaaaaaaaaaaaa</email>        
     </submitter>
     <complainant>
         <lkpContactContextId>51769</lkpContactContextId>
