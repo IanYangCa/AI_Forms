@@ -53,6 +53,9 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 			
 		}
@@ -75,7 +78,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-
+			$scope.alertMsg1 = "Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		}
 	}
 }
@@ -108,6 +114,9 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 		}
 		else if(language=="fr")
@@ -129,7 +138,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-
+			$scope.alertMsg1 = "Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		}
 	}
 }
@@ -163,6 +175,9 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 		}
 		else if(language=="fr")
@@ -184,7 +199,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-
+			$scope.alertMsg1 = "Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		}
 	}
 }
@@ -203,7 +221,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Report - Section 8";
 			$scope.sectionNumber="- Section 8"; 
-			$scope.uploadSideBtnMsg="Cosmetic Notification";
+			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Report";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Report Information";
 			$scope.saveViewMainTitle1="How To Save Your Cosmetic Notification Report Or Edit A Previously Saved Cosmetic Notification Report - Section 8";
@@ -218,13 +236,16 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 		}
 		else if(language=="fr")
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de Déclaration de cosmétique - Section 8";
 			$scope.sectionNumber="- Section 8";
-			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
+			$scope.uploadSideBtnMsg="Déclaration de cosmétique -Formulaire";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de Déclaration de cosmétique préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre rapport de Déclaration de cosmétique";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport de Déclaration de cosmétique et modifier un Rapport de Déclaration de cosmétique préalablement sauvegardé - Section 8";
@@ -239,6 +260,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Les données de la " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 
 		}
 	}
@@ -280,6 +305,9 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 		}
 		else if(language=="fr")
@@ -309,6 +337,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Les données de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 
 		}
 	}
@@ -343,6 +375,10 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
+		
 		}
 		else if(language=="fr")
 		{
@@ -364,6 +400,11 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+		
 		}
 	}
 }
@@ -382,7 +423,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Medical Device - Recall Report";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Medical Device - Recall";
+			$scope.uploadSideBtnMsg="Medical Device - Recall Form";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Recall Report";
 			$scope.howToSaveFormHeader="Saving your Medical Device - Recall Report Information";
 			$scope.saveViewMainTitle1='How To Save Your Medical Device - Recall Report Or Edit A Previously Saved Medical Device - Recall Report';
@@ -398,6 +439,9 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
 		}
 		else if(language=="fr")
@@ -420,6 +464,10 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Les données des " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 
 		}
 	}
@@ -438,7 +486,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Health Product Complaint Form";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Health Product Complaint Form";
+			$scope.uploadSideBtnMsg="Health Product Complaint Form (FRM-0317)";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Complaint Form";
 			$scope.howToSaveFormHeader="Saving Your Complaint Form Information";
 			$scope.saveViewMainTitle1='How To Save Your Complaint Form Or Edit A Previously Saved Complaint Form';
@@ -454,6 +502,10 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
+		
 		}
 		else if(language=="fr")
 		{
@@ -475,6 +527,11 @@ return {
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal;
+		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+		
 		}
 	}
 }
@@ -1800,16 +1857,22 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			formDataImport: function(scope, checkBoxArrays) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
-		     	if (language == "en") {
-		     		alertMsg1 = "The Incident Report for Industry information was uploaded onto the online form";
-		     		alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an Incident Report for Industry. Please ensure the file selected is for online form with Form Identifier " +  scope.formIdentifierVal;
-		     		alertMsg3 = "You clicked on 'Upload Information'. An Incident Report for Industry Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
-		  	 	} else	{  
-		  	 		alertMsg1 = "Les données du Rapport d'incident pour l'industrie ont été téléchargées dans le formulaire en ligne.";
-		  	 		alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un Rapport d'incident pour l'industrie. Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  scope.formIdentifierVal;
-		     		alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un Rapport d'incident pour l'industrie doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		  	 	}
+		    // 	if (language == "en") {
+		     		//alertMsg1 = "The Incident Report for Industry information was uploaded onto the online form";
+		     		//alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an Incident Report for Industry. Please ensure the file selected is for online form with Form Identifier " +  scope.formIdentifierVal;
+		     		//alertMsg3 = "You clicked on 'Upload Information'. An Incident Report for Industry Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
+		  	 	alertMsg1=scope.alertMsg1;
+		  	 	alertMsg2=scope.alertMsg2;
+		  	 	alertMsg3=scope.alertMsg3;
+		  	 //	} else	{  
+		  	 		//alertMsg1 = "Les données du Rapport d'incident pour l'industrie ont été téléchargées dans le formulaire en ligne.";
+		  	 		//alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un Rapport d'incident pour l'industrie. Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  scope.formIdentifierVal;
+		     		//alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un Rapport d'incident pour l'industrie doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+		     		//"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+		  	// 	alertMsg1=$scope.alertMsg1;
+		  	 //	alertMsg2=$scope.alertMsg2;
+		  	 //	alertMsg3=$scope.alertMsg3;
+		  	 //	}
 
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
