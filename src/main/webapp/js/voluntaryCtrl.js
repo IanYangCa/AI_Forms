@@ -42,33 +42,88 @@ formApp.directive('checkReporterType', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	    	scope.$watch(attrs.ngModel, function() {
-	    		var thisElementVal = ele.val();
-	    		
-	    		//consumer
-	    		if(thisElementVal=='51746') {
-	    			//case sub=type = 545593  (Complaint-Consumer)
-		    	  
-	    		} else  {
-	    			//case sub=type = 545594  (Complaint-Trade)
+	    		if(scope.submission!=null && scope.submission.lkpCaseTypeId!=null && scope.submitter!=null && scope.submitter.lkpContactContextId!=null)
+	    		{
+	    			if(scope.submitter.lkpContactContextId=="538270")
+	    			{
+	    				if(scope.submission.lkpCaseTypeId=="543759")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="543762";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="543760")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="543787";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="541051")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="541057";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="543761")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="543788";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="536068")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="542202";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="536066")
+	        			{
+	    					scope.submission.lkpCaseSubtypeId="542226";
+	        			}
+	    				else if(scope.submission.lkpCaseTypeId=="545590")
+	        			{
+	    					scope.submission.lkpCaseSubtypeId="545593";
+	        			}
+	    				else if(scope.submission.lkpCaseTypeId=="536067")
+	        			{
+	    					scope.submission.lkpCaseSubtypeId="542216";
+	        			}
+	    				else if(scope.submission.lkpCaseTypeId=="548762")
+	        			{
+	    					scope.submission.lkpCaseSubtypeId="548763";
+	        			}    			
+	    			}
+	        		if(scope.submitter.lkpContactContextId!="538270")
+	        			{
+	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543763";
+	        				}    				
+	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543786";
+	        				}     				
+	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543750";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="543761")
+	        				{    				
+	        					scope.submission.lkpCaseSubtypeId="543789" ;
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				{    					
+	        					scope.submission.lkpCaseSubtypeId="542203";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	            			{    					
+	        					scope.submission.lkpCaseSubtypeId="542227";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="545590")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="545594" ;
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="542217";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="548764";
+	            			}
+	    			}
 	    		}
-	    	});
-	    }
-	}
-});
 
-//Watch for changes in the drop down menu for product type on voluntary
-formApp.directive('checkProductType', function() {
-	return {
-	    require: 'ngModel',
-	    link: function(scope, ele, attrs, c) {
-	    	scope.$watch(attrs.ngModel, function() {
-		        var thisElementVal = ele.val();
-		      	
-		        if (thisElementVal=='') {
-		    	} else if (thisElementVal=='') {
-		        }
-		  
-		        
 	    	});
 	    }
 	}
@@ -261,19 +316,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	$scope.submitter={};
     // Set the default value to the submitter contact context consumer.
 	$scope.submitter.lkpContactContextId = $scope.lstReporterTypes[0].id;
-	$scope.submission.lkpCaseSubtypeId = "545593";
-	
- 	//set case subtype based on submitter contact context
- 	$scope.updateCaseSubtype = function (submitter) {		
- 		//consumer 
- 		if (submitter.lkpContactContextId ==  538270) {		
- 			$scope.submission.lkpCaseSubtypeId = "545593"; 
- 			//Consumer
- 		}else {		
- 			$scope.submission.lkpCaseSubtypeId = "545594";
- 			//Trade
- 		}
- 	};	
+	$scope.submission.lkpCaseSubtypeId = "545593";	
+ 		
  	//END OF SUBMISSION AND FORM AND SUBMITTER    
      
      // CONFIRM BOX MESSAGES
