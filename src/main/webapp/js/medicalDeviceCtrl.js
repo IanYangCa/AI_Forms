@@ -239,7 +239,7 @@ formApp.directive('checkReportType', function() {
 		   	 	} 	
 		      	
 		      	var reportTypeId= scope.report.lkpReportTypeId;
-		      	if (reportTypeId == "545600" || reportTypeId == "545601") {
+		      	if (reportTypeId == "52386" || reportTypeId == "52387") {
 		      		// Add all selected checkbox ids into the array
 		      		angular.forEach(reportPurposeObject, function(val,key) {
 		      			if (val.isSelected)
@@ -257,7 +257,7 @@ formApp.directive('checkReportType', function() {
 		      			angular.element("input[id='report_purpose_6']").prop("disabled", false);
 		      			angular.element("input[id='report_purpose_7']").prop("disabled", false);
 		      			
-		      			if (reportTypeId == "545600") {
+		      			if (reportTypeId == "52386") {
 		      				// report type is "new", final report is NOT valid on its own.
 		      				angular.element("input[id='report_purpose_3']").prop("disabled", true);
 		      			} else {
@@ -266,7 +266,7 @@ formApp.directive('checkReportType', function() {
 		      			}
 		      		} else if (arrayIdsMap.length == 1 && arrayIdsMap[0] == "545637") {
 		      				// final report
-		      				if (reportTypeId == "545601") {
+		      				if (reportTypeId == "52387") {
 		      					// report type is "update", final report is valid on its own.
 		      					angular.element("input[id='report_purpose_0']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_1']").prop("disabled", true);
@@ -351,7 +351,6 @@ formApp.directive('checkReportType', function() {
 		      			scope.showHideSection.showSection=1;
 		      		} else {
 		      			scope.showHideSection.showSection=0;
-		     
 		      		}
 		      	}
 	    	});
@@ -554,7 +553,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if ($scope.devices != undefined) {
 			var deviceArrayLength = $scope.devices.device.length;
 			
-			if ((value != null) && (value == 545601)) {
+			if ((value != null) && (value == 52387)) {
 	    		// Report type: "Update".
 				
 	    		var assignCaseNoValue = $scope.form.assignCaseNo;
@@ -697,9 +696,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	} else {
        		$timeout(function () {
        			var reportTypeId= $scope.report.lkpReportTypeId;
-    	      	if (reportTypeId == "545600") {
+    	      	if (reportTypeId == "52386") {
     	      		angular.element("#device_assignCaseNo_" + index).focus();
-    	      	} else if (reportTypeId == "545601") {
+    	      	} else if (reportTypeId == "52387") {
         			angular.element("#device_caseNo_" + index).focus();
         		}
 			});
@@ -731,9 +730,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		var reportTypeId= $scope.report.lkpReportTypeId;
-	      	if (reportTypeId == "545600") {
+	      	if (reportTypeId == "52386") {
 	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
-	      	} else if (reportTypeId == "545601") {
+	      	} else if (reportTypeId == "52387") {
     			angular.element("#device_caseNo_" + args[0]).focus();
     		}
 	      	
@@ -891,13 +890,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  
     //----------------------------START OF LIST------------------------------------------------------------------------------
     $scope.lstReportTypes = [                           
-        {"id": "545600", "name": "New"},
-        {"id": "545601", "name": "Update"}
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
     ];  
                       
     $scope.lstReportTypesF = [                           
-        {"id": "545600", "name": "Nouveau"},
-        {"id": "545601", "name": "Mise à jour"}
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
     ];
    
     $scope.report = {};
@@ -944,15 +943,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
 	// CONFIRM BOX MESSAGES
 	$scope.deleteAffectedPersonMsg="Affected Person";
-	$scope.deleteOrganizationMsg="Organization";
+	$scope.deleteOrganizationMsg="Organization ";
 	//Please note the the semi-colon ";" is used to indicate the subsections within the section
-	//This is only used for messages.  
-	$scope.deleteDeviceMsg="Device";
-	$scope.deleteDeviceMultiSubSectionMsg="Device;Organization";
+	//This is only used for messages. 	
+	$scope.deleteDeviceMsg="Device ";
+	$scope.deleteDeviceMultiSubSectionMsg="Device ;Organization ";
 	
 	$scope.deleteAffectedPersonMsgF="personne affectée";
 	$scope.deleteOrganizationMsgF="l'entreprise";
-	//$scope.deleteDeviceMsgF="l'entreprise";
 	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument; des entreprises";
 	$scope.deleteDeviceMsgF="l'instrument";
 	//END OF CONFIRM BOX MESSAGES
@@ -961,7 +959,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "538276", "name": "Agent"},       
         {"id": "538274", "name": "Health Care Provider"},
         {"id": "51749", "name": "Importer"},
-        {"id": "545597", "name": "Importer as Manufacturer"}, 
+        {"id": "545597", "name": "Importer on behalf of the manufacturer"}, 
         {"id": "51751", "name": "Manufacturer"}
      ];
                               
@@ -970,7 +968,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "51751", "name": "Fabricant"},
         {"id": "538274", "name": "Fournisseur de soins de santé"},
         {"id": "51749", "name": "Importateur"},
-        {"id": "545597", "name": "Importateur en tant que fabricant"}
+        {"id": "545597", "name": "Importateur au nom du fabricant"}
      ];
        
      $scope.lstComplainantType= [
@@ -1008,10 +1006,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.lstIncidentEnvironment= [
         {"id": "545502", "name": "Home"},
         {"id": "545503", "name": "Hospital"},
-        {"id": "545504", "name": "Nursing Home"},
+        {"id": "545504", "name": "Nursing Home / Long Term Case Facility"},
         {"id": "545505", "name": "Outpatient"},
         {"id": "545507", "name": "Unreported"},
-        {"id": "545506", "name": "Unknown"}        
+        {"id": "545506", "name": "Unknown"},
+        {"id": "548752", "name": "Other"} 
      ];
                                                                                                                          
      $scope.lstIncidentEnvironmentF= [
@@ -1020,7 +1019,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545503", "name": "Hôpital"},
         {"id": "545505", "name": "Soins en clinique externe"},
         {"id": "545507", "name": "Non déclaré"},
-        {"id": "545506", "name": "Inconnu"}        
+        {"id": "545506", "name": "Inconnu"},
+        {"id": "548752", "name": "Autre"} 
      ];   
    
      $scope.lstRelationshipToAffectedPrsn= [
@@ -1186,11 +1186,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       ];
                                       
       $scope.lstReprocessedSingleUseNo= [
-      {"id": "545658", "name": "Not applicable"}
+      {"id": "1501", "name": "Yes"},
+      {"id": "1502", "name": "No"},
+      {"id": "1503", "name": "Unknown"}
       ]; 
                                                                                                                                                                                      
       $scope.lstReprocessedSingleUseNoF= [
-       {"id": "545658", "name": "Pas applicable"}
+      {"id": "1501", "name": "Oui"},
+      {"id": "1502", "name": "Non"},
+      {"id": "1503", "name": "Inconnu"}
       ];
                                       
       $scope.lstReprocessedSingleUseUnknown= [
