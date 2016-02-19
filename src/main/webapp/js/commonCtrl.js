@@ -486,7 +486,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Health Product Complaint Form";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Health Product Complaint Form (FRM-0317)";
+			$scope.uploadSideBtnMsg="Health Product Complaint Form";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Complaint Form";
 			$scope.howToSaveFormHeader="Saving Your Complaint Form Information";
 			$scope.saveViewMainTitle1='How To Save Your Complaint Form Or Edit A Previously Saved Complaint Form';
