@@ -509,12 +509,12 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de plainte d'un produit de santé";
+			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de plainte d\'un produit de santé";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Formulaire de plainte d'un produit de santé";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de plainte préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de plainte";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte et modifier un Formulaire de plainte préalablement sauvegardé';
+			$scope.uploadSideBtnMsg="Formulaire de plainte d\'un produit de santé";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de plainte d\'un produit de santé préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de plainte d\'un produit de santé";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé et modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de plainte d\'un produit de santé soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé)) AVANT de télécharger les données.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
@@ -522,7 +522,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d'un produit de santé.";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d\'un produit de santé.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
