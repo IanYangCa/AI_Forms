@@ -42,11 +42,6 @@
 	<td>902-453-6100</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Oui</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>Cet incident est arrivé durant la fin de semaine.</td>

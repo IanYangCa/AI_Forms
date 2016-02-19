@@ -42,11 +42,6 @@
 	<td>310-769-6060</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Oui</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>Cet incident est arrivé durant la fin de semaine, rapporté par l'importateur</td>

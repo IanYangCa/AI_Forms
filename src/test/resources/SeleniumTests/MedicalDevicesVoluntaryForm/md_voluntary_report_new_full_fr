@@ -39,7 +39,7 @@
 <tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
-	<td>Importer ABC</td>
+	<td>Civic Hospital</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -219,7 +219,7 @@
 <tr>
 	<td>type</td>
 	<td>id=retailer_organizationName_0</td>
-	<td>Importer Q</td>
+	<td>Walmart</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -294,7 +294,7 @@
 <tr>
 	<td>type</td>
 	<td>id=device_serialNumber_1</td>
-	<td>sdfsdf</td>
+	<td>987654321</td>
 </tr>
 <tr>
 	<td>type</td>
