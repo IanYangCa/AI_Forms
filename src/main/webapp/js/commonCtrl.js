@@ -487,9 +487,9 @@ return {
 			$scope.submitTitleInsertVal="How to submit your Health Product Complaint Form";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Health Product Complaint Form";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Complaint Form";
-			$scope.howToSaveFormHeader="Saving Your Complaint Form Information";
-			$scope.saveViewMainTitle1='How To Save Your Complaint Form Or Edit A Previously Saved Complaint Form';
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Health Product Complaint Form";
+			$scope.howToSaveFormHeader="Saving Your Health Product Complaint Form Information";
+			$scope.saveViewMainTitle1='How To Save Your Health Product Complaint Form Or Edit A Previously Saved Health Product Complaint Form';
 			$scope.howToViewFormMsg1='As the online form is not saved with the Compaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Complaint Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
