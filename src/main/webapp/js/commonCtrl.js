@@ -53,7 +53,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -114,7 +114,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -175,7 +175,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -236,7 +236,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -305,7 +305,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. An " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -375,7 +375,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 		
@@ -439,7 +439,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 
@@ -502,7 +502,7 @@ return {
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "The" + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
+			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal;
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 		
