@@ -50,6 +50,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures - Section 8";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+
 			
 		}
 		else if(language=="fr")
@@ -68,6 +72,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images - Section 8";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+
 		}
 	}
 }
@@ -97,6 +105,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures - Section 7";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+
 		}
 		else if(language=="fr")
 		{
@@ -114,6 +126,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images - Section 7";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+
 		}
 	}
 }
@@ -144,6 +160,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
 			$scope.DocumentsTitle="Documents and Pictures - Section 3";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+
 		}
 		else if(language=="fr")
 		{
@@ -161,6 +181,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
 			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+
 		}
 	}
 }
@@ -191,6 +215,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
 			$scope.DocumentsTitle="Documents and Pictures - Section 6";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+
 		}
 		else if(language=="fr")
 		{
@@ -208,6 +236,10 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosmeF;
 			$scope.DocumentsTitle="Documents et images - Section 6";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+
 		}
 	}
 }
@@ -245,6 +277,9 @@ return {
 			$scope.printOptionAddress7='Address Locator:  2202E';
 			$scope.DocumentsTitle="Documents and Pictures - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 
 		}
 		else if(language=="fr")
@@ -271,6 +306,10 @@ return {
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
 			$scope.DocumentsTitle="Documents et images - Section 5";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+
 		}
 	}
 }
@@ -301,6 +340,9 @@ return {
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 		}
 		else if(language=="fr")
 		{
@@ -319,6 +361,9 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 		}
 	}
 }
@@ -350,6 +395,9 @@ return {
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 
 		}
 		else if(language=="fr")
@@ -369,6 +417,9 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 
 		}
 	}
@@ -400,6 +451,9 @@ return {
 			$scope.DocumentsTitle="Documents and Pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
+			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 		}
 		else if(language=="fr")
 		{
@@ -418,6 +472,9 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d'un produit de santé.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
+			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 		}
 	}
 }
@@ -502,7 +559,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -538,12 +595,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.deleteAllDocumentsMsg ="Documents";
 					
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_en;	
-				//	$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_en;
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_en;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
-					$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_en;
-					$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_en;
+			//		$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_en;
+			//		$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
 					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
@@ -560,7 +616,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_en;
 					$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_en;
 					$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_en;
-					$scope.howToSaveFormMsg5=commonCtrlMessages.howToSaveFormMsg5_en;
 					$scope.howToSaveFormMsg6=commonCtrlMessages.howToSaveFormMsg6_en;
 					$scope.howToSaveFormLinkMsg=commonCtrlMessages.howToSaveFormLinkMsg_en;
 					$scope.howToViewformButton=commonCtrlMessages.howToViewformButton_en;
@@ -632,12 +687,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.deleteAllDocumentsMsg ="documents";		
 
 					$scope.caseAndSbmssnNoMsgIncidentForms=commonCtrlMessages.caseAndSbmssnNoMsgIncidentForms_fr;	
-			//		$scope.caseAndSbmssnNoMsgMedicalForms=commonCtrlMessages.caseAndSbmssnNoMsgMedicalForms_fr;
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_fr;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
-					$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_fr;
-					$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_fr;
+			//		$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_fr;
+			//		$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_fr;
 					
 			
 				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
@@ -655,7 +709,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_fr;
 				$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_fr;
 				$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_fr;
-				$scope.howToSaveFormMsg5=commonCtrlMessages.howToSaveFormMsg5_fr;
+
 				$scope.howToSaveFormMsg6=commonCtrlMessages.howToSaveFormMsg6_fr;
 				$scope.howToSaveFormLinkMsg=commonCtrlMessages.howToSaveFormLinkMsg_fr;
 				$scope.howToViewformButton=commonCtrlMessages.howToViewformButton_fr;
@@ -772,12 +826,9 @@ function() {
 					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
 					messageTextRemoveAll="TOUS les";
 					textForUnder="apparaissant sous";
-					//messageTextNotePart1=" Lorsque les données pour ";
-					//messageTextNotePart2="sont enlevées, les données pour toutes ";
-					//messageTextNotePart3="s" + " associées sont aussi enlevées.";
 					messageTextNotePart1=" Attention, les données ";
 					messageTextNotePart2="comprises avec ";
-					messageTextNotePart3="seront elles aussi enlevées.";
+					messageTextNotePart3=" seront elles aussi enlevées.";
 					textForAnd="et";
 					numberText=" numéro ";
 				}	
@@ -835,7 +886,7 @@ function() {
 								}
 								msg = msg + " " + grandchildrenArray[k].replace("l'", "") + " " + textForAndTemp;
 							}
-							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0].replace("l'", "")  + messageTextNotePart3 ;
+							msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0] + messageTextNotePart3 ;
 						}
 						else
 						{
@@ -1301,26 +1352,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		    	angular.element("#" + idOfFirstElementInNextSection).focus();	
 		    	
 			},
-//			validateTotalDocumentsUploadedSize: function()
-//			{
-//				
-//		    	if(angular.element("document_size")!==undefined)
-//				{
-//		    		var validator = $( "#hcform" ).validate();
-//		    		validator.element( "#document_size" );
-//				}
-//			},
+
 			checkFileNameLength:function(filename)
 			{
 				var isMatch=false;
 				var maxLength = 128;
-				//angular.forEach(documents, function(value, key) {
-				//    if(value.fileName.length>maxLength)
+
 				if(filename.length>maxLength)
 				    {		      	   		
 				    	return isMatch=true;
 					}
-			   // });
+	
 				return isMatch;
 			},			
 			//Check for duplicate files based on data url which compares file content
@@ -1524,7 +1566,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					 	var section= formData[sectionsArr[0]];
 					 	//Retrieve reference to last secton in section string
 					 	sectionsArr[0]="";
-						//sectionsArr.slice(0,1);
+	
 						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
@@ -1536,8 +1578,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-				//var serviceEndPoint = 'http://10.148.181.188:8081/external-server/services/rest/submitXMLForm';
-                //var serviceEndPoint = 'http://10.224.4.21:8082/external/services/rest/submitXMLForm';
                 var serviceEndPoint = radar_submission_endpoint;
 
 				var boundary = '--13758877493679251113282846'
@@ -1556,7 +1596,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				for(var i = 0; i < documents.length; i++) {
 					var document = documents[i];
 					formData += boundary + '\r\n';
-					//"filename*=UTF-8''%e4%b8%96%e7%95%8c%e3%83%bc%e3%83%95%e3%82%a1%e3%82%a4%e3%83%ab.txt"
+
 					formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
 					formData += 'Content-Type: application/octet-stream\r\n';
 					formData += 'Content-Transfer-Encoding: base64\r\n';
@@ -1566,9 +1606,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
-				
-				//console.log(formData);
-				//alert(formData);
+
 
 				http({
 					method: 'POST',
@@ -1891,21 +1929,17 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
-	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
-//	caseAndSbmssnNoMsgMedicalForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.',
-
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
-//	caseAndSbmssnNoMsgMedicalForms_fr:'Les Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.',
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
-	howToSubmitSectionBulletMsg3_en:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.',
-	howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details.',
+	//howToSubmitSectionBulletMsg3_en:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.',
+	//howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
-	howToSubmitSectionBulletMsg3_fr:'Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.',
-	howToSubmitSectionBulletMsg4_fr:'Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.',
+//	howToSubmitSectionBulletMsg3_fr:'Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.',
+//	howToSubmitSectionBulletMsg4_fr:'Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.',
 	
 	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse" button below.',
 	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',
@@ -1925,7 +1959,6 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as..."',
 	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form\'s information can be saved on your computer. The file extension used is ".hcxs"',
 	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time',
-	howToSaveFormMsg5_en:'Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.',
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Download online form information.',
 
@@ -1934,7 +1967,6 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg2_fr:'Du menu contextuel, cliquez à gauche sur « Enregistrer sous... »',
 	howToSaveFormMsg3_fr:' De la fenêtre contextuelle « Enregistrer sous... » sélectionner l’emplacement sur votre ordinateur où vous désirez sauvegarder les données entrées sur votre formulaire en ligne. L\'extension de fichier est « .hcxs ».',
 	howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
-	howToSaveFormMsg5_fr:'Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.',
 	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
 	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne.',
 	reportTextMsg_en:'Report',
@@ -2049,10 +2081,7 @@ function stripBlanks(target) {
         for(var property in target) {
             if(target.hasOwnProperty(property)) {
                 var value = target[property];
-//				console.log("Property:" + property);
-//				if(property == "organization" || property == "organizations") {
-//					console.log("BRAVO 1");
-//				}
+
 
                 if(value instanceof Object) {
                     stripBlanks(value);
@@ -2063,7 +2092,7 @@ function stripBlanks(target) {
 
                 if(value instanceof Array) {
                     if(value.length == 0) {
-//						console.log("Zero length:" + property);
+
                         delete target[property];
                     } else {
                         for (var i = 0; i < value.length; i++) {
@@ -2084,7 +2113,7 @@ function stripBlanks(target) {
                 }
 
                 if(value == undefined || value == null || value === "") {
-//					console.log("Undefined:" + property);
+
                     delete target[property];
                 }
             }

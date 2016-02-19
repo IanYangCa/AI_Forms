@@ -950,9 +950,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteDeviceMultiSubSectionMsg="Device ;Organization ";
 	
 	$scope.deleteAffectedPersonMsgF="personne affectée";
-	$scope.deleteOrganizationMsgF="l'entreprise ";	
-	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument ;des entreprises";;
-	$scope.deleteDeviceMsgF="l'instrument ";
+	$scope.deleteOrganizationMsgF="l'entreprise";
+	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument; des entreprises";
+	$scope.deleteDeviceMsgF="l'instrument";
 	//END OF CONFIRM BOX MESSAGES
      
      $scope.lstReporterType= [

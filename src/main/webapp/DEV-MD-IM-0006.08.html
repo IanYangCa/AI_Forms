@@ -163,7 +163,7 @@
                 <div class="col-md-6 pull-left">
                 	 <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit</span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" 
-                                    ng-model="submission.lkpCaseTypeId"                                  
+                                    ng-model="submission.lkpCaseTypeId" check-reporter-type                                  
                                 	required>
                                    	<option value="">Sélectionnez un type de produit</option>
                                     <option ng-repeat="obj in lstProductTypeF" value="{{obj.id}}">{{obj.name}}</option>
@@ -180,7 +180,7 @@
                          <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
                                     ng-model="submitter.lkpContactContextId"
                                     ng-options="reporterType.id as reporterType.name for reporterType in lstReporterTypesF"   
-                                	ng-change="updateCaseSubtype(submitter)" check-reporter-type required>
+                                	check-reporter-type required>
                          </select>                
                     </div>
               </div>
