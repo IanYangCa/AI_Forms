@@ -1,40 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0001.08">
-	<form>
-		<formIdentifier>MD-IM-0001.08</formIdentifier>
-		<formLang>512051</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>52386</lkpReportTypeId>
-		<reportPurposes>
-			<lkpPurposeId>545634</lkpPurposeId>
-		</reportPurposes>
-		<submitterFileNumber>001</submitterFileNumber>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
-		<prgrmId>3</prgrmId>
-		<lkpCaseTypeId>545590</lkpCaseTypeId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<lkpContactContextId>538274</lkpContactContextId>
-		<organizationName>Noname Importer Company</organizationName>
-		<personName>Jane Doe</personName>
-		<telephoneNumber>222-222-5555</telephoneNumber>
-	</submitter>
-	<incident>
-		<incidentDescription>This is an incident that just happened over the
-			weekend.</incidentDescription>
-		<country>China</country>
-		<awareOfIncidentDate>2015-01-05</awareOfIncidentDate>
-	</incident>
-	<devices>
-		<device>
-			<productBrandName>Device 1</productBrandName>
-			<modelNumber>201</modelNumber>
-			<lkpProductStatusId>543877</lkpProductStatusId>
-		</device>
-	</devices>
+    <form>
+        <formIdentifier>MD-IM-0001.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545634</lkpPurposeId>
+        </reportPurposes>
+        <submitterFileNumber>001</submitterFileNumber>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>545590</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1537</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>538274</lkpContactContextId>
+        <organizationName>Noname Importer Company</organizationName>
+        <personName>Jane Doe</personName>
+        <telephoneNumber>222-222-5555</telephoneNumber>
+    </submitter>
+    <incident>
+        <incidentDescription>This is an incident that just happened over the weekend.</incidentDescription>
+        <country>China</country>
+        <awareOfIncidentDate>2015-01-05</awareOfIncidentDate>
+    </incident>
+    <devices>
+        <device>
+            <productBrandName>Device 1</productBrandName>
+            <modelNumber>201</modelNumber>
+            <lkpProductStatusId>543877</lkpProductStatusId>
+        </device>
+    </devices>
 </package>

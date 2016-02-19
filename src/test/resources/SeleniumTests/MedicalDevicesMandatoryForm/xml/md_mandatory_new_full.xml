@@ -32,7 +32,7 @@
         <titleWithinOrganization>Mr.</titleWithinOrganization>
         <telephoneNumber>222-222-5555</telephoneNumber>
         <faxNumber>222-222-6666</faxNumber>
-        <email>jane.doe@hotmail.com</email>        
+        <email>jane.doe@hotmail.com</email>
     </submitter>
     <complainant>
         <lkpContactContextId>51746</lkpContactContextId>
@@ -187,7 +187,7 @@
             <productLicenseNumber>486</productLicenseNumber>
             <emittingRadiation>1502</emittingRadiation>
             <singleUse>1502</singleUse>
-            <reprocessedFlg>545658</reprocessedFlg>
+            <reprocessedFlg>1502</reprocessedFlg>
             <availableForEvaluationFlg>1502</availableForEvaluationFlg>
         </device>
     </devices>
