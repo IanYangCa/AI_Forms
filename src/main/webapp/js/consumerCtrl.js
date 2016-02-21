@@ -57,7 +57,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	 
 	// CONFIRM BOX MESSAGES
 	$scope.deleteAffectedPersonMsg = "Affected Person";
-	$scope.deleteAffectedPersonMsgF ="personne affectée";
+	$scope.deleteAffectedPersonMsgF ="la personne affectée";
 	//END OF CONFIRM BOX MESSAGES
 	
 
