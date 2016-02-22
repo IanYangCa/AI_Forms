@@ -182,16 +182,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
-	    {"id": "548667", "name": "Health Care Provider"},	   	   
-	    {"id": "51751", "name": "Manufacturer"},
-	    {"id": "51747", "name": "Retailer"},
+	    {"id": "548667", "name": "Health Care Provider"},
 	    {"id": "538271", "name": "Trade"}
 	 ];
 		                                               
 	 $scope.lstReporterTypesF= [        
-	    {"id": "538270", "name": "Consommateur"},	    
-		{"id": "51747", "name": "Détaillant"},		
-	    {"id": "51751", "name": "Fabricant"},
+	    {"id": "538270", "name": "Consommateur"}, 
 	    {"id": "548667", "name": "Fournisseur de soins de santé"},
 		{"id": "538271", "name": "Industrie"}
 	 ]; 
