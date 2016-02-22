@@ -1235,7 +1235,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					//store list of error messages for rejected files
 					fileCheckingError.splice(1);
 					//store success message
-					fileSuccessMessage={'successMessage':''};
+					//fileSuccessMessage={'successMessage':''};
 				    $(files).each(function () {	     			
 							var reader = new FileReader();
 							var filename=this.name;
@@ -2112,7 +2112,7 @@ angular.module('commonCtrl').factory('commonCtrlArrays', function () {
 		fileExtensionList:[
     {'ext': '7Z,7ZIP,??,?Q,A,ACE,ADZ,AIN,ALX,ALZ,APK,APP,APZ,AR,ARC,ARJ,ASWCS,ATN,BA,BH'}, 
     {'ext': 'BIX,BM,BOO,BUNDLF,BZ,BZ2,BZIP,BZIP2,CAR,CBR,CBZ,CEB,CP9,CPGZ,CPIO,CPT,DAR,DD,DEB,DGC'}, 
-    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
+    {'ext': 'DIST,EFW,EMZ,EX_,F,GCA,GZ,GZI,GZIP,HBC,HCXS,HBC2,HBE,HKI,HKI1,HKI2,IIO,HKI3,ICE,IPK,J'}, 
     {'ext': 'JGZ,KGB, LBR,LHA,LQR,LZ,LZH,LZM,LZMA,LZO,LZX,MINT,MPKG,MZP,NAR,NSIS,OB$,PACKAGE,PAQ7,PAQ8'}, 
     {'ext': 'PAR2,PARTIMG,PEA,PI$,PIM,PIT,PIZ,PKG,PROPDESC,PTH,PUP,PWA,PZIP,QDA,QL$,RAR,RK,RNC,RPM,RTE'}, 
     {'ext': 'RZ,RZS,S7Z,SBU,SEA,SEG1,SEN,SFARK,SHAR,SIS,SISX,SIT,SITX,SQX,TAF,TAR,TAR.GZ,TBZ2,TGZ,TLZ'}, 
