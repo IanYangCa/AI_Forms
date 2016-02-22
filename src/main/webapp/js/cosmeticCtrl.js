@@ -696,9 +696,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteContactMsg="Contact";
 	$scope.deleteIngredientMsg="Ingredient";
 	
-	$scope.deleteOtherProductMsgF="autre nom";
-	$scope.deleteContactMsgF="personne-ressource";
-	$scope.deleteIngredientMsgF="ingredient";	
+	$scope.deleteOtherProductMsgF="l'autre nom du produit";
+	$scope.deleteContactMsgF="la personne-ressource";
+	$scope.deleteIngredientMsgF="l'ingrédient";	
 	//END OF CONFIRM BOX MESSAGES
 	
 	//----------------------------START PRODUCT AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT--------------------------

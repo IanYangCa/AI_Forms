@@ -715,11 +715,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var language = $("html").attr("lang");
     	var errorMessage;
     	if (language == "fr") {
-    		errorMessage = "Obligatoire si d'autre champs de cette section sont remplis.";
+    		errorMessage = "Ce champ est obligatoire si d'autre champs de cette section sont remplis.";
     		errorMessage2 = "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.";
 		}
 		else {
-			errorMessage = "Required if some fields in this section are filled.";
+			errorMessage = "This field is required if some fields in this section are filled.";
 			errorMessage2 = "Wrong format for this field. Use this format: ex. 2014-000001.";
 		}
     	
@@ -949,7 +949,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteDeviceMsg="Device ";
 	$scope.deleteDeviceMultiSubSectionMsg="Device ;Organization ";
 	
-	$scope.deleteAffectedPersonMsgF="personne affectée";
+	$scope.deleteAffectedPersonMsgF="la personne affectée";
 	$scope.deleteOrganizationMsgF="l'entreprise";
 	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument; des entreprises";
 	$scope.deleteDeviceMsgF="l'instrument";
