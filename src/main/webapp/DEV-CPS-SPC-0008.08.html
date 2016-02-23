@@ -142,25 +142,22 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
  <div class="wb-frmvld" common-message-display set-text-cos>
   <form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   	      novalidate ng-submit="submitForm($event)">
-   	  
-	   	<div class="report">   	      	  		 	
-	   	 		<h2>Type de déclaration - Section 1</h2>
-	   	 		<p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>    		   
-	   	  		
+  	   <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>    		   
+	   <div class="report">   	      	  		 	
+	   	 		<h2>Type de déclaration - Section 1</h2>	   	 		
 	   	  		<div class="row">
 	   				<div class="col-md-6 pull-left">
-	    		 		<div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de déclaration</span> <strong class="required">(obligatoire)</strong></label>
-	    							<select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-change="setHiddenValues(report,submission)" required>
+	    		 		<div class="form-group"><label for="report_lkpPurposeId" class="required"><span class="field-name">Type de déclaration</span> <strong class="required">(obligatoire)</strong></label>
+	    							<select class="form-control" id="report_lkpPurposeId" name="report_lkpPurposeId" ng-model="report.lkpPurposeId" ng-change="setHiddenValues(report,submission)" required>
 	    							  	<option value="">Sélectionnez un type de déclaration</option>
 			  							<option ng-repeat="obj in lstNotificationTypesF" value="{{obj.id}}">{{obj.name}}</option>
-	  								</select>								
-								  <input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">
+	  								</select>
 								  <input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">	
 								  							
 						</div>					
 					</div>					
 					<div class="col-md-6 pull-right">
-						<div class="form-group" ng-show="report.lkpReportTypeId==545622 || report.lkpReportTypeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
+						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
 	            				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/>
 	        			</div>					
@@ -185,7 +182,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 			 <div>
 			    <p>Les autres noms du produit inclus les variations de couleur, parfum/fragrance et arôme/saveur ou les traductions alternatives. Entrez un nom de produit par ligne. 
 			    Cliquez sur le bouton « Ajouter un autre nom » pour ajouter un autre nom de produit. 
-			    Cliquez sur le bouton « Enlever » pour enlever un nom de produit.</p>
+			    Cliquez sur le bouton « Enlever nom» pour enlever un nom de produit.</p>
 			</div>
 			<div id="otherProductName">
 	    		<div class="panel panel-primary" ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index" on-finish-render-other-product-names>		   			
@@ -329,7 +326,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	                         <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
 	                                <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
 	                                          ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-	                                          placeholder="Other Country" rows="1" cols="60" maxlength="50"></textarea>
+	                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 	                         </div>
 	                </div>
 	            </div>
@@ -341,7 +338,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	                    <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvinces" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez une province</option>
+	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
@@ -386,7 +383,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	            </div>
 	            <div class="col-md-6 pull-right">
 	                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
-	                     <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60"/>
+	                     <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
 	                </div>
 	        	</div>
 			</div>
@@ -402,7 +399,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	      	    <h2>Fabrication et distribution - Section 4</h2>
 	    		<div>
 	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tous les noms des fabricants additionnels et distributeurs canadiens. Une des personne-ressource doit être située au Canada.</p>
-	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une personne-ressource. Cliquez sur le bouton « Enlever » pour enlever une personne-ressource.</p>
+	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une personne-ressource. Cliquez sur le bouton « Enlever personne » pour enlever une personne-ressource.</p>
 	    		</div>
 	    		
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
@@ -463,7 +460,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 				                     <div ng-show="contact.lstCountry=='Autre'"><label for="contact_otherCountry"><span class="field-name">Autre pays</span></label>
 				                          <textarea class="form-control" id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
 				                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.otherCountry)" 
-				                                    placeholder="Other Country" rows="1" cols="60" maxlength="50"></textarea>
+				                                    placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 				                      </div>
 				                </div>
 				            </div>
@@ -477,7 +474,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 				                                    ng-model="contact.lstProvince"
 				                                    ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.lstProvince)"
 				                                    ng-options="obj.id as obj.name for obj in lstProvincesF">
-				                                <option value="">Sélectionnez une province</option>
+				                                <option value="">Sélectionnez une province ou un territoire</option>
 				                            </select>
 				                    </div>
 				                    <div ng-show="contact.lstCountry=='États-Unis'"><label for="contact_lstState"><span class="field-name">État</span></label>
@@ -522,7 +519,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    	</div>
 					    	<div class="col-md-6 pull-right">
 								<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
-			                                <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
+			                                <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
 			                	</div>
 					    	</div>
 					    </div>
@@ -545,10 +542,10 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	   		  <h2>Ingrédients - Section 5</h2>
 	   			<p>Entrez un ingrédient par ligne. Utilisez les noms tels qu’utilisés par l'«International Nomenclature of Cosmetic Ingredients 
 	   			(<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>)» si possible. Cliquez sur le bouton « Rechercher l’ingrédient » 
-	   			pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ “Statut de l’ingrédient”. La condition s’appliquant 
+	   			pour valider l’ingrédient. Le statut de l’ingrédient apparaîtra dans le champ “Résultat de recherche”. La condition s’appliquant 
 	   			à l’ingrédient apparaîtra dans le champ « Condition d’utilisation ». Vérifiez l’orthographe, les espaces et la ponctuation si le statut 
 	   			de l’ingrédient est  « Inconnu » ou « Non_Trouvé ». Pour indiquer une concentration exacte, entrez la même valeur dans les champs 
-	   			« concentration inférieure » et « concentration supérieure » OU sélectionnez une plage de concentration de la liste déroulante. Lorsqu’une 
+	   			« Concentration inférieure % » et « Concentration supérieure % » OU sélectionnez une plage de concentration de la liste déroulante. Lorsqu’une 
 	   			plage de concentration est sélectionnée, les concentrations inférieures et supérieures seront automatiquement inscrites. 
 	   			Cochez « Peut contenir » si l’ingrédient est variable.</p>
 	   			
@@ -595,14 +592,14 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">	    		
 								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals."/>
+					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals."/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure" required min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals." />
+					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals." />
 			   					</div>
 					    	</div>
 					    </div>					   

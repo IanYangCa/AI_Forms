@@ -284,28 +284,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.setHiddenValues = function(report, submission)
 	{	
 		//Discontinue
-		if(report.lkpReportTypeId=="545625")
-		{
-			report.lkpPurposeId="545625";
+		if(report.lkpPurposeId=="545625")
+		{			
 			submission.lkpCaseSubtypeId="51680";			
 		}
 		//Amendment
-		else if(report.lkpReportTypeId=="545622")
-		{
-			report.lkpPurposeId="545622";
+		else if(report.lkpPurposeId=="545622")
+		{			
 			submission.lkpCaseSubtypeId="51679";			
 		}
 		//New
-		else if(report.lkpReportTypeId=="545626")
-		{
-			report.lkpPurposeId="545626";
+		else if(report.lkpPurposeId=="545626")
+		{			
 			submission.lkpCaseSubtypeId="51678";
 			report.regulatoryIdentifier = "";
 		}
 		else {
 			report.regulatoryIdentifier = "";
-			submission.lkpCaseSubtypeId="";
-			report.lkpPurposeId="";
+			submission.lkpCaseSubtypeId="";			
 		}
 	}
 
@@ -459,13 +455,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.ajaxIngredientSearchErrorMessage={'errorMessage':''};
     
     $scope.ingredientSearchErrorMessage= [
-	    {"id": "1", "value": "Error connecting to the cosmetic validation service"},
-        {"id": "2", "value": "Please enter an ingredient name"}
+	    {"id": "1", "value": "Warning: The ingredient search service is currently not responding. Please try again later."},
+        {"id": "2", "value": 'Warning: You clicked on Search Ingredient. An "Ingredient Name" must be entered before you attempt to search condition of use for the ingredient in a cosmetic product. Please enter an ingredient name.'}
     ];
  
     $scope.ingredientSearchErrorMessageF= [
-        {"id": "1", "value": "Erreur de connection au service de validation d'ingrédient"},
-        {"id": "2", "value": "Veuillez insérer un nom d'ingrédient"}
+        {"id": "1", "value": "Avertissement : Le service de recherche d\'ingrédients est actuellement hors service. Veuillez réessayer plus tard."},
+        {"id": "2", "value": "Avertissement : Vous avez cliqué sur « Rechercher l\'ingrédient ». Un nom d\'ingrédient doit être entré avant de rechercher les conditions d\'usage pour un ingrédient dans un produit cosmétique. Veuillez inscrire un nom d\'ingrédient."}
     ];
         
     $scope.ingredients = {};
@@ -1038,6 +1034,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.lkpCaseTypeId=51609;
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1533;
+   	 $scope.report.lkpReportTypeId=52386;
     }
 
     $scope.importFormData = function() {
