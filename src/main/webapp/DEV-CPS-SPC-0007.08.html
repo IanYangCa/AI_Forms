@@ -540,7 +540,7 @@ related to children's, household, cosmetic and recreational products">
 			Click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field below.  Any condition that applies to the ingredient will appear in the “Condition of Use” field. 
 			Check the spelling, spaces and punctuation if the status is “Unknown” or “Not found”. For exact concentration, enter the same value in both “Lower Concentration %” and “Upper Concentration %” fields OR 
 			select a range code from the drop-down list. If a range code is selected, the lower and upper concentrations will be automatically entered. 
-			Check “May contain” if the ingredient is variable. </p>
+			Check “May Contain” if the ingredient is variable. </p>
 			
    			
    			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient" on-finish-render-ingredients>
@@ -562,7 +562,7 @@ related to children's, household, cosmetic and recreational products">
             	 	</div>
             	 	<div class="row">
 				    	<div class="col-md-6 pull-left">
-								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May contain</span>
+								<div class="form-group"><label for="ingredient_mayContain_{{$index}}"><span class="field-name">May Contain</span>
 										<input type="checkbox" name="mayContain" id="ingredient_mayContain_{{$index}}" upper-limit name="ingredient_mayContain_{{$index}}" 
 										ng-model="ingredient.mayContain" ng-true-value="'1'" ng-false-value="'0'" 
 										title="May Contain: Ingredient is variable"/></label>

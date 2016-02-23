@@ -461,7 +461,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  
     $scope.ingredientSearchErrorMessageF= [
         {"id": "1", "value": "Avertissement : Le service de recherche d\'ingrédients est actuellement hors service. Veuillez réessayer plus tard."},
-        {"id": "2", "value": "Avertissement : Vous avez cliqué sur « Rechercher l\'ingrédient ». Un nom d\'ingrédient doit être entré avant de rechercher les conditions d\'usage pour un ingrédient dans un produit cosmétique. Veuillez inscrire un nom d\'ingrédient."}
+        {"id": "2", "value": "Avertissement : Vous avez cliqué sur « Rechercher l\'ingrédient ». Un nom d\'ingrédient doit être saisi avant de rechercher les conditions d\'usage pour un ingrédient dans un produit cosmétique. Veuillez saisir un nom d\'ingrédient."}
     ];
         
     $scope.ingredients = {};
