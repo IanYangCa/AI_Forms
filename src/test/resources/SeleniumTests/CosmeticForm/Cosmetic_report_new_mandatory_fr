@@ -1,1 +1,86 @@
-<?xml version="1.0" encoding="UTF-8"?><package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08"><form><formIdentifier>CPS-SPC-0008.08</formIdentifier><formLang>512052</formLang></form><report><lkpReportTypeId>545626</lkpReportTypeId><lkpPurposeId>545626</lkpPurposeId></report><submission><lkpCaseSubtypeId>51678</lkpCaseSubtypeId><prgrmId>1</prgrmId><lkpCaseTypeId>51609</lkpCaseTypeId><subjectDefId>1</subjectDefId><lkpSubmissionTypeId>52463</lkpSubmissionTypeId></submission><submitter><lkpContactContextId>51753</lkpContactContextId><organizationName>THE BAY STL #1633</organizationName><personName>Lise Bazinet</personName><email>t@lim.com</email><telephoneNumber>(999) 999-9999</telephoneNumber></submitter><product><prdctForms><lkpProductCategoryId>519064</lkpProductCategoryId></prdctForms><prdctFunctions><lkpProductCategoryId>519054</lkpProductCategoryId></prdctFunctions><productBrandName>Hypn�se Star de Lanc�me Paris</productBrandName></product><contacts><contact><lkpContactContextId>51751</lkpContactContextId><organizationName>Lanc�me Paris</organizationName><personName>Dan Watier</personName></contact></contacts><ingredients><ingredient><lkpIngredientValidationId>520068</lkpIngredientValidationId><mayContain>0</mayContain><ingredientName>eau</ingredientName><lowerlimit>1</lowerlimit><upperlimit>3</upperlimit></ingredient></ingredients></package>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpReportTypeId</td>
+	<td>label=Nouvelle</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>Novalip Duo</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>Pour les lèvres sensibles et sèches, qui redoutent et évitent de porter du rouge à lèvres, à cause de sa tendance à marquer, voire accentuer les imperfections et provoquer des sensations d'inconfort. 1. Un coeur de 46% de soin:&nbsp;&nbsp;LHA + 8% de glycérine et D-Panthenol, pour une surface des lèvres restaurée, nourrie et lissée. 2. Un film de couleur protecteur ultra-résistant, qui renforce l'efficacité du soin en maintenant l'hydratation 9h, tout en magnifiant la couleur toute la journée.&nbsp;&nbsp;- Haute-tolérance - Réduction significative de la sècheresse labiale et de l'érythème - Efficacité lissante</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_2</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_13</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>my business</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Tracy Lim</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>t@lim.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-999-4444</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Fabricant</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_0</td>
+	<td>LaRoche-Posay</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_0</td>
+	<td>Dan Lan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>eau</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
+</tr>
+</tbody></table>
+</body>
+</html>
