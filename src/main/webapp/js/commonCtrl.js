@@ -616,7 +616,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = "DEV";
 	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -626,6 +626,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
+					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_en;
+					
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
@@ -715,6 +717,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				else if (language=='fr')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
+					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_fr;
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
@@ -1303,10 +1306,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
 			        reader.onload = function(e)
-			        {
+			        {fileSuccessMessage.successMessage="";
 			        	//Check for duplicate files based on data url.  This will compare file content
-			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
-			        	var errorMessage =duplicationMsg; 
+			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
+			        	var errorMessage =scope.duplicationContentMsg; 
 			        	if(isMatch)
 						{
 							fileCheckingError.push({'errorMessage':errorMessage});
@@ -1421,12 +1424,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				return isMatch;
 			},			
 			//Check for duplicate files based on data url which compares file content
-			checkDuplicateFilesDataURL:function(e,documents)
+			checkDuplicateFilesDataURL:function(e,documents,filename)
 			{
 				var isMatch=false;
 				angular.forEach(documents, function(value, key) 
 				{
-				    if(value.fileDataUrl==e.target.result)
+				    if(value.fileDataUrl==e.target.result && value.fileName!=filename)
 				    {	
 				       	return isMatch=true;
 				    }
@@ -1960,13 +1963,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
+		duplicationContentMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same.	The document was not attached.',
+
 		duplicationMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form.	The document was not attached.',
 		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached sucessfully to the online form.',		
-		
+		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.(fr)',
+	
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
