@@ -616,7 +616,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name;
+		$scope.formEnvironment = radar_environment_name; 
 	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -626,6 +626,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
+					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_en;
+					
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
@@ -655,8 +657,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_en;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
-			//		$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_en;
-			//		$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
 					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
@@ -717,6 +717,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				else if (language=='fr')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
+					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_fr;
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
@@ -747,8 +748,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					
 					$scope.howToSubmitSectionBulletMsg1=commonCtrlMessages.howToSubmitSectionBulletMsg1_fr;
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
-			//		$scope.howToSubmitSectionBulletMsg3=commonCtrlMessages.howToSubmitSectionBulletMsg3_fr;
-			//		$scope.howToSubmitSectionBulletMsg4=commonCtrlMessages.howToSubmitSectionBulletMsg4_fr;
 					
 			
 				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
@@ -1235,7 +1234,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					//store list of error messages for rejected files
 					fileCheckingError.splice(1);
 					//store success message
-					//fileSuccessMessage={'successMessage':''};
 				    $(files).each(function () {	     			
 							var reader = new FileReader();
 							var filename=this.name;
@@ -1308,14 +1306,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
 			        reader.onload = function(e)
-			        {
+			        {fileSuccessMessage.successMessage="";
 			        	//Check for duplicate files based on data url.  This will compare file content
-			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents);
-			        	var errorMessage =duplicationMsg; 
+			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
+			        	var errorMessage =scope.duplicationContentMsg; 
 			        	if(isMatch)
 						{
 							fileCheckingError.push({'errorMessage':errorMessage});
 							filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+							fileSuccessMessage.successMessage="";
 						}  
 
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
@@ -1330,7 +1329,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        	else
 			        	{	
 			        		//Stores a list of rejected files
-			        		scope.$apply(function () {filesRejected;});			        		
+			        		scope.$apply(function () {filesRejected;});		
+			        		fileSuccessMessage.successMessage="";
 						}
 				    }    	
 			},
@@ -1356,7 +1356,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			{    	 
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
-			    	fileSuccessMessage={'successMessage':''};
+
 			        var totalFileSizeTemp =totalFileSize.size;
 			        var totalFileSizeNew= totalFileSizeTemp - selectedFileSize;
 			        totalFileSize.size =totalFileSizeNew;
@@ -1389,7 +1389,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        		angular.element("#document_fileDataUrl_" + index).focus();
 						});
 			        }
-			        
+			        fileSuccessMessage.successMessage="";
 			    
 			},
 			//delete all documents from the docuemnt array
@@ -1403,10 +1403,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			    	totalFileSize.size= 0;
 			    	fileCheckingError.splice(1);
 			    	filesRejected.splice(1); 
-			    	fileSuccessMessage={'successMessage':''};
+
 			  
 		    	// Set focus on the subscribe link in the next section.
 		    	angular.element("#" + idOfFirstElementInNextSection).focus();	
+		    	fileSuccessMessage.successMessage="";
 		    	
 			},
 
@@ -1423,12 +1424,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				return isMatch;
 			},			
 			//Check for duplicate files based on data url which compares file content
-			checkDuplicateFilesDataURL:function(e,documents)
+			checkDuplicateFilesDataURL:function(e,documents,filename)
 			{
 				var isMatch=false;
 				angular.forEach(documents, function(value, key) 
 				{
-				    if(value.fileDataUrl==e.target.result)
+				    if(value.fileDataUrl==e.target.result && value.fileName!=filename)
 				    {	
 				       	return isMatch=true;
 				    }
@@ -1857,22 +1858,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			formDataImport: function(scope, checkBoxArrays) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
-		    // 	if (language == "en") {
-		     		//alertMsg1 = "The Incident Report for Industry information was uploaded onto the online form";
-		     		//alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an Incident Report for Industry. Please ensure the file selected is for online form with Form Identifier " +  scope.formIdentifierVal;
-		     		//alertMsg3 = "You clicked on 'Upload Information'. An Incident Report for Industry Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 		  	 	alertMsg1=scope.alertMsg1;
 		  	 	alertMsg2=scope.alertMsg2;
 		  	 	alertMsg3=scope.alertMsg3;
-		  	 //	} else	{  
-		  	 		//alertMsg1 = "Les données du Rapport d'incident pour l'industrie ont été téléchargées dans le formulaire en ligne.";
-		  	 		//alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un Rapport d'incident pour l'industrie. Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  scope.formIdentifierVal;
-		     		//alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un Rapport d'incident pour l'industrie doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-		     		//"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		  	// 	alertMsg1=$scope.alertMsg1;
-		  	 //	alertMsg2=$scope.alertMsg2;
-		  	 //	alertMsg3=$scope.alertMsg3;
-		  	 //	}
 
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
@@ -1975,13 +1963,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
+		duplicationContentMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same.	The document was not attached.',
+
 		duplicationMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form.	The document was not attached.',
 		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached sucessfully to the online form.',		
-		
+		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.(fr)',
+	
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
@@ -1996,13 +1987,9 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
-	//howToSubmitSectionBulletMsg3_en:'You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.',
-	//howToSubmitSectionBulletMsg4_en:'Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on "How to save" for more details.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
-//	howToSubmitSectionBulletMsg3_fr:'Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.',
-//	howToSubmitSectionBulletMsg4_fr:'Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.',
 	
 	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse" button below.',
 	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',

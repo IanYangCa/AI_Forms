@@ -371,9 +371,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	                           
 	]; 
 	$scope.documentTypeMessagesArrayF = [                           
-	       	                   {"id": "1", "name": "Veuillez ajouter un fichier de type '??'", "title":"AVERTISSEMENT"},
-	       	                   {"id": "2", "name": "Veuillez ajouter un fichier de type '??'", "title":"AVERTISSEMENT"},
-	       	                   {"id": "3", "name": "Veuillez ajouter un fichier de type '??' ET de type '??'", "title":"AVERTISSEMENT"}
+	       	                   {"id": "1", "name": "Veuillez ajouter un fichier de type 'Rapport d'évaluation des risques lié au rappel'", "title":"AVERTISSEMENT"},
+	       	                   {"id": "2", "name": "Veuillez ajouter un fichier de type 'Communication de rappel'", "title":"AVERTISSEMENT"},
+	       	                   {"id": "3", "name": "Veuillez ajouter un fichier de type 'Communication de rappel' ET de type 'Rapport d'évaluation des risques lié au rappel'", "title":"AVERTISSEMENT"}
 	       	                           
 	];
 	$scope.documentTypMessage="";
