@@ -1206,7 +1206,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				
 				var promise =$http.get("./JsonObjectDocRetrieval?caseNo="+caseNo+"&formId=" +formId).then(function (response) {
 			        // The then function here is an opportunity to modify the response
-			        console.log(response);
+			        //console.log(response);
 			        // The return value gets picked up by the then in the controller.
 			        return response.data;
 			      });
@@ -1215,10 +1215,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},
 			retrieveDataAjaxXml:function(uuid,formId,trackId)
 			{
-				console.log("uuid" + uuid + "formId" + formId);
+				//console.log("uuid" + uuid + "formId" + formId);
 				var promise =$http.get("./JsonObjectDocRetrieval1?uuid="+uuid+"&formId="+formId+"&trackId="+trackId).then(function (response) {
 			        // The then function here is an opportunity to modify the response
-			        console.log(response);
+			        //console.log(response);
 			        // The return value gets picked up by the then in the controller.
 			        return response.data;
 			      });
@@ -1664,7 +1664,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
-
+				
+				//console.log(formData);
+				//alert(formData);
 
 				http({
 					method: 'POST',
