@@ -659,70 +659,70 @@
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device ID (as identified on your Health Canada Device Licence)</span></label>
-	                                  <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device ID" rows="1" cols="60" maxlength="50"></textarea>
-	                       </div>
+	                        <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Licence or Authorization No.</span></label>
+	                                 <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Licence or Authorization No." size="30" maxlength="20"/>
+	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference Number</span> <strong class="required">(required)</strong></label>
-	                                 <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Manufacturer's Catalog or Reference Number" rows="1" cols="60" maxlength="50"></textarea>
-	                       </div>
+	                      <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device ID (as identified on your Health Canada Device Licence)</span></label>
+	                                  <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device ID" rows="1" cols="60" maxlength="50"></textarea>
+	                       </div>	                      
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
+	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference Number</span> <strong class="required">(required)</strong></label>
+	                                 <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Manufacturer's Catalog or Reference Number" rows="1" cols="60" maxlength="50"></textarea>
+	                       </div>	                       
+	                  </div>
+	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_lkpProductRegulatoryId_{{$index}}"><span class="field-name">Canadian Device Risk Classification</span></label>
 							    	 <select class="form-control" id="device_lkpProductRegulatoryId_{{$index}}" name="device_lkpProductRegulatoryId_{{$index}}"
 							    	         ng-model="device.lkpProductRegulatoryId"
 							    	         ng-options="obj.id as obj.name for obj in lstDeviceClassifications">
 							  				<option value="">Select Device Risk Classification</option>
 									 </select>
-						   </div>	
-	                  </div>
-	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version</span></label>
-	                                 <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" rows="1" cols="60" maxlength="60"></textarea>
-	                       </div>
+						   </div>	                      
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
+	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version</span></label>
+	                                 <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" rows="1" cols="60" maxlength="60"></textarea>
+	                       </div>	                       
+	                  </div>
+	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number</span></label>
 	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45" size="60"/>
-	                       </div>
-	                  </div>
-	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> Number</span></label>
-	                                  <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature Number" rows="1" cols="60" maxlength="60"></textarea>
-	                       </div>
+	                       </div>	                       
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier</span></label>
-		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" rows="1" cols="60" maxlength="60"></textarea>
-		                   </div>	                	
+	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> Number</span></label>
+	                                  <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature Number" rows="1" cols="60" maxlength="60"></textarea>
+	                       </div>	                       	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
-	                       </div>
+	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier</span></label>
+		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" rows="1" cols="60" maxlength="60"></textarea>
+		                   </div>		                  
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
-		                    <div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either</span> <strong class="required">(required)</strong></label>
+		                    <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
+	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45"/>
+	                        </div>		                    
+	                  </div>
+	                  <div class="col-md-6 pull-right">
+	                  		<div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either</span> <strong class="required">(required)</strong></label>
 							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}"
 							                 ng-model="device.lkpProductStatusId"
 							                 ng-options="obj.id as obj.name for obj in lstDeviceStatus" required>
 							  			   <option value="">Select Identify the involved Device</option>
 								     </select>
-		                   </div>
-	                  </div>
-	                  <div class="col-md-6 pull-right">
-	                        <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Licence or Authorization No.</span></label>
-	                                 <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Licence or Authorization No." maxlength="20"/>
-	                       </div> 
+		                   	</div>	                       
 	                  </div>
                  </div>
                  <div class="row">
