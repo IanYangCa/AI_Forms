@@ -135,91 +135,97 @@ formApp.directive('checkCountry', function(){
 //Watch for changes in the drop down menu for who is reporting on medical form
 //Hide, show or empty section information based on reporter type drop menu selection
 formApp.directive('checkReporterType', function() {
-	  return {
+	return {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() {
-		         var thisElementVal = ele.val();	
-		         var language = $("html").attr("lang");
-		         var requiredMessage;
-			      	if (language == "en") 
-					{
-			      		requiredMessage=scope.requiredMessageE;
-			   	 	} 
-					else 
-					{	   	 		
-						requiredMessage=scope.requiredMessageF;
-			   	 	} 	
-	         //agent
-	         if(thisElementVal==538276)
-	         {
-				 $(scope.devices.device).each(function()
-	   			{
-	        		this.manufacturer={};
-	   			});
-	         }
-	         //health care provider
-	         else if (thisElementVal==538274)
-	         {
-				 scope.complainant={};
-				 scope.investigation={};
-				 scope.submitter.organizationIdentifier="";
-				 scope.investigation.predictedFinalDate ="";
-				 scope.investigation.investigativeActionsTimeline="";
-				 $(scope.devices.device).each(function()
-	   			{
-	        		this.manufacturer={};
-	   			});
-
-	         }
-			//importer
-	         else if(thisElementVal==51749 || thisElementVal==545597)
-	    	 {
-	        	 angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
-            	 angular.element("#manufacturer_organizationName").prop("required", true);  
-            	 angular.element("#manufacturer_organizationIdentifier").prop("required", true);
-            	 angular.element("#manufacturer_personName").prop("required", true);
-            	 angular.element("#manufacturer_telephoneNumber").prop("required", true);
-              	 
-            	 angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
-            	 angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
-            	 angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
-            	 angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
-            	 angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+		        var language = $("html").attr("lang");
+		        var requiredMessage;
+			    if (language == "en") 
+				{
+			    	requiredMessage=scope.requiredMessageE;
+			   	} 
+				else 
+				{
+					requiredMessage=scope.requiredMessageF;
+			   	} 	
+			    
+			    // agent
+			    if(thisElementVal == 538276)
+			    {
+			    	$(scope.devices.device).each(function() {
+			    		this.manufacturer = {};
+			    	});
+			    }
+		        
+			    // health care provider
+		        else if (thisElementVal == 538274)
+		        {
+					scope.complainant = {};
+					scope.investigation = {};
+					scope.submitter.organizationIdentifier = "";
+					scope.investigation.predictedFinalDate ="";
+					scope.investigation.investigativeActionsTimeline = "";
+					$(scope.devices.device).each(function() {
+		        		this.manufacturer = {};
+		   			});
+	
+		        }
+			    
+			    // importer or importer on behalf of the manufacturer
+	            else if(thisElementVal == 51749 || thisElementVal == 545597)
+	    	    {
+	            	angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
+	            	angular.element("#manufacturer_organizationName").prop("required", true);  
+	            	angular.element("#manufacturer_organizationIdentifier").prop("required", true);
+	            	angular.element("#manufacturer_personName").prop("required", true);
+	            	angular.element("#manufacturer_telephoneNumber").prop("required", true);
+	              	
+	            	angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
+	            	angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
+	            	angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
+	            	angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
+	            	angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
             	 
-				  if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
-				  {
-					 angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
-				 }
-				 if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
-				 {
-					 angular.element("label[for='manufacturer_organizationName']").addClass("required");
-				 }
-				  if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
-				 {
-					  angular.element("#manufacturer_organizationIdentifier").addClass("required");
-				 }
-				 if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
-				 {
-					  angular.element("label[for='manufacturer_personName']").addClass("required");
-				 }
-				 if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
-				 {
-					 angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
-				 }
-	    	 }
-	         //manufacturer
-	         else if(thisElementVal==51751)
-	         { 
-			 $(scope.devices.device).each(function()
-	   			{
-	        		this.manufacturer={};
-	   			});
-	         }
-	      });
+	            	if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
+	            	{
+	            		angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
+	            	}
+	            	if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
+	            	{
+	            		angular.element("label[for='manufacturer_organizationName']").addClass("required");
+	            	}
+	            	if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
+	            	{
+	            		angular.element("#manufacturer_organizationIdentifier").addClass("required");
+	            	}
+	            	if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
+	            	{
+	            		angular.element("label[for='manufacturer_personName']").addClass("required");
+	            	}
+	            	if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
+	            	{
+	            		angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
+	            	}
+	            	
+	            	$(scope.devices.device).each(function() {
+	            		this.manufacturer = {};
+	            		this.manufacturer.lkpContactContextId = '51751';
+	            	});
+	    	    }
+			    
+			    // manufacturer
+	            else if(thisElementVal==51751)
+	            { 
+	            	$(scope.devices.device).each(function() {
+	            		this.manufacturer = {};
+	            	});
+	            }
+	    	});
 	    }
-	  }
-	});
+	}
+});
 
 //Watch for changes in the drop down menu value for report type 
 //Disable or enable report purpose checkboxes based on checkbox selection combination and report type
@@ -480,10 +486,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.trackIdTemp=tempMap["trackId"];
 
 	//new
-	if(angular.element('#uuid').length)
-		{
-
-	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+	if(angular.element('#uuid').length) {
+		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 	    			 if(value!=null && key.indexOf("Date") != -1) {
 	    			   value = new Date(value);
@@ -515,11 +519,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			$scope.isAutoFill=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
-		}
-	   //valuesArray contains the selected product forms, areas or functions retrieved from the case
+	}
+	
+	//valuesArray contains the selected product forms, areas or functions retrieved from the case
     //productArray contains the values for the checkboxes on the form for product forms, areas and functions
-   $scope.loadReportPurposeChkbx=function(valuesArray,productArray)
-   {
+	$scope.loadReportPurposeChkbx=function(valuesArray,productArray)
+	{
 	   JSON.parse(JSON.stringify(valuesArray), function(key, value) {			    			
 			  var lkpPurposeId=value.toString();
 			  var arrayLst=lkpPurposeId.split(",");
@@ -535,7 +540,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			  });
 	
 		});
-   }
+    }
 	//These two variables are used on the UI to add and remove the "(required)" and "(obligatoire)" fields when a field is dynamically set to be mandatory
 	$scope.requiredMessageE="(required)";
 	$scope.requiredMessageF="(obligatoire)";
@@ -1325,7 +1330,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
      
-     $scope.exportModel = function () {    
+     $scope.exportModel = function () {
     	var language = $("html").attr("lang");
  
      	var reportPurposeObject;     	 	
