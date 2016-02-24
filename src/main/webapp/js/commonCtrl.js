@@ -616,7 +616,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -711,6 +711,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.removeSingleDocument="Remove Document";
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
+					$scope.requiredMsg="required";
 		
 				
 				}
@@ -808,6 +809,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
+				$scope.requiredMsg="obligatoire";
 					
 				}
 	   		}
