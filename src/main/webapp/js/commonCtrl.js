@@ -36,8 +36,8 @@ angular.module('commonCtrl').directive('myDownload', function ($compile) {
 			        byteString = unescape(dataURI.split(',')[1]);
     		   var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
     		 var ab = new ArrayBuffer(byteString.length);
-    		$("#content").click(function()
-    				{console.log("I ma inside");
+    		$("#content").click(function(ab,mimeString)
+    				{console.log("I ma inside" + ab + mimeString);
     				saveFile(ab,mimeString);
     				});
     		
