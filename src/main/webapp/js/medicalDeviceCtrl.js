@@ -822,6 +822,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,parentIndex,fieldsToPopulate,fieldValueToAdd) { 
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
+    
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
      
     //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
