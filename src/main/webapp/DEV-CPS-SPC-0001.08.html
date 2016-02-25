@@ -135,8 +135,10 @@
   <div class="wb-frmvld" common-message-display set-text-consum>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
-            
+   
+        
     <div class="report">
+       asdfasfd <my-download id="content" data="json"/>asdfasdfafsd
             <h2>Report - Section 1</h2>
             <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
             <div class="row">
@@ -856,6 +858,24 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateWhereGotPrdctContactContext("Required if some fields in this section are filled.");
 });
 </script>
+function createDownloadLink(anchorSelector, str, fileName){
+        if(window.navigator.msSaveOrOpenBlob) {
+            var fileData = [str];
+            blobObject = new Blob(fileData);
+            $(anchorSelector).click(function(){
+                window.navigator.msSaveOrOpenBlob(blobObject, fileName);
+            });
+        } else {
+            var url = "data:text/plain;charset=utf-8," + encodeURIComponent(str);
+            $(anchorSelector).attr("download", fileName);
+            $(anchorSelector).attr("href", url);
+        }
+    }
+
+    $(function () {
+        var str = "hi,file";
+        createDownloadLink("#export",str,"file.txt");
+    });
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
