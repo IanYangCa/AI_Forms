@@ -27,7 +27,9 @@ angular.module('commonCtrl').directive('myDownload', function ($compile) {
     			
     		}
     		elm.append($compile('<a id="content" class="btn" download="backup.json"' + 'href="' + getUrl() + '">' + 'DOwnload' + '</a>')(scope));
-			 var byteString;
+    		$("#content").click(function(ab,mimeString)
+    				{
+    		var byteString;
  			var dataURI="data:text/x-java;base64,cGFja2FnZSBoYy5yYWRhcjsKaW1wb3J0IGhjLnJhZGFyLmFwcC5jYXNlQ2hlY2tlci5tYXBwaW5nLmNvc21ldGljMDguKjsKcHVibGljIGNsYXNzIEZvcm1NYXBDb3NtZXRpYyB7CglGb3JtVHlwZSBmb3JtOwoJUmVwb3J0VHlwZSByZXBvcnQ7CglTdWJtaXNzaW9uVHlwZSBzdWJtaXNzaW9uOwoJU3VibWl0dGVyVHlwZSBzdWJtaXR0ZXI7CglQcm9kdWN0VHlwZSBwcm9kdWN0OwoJQ29udGFjdHNUeXBlIGNvbnRhY3RzOwoJSW5ncmVkaWVudHNUeXBlIGluZ3JlZGllbnRzOwoJRG9jdW1lbnRzSW5mbyBkb2N1bWVudHM7CglwdWJsaWMgRm9ybVR5cGUgZ2V0Rm9ybSgpIHsKCQlyZXR1cm4gZm9ybTsKCX0KCXB1YmxpYyB2b2lkIHNldEZvcm0oRm9ybVR5cGUgZm9ybSkgewoJCXRoaXMuZm9ybSA9IGZvcm07Cgl9CglwdWJsaWMgUmVwb3J0VHlwZSBnZXRSZXBvcnQoKSB7CgkJcmV0dXJuIHJlcG9ydDsKCX0KCXB1YmxpYyB2b2lkIHNldFJlcG9ydChSZXBvcnRUeXBlIHJlcG9ydCkgewoJCXRoaXMucmVwb3J0ID0gcmVwb3J0OwoJfQoJcHVibGljIFN1Ym1pc3Npb25UeXBlIGdldFN1Ym1pc3Npb24oKSB7CgkJcmV0dXJuIHN1Ym1pc3Npb247Cgl9CglwdWJsaWMgdm9pZCBzZXRTdWJtaXNzaW9uKFN1Ym1pc3Npb25UeXBlIHN1Ym1pc3Npb24pIHsKCQl0aGlzLnN1Ym1pc3Npb24gPSBzdWJtaXNzaW9uOwoJfQoJcHVibGljIFN1Ym1pdHRlclR5cGUgZ2V0U3VibWl0dGVyKCkgewoJCXJldHVybiBzdWJtaXR0ZXI7Cgl9CglwdWJsaWMgdm9pZCBzZXRTdWJtaXR0ZXIoU3VibWl0dGVyVHlwZSBzdWJtaXR0ZXIpIHsKCQl0aGlzLnN1Ym1pdHRlciA9IHN1Ym1pdHRlcjsKCX0KCXB1YmxpYyBQcm9kdWN0VHlwZSBnZXRQcm9kdWN0KCkgewoJCXJldHVybiBwcm9kdWN0OwoJfQoJcHVibGljIHZvaWQgc2V0UHJvZHVjdChQcm9kdWN0VHlwZSBwcm9kdWN0KSB7CgkJdGhpcy5wcm9kdWN0ID0gcHJvZHVjdDsKCX0KCXB1YmxpYyBDb250YWN0c1R5cGUgZ2V0Q29udGFjdHMoKSB7CgkJcmV0dXJuIGNvbnRhY3RzOwoJfQoJcHVibGljIHZvaWQgc2V0Q29udGFjdHMoQ29udGFjdHNUeXBlIGNvbnRhY3RzKSB7CgkJdGhpcy5jb250YWN0cyA9IGNvbnRhY3RzOwoJfQoJcHVibGljIEluZ3JlZGllbnRzVHlwZSBnZXRJbmdyZWRpZW50cygpIHsKCQlyZXR1cm4gaW5ncmVkaWVudHM7Cgl9CglwdWJsaWMgdm9pZCBzZXRJbmdyZWRpZW50cyhJbmdyZWRpZW50c1R5cGUgaW5ncmVkaWVudHMpIHsKCQl0aGlzLmluZ3JlZGllbnRzID0gaW5ncmVkaWVudHM7Cgl9CglwdWJsaWMgRG9jdW1lbnRzSW5mbyBnZXREb2N1bWVudHMoKSB7CgkJcmV0dXJuIGRvY3VtZW50czsKCX0KCXB1YmxpYyB2b2lkIHNldERvY3VtZW50cyhEb2N1bWVudHNJbmZvIGRvY3VtZW50cykgewoJCXRoaXMuZG9jdW1lbnRzID0gZG9jdW1lbnRzOwoJfQoKfQo";
 
     		 if (dataURI.split(',')[0].indexOf('base64') >= 0)
@@ -36,8 +38,7 @@ angular.module('commonCtrl').directive('myDownload', function ($compile) {
 			        byteString = unescape(dataURI.split(',')[1]);
     		   var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
     		 var ab = new ArrayBuffer(byteString.length);
-    		$("#content").click(function(ab,mimeString)
-    				{console.log("I ma inside" + ab + mimeString);
+    		console.log("I ma inside" + ab + mimeString);
     				saveFile(ab,mimeString);
     				});
     		
