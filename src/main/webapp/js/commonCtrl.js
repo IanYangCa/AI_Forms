@@ -37,9 +37,15 @@ angular.module('commonCtrl').directive('myDownload', function ($compile) {
 			    else
 			        byteString = unescape(dataURI.split(',')[1]);
     		   var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
-    		 var ab = new ArrayBuffer(byteString.length);
+    		   // write the bytes of the string to an ArrayBuffer
+			    var ab = new ArrayBuffer(byteString.length);
+			    var ia = new Uint8Array(ab);
+			    for (var i = 0; i < byteString.length; i++) {
+			        ia[i] = byteString.charCodeAt(i);
+			    }
+			   var testing=URL.createObjectURL(new Blob([ab],{type: mimeString}));
     		console.log("I ma inside" + ab + mimeString);
-    				saveFile(dataURI,mimeString);
+    				saveFile(testing,mimeString);
     				});
     		
     	}
@@ -2365,6 +2371,6 @@ function saveFile(ab,mimeString)
 {
 	if (window.navigator.msSaveOrOpenBlob) {
 		console.log("here it is supported");
-	 	return window.navigator.msSaveOrOpenBlob(new Blob([ab],{type: mimeString}), "soething.java");
+	 	return window.navigator.msSaveOrOpenBlob(ab), "soething.java");
 	}
 }
