@@ -1,125 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08">
-	<form>
-		<formIdentifier>CPS-SPC-0007.08</formIdentifier>
-		<formLang>512051</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>545626</lkpReportTypeId>
-		<lkpPurposeId>545626</lkpPurposeId>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
-		<prgrmId>1</prgrmId>
-		<lkpCaseTypeId>51609</lkpCaseTypeId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>52463</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<lkpContactContextId>51753</lkpContactContextId>
-		<organizationName>Olay Company</organizationName>
-		<address>1 Main St.</address>
-		<city>Ottawa</city>
-		<postalCode>K2M 2M3</postalCode>
-		<country>Canada</country>
-		<provinceRegion>Prince Edward Island</provinceRegion>
-		<website>website1.com</website>
-		<personName>Tracy Lim</personName>
-		<titleWithinOrganization>Supervisor</titleWithinOrganization>
-		<email>t@lim.com</email>
-		<telephoneNumber>613-999-4444</telephoneNumber>
-		<faxNumber>613-999-4445</faxNumber>
-	</submitter>
-	<product>
-		<otherProducts>
-			<otherProduct>
-				<name>Olay #2</name>
-			</otherProduct>
-			<otherProduct>
-				<name>Olay #3</name>
-			</otherProduct>
-		</otherProducts>
-		<areas>
-			<lkpProductCategoryId>520059</lkpProductCategoryId>
-			<lkpProductCategoryId>520061</lkpProductCategoryId>
-		</areas>
-		<prdctForms>
-			<lkpProductCategoryId>519058</lkpProductCategoryId>
-			<lkpProductCategoryId>519060</lkpProductCategoryId>
-			<lkpProductCategoryId>519070</lkpProductCategoryId>
-		</prdctForms>
-		<prdctFunctions>
-			<lkpProductCategoryId>518073</lkpProductCategoryId>
-			<lkpProductCategoryId>518079</lkpProductCategoryId>
-			<lkpProductCategoryId>518098</lkpProductCategoryId>
-			<lkpProductCategoryId>519050</lkpProductCategoryId>
-		</prdctFunctions>
-		<industryProductIdentifier>Reference ABC</industryProductIdentifier>
-		<productBrandName>Olay</productBrandName>
-		<productDescription>A popular cosmetic brand used by many women.
-		</productDescription>
-	</product>
-	<contacts>
-		<contact>
-			<lkpContactContextId>51748</lkpContactContextId>
-			<organizationName>Olay Company</organizationName>
-			<address>1 Main St.</address>
-			<city>Ottawa</city>
-			<postalCode>K2M 2M3</postalCode>
-			<country>Canada</country>
-			<provinceRegion>Prince Edward Island</provinceRegion>
-			<website>website1.com</website>
-			<personName>Tracy Lim</personName>
-			<titleWithinOrganization>Supervisor</titleWithinOrganization>
-			<email>t@lim.com</email>
-			<telephoneNumber>613-999-4444</telephoneNumber>
-			<faxNumber>613-999-4445</faxNumber>
-		</contact>
-		<contact>
-			<lkpContactContextId>51748</lkpContactContextId>
-			<organizationName>Bayshore</organizationName>
-			<address>100 Richmond Rd.</address>
-			<city>Boston</city>
-			<postalCode>K3M 2M6</postalCode>
-			<country>United States</country>
-			<provinceRegion>Indiana</provinceRegion>
-			<website>website2.com</website>
-			<personName>Dan Lan</personName>
-			<titleWithinOrganization>Saleman</titleWithinOrganization>
-			<email>dan@lan.com</email>
-			<telephoneNumber>613-777-4444</telephoneNumber>
-			<faxNumber>613-777-4445</faxNumber>
-		</contact>
-		<contact>
-			<lkpContactContextId>51751</lkpContactContextId>
-			<organizationName>Manufacturer 007</organizationName>
-			<address>007 Carling Ave.</address>
-			<city>Beijing</city>
-			<postalCode>300100</postalCode>
-			<country>China</country>
-			<provinceRegion>Huabei District</provinceRegion>
-			<website>www.m007.cn</website>
-			<personName>Jack Li</personName>
-			<titleWithinOrganization>Manager</titleWithinOrganization>
-			<email>jack.li@m007.cn</email>
-			<telephoneNumber>86-10-1234567</telephoneNumber>
-			<faxNumber>86-10-9654321</faxNumber>
-		</contact>
-	</contacts>
-	<ingredients>
-		<ingredient>
-			<lkpIngredientValidationId>520068</lkpIngredientValidationId>
-			<mayContain>0</mayContain>
-			<ingredientName>Water</ingredientName>
-			<lowerlimit>30</lowerlimit>
-			<upperlimit>100</upperlimit>
-		</ingredient>
-		<ingredient>
-			<lkpIngredientValidationId>520068</lkpIngredientValidationId>
-			<mayContain>1</mayContain>
-			<ingredientName>Chlorine</ingredientName>
-			<lowerlimit>1</lowerlimit>
-			<upperlimit>3</upperlimit>
-		</ingredient>
-	</ingredients>
+    <form>
+        <formIdentifier>CPS-SPC-0007.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpPurposeId>545626</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51609</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1533</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51753</lkpContactContextId>
+        <organizationName>Olay Company</organizationName>
+        <address>1 Main St.</address>
+        <city>Ottawa</city>
+        <postalCode>K2M 2M3</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Prince Edward Island</provinceRegion>
+        <website>website1.com</website>
+        <personName>Tracy Lim</personName>
+        <titleWithinOrganization>Supervisor</titleWithinOrganization>
+        <email>t@lim.com</email>
+        <telephoneNumber>613-999-4444</telephoneNumber>
+        <faxNumber>613-999-4445</faxNumber>
+    </submitter>
+    <product>
+        <otherProducts>
+            <otherProduct>
+                <name>Olay #2</name>
+            </otherProduct>
+            <otherProduct>
+                <name>Olay #3</name>
+            </otherProduct>
+        </otherProducts>
+        <areas>
+            <lkpProductCategoryId>520059</lkpProductCategoryId>
+            <lkpProductCategoryId>520061</lkpProductCategoryId>
+        </areas>
+        <prdctForms>
+            <lkpProductCategoryId>519058</lkpProductCategoryId>
+            <lkpProductCategoryId>519060</lkpProductCategoryId>
+            <lkpProductCategoryId>519070</lkpProductCategoryId>
+        </prdctForms>
+        <prdctFunctions>
+            <lkpProductCategoryId>518073</lkpProductCategoryId>
+            <lkpProductCategoryId>518079</lkpProductCategoryId>
+            <lkpProductCategoryId>518098</lkpProductCategoryId>
+            <lkpProductCategoryId>519050</lkpProductCategoryId>
+        </prdctFunctions>
+        <industryProductIdentifier>Reference ABC</industryProductIdentifier>
+        <productBrandName>Olay</productBrandName>
+        <productDescription>A popular cosmetic brand used by many women.</productDescription>
+    </product>
+    <contacts>
+        <contact>
+            <lkpContactContextId>51748</lkpContactContextId>
+            <organizationName>Olay Company</organizationName>
+            <address>1 Main St.</address>
+            <city>Ottawa</city>
+            <postalCode>K2M 2M3</postalCode>
+            <country>Canada</country>
+            <provinceRegion>Prince Edward Island</provinceRegion>
+            <website>website1.com</website>
+            <personName>Tracy Lim</personName>
+            <titleWithinOrganization>Supervisor</titleWithinOrganization>
+            <email>t@lim.com</email>
+            <telephoneNumber>613-999-4444</telephoneNumber>
+            <faxNumber>613-999-4445</faxNumber>
+        </contact>
+        <contact>
+            <lkpContactContextId>51748</lkpContactContextId>
+            <organizationName>Bayshore</organizationName>
+            <address>100 Richmond Rd.</address>
+            <city>Boston</city>
+            <postalCode>K3M 2M6</postalCode>
+            <country>United States</country>
+            <provinceRegion>Indiana</provinceRegion>
+            <website>website2.com</website>
+            <personName>Dan Lan</personName>
+            <titleWithinOrganization>Saleman</titleWithinOrganization>
+            <email>dan@lan.com</email>
+            <telephoneNumber>613-777-4444</telephoneNumber>
+            <faxNumber>613-777-4445</faxNumber>
+        </contact>
+        <contact>
+            <lkpContactContextId>51751</lkpContactContextId>
+            <organizationName>Manufacturer 007</organizationName>
+            <address>007 Carling Ave.</address>
+            <city>Beijing</city>
+            <postalCode>300100</postalCode>
+            <country>China</country>
+            <provinceRegion>Huabei District</provinceRegion>
+            <website>www.m007.cn</website>
+            <personName>Jack Li</personName>
+            <titleWithinOrganization>Manager</titleWithinOrganization>
+            <email>jack.li@m007.cn</email>
+            <telephoneNumber>86-10-1234567</telephoneNumber>
+            <faxNumber>86-10-9654321</faxNumber>
+        </contact>
+    </contacts>
+    <ingredients>
+        <ingredient>
+            <lkpIngredientValidationId>520068</lkpIngredientValidationId>
+            <mayContain>0</mayContain>
+            <ingredientName>Water</ingredientName>
+            <lowerlimit>30</lowerlimit>
+            <upperlimit>100</upperlimit>
+        </ingredient>
+        <ingredient>
+            <lkpIngredientValidationId>520068</lkpIngredientValidationId>
+            <mayContain>1</mayContain>
+            <ingredientName>Chlorine</ingredientName>
+            <lowerlimit>1</lowerlimit>
+            <upperlimit>3</upperlimit>
+        </ingredient>
+    </ingredients>
 </package>

@@ -1,50 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08">
-	<form>
-		<formIdentifier>CPS-SPC-0008.08</formIdentifier>
-		<formLang>512052</formLang>
-	</form>
-	<report>
-		<lkpReportTypeId>545626</lkpReportTypeId>
-		<lkpPurposeId>545626</lkpPurposeId>
-	</report>
-	<submission>
-		<lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
-		<prgrmId>1</prgrmId>
-		<lkpCaseTypeId>51609</lkpCaseTypeId>
-		<subjectDefId>1</subjectDefId>
-		<lkpSubmissionTypeId>52463</lkpSubmissionTypeId>
-	</submission>
-	<submitter>
-		<lkpContactContextId>51753</lkpContactContextId>
-		<organizationName>THE BAY STL #1633</organizationName>
-		<personName>Lise Bazinet</personName>
-		<email>t@lim.com</email>
-		<telephoneNumber>(999) 999-9999</telephoneNumber>
-	</submitter>
-	<product>
-		<prdctForms>
-			<lkpProductCategoryId>519064</lkpProductCategoryId>
-		</prdctForms>
-		<prdctFunctions>
-			<lkpProductCategoryId>519054</lkpProductCategoryId>
-		</prdctFunctions>
-		<productBrandName>Hypnôse Star de Lancôme Paris</productBrandName>
-	</product>
-	<contacts>
-		<contact>
-			<lkpContactContextId>51751</lkpContactContextId>
-			<organizationName>Lancôme Paris</organizationName>
-			<personName>Dan Watier</personName>
-		</contact>
-	</contacts>
-	<ingredients>
-		<ingredient>
-			<lkpIngredientValidationId>520068</lkpIngredientValidationId>
-			<mayContain>0</mayContain>
-			<ingredientName>eau</ingredientName>
-			<lowerlimit>1</lowerlimit>
-			<upperlimit>3</upperlimit>
-		</ingredient>
-	</ingredients>
+    <form>
+        <formIdentifier>CPS-SPC-0008.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpPurposeId>545626</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51678</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51609</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1533</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51753</lkpContactContextId>
+        <organizationName>my business</organizationName>
+        <personName>Tracy Lim</personName>
+        <email>t@lim.com</email>
+        <telephoneNumber>613-999-4444</telephoneNumber>
+    </submitter>
+    <product>
+        <prdctForms>
+            <lkpProductCategoryId>519063</lkpProductCategoryId>
+        </prdctForms>
+        <prdctFunctions>
+            <lkpProductCategoryId>518095</lkpProductCategoryId>
+        </prdctFunctions>
+        <productBrandName>Novalip Duo</productBrandName>
+        <productDescription>Pour les lèvres sensibles et sèches, qui redoutent et évitent de porter du rouge à lèvres, à cause de sa tendance à marquer, voire accentuer les imperfections et provoquer des sensations d'inconfort. 1. Un coeur de 46% de soin:  LHA + 8% de glycérine et D-Panthenol, pour une surface des lèvres restaurée, nourrie et lissée. 2. Un film de couleur protecteur ultra-résistant, qui renforce l'efficacité du soin en maintenant l'hydratation 9h, tout en magnifiant la couleur toute la journée.  - Haute-tolérance - Réduction significative de la sècheresse labiale et de l'érythème - Efficacité lissante</productDescription>
+    </product>
+    <contacts>
+        <contact>
+            <lkpContactContextId>51751</lkpContactContextId>
+            <organizationName>LaRoche-Posay</organizationName>
+            <personName>Dan Lan</personName>
+        </contact>
+    </contacts>
+    <ingredients>
+        <ingredient>
+            <lkpIngredientValidationId>520068</lkpIngredientValidationId>
+            <mayContain>0</mayContain>
+            <ingredientName>eau</ingredientName>
+            <lowerlimit>30</lowerlimit>
+            <upperlimit>100</upperlimit>
+        </ingredient>
+    </ingredients>
 </package>
