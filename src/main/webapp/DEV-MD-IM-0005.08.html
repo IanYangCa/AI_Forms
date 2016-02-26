@@ -319,7 +319,7 @@
 	    	 <div class="col-md-6 pull-left">
 	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Is the complaint associated with an adverse reaction, injury or death</span></label>
 	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" ng-model="incident.lkpReactnInjuryDeathFlgId">
-	                              <option value="">Select Yes or No</option>
+	                              <option value="">Select Yes or No or Unknown</option>
 	                              <option ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
 	                      </select>
 	               </div>	               
@@ -412,7 +412,7 @@
 		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
 		                                ng-model="device.availableForEvaluationFlg"
 		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluation">
-							  			<option value="">Select Yes or No</option>
+							  			<option value="">Select Yes or No or Unknown</option>
 								</select>							  
 		                   </div>       
 	                  </div>
