@@ -616,7 +616,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		//$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment ="DEV";
 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -1599,11 +1600,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		     	if (language == "en") { 
-		     		alertMsg1 = "Online submission was successful. Assigned Case Number is: ";
+		     		alertMsg1 = "Online submission was successful. Assigned Case Number(s) is/are: ";
 		     		alertMsg2 = " and assigned Submission Number is: ";
 		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		  	 	} else	{  
-		  	 		alertMsg1 = "La soumission en ligne est un succès, le Nº de cas assigné est : ";
+		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas assigné(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission assigné est : ";
 		  	 		alertMsg3="La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
 		  	 	}
