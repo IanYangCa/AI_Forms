@@ -1,5 +1,48 @@
 angular.module('commonCtrl', []);
+angular.module('commonCtrl').directive('preventRightClickDefaultSaveReport', [
 
+                                    function() {
+                                        return {
+                                            restrict: 'A',
+                                            link: function($scope, $ele) {
+                                            	 $ele.bind('mousedown', function(e){
+                                            		  e.preventDefault();
+                                                      $scope.formDataChangeIEBrowserOnly();
+                                          		  });
+                                                $ele.bind("contextmenu", function(e) {
+                                                    e.preventDefault();
+                                                   $scope.formDataChangeIEBrowserOnly();
+                                                });                                                
+                                            }
+                                        };
+                                    }
+                                ]);
+angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection', [
+       function() {
+         return {
+        	 retrict:'A',
+           link: function($scope, $ele,$attr) {
+        	   $ele.bind('mousedown', function(e){
+        		   e.preventDefault();
+                   var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+                   var arr=confirmClicktxt.split("::");                                                                                           
+                   var href=arr[0];
+                   var filename=arr[1];
+                    $scope.saveAndOrShowDoc(href,filename);
+        		  });
+
+            $ele.bind("contextmenu", function(e) {                                                                                        	 
+             e.preventDefault();
+             var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+             var arr=confirmClicktxt.split("::");                                                                                           
+             var href=arr[0];
+             var filename=arr[1];
+              $scope.saveAndOrShowDoc(href,filename);
+              });
+           }
+ };
+ }
+ ]);
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
 // the angular model will not be updated.
@@ -616,12 +659,14 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		//$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
 			var language = $( "html" ).attr("lang"); 		
+			$scope.canUseMSSaveorOpenBlobMthd = canUseMsSaveOrOpenBlobMthd();
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
 				if(language=='en')
 				{
@@ -1166,6 +1211,19 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
+			
+			saveAndOrShowDocument:function(href,filename)
+			{
+				var byteStr;
+				var dataURI=href;
+				byteStr = atob(dataURI.split(',')[1]);
+					    var arrayBuffer = new ArrayBuffer(byteStr.length);
+					    var arrayUint = new Uint8Array(arrayBuffer);
+					    for (var j = 0; j < byteStr.length; j++) {
+					    	arrayUint[j] = byteStr.charCodeAt(j);
+					    }
+					    windowsNavigator(arrayUint,filename);
+			},
 			retrieveCaseNoAndSubmissionNo:function()
 			{
 				var caseNo="";
@@ -1706,6 +1764,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
 				scope.exportLink = "data:application/json;base64," + encodedBuffer;
+			},
+			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
+				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
+				this.saveAndOrShowDocument(scope.exportLink,scope.downloadFileName);
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -2313,5 +2375,21 @@ function utf8_to_b64(str) {
 
 function b64_to_utf8(str) {
     return decodeURIComponent(escape(window.atob(str)));
+}
+function windowsNavigator(arrayUint,filename)
+{
+if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
+{
+	var blobObj=new Blob([arrayUint]);
+     window.navigator.msSaveOrOpenBlob(blobObj, filename); 
+}
+};
+function canUseMsSaveOrOpenBlobMthd()
+{
+	if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
+	{
+		return true;
+	}
+	return false;
 }
 
