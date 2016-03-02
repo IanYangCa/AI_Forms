@@ -421,21 +421,21 @@ return {
 
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Medical Device - Recall Report";
+			$scope.submitTitleInsertVal="How to submit your Medical Device Recall Form";
 			$scope.sectionNumber="";
-			$scope.uploadSideBtnMsg="Medical Device - Recall Form";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device - Recall Report";
-			$scope.howToSaveFormHeader="Saving your Medical Device - Recall Report Information";
-			$scope.saveViewMainTitle1='How To Save Your Medical Device - Recall Report Or Edit A Previously Saved Medical Device - Recall Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device - Recall Report\'s information, ensure that online form for the Medical Device - Recall Report is presented in your browser.';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device - Recall Report) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device - Recall Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.uploadSideBtnMsg="Medical Device Recall Form";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Medical Device Recall Form";
+			$scope.howToSaveFormHeader="Saving your Medical Device Recall Form Information";
+			$scope.saveViewMainTitle1='How To Save Your Medical Device Recall Form Or Edit A Previously Saved Medical Device Recall Form';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device Recall Form\'s information, ensure that online form for the Medical Device Recall Form is presented in your browser.';
+			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Recall Form) BEFORE you upload your information file.';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Recall Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
-			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
+			$scope.DocumentsSubText='Add any additional information in your control regarding the incident including "Recall Communication", "Recall Distribution List", AND "Recall Risk Evaluation Report".';
+			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device Name.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -446,20 +446,20 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport de rappel les Instruments médicaux";
+			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de rappel pour instrument médicaux";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Instruments médicaux - Formulaire de rappel";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport de rappel les Instruments médicaux préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport de rappel les Instruments médicaux";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport de rappel les Instruments médicaux et modifier un Rapport de rappel les Instruments médicaux préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport de rappel les Instruments médicaux soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport de rappel les Instruments médicaux) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport de rappel les Instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de rappel pour instrument médicaux préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de rappel pour instrument médicaux";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux et modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de rappel pour instrument médicaux soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel ».";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
@@ -884,9 +884,9 @@ function() {
 					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
 					messageTextRemoveAll="TOUS les";
 					textForUnder="apparaissant sous";
-					messageTextNotePart1=" Attention, les données ";
-					messageTextNotePart2="comprises avec ";
-					messageTextNotePart3=" seront elles aussi enlevées.";
+					messageTextNotePart1=" Notez que les données de(s) ";
+					messageTextNotePart2="qui sont associés avec";
+					messageTextNotePart3=" seront aussi enlevées.";
 					textForAnd="et";
 					numberText=" numéro ";
 				}	

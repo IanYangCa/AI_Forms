@@ -145,12 +145,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de soumission</span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
                                     ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
-                                <option value="">Sélectionnez un type de rapport</option>
+                                <option value="">Sélectionnez un type de soumission</option>
                             </select>
                     </div>          
                  </div>
@@ -182,12 +182,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
           	</div>            
     </div>
     <div class="submitter">       
-         <h2>Reporter</h2>
+         <h2>Auteur du rapport</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="resetComplainantCorrectiveActionFields(submitter.lkpContactContextId)" check-reporter-type required>
+                                	 ng-change="resetManufacturerFields(submitter.lkpContactContextId)" check-reporter-type required>
                                    	<option value="">Sélectionnez qui vous êtes</option>
                                     <option ng-repeat="obj in lstReporterTypeF" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
@@ -242,7 +242,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince" class="required"><span class="field-name">Province </span> <strong class="required">(obligatoire)</strong></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" required ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez une province</option>
+	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                  </div>
@@ -256,7 +256,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays </span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" required ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
                       </div>
                  </div>
              </div>
@@ -304,22 +304,18 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
               </div>
          </div>         
          <div><h3>Énoncé de confidentialité</h3></div>        
-         <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
-				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span> <strong class="required">(obligatoire)</strong></label>
-                        <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
-                                <option value="">Sélectionnez Oui ou Non</option>
-                                <option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
-                        </select>
-         </div>
          <div class="form-group">
-				<p><small>La présentation des renseignements demandés dans ce formulaire est volontaire.</small></p>
-				<p><small>Les renseignements personnels demandés dans le cadre de cette présentation sont recueillis en vertu de la <em>Loi sur le ministère de la Santé</em> aux fins de l'exécution de diverses activités de Santé Canada en matière de
-				promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small></p>
-				<p><small>Ne pas les fournir peut nuire à ces activités.</small></p>
-				<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <em>Loi sur la protection des renseignements personnels</em> qui autorise la communication de tels renseignements dans
-				certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier. Vous trouverez de l'information sur les renseignements
-				personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d'InfoSource.</p></small>
-				<p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
+				<p><small>Les renseignements personnels que vous pouvez fournir à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em> et ils sont 
+				       recueillis pour administrer le Programme de conformité et d’application à l’égard des instruments médicaux autorisé par la <em>Loi sur les aliments et drogues</em>.
+				</small></p>
+				<p><small>Cette collecte de renseignements personnels est décrite dans Info Source, que l’on peut consulter en ligne à l’adresse 
+				infosource.gc.ca (voir les fichiers de renseignements personnels – SC PPU 405). Pour plus d’information sur nos pratiques de 
+				protection des renseignements personnels, veuillez communiquer avec le directeur de la Division de la gestion des renseignements 
+				personnels en composant le 613‐355-1458 ou en envoyant un courriel à l’adresse privacy‐vie.privee@hc‐sc.gc.ca.</small></p> 
+				<p><small>Pour toute autre question, veuillez communiquer avec le bureau régional voulu du Programme de l’Inspectorat, indiqué à la fin du présent formulaire. 
+				L’utilisation de ce formulaire est facultative. Toute l’information recueillie dans ce formulaire sera traitée comme des renseignements commerciaux confidentiels.</small></p>
+				
+				
 		</div>
     </div>
     <!-- added for manufacturer -->
@@ -360,9 +356,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_lstCountry" class="required"><span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label>
-					                          <select class="form-control" id="manufacturer_lstCountry_" name="manufacturer_lstCountry" ng-model="manufacturer.lstCountry" 
+					                          <select class="form-control" id="manufacturer_lstCountry_" name="manufacturer_lstCountry"  required ng-model="manufacturer.lstCountry" 
 					                           ng-change="populateObjectProperty('manufacturer.lstCountry', 'manufacturer.country');
-                                                   resetCountryRelatedFields('manufacturer.otherCountry', 'manufacturer.lstProvince', 'manufacturer.lstState', 'manufacturer.region', 'manufacturer.provinceRegion')" required>
+                                                   resetCountryRelatedFields('manufacturer.otherCountry', 'manufacturer.lstProvince', 'manufacturer.lstState', 'manufacturer.region', 'manufacturer.provinceRegion')">
                                     				  <option value="">Sélectionnez un pays</option>
 	                                    			  <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            			 </select>
@@ -375,13 +371,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                       <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
 					                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" ng-model="manufacturer.otherCountry" 
                                           					ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
-                                          					placeholder="Autre pays" rows="1" cols="60" maxlength="50"/>
+                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"/>
                                           			</textarea>
 					                       </div>
 					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
 					                                 <select class="form-control" id="manufacturer_lstProvince" name="manufacturer_lstProvince" ng-model="manufacturer.lstProvince"
 	                                						 ng-change="populateObjectProperty('manufacturer.lstProvince', 'manufacturer.provinceRegion')" required>
-	                                						<option value="">Sélectionnez une province</option>
+	                                						<option value="">Sélectionnez une province ou un territoire</option>
 	                               	 						<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            					 </select>
 					                      </div>
@@ -438,11 +434,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Est-ce que l'incident a été rapporté à ce fabricant</span></label>
+                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" 
                                                 ng-model="manufacturer.lkpCntctCntxtId" ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate','')"
                                                 />
-                            	                    <option value="">Sélectionnez si l'incident a été rapporté</option>
+                            	                    <option value="">Sélectionnez oui ou non</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturerF" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
                                       </div>
@@ -450,9 +446,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="manufacturer_reportedDate"><span class="field-name">Date rapportée au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+                                      <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
+                                      <strong class="required">(obligatoire)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
-	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
 	                      			 </div>
                                  </div>
                            </div> 
@@ -463,34 +460,34 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <h2>Recall</h2>         
          <div class="row">
               <div class="col-sm-10">
-                   <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Raison du rappel</span> <strong class="required">(obligatoire)</strong></label><br>
-	                    <small>Caractères restants : <span>{{1500-incident.incidentDescription.length}}</span></small>
-	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Raison du rappel" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
+                   <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Évaluation du risque</span> <strong class="required">(obligatoire)</strong></label><br>
+	                    <small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
+	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Évaluation du risque" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>    
               </div>
         </div>
         <div class="row">
              <div class="col-sm-10">
-                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated (FR)</span></label><br>
-	                    <small>Caractères restants : <span>{{1500-incident.otherRecallJurisdictionsTxt.length}}</span></small>
-	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="List the jurisdictions and the dates the recall was initiated" aria-multiline="true" rows="5" cols="150" maxlength="1500"></textarea>
+                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">Si le rappel a été lancé dans d'autres juridictions, énumérer les juridictions et la date à laquelle le rappel a été lancé</span></label><br>
+	                    <small>Caractères restants : <span>{{2000-incident.otherRecallJurisdictionsTxt.length}}</span></small>
+	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="Si le rappel a été lancé dans d'autres juridictions, énumérer les juridictions et la date à laquelle le rappel a été lancé" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>
               </div>
          </div>
     </div>   
     <div id="device">
     	<h2>Instrument</h2>
-    	<p><small>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton Ajouter un instrument pour ajouter un instrument. Cliquez sur le bouton Enlever pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
+    	<p><small>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton << Ajouter un instrument >> pour ajouter un instrument. Cliquez sur le bouton << Enlever l'instrument >> pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
                      <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==545601"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de dossier de Santé Canada</span></label>
+		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de cas fourni par Santé Canada</span></label>
 		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
 		                            placeholder="ex.2014-000001" maxlength="11"/>
 		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==545600"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas</span></label>
+		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas fourni par Santé Canada</span></label>
 		                                 <input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
 		                   </div>
                      </div>
@@ -501,84 +498,92 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                      </div>
                  </div>
                  <div class="row">
-	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº d'identification de l'instrument (attribué par Santé Canada) </span></label>
-	                                 <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº de l'instrument" rows="1" cols="60" maxlength="50"></textarea>
-	                       </div>
+	                  <div class="col-md-6 pull-left">	                  
+	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Nº d’homologation</span></label>
+	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Nº d’homologation" maxlength="20"/>	                           
+	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Nº de catalogue ou de modèle du fabricant (connu comme "Device Identifier" à Santé Canada)</span> <strong class="required">(obligatoire)</strong></label>
-	                                 <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº  de catalogue ou de modèle" rows="1" cols="60"  maxlength="50"></textarea>
+	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº de l'instrument (attribué par Santé Canada) </span></label>
+	                            <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº de l'instrument" size="50" maxlength="50"></textarea>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
+	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Nº de catalogue ou de référence du fabricant</span> <strong class="required">(obligatoire)</strong></label>
+	                             <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº de catalogue ou de référence du fabricant" size="60" maxlength="50"></textarea>
+	                       </div>
+	                  </div>
+	                  <div class="col-md-6 pull-right">
 	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Nom et version du logiciel</span></label>
-	                                 <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" rows="1" cols="60" maxlength="60"></textarea>
+	                              <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Nom et version du logiciel" rows="1" cols="60" maxlength="60"></textarea>
 	                       </div>
 	                  </div>
-	                  <div class="col-md-6 pull-right">
+                 </div>
+                 <div class="row">
+	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Nº de série</span></label>
-	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº  de série" maxlength="45" size="60"/>
+	                            <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº de série" maxlength="45" size="60"/>
+	                       </div>
+	                  </div>
+	                  <div class="col-md-6 pull-right">
+	                        <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr></span></label>
+	                             <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code GMDN" rows="1" cols="60" maxlength="60"></textarea>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr></span></label>
-	                                  <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code GMDN" rows="1" cols="60" maxlength="60"></textarea>
-	                       </div>
-	                  </div>
-	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Code Unique Device Identifier <abbr title=" Unique Device Identifier">(UDI)</abbr></span></label>
-		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code UDI" rows="1" cols="60" maxlength="60"></textarea>
-		                   </div>
-	                  </div>
-                 </div>
-                 <div class="row">
-	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Nº de contrôle ou de lot</span></label>
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle/de lot" maxlength="45" size="60"/>
-	                       </div>	                	
+		                        <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code UDI" rows="1" cols="60" maxlength="60"></textarea>
+		                   </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_quantityManufactured_{{$index}}" class="required"><span class="field-name">Number of affected units of the device manufactured au Canada (FR)</span> <strong class="required">(obligatoire)</strong></label>
-	                                 <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" required placeholder="Number of affected units of the device manufactured in Canada" rows="1" cols="60" maxlength="255"></textarea>
+	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Nº de contrôle ou de lot</span></label>
+	                            <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle/de lot" maxlength="45" size="60"/>
 	                       </div> 
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
-		                   <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Number of affected units of the device importé au Canada (FR)</span></label>
-	                                 <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" placeholder="Number of affected units of the device imported into Canada" rows="1" cols="60" maxlength="255"></textarea>
-	                       </div> 
+		                   <div class="form-group"><label for="device_quantityManufactured_{{$index}}"><span class="field-name">Nombre d'unités en cause fabriquées au Canada</span></label>
+	                            <textarea class="form-control" id="device_quantityManufactured_{{$index}}" name="device_quantityManufactured_{{$index}}" ng-model="device.quantityManufactured" placeholder="Nombre d'unités en cause fabriquées au Canada" rows="1" cols="60" maxlength="255"></textarea>
+	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                        <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Number of affected units of the device vendu au Canada (FR)</span></label>
-	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" placeholder="Number of affected units of the device sold in Canada" rows="1" cols="60" maxlength="255"></textarea>
-	                       </div>  
+	                        <div class="form-group"><label for="device_quantityImported_{{$index}}"><span class="field-name">Nombre d'unités en cause importées au Canada</span></label>
+	                             <textarea class="form-control" id="device_quantityImported_{{$index}}" name="device_quantityImported_{{$index}}" ng-model="device.quantityImported" placeholder="Nombre d'unités en cause importées au Canada" rows="1" cols="60" maxlength="255"></textarea>
+	                       </div>   
 	                  </div>
                  </div>
+                 <div class="row">
+		                  <div class="col-md-6 pull-left">
+		                  	   <div class="form-group"><label for="device_quantitySold_{{$index}}"><span class="field-name">Nombre d'unités en cause vendues au Canada</span></label>
+	                                 <textarea class="form-control" id="device_quantitySold_{{$index}}" name="device_quantitySold_{{$index}}" ng-model="device.quantitySold" placeholder="Nombre d'unités en cause vendues au Canada" rows="1" cols="60" maxlength="255"></textarea>
+	                           </div> 
+		                  </div>
+		             </div>  
                  <fieldset>
-					<legend>Period during which the affected units of the device were distribué au Canada (FR)</legend>
+					<legend>Période durant laquelle les unités en cause ont été distribuées au Canada</legend>
 	                 <div class="row">
 		                  <div class="col-md-6 pull-left">
-		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Date de début </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
-		                                 <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
-		                                      ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Du </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+		                            <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
+		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 		                       </div> 
 			                    
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
-		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Date de fin </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
-		                                 <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
+		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Au </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+		                              <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
 		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 		                       </div>   
 		                  </div>
-	                 </div>	            
+	                 </div>	
+	                           
 				 </fieldset>
-			     <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton Ajouter un importateur pour ajouter un importateur. Cliquez sur le bouton Enlever pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
+			     <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
@@ -642,14 +647,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                         <div ng-show="organization.lstCountry=='Autre'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Autre pays</span></label>
 					                                   <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Autre pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
 					                                          ng-model="organization.lstProvince" 
 	                                    					  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
 	                                    					  ng-options="obj.id as obj.name for obj in lstProvincesF">
-	                                						<option value="">Sélectionnez une province</option>
+	                                						<option value="">Sélectionnez une province ou un territoire</option>
 	                            					 </select>
 					                       </div>
 					                       <div ng-show="organization.lstCountry=='États-Unis'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">État</span></label>
@@ -671,7 +676,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
-									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Titre:</span></label>
+									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Titre</span></label>
 				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Titre" rows="1" cols="60" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
@@ -696,27 +701,28 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Est-ce que l'incident a été rapporté à cet importateur </span></label>
+                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Avez-vous signalé cet incident à l'importateur  </span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
                                                         ng-model="organization.lkpCntctCntxtId"
                                                           ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate','')"
                                                         
                                                         ng-options="obj.id as obj.name for obj in lstIncidentReportedImporterF">
-                            	                    <option value="">Sélectionnez si l'incident a été rapporté à cet importateur</option>
+                            	                    <option value="">Sélectionnez oui ou non</option>
                         						</select>
                                       </div>
                                 </div>
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date rapportée à l'importateur </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+                                      <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date du signalement à l'importateur </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
+                                      <strong class="required">(obligatoire)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
 	                      			 </div>
                                  </div>
                            </div>    
 						   <div>			        		             			  			
-			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsg}}:{{$index + 1}},{{deleteDeviceMsg}}:{{$parent.$index+1}}">Enlever l'importateur # {{$index + 1}}</button>
+			        	       	<div ng-show="{{device.organizations.organization.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteOrganization($index,$parent.$index)" ng-confirm-box="{{deleteImporterMsgF}}:{{$index + 1}},{{deleteDeviceMsgF}}:{{$parent.$index+1}}">Enlever l'importateur # {{$index + 1}}</button>
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
@@ -725,7 +731,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				   	 <div>
 				   		  <div>
 			        		   <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter un importateur</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
+			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 
@@ -737,20 +743,20 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		</div>   
     </div>           
     <div id="investigation">    	      
-            <h2>Investigation and Corrective Actions</h2>
+            <h2>Mesure d'enquête et échéanciers</h2>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk (FR)</span> <strong class="required">(obligatoire)</strong></label><br>
-                         <small>Caractères restants : <span>{{1500-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk (FR)" rows="5" cols="150" maxlength="1500" required></textarea>
+                    <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Évaluation du risque</span> <strong class="required">(obligatoire)</strong></label><br>
+                         <small>Caractères restants : <span>{{2000-investigation.incidentDescription.length}}</span></small>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Évaluation du risque" rows="5" cols="150" maxlength="2000" required></textarea>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification (FR)</span> <strong class="required">(obligatoire)</strong></label>
+                    <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Classification du risque pour la santé </span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
-                            	<option value="">Sélectionnez Health Risk Classification</option>
+                            	<option value="">Sélectionnez la classification du risque pour la santé </option>
                             	<option ng-repeat="obj in lstHealthRiskClassificationF" value="{{obj.id}}">{{obj.name}}</option>
                         	</select>
                     </div>
@@ -758,29 +764,37 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             </div>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed Recall Strategy and Actions to Prevent Recurrence (FR)</span></label><br>
-                         <small>Caractères restants : <span>{{1500-investigation.investigativeActionsTimeline.length}}</span></small>
-                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Strategy and Actions to Prevent Recurrence (FR)" rows="5" cols="150" maxlength="1500"></textarea>
+                    <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Plan d'action proposé pour effectuer le rappel</span></label><br>
+                         <small>Caractères restants : <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
+                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Plan d'action proposé pour effectuer le rappel" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-10">
-                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Results of Recall and Actions Taken to Prevent Recurrence (FR)</span></label><br>
-                         <small>Caractères restants : <span>{{1500-investigation.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Results of Recall and Actions Taken to Prevent Recurrence (FR)" rows="5" cols="150" maxlength="1500"></textarea>
+                    <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Mesures proposées pour que le problème ne se reproduise pas</span></label><br>
+                         <small>Caractères restants : <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
+                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Mesures proposées pour que le problème ne se reproduise pas" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>                   
                 </div>
-           </div> 
+           </div>
+           <div class="row">
+                <div class="col-sm-10">
+                    <div class="form-group"><label for="investigation_resultsOfRecall"><span class="field-name">Résultats du rappel</span></label><br>
+                         <small>Caractères restants : <span>{{2000-investigation.resultsOfRecall.length}}</span></small>
+                         <textarea class="form-control" id="investigation_resultsOfRecall" name="investigation_resultsOfRecall" ng-model="investigation.resultsOfRecall" placeholder="Résultats du rappel" rows="5" cols="150" maxlength="2000"></textarea>
+                    </div>                   
+                </div>
+           </div>  
            <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Proposed Recall Start Date (FR) </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+                     <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Date de début du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallStartDate" name="investigation_proposedRecallStartDate" 
                                        ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                     <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Proposed Recall Completion Date (FR) </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+                     <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Date de fin du rappel proposée </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallCompletnDate" name="investigation_proposedRecallCompletnDate" 
                                        ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
                     </div>
@@ -788,7 +802,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
            </div>
            <div class="row">
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
-                     <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Recall Completion Date (FR) </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+                     <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Date finale du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
                                        ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
                     </div>
