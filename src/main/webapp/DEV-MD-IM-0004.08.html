@@ -263,8 +263,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              <input type="hidden" id="submitter_country" ng-model="submitter.country" required value="">
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
-                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
-                                <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" required
+                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
+                                <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                        </div>                    
@@ -393,7 +393,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
-					                    <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_region" class="required" ><span class="field-name">Région</span></label>
+					                    <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_region"><span class="field-name">Région</span></label>
 					                              <textarea class="form-control" id="manufacturer_region" name="manufacturer_region" ng-model="manufacturer.region" 
 	                                     		  			 ng-change="populateObjectProperty('manufacturer.region', 'manufacturer.provinceRegion')"  
 	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
