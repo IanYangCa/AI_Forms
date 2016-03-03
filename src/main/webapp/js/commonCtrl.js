@@ -5,6 +5,12 @@ angular.module('commonCtrl').directive('preventRightClickDefaultSaveReport', [
                                         return {
                                             restrict: 'A',
                                             link: function($scope, $ele) {
+                                            	 $ele.bind('keypress', function(e) {
+                                         			if(e.keyCode==13){
+                                         				  e.preventDefault();
+                                                          $scope.formDataChangeIEBrowserOnly();
+                                         			}
+                                            	 });	
                                             	 $ele.bind('mousedown', function(e){
                                             		  e.preventDefault();
                                                       $scope.formDataChangeIEBrowserOnly();
@@ -22,10 +28,22 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
          return {
         	 retrict:'A',
            link: function($scope, $ele,$attr) {
+        	   $ele.bind('keypress', function(e) {
+        			if(e.keyCode==13){
+        				  e.preventDefault();
+                          var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+                          var arr=[];
+                       	   arr=confirmClicktxt.split("::");                                                                                           
+                          var href=arr[0];
+                          var filename=arr[1];
+                           $scope.saveAndOrShowDoc(href,filename);
+        			}
+        	   });
         	   $ele.bind('mousedown', function(e){
         		   e.preventDefault();
                    var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
-                   var arr=confirmClicktxt.split("::");                                                                                           
+                   var arr=[];
+                	   arr=confirmClicktxt.split("::");                                                                                           
                    var href=arr[0];
                    var filename=arr[1];
                     $scope.saveAndOrShowDoc(href,filename);
@@ -34,7 +52,8 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
             $ele.bind("contextmenu", function(e) {                                                                                        	 
              e.preventDefault();
              var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
-             var arr=confirmClicktxt.split("::");                                                                                           
+             var arr=[];
+          	 arr=confirmClicktxt.split("::");      
              var href=arr[0];
              var filename=arr[1];
               $scope.saveAndOrShowDoc(href,filename);
@@ -477,7 +496,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and Pictures";
-			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.DocumentsSubText="Add any additional information in your control regarding the incident including 'Recall Communication', 'Recall Distribution Information', AND 'Recall Risk Evaluation Report.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
@@ -502,7 +521,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel » . ";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
@@ -1212,17 +1231,28 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
 			
-			saveAndOrShowDocument:function(href,filename)
+			saveAndOrShowDocument:function(href,filename,isShow)
 			{
-				var byteStr;
-				var dataURI=href;
+				var byteStr="";
+				var dataURI="";
+				 dataURI=href;
+				if(href!="")
+					{
 				byteStr = atob(dataURI.split(',')[1]);
 					    var arrayBuffer = new ArrayBuffer(byteStr.length);
 					    var arrayUint = new Uint8Array(arrayBuffer);
 					    for (var j = 0; j < byteStr.length; j++) {
 					    	arrayUint[j] = byteStr.charCodeAt(j);
 					    }
-					    windowsNavigator(arrayUint,filename);
+					if(arrayUint!=undefined && arrayUint!=null)
+					{
+				    windowsNavigator(arrayUint,filename,isShow);				 
+					}
+					}
+					   arrayBuffer=null;
+					    arrayUint=null;
+					
+					
 			},
 			retrieveCaseNoAndSubmissionNo:function()
 			{
@@ -1767,7 +1797,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
 				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
-				this.saveAndOrShowDocument(scope.exportLink,scope.downloadFileName);
+					var href1="";
+					var filename="";
+					var isShow=false;
+					if(scope.exportLink!=null && scope.exportLink!=undefined && scope.downloadFileName!=null && scope.downloadFileName!=undefined)
+					{
+						href1=scope.exportLink;
+						filename=scope.downloadFileName;
+						this.saveAndOrShowDocument(href1,filename,isShow);
+					}
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -2376,14 +2414,28 @@ function utf8_to_b64(str) {
 function b64_to_utf8(str) {
     return decodeURIComponent(escape(window.atob(str)));
 }
-function windowsNavigator(arrayUint,filename)
+
+//This method references a method used to display a IE browser save and open bar at the bottom of the screen
+function windowsNavigator(arrayUint,filename,isShow)
 {
+	//Check if the following methods are available in the current browser.  The following methods are only used in IE and Edge
 if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
 {
-	var blobObj=new Blob([arrayUint]);
+	var arr1=[];
+	arr1=[arrayUint];
+	var blobObj=new Blob(arr1);
+	if(isShow)
+	{
      window.navigator.msSaveOrOpenBlob(blobObj, filename); 
 }
+	else
+	{
+		 window.navigator.msSaveBlob(blobObj, filename); 
+	}
+   
+}
 };
+//Hide or show the link that when clicked will open an IE save and/or open bar.
 function canUseMsSaveOrOpenBlobMthd()
 {
 	if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)

@@ -1309,9 +1309,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
      };
-     $scope.saveAndOrShowDoc=function(href,filename)
+     $scope.saveAndOrShowDoc=function(href,filename,isShow)
      {
-     	 commonCtrlMethods.saveAndOrShowDocument(href,filename);
+     	var isShow=true;
+     	 commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
      };
      $scope.saveHiddenFieldValues = function()
      {
