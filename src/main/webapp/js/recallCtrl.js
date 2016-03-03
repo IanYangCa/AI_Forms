@@ -190,7 +190,7 @@ formApp.directive('checkReportType', function() {
 		   	 		reportPurposeObject = scope.reportPurposesF;
 		   	 	} 
 	      	var reportTypeId= scope.report.lkpReportTypeId;
-	      	if(reportTypeId=="545600" || reportTypeId=="545601")
+	      	if(reportTypeId=="52386" || reportTypeId=="52387")
 	         {
 			
 				angular.forEach(reportPurposeObject,function(val,key)
@@ -206,12 +206,12 @@ formApp.directive('checkReportType', function() {
 			
 			if(arrayIdsMap.length==1)
 			{
-				if(arrayIdsMap[0]=="545553")
+				if(arrayIdsMap[0]=="545639")
 				{			 
-					//Rule: report purpose number 545553 is not valid on its own when report type is new
+					//Rule: report purpose number 545639 is not valid on its own when report type is new
 					angular.element("input[id='report_purpose_0']").prop("disabled", false);
 					angular.element("input[id='report_purpose_1']").prop("disabled", false);
-					if(reportTypeId!="545601")
+					if(reportTypeId!="52387")
 					{	
 						reportPurposeObject[1].isSelected=false;					
 					}
@@ -219,7 +219,7 @@ formApp.directive('checkReportType', function() {
 					//Show the field "actualRecallCompletnDate" when report purpose is "reporting results of recall" 
 						isShowActualRecallCompletnDateField=true;
 				}
-				else if(arrayIdsMap[0]=="545554")
+				else if(arrayIdsMap[0]=="545638")
 				{					 
 					angular.element("input[id='report_purpose_1']").prop("disabled", false);
 					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
@@ -228,7 +228,7 @@ formApp.directive('checkReportType', function() {
 			}
 			else if(arrayIdsMap.length==0)
 			{
-				 if(reportTypeId=="545600")
+				 if(reportTypeId=="52386")
 				 {
 					 angular.element("input[id='report_purpose_0']").prop("disabled", false);
 					 angular.element("input[id='report_purpose_1']").prop("disabled", true);
@@ -244,19 +244,19 @@ formApp.directive('checkReportType', function() {
 			}
 			else 
 			{
-				 if(reportTypeId=="545600")
+				 if(reportTypeId=="52386")
 				 {
-					if(arrayIdsMap.indexOf("545554")>-1)
+					if(arrayIdsMap.indexOf("545638")>-1)
 					{	
 						angular.element("input[id='report_purpose_1']").prop("disabled", true);	
 					 }
-					 else(arrayIdsMap.indexOf("545553")>-1)
+					 else(arrayIdsMap.indexOf("545639")>-1)
 					 {
 						angular.element("input[id='report_purpose_0']").prop("disabled", false);
 						angular.element("input[id='report_purpose_1']").prop("disabled", false);	
 					 }	
 				 }
-				 if(arrayIdsMap.indexOf("545554")>-1)
+				 if(arrayIdsMap.indexOf("545638")>-1)
 				 {
 					//Hide the field "actualRecallCompletnDate" when report purpose is not "reporting results of recall" 
 					isShowActualRecallCompletnDateField=true;
@@ -363,7 +363,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if ($scope.devices != undefined) {
 			var deviceArrayLength = $scope.devices.device.length;
 			
-			if ((value != null) && (value == 545601)) {
+			if ((value != null) && (value == 52387)) {
 	    		// Report type: "Update".
 				
 	    		var assignCaseNoValue = $scope.form.assignCaseNo;
@@ -458,9 +458,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	} else {
       		$timeout(function () {
       			var reportTypeId= $scope.report.lkpReportTypeId;
-	   	      	if (reportTypeId == "545600") {
+	   	      	if (reportTypeId == "52386") {
 	   	      		angular.element("#device_assignCaseNo_" + index).focus();
-	   	      	} else if (reportTypeId == "545601") {
+	   	      	} else if (reportTypeId == "52387") {
 	       			angular.element("#device_caseNo_" + index).focus();
 	       		}
 			});
@@ -486,9 +486,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
     		var reportTypeId= $scope.report.lkpReportTypeId;
-    		if (reportTypeId == "545600") {
+    		if (reportTypeId == "52386") {
 	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
-	      	} else if (reportTypeId == "545601") {
+	      	} else if (reportTypeId == "52387") {
     			angular.element("#device_caseNo_" + args[0]).focus();
     		}
     		
@@ -567,26 +567,57 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
- 	
+   
     // CONFIRM BOX MESSAGES
 	$scope.deleteImporterMsg="Importer";
 	$scope.deleteDeviceMsg="Device";
-	$scope.deleteDeviceMultiSubSectionMsg="Device;Organization";
+	$scope.deleteDeviceMultiSubSectionMsg="Device ;Importer(s)";
  
-	$scope.deleteImporterMsFg="l'importateur";
+	$scope.deleteImporterMsgF="l'importateur";
 	$scope.deleteDeviceMsgF="l'instrument";	
-	$scope.deleteDeviceMultiSubSectionMsgF="device;organization";
+	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument;importateur(s) ";
 	//END OF CONFIRM BOX MESSAGES
     
+   //----------------------------START OF MANUFACTURER FUNCTIONS------------------------------------------------------------------
+   //if submitter type = Manufacturer reset hiding manufacturer section fields
+    $scope.resetManufacturerFields = function (manufacturerType) {
+    	if(manufacturerType==51751)
+    	{
+    		 if($scope.manufacturer!=undefined && $scope.manufacturer.length>0)
+    		 {
+    			 $scope.manufacturer.organizationName = '';
+        		 $scope.manufacturer.organizationIdentifier = '';
+        		 $scope.manufacturer.address = '';
+        		 $scope.manufacturer.city = '';
+        		 $scope.manufacturer.postalCode = '';
+        		 $scope.manufacturer.telephoneNumber = '';
+        		 $scope.manufacturer.faxNumber = '';
+        		 $scope.manufacturer.email = '';
+        		 $scope.manufacturer.personName = '';
+        		 $scope.manufacturer.titleWithinOrganization = '';
+        		 $scope.manufacturer.lstCountry = '';
+        		 $scope.manufacturer.lstProvince = '';
+        		 $scope.manufacturer.lstState = '';
+        		 $scope.manufacturer.otherCountry = '';
+        		 $scope.manufacturer.region = '';
+        		 $scope.manufacturer.provinceRegion = '';
+        		 $scope.manufacturer.lkpCntctCntxtId = '';
+        		 $scope.manufacturer.reportedDate = '';
+    		 }    		 
+    	 }    	
+    }
+    
+    //----------------------------END OF MANUFACTURER FUNCTIONS------------------------------------------------------------------
+       
 	//----------------------------START OF LIST------------------------------------------------------------------------------
     $scope.lstReportTypes = [                           
-        {"id": "545600", "name": "New"},
-        {"id": "545601", "name": "Update"}
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
     ];  
                           
     $scope.lstReportTypesF = [                           
-        {"id": "545600", "name": "Nouveau"},
-        {"id": "545601", "name": "Mise à jour"}
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
     ];
      
 	$scope.report = {};
@@ -612,26 +643,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
     $scope.reportPurposes = [
- 	    {"id":"545554","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
-        {"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
+ 	    {"id":"545638","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
+        {"id":"545639","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
      ];
  	
     // Note the values in this array are stored in a alphabetical order based on french values
  	$scope.reportPurposesF = [
-		{"id":"545554","text":"Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 64","isSelected":false},
-		{"id":"545553","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> au paragraphe 65","isSelected":false}
+		{"id":"545638","text":"Fournir les détails du rappel en vertu du paragraphe 64 du  \n <abbr title='Retraitement des dispositifs médicaux'>RDM</abbr>","isSelected":false},
+		{"id":"545639","text":"Rendre compte des résultats de rappel en vertu du paragraphe 65 du \n <abbr title='Retraitement des dispositifs médicaux'>RDM</abbr>","isSelected":false}
 	];
      
     $scope.lstReporterType= [        
-        {"id": "51749", "name": "Importer"},
-        {"id": "51751", "name": "Manufacturer"},
-        {"id": "545597", "name": "Importer as Manufacturer"}
+        {"id": "51749", "name": "Importer"},        
+        {"id": "545597", "name": "Importer on behalf of the manufacturer"},
+        {"id": "51751", "name": "Manufacturer"}
     ];
                               
     $scope.lstReporterTypeF= [                
         {"id": "51751", "name": "Fabricant"},       
         {"id": "51749", "name": "Importateur"},
-        {"id": "545597", "name": "Importateur en tant que fabricant"}
+        {"id": "545597", "name": "Importateur au nom du fabricant"}
     ];
     
     $scope.lstOrganizationType= [

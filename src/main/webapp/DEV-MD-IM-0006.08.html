@@ -324,7 +324,7 @@
 	    	 <div class="col-md-6 pull-left">
 	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Est-ce que cette plainte fait suite à une réaction indésirable, une blessure ou la mort</span></label>
 	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" ng-model="incident.lkpReactnInjuryDeathFlgId">
-	                              <option value="">Sélectionnez oui ou non</option>
+	                              <option value="">Sélectionnez oui ou non ou inconnu</option>
 	                              <option ng-repeat="obj in lstLevelHarmF" value="{{obj.id}}">{{obj.name}}</option>
 	                      </select>
 	               </div>	               
@@ -414,10 +414,10 @@
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Le produit de santé, l'étiquette ou la publicité est-il(elle) disponible pour évaluation</span></label>
-		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
+		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}" 
 		                                ng-model="device.availableForEvaluationFlg"
 		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF">
-							  			<option value="">Sélectionnez oui ou non</option>
+							  			<option value="">Sélectionnez oui ou non ou inconnu</option>
 								</select>							  
 		                   </div>       
 	                  </div>
