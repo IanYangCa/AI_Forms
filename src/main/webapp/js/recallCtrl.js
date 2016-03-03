@@ -46,6 +46,7 @@ formApp.directive('checkDocumentType', function() {
 	      scope.$watch(attrs.ngModel, function() {
 	    	  var isMatchCommunication=false;
 	    	  var isMatchRisk=false;
+	    	  var isMatchDistribution=false;
 	    	  var showDocumentTypeMessageObject="";
 	    	  var language = $("html").attr("lang");
 	    		if (language == "en") 
@@ -59,16 +60,30 @@ formApp.directive('checkDocumentType', function() {
 	    	 
 	    	  angular.forEach(scope.documents.document, function(value, key) {
 	    		 
-					if (value.lkpInfoResourceTypeId=='545599') {							
+					if (value.lkpInfoResourceTypeId=='545598') {							
 						isMatchCommunication=true;
+						
 					}
-					else if(value.lkpInfoResourceTypeId=='545598')
+					if(value.lkpInfoResourceTypeId=='545599')
 					{
 						isMatchRisk=true;
 					}
+					if(value.lkpInfoResourceTypeId=='545689')
+					{
+						isMatchDistribution=true;
+					}
 		    	});
-	    	 
-	    	  if(isMatchCommunication && !isMatchRisk)
+	    	 //For Recall Communication
+	    	  if(isMatchCommunication && !isMatchRisk && !isMatchDistribution)
+	    	  {
+					angular.element(".detailsDocType").show();
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
+	    	  }
+	    	  else if(isMatchCommunication && isMatchRisk && !isMatchDistribution)
 	    	  {
 					angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
@@ -77,29 +92,57 @@ formApp.directive('checkDocumentType', function() {
 				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[1].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[1].name);
 	    	  }
-	    	  else if(!isMatchCommunication && isMatchRisk)
+	    	  else if(isMatchRisk && !isMatchCommunication && !isMatchDistribution)
 	    	  {
-	    		
-				angular.element(".detailsDocType").show();
+					angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				   angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
-	    		  angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
 	    	  }
-	    	  else if(isMatchCommunication && isMatchRisk)
+	    	  else if(isMatchDistribution && isMatchCommunication && !isMatchRisk)
 	    	  {
-				angular.element(".detailsDocType").hide();
-	    	  }
-	    	  else if(!isMatchCommunication && !isMatchRisk)
-	    	  { 
-				 angular.element(".detailsDocType").show();
+					angular.element(".detailsDocType").show();
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				  angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
-	    		 angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[3].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[3].name);
+	    	  }	  
+	    	  //For REcall Distribution List
+	    	  else if(isMatchDistribution && !isMatchCommunication && !isMatchRisk)
+	    	  {
+					angular.element(".detailsDocType").show();
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[4].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[4].name);
 	    	  }
+	    	  else if(isMatchDistribution && !isMatchCommunication && isMatchRisk)
+	    	  {
+					angular.element(".detailsDocType").show();
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[5].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[5].name);
+	    	  }  	
+	     	  else if(!isMatchCommunication && !isMatchRisk && !isMatchDistribution)
+	    	  {
+	    		  angular.element(".detailsDocType").show();
+	    		  //Place text into the paragraph element
+	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
+	    		  //Changes in one section will not affect changes in the anothe section
+				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[6].title);
+	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[6].name);
+	    	  }	    	 
+	    	  else if(isMatchCommunication && isMatchRisk && isMatchDistribution)
+	    	  {
+	    		  angular.element(".detailsDocType").hide();
+	    	  }
+
 	      });
 	    }
 	  }
@@ -365,16 +408,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'form_formIdentifierDisplay');}
 	$scope.documentTypeMessagesArray = [                           
-	                           {"id": "1", "name": "Please add a document with document type 'risk evaluation report'.", "title":"WARNING"},
-	                           {"id": "2", "name": "Please add a document with document type 'communication report'.", "title":"WARNING"},
-	                           {"id": "3", "name": "Please add a document with document type 'communication report' AND a document with document type 'risk evaluation report'.", "title":"WARNING"}
+	                           {"id": "1", "name": "Please add a document with document type 'Recall Risk Evaluation Report' and 'Recall Distribution Information'.", "title":"WARNING"},
+	                           {"id": "2", "name": "Please add a document with document type 'Recall Distribution Information'.", "title":"WARNING"},
+	                           {"id": "3", "name": "Please add a document with document type 'Recall Communication' and 'Recall Distribution Information'.", "title":"WARNING"},
+	                           {"id": "4", "name": "Please add a document with document type 'Recall Risk Evaluation Report'.", "title":"WARNING"},
+	                           {"id": "5", "name": "Please add a document with document type 'Recall Communication' and 'Recall Risk Evaluation Report'.", "title":"WARNING"},
+	                           {"id": "6", "name": "Please add a document with document type 'Recall Communication'.", "title":"WARNING"},
+	                           {"id": "7", "name": "Please add a document with document type 'Recall Communication', 'Recall Distribution Information', AND 'Recall Risk Evaluation Report'.", "title":"WARNING"}
+
 	                           
 	]; 
 	$scope.documentTypeMessagesArrayF = [                           
-	       	                   {"id": "1", "name": "Veuillez ajouter un fichier de type 'Rapport d'évaluation des risques lié au rappel'", "title":"AVERTISSEMENT"},
-	       	                   {"id": "2", "name": "Veuillez ajouter un fichier de type 'Communication de rappel'", "title":"AVERTISSEMENT"},
-	       	                   {"id": "3", "name": "Veuillez ajouter un fichier de type 'Communication de rappel' ET de type 'Rapport d'évaluation des risques lié au rappel'", "title":"AVERTISSEMENT"}
-	       	                           
+	       	                   {"id": "1", "name": "Veuillez ajouter un document de type « Rapport d'évaluation des risques lié au rappel » et « Information sur distribution du rappel ».", "title":"AVERTISSEMENT"},
+	       	                   {"id": "2", "name": "Veuillez ajouter un document de type « Information sur distribution du rappel ».", "title":"AVERTISSEMENT"},
+	       	                   {"id": "3", "name": "Veuillez ajouter un document de type « Communication de rappel » et  « Information sur distribution du rappel ».", "title":"WARNING"},
+	       	                   {"id": "4", "name": "Veuillez ajouter un document de type « Rapport d'évaluation des risques lié au rappel ».", "title":"AVERTISSEMENT"},
+	       	                   {"id": "5", "name": "Veuillez ajouter un document de type « Communication de rappel » et « Rapport d'évaluation des risques lié au rappel ».", "title":"AVERTISSEMENT"},
+	       	                   {"id": "6", "name": "Veuillez ajouter un document de type « Communication de rappel ».", "title":"AVERTISSEMENT"},
+	       	                   {"id": "4", "name": "Veuillez ajouter un document de type « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel ».", "title":"AVERTISSEMENT"}
+    	                           
 	];
 	$scope.documentTypMessage="";
 	$scope.showDocumentTypeMessage="";
@@ -732,7 +784,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
      };
+     $scope.formDataChangeIEBrowserOnly = function() {
+     	var language = $( "html" ).attr("lang");
      
+     	$scope.saveHiddenFieldValues();
+ 	    commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
+ 	    									$scope.exportExclusions,
+ 	    									$scope.nameSpace, $scope)
+     };
+     $scope.saveAndOrShowDoc=function(href,filename,isShow)
+     {
+     	var isShow=true;
+     	 commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+     };
      $scope.saveHiddenFieldValues = function()
      {
     	var formIdentifier="";    	

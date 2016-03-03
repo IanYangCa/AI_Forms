@@ -1,5 +1,67 @@
 angular.module('commonCtrl', []);
+angular.module('commonCtrl').directive('preventRightClickDefaultSaveReport', [
 
+                                    function() {
+                                        return {
+                                            restrict: 'A',
+                                            link: function($scope, $ele) {
+                                            	 $ele.bind('keypress', function(e) {
+                                         			if(e.keyCode==13){
+                                         				  e.preventDefault();
+                                                          $scope.formDataChangeIEBrowserOnly();
+                                         			}
+                                            	 });	
+                                            	 $ele.bind('mousedown', function(e){
+                                            		  e.preventDefault();
+                                                      $scope.formDataChangeIEBrowserOnly();
+                                          		  });
+                                                $ele.bind("contextmenu", function(e) {
+                                                    e.preventDefault();
+                                                   $scope.formDataChangeIEBrowserOnly();
+                                                });                                                
+                                            }
+                                        };
+                                    }
+                                ]);
+angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection', [
+       function() {
+         return {
+        	 retrict:'A',
+           link: function($scope, $ele,$attr) {
+        	   $ele.bind('keypress', function(e) {
+        			if(e.keyCode==13){
+        				  e.preventDefault();
+                          var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+                          var arr=[];
+                       	   arr=confirmClicktxt.split("::");                                                                                           
+                          var href=arr[0];
+                          var filename=arr[1];
+                           $scope.saveAndOrShowDoc(href,filename);
+        			}
+        	   });
+        	   $ele.bind('mousedown', function(e){
+        		   e.preventDefault();
+                   var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+                   var arr=[];
+                	   arr=confirmClicktxt.split("::");                                                                                           
+                   var href=arr[0];
+                   var filename=arr[1];
+                    $scope.saveAndOrShowDoc(href,filename);
+        		  });
+
+            $ele.bind("contextmenu", function(e) {                                                                                        	 
+             e.preventDefault();
+             var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+             var arr=[];
+          	 arr=confirmClicktxt.split("::");      
+             var href=arr[0];
+             var filename=arr[1];
+              $scope.saveAndOrShowDoc(href,filename);
+              });
+           }
+ };
+ }
+ ]);
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
 // the angular model will not be updated.
@@ -459,7 +521,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel ».";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel » . ";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
@@ -617,11 +679,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
 		$scope.formEnvironment = radar_environment_name; 
-
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
 			var language = $( "html" ).attr("lang"); 		
+			$scope.canUseMSSaveorOpenBlobMthd = canUseMsSaveOrOpenBlobMthd();
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
 				if(language=='en')
 				{
@@ -1166,6 +1228,30 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
+			
+			saveAndOrShowDocument:function(href,filename,isShow)
+			{
+				var byteStr="";
+				var dataURI="";
+				 dataURI=href;
+				if(href!="")
+					{
+				byteStr = atob(dataURI.split(',')[1]);
+					    var arrayBuffer = new ArrayBuffer(byteStr.length);
+					    var arrayUint = new Uint8Array(arrayBuffer);
+					    for (var j = 0; j < byteStr.length; j++) {
+					    	arrayUint[j] = byteStr.charCodeAt(j);
+					    }
+					if(arrayUint!=undefined && arrayUint!=null)
+					{
+				    windowsNavigator(arrayUint,filename,isShow);				 
+					}
+					}
+					   arrayBuffer=null;
+					    arrayUint=null;
+					
+					
+			},
 			retrieveCaseNoAndSubmissionNo:function()
 			{
 				var caseNo="";
@@ -1706,6 +1792,18 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
 				scope.exportLink = "data:application/json;base64," + encodedBuffer;
+			},
+			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
+				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
+					var href1="";
+					var filename="";
+					var isShow=false;
+					if(scope.exportLink!=null && scope.exportLink!=undefined && scope.downloadFileName!=null && scope.downloadFileName!=undefined)
+					{
+						href1=scope.exportLink;
+						filename=scope.downloadFileName;
+						this.saveAndOrShowDocument(href1,filename,isShow);
+					}
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
@@ -2313,5 +2411,35 @@ function utf8_to_b64(str) {
 
 function b64_to_utf8(str) {
     return decodeURIComponent(escape(window.atob(str)));
+}
+
+//This method references a method used to display a IE browser save and open bar at the bottom of the screen
+function windowsNavigator(arrayUint,filename,isShow)
+{
+	//Check if the following methods are available in the current browser.  The following methods are only used in IE and Edge
+if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
+{
+	var arr1=[];
+	arr1=[arrayUint];
+	var blobObj=new Blob(arr1);
+	if(isShow)
+	{
+     window.navigator.msSaveOrOpenBlob(blobObj, filename); 
+}
+	else
+	{
+		 window.navigator.msSaveBlob(blobObj, filename); 
+	}
+   
+}
+};
+//Hide or show the link that when clicked will open an IE save and/or open bar.
+function canUseMsSaveOrOpenBlobMthd()
+{
+	if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
+	{
+		return true;
+	}
+	return false;
 }
 

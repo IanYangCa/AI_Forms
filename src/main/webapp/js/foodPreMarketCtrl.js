@@ -397,7 +397,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
-
+    $scope.formDataChangeIEBrowserOnly = function() {
+    	var language = $( "html" ).attr("lang");
+    
+    	$scope.saveHiddenFieldValues();
+	    commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
+	    									$scope.exportExclusions,
+	    									$scope.nameSpace, $scope)
+    };
+    $scope.saveAndOrShowDoc=function(href,filename,isShow)
+    {
+    	var isShow=true;
+    	 commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+    };
     $scope.saveHiddenFieldValues = function()
     {
     	var formIdentifier="";	   	
