@@ -202,7 +202,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
-                              <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6" data-rule-digits="true"/>
+                              <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº d’identification de l’établissement" maxlength="6" size="35" data-rule-digits="true"/>
                    </div>
             </div>      
          </div>
@@ -332,7 +332,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
 				                               <input class="form-control" id="manufacturer_organizationIdentifier" name="manufacturer_organizationIdentifier" ng-model="manufacturer.organizationIdentifier" type="text" 
-				                               				placeholder="Nº l’établissement" maxlength="6" data-rule-digits="true"/>
+				                               				placeholder="Nº d’identification de l’établissement" maxlength="6" size="35" data-rule-digits="true"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -528,15 +528,15 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                        <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr></span></label>
-	                             <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code GMDN" rows="1" cols="60" maxlength="60"></textarea>
+	                        <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Code "GMDN" (Global Medical Device Nomenclature) </span></label>
+	                             <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Code Global Medical Device Nomenclature" rows="1" cols="60" maxlength="60"></textarea>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Code Unique Device Identifier <abbr title=" Unique Device Identifier">(UDI)</abbr></span></label>
-		                        <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code UDI" rows="1" cols="60" maxlength="60"></textarea>
+	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Code <abbr title=" Unique Device Identifier">UDI</abbr> (Unique Device Identifier) </span></label>
+		                        <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Code Unique Device Identifier" rows="1" cols="60" maxlength="60"></textarea>
 		                   </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -568,14 +568,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					<legend>Période durant laquelle les unités en cause ont été distribuées au Canada</legend>
 	                 <div class="row">
 		                  <div class="col-md-6 pull-left">
-		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Du </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Du </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                            <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
 		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 		                       </div> 
 			                    
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
-		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Au </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) :</span></label>
+		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Au </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                              <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
 		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 		                       </div>   
@@ -596,7 +596,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 								<div class="col-md-6 pull-right"> 
 									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Nº d’identification de l’établissement attribué par Santé Canada (chiffres seulement)</span></label>
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº de l’établissement" maxlength="6" data-rule-digits="true"/>
+				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº d’identification de l’établissement" maxlength="6" size="35" data-rule-digits="true"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -756,7 +756,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Classification du risque pour la santé </span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
-                            	<option value="">Sélectionnez la classification du risque pour la santé </option>
+                            	<option value="">Sélectionnez une classification du risque pour la santé </option>
                             	<option ng-repeat="obj in lstHealthRiskClassificationF" value="{{obj.id}}">{{obj.name}}</option>
                         	</select>
                     </div>
