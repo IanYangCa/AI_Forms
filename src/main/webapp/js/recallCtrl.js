@@ -73,7 +73,6 @@ formApp.directive('checkDocumentType', function() {
 						isMatchDistribution=true;
 					}
 		    	});
-	    	  console.log("answers" + isMatchCommunication + isMatchRisk + isMatchDistribution)
 	    	 //For Recall Communication
 	    	  if(isMatchCommunication && !isMatchRisk && !isMatchDistribution)
 	    	  {
