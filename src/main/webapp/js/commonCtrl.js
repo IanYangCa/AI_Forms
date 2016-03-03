@@ -458,7 +458,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -522,7 +522,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel » . ";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -585,7 +585,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d\'un produit de santé.";
-			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est assigné à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
+			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -1689,8 +1689,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     		alertMsg2 = " and assigned Submission Number is: ";
 		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		  	 	} else	{  
-		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas assigné(s) est ou sont : ";
-		  	 		alertMsg2 = " et le Nº de soumission assigné est : ";
+		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
+		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
 		  	 		alertMsg3="La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
 		  	 	}
 		     	
@@ -2085,7 +2085,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
-	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont assignés par Santé Canada quand vous soumettez le formulaire en ligne.',	
+	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
