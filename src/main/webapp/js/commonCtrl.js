@@ -679,6 +679,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
 		$scope.formEnvironment = radar_environment_name; 
+
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -882,7 +883,7 @@ angular.module('commonCtrl').config( [
                  '$compileProvider',
                  function( $compileProvider )
                  {  
-               	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+                	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data|file|blob):/);
                  }
              ]);
 
@@ -1228,7 +1229,24 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
-			
+			saveAndOrShowDocumentFireFoxChrome:function(href)
+			{
+				var byteStr="";
+				var dataURI="";
+				 dataURI=href;
+				if(href!="")
+				{
+				byteStr = atob(dataURI.split(',')[1]);
+				  var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+				  // write the bytes of the string to an ArrayBuffer
+				    var arrayBuffer1 = new ArrayBuffer(byteStr.length);
+				    var arrayUint1 = new Uint8Array(arrayBuffer1);
+				    for (var i = 0; i < byteStr.length; i++) {
+				    	arrayUint1[i] = byteStr.charCodeAt(i);
+				    }
+				    return URL.createObjectURL(new Blob([arrayBuffer1],{type: mimeString}));
+				}
+			},
 			saveAndOrShowDocument:function(href,filename,isShow)
 			{
 				var byteStr="";
@@ -1791,7 +1809,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData["totalFileSize"]=scope["totalFileSize"];
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
-				scope.exportLink = "data:application/json;base64," + encodedBuffer;
+                var exportList=this.saveAndOrShowDocumentFireFoxChrome("data:application/json;base64," + encodedBuffer);
+				scope.exportLink = exportList;
 			},
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
 				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
@@ -1802,7 +1821,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					{
 						href1=scope.exportLink;
 						filename=scope.downloadFileName;
-						this.saveAndOrShowDocument(href1,filename,isShow);
 					}
 			},
 			//Retrieves the selected section object
