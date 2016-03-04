@@ -62,11 +62,6 @@
 	<td>333-888-7894</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Yes</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>I don't know the reason.</td>

@@ -5,9 +5,9 @@
         <formLang>512051</formLang>
     </form>
     <report>
-        <lkpReportTypeId>545600</lkpReportTypeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
-            <lkpPurposeId>545554</lkpPurposeId>
+            <lkpPurposeId>545638</lkpPurposeId>
         </reportPurposes>
     </report>
     <submission>
@@ -26,16 +26,13 @@
         <provinceRegion>Ontario</provinceRegion>
         <personName>Kim Doe</personName>
         <telephoneNumber>333-888-7894</telephoneNumber>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
     </submitter>
     <manufacturer>
         <lkpContactContextId>51751</lkpContactContextId>
         <organizationName>Manufacturer ABC</organizationName>
         <address>1000 Bay Street</address>
         <city>Toronto</city>
-        <lstCountry>Canada</lstCountry>
         <country>Canada</country>
-        <lstProvince>Ontario</lstProvince>
         <provinceRegion>Ontario</provinceRegion>
         <personName>Bill Smith</personName>
         <telephoneNumber>416-555-5678</telephoneNumber>

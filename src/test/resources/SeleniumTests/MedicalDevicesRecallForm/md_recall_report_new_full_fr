@@ -29,7 +29,7 @@
 <tr>
 	<td>select</td>
 	<td>id=submitter_lkpContactContextId</td>
-	<td>label=Importateur en tant que fabricant</td>
+	<td>label=Importateur au nom du fabricant</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -92,11 +92,6 @@
 	<td>418 623-1211</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Oui</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=manufacturer_organizationName</td>
 	<td>OEM&amp;ODM </td>
@@ -123,7 +118,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=manufacturer_lstCountry_</td>
+	<td>id=manufacturer_lstCountry</td>
 	<td>label=Autre</td>
 </tr>
 <tr>
