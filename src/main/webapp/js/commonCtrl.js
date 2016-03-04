@@ -62,6 +62,7 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
  };
  }
  ]);
+
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
 // the angular model will not be updated.
@@ -882,7 +883,7 @@ angular.module('commonCtrl').config( [
                  '$compileProvider',
                  function( $compileProvider )
                  {  
-               	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data):/);
+                	    $compileProvider.aHrefSanitizationWhitelist(/^\s*(https?|data|file|blob):/);
                  }
              ]);
 
@@ -1228,7 +1229,24 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
-			
+			saveAndOrShowDocumentFireFoxChrome:function(href)
+			{
+				var byteStr="";
+				var dataURI="";
+				 dataURI=href;
+				if(href!="")
+				{
+				byteStr = atob(dataURI.split(',')[1]);
+				  var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0];
+				  // write the bytes of the string to an ArrayBuffer
+				    var arrayBuffer1 = new ArrayBuffer(byteStr.length);
+				    var arrayUint1 = new Uint8Array(arrayBuffer1);
+				    for (var i = 0; i < byteStr.length; i++) {
+				    	arrayUint1[i] = byteStr.charCodeAt(i);
+				    }
+				    return URL.createObjectURL(new Blob([arrayBuffer1],{type: mimeString}));
+				}
+			},
 			saveAndOrShowDocument:function(href,filename,isShow)
 			{
 				var byteStr="";
@@ -1248,9 +1266,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 					}
 					   arrayBuffer=null;
-					    arrayUint=null;
-					
-					
+					    arrayUint=null;					
 			},
 			retrieveCaseNoAndSubmissionNo:function()
 			{
@@ -1791,8 +1807,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData["totalFileSize"]=scope["totalFileSize"];
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
-				scope.exportLink = "data:application/json;base64," + encodedBuffer;
-			},
+                var exportList=this.saveAndOrShowDocumentFireFoxChrome("data:application/json;base64," + encodedBuffer);
+				scope.exportLink = exportList;
+			},		
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
 				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
 					var href1="";
@@ -2422,10 +2439,9 @@ if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
 	var arr1=[];
 	arr1=[arrayUint];
 	var blobObj=new Blob(arr1);
-	if(isShow)
-	{
-     window.navigator.msSaveOrOpenBlob(blobObj, filename); 
-}
+	if(isShow){
+	     window.navigator.msSaveOrOpenBlob(blobObj, filename); 
+	}
 	else
 	{
 		 window.navigator.msSaveBlob(blobObj, filename); 

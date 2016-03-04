@@ -92,11 +92,6 @@
 	<td>333-999-7891</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=submitter_lkpPersonalInfoReleaseId</td>
-	<td>label=Yes</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=manufacturer_organizationName</td>
 	<td>Manufacturer 1</td>
@@ -120,11 +115,6 @@
 	<td>type</td>
 	<td>id=manufacturer_postalCode</td>
 	<td>K1K 0A0</td>
-</tr>
-<tr>
-	<td>select</td>
-	<td>id=manufacturer_lstCountry_</td>
-	<td>label=Canada</td>
 </tr>
 <tr>
 	<td>select</td>
