@@ -183,7 +183,7 @@
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="resetManufacturerFields(submitter.lkpContactContextId)" check-reporter-type required>
+                                	 check-reporter-type required>
                                    	<option value="">Select who you are</option>
                                     <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
