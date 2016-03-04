@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+  <meta content="text/html; charset=UTF-8" http-equiv="content-type" />
+  <title>Test Suite</title>
+</head>
+<body>
+<table id="suiteTable" cellpadding="1" cellspacing="1" border="1" class="selenium"><tbody>
+<tr><td><b>Test Suite</b></td></tr>
+<tr><td><a href="IndustryForm/industry_report_new_mandatory_fr">industry_report_new_mandatory_fr</a></td></tr>
+<tr><td><a href="IndustryForm/industry_report_new_full_fr">industry_report_new_full_fr</a></td></tr>
+<tr><td><a href="TransportForm/transport_report_mandatory_fr">transport_report_mandatory_fr</a></td></tr>
+<tr><td><a href="TransportForm/transport_report_full_fr">transport_report_full_fr</a></td></tr>
+<tr><td><a href="CosmeticForm/Cosmetic_report_new_mandatory_fr">Cosmetic_report_new_mandatory_fr</a></td></tr>
+<tr><td><a href="CosmeticForm/Cosmetic_report_new_full_fr">Cosmetic_report_new_full_fr</a></td></tr>
+<tr><td><a href="ConsumerForm/consumer_report_new_mandatory_fr">consumer_report_new_mandatory_fr</a></td></tr>
+<tr><td><a href="ConsumerForm/consumer_report_new_full_fr">consumer_report_new_full_fr</a></td></tr>
+<tr><td><a href="FoodPreMarketForm/food_pre_market_report_mandatory_fr">food_pre_market_report_mandatory_fr</a></td></tr>
+<tr><td><a href="FoodPreMarketForm/food_pre_market_report_full_fr">food_pre_market_report_full_fr</a></td></tr>
+<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_mandatory_fr">md_mandatory_new_mandatory_fr</a></td></tr>
+<tr><td><a href="MedicalDevicesMandatoryForm/md_mandatory_new_full">md_mandatory_new_full</a></td></tr>
+<tr><td><a href="MedicalDevicesRecallForm/md_recall_report_new_mandatory_fr">md_recall_report_new_mandatory_fr</a></td></tr>
+<tr><td><a href="MedicalDevicesRecallForm/md_recall_report_new_full_fr">md_recall_report_new_full_fr</a></td></tr>
+<tr><td><a href="MedicalDevicesVoluntaryForm/md_voluntary_report_new_mandatory_fr">md_voluntary_report_new_mandatory_fr</a></td></tr>
+<tr><td><a href="MedicalDevicesVoluntaryForm/md_voluntary_report_new_full_fr">md_voluntary_report_new_full_fr</a></td></tr>
+</tbody></table>
+</body>
+</html>
