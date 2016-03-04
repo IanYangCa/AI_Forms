@@ -12,8 +12,8 @@
 <tr><td><a href="IndustryForm/industry_report_new_full">industry_report_new_full</a></td></tr>
 <tr><td><a href="TransportForm/transport_report_mandatory">transport_report_mandatory</a></td></tr>
 <tr><td><a href="TransportForm/transport_report_full">transport_report_full</a></td></tr>
-<tr><td><a href="CosmeticForm/Cosmetic_report_new_mandatory">Cosmetic_report_new_mandatory</a></td></tr>
-<tr><td><a href="CosmeticForm/Cosmetic_report_new_full">Cosmetic_report_new_full</a></td></tr>
+<tr><td><a href="CosmeticForm/Cosmetic_report_new_mandatory">cosmetic_report_new_mandatory</a></td></tr>
+<tr><td><a href="CosmeticForm/Cosmetic_report_new_full">cosmetic_report_new_full</a></td></tr>
 <tr><td><a href="ConsumerForm/consumer_report_new_mandatory">consumer_report_new_mandatory</a></td></tr>
 <tr><td><a href="ConsumerForm/consumer_report_new_full">consumer_report_new_full</a></td></tr>
 <tr><td><a href="FoodPreMarketForm/food_pre_market_report_mandatory">food_pre_market_report_mandatory</a></td></tr>
