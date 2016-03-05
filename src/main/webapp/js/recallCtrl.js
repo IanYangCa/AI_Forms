@@ -598,6 +598,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument;importateur(s) ";
 	//END OF CONFIRM BOX MESSAGES
     
+   //----------------------------START OF MANUFACTURER FUNCTIONS------------------------------------------------------------------
+   //if submitter type = Manufacturer reset hiding manufacturer section fields
+    $scope.resetManufacturerFields = function (manufacturerType) {
+    	if(manufacturerType==51751)
+    	{
+    		 if($scope.manufacturer!=undefined && $scope.manufacturer.length>0)
+    		 {
+    			 $scope.manufacturer.organizationName = '';
+        		 $scope.manufacturer.organizationIdentifier = '';
+        		 $scope.manufacturer.address = '';
+        		 $scope.manufacturer.city = '';
+        		 $scope.manufacturer.postalCode = '';
+        		 $scope.manufacturer.telephoneNumber = '';
+        		 $scope.manufacturer.faxNumber = '';
+        		 $scope.manufacturer.email = '';
+        		 $scope.manufacturer.personName = '';
+        		 $scope.manufacturer.titleWithinOrganization = '';
+        		 $scope.manufacturer.lstCountry = '';
+        		 $scope.manufacturer.lstProvince = '';
+        		 $scope.manufacturer.lstState = '';
+        		 $scope.manufacturer.otherCountry = '';
+        		 $scope.manufacturer.region = '';
+        		 $scope.manufacturer.provinceRegion = '';
+        		 $scope.manufacturer.lkpCntctCntxtId = '';
+        		 $scope.manufacturer.reportedDate = '';
+    		 }    		 
+    	 }    	
+    }
+    
+    //----------------------------END OF MANUFACTURER FUNCTIONS------------------------------------------------------------------
+       
 	//----------------------------START OF LIST------------------------------------------------------------------------------
     $scope.lstReportTypes = [                           
         {"id": "52386", "name": "New"},
