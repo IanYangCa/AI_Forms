@@ -185,7 +185,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.formDataChange = function() {
      	var language = $("html").attr("lang");
      	$scope.saveHiddenFieldValues();
- 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+ 	    commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
     };
@@ -213,6 +213,11 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     {
     	return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
     };
+     
+     $scope.saveAndOrShowDocIEBrowser=function(href,filename,isShow)
+     {
+     	return commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+     }
     $scope.saveHiddenFieldValues = function()
     {
     var formIdentifier="";   	

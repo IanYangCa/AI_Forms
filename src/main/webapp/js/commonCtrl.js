@@ -52,33 +52,38 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
            link: function($scope, $ele,$attr) {
         	   $ele.bind('keypress', function(e) {
         			if(e.keyCode==13){
+        				var isShow=false;
         				  e.preventDefault();
                           var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
                           var arr=[];
                        	   arr=confirmClicktxt.split("::");                                                                                           
                           var href=arr[0];
                           var filename=arr[1];
-                           $scope.saveAndOrShowDoc(href,filename);
+                           $scope.saveAndOrShowDocIEBrowser(href,filename,isShow);
         			}
         	   });
         	   $ele.bind('mousedown', function(e){
+        		   var isShow=false;
         		   e.preventDefault();
-                   var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
+       var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
                    var arr=[];
                 	   arr=confirmClicktxt.split("::");                                                                                           
                    var href=arr[0];
                    var filename=arr[1];
-                    $scope.saveAndOrShowDoc(href,filename);
+
+               	
+                    $scope.saveAndOrShowDocIEBrowser(href,filename,isShow);
         		  });
 
             $ele.bind("contextmenu", function(e) {                                                                                        	 
+            	var isShow=false;
              e.preventDefault();
              var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
              var arr=[];
           	 arr=confirmClicktxt.split("::");      
              var href=arr[0];
              var filename=arr[1];
-              $scope.saveAndOrShowDoc(href,filename);
+              $scope.saveAndOrShowDocIEBrowser(href,filename,isShow);
               });
            }
  };
@@ -701,7 +706,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1829,9 +1834,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData["totalFileSize"]=scope["totalFileSize"];
                 var preBuffer = JSON.stringify(formData);
                 var encodedBuffer = utf8_to_b64(preBuffer);
-                var exportList=this.saveAndOrShowDocumentFireFoxChrome("data:application/json;base64," + encodedBuffer);
+				scope.exportLink = "data:application/json;base64," + encodedBuffer;
+			},
+			updateFormSaveUrlNOTIEBrowser: function(sections, exclusions, nameSpace, scope) {
+				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
+					var href1="";
+					var filename="";
+					var isShow=false;
+					if(scope.exportLink!=null && scope.exportLink!=undefined && scope.downloadFileName!=null && scope.downloadFileName!=undefined)
+					{
+						href1=scope.exportLink;
+						filename=scope.downloadFileName;
+						 var exportList=this.saveAndOrShowDocumentFireFoxChrome(scope.exportLink);
 				scope.exportLink = exportList;
-			},		
+					}
+			},
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
 				this.updateFormSaveUrl(sections, exclusions, nameSpace, scope);					
 					var href1="";
@@ -1841,12 +1858,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					{
 						href1=scope.exportLink;
 						filename=scope.downloadFileName;
-						this.saveAndOrShowDocument(href1,filename,isShow);
+						var exportList=this.saveAndOrShowDocument(href1,filename,isShow);
+						scope.exportLink = exportList;
 					}
 			},
 			//Retrieves the selected section object
 			retrieveLastSectionInSectionList:function(sectionsArr,section,index,parentIndex)
-			{
+				{	
 				var indexArray =[];
 				if(parentIndex!=undefined && index!=undefined)
 				{	
@@ -1869,7 +1887,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						{	
 							var counter=0;
 							indexStr = indexArray.pop();							
-							//retrieve the index to find specific array object							
+					//retrieve the index to find specific array object							
 							$(section).each(function()
 							{
 								if(counter==indexStr)

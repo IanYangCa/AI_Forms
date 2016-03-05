@@ -825,6 +825,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
  	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
      
+    //----------------------------START OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+    //if submitter type = Health Care Provider reset Corrective actions fields and Complainant section fields
+    $scope.resetComplainantCorrectiveActionFields = function (submitterType) {
+    	if(submitterType==538274)
+    	{
+    		 if($scope.complainant!=undefined && $scope.complainant.length>0)
+    		 {
+    			 $scope.complainant.lkpContactContextId = '';
+        		 $scope.complainant.personName = '';
+        		 $scope.complainant.titleWithinOrganization = '';
+        		 $scope.complainant.telephoneNumber = '';
+        		 $scope.complainant.email = '';
+        		 $scope.complainant.address = '';
+        		 $scope.complainant.city = '';
+        		 $scope.complainant.lstCountry = '';
+        		 $scope.complainant.lstProvince = '';
+        		 $scope.complainant.lstState = '';
+        		 $scope.complainant.otherCountry = '';
+        		 $scope.complainant.region = '';
+        		 $scope.complainant.provinceRegion = '';
+    		 }
+    		 if($scope.investigation>0)
+    		 {
+    			 $scope.investigation.investigativeActionsTimeline = '';
+        	     $scope.investigation.rootCause = '';
+        	     $scope.investigation.correctiveMeasureExplanation = '';
+        	     $scope.investigation.predictedFinalDate = '';    	
+    		 } 
+    	 }
+    }
+    //----------------------------END OF COMPLAINANT FUNCTIONS---------------------------------------------------------------------------
+     
     //----------------------------START OF CASE SUBTYPE FUNCTIONS---------------------------------------------------------------------------
      
     // If the report type is voluntary then the subtype is voluntary
@@ -1265,7 +1297,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
  	    $scope.setCaseSubType($scope.report.reportPurposes.lkpPurposeId);
  	    $scope.saveHiddenFieldValues();
- 	    commonCtrlMethods.updateFormSaveUrl($scope.exportSections,
+ 	    commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
  	    									$scope.exportExclusions,
  	    									$scope.nameSpace, $scope)
      };
@@ -1281,6 +1313,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {
      	return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
      };
+           
+      $scope.saveAndOrShowDocIEBrowser=function(href,filename,isShow)
+      {
+      	return commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+      }
      $scope.saveHiddenFieldValues = function()
      {
     	var formIdentifier="";    	
