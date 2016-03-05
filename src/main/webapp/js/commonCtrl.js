@@ -1,4 +1,25 @@
 angular.module('commonCtrl', []);
+
+//This method is for Firefox and Chrome
+angular.module('commonCtrl').directive('clickDefaultDocumentSection', [
+
+	function() {
+    return {
+   	 retrict:'A',
+      link: function($scope, $ele,$attr) {
+ 	  var confirmClicktxt = $attr.clickDefaultDocumentSection;
+	        var arr=[];
+	     	 arr=confirmClicktxt.split("::");      
+	        var href=arr[0];
+	        var filename=arr[1];
+	        var index=arr[2];
+	      var downloadLink= $scope.saveAndOrShowDoc(href,filename);
+	       $attr.$set('href',downloadLink);
+      }
+};
+}
+]);
+//THis method is only for IE browsers
 angular.module('commonCtrl').directive('preventRightClickDefaultSaveReport', [
 
                                     function() {
@@ -23,6 +44,7 @@ angular.module('commonCtrl').directive('preventRightClickDefaultSaveReport', [
                                         };
                                     }
                                 ]);
+//This method is only for IE browsers
 angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection', [
        function() {
          return {
@@ -679,7 +701,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		//$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";

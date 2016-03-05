@@ -623,10 +623,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	    									$scope.exportExclusions,
 	    									$scope.nameSpace, $scope)
     };
-    $scope.saveAndOrShowDoc=function(href,filename,isShow)
+    $scope.saveAndOrShowDoc=function(href,filename)
     {
-    	var isShow=true;
-    	 commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+    	return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
     };
     $scope.saveHiddenFieldValues = function()
     {
