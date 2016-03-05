@@ -52,7 +52,7 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
            link: function($scope, $ele,$attr) {
         	   $ele.bind('keypress', function(e) {
         			if(e.keyCode==13){
-        				var isShow=false;
+        				var isShow=true;
         				  e.preventDefault();
                           var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
                           var arr=[];
@@ -63,7 +63,7 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
         			}
         	   });
         	   $ele.bind('mousedown', function(e){
-        		   var isShow=false;
+        		   var isShow=true;
         		   e.preventDefault();
        var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
                    var arr=[];
@@ -76,7 +76,7 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
         		  });
 
             $ele.bind("contextmenu", function(e) {                                                                                        	 
-            	var isShow=false;
+            	var isShow=true;
              e.preventDefault();
              var confirmClicktxt = $attr.preventRightClickDefaultDocumentSection;
              var arr=[];
