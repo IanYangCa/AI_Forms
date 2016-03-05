@@ -112,6 +112,11 @@
 	<td>Ottawa</td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=manufacturer_lstCountry</td>
+	<td>label=Canada</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=manufacturer_postalCode</td>
 	<td>K1K 0A0</td>

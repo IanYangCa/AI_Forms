@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0003.08">
+    <form>
+        <formIdentifier>MD-IM-0003.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <reportPurposes>
+            <lkpPurposeId>545638</lkpPurposeId>
+        </reportPurposes>
+    </report>
+    <submission>
+        <prgrmId>3</prgrmId>
+        <lkpCaseTypeId>545590</lkpCaseTypeId>
+        <lkpCaseSubtypeId>545592</lkpCaseSubtypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1539</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51749</lkpContactContextId>
+        <organizationName>Costco</organizationName>
+        <address>100 Silver St.</address>
+        <city>Ottawa</city>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <personName>Kim Doe</personName>
+        <telephoneNumber>333-888-7894</telephoneNumber>
+    </submitter>
+    <manufacturer>
+        <lkpContactContextId>51751</lkpContactContextId>
+        <organizationName>Manufacturer ABC</organizationName>
+        <address>1000 Bay Street</address>
+        <city>Toronto</city>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <personName>Bill Smith</personName>
+        <telephoneNumber>416-555-5678</telephoneNumber>
+    </manufacturer>
+    <incident>
+        <incidentDescription>I don't know the reason.</incidentDescription>
+    </incident>
+    <devices>
+        <device>
+            <organizations>
+                <organization>
+                    <lkpContactContextId>51749</lkpContactContextId>
+                </organization>
+            </organizations>
+            <productBrandName>Device 1</productBrandName>
+            <modelNumber>201</modelNumber>
+            <quantityManufactured>100</quantityManufactured>
+        </device>
+    </devices>
+    <investigation>
+        <incidentDescription>No risk.</incidentDescription>
+        <healthRiskClassification>542168</healthRiskClassification>
+        <investigativeActionsTimeline>No strategies.</investigativeActionsTimeline>
+    </investigation>
+</package>

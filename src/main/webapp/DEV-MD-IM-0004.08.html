@@ -187,7 +187,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
                              <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 ng-change="resetManufacturerFields(submitter.lkpContactContextId)" check-reporter-type required>
+                                	 check-reporter-type required>
                                    	<option value="">Sélectionnez qui vous êtes</option>
                                     <option ng-repeat="obj in lstReporterTypeF" value="{{obj.id}}">{{obj.name}}</option>
                               </select>

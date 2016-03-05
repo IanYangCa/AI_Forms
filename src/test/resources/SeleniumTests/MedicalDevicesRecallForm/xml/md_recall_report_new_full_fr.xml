@@ -5,9 +5,9 @@
         <formLang>512052</formLang>
     </form>
     <report>
-        <lkpReportTypeId>545600</lkpReportTypeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
-            <lkpPurposeId>545554</lkpPurposeId>
+            <lkpPurposeId>545638</lkpPurposeId>
         </reportPurposes>
         <submitterFileNumber>S.G. : 800 463-5166 8888888888888888888888888888888888888888</submitterFileNumber>
     </report>
@@ -32,7 +32,6 @@
         <telephoneNumber>418 623-3353</telephoneNumber>
         <email>contactmedi-select@email.com</email>
         <faxNumber>418 623-1211</faxNumber>
-        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
     </submitter>
     <manufacturer>
         <lkpContactContextId>51751</lkpContactContextId>
