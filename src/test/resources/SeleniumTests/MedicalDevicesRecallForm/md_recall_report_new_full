@@ -178,6 +178,11 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>id=device_productLicenseNumber_0</td>
+	<td>L-110</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=device_regulatoryIdentifier_0</td>
 	<td>101</td>
 </tr>
@@ -319,7 +324,7 @@
 <tr>
 	<td>type</td>
 	<td>id=organization_organizationName_01</td>
-	<td>Manufacturer 2</td>
+	<td>Importer DEF</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -395,6 +400,11 @@
 	<td>type</td>
 	<td>id=device_productBrandName_1</td>
 	<td>Device 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_1</td>
+	<td>L-229</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -550,6 +560,11 @@
 	<td>type</td>
 	<td>id=investigation_correctiveMeasureExplanation</td>
 	<td>No results.</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_resultsOfRecall</td>
+	<td>We don't have any results of recall.</td>
 </tr>
 <tr>
 	<td>type</td>

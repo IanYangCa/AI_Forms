@@ -76,7 +76,7 @@
                 </organization>
                 <organization>
                     <lkpContactContextId>51749</lkpContactContextId>
-                    <organizationName>Manufacturer 2</organizationName>
+                    <organizationName>Importer DEF</organizationName>
                     <organizationIdentifier>294</organizationIdentifier>
                     <address>420 Eagleson St.</address>
                     <city>Calgary</city>
@@ -93,6 +93,7 @@
                 </organization>
             </organizations>
             <productBrandName>Device 1</productBrandName>
+            <productLicenseNumber>L-110</productLicenseNumber>
             <regulatoryIdentifier>101</regulatoryIdentifier>
             <modelNumber>201</modelNumber>
             <softwareNameAndVersion>3</softwareNameAndVersion>
@@ -126,6 +127,7 @@
                 </organization>
             </organizations>
             <productBrandName>Device 2</productBrandName>
+            <productLicenseNumber>L-229</productLicenseNumber>
             <regulatoryIdentifier>354</regulatoryIdentifier>
             <modelNumber>589</modelNumber>
             <softwareNameAndVersion>4</softwareNameAndVersion>
@@ -145,6 +147,7 @@
         <healthRiskClassification>542168</healthRiskClassification>
         <investigativeActionsTimeline>No strategies.</investigativeActionsTimeline>
         <correctiveMeasureExplanation>No results.</correctiveMeasureExplanation>
+        <resultsOfRecall>We don't have any results of recall.</resultsOfRecall>
         <proposedRecallStartDate>2015-08-15</proposedRecallStartDate>
         <proposedRecallCompletnDate>2015-08-25</proposedRecallCompletnDate>
     </investigation>

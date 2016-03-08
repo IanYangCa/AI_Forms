@@ -27,6 +27,11 @@
 	<td></td>
 </tr>
 <tr>
+	<td>click</td>
+	<td>id=report_purpose_1</td>
+	<td></td>
+</tr>
+<tr>
 	<td>select</td>
 	<td>id=submitter_lkpContactContextId</td>
 	<td>label=Importateur au nom du fabricant</td>
@@ -178,6 +183,11 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>id=device_productLicenseNumber_0</td>
+	<td>L-999</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=device_regulatoryIdentifier_0</td>
 	<td>101</td>
 </tr>
@@ -319,7 +329,7 @@
 <tr>
 	<td>type</td>
 	<td>id=organization_organizationName_01</td>
-	<td>Manufacturer 2</td>
+	<td>Importer DEF</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -395,6 +405,11 @@
 	<td>type</td>
 	<td>id=device_productBrandName_1</td>
 	<td>Device 2</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=device_productLicenseNumber_1</td>
+	<td>L-888</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -548,6 +563,11 @@
 </tr>
 <tr>
 	<td>type</td>
+	<td>id=investigation_resultsOfRecall</td>
+	<td>Vous pouvez obtenir des renseignements supplémentaires sur les instruments médicaux homologués ou sur les mécanismes d'homologation prévus dans le Règlement sur les instruments médicaux en communiquant avec Don Boyer, Chef de service, Division des services d'homologation des instruments.</td>
+</tr>
+<tr>
+	<td>type</td>
 	<td>id=investigation_proposedRecallStartDate</td>
 	<td>2015-08-15</td>
 </tr>
@@ -555,6 +575,11 @@
 	<td>type</td>
 	<td>id=investigation_proposedRecallCompletnDate</td>
 	<td>2015-08-25</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_actualRecallCompletnDate</td>
+	<td>2016-03-01</td>
 </tr>
 </tbody></table>
 </body>

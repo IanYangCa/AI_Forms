@@ -8,6 +8,7 @@
         <lkpReportTypeId>52386</lkpReportTypeId>
         <reportPurposes>
             <lkpPurposeId>545638</lkpPurposeId>
+            <lkpPurposeId>545639</lkpPurposeId>
         </reportPurposes>
         <submitterFileNumber>S.G. : 800 463-5166 8888888888888888888888888888888888888888</submitterFileNumber>
     </report>
@@ -75,7 +76,7 @@
                 </organization>
                 <organization>
                     <lkpContactContextId>51749</lkpContactContextId>
-                    <organizationName>Manufacturer 2</organizationName>
+                    <organizationName>Importer DEF</organizationName>
                     <organizationIdentifier>294</organizationIdentifier>
                     <address>420 Eagleson St.</address>
                     <city>Calgary</city>
@@ -92,6 +93,7 @@
                 </organization>
             </organizations>
             <productBrandName>Device 1</productBrandName>
+            <productLicenseNumber>L-999</productLicenseNumber>
             <regulatoryIdentifier>101</regulatoryIdentifier>
             <modelNumber>201</modelNumber>
             <softwareNameAndVersion>3</softwareNameAndVersion>
@@ -125,6 +127,7 @@
                 </organization>
             </organizations>
             <productBrandName>Device 2</productBrandName>
+            <productLicenseNumber>L-888</productLicenseNumber>
             <regulatoryIdentifier>354</regulatoryIdentifier>
             <modelNumber>589</modelNumber>
             <softwareNameAndVersion>4</softwareNameAndVersion>
@@ -144,6 +147,8 @@
         <healthRiskClassification>542168</healthRiskClassification>
         <investigativeActionsTimeline>En vertu des règlements, tous les instruments médicaux sont répartis en quatre classes selon deux systèmes de classification distincts, l'un pour les instruments diagnostiques in vitro et l'autre pour tous les autres types d'instruments. La classe I regroupe les instruments qui présentent le moins de risque, tandis que la classe IV régit les instruments les plus dangereux. Les instruments médicaux autres que in vitro qui appartiennent à la classe I comprennent, entre autres, les instruments qui entrent en contact uniquement de façon non effractive avec le patient et qui ne lui transmettent aucune énergie. Les classes II, III et IV comprennent des instruments dont le degré de risque va croissant, degré que l'on détermine au moyen de facteurs comme l'importance de l'effraction, les dangers liés à la transmission d'énergie et les conséquences potentielles, pour le patient, d'une défaillance ou d'une panne complète de l'instrument.Tous les instruments médicaux des classes II, III et IV vendus au Canada doivent avoir une homologation en bonne et due forme délivrée par la Direction des produits thérapeutiques de Santé Canada avant de pouvoir être vendus. Dans le cas des instruments médicaux de classe I, l'homologation n'est pas exigée.</investigativeActionsTimeline>
         <correctiveMeasureExplanation>La déclaration des problèmes liés aux instruments médicaux est un élément essentiel des efforts constants déployés par Santé Canada pour protéger la santé et la sécurité de la population canadienne. Bien que seuls les fabricants soient tenus, par le Règlement, de déclarer les problèmes liés aux instruments médicaux, toutes les personnes qui achètent, utilisent ou entretiennent des instruments médicaux sont encouragées à signaler les problèmes qu'elles rencontrent.  Pour ce faire, il suffit simplement de composer le numéro sans frais d'interurbain 1-800-267-9675. Vous pouvez obtenir des renseignements supplémentaires sur les instruments médicaux homologués ou sur les mécanismes d'homologation prévus dans le Règlement sur les instruments médicaux en communiquant avec Don Boyer, Chef de service, Division des services d'homologation des instruments, Bureau des matériels médicaux : Tél. : 613- 957-7090; télécopieur : 613-957-7318; courrier électronique</correctiveMeasureExplanation>
+        <resultsOfRecall>Vous pouvez obtenir des renseignements supplémentaires sur les instruments médicaux homologués ou sur les mécanismes d'homologation prévus dans le Règlement sur les instruments médicaux en communiquant avec Don Boyer, Chef de service, Division des services d'homologation des instruments.</resultsOfRecall>
+        <actualRecallCompletnDate>2016-03-01</actualRecallCompletnDate>
         <proposedRecallStartDate>2015-08-15</proposedRecallStartDate>
         <proposedRecallCompletnDate>2015-08-25</proposedRecallCompletnDate>
     </investigation>
