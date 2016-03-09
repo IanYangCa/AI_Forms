@@ -82,11 +82,6 @@
 	<td>613-555-0002</td>
 </tr>
 <tr>
-	<td>select</td>
-	<td>id=contact_lkpContactContextId_0</td>
-	<td>label=Consommateurs</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=contact_organizationName_0</td>
 	<td>Food Company No. 1</td>
@@ -235,16 +230,6 @@
 	<td>type</td>
 	<td>id=document_fileName</td>
 	<td>C:\Users\hcuser\Desktop\radar_attachment_test.txt</td>
-</tr>
-<tr>
-	<td>select</td>
-	<td>id=document_documentType_0</td>
-	<td>label=Réponse a une déficience</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=document_documentTitle_0</td>
-	<td>Test</td>
 </tr>
 <tr>
 	<td>select</td>

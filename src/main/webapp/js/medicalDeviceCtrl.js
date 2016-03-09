@@ -150,6 +150,9 @@ formApp.directive('checkReporterType', function() {
 				{
 					requiredMessage=scope.requiredMessageF;
 			   	} 	
+		//Do not run this directive if the form is autofill.
+				if(!scope.isAutoFill)
+				{
 			    
 			    // agent
 			    if(thisElementVal == 538276)
@@ -222,6 +225,10 @@ formApp.directive('checkReporterType', function() {
 	            		this.manufacturer = {};
 	            	});
 	            }
+				}
+				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
+				//after autofill process is complete.
+				scope.isAutoFill=false;
 	    	});
 	    }
 	}
@@ -661,7 +668,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	}
     
     $scope.resetAffectedPersonLkpIncidentTypeId = function (index) {
-    	$scope.incident.affectedPersons.affectedPerson[index].lkpIncidentTypeId = '';
+    	if($scope.incident.affectedPersons.affectedPerson[index].lkpReltnshipToIncidentId==null)
+    		{
+    		$scope.incident.affectedPersons.affectedPerson[index].lkpReltnshipToIncidentId="";
+    		}
+    	$scope.incident.affectedPersons.affectedPerson[index].lkpIncidentTypeId = "";
     };
     
     $scope.$on('ngRepeatFinishedAffectedPersons', function() {
@@ -1310,6 +1321,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      }
      
      $scope.importFormData = function() {
+    	 //set autofill to true to ensure that reporter type checking is disabled because the information is being prefilled.  No need to evaluate the report type
+    	 $scope.autofill=true;
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
