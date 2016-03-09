@@ -1322,7 +1322,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
      $scope.importFormData = function() {
     	 //set autofill to true to ensure that reporter type checking is disabled because the information is being prefilled.  No need to evaluate the report type
-    	 $scope.autofill=true;
+    	 $scope.isAutoFill=true;
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
