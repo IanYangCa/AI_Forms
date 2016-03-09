@@ -580,9 +580,9 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Health Product Complaint Form";
 			$scope.howToSaveFormHeader="Saving Your Health Product Complaint Form Information";
 			$scope.saveViewMainTitle1='How To Save Your Health Product Complaint Form Or Edit A Previously Saved Health Product Complaint Form';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Compaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser.';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Health Product Complaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Complaint Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Health Product Complaint Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0005.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
@@ -606,7 +606,7 @@ return {
 			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de plainte d\'un produit de santé";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé et modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de plainte d\'un produit de santé soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé)) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les données.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0006.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
