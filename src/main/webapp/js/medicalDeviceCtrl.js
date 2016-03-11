@@ -996,8 +996,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545502", "name": "Home"},
         {"id": "545503", "name": "Hospital"},
         {"id": "545504", "name": "Nursing Home / Long Term Case Facility"},
-        {"id": "545505", "name": "Outpatient"},
-        {"id": "545507", "name": "Unreported"},
+        {"id": "545505", "name": "Outpatient"},        
         {"id": "545506", "name": "Unknown"},
         {"id": "548752", "name": "Other"} 
      ];
@@ -1006,8 +1005,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545502", "name": "Domicile"},
         {"id": "545504", "name": "Foyer de soins infirmiers ou centre de soins de longue durée"},                              
         {"id": "545503", "name": "Hôpital"},
-        {"id": "545505", "name": "Soins en clinique externe"},
-        {"id": "545507", "name": "Non déclaré"},
+        {"id": "545505", "name": "Soins en clinique externe"},        
         {"id": "545506", "name": "Inconnu"},
         {"id": "548752", "name": "Autre"} 
      ];   
@@ -1015,13 +1013,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.lstRelationshipToAffectedPrsn= [
         {"id": "545642", "name": "Health Care Provider"},                                  
         {"id": "546604", "name": "Patient"}, 
-        {"id": "546648", "name": "Other"}
+        {"id": "545648", "name": "Other"}
      ];  
                                                   
      $scope.lstRelationshipToAffectedPrsnF= [
         {"id": "545642", "name": "Fournisseur de soins de santé"},                                  
         {"id": "546604", "name": "Patient"}, 
-        {"id": "546648", "name": "Autre"}
+        {"id": "545648", "name": "Autre"}
      ];
   
      $scope.lstGender = [
