@@ -151,7 +151,7 @@ formApp.directive('checkReporterType', function() {
 					requiredMessage=scope.requiredMessageF;
 			   	} 	
 		//Do not run this directive if the form is autofill.
-				if(!scope.isAutoFill)
+				if(!scope.isAutoFillForReporterType)
 				{
 			    
 			    // agent
@@ -226,9 +226,9 @@ formApp.directive('checkReporterType', function() {
 	            	});
 	            }
 				}
-				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
-				//after autofill process is complete.
-				scope.isAutoFill=false;
+//				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
+//				//after autofill process is complete.
+//				scope.isAutoFill=false;
 	    	});
 	    }
 	}
@@ -487,6 +487,7 @@ formApp.directive('checkBoxList', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isAutoFill=false;
+	$scope.isAutoFillForReporterType=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
@@ -524,6 +525,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=true;
+	    			$scope.isAutoFillForReporterType=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 	}
@@ -1321,8 +1323,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      }
      
      $scope.importFormData = function() {
-    	 //set autofill to true to ensure that reporter type checking is disabled because the information is being prefilled.  No need to evaluate the report type
-    	 $scope.isAutoFill=true;
+    	 //set isAutoFillForReporterType to true to ensure that reporter type checking is disabled because the information is being prefilled.  No need to evaluate the report type
+    	 $scope.isAutoFillForReporterType=true;
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
