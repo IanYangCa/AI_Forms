@@ -318,10 +318,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      
      // CONFIRM BOX MESSAGES
  	$scope.deleteDeviceMsg="Product";
- 	$scope.deleteDeviceMultiSubSectionMsg="Product ;Organization";
+ 	$scope.deleteDeviceMultiSubSectionMsg="Product ;Organization(s)";
   
  	$scope.deleteDeviceMsgF="produit";	
- 	$scope.deleteDeviceMultiSubSectionMsgF="le produit ; des entreprises";
+ 	$scope.deleteDeviceMultiSubSectionMsgF="le produit ; entreprise(s)";
  	//END OF CONFIRM BOX MESSAGES
     //----------------------------END OF LIST------------------------------------------------------------------------------
     

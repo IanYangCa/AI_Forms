@@ -934,11 +934,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//Please note the the semi-colon ";" is used to indicate the subsections within the section
 	//This is only used for messages. 	
 	$scope.deleteDeviceMsg="Device ";
-	$scope.deleteDeviceMultiSubSectionMsg="Device ;Organization ";
+	$scope.deleteDeviceMultiSubSectionMsg="Device ;Organization(s) ";
 	
 	$scope.deleteAffectedPersonMsgF="la personne affectée";
 	$scope.deleteOrganizationMsgF="l'entreprise";
-	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument; des entreprises";
+	$scope.deleteDeviceMultiSubSectionMsgF="l'instrument; entreprise(s)";
 	$scope.deleteDeviceMsgF="l'instrument";
 	//END OF CONFIRM BOX MESSAGES
      
