@@ -187,15 +187,15 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 10";
-			$scope.sectionNumber="- Section 10";
-			$scope.uploadSideBtnMsg="Incident Report for Cosmetic or Consumer Product";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Consumer Report";
-			$scope.howToSaveFormHeader="Saving your Consumer Report Information";
-			$scope.saveViewMainTitle1='How To Save Your Consumer Report Or Edit A Previously Saved Consumer Report - Section 10';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Consumer Report\'s information, ensure that online form for the Consumer Report is presented in your browser.';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Consumer Report) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Consumer Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 9";
+			$scope.sectionNumber="- Section 9";
+			$scope.uploadSideBtnMsg="Incident Report for Consumer";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Incident Report for Consumer";
+			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer Information";
+			$scope.saveViewMainTitle1='How To Save Your Incident Report for Consumer Or Edit A Previously Saved Incident Report for Consumer - Section 10';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Consumer\'s information, ensure that online form for the Incident Report for Consumer is presented in your browser.';
+			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
@@ -211,15 +211,15 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre Rapport du Consommateur - Section 10";
-			$scope.sectionNumber="- Section 10";
-			$scope.uploadSideBtnMsg="Rapport d'incident concernant un produit de consommation ou un produit cosmétique";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport du Consommateur préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport du consommateur";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport du Consommateur et modifier un Rapport du Consommateur préalablement sauvegardé - Section 10';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport du Consommateur soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport du Consommateur) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport du Consommateur, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
+			$scope.sectionNumber="- Section 9";
+			$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'incident pour consommateur";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur et modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 10';
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour consommateur soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;

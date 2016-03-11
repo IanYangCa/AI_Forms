@@ -174,7 +174,7 @@
           	<div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Relationship to injured / involved person</span></label>
                         <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId">
-                                <option value="">Select Relationship to person</option>
+                                <option value="">Select Relationship to injured / involved person</option>
                                 <option ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}">{{obj.name}}</option>
                         </select>                   
                 </div>
@@ -183,7 +183,7 @@
 		<div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
-                     <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required rows="1" cols="60" maxlength="50"></textarea>
+                     <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Name" rows="1" cols="60" maxlength="50"></textarea>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -220,13 +220,13 @@
                          <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Other Country" rows="1" cols="60" maxlength="50"></textarea>
+                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                          </div>
                          <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
                          <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>                            
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-                                    <option value="">Select Province</option>
+                                    <option value="">Select Province or Territory </option>
                                     <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>                           
                         </div>
@@ -280,15 +280,15 @@
                     </select>
         </div>
         <div class="form-group">
-            <p><small>Provision of the information requested on this form is voluntary.</small></p>
-            <p><small>The personal information requested in this submission is collected under the authority of the <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation
-            promotion and preservation of health, including monitoring trends.
-            Failure to provide the personal information requested may affect Health Canada's ability to meet this purpose.</small></p>
-            <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em>
-            gives you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch
-            Incident Reporting System" (HC PPU 088).</p></small>
-            <p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>
-       </div>
+                <p><small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr> manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
+                information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
+                prosecution.</small></p>
+                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this submission is collected under the authority of the
+                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small></p>
+                <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em> gives
+                you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
+                Reporting System" (HC PPU 088).</small></p>                        
+         </div>
     </div>
 
     <div id="incident">
@@ -296,7 +296,7 @@
             <div id="person">
             <p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>
             </div>
-            <p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
+            <p><small>Use one sub-form per person. Click on the "Add a Person" button to add each additional person. Click on the "Remove Person" button to remove a person.</small></p>
 
             <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
                 <div class="panel-heading"><h3 class="panel-title">Affected Person {{$index + 1}}</h3></div>
@@ -367,11 +367,11 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
-                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Treatment Type</span> <strong class="required">(required)</strong></label>
+                                <div class="form-group"><label for="affectedPerson_lkpTreatmentTypeId_{{$index}}" class="required"><span class="field-name">Treatment</span> <strong class="required">(required)</strong></label>
                                      <select class="form-control" id="affectedPerson_lkpTreatmentTypeId_{{$index}}" name="affectedPerson_lkpTreatmentTypeId_{{$index}}"
                                              ng-model="affectedPerson.lkpTreatmentTypeId"
                                              ng-options="obj.id as obj.name for obj in lstTreatment" required>
-                                                <option value="">Select Treatment Type</option>
+                                                <option value="">Select Treatment</option>
                                      </select>                                   
                                 </div>
                              </div>
@@ -399,8 +399,8 @@
             <br>	 
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of people affected</span></label>                        
-                         <input class="form-control" type="number" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Number of people affected" min="1"/>
+                    <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of People Affected</span></label>                        
+                         <input class="form-control" type="number" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Select Number" min="1"/>
                     </div>
                 </div>
             </div>
@@ -525,7 +525,7 @@
                     <div ng-show="productLabel.lstCountry=='Canada'"><label for="productLabel_lstProvince"><span class="field-name">Province</span></label>
                          <select class="form-control" id="productLabel_lstProvince" name="productLabel_lstProvince" ng-model="productLabel.lstProvince" 
                                   ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
-                                 <option value="">Select Province</option>
+                                 <option value="">Select Province or Territory</option>
                                  <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                          </select>                      
                     </div>
@@ -582,7 +582,7 @@
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">From whom did you get the product</span><br/><strong class="required">(required if some fields in this section are filled)</strong></label>
+                    <div class="form-group"><label for="whereGotPrdct_lkpContactContextId" class="required"><span class="field-name">From whom did you get the product</span><br/><strong class="required">(required when this section is completed)</strong></label>
                          <select class="form-control" id="whereGotPrdct_lkpContactContextId" name="whereGotPrdct_lkpContactContextId" ng-model="whereGotPrdct.lkpContactContextId">
                                  <option value="">Select From whom did you get the Product</option>
                                  <option ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
@@ -642,7 +642,7 @@
 	                    <div ng-show="whereGotPrdct.lstCountry=='Canada'"><label for="whereGotPrdct_lstProvince"><span class="field-name">Province</span></label>
 	                        <select class="form-control" id="whereGotPrdct_lstProvince" name="whereGotPrdct_lstProvince" ng-model="whereGotPrdct.lstProvince" 
 	                                ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
-	                                <option value="">Select Province</option>
+	                                <option value="">Select Province or Territory</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                        </select>
 	                    </div>
@@ -698,7 +698,7 @@
                         <div class="col-md-6 pull-left">
 	                         <div class="form-group"><label for="admin_lkpHowAwareIncdtId"><span class="field-name">How did you become aware of Consumer Product Incident Reports</span></label>
 	                              <select class="form-control" id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId" ng-model="admin.lkpHowAwareIncdtId"/>
-	                                      <option value="">Select How did you become aware</option>
+	                                      <option value="">Select How did you became aware</option>
 	                                      <option ng-repeat="obj in lstAwarePrograms" value="{{obj.id}}">{{obj.name}}</option>
 	                             </select>  
 	                         </div>
@@ -854,7 +854,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     
-    validateWhereGotPrdctContactContext("Required if some fields in this section are filled.");
+    validateWhereGotPrdctContactContext("This field is required when this section is completed.");
 });
 </script>
 <!--<![endif]-->

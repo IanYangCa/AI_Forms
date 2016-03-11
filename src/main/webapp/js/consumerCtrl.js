@@ -125,7 +125,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "50533", "name": "Céramiques ou verre émaillés"},
         {"id": "50523", "name": "Charbon de bois"},
         {"id": "50527", "name": "Cosmétiques"},
-        {"id": "546576", "name": "Couvre-fenètres"},
+        {"id": "546576", "name": "Couvre-fenêtres"},
         {"id": "546574", "name": "Électriques"},
         {"id": "546573", "name": "Ensemble de retenue d'enfant"},
         {"id": "50522", "name": "Isolant cellulosique"},
