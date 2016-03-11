@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08">
+    <form>
+        <formIdentifier>CPS-SPC-0002.08</formIdentifier>
+        <formLang>512052</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52386</lkpReportTypeId>
+        <lkpPurposeId>545626</lkpPurposeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+        <prgrmId>1</prgrmId>
+        <lkpCaseTypeId>51605</lkpCaseTypeId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1531</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>51746</lkpContactContextId>
+        <personName>Janette Dore</personName>
+        <telephoneNumber>819-222-5555</telephoneNumber>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <affectedPersons>
+            <affectedPerson>
+                <lkpIncidentTypeId>51620</lkpIncidentTypeId>
+                <lkpInjuryTypeId>52140</lkpInjuryTypeId>
+                <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
+                <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
+            </affectedPerson>
+        </affectedPersons>
+        <incidentDescription>Le bébé peut rester coincé si l'espace entre le lit et le produit est trop grand; même lorsque les lits semblent collés, un espace peut se créer lorsque l'adulte s'allonge,  Si la housse en tissu n'est pas bien fixée, elle peut plisser lorsque le côté est abaissé, créant ainsi un vide entre le tissu et le cadre du produit, dans lequel l'enfant pourrait tomber ou se retrouver coincé et suffoquer.</incidentDescription>
+    </incident>
+    <product>
+        <productBrandName>Lits d'enfants de type « cododo »</productBrandName>
+        <productDescription>Le présent rappel vise des lits d'enfants de type « cododo » de marque Bednest, fabriqués par Bednest Ltd. Un des côtés du lit d'enfants est plus bas que les autres afin qu'il puisse être placé près d'un lit et qu'il soit facile de prendre soin d'un bébé ou de le nourrir.</productDescription>
+    </product>
+    <productLabel>
+        <lkpContactContextId>51765</lkpContactContextId>
+    </productLabel>
+</package>
