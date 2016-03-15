@@ -5,7 +5,8 @@
         <formLang>512051</formLang>
     </form>
     <report>
-        <lkpPurposeId>545626</lkpPurposeId>
+        <lkpPurposeId>545629</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
     </report>
     <submission>
         <lkpCaseTypeId>527061</lkpCaseTypeId>
