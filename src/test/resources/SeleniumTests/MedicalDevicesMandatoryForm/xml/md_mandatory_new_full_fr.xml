@@ -54,8 +54,8 @@
                 <lkpGenderId>52393</lkpGenderId>
             </affectedPerson>
             <affectedPerson>
-                <lkpReltnshipToIncidentId>546648</lkpReltnshipToIncidentId>
-                <lkpIncidentTypeId>546609</lkpIncidentTypeId>
+                <lkpReltnshipToIncidentId>545648</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546601</lkpIncidentTypeId>
                 <ageMths>5</ageMths>
                 <weightKgs>5.44</weightKgs>
                 <lkpGenderId>52392</lkpGenderId>
