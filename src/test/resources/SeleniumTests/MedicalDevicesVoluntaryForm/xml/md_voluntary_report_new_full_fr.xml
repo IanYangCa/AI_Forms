@@ -18,7 +18,7 @@
     </submission>
     <submitter>
         <lkpContactContextId>548667</lkpContactContextId>
-        <organizationName>Importer ABC</organizationName>
+        <organizationName>Civic Hospital</organizationName>
         <address>500 March Rd.</address>
         <city>Montreal</city>
         <postalCode>L3L 3L3</postalCode>
@@ -54,7 +54,7 @@
             </manufacturer>
             <retailer>
                 <lkpContactContextId>51747</lkpContactContextId>
-                <organizationName>Importer Q</organizationName>
+                <organizationName>Walmart</organizationName>
                 <address>230 Cooper St.</address>
                 <city>Saskatoon</city>
                 <postalCode>P0P 3P3</postalCode>
@@ -106,7 +106,7 @@
             <productBrandName>Gabapentin en solution orale - Neurontin</productBrandName>
             <productLicenseNumber>7654321</productLicenseNumber>
             <modelNumber>NBC 31722-221-05</modelNumber>
-            <serialNumber>sdfsdf</serialNumber>
+            <serialNumber>987654321</serialNumber>
             <batchNumber>500</batchNumber>
             <upc>456485138515</upc>
             <dateCode>2015-10-01</dateCode>
