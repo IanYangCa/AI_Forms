@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.hc-sc.gc.ca/schema/MD-IM-0005.08">
+    <form>
+        <formIdentifier>MD-IM-0005.08</formIdentifier>
+        <formLang>512051</formLang>
+    </form>
+    <report>
+        <lkpReportTypeId>52387</lkpReportTypeId>
+        <lkpPurposeId>545629</lkpPurposeId>
+    </report>
+    <submission>
+        <lkpCaseSubtypeId>543762</lkpCaseSubtypeId>
+        <lkpCaseTypeId>543759</lkpCaseTypeId>
+        <prgrmId>3</prgrmId>
+        <subjectDefId>1</subjectDefId>
+        <lkpSubmissionTypeId>1538</lkpSubmissionTypeId>
+    </submission>
+    <submitter>
+        <lkpContactContextId>538270</lkpContactContextId>
+        <organizationName>Walmat</organizationName>
+        <address>100 Terry Fox Drive</address>
+        <city>Kanata</city>
+        <postalCode>K2V 0A0</postalCode>
+        <country>Canada</country>
+        <provinceRegion>Ontario</provinceRegion>
+        <personName>Hello Kitty</personName>
+        <titleWithinOrganization>CEO</titleWithinOrganization>
+        <telephoneNumber>613-999-9999</telephoneNumber>
+        <faxNumber>613-666-6666</faxNumber>
+        <email>hello.kitty@walmart.ca</email>
+        <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+    </submitter>
+    <incident>
+        <incidentDescription>Incidents happened.</incidentDescription>
+        <lkpNatureOfComplaintId>542394</lkpNatureOfComplaintId>
+    </incident>
+    <devices>
+        <device>
+            <manufacturer>
+                <lkpContactContextId>51751</lkpContactContextId>
+            </manufacturer>
+            <retailer>
+                <lkpContactContextId>51747</lkpContactContextId>
+            </retailer>
+            <productBrandName>Product 001</productBrandName>
+            <caseNo>2016-000078</caseNo>
+        </device>
+    </devices>
+</package>
