@@ -184,9 +184,17 @@ formApp.directive('checkReporterType', function() {
 		        if (thisElementVal == 51751)
 		        {
 		        	scope.manufacturer = {};
-		        } else {
 		        	scope.manufacturer.lkpContactContextId = '51751';
-		        }
+		        } 
+		       // importer or importer on behalf of the manufacturer
+	           else if(thisElementVal == 51749 || thisElementVal == 545597) {
+	            	$(scope.devices.device).each(function() {
+	            		$(this.organizations).each(function() {
+		            		this.organization = [{"lkpContactContextId":"51749"}];	            		
+		            	});            		
+	            	});
+	            }
+		        
 	    	});
 	    }
 	}
@@ -457,7 +465,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     // Start: handle adding/removing devices.
     $scope.devices = {};
     
-    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
+    $scope.devices.device=[{'organizations':{'organization':[{}]}}];
 	$scope.devices.device.organizations={};
 	$scope.devices.device.organizations.organization=[{}];
     
