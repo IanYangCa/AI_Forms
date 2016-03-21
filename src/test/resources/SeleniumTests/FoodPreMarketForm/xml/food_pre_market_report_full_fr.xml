@@ -5,7 +5,8 @@
         <formLang>512052</formLang>
     </form>
     <report>
-        <lkpPurposeId>545626</lkpPurposeId>
+        <lkpPurposeId>545629</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
     </report>
     <submission>
         <lkpCaseTypeId>527061</lkpCaseTypeId>
@@ -31,7 +32,7 @@
     </submitter>
     <contacts>
         <contact>
-            <lkpContactContextId>51746</lkpContactContextId>
+            <lkpContactContextId>531062</lkpContactContextId>
             <organizationName>Food Company No. 1</organizationName>
             <address>100 Noname Rd.</address>
             <city>New York</city>

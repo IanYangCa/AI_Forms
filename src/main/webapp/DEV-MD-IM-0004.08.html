@@ -468,9 +468,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         </div>
         <div class="row">
              <div class="col-sm-10">
-                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">Si le rappel a été lancé dans d'autres juridictions, lister énumérer les juridictions et la date à laquelle le rappel a été lancé</span></label><br>
+                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">Si le rappel a été lancé dans d'autres juridictions, énumérez les juridictions et la date à laquelle le rappel a été lancé</span></label><br>
 	                    <small>Caractères restants : <span>{{2000-incident.otherRecallJurisdictionsTxt.length}}</span></small>
-	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="Si le rappel a été lancé dans d'autres juridictions, énumérer les juridictions et la date à laquelle le rappel a été lancé" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="Si le rappel a été lancé dans d'autres juridictions, énumérez les juridictions et la date à laquelle le rappel a été lancé" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>
               </div>
          </div>
@@ -583,8 +583,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                 </div>	
 	                           
 				 </fieldset>
-			     <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
-			     <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
+				 <div ng-show="submitter.lkpContactContextId==51751">
+			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
+			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
@@ -726,12 +727,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 				        	  	</div>
 				     	   </div>			   		  	   		   		  
 			   		  </div>			   		
+			   	   </div>
 			   	 </div>
 			   	 <div>
 				   	 <div>
 				   		  <div>
-			        		   <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter un importateur</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
+			        		   <div ng-show="submitter.lkpContactContextId==51751">
+			        		   		<button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter un importateur</button>           			  			
+			        	       </div>
+			        	       <div ng-show="{{devices.device.length > 1}}">
+			        	       		<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 

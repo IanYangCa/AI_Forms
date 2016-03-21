@@ -223,8 +223,8 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.affectedPerson_lkpIncidentTypeId_1[2]</td>
-	<td>label=Inconnu</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_1[1]</td>
+	<td>label=Possibilité de décès ou de blessure grave</td>
 </tr>
 <tr>
 	<td>select</td>
