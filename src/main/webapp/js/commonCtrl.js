@@ -1611,7 +1611,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				{
 					return 1;
 				}
-				else if(totalFileSize.size+ size>100000000)
+				else if(totalFileSize.size+ size>70000000)
 				{
 					return 2;
 				}

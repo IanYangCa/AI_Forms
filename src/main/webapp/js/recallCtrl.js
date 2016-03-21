@@ -187,6 +187,7 @@ formApp.directive('checkReporterType', function() {
 		        } else {
 		        	scope.manufacturer.lkpContactContextId = '51751';
 		        }
+		       
 	    	});
 	    }
 	}

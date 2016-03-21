@@ -290,6 +290,7 @@ formApp.directive('checkReportType', function() {
 		      					angular.element("input[id='report_purpose_4']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
+		      					
 		      				} else {
 		      					// report type is "new", final report is NOT valid on its own.
 		      					reportPurposeObject[3].isSelected = false;
@@ -301,7 +302,7 @@ formApp.directive('checkReportType', function() {
 		      					angular.element("input[id='report_purpose_5']").prop("disabled", true);
 		      					angular.element("input[id='report_purpose_6']").prop("disabled", true);
 		      				}	
-		      				isShowFinalDateField = true;
+		      				isShowFinalDateField = false;
 		      		} else {
 		      			if (arrayIdsMap.indexOf("545640") > -1) {
 			      			// incident report 
@@ -336,6 +337,7 @@ formApp.directive('checkReportType', function() {
 							angular.element("input[id='report_purpose_1']").prop("disabled", true);
 						 	angular.element("input[id='report_purpose_2']").prop("disabled", true);
 						 	angular.element("input[id='report_purpose_3']").prop("disabled", false);
+							isShowFinalDateField = true;
 		      			} else if (arrayIdsMap.indexOf("545635") > -1) {
 		      				// prelim 30-day
 		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
@@ -345,6 +347,7 @@ formApp.directive('checkReportType', function() {
 		      				angular.element("input[id='report_purpose_1']").prop("disabled", false);
 		      				angular.element("input[id='report_purpose_2']").prop("disabled", true);
 		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      				isShowFinalDateField = true;
 		      			} else if (arrayIdsMap.indexOf("545636") > -1) {
 		      				// outside Canada
 		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
@@ -354,10 +357,11 @@ formApp.directive('checkReportType', function() {
 		      				angular.element("input[id='report_purpose_1']").prop("disabled", true);
 		      				angular.element("input[id='report_purpose_2']").prop("disabled", false);
 		      				angular.element("input[id='report_purpose_3']").prop("disabled", false);
+		      				isShowFinalDateField = true;
 		      			} 
 		      			
 		      			if (arrayIdsMap.indexOf("545637") > -1) {
-	      					isShowFinalDateField = true;
+	      					isShowFinalDateField = false;
 	      				}
 		      		}
 			
@@ -416,11 +420,10 @@ formApp.directive('checkBoxList', function() {
 										isMatch6=true;
 
 	    	    					}
-									//if the checkbox selected is final report
-									if(val.isSelected && val.id=='545637')
-									{
+									if(val.isSelected!='545637' && val.isSelected!='545629' && val.isSelected!='545640' && val.isSelected!='546558')
+										{
 										isMatch4=true;
-									}
+										}
 	    		 				}
 							});	
 								if(isMatch6)
@@ -462,6 +465,7 @@ formApp.directive('checkBoxList', function() {
 								}
 								else
 								{
+									scope.investigation.predictedFinalDate ="";
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
 		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
@@ -480,8 +484,11 @@ formApp.directive('checkBoxList', function() {
 										 {
 											 scope.investigation.predictedFinalDate ="";
 										 }
-								}
+								}								
 	           });
+	    		  
+	    		    	
+	    		 
 	    }
 	  };
 	});
