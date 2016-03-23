@@ -150,87 +150,89 @@ formApp.directive('checkReporterType', function() {
 				{
 					requiredMessage=scope.requiredMessageF;
 			   	} 	
-		//Do not run this directive if the form is autofill.
+			    
+			    //Do not run this directive if the form is autofill.
 				if(!scope.isAutoFillForReporterType)
 				{
-			    
-			    // agent
-			    if(thisElementVal == 538276)
-			    {
-			    	$(scope.devices.device).each(function() {
-			    		this.manufacturer = {};
-			    	});
-			    }
-		        
-			    // health care provider
-		        else if (thisElementVal == 538274)
-		        {
-					scope.complainant = {};
-					scope.investigation = {};
-					scope.submitter.organizationIdentifier = "";
-					scope.investigation.predictedFinalDate ="";
-					scope.investigation.investigativeActionsTimeline = "";
-					$(scope.devices.device).each(function() {
-		        		this.manufacturer = {};
-		   			});
-	
-		        }
-			    
-			    // importer or importer on behalf of the manufacturer
-	            else if(thisElementVal == 51749 || thisElementVal == 545597)
-	    	    {
-	            	angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
-	            	angular.element("#manufacturer_organizationName").prop("required", true);  
-	            	angular.element("#manufacturer_organizationIdentifier").prop("required", true);
-	            	angular.element("#manufacturer_personName").prop("required", true);
-	            	angular.element("#manufacturer_telephoneNumber").prop("required", true);
-	              	
-	            	angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
-	            	angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
-	            	angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
-	            	angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
-	            	angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
-            	 
-	            	if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
-	            	{
-	            		angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
-	            	}
-	            	if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
-	            	{
-	            		angular.element("label[for='manufacturer_organizationName']").addClass("required");
-	            	}
-	            	if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
-	            	{
-	            		angular.element("#manufacturer_organizationIdentifier").addClass("required");
-	            	}
-	            	if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
-	            	{
-	            		angular.element("label[for='manufacturer_personName']").addClass("required");
-	            	}
-	            	if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
-	            	{
-	            		angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
-	            	}
-	            	
-	            	$(scope.devices.device).each(function() {
-	            		this.manufacturer = {};
-	            		this.manufacturer.lkpContactContextId = '51751';
-	            	});
-	    	    }
-			    
-			    // manufacturer
-	            else if(thisElementVal==51751)
-	            { 
-	            	$(scope.devices.device).each(function() {
-	            		this.manufacturer = {};
-	            	});
-	            }
+				    // agent
+				    if(thisElementVal == 538276)
+				    {
+				    	$(scope.devices.device).each(function() {
+				    		this.manufacturer = {};
+				    	});
+				    }
+			        
+				    // health care provider
+			        else if (thisElementVal == 538274)
+			        {
+						scope.complainant = {};
+						scope.investigation = {};
+						scope.submitter.organizationIdentifier = "";
+						scope.investigation.predictedFinalDate ="";
+						scope.investigation.investigativeActionsTimeline = "";
+						$(scope.devices.device).each(function() {
+			        		this.manufacturer = {};
+			   			});
+		
+			        }
+				    
+				    // importer or importer on behalf of the manufacturer
+		            else if(thisElementVal == 51749 || thisElementVal == 545597)
+		    	    {
+		            	// Temporarily commented out this section of code because it seems it is not in use.
+//		            	angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
+//		            	angular.element("#manufacturer_organizationName").prop("required", true);  
+//		            	angular.element("#manufacturer_organizationIdentifier").prop("required", true);
+//		            	angular.element("#manufacturer_personName").prop("required", true);
+//		            	angular.element("#manufacturer_telephoneNumber").prop("required", true);
+//		              	
+//		            	angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
+//		            	angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
+//		            	angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
+//		            	angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
+//		            	angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
+//	            	 
+//		            	if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
+//		            	{
+//		            		angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
+//		            	}
+//		            	if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
+//		            	{
+//		            		angular.element("label[for='manufacturer_organizationName']").addClass("required");
+//		            	}
+//		            	if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
+//		            	{
+//		            		angular.element("#manufacturer_organizationIdentifier").addClass("required");
+//		            	}
+//		            	if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
+//		            	{
+//		            		angular.element("label[for='manufacturer_personName']").addClass("required");
+//		            	}
+//		            	if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
+//		            	{
+//		            		angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
+//		            	}
+		            	
+		            	$(scope.devices.device).each(function() {
+		            		this.manufacturer = {};
+		            		this.manufacturer.lkpContactContextId = '51751';
+		            	});
+		    	    }
+				    
+				    // manufacturer
+		            else if(thisElementVal == 51751)
+		            { 
+		            	$(scope.devices.device).each(function() {
+		            		this.manufacturer = {};
+		            	});
+		            }
 			  
 				}
-//				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
-//				//after autofill process is complete.
+				
+				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
+				//after autofill process is complete.
 
-				  scope.isAutoFillForReporterType=false;
+				scope.isAutoFillForReporterTyp e= false;
 	    	});
 	    }
 	}
@@ -701,7 +703,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.devices.device.organizations.organization = [{}];
     
 	$scope.addDevice = function () {
-	  $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturer':{}});
+	    $scope.devices.device.push({'organizations':{'organization':[{}]},'manufacturer':{}});
+	    
+	    // 51749: Importer; 545597: Importer on behalf of the manufacturer
+	    if ($scope.submitter.lkpContactContextId != null && $scope.submitter.lkpContactContextId != '' && 
+            ($scope.submitter.lkpContactContextId == '51749'  || $scope.submitter.lkpContactContextId == '545597'))
+	    {
+	    	var currentSize = $scope.devices.device.length;
+	    	
+	    	$scope.devices.device[currentSize - 1].manufacturer = {};
+	    	$scope.devices.device[currentSize - 1].manufacturer.lkpContactContextId = '51751';	    	
+	    }
     };
     
     $scope.deleteDevice = function (index) {
