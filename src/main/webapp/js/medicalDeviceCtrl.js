@@ -232,7 +232,7 @@ formApp.directive('checkReporterType', function() {
 				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
 				//after autofill process is complete.
 
-				scope.isAutoFillForReporterTyp e= false;
+				scope.isAutoFillForReporterType = false;
 	    	});
 	    }
 	}
