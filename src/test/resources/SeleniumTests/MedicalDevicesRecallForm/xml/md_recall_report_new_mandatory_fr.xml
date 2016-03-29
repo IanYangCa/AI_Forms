@@ -27,6 +27,9 @@
         <personName>Kim Doe</personName>
         <telephoneNumber>333-888-7894</telephoneNumber>
     </submitter>
+    <manufacturer>
+        <lkpContactContextId>51751</lkpContactContextId>
+    </manufacturer>
     <incident>
         <incidentDescription>Je ne connais pas la raison.</incidentDescription>
     </incident>
