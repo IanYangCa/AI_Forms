@@ -302,15 +302,14 @@
               </div>
          </div>
          <div><h3>Énoncé de confidentialité</h3></div>
-         <p><small>Énoncé de confidentialité : Toute information relative à l’identité du plaignant
+         <p><small>Toute information relative à l'identité du plaignant
 					ou du déclarant, sont protégés comme renseignements personnels en vertu de
 					la <em>Loi sur la protection des renseignements personnels</em> et, dans les cas de
 					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
 					Pour en savoir davantage sur les renseignements personnels recueillis dans le
 					cadre de ce programme, veuillez consulter le document suivant : Fichier de
-					renseignements personnels; Santé Canada; Direction générale des produits
-					de santé et des aliments; Système de déclaration des incidents; SCan PPU
-					415</small>
+					renseignements personnels; Santé Canada; Matériel médical à usage humain; Programme de déclaration 
+					d'incidents relatifs au matériel médical; SC PPU 415.</small>
 		</p>
          
     </div>
@@ -658,8 +657,8 @@
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
-	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name"> Nom de l’instrument</span> <strong class="required">(obligatoire)</strong></label>
-	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Nom de l’instrument" rows="1" cols="60" maxlength="100"></textarea>
+	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name"> Nom de l'instrument</span> <strong class="required">(obligatoire)</strong></label>
+	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Nom de l'instrument" rows="1" cols="60" maxlength="100"></textarea>
 	                      </div>
                      </div>
                 </div>
@@ -800,7 +799,7 @@
         			  <div class="panel-heading"><h3 class="panel-title">Fabricant</h3></div>
           	          <div class="panel-body">
 			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" ng-init="device.manufacturer.lkpContactContextId='51751'" value="51751" set-required-status required>
+			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" value="" set-required-status required>
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$index}}" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span> <strong class="required">(obligatoire)</strong></label>
 					                     <textarea class="form-control" id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" ng-model="device.manufacturer.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60" set-required-status required></textarea>					                    
