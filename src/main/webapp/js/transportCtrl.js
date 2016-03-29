@@ -2,6 +2,29 @@ var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	
+	//This is to watch the value changes for the totalFileSize scope variable that tracks the size of the total number of documents uploaded to the form
+	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have at least one document attached to the form.
+	 $scope.$watch('totalFileSize', function( newValue, oldValue ){		   
+		   angular.element("#document_size_temp").val(newValue.size);		  
+		   if(newValue.size!=oldValue.size)
+		   {
+			   angular.element( "#document_size_temp").focus();
+			   var numberOfDocs=$scope.documents.document.length;
+				if(newValue.size==0)
+				{
+					angular.element("#admin_submitOption").focus();
+				}
+				else
+				{
+					numberOfDocs=numberOfDocs-1;
+					$timeout(function () {		        		
+						angular.element("#document_fileDataUrl_" + numberOfDocs).focus();
+					});
+				}
+
+		   }			
+		  }, true);
 	 //new
 	  $scope.isAutoFill=false; 
 	var tempMap =commonCtrlMethods.retrieveUuid();
@@ -84,22 +107,126 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
     //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
+//    $scope.lstPrograms= [
+//        {"id": "1", "name": "Consumer Product Safety"},                
+//        {"id": "1", "name": "Cosmetics"},
+//        {"id": "2", "name": "Pre-market Food"},
+//        {"id": "3", "name": "Drugs and Natural Health Products"},
+//        {"id": "3", "name": "Medical Devices"}
+//    ];
+//    
+//    $scope.lstProgramsF= [
+//        {"id": "2", "name": "Alimentation pré-marché"},
+//        {"id": "1", "name": "Cosmétiques"},
+//        {"id": "3", "name": "Instruments médicaux"},
+//        {"id": "3", "name": "Médicaments et produits de santé naturels"},
+//        {"id": "1", "name": "Sécurité des produits de consommation"}               
+//    ];
     $scope.lstPrograms= [
-        {"id": "1", "name": "Consumer Product Safety"},                
-        {"id": "1", "name": "Cosmetics"},
-        {"id": "2", "name": "Pre-market Food"},
-        {"id": "3", "name": "Drugs and Natural Health Products"},
-        {"id": "3", "name": "Medical Devices"}
-    ];
+{"id": "1", "name": "Consumer Product Safety"},
+{"id": "3", "name": "Health Products"},
+{"id": "2", "name": "Pre-market Food"}
+];
+
+$scope.lstProgramsF= [
+{"id": "2", "name": "Alimentation pré-marché"},
+{"id": "3", "name": "Produits de santé"},
+{"id": "1", "name": "Sécurité des produits de consommation"}
+]; 
+
+$scope.lstDocumentTypesFood= [
+{"id": "52023", "name": "Correspondence"},
+{"id": "52089", "name": "Other"}
+
+]; 
+$scope.lstDocumentTypesProductSafety= [
+{"id": "52020", "name": "Advertisement"},
+{"id": "52023", "name": "Correspondence"},
+{"id": "520067", "name": "Cosmetic Notifications"},
+{"id": "52027", "name": "Distribution Records (S13)"},
+{"id": "52030", "name": "Evidence of Safety"},
+{"id": "52052", "name": "Image - Incident"},
+{"id": "52053", "name": "Image - Location"},
+{"id": "52054", "name": "Image - Product"},
+{"id": "52055", "name": "Import Information"},
+{"id": "52056", "name": "Incident Report - Consumer"},
+{"id": "52057", "name": "Incident Report - Industry"},
+{"id": "52060", "name": "Label - Marketplace"},
+{"id": "52061", "name": "Label - Text"},
+{"id": "52069", "name": "Product Specifications"},
+{"id": "52070", "name": "Proof of Accreditation"},
+{"id": "52071", "name": "Proof of Certification"},
+{"id": "52072", "name": "Proof of Standards Compliance"},
+{"id": "52074", "name": "Recall - Foreign"},
+{"id": "52086", "name": "Storage Information"},
+{"id": "52087", "name": "Test data"},
+{"id": "52088", "name": "Transport Information"},
+{"id": "52089", "name": "Other"}
+]; 
+
+$scope.lstDocumentTypesHealthProducts= [
+{"id": "545688", "name": "Consolidated Recall Report"},
+{"id": "52023", "name": "Correspondence"},
+{"id": "538290", "name": "General"},
+{"id": "538291", "name": "Image"},
+{"id": "542565", "name": "Image - Product Advertising"},
+{"id": "542564", "name": "Image - Product Label"},
+{"id": "548669", "name": "Lab Analysis"},
+{"id": "538292", "name": "Letter"},
+{"id": "545598", "name": "Recall Communication"},
+{"id": "545689", "name": "Recall Distribution Information"},
+{"id": "545599", "name": "Recall Risk Evaluation Report"},
+{"id": "545690", "name": "Recall Strategy"},
+{"id": "538288", "name": "Other Documents"},
+{"id": "52089", "name": "Other"}
+]; 
     
-    $scope.lstProgramsF= [
-        {"id": "2", "name": "Alimentation pré-marché"},
-        {"id": "1", "name": "Cosmétiques"},
-        {"id": "3", "name": "Instruments médicaux"},
-        {"id": "3", "name": "Médicaments et produits de santé naturels"},
-        {"id": "1", "name": "Sécurité des produits de consommation"}               
-    ];
-    
+
+$scope.lstDocumentTypesFoodF= [
+{"id": "52023", "name": "Correspondance"},
+{"id": "52089", "name": "Autre"}
+]; 
+$scope.lstDocumentTypesProductSafetyF= [  	     
+                                        {"id": "52023", "name": "Correspondance"},
+                                        {"id": "520067", "name": "Déclaration de cosmétique"},
+                                        {"id": "52087", "name": "Données d'essai"},
+                                        {"id": "52027", "name": "Dossiers de distribution (S13)"},
+                                        {"id": "52060", "name": "Étiquette - Marché"},                
+                                        {"id": "52061", "name": "Étiquette - Texte"},       
+                                        {"id": "52086", "name": "Information sur le stockage"},
+                                        {"id": "52088", "name": "Information sur le transport"},
+                                        {"id": "52055", "name": "Information sur l'importation"},
+                                        {"id": "52052", "name": "Image - Incident"},
+                                        {"id": "52053", "name": "Image - Localisation"},
+                                        {"id": "52054", "name": "Image - Produit"},
+                                        {"id": "52070", "name": "Preuve d'accréditation"},
+                                        {"id": "52030", "name": "Preuve d'innocuité"},
+                                        {"id": "52071", "name": "Preuve de certification"},
+                                        {"id": "52072", "name": "Preuve de conformité aux normes"},
+                                        {"id": "52020", "name": "Publicité"},
+                                        {"id": "52074", "name": "Rappel - Affaires Étrangères"},
+                                        {"id": "52056", "name": "Rapport d'incident - Consommateur"},
+                                        {"id": "52057", "name": "Rapport d'incident - Industrie"},      
+                                        {"id": "52069", "name": "Spécifications du produit"}, 
+                                        {"id": "52089", "name": "Autre"}
+                                   ]; 
+
+$scope.lstDocumentTypesHealthProductsF= [
+                                         {"id": "548669", "name": "Analyse de laboratoire"},
+                                         {"id": "545598", "name": "Communication de rappel"},
+                                         {"id": "52023", "name": "Correspondance"},
+                                         {"id": "538290", "name": "Général"},
+                                         {"id": "538291", "name": "Image"},
+                                         {"id": "542564", "name": "Image - Étiquette du produit"},
+                                         {"id": "542565", "name": "Image - Publicité du produit"},
+                                         {"id": "545689", "name": "Information sur distribution du rappel"},
+                                         {"id": "538292", "name": "Lettre"},
+                                         {"id": "545688", "name": "Rapport consolidé du rappel"},
+                                         {"id": "545599", "name": "Rapport d'évaluation des risques lié au rappel"},
+                                         {"id": "545690", "name": "Stratégie du rappel"},
+                                         {"id": "538288", "name": "Autres documents"},
+                                         {"id": "52089", "name": "Autre"}                  
+                                    ]; 
     $scope.lstReleaseInfo= [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"}
@@ -271,7 +398,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
  }]);
+function validateTotalNumberDocuments(groupClassName,errorMessage) {
+	var value=$("#document_size_temp").val();	
+	var valueInt=parseInt(value);
 
+	$.validator.addMethod("testing", function(valueInt, element) {
+		if(valueInt==0 || valueInt=="")
+		{
+			return false;
+		}
+		else
+		{
+			return true;
+		}
+	}, errorMessage);
+	$("." + groupClassName).each(function () {
+		$(this).rules('add', {	
+			testing:true
+		});
+	});
+
+}
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
     if (typeof event == 'undefined') {

@@ -259,7 +259,11 @@ return {
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Additional Documents Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
+			//$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
+			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
+			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
+			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
+			
 			$scope.DocumentsTitle="Documents and Pictures - Section 3";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
@@ -283,7 +287,11 @@ return {
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
+			//$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
+			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
+			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
+			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
+			
 			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
@@ -668,6 +676,7 @@ angular.module('commonCtrl').directive('commonDocumentSize', function() {
 angular.module('commonCtrl').directive('commonRemoveDocument', function() {
 	return{templateUrl:'formTemplates/DocumentRemove.html'};
 });
+
 angular.module('commonCtrl').directive('commonDocumentsMain',function()
 {
 	return{templateUrl:'formTemplates/DocumentsMain.html'};
@@ -680,6 +689,11 @@ angular.module('commonCtrl').directive('commonDocumentsMainRecall',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainRecall.html'};
 		});
+angular.module('commonCtrl').directive('commonDocumentsMainTransport',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMainTransport.html'};
+		});
+
 angular.module('commonCtrl').directive('commonDocumentsMainBodyPanel',function()
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBody.html'};
@@ -688,6 +702,12 @@ angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelRecall',func
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyRecall.html'};						
 });
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelTransport',function()
+{
+	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyTransport.html'};						
+});
+
+
 angular.module('commonCtrl').directive('commonDocumentsMainBrowseButton',function()
 {
 	return{	templateUrl:'formTemplates/DocumentsMain_BrowseButton.html'};	
