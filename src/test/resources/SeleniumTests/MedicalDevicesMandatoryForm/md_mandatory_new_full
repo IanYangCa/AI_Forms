@@ -786,11 +786,6 @@
 	<td>id=investigation_correctiveMeasureExplanation</td>
 	<td>No corrective actions.</td>
 </tr>
-<tr>
-	<td>type</td>
-	<td>id=investigation_predictedFinalDate</td>
-	<td>2015-06-30</td>
-</tr>
 </tbody></table>
 </body>
 </html>

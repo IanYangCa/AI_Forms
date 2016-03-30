@@ -195,6 +195,5 @@
         <investigativeActionsTimeline>Investigation actions are to be entered soon.</investigativeActionsTimeline>
         <rootCause>No root cause.</rootCause>
         <correctiveMeasureExplanation>No corrective actions.</correctiveMeasureExplanation>
-        <predictedFinalDate>2015-06-30</predictedFinalDate>
     </investigation>
 </package>
