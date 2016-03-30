@@ -429,7 +429,10 @@ formApp.directive('checkBoxList', function() {
 									if(val.isSelected!='545637' && val.isSelected!='545629' && val.isSelected!='545640' && val.isSelected!='546558')
 										{
 										isMatch4=true;
-										 scope.investigation.predictedFinalDate ="";
+										if(scope.investigation!=undefined || scope.investigation!=null)
+										 {
+											 scope.investigation.predictedFinalDate ="";
+										 }
 										}
 									
 	    		 				}
