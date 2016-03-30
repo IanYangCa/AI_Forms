@@ -2524,6 +2524,9 @@ if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
 	{
 		 window.navigator.msSaveBlob(blobObj, filename); 
 	}
+	//used to test saving files and the releasing the blob
+	blobObj=null;
+	window.URL.revokeObjectURL();
    
 }
 };

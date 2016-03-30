@@ -420,12 +420,18 @@ formApp.directive('checkBoxList', function() {
 	    	    					if(val.isSelected && val.id=='545629')
 	    	    					{
 										isMatch6=true;
+										 if(scope.investigation!=undefined || scope.investigation!=null)
+										 {
+											 scope.investigation.predictedFinalDate ="";
+										 }
 
 	    	    					}
 									if(val.isSelected!='545637' && val.isSelected!='545629' && val.isSelected!='545640' && val.isSelected!='546558')
 										{
 										isMatch4=true;
+										 scope.investigation.predictedFinalDate ="";
 										}
+									
 	    		 				}
 							});	
 								if(isMatch6)
