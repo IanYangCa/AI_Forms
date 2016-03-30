@@ -64,7 +64,7 @@ formApp.directive('setRequiredStatus', [
             	 angular.element("#manufacturer_personName").prop("required", false);
             	 angular.element("#manufacturer_telephoneNumber").prop("required", false);
             	 angular.element("#incident_otherCountry").prop("required",false);
-				 angular.element("#investigation_predictedFinalDate").prop("required", false);
+//				 angular.element("#investigation_predictedFinalDate").prop("required", false);
 				 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
              }
            };
@@ -168,7 +168,7 @@ formApp.directive('checkReporterType', function() {
 						scope.complainant = {};
 						scope.investigation = {};
 						scope.submitter.organizationIdentifier = "";
-						scope.investigation.predictedFinalDate ="";
+						scope.investigation.predictedFinalDate =null;
 						scope.investigation.investigativeActionsTimeline = "";
 						$(scope.devices.device).each(function() {
 			        		this.manufacturer = {};
@@ -422,7 +422,7 @@ formApp.directive('checkBoxList', function() {
 										isMatch6=true;
 										 if(scope.investigation!=undefined || scope.investigation!=null)
 										 {
-											 scope.investigation.predictedFinalDate ="";
+											 scope.investigation.predictedFinalDate =null;
 										 }
 
 	    	    					}
@@ -431,7 +431,7 @@ formApp.directive('checkBoxList', function() {
 										isMatch4=true;
 										if(scope.investigation!=undefined || scope.investigation!=null)
 										 {
-											 scope.investigation.predictedFinalDate ="";
+											 scope.investigation.predictedFinalDate =null;
 										 }
 										}
 									
@@ -442,14 +442,14 @@ formApp.directive('checkBoxList', function() {
 										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);	
 										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html("");
 								
-		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
-										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
-										 
-										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-										 {
-											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
-											
-										 }
+//		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
+//										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
+//										 
+//										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+//										 {
+//											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
+//											
+//										 }
 										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
@@ -457,43 +457,43 @@ formApp.directive('checkBoxList', function() {
 										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
 										 if(scope.investigation!=undefined || scope.investigation!=null)
 										 {
-											 scope.investigation.predictedFinalDate ="";
+											 scope.investigation.predictedFinalDate =null;
 										 }
 										 
 										 
 								}
-								else if(isMatch4)
-								{
-								
-									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
-									 
-			    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
-											if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-											 {
-												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
-												
-											 }
-								}
+//								else if(isMatch4)
+//								{
+//								
+//									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
+//									 
+//			    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
+//											if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+//											 {
+//												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
+//												
+//											 }
+//								}
 								else
 								{
-									scope.investigation.predictedFinalDate ="";
+									//scope.investigation.predictedFinalDate ="";
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
-		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
-										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
+//		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
+//										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
 										 
-										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-										 {
-											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
-											
-										 }
+//										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+//										 {
+//											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
+//											
+//										 }
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
 										 }
 										 if(scope.investigation!=undefined || scope.investigation!=null)
 										 {
-											 scope.investigation.predictedFinalDate ="";
+											 scope.investigation.predictedFinalDate =null;
 										 }
 								}								
 	           });
