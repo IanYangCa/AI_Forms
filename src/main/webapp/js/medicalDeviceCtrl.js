@@ -165,7 +165,6 @@ formApp.directive('checkReporterType', function() {
 				    // health care provider
 			        else if (thisElementVal == 538274)
 			        {
-						scope.complainant = {};
 						scope.investigation = {};
 						scope.submitter.organizationIdentifier = "";
 						scope.investigation.predictedFinalDate =null;

@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">md_mandatory_new_importer</td></tr>
 </thead><tbody>
 <tr>
-	<td>type</td>
-	<td>id=report_submitterFileNumber</td>
-	<td>001</td>
-</tr>
-<tr>
 	<td>click</td>
 	<td>id=report_purpose_0</td>
 	<td></td>

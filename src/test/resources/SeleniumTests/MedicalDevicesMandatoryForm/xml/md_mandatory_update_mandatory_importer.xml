@@ -10,7 +10,6 @@
             <lkpPurposeId>545634</lkpPurposeId>
             <lkpPurposeId>545637</lkpPurposeId>
         </reportPurposes>
-        <submitterFileNumber>001</submitterFileNumber>
     </report>
     <submission>
         <lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
@@ -52,6 +51,5 @@
     </devices>
     <investigation>
         <investigativeActionsTimeline>The investigation will be finished soon.</investigativeActionsTimeline>
-        <predictedFinalDate>2016-03-22</predictedFinalDate>
     </investigation>
 </package>
