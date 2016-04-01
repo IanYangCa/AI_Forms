@@ -43,7 +43,14 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			  }
     			  else if(value!=null && key.indexOf("lkp")!=-1)
 			     {
-			       	value=value.toString();
+    				  if(value==0 || value=="0")
+	    				  {
+	    					  value=null;
+	    				  }
+	    				  else
+	    				  {
+	    					  value=value.toString();
+	    				  }
 			     }
     			 return value;
     		});//end of parse

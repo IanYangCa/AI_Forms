@@ -32,7 +32,15 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			  }
     			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
 			     {
+
+    				  if(value==0 || value=="0")
+    				  	    				  {
+    				  	    					  value=null;
+    				  	    				  }
+    				  	    				  else
+    				  	    				  {
 			       	value=value.toString();
+			     }
 			     }
     			 return value;
     		});//end of parse
@@ -676,9 +684,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     };
     
     $scope.submitForm = function() {
-   	 	$("#hcform").data("validator").settings.submitHandler = function () {
-   	 		$scope.exportModel();
-   	 	};
+    		$("#hcform").data("validator").settings.submitHandler = function () {
+       	 		$scope.exportModel();
+       	 	};
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
