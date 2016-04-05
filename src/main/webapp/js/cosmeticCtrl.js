@@ -135,7 +135,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    			  }
 		    			  else if(value!=null && key.indexOf("lkp")!=-1)
 	    			     {
+
+		    				  if(value==0 || value=="0")
+		    				  	    				  {
+		    				  	    					  value=null;
+		    				  	    				  }
+		    				  	    				  else
+		    				  	    				  {
 	    			       	value=value.toString();
+	    			     }
 	    			     }
 		    			 return value;
 		    		});//end of parse
@@ -182,7 +190,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			  }
 	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
     			     {
+
+	    				  if(value==0 || value=="0")
+	    				  	    				  {
+	    				  	    					  value=null;
+	    				  	    				  }
+	    				  	    				  else
+	    				  	    				  {
     			       	value=value.toString();
+    			     }
     			     }
 	    			 return value;
 	    		});//end of parse

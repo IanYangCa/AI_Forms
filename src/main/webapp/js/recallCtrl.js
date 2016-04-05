@@ -330,7 +330,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			  }
 	    			  else if(value!=null && key.indexOf("lkp")!=-1)
 				     {
+
+	    				  if(value==0 || value=="0")
+	    				  	    				  {
+	    				  	    					  value=null;
+	    				  	    				  }
+	    				  	    				  else
+	    				  	    				  {
 				       	value=value.toString();
+				     }
 				     }
 	    			 return value;
 	    		});//end of parse
@@ -402,6 +410,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						for (var i = 0; i < caseNoArrayLength; i++) {
 							$scope.devices.device[i].caseNo = caseNumbers[i];
 						}
+					}
+				}
+				//This else statement will be active when importing an hcxs file with case no's already existing
+				//Please note that the $scope.form.assignCaseNo will not be filled when a form is imported
+				else
+				{
+					for (var i = 0; i < deviceArrayLength; i++) {
+						if($scope.devices.device[i].assignCaseNo!="" && $scope.devices.device[i].assignCaseNo!=undefined && $scope.devices.device[i].assignCaseNo!=null)
+							{
+								$scope.devices.device[i].caseNo = $scope.devices.device[i].assignCaseNo;
+							}						
 					}
 				}
 	    	} else {

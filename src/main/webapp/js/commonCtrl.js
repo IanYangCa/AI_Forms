@@ -2089,7 +2089,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var jsonBuffer = reader.result;
 							try{
 	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
-	                                if(key.indexOf("Date") != -1) {
+	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                    value = new Date(value);
 	                                }
 	                                return value;
