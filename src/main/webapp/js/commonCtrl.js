@@ -1768,11 +1768,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     	if (language == "en") { 
 		     		alertMsg1 = "Online submission was successful. Assigned Case Number(s) is/are: ";
 		     		alertMsg2 = " and assigned Submission Number is: ";
-		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg4 = "Online submission failed: ";
+		     		alertMsg5 = "Online submission failed. Case Number(s) does not exist: ";
 		  	 	} else	{  
 		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
-		  	 		alertMsg3="La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg3 = "La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
+		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
 		     	
 				var formData = {};
@@ -1792,9 +1796,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					 	var sectionsArr = sectionLst.split('.');
 					 	var section= formData[sectionsArr[0]];
 					 	//Retrieve reference to last secton in section string
-					 	sectionsArr[0]="";
-	
-						
+					 	sectionsArr[0]="";						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
 				}
@@ -1805,7 +1807,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = radar_submission_endpoint;
+                //var serviceEndPoint = radar_submission_endpoint;
+				var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
@@ -1852,11 +1855,28 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}).success(function (data, status, headers, config) {
 					var caseNo = data.caseNumber;
 					var submissionNo = data.submissionNumber;
-					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+					var successful = data.successful;
+					var message = data.message;
+					var statusCode = data.statusCode;
+					
+					if (successful) {
+						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						scope.form = form;
+						
+						alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+					} else {
+						if (statusCode == 7) {
+							alert(alertMsg5 + message + ".");
+							console.log(alertMsg5 + message + ".");
+						} else {
+							alert(alertMsg4 + ": " + message);
+							console.log(alertMsg4 + message);
+						}
+					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3 + status + ".");
+					console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
