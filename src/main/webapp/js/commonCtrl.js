@@ -1868,15 +1868,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							console.log(alertMsg5 + message + ".");
+							//console.log(alertMsg5 + message + ".");
 						} else {
 							alert(alertMsg4 + ": " + message);
-							console.log(alertMsg4 + message);
+							//console.log(alertMsg4 + message);
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3 + status + ".");
-					console.log(alertMsg3 + status + ".");
+					//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
