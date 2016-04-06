@@ -1807,8 +1807,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                //var serviceEndPoint = radar_submission_endpoint;
-				var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
+                var serviceEndPoint = radar_submission_endpoint;
+				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
