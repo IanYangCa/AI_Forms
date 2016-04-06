@@ -1770,7 +1770,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     		alertMsg2 = " and assigned Submission Number is: ";
 		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		     		alertMsg4 = "Online submission failed: ";
-		     		alertMsg5 = "Online submission failed. Case Number(s) does not exist: ";
+		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
 		  	 	} else	{  
 		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
