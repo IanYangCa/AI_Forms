@@ -1864,7 +1864,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.form = form;
 						
 						alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
