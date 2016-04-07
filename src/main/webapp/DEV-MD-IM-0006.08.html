@@ -140,39 +140,27 @@
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
        <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
-       <div class="report">        
+      <div class="report">        
             <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de soumission</span> <strong class="required">(obligatoire)</strong></label>
-                         <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
-                                    ng-model="report.lkpReportTypeId" 
-                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
-                                <option value="">Sélectionnez un type de soumission</option>
-                          </select>                       
-                    </div>          
-                 </div>
-                 <div class="col-md-6 pull-right">
-                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Nº de dossier du déclarant</span></label>
-	                       <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Nº de dossier" rows="1" cols="60" maxlength="60"></textarea>	                       
-                      </div>      
-                 </div>               
-            </div>
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                	 <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit</span> <strong class="required">(obligatoire)</strong></label>
+                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Type de produit</span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" 
                                     ng-model="submission.lkpCaseTypeId" check-reporter-type                                  
                                 	required>
                                    	<option value="">Sélectionnez un type de produit</option>
                                     <option ng-repeat="obj in lstProductTypeF" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
-                    </div>                
-                </div>
-            </div>      
-    </div>
-    <div class="submitter">       
+                     </div>     
+                 </div>
+                 <div class="col-md-6 pull-right">
+                      <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Nº de dossier du déclarant</span></label>
+	                       <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Nº de dossier" rows="1" cols="60" maxlength="60"></textarea>	                       
+                      </div>      
+                 </div>               
+            </div>              
+     </div>
+     <div class="submitter">       
          <h2>Auteur du rapport</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
@@ -354,12 +342,8 @@
         	<div class="panel-heading"><h3 class="panel-title">Produit {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
-                     <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de cas attribué par Santé Canada</span></label>
-		                       <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
-		                            placeholder="ex.2014-000001" maxlength="11"/>
-		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386">                                        		
+                     <div class="col-md-6 pull-left">		                  
+		                   <div class="form-group">                                        		
 		                    	<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas attribué par Santé Canada</span></label>
 		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">		                            
 		                   </div>

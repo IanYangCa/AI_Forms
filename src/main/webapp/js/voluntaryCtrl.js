@@ -173,20 +173,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	
 	 //----------------------------START OF LIST------------------------------------------------------------------------------
-    $scope.lstReportTypes = [                           
-        {"id": "52386", "name": "New"},
-        {"id": "52387", "name": "Update"}
-    ];  
-                          
-    $scope.lstReportTypesF = [                           
-        {"id": "52386", "name": "Nouveau"},
-        {"id": "52387", "name": "Mise à jour"}
-    ];
-    
-    $scope.report = {};
-  	// Set the default value to the report type.
-  	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
      
+  	     
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
 	    {"id": "548667", "name": "Health Care Provider"},
@@ -266,21 +254,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
     
      $scope.lstDocumentTypes= [
-        {"id": "52023", "name": "Correspondence"},                
-        {"id": "538288", "name": "Documents"},
-        {"id": "538290", "name": "General"},
-        {"id": "538291", "name": "Image"},
-        {"id": "538292", "name": "Letter"},
-        {"id": "52089", "name": "Other"}
+        {"id": "548669", "name": "Lab Analysis"},                
+        {"id": "542564", "name": "Product Label (Image)"},
+        {"id": "542565", "name": "Product Advertising (Image)"},    
+        {"id": "538288", "name": "Other Documents "}
      ];
                           
      $scope.lstDocumentTypesF= [
-        {"id": "52023", "name": "Correspondance"},
-        {"id": "538288", "name": "Documents"},        
-        {"id": "538290", "name": "Général"},        
-        {"id": "538291", "name": "Image"},
-        {"id": "538292", "name": "Lettre"},        
-        {"id": "52089", "name": "Autre"}
+        {"id": "548669", "name": "Analyse de laboratoire"},
+        {"id": "542564", "name": "Étiquette du produit (image)"},        
+        {"id": "542565", "name": "Publicité du produit (image)"},
+        {"id": "538288", "name": "Autres documents"}
      ];     
     
      $scope.lstReleaseInfo= [
@@ -316,6 +300,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    //START OF SUBMISSION AND FORM AND SUBMITTER
  	$scope.submission={};
  	$scope.form={};
+ 	$scope.report = {};
  	$scope.submitter={};
     // Set the default value to the submitter contact context consumer.
 	$scope.submitter.lkpContactContextId = $scope.lstReporterTypes[0].id;
@@ -332,52 +317,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	//END OF CONFIRM BOX MESSAGES
     //----------------------------END OF LIST------------------------------------------------------------------------------
     
-
 	
-	
-	//----------------------------START OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
-	
-	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
-	// when the report type is "Update".
-	// Reset it when the report type is "New".
-	$scope.populateCaseNumber = function (value) {
-		if ($scope.devices != undefined) {
-			var deviceArrayLength = $scope.devices.device.length;
-			
-			if ((value != null) && (value == 52387)) {
-	    		// Report type: "Update".
-				
-	    		var assignCaseNoValue = $scope.form.assignCaseNo;
-				
-				if (assignCaseNoValue != null && assignCaseNoValue.trim() != "") {
-					var caseNumbers = assignCaseNoValue.split(",");
-					var caseNoArrayLength = caseNumbers.length;
-					
-					if (deviceArrayLength === caseNoArrayLength) {
-						for (var i = 0; i < caseNoArrayLength; i++) {
-							$scope.devices.device[i].caseNo = caseNumbers[i];
-						}
-					}
-				}
-				//This else statement will be active when importing an hcxs file with case no's already existing
-				//Please note that the $scope.form.assignCaseNo will not be filled when a form is imported
-				else
-				{
-					for (var i = 0; i < deviceArrayLength; i++) {
-						if($scope.devices.device[i].assignCaseNo!="" && $scope.devices.device[i].assignCaseNo!=undefined && $scope.devices.device[i].assignCaseNo!=null)
-							{
-								$scope.devices.device[i].caseNo = $scope.devices.device[i].assignCaseNo;
-							}						
-					}
-				}
-	    	} else {
-	    		// Report type: "New".
-	    		
-	    		// Do nothing now.
-	    	}
-		}	    	
-	};
-	//----------------------------END OF CASE NUMBER FUNCTIONS---------------------------------------------------------------------------
 		
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -426,9 +366,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       			var reportTypeId= $scope.report.lkpReportTypeId;
 	   	      	if (reportTypeId == "52386") {
 	   	      		angular.element("#device_assignCaseNo_" + index).focus();
-	   	      	} else if (reportTypeId == "52387") {
-	       			angular.element("#device_caseNo_" + index).focus();
-	       		}
+	   	      	} 
 			});
       	}
     };     
@@ -454,9 +392,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		var reportTypeId= $scope.report.lkpReportTypeId;
     		if (reportTypeId == "52386") {
 	      		angular.element("#device_assignCaseNo_" + args[0]).focus();
-	      	} else if (reportTypeId == "52387") {
-    			angular.element("#device_caseNo_" + args[0]).focus();
-    		}
+	      	} 
     		
     		validateDeviceCaseNumber(args[0], errorMessage);
     	}
@@ -553,6 +489,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   	$scope.submission.subjectDefId=1;
 	   	$scope.submission.lkpSubmissionTypeId=1538;
 	   	$scope.report.lkpPurposeId=545629;
+	   	$scope.report.lkpReportTypeId=52386;
     }
 
     $scope.importFormData = function() {     	

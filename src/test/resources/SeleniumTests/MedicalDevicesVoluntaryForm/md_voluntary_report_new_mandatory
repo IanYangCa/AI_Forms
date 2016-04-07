@@ -13,11 +13,6 @@
 </thead><tbody>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpReportTypeId</td>
-	<td>label=New</td>
-</tr>
-<tr>
-	<td>select</td>
 	<td>id=submission_lkpCaseTypeId</td>
 	<td>label=Blood and Blood components</td>
 </tr>

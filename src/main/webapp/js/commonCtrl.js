@@ -1749,7 +1749,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var fieldsToPopulateArr = fieldsToPopulate.split(".");
 				var counter=0;	
 				var section= scope[sectionsArr[0]];
-				sectionsArr[0]="";		
+				sectionsArr[0]=null;		
 				section =this.retrieveLastSectionInSectionList(sectionsArr,section, index, parentIndex);
 				//Removes the fields from the found single section object
 				$(section).each(function()
