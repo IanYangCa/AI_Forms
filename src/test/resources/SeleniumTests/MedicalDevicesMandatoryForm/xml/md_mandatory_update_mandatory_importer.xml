@@ -27,7 +27,6 @@
     <incident>
         <incidentDescription>This is an incident that just happened over the weekend.</incidentDescription>
         <country>China</country>
-        <awareOfIncidentDate>2015-01-05</awareOfIncidentDate>
     </incident>
     <devices>
         <device>

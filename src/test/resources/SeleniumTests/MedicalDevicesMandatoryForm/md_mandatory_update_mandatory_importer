@@ -52,11 +52,6 @@
 	<td>This is an incident that just happened over the weekend.</td>
 </tr>
 <tr>
-	<td>type</td>
-	<td>id=incident_awareOfIncidentDate</td>
-	<td>2015-01-05</td>
-</tr>
-<tr>
 	<td>select</td>
 	<td>id=incident_lstCountry</td>
 	<td>label=Other</td>

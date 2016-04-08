@@ -9,7 +9,6 @@
         <reportPurposes>
             <lkpPurposeId>545634</lkpPurposeId>
         </reportPurposes>
-        <submitterFileNumber>001</submitterFileNumber>
     </report>
     <submission>
         <lkpCaseSubtypeId>545595</lkpCaseSubtypeId>
@@ -27,7 +26,6 @@
     <incident>
         <incidentDescription>This is an incident that just happened over the weekend.</incidentDescription>
         <country>China</country>
-        <awareOfIncidentDate>2015-01-05</awareOfIncidentDate>
     </incident>
     <devices>
         <device>
@@ -45,5 +43,6 @@
     </devices>
     <investigation>
         <investigativeActionsTimeline>Hello there!</investigativeActionsTimeline>
+        <predictedFinalDate>2016-03-01</predictedFinalDate>
     </investigation>
 </package>
