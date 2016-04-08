@@ -307,7 +307,7 @@
 					under the <em>Privacy Act</em>, and under the <em>Access to Information Act</em> in the case of
 					an access to information request. For details with regard to personal
 					information collected under this program, visit the Personal Information Bank;
-					Health Canada; Medical Devices for Human Use; Medical Devices Problem Reporting Program; HC PPU 415.</small></p>	
+					Health Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-eng.php">Medical Devices for Human Use; Medical Devices Problem Reporting Program; HC PPU 415</a>.</small></p>	
     </div>
     <div class="complainant">       
          <h2>Who informed you of the incident</h2>
@@ -902,7 +902,7 @@
 					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the incident reported to this manufacturer</span></label>
 					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                    ng-model="device.manufacturer.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate','')"
+					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null)"
  
 					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
 					                                <option value="">Select Yes or No</option>
@@ -910,7 +910,7 @@
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date reported to this manufacturer</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date reported to this manufacturer</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                                <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 				                    </div>
@@ -1044,7 +1044,7 @@
 					                    <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
 					                            <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
 					                                    ng-model="organization.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate','')"
+					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate',null)"
  
 					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
 					                                <option value="">Select Yes or No</option>
@@ -1052,7 +1052,7 @@
 					                    </div>						    		    	
 					    		</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+						   			<div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 				                    </div>
@@ -1080,8 +1080,7 @@
       	 	<button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 	    </div>
 	</div>             
-    <div id="investigation">
-    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
+    <div id="investigation">    	 
             <h2>Investigation and Corrective Actions</h2>            
             <div class="row">
                 <div class="col-sm-10">                
@@ -1114,20 +1113,17 @@
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" set-required-status required/>
                     </div>
                 </div>
-           </div>
-    	</div>               
+           </div>    	               
     </div>
 
 
-      <div id="document">
-  	<div common-documents-main></div>
+    <div id="document">  
+  	    <div common-documents-main></div>
   	</div>
   	<div id="submitForm" >                    
-                 <div common-submit-online-medical-report></div>                    
-                  
+         <div common-submit-online-medical-report></div>
     </div>
 	<div id="SaveOrExport" >
-	
 		<div common-save-view-report-main></div>
 	</div>    
 
