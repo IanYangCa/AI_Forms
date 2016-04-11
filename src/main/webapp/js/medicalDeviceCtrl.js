@@ -66,6 +66,7 @@ formApp.directive('setRequiredStatus', [
             	 angular.element("#incident_otherCountry").prop("required",false);
 //				 angular.element("#investigation_predictedFinalDate").prop("required", false);
 				 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
+				 
              }
            };
         }

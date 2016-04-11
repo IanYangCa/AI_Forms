@@ -145,7 +145,7 @@
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
+                                    required ng-disabled="true" check-report-type required>
                                 <option value="">Select Submission Type</option>
                             </select>
                     </div>          
@@ -479,7 +479,7 @@
                      <div class="col-md-6 pull-left">
 		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada </span></label>
 		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
-		                            placeholder="ex.2014-000001" maxlength="11"/>
+		                            placeholder="ex.2014-000001" maxlength="11" readonly="readonly"/>
 		                   </div>
 		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada </span></label>
 		                                 <input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">

@@ -476,7 +476,7 @@ return {
 			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
-		
+		    $scope.alertMsg6= "You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 		}
 		else if(language=="fr")
 		{
@@ -502,7 +502,8 @@ return {
 		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		
+		    $scope.alertMsg6="Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
+
 		}
 	}
 }
@@ -540,6 +541,7 @@ return {
 			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
+		    $scope.alertMsg6= "You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 
 		}
 		else if(language=="fr")
@@ -566,6 +568,7 @@ return {
 		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+		    $scope.alertMsg6="Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
 
 		}
 	}
@@ -726,7 +729,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1769,10 +1772,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     		alertMsg1 = "Online submission was successful. Assigned Case Number(s) is/are: ";
 		     		alertMsg2 = " and assigned Submission Number is: ";
 		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg4 = "Online submission failed: ";
+		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
 		  	 	} else	{  
 		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
 		  	 		alertMsg3="La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
+		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
 		     	
 				var formData = {};
@@ -1806,6 +1813,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
+				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
@@ -1852,11 +1860,28 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}).success(function (data, status, headers, config) {
 					var caseNo = data.caseNumber;
 					var submissionNo = data.submissionNumber;
+					var successful = data.successful;
+					var message = data.message;
+					var statusCode = data.statusCode;
+					
+					if (successful) {
 					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+										
+					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");
+						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+					} else {
+						if (statusCode == 7) {
+							alert(alertMsg5 + message + ".");
+							//console.log(alertMsg5 + message + ".");
+						} else {
+							alert(alertMsg4 + ": " + message);
+							//console.log(alertMsg4 + message);
+						}
+					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3 + status + ".");
+					//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -2058,11 +2083,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 	alertMsg1=scope.alertMsg1;
 		  	 	alertMsg2=scope.alertMsg2;
 		  	 	alertMsg3=scope.alertMsg3;
+		  	 	alertMsg6=scope.alertMsg6;
 
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
 				var thisTemp = this;			
-
+				var caseNoFound=false;
 				if(!!file) {
 					var reader = new FileReader();
 					reader.onload = function() {
@@ -2072,10 +2098,28 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                    value = new Date(value);
 	                                }
+	                                //If atleast one assignCaseNo field contains a value for each device or product
+	                                else if(key.indexOf("assignCaseNo")!= -1)
+	                                {
+	                                	if(value!=null && value!="")
+	                                	{
+	                                		caseNoFound=true;
+	                                	}
+	                                	value=value;
+	                                }
+	                                //Prevent a form not matching the current loaded formId from being imported
+	                                else if(key.indexOf("formIdentifier")!= -1)
+	                                {
+	                                	if(value!=null && value!="" && scope.formIdentifierVal!=value)
+	                                	{
+	                                		
+	                                		throw "not correct";
+	                                	}
+	                                }
 	                                return value;
 	                            });
 							
-                            
+                          
                         scope.$apply(function () {
                         	
                             //Set repeat blocks
@@ -2101,12 +2145,37 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                     scope[name] = jsonDoc[name];
                                 }
                             }
+							if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
+							{
+								 if(caseNoFound)
+		                            {
+		                            	scope.report.lkpReportTypeId="52387";
+		                            	scope.populateCaseNumber("52387");
+		                            	
+		                            	if(scope.formIdentifierVal!="MD-IM-0003.08" && scope.formIdentifierVal!="MD-IM-0004.08")
+		                            	{
+		                            		angular.element("#device_addDevice").prop("disabled",true);
+		                            	}
+		                            	
+		                            }
+								 
+								  angular.element("#device_addDevice").prop("disabled",false);
+							}
+							 
 						})
 
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-						alert(alertMsg1);
+                        //This message is only used for update of medical forms.
+                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
+    					{
+                        	alert(alertMsg6);
+    					}else
+    					{
+    						alert(alertMsg1);
+    					}
+						
 							}catch(e){
-						        alert(alertMsg2); //error in the above string(in this case,yes)!
+									alert(alertMsg2); //error in the above string(in this case,yes)!								
 							}
 					}
 
