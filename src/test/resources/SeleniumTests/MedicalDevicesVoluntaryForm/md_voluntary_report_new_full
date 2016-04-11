@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">md_voluntary_report_new_complete</td></tr>
 </thead><tbody>
 <tr>
-	<td>select</td>
-	<td>id=report_lkpReportTypeId</td>
-	<td>label=New</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=report_submitterFileNumber</td>
 	<td>123456</td>

@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">md_mandatory_new_importer</td></tr>
 </thead><tbody>
 <tr>
-	<td>type</td>
-	<td>id=report_submitterFileNumber</td>
-	<td>001</td>
-</tr>
-<tr>
 	<td>click</td>
 	<td>id=report_purpose_0</td>
 	<td></td>
@@ -45,11 +40,6 @@
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>This is an incident that just happened over the weekend.</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=incident_awareOfIncidentDate</td>
-	<td>2015-01-05</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -100,6 +90,11 @@
 	<td>type</td>
 	<td>id=investigation_investigativeActionsTimeline</td>
 	<td>Hello there!</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_predictedFinalDate</td>
+	<td>2016-03-01</td>
 </tr>
 </tbody></table>
 </body>

@@ -42,11 +42,6 @@
 	<td>This is an incident that just happened over the weekend.</td>
 </tr>
 <tr>
-	<td>type</td>
-	<td>id=incident_awareOfIncidentDate</td>
-	<td>2015-01-05</td>
-</tr>
-<tr>
 	<td>select</td>
 	<td>id=incident_lstCountry</td>
 	<td>label=Other</td>
@@ -70,6 +65,16 @@
 	<td>select</td>
 	<td>id=device_lkpProductStatusId_0</td>
 	<td>label=Licensed</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_investigativeActionsTimeline</td>
+	<td>Hello there!</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=investigation_predictedFinalDate</td>
+	<td>2016-03-01</td>
 </tr>
 </tbody></table>
 </body>

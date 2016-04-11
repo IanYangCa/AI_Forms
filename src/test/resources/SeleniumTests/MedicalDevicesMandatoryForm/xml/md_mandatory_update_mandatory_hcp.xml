@@ -27,7 +27,6 @@
     <incident>
         <incidentDescription>This is an incident that just happened over the weekend.</incidentDescription>
         <country>China</country>
-        <awareOfIncidentDate>2015-01-05</awareOfIncidentDate>
     </incident>
     <devices>
         <device>
@@ -37,4 +36,8 @@
             <lkpProductStatusId>543877</lkpProductStatusId>
         </device>
     </devices>
+    <investigation>
+        <investigativeActionsTimeline>Hello there!</investigativeActionsTimeline>
+        <predictedFinalDate>2016-03-01</predictedFinalDate>
+    </investigation>
 </package>

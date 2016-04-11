@@ -143,12 +143,12 @@
             <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de soumission</span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
                                     required ng-disabled="true" check-report-type required>
-                                <option value="">Sélectionnez un type de rapport</option>
+                                <option value="">Sélectionnez un type de soumission</option>
                             </select>
                     </div>          
                  </div> 
@@ -308,8 +308,8 @@
 					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
 					Pour en savoir davantage sur les renseignements personnels recueillis dans le
 					cadre de ce programme, veuillez consulter le document suivant : Fichier de
-					renseignements personnels; Santé Canada; Matériel médical à usage humain; Programme de déclaration 
-					d'incidents relatifs au matériel médical; SC PPU 415.</small>
+					renseignements personnels; Santé Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-fra.php" title="Sources de renseignements du gouvernement fédéral et sur les fonctionnaires fédéraux (lien externe)">Matériel médical à usage humain; 
+					Programme de déclaration d'incidents relatifs au matériel médical; SC PPU 415</a>.</small>
 		</p>
          
     </div>
@@ -908,7 +908,7 @@
 						    		 <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cet incident à ce fabricant</span></label>
 					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                    ng-model="device.manufacturer.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate','')"
+					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null)"
  
 					                                    ng-options="obj.id as obj.name for obj in lstWasReportedToF">
 					                                <option value="">Sélectionnez oui ou non</option>
@@ -916,7 +916,7 @@
 					                 </div>	
 				               	 </div>
 				               	 <div class="col-md-6 pull-right">
-					                  <div class="form-group"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date du signalement à ce fabricant</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+					                  <div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date du signalement à ce fabricant</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 				                                <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 				                    </div>
@@ -1051,7 +1051,7 @@
 					                    <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Avez-vous signalé cet incident à cette entreprise</span></label>
 					                            <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
 					                                    ng-model="organization.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate','')"
+					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate',null)"
  
 					                                    ng-options="obj.id as obj.name for obj in lstWasReportedToF">
 					                                <option value="">Sélectionnez oui ou non</option>
@@ -1059,7 +1059,7 @@
 					                    </div>			            	    		
 						    	</div>
 						    	<div class="col-md-6 pull-right">
-						   			<div class="form-group"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+						   			<div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 				                                       ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
 				                    </div>
@@ -1086,8 +1086,7 @@
 		      <button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
 		</div>
 	</div>           
-    <div id="investigation">
-    	 <div ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597">      
+    <div id="investigation">    	 
             <h2>Mesure d'enquête et échéanciers</h2>
             <div class="row">
                 <div class="col-sm-10">   
@@ -1120,20 +1119,16 @@
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" set-required-status required/>
                     </div>
                 </div>
-           </div>
-    	</div>               
-    </div>
-              	
-      <div id="document">
-  	<div common-documents-main></div>
+           </div>    	               
+    </div>              	
+    <div id="document">
+  	    <div common-documents-main></div>
   	</div>
   	<div id="submitForm" >                    
-                 <div common-submit-online-medical-report></div>                    
-                  
+         <div common-submit-online-medical-report></div>
     </div>
 
-	<div id="SaveOrExport" >
-	
+	<div id="SaveOrExport" >	
 		<div common-save-view-report-main></div>
 	</div> 
     </form>

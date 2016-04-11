@@ -1771,13 +1771,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     	if (language == "en") { 
 		     		alertMsg1 = "Online submission was successful. Assigned Case Number(s) is/are: ";
 		     		alertMsg2 = " and assigned Submission Number is: ";
-		     		alertMsg3="Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		     		alertMsg4 = "Online submission failed: ";
 		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
 		  	 	} else	{  
 		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
-		  	 		alertMsg3="La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg3 = "La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
 		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
 		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
@@ -1799,9 +1799,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					 	var sectionsArr = sectionLst.split('.');
 					 	var section= formData[sectionsArr[0]];
 					 	//Retrieve reference to last secton in section string
-					 	sectionsArr[0]="";
-	
-						
+					 	sectionsArr[0]="";						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
 				}

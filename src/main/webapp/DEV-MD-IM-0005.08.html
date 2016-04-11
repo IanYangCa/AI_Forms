@@ -138,38 +138,26 @@
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
 	   <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
-       <div class="report">        
+     <div class="report">        
             <h2>Report</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Submission Type</span> <strong class="required">(required)</strong></label>
-                         <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
-                                    ng-model="report.lkpReportTypeId" 
-                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
-                                <option value="">Select Submission Type</option>
-                          </select>                       
-                    </div>          
+                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Product Type</span> <strong class="required">(required)</strong></label>
+                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" check-reporter-type 
+                                	 required>
+                                   	<option value="">Select Product Type</option>
+                                    <option ng-repeat="obj in lstProductType" value="{{obj.id}}">{{obj.name}}</option>
+                              </select>
+                    </div>         
                  </div>
                  <div class="col-md-6 pull-right">
                       <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
 	                       <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Reporter File Number" rows="1" cols="60" maxlength="60"></textarea>	                       
                       </div>      
                  </div>               
-            </div>
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                	 <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Product Type</span> <strong class="required">(required)</strong></label>
-                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" check-reporter-type 
-                                	 required>
-                                   	<option value="">Select Product Type</option>
-                                    <option ng-repeat="obj in lstProductType" value="{{obj.id}}">{{obj.name}}</option>
-                              </select>
-                    </div>                
-                </div>
-            </div>      
-    </div>
-    <div class="submitter">       
+            </div>               
+     </div>
+     <div class="submitter">       
          <h2>Who is reporting</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
@@ -349,12 +337,8 @@
         	<div class="panel-heading"><h3 class="panel-title">Product {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
-                     <div class="col-md-6 pull-left">
-		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada</span></label>
-		                       <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
-		                            placeholder="ex.2014-000001" maxlength="11" readonly="readonly"/>
-		                   </div>
-		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386">                                        		
+                     <div class="col-md-6 pull-left">		                  
+		                   <div class="form-group">                                        		
 		                    	<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada</span></label>
 		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">		                            
 		                   </div>
@@ -515,7 +499,7 @@
 					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was this incident reported to the manufacturer</span></label>
 					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                 ng-model="device.manufacturer.lkpCntctCntxtId"	
-					                                 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate','');
+					                                 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null);
                   "				                                 
 					                                 ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
 					                                 <option value="">Select Yes or No</option>
@@ -636,7 +620,7 @@
 				                        <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
 					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
 					                                ng-model="device.retailer.lkpCntctCntxtId"
-					                               ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate','')"
+					                               ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate',null)"
  
 					                                ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
 					                                <option value="">Select Yes or No</option>

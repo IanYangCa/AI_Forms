@@ -12,11 +12,6 @@
 <tr><td rowspan="1" colspan="3">md_voluntary_report_new_complete</td></tr>
 </thead><tbody>
 <tr>
-	<td>select</td>
-	<td>id=report_lkpReportTypeId</td>
-	<td>label=Update</td>
-</tr>
-<tr>
 	<td>type</td>
 	<td>id=submitter_organizationName</td>
 	<td>Walmat</td>
@@ -95,11 +90,6 @@
 	<td>type</td>
 	<td>id=device_productBrandName_0</td>
 	<td>Product 001</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=device_caseNo_0</td>
-	<td>2016-000078</td>
 </tr>
 </tbody></table>
 </body>
