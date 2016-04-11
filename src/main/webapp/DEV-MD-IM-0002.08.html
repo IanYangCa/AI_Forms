@@ -143,12 +143,12 @@
             <h2>Rapport</h2>            
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label>
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Type de soumission</span> <strong class="required">(obligatoire)</strong></label>
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
                                     ng-change="populateCaseNumber(report.lkpReportTypeId)" check-report-type required>
-                                <option value="">Sélectionnez un type de rapport</option>
+                                <option value="">Sélectionnez un type de soumission</option>
                             </select>
                     </div>          
                  </div> 
@@ -308,7 +308,7 @@
 					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
 					Pour en savoir davantage sur les renseignements personnels recueillis dans le
 					cadre de ce programme, veuillez consulter le document suivant : Fichier de
-					renseignements personnels; Santé Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-fra.php">Matériel médical à usage humain; 
+					renseignements personnels; Santé Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-fra.php" title="Sources de renseignements du gouvernement fédéral et sur les fonctionnaires fédéraux (lien externe)">Matériel médical à usage humain; 
 					Programme de déclaration d'incidents relatifs au matériel médical; SC PPU 415</a>.</small>
 		</p>
          
