@@ -741,8 +741,7 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Est-ce que l'instrument était un instrument à usage unique</span></label>
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse_{{$index}}" 
-							                 ng-model="device.singleUse"
-							                 ng-change="resetDeviceReprocessedFlg($index)"
+							                 ng-model="device.singleUse"							                 
 							                 ng-options="obj.id as obj.name for obj in lstSingleUseF">
 							  			  <option value="">Sélectionnez oui ou non ou inconnu</option>
 								    </select>
@@ -752,33 +751,11 @@
                 <div class="row">
                  	  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Est-ce que l'instrument a été retraité</span></label>
-							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg">
-                                			<option value="">Sélectionnez oui ou non ou inconnu</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1501">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseYesF">
-                                			<option value="">Sélectionnez oui ou non ou inconnu</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1502">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseNoF">
-                                			<option value="">Sélectionnez oui ou non ou inconnu</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1503">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseUnknownF">
-                                			<option value="">Sélectionnez oui ou non ou inconnu</option>
-                            			</select>
-                          			</div>
+							    <select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+                            			ng-model="device.reprocessedFlg"
+                            			ng-options="obj.id as obj.name for obj in lstReprocessedF">
+                                		<option value="">Sélectionnez oui ou non ou inconnu</option>
+                            	</select>
 		                   </div>
 	                  </div>
 	            	  <div class="col-md-6 pull-right">

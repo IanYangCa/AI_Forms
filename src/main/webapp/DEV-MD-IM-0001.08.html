@@ -737,8 +737,7 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device</span></label>
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse_{{$index}}" 
-							                 ng-model="device.singleUse"
-							                 ng-change="resetDeviceReprocessedFlg($index)"
+							                 ng-model="device.singleUse"							                 
 							                 ng-options="obj.id as obj.name for obj in lstSingleUse">
 							  			  <option value="">Select Yes or No or Unknown</option>
 								    </select>
@@ -748,33 +747,11 @@
                  <div class="row">
 	            	  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed</span></label>
-							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">							     
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1501">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+							    <select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
                             			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseYes">
+                            			        ng-options="obj.id as obj.name for obj in lstReprocessed">
                                 			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1502">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseNo">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1503">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseUnknown">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>                          			
+                            	</select>                			
 		                   </div>                      
 	                  </div>
 	                  <div class="col-md-6 pull-right">                    
