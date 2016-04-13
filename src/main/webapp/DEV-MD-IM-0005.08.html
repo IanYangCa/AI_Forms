@@ -325,7 +325,7 @@
 		    <div class="col-sm-10"> 	  
 		     	  <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description</span> <strong class="required">(required)</strong></label><br>
 		                  <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
-		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description of Incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+		                  <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Description of Incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 		          </div>
 		    </div>
 	     </div>	     

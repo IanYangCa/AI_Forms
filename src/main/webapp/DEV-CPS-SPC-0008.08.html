@@ -207,7 +207,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	   			 <div class="col-sm-10"> 
 	    			<div class="form-group"><label for="product.productDescription"><span class="field-name">Description du produit</span></label><br>
 		   					<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
-		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
+		    				<textarea class="form-control" id="product.productDescription" name="product.productDescription" ng-model="product.productDescription" ng-trim="false" placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
 		   			</div>
 		   		</div>
 		   	</div>		

@@ -456,7 +456,7 @@
               <div class="col-sm-10">
                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Reason of Recall</span> <strong class="required">(required)</strong></label><br>
 	                    <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
-	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Reason of Recall" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Reason of Recall" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>    
               </div>
         </div>
@@ -464,7 +464,7 @@
              <div class="col-sm-10">
                   <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated</span></label><br>
 	                    <small>Characters remaining: <span>{{2000-incident.otherRecallJurisdictionsTxt.length}}</span></small>
-	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" ng-trim="false" placeholder="If the recall was initiated in other jurisdictions, list the jurisdictions and the dates the recall was initiated" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>
             </div>
         </div>
@@ -746,7 +746,7 @@
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk</span> <strong class="required">(required)</strong></label><br>
                          <small>Characters remaining: <span>{{2000-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Evaluation of Risk" rows="5" cols="150" maxlength="2000" required></textarea>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" required placeholder="Evaluation of Risk" rows="5" cols="150" maxlength="2000" required></textarea>
                     </div>
                 </div>
             </div>
@@ -764,7 +764,7 @@
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Proposed strategy for conducting the recall</span></label><br>
                          <small>Characters remaining: <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
-                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Proposed strategy for conducting the recall" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" placeholder="Proposed strategy for conducting the recall" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
             </div>
@@ -772,7 +772,7 @@
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Proposed actions to prevent a recurrence of the problem</span></label><br>
                          <small>Characters remaining: <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Proposed actions to prevent a recurrence of the problem" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" ng-trim="false" placeholder="Proposed actions to prevent a recurrence of the problem" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
            </div>
@@ -780,7 +780,7 @@
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_resultsOfRecall"><span class="field-name">Results of Recall</span></label><br>
                          <small>Characters remaining: <span>{{2000-investigation.resultsOfRecall.length}}</span></small>
-                         <textarea class="form-control" id="investigation_resultsOfRecall" name="investigation_resultsOfRecall" ng-model="investigation.resultsOfRecall" placeholder="Results of Recall" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_resultsOfRecall" name="investigation_resultsOfRecall" ng-model="investigation.resultsOfRecall" ng-trim="false" placeholder="Results of Recall" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>                   
                 </div>
            </div>  

@@ -425,7 +425,7 @@
 	                  <div class="col-sm-10"> 
 	                       <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the incident</span> <strong class="required">(required)</strong></label><br>
 	                            <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                       </div>
 	                  </div>
 	            </div>
@@ -498,7 +498,7 @@
 	                <div class="col-sm-10"> 
 	                   	 <div class="form-group"><label for="incident_incidentContributingFactors"><span class="field-name">Describe patient and/or environmental factors that contributed to the incident</span></label><br>
 	                            <small>Characters remaining: <span>{{2000-incident.incidentContributingFactors.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" ng-model="incident.incidentContributingFactors" placeholder="Describe the incident contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <textarea class="form-control" id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" ng-model="incident.incidentContributingFactors" ng-trim="false" placeholder="Describe the incident contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                     </div>
 	                </div>
 	          </div>
@@ -506,7 +506,7 @@
 	                <div class="col-sm-10"> 
 	                     <div class="form-group"><label for="incident_deviceContributingFactors"><span class="field-name">Describe factors related to the device that contributed to the incident</span></label><br>
 	                               <small>Characters remaining: <span>{{2000-incident.deviceContributingFactors.length}}</span></small>
-	                               <textarea class="form-control" id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" ng-model="incident.deviceContributingFactors" placeholder="Describe the device contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                               <textarea class="form-control" id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" ng-model="incident.deviceContributingFactors" ng-trim="false" placeholder="Describe the device contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                     </div>
 	                </div>
               </div>
@@ -1065,7 +1065,7 @@
                 <div class="col-sm-10">                
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline</span> <strong class="required">(required)</strong></label><br>
                                	<small>Characters remaining: <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
-                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required></textarea>
+                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required></textarea>
                     </div>
                 </div>
             </div>
@@ -1073,7 +1073,7 @@
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label><br>
                                 <small>Characters remaining: <span>{{500-investigation.rootCause.length}}</span></small>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" placeholder="Root cause" rows="5" cols="150" maxlength="500"></textarea>
+                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="500"></textarea>
                     </div>
                 </div>
            </div> 
@@ -1081,7 +1081,7 @@
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Corrective actions</span></label><br>
                                 <small>Characters remaining: <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
-                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000"></textarea>
+                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" ng-trim="false" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
            </div>

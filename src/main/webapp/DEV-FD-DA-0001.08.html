@@ -444,11 +444,11 @@
         <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Substance Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
         <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
                   <small>Characters remaining: <span>{{2000-product.productBrandName.length}}</span></small>
-                  <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Substance or Product Name" rows="5" cols="100" maxlength="2000"></textarea>
+                  <textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" ng-trim="false" required placeholder="Substance or Product Name" rows="5" cols="100" maxlength="2000"></textarea>
         </div>
         <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Provide additional information regarding your product / substance. For example, the purpose of use or a summary description of your application.</span> <strong class="required">(required)</strong></label><br>
                     <small>Characters remaining: <span>{{2000-product.productDescription.length}}</span></small>
-                    <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Additional information regarding your product / substance" rows="5" cols="100" maxlength="2000"></textarea>
+                    <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" ng-trim="false" required placeholder="Additional information regarding your product / substance" rows="5" cols="100" maxlength="2000"></textarea>
          </div>
     </div>
     
