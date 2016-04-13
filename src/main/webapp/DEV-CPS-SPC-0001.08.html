@@ -408,7 +408,7 @@
 		       <div class="col-sm-10">
                     <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the Incident</span> <strong class="required">(required)</strong></label><br>                       
                          <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small><br>                       
-                         <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" placeholder="Describe the Incident" required aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>                       
+                         <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" placeholder="Describe the Incident" required aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>                       
                     </div>
                 </div>
             </div>
@@ -464,7 +464,7 @@
 		         <div class="col-sm-10">
                       <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Product Description (for example: colour, packaging, warnings on the label)</span> <strong class="required">(required)</strong></label><br>
                            <small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small>
-                           <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Product description" rows="5" cols="100" maxlength="1500"></textarea>                       
+                           <textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" ng-trim="false" required placeholder="Product description" rows="5" cols="100" maxlength="1500"></textarea>                       
                       </div>
                  </div>
             </div>            

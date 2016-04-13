@@ -772,10 +772,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	}
     };
     
-    $scope.resetDeviceReprocessedFlg = function (index) {
-    	$scope.devices.device[index].reprocessedFlg = '';
-    };
-    
     $scope.$on('ngRepeatFinishedDevices', function(event, args) {
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
@@ -1207,52 +1203,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "1503", "name": "Inconnu"}
       ];
      
-      $scope.lstReprocessedSingleUseYes= [
+      $scope.lstReprocessed= [
       {"id": "1501", "name": "Yes"},
       {"id": "1502", "name": "No"},
       {"id": "1503", "name": "Unknown"}
       ]; 
                                                                                                                                                       
-      $scope.lstReprocessedSingleUseYesF= [
+      $scope.lstReprocessedF= [
       {"id": "1501", "name": "Oui"},
       {"id": "1502", "name": "Non"},
       {"id": "1503", "name": "Inconnu"}
-      ];
-                                      
-      $scope.lstReprocessedSingleUseNo= [
-      {"id": "1501", "name": "Yes"},
-      {"id": "1502", "name": "No"},
-      {"id": "1503", "name": "Unknown"}
-      ]; 
-                                                                                                                                                                                     
-      $scope.lstReprocessedSingleUseNoF= [
-      {"id": "1501", "name": "Oui"},
-      {"id": "1502", "name": "Non"},
-      {"id": "1503", "name": "Inconnu"}
-      ];
-                                      
-      $scope.lstReprocessedSingleUseUnknown= [
-      {"id": "1501", "name": "Yes"},
-      {"id": "1502", "name": "No"},
-      {"id": "1503", "name": "Unknown"}
-      ]; 
-                                                                                                                                                                                       
-      $scope.lstReprocessedSingleUseUnknownF= [
-      {"id": "1501", "name": "Oui"},
-      {"id": "1502", "name": "Non"},
-      {"id": "1503", "name": "Inconnu"}
-      ];
-                                     
-      $scope.lstReprocessedSingleUseNotReport= [
-      {"id": "1501", "name": "Yes"},
-      {"id": "1502", "name": "No"},
-      {"id": "1503", "name": "Unknown"}
-      ]; 
-                                                                                                                                                                                                                            
-     $scope.lstReprocessedSingleUseNotReportF= [
-     {"id": "1501", "name": "Oui"},
-     {"id": "1502", "name": "Non"},
-     {"id": "1503", "name": "Inconnu"}
       ];
     
      $scope.lstAvailableEvaluation= [

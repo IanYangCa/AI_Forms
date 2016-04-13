@@ -449,7 +449,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             	<div class="col-sm-10">
 	            	<div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Description de l'incident</span> <strong class="required">(obligatoire)</strong></label><br>
 						<small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
-						<textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Description de l'incident" aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>
+						<textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Description de l'incident" aria-multiline="true" rows="5" cols="100" maxlength="2000"></textarea>
 					</div>
             	</div>
             </div>
@@ -505,7 +505,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette)</span> <strong class="required">(obligatoire)</strong></label><br>
                     	<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
-                    	<textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
+                    	<textarea class="form-control" id="product_productDescription" name="product_productDescription" ng-model="product.productDescription" ng-trim="false" required placeholder="Description du produit" rows="5" cols="100" maxlength="1500"></textarea>
                     </div>
                  </div>
             </div>
@@ -817,7 +817,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="measure_correctiveMeasureExplanation"><span class="field-name">Expliquez pourquoi aucune mesure corrective n'est requise OU fournissez des précisions concernant les mesures correctives</span></label><br>
                          <small>Caractères restants : <span>{{2000-measure.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" placeholder="Expliquez si des mesures correctives sont nécesssaire ou pas" rows="5" cols="100" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="measure_correctiveMeasureExplanation" name="measure_correctiveMeasureExplanation" ng-model="measure.correctiveMeasureExplanation" ng-trim="false" placeholder="Expliquez si des mesures correctives sont nécesssaire ou pas" rows="5" cols="100" maxlength="2000"></textarea>
                      </div>
                 </div>
             </div>
@@ -825,7 +825,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  <div class="col-sm-10">
                      <div class="form-group"><label for="measure_otherProductsIncident"><span class="field-name">Nommez les autres produits que vous fabriquez ou importez qui pourraient poser des risques de provoquer des incidents similaires</span></label><br>
                           <small>Caractères restants : <span>{{1500-measure.otherProductsIncident.length}}</span></small>
-                          <textarea class="form-control" id="measure_otherProductsIncident" name="measure_otherProductsIncident" ng-model="measure.otherProductsIncident" placeholder="Identifiez si d'autres produits pourraient poser des risques" rows="5" cols="100" maxlength="1500"></textarea>
+                          <textarea class="form-control" id="measure_otherProductsIncident" name="measure_otherProductsIncident" ng-model="measure.otherProductsIncident" ng-trim="false" placeholder="Identifiez si d'autres produits pourraient poser des risques" rows="5" cols="100" maxlength="1500"></textarea>
                      </div>
                  </div>
             </div>

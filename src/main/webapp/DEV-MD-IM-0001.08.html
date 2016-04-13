@@ -154,7 +154,7 @@
                  </div>
                  <div class="col-md-6 pull-right">
                       <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
-	                            <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Reporter file number" rows="1" cols="60" maxlength="60"></textarea>
+	                            <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Reporter File Number" rows="1" cols="60" maxlength="60"></textarea>
                       </div>      
                  </div>               
             </div>
@@ -425,7 +425,7 @@
 	                  <div class="col-sm-10"> 
 	                       <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the incident</span> <strong class="required">(required)</strong></label><br>
 	                            <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                       </div>
 	                  </div>
 	            </div>
@@ -498,7 +498,7 @@
 	                <div class="col-sm-10"> 
 	                   	 <div class="form-group"><label for="incident_incidentContributingFactors"><span class="field-name">Describe patient and/or environmental factors that contributed to the incident</span></label><br>
 	                            <small>Characters remaining: <span>{{2000-incident.incidentContributingFactors.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" ng-model="incident.incidentContributingFactors" placeholder="Describe the incident contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <textarea class="form-control" id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" ng-model="incident.incidentContributingFactors" ng-trim="false" placeholder="Describe the incident contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                     </div>
 	                </div>
 	          </div>
@@ -506,7 +506,7 @@
 	                <div class="col-sm-10"> 
 	                     <div class="form-group"><label for="incident_deviceContributingFactors"><span class="field-name">Describe factors related to the device that contributed to the incident</span></label><br>
 	                               <small>Characters remaining: <span>{{2000-incident.deviceContributingFactors.length}}</span></small>
-	                               <textarea class="form-control" id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" ng-model="incident.deviceContributingFactors" placeholder="Describe the device contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                               <textarea class="form-control" id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" ng-model="incident.deviceContributingFactors" ng-trim="false" placeholder="Describe the device contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	                     </div>
 	                </div>
               </div>
@@ -574,7 +574,7 @@
                                   <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months)</span></label>
                                            <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                                   ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
-                                                  placeholder="Age (months)" min="1" max="24"/>
+                                                  placeholder="Age (months)" min="1" max="24" size="6"/>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years)</span></label>
                                             <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
@@ -596,9 +596,9 @@
                                   </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                  <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kgs)</span></label>
+                                  <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kg)</span></label>
                                             <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
-                                            ng-model="affectedPerson.weightKgs" placeholder="Weight (Kgs)"/>
+                                            ng-model="affectedPerson.weightKgs" placeholder="Weight (Kg)"/>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Weight (Lbs)</span></label>
                                             <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
@@ -737,8 +737,7 @@
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_singleUse_{{$index}}"><span class="field-name">Was it a single-use device</span></label>
 							         <select class="form-control" id="device_singleUse_{{$index}}" name="device_singleUse_{{$index}}" 
-							                 ng-model="device.singleUse"
-							                 ng-change="resetDeviceReprocessedFlg($index)"
+							                 ng-model="device.singleUse"							                 
 							                 ng-options="obj.id as obj.name for obj in lstSingleUse">
 							  			  <option value="">Select Yes or No or Unknown</option>
 								    </select>
@@ -748,33 +747,11 @@
                  <div class="row">
 	            	  <div class="col-md-6 pull-left">                    
 		                   <div class="form-group"><label for="device_reprocessedFlg_{{$index}}"><span class="field-name">Was the device reprocessed</span></label>
-							        <div ng-show="device.singleUse=='' || device.singleUse==NULL">							     
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1501">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
+							    <select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
                             			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseYes">
+                            			        ng-options="obj.id as obj.name for obj in lstReprocessed">
                                 			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1502">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseNo">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>
-                          			<div ng-show="device.singleUse==1503">
-                            			<select class="form-control" id="device_reprocessedFlg_{{$index}}" name="device_reprocessedFlg_{{$index}}"
-                            			        ng-model="device.reprocessedFlg"
-                            			        ng-options="obj.id as obj.name for obj in lstReprocessedSingleUseUnknown">
-                                			<option value="">Select Yes or No or Unknown</option>
-                            			</select>
-                          			</div>                          			
+                            	</select>                			
 		                   </div>                      
 	                  </div>
 	                  <div class="col-md-6 pull-right">                    
@@ -1087,7 +1064,7 @@
                 <div class="col-sm-10">                
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline</span> <strong class="required">(required)</strong></label><br>
                                	<small>Characters remaining: <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
-                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required></textarea>
+                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required></textarea>
                     </div>
                 </div>
             </div>
@@ -1095,7 +1072,7 @@
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label><br>
                                 <small>Characters remaining: <span>{{500-investigation.rootCause.length}}</span></small>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" placeholder="Root cause" rows="5" cols="150" maxlength="500"></textarea>
+                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="500"></textarea>
                     </div>
                 </div>
            </div> 
@@ -1103,7 +1080,7 @@
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Corrective actions</span></label><br>
                                 <small>Characters remaining: <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
-                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000"></textarea>
+                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" ng-trim="false" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
            </div>

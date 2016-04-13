@@ -462,7 +462,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
               <div class="col-sm-10">
                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Raison du rappel</span> <strong class="required">(obligatoire)</strong></label><br>
 	                    <small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
-	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" required placeholder="Raison du rappel" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                    <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Raison du rappel" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>    
               </div>
         </div>
@@ -470,7 +470,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
              <div class="col-sm-10">
                    <div class="form-group"><label for="incident_otherRecallJurisdictionsTxt"><span class="field-name">Si le rappel a été lancé dans d'autres juridictions, énumérez les juridictions et la date à laquelle le rappel a été lancé</span></label><br>
 	                    <small>Caractères restants : <span>{{2000-incident.otherRecallJurisdictionsTxt.length}}</span></small>
-	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" placeholder="Si le rappel a été lancé dans d'autres juridictions, énumérez les juridictions et la date à laquelle le rappel a été lancé" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                    <textarea class="form-control" id="incident_otherRecallJurisdictionsTxt" name="incident_otherRecallJurisdictionsTxt" ng-model="incident.otherRecallJurisdictionsTxt" ng-trim="false" placeholder="Si le rappel a été lancé dans d'autres juridictions, énumérez les juridictions et la date à laquelle le rappel a été lancé" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
 	               </div>
               </div>
          </div>
@@ -753,7 +753,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Évaluation du risque</span> <strong class="required">(obligatoire)</strong></label><br>
                          <small>Caractères restants : <span>{{2000-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" required placeholder="Évaluation du risque" rows="5" cols="150" maxlength="2000" required></textarea>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" required placeholder="Évaluation du risque" rows="5" cols="150" maxlength="2000" required></textarea>
                     </div>
                 </div>
             </div>
@@ -771,7 +771,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Plan d'action proposé pour effectuer le rappel</span></label><br>
                          <small>Caractères restants : <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
-                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" placeholder="Plan d'action proposé pour effectuer le rappel" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" placeholder="Plan d'action proposé pour effectuer le rappel" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
             </div>
@@ -779,7 +779,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Mesures proposées pour que le problème ne se reproduise pas</span></label><br>
                          <small>Caractères restants : <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
-                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" placeholder="Mesures proposées pour que le problème ne se reproduise pas" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" ng-trim="false" placeholder="Mesures proposées pour que le problème ne se reproduise pas" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>                   
                 </div>
            </div>
@@ -787,7 +787,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_resultsOfRecall"><span class="field-name">Résultats du rappel</span></label><br>
                          <small>Caractères restants : <span>{{2000-investigation.resultsOfRecall.length}}</span></small>
-                         <textarea class="form-control" id="investigation_resultsOfRecall" name="investigation_resultsOfRecall" ng-model="investigation.resultsOfRecall" placeholder="Résultats du rappel" rows="5" cols="150" maxlength="2000"></textarea>
+                         <textarea class="form-control" id="investigation_resultsOfRecall" name="investigation_resultsOfRecall" ng-model="investigation.resultsOfRecall" ng-trim="false" placeholder="Résultats du rappel" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>                   
                 </div>
            </div>  
