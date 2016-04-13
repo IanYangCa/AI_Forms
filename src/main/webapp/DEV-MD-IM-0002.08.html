@@ -1075,14 +1075,14 @@
 				   	 <div>
 				   		  <div>
 			        		   <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter une entreprise</button>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
+			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
 			         </div>		 
           		</div>
           	</div> 
 	    </div>  
-	    <div class="row">
+	    <div class="row" ng-hide="report.lkpReportTypeId=='52387'">
 		      <button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
 		</div>
 	</div>           

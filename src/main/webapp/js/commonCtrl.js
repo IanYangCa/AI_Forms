@@ -477,6 +477,7 @@ return {
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
 		    $scope.alertMsg6= "You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
+		    
 		}
 		else if(language=="fr")
 		{
@@ -606,7 +607,7 @@ return {
 			$scope.alertMsg1 = "The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "You clicked on 'Upload Information'. A " + $scope.uploadSideBtnMsg + " Information file must be selected before you attempt to upload one. <br><br>Please select a file using the 'Browse' button.";
-		
+		    $scope.alertMsg6= $scope.alertMsg1;
 		}
 		else if(language=="fr")
 		{
@@ -632,7 +633,7 @@ return {
 		  	$scope.alertMsg2 = "Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		
+		    $scope.alertMsg6= $scope.alertMsg1;		
 		}
 	}
 }
@@ -2133,7 +2134,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                             }
                         })
 
-                        scope.$digest();
+                        scope.$digest(); 
 
                         scope.$apply(function () {
 
@@ -2143,28 +2144,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                     scope[name] = jsonDoc[name];
                                 }
                             }
+							//Rules applies only to medical forms
 							if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
 							{
 								 if(caseNoFound)
 		                            {
-		                            	scope.report.lkpReportTypeId="52387";
-		                            	scope.populateCaseNumber("52387");
-		                            	
-		                            	if(scope.formIdentifierVal!="MD-IM-0003.08" && scope.formIdentifierVal!="MD-IM-0004.08")
+									 //Voluntary form does not have update functionality
+									 	if(scope.formIdentifierVal!="MD-IM-0005.08" && scope.formIdentifierVal!="MD-IM-0006.08")
 		                            	{
-		                            		angular.element("#device_addDevice").prop("disabled",true);
+									 		scope.populateCaseNumber("52387");
 		                            	}
-		                            	
-		                            }
-								 
-								  angular.element("#device_addDevice").prop("disabled",false);
+									 	 scope.report.lkpReportTypeId="52387";
+		                            }								
 							}
 							 
 						})
 
 						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-                        //This message is only used for update of medical forms.
-                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
+                        //This message is only used for update of medical forms to inform the user of the reportType id changing to update.
+                        //Not used with voluntary forms
+                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
     					{
                         	alert(alertMsg6);
     					}else

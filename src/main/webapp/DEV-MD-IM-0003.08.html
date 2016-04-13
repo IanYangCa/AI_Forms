@@ -471,7 +471,7 @@
     </div>   
     <div id="device">
     	<h2>Device</h2>
-    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device. One sub-form is already provided.</small></p>
+    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. The first device sub-form is displayed by default. If you wish to remove a device before submitting a new report, click on the "Remove Device" button. If you wish to identify that a device is no longer part of the recall through an update report, set its three (Number of affected units) fields to zero (0).</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -728,7 +728,7 @@
 				   		      <div ng-show="submitter.lkpContactContextId==51751">
 			        		      <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>
 			        		   </div>           			  			
-			        	       <div ng-show="{{devices.device.length > 1}}">
+			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'">
 			        	       		<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Device # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
@@ -736,7 +736,7 @@
           		</div>
           	</div> 
     	</div> 
-    	<div class="row">
+    	<div class="row" ng-hide="report.lkpReportTypeId=='52387'">
 	        <button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Device</button>
 		</div>   
     </div>           

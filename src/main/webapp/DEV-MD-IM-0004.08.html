@@ -477,7 +477,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>   
     <div id="device">
     	<h2>Instrument</h2>
-    	<p><small>Un sous-formulaire est utilisé par instrument. Cliquez sur le bouton << Ajouter un instrument >> pour ajouter un instrument. Cliquez sur le bouton << Enlever l'instrument >> pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
+    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton «Ajouter un instrument» pour ajouter un instrument. Par défaut, le premier sous-formulaire est déjà fourni. Si vous voulez enlever un instrument avant d'envoyer un nouveau rapport, cliquez sur le bouton «Enlever l'instrument». Si vous voulez nous informer qu'un instrument ne fait plus partie du rappel utilisant un rapport de mise à jour, changez ses trois champs de «Nombre d'unités en cause» à zéro (0).</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -735,7 +735,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 			        		   <div ng-show="submitter.lkpContactContextId==51751">
 			        		   		<button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter un importateur</button>           			  			
 			        	       </div>
-			        	       <div ng-show="{{devices.device.length > 1}}">
+			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'">
 			        	       		<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsgF}}:{{$index + 1}}">Enlever l'instrument # {{$index + 1}}</button>
 				        	  </div>
 				          </div>
@@ -743,7 +743,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
           		</div>
           	</div> 
     	</div> 
-    	<div class="row">
+    	<div class="row" ng-hide="report.lkpReportTypeId=='52387'">
 	        <button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un instrument</button>
 		</div>   
     </div>           
