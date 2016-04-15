@@ -175,28 +175,28 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstIncidentType = [
-        {"id": "51619", "name": "Death"},
-        {"id": "51620", "name": "Serious Injury"},
-        {"id": "51621", "name": "Injury"},
-        {"id": "51622", "name": "Product Defect"},
-        {"id": "51623", "name": "Incorrect/Insufficient Information"},
-        {"id": "51624", "name": "Recall"},
-        {"id": "51625", "name": "Property Damage"},
-        {"id": "52457", "name": "Incident, No Injury"},
-        {"id": "51626", "name": "Other"}
+        {"id": "52121", "name": "Death"},
+        {"id": "52122", "name": "Serious Injury"},
+        {"id": "52123", "name": "Injury"},
+        {"id": "52124", "name": "Product Defect"},
+        {"id": "52125", "name": "Incorrect/Insufficient Information"},
+        {"id": "52126", "name": "Recall"},
+        {"id": "52127", "name": "Property Damage"},
+        {"id": "52128", "name": "Incident, No Injury"},
+        {"id": "52129", "name": "Other"}
     ];
 
     $scope.lstIncidentTypeF = [
-        {"id": "51619", "name": "Mort"},
-        {"id": "51620", "name": "Blessure grave"},
-        {"id": "51621", "name": "Blessure"},
-        {"id": "51622", "name": "Défectuosité du produit"},
-        {"id": "51623", "name": "Information inexacte ou insuffisante"},
-        {"id": "51624", "name": "Rappel"},
-        {"id": "51625", "name": "Dommages matériaux"},
-        {"id": "52457", "name": "Incident sans dommage"},
-        {"id": "51626", "name": "Autre"}
-    ];
+        {"id": "52121", "name": "Mort"},
+        {"id": "52122", "name": "Blessure grave"},
+        {"id": "52123", "name": "Blessure"},
+        {"id": "52124", "name": "Défectuosité du produit"},
+        {"id": "52125", "name": "Information inexacte ou insuffisante"},
+        {"id": "52126", "name": "Rappel"},
+        {"id": "52127", "name": "Dommages matériaux"},
+        {"id": "52128", "name": "Incident sans dommage"},
+        {"id": "52129", "name": "Autre"}
+   ];
 	
     $scope.lstInjury = [
         {"id": "52135", "name": "No Injury"},
@@ -570,9 +570,59 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//END OF SUBMISSION AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-    $scope.populateObjectPropertyByValue = function (valueFrom, valueTo, index) {
+	$scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
     	if (index == 0) {
-    		commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+    		var caseSubTypeValue="";
+    		 //Death
+    		if(valueFrom=="52121")
+			 {
+    			 caseSubTypeValue="51619";
+			 }
+    		 //Serious Injury
+			 else if(valueFrom=="52122")
+			 {
+				 caseSubTypeValue="51620";
+			 }
+    		 //Injury
+			 else if(valueFrom=="52123")
+			 {
+				 caseSubTypeValue="51621";
+			 }
+    		 //Product Defect
+			 else if(valueFrom=="52124")
+			 {
+				 caseSubTypeValue="51622";
+			 }
+    		 //Incorrect/Insufficient Information   		
+			 else if(valueFrom=="52125")
+			 {	
+	             caseSubTypeValue="51623";
+	         }
+    		 //Recall   		
+			 else if(valueFrom=="52126")
+			 {	
+	             caseSubTypeValue="51624";
+	         }
+    		 //Property Damage   		
+			 else if(valueFrom=="52127")
+			 {	
+	             caseSubTypeValue="51625";
+	         }
+    		 //Incident, No Injury 		
+			 else if(valueFrom=="52128")
+			 {	
+	             caseSubTypeValue="52457";
+	         }
+    		 //Other  		
+			 else if(valueFrom=="52129")
+			 {	
+	             caseSubTypeValue="51626";
+	         }
+			 else 
+			 {
+				 caseSubTypeValue="";
+			 }		
+    		commonCtrlMethods.populateObjectPropertyByValue(caseSubTypeValue, valueTo, $scope);
     	}
     };
     

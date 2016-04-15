@@ -1630,10 +1630,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			  		if(filename!='')
 			  		{
 				  		var extArr = value.ext.split(",");
-				  		var index = filename.indexOf('.');
-				  		var filenameExt = filename.slice(index+1);
+				  		var index = filename.lastIndexOf(".");
+				  		var filenameExt = filename.substring(index+1);
 				  		$(extArr).each(function()
-				  		{
+				  		{				  			
 				  			if(filenameExt.toUpperCase()==(this))
 				  			{	  			
 							return isMatch=true;
