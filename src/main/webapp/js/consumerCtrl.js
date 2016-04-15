@@ -28,7 +28,7 @@ if(angular.element('#uuid').length)
 commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 	var newDate;
      		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-    			 if(key.indexOf("Date") != -1) {
+    			 if(key.indexOf("Date") != -1 && value!=null) {
     				  newDate = new Date(value);
 	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
                    	value=convertedDate;

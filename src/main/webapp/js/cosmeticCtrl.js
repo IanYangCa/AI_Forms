@@ -189,7 +189,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 		var newDate="";
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-	    			 if(value!=null && key.indexOf("Date") != -1) {
+	    			 if(value!=null && key.indexOf("Date") != -1  && value!=null) {
 	    				  newDate = new Date(value);
 	  	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
 	                     	value=convertedDate;
