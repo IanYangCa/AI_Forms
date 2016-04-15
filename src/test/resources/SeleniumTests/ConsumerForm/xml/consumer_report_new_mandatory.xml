@@ -9,7 +9,7 @@
         <lkpPurposeId>545626</lkpPurposeId>
     </report>
     <submission>
-        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+        <lkpCaseSubtypeId>51628</lkpCaseSubtypeId>
         <prgrmId>1</prgrmId>
         <lkpCaseTypeId>51605</lkpCaseTypeId>
         <subjectDefId>1</subjectDefId>
@@ -24,7 +24,7 @@
     <incident>
         <affectedPersons>
             <affectedPerson>
-                <lkpIncidentTypeId>51620</lkpIncidentTypeId>
+                <lkpIncidentTypeId>52122</lkpIncidentTypeId>
                 <lkpInjuryTypeId>52135</lkpInjuryTypeId>
                 <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
                 <incidentExperiencedDate>2015-05-01</incidentExperiencedDate>
