@@ -323,7 +323,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.device_reprocessedFlg_0[1]</td>
+	<td>id=device_reprocessedFlg_0</td>
 	<td>label=Yes</td>
 </tr>
 <tr>
@@ -618,7 +618,7 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.device_reprocessedFlg_1[1]</td>
+	<td>id=device_reprocessedFlg_1</td>
 	<td>label=No</td>
 </tr>
 <tr>
