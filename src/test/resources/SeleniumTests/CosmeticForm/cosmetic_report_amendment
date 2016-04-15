@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head profile="http://selenium-ide.openqa.org/profiles/test-case">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<link rel="selenium.base" href="file:///home/hcdev/ws/git/forms/WebContent/DEV-CPS-SPC-007-008.html" />
+<title>cosmetic_report_new</title>
+</head>
+<body>
+<table cellpadding="1" cellspacing="1" border="1">
+<thead>
+<tr><td rowspan="1" colspan="3">cosmetic_report_new</td></tr>
+</thead><tbody>
+<tr>
+	<td>select</td>
+	<td>id=report_lkpPurposeId</td>
+	<td>label=Amendment</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product_productBrandName</td>
+	<td>brand name</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=product.productDescription</td>
+	<td>description</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctForm_lkpProductCategoryId_4</td>
+	<td></td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=product_prdctFunction_lkpProductCategoryId_15</td>
+	<td></td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_organizationName</td>
+	<td>my business</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_personName</td>
+	<td>Tracy Lim</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_email</td>
+	<td>t@lim.com</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=submitter_telephoneNumber</td>
+	<td>613-999-4444</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=contact_lkpContactContextId_0</td>
+	<td>label=Manufacturer</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_organizationName_0</td>
+	<td>business</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=contact_personName_0</td>
+	<td>Dan Lan</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=ingredient_ingredientName_0</td>
+	<td>water</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=ingredient_range_0</td>
+	<td>label=1 = 30%-100%</td>
+</tr>
+</tbody></table>
+</body>
+</html>
