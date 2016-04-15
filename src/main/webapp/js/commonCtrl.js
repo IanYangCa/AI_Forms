@@ -2095,9 +2095,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							try{
 	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
 	                                if(key.indexOf("Date") != -1 && value!=null) {
-	                                    value = new Date(value);
+	                                	var newDate = new Date(value);
+	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                                	value=convertedDate;
 	                                }
-	                                //If atleast one assignCaseNo field contains a value for each device or product
+                        //If atleast one assignCaseNo field contains a value for each device or product
 	                                else if(key.indexOf("assignCaseNo")!= -1)
 	                                {
 	                                	if(value!=null && value!="")

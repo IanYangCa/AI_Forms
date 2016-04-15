@@ -516,9 +516,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//new
 	if(angular.element('#uuid').length) {
 		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+			var newDate
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 	    			 if(value!=null && key.indexOf("Date") != -1) {
-	    			   value = new Date(value);
+	    				  newDate = new Date(value);
+  	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+                     	value=convertedDate;
 	    			  }
 	    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
 				     {
@@ -531,6 +534,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    				  	    				  {
 				       	value=value.toString();
 				     }
+	    				  
+				     }
+	    			  else if(value!=null && (key.indexOf("singleUse")!=-1 || key.indexOf("reprocessedFlg")!=-1 || key.indexOf("availableForEvaluationFlg")!=-1 || key.indexOf("emittingRadiation")!=-1))
+					  {
+					  value=value.toString();
 				     }
 	    			 return value;
 	    		});//end of parse
