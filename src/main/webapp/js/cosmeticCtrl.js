@@ -129,9 +129,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  
 
     	commonCtrlMethods.retrieveDataAjaxDatabase($scope.caseNoTemp,$scope.formIdTemp).then(function(data){
+    		var newDate;
 		     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 		    			 if(value!=null && key.indexOf("Date") != -1) {
-		    			   value = new Date(value);
+		    				  newDate = new Date(value);
+		  	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+		                     	value=convertedDate;
 		    			  }
 		    			  else if(value!=null && key.indexOf("lkp")!=-1)
 	    			     {
@@ -184,9 +187,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	{
 
 	commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+		var newDate="";
 	     		var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 	    			 if(value!=null && key.indexOf("Date") != -1) {
-	    			   value = new Date(value);
+	    				  newDate = new Date(value);
+	  	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                     	value=convertedDate;
 	    			  }
 	    			  else if(key.indexOf("lkp")!=-1 && value!=null)
     			     {
