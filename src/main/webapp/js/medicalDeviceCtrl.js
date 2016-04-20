@@ -356,7 +356,6 @@ formApp.directive('checkBoxList', function() {
 	    link: function(scope, elem, attrs) {
 	    		scope.$watch(attrs.ngModel, function() {
 	    			   //Do not run this directive if the form is autofill.
-	    			console.log("jasfd" + scope.isAutoFillForReportPurpose);
 					if(!scope.isAutoFillForReportPurpose)
 					{		
 	    		     var isMatch=false;	  
