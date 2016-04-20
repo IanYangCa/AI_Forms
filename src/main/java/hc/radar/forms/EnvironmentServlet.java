@@ -22,7 +22,7 @@ public class EnvironmentServlet extends HttpServlet {
 
         StringBuffer fileBuffer = new StringBuffer();
         fileBuffer.append("var radar_environment_name = \"" + System.getenv("RADAR_ENVIRONMENT") + "\";\n");
-        fileBuffer.append("var radar_submission_endpoint = \"" + System.getenv("RADAR_SUBMISSION_ENDPOINT") + "\";\n");
+        fileBuffer.append("var radar_submission_endpoint = \"" + "http://localhost:20270/cosmetic/api/" + "\";\n");
         fileBuffer.append("var radar_cosmetic_endpoint = \"" + System.getenv("RADAR_COSMETIC_ENDPOINT") + "\";\n");
 
         response.getWriter().write(fileBuffer.toString());

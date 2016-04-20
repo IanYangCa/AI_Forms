@@ -730,7 +730,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1811,7 +1811,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = radar_submission_endpoint;
+                var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm";//radar_submission_endpoint;
 				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
@@ -2396,7 +2396,7 @@ function stripBlanks(target) {
         for(var property in target) {
             if(target.hasOwnProperty(property)) {
                 var value = target[property];
-
+                console.log("value" + value);
 
                 if(value instanceof Object) {
                     stripBlanks(value);
@@ -2421,13 +2421,20 @@ function stripBlanks(target) {
                 }
 
                 if (value instanceof Date) {
-                    var day = ("0" + value.getDate()).slice(-2);
-                    var month = ("0" + (value.getMonth() + 1)).slice(-2);
-                    var year = value.getFullYear();
-                    target[property] = year + "-" + month + "-" + day;
+                	if(value=="Invalid Date")
+                	{
+                		 delete target[property];
+                	}
+                	else
+                	{
+                		 var day = ("0" + value.getDate()).slice(-2);
+                         var month = ("0" + (value.getMonth() + 1)).slice(-2);
+                         var year = value.getFullYear();
+                         target[property] = year + "-" + month + "-" + day;
+                	}                   
                 }
 
-                if(value == undefined || value == null || value === "") {
+                if(value == undefined || value == null || value === "" || value === "null") {
 
                     delete target[property];
                 }

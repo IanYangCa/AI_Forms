@@ -243,16 +243,6 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=document_documentType_0</td>
-	<td>label=Petitioner Response to Deficiency</td>
-</tr>
-<tr>
-	<td>type</td>
-	<td>id=document_documentTitle_0</td>
-	<td>Test</td>
-</tr>
-<tr>
-	<td>select</td>
 	<td>id=admin_submitOption</td>
 	<td>label=Submit online.</td>
 </tr>

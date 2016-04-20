@@ -141,6 +141,9 @@ formApp.directive('checkReporterType', function() {
 	    link: function(scope, ele, attrs, c) {
 	    	scope.$watch(attrs.ngModel, function() {
 	    		var thisElementVal = ele.val();
+	    		
+	    		//Watch for changes in the drop down menu for who is reporting on medical form
+	    		//Hide, show or empty section information based on reporter type drop menu selection
 		        var language = $("html").attr("lang");
 		        var requiredMessage;
 			    if (language == "en") 
@@ -161,64 +164,26 @@ formApp.directive('checkReporterType', function() {
 				    	$(scope.devices.device).each(function() {
 				    		this.manufacturer = {};
 				    	});
-				    }
-			        
+				    }			        
 				    // health care provider
 			        else if (thisElementVal == 538274)
 			        {
 						scope.investigation = {};
 						scope.submitter.organizationIdentifier = "";
-						scope.investigation.predictedFinalDate =null;
 						scope.investigation.investigativeActionsTimeline = "";
 						$(scope.devices.device).each(function() {
 			        		this.manufacturer = {};
-			   			});
-		
-			        }
-				    
+			   			});		
+			        }				    
 				    // importer or importer on behalf of the manufacturer
 		            else if(thisElementVal == 51749 || thisElementVal == 545597)
 		    	    {
-		            	// Temporarily commented out this section of code because it seems it is not in use.
-//		            	angular.element("#manufacturer_lkpContactContextId").prop("required", true);	        	
-//		            	angular.element("#manufacturer_organizationName").prop("required", true);  
-//		            	angular.element("#manufacturer_organizationIdentifier").prop("required", true);
-//		            	angular.element("#manufacturer_personName").prop("required", true);
-//		            	angular.element("#manufacturer_telephoneNumber").prop("required", true);
-//		              	
-//		            	angular.element("label[for='manufacturer_lkpContactContextId'] strong").html(requiredMessage);
-//		            	angular.element("label[for='manufacturer_organizationName']  strong").html(requiredMessage);
-//		            	angular.element("#manufacturer_organizationIdentifier  strong").html(requiredMessage);
-//		            	angular.element("label[for='manufacturer_personName'] strong" ).html(requiredMessage);
-//		            	angular.element("label[for='manufacturer_telephoneNumber']  strong").html(requiredMessage);
-//	            	 
-//		            	if(!angular.element("label[for='manufacturer_lkpContactContextId']").hasClass("required"))
-//		            	{
-//		            		angular.element("label[for='manufacturer_lkpContactContextId']").addClass("required");
-//		            	}
-//		            	if(!angular.element("label[for='manufacturer_organizationName']").hasClass("required"))
-//		            	{
-//		            		angular.element("label[for='manufacturer_organizationName']").addClass("required");
-//		            	}
-//		            	if(! angular.element("#manufacturer_organizationIdentifier").hasClass("required"))
-//		            	{
-//		            		angular.element("#manufacturer_organizationIdentifier").addClass("required");
-//		            	}
-//		            	if( !angular.element("label[for='manufacturer_personName']").hasClass("required"))
-//		            	{
-//		            		angular.element("label[for='manufacturer_personName']").addClass("required");
-//		            	}
-//		            	if(!angular.element("label[for='manufacturer_telephoneNumber']").hasClass("required"))
-//		            	{
-//		            		angular.element("label[for='manufacturer_telephoneNumber']").addClass("required");
-//		            	}
 		            	
 		            	$(scope.devices.device).each(function() {
 		            		this.manufacturer = {};
 		            		this.manufacturer.lkpContactContextId = '51751';
 		            	});
-		    	    }
-				    
+		    	    }				    
 				    // manufacturer
 		            else if(thisElementVal == 51751)
 		            { 
@@ -226,13 +191,16 @@ formApp.directive('checkReporterType', function() {
 		            		this.manufacturer = {};
 		            	});
 		            }
-			  
+				    
+				}
+				else
+				{
+					//Change the value for autofill back to be false so that normal checking for reporter type can be completed
+					//after autofill process is complete.
+
+					scope.isAutoFillForReporterType = false;
 				}
 				
-				//Change the value for autofill back to be false so that normal checking for reporter type can be completed
-				//after autofill process is complete.
-
-				scope.isAutoFillForReporterType = false;
 	    	});
 	    }
 	}
@@ -387,7 +355,10 @@ formApp.directive('checkBoxList', function() {
 	    require: 'ngModel',
 	    link: function(scope, elem, attrs) {
 	    		scope.$watch(attrs.ngModel, function() {
-	    		
+	    			   //Do not run this directive if the form is autofill.
+	    			console.log("jasfd" + scope.isAutoFillForReportPurpose);
+					if(!scope.isAutoFillForReportPurpose)
+					{		
 	    		     var isMatch=false;	  
 	    		     var language = $("html").attr("lang");
 	 		      	var reportPurposeObject;
@@ -441,15 +412,6 @@ formApp.directive('checkBoxList', function() {
 								{
 										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);	
 										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html("");
-								
-//		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
-//										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
-//										 
-//										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-//										 {
-//											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
-//											
-//										 }
 										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
@@ -462,31 +424,10 @@ formApp.directive('checkBoxList', function() {
 										 
 										 
 								}
-//								else if(isMatch4)
-//								{
-//								
-//									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);	
-//									 
-//			    	    				angular.element("#investigation_predictedFinalDate").prop("required", true);
-//											if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-//											 {
-//												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
-//												
-//											 }
-//								}
 								else
 								{
-									//scope.investigation.predictedFinalDate ="";
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
-//		    	    					angular.element("#investigation_predictedFinalDate").prop("required", false);
-//										 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");	
-										 
-//										if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
-//										 {
-//											 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
-//											
-//										 }
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
@@ -495,7 +436,16 @@ formApp.directive('checkBoxList', function() {
 										 {
 											 scope.investigation.predictedFinalDate =null;
 										 }
-								}								
+								}	
+					}
+					else
+					{
+						//Change the value for autofill back to be false so that normal checking for reporter type can be completed
+						//after autofill process is complete.
+						//Do not put this code into the other directive to check for report purpose. Both directives are run in a sequence as they show in the code.
+						scope.isAutoFillForReportPurpose = false;
+					}
+				
 	           });
 	    		  
 	    		    	
@@ -508,6 +458,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isAutoFill=false;
 	$scope.isAutoFillForReporterType=false;
+	$scope.isAutoFillForReportPurpose=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
@@ -562,6 +513,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			angular.element('#uuid').remove();
 	    			$scope.isAutoFill=true;
 	    			$scope.isAutoFillForReporterType=true;
+	    			$scope.isAutoFillForReportPurpose=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 	}
@@ -1340,6 +1292,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.importFormData = function() {
     	 //set isAutoFillForReporterType to true to ensure that reporter type checking is disabled because the information is being prefilled.  No need to evaluate the report type
     	 $scope.isAutoFillForReporterType=true;
+    	 $scope.isAutoFillForReportPurpose=true;
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
      	
          commonCtrlMethods.formDataImport($scope,checkBoxArrays);
