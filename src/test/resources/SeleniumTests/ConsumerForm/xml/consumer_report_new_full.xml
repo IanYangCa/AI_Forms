@@ -10,7 +10,7 @@
         <lkpGovernanceId>50518</lkpGovernanceId>
     </report>
     <submission>
-        <lkpCaseSubtypeId>51620</lkpCaseSubtypeId>
+        <lkpCaseSubtypeId>51628</lkpCaseSubtypeId>
         <prgrmId>1</prgrmId>
         <lkpCaseTypeId>51605</lkpCaseTypeId>
         <subjectDefId>1</subjectDefId>
@@ -35,7 +35,7 @@
             <affectedPerson>
                 <lkpGenderId>52393</lkpGenderId>
                 <ageMths>15</ageMths>
-                <lkpIncidentTypeId>51620</lkpIncidentTypeId>
+                <lkpIncidentTypeId>52122</lkpIncidentTypeId>
                 <lkpInjuryTypeId>52135</lkpInjuryTypeId>
                 <lkpTreatmentTypeId>52300</lkpTreatmentTypeId>
                 <lkpBodyPartId>51581</lkpBodyPartId>
@@ -44,7 +44,7 @@
             <affectedPerson>
                 <lkpGenderId>52392</lkpGenderId>
                 <ageMths>480</ageMths>
-                <lkpIncidentTypeId>51622</lkpIncidentTypeId>
+                <lkpIncidentTypeId>52124</lkpIncidentTypeId>
                 <lkpInjuryTypeId>52144</lkpInjuryTypeId>
                 <lkpTreatmentTypeId>52305</lkpTreatmentTypeId>
                 <lkpBodyPartId>51587</lkpBodyPartId>
@@ -53,7 +53,7 @@
             <affectedPerson>
                 <lkpGenderId>52393</lkpGenderId>
                 <ageMths>420</ageMths>
-                <lkpIncidentTypeId>51623</lkpIncidentTypeId>
+                <lkpIncidentTypeId>52125</lkpIncidentTypeId>
                 <lkpInjuryTypeId>52146</lkpInjuryTypeId>
                 <lkpTreatmentTypeId>52304</lkpTreatmentTypeId>
                 <lkpBodyPartId>51596</lkpBodyPartId>
