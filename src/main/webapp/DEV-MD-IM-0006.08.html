@@ -284,16 +284,15 @@
                         </select>
          </div>
          <div class="form-group">
-			  <p><small>Énoncé de confidentialité : Toute information relative à l'identité du plaignant
+			  <p><small>Toute information relative à l'identité du plaignant
 					ou du déclarant, sont protégés comme renseignements personnels en vertu de
 					la <em>Loi sur la protection des renseignements personnels</em> et, dans les cas de
 					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
 					Pour en savoir davantage sur les renseignements personnels recueillis dans le
 					cadre de ce programme, veuillez consulter le document suivant : Fichier de
-					renseignements personnels; Santé Canada; Direction générale des produits
-					de santé et des aliments; Système de déclaration des incidents; SCan PPU
-					415</small>
-				</p>				
+					renseignements personnels; Santé Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-fra.php" title="Info Source : Sources de renseignements du gouvernement fédéral et sur les fonctionnaires fédéraux">Matériel médical à usage humain; 
+					Programme de déclaration d'incidents relatifs au matériel médical; SC PPU 415</a>.</small>
+			  </p>				
 		</div> 
     </div>    
     <div id="incident">
@@ -513,7 +512,7 @@
 						    	</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement au fabricant</span> <span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
-						   			      <strong class="required">(obligatoire)</strong></label>
+						   			      <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>				                       
 				                    </div>
@@ -522,7 +521,7 @@
 				      </div>					  			   		  	   		   		  
 			   	</div>
                 <div class="panel panel-primary">
-        			 <div class="panel-heading"><h3 class="panel-title">Endroit ou le produit a été acheté</h3></div>    	
+        			 <div class="panel-heading"><h3 class="panel-title">Endroit où le produit a été acheté</h3></div>    	
           	         <div class="panel-body">
 			   		  	  <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="retailer_lkpContactContextId_{{$index}}" name="retailer_lkpContactContextId_{{$index}}" ng-model="device.retailer.lkpContactContextId" ng-init="device.retailer.lkpContactContextId='51747'" value="51747">
@@ -637,7 +636,7 @@
                             <div class="row">						   
 				               	 <div class="col-md-6 pull-left">
 					                  <div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
-						   			     <strong class="required">(obligatoire)</strong></label>
+						   			     <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
 				                          ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>				                       
 				                      </div>						   			
