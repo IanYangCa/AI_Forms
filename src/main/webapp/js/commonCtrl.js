@@ -730,7 +730,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2468,6 +2468,36 @@ function validateCaseNumber(caseNoId, errorMessage) {
 		$(this).rules('add', {
 			required: true,
 			caseNoRegex: /^(19|20)\d{2}-\d{6}$/
+		});
+	});
+
+}
+
+function validateNumber(groupClassName, errorMessage) {
+	$.validator.addMethod("ageRegex", function(value, element, regexpr) {
+	    return this.optional(element) || regexpr.test(value);
+	}, errorMessage);
+	console.log("hh");
+	$("." + groupClassName).each(function () {
+		$(this).rules('add', {
+			required: true,
+			ageRegex:/^[\d]+$/
+				
+		});
+	});
+
+}
+
+function validateNumberTwoDecimals(groupClassName, errorMessage) {
+	
+	$.validator.addMethod("weightRegex", function(value, element, regexpr) {		
+	    return this.optional(element) || (regexpr.test(value) && parseInt(value));
+	}, errorMessage);
+	
+	$("." + groupClassName).each(function () {
+		$(this).rules('add', {
+			required: true,
+			ageRegex:/^\d+(\.\d{1,2})?$/,	
 		});
 	});
 

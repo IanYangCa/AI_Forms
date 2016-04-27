@@ -370,13 +370,17 @@ content related to children's, household, cosmetic and recreational products">
                                  </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months)</span></label>
-                                     <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                 <div class="form-group" ng-show="affectedPerson.ageRange==1">
+                                     <label for="regex">Set a pattern (regex string): </label>
+    <input type="text" ng-model="regex" id="regex" />
+    <br>                          
+                                 <label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months)</span></label>
+                                     <input class="form-control number_validation" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                             ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
-                                            placeholder="Age (months)" min="1" max="24"/>
+                                            placeholder="Age (months)" min="1" max="24" />
                                  </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years)</span></label>
-                                     <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                     <input class="form-control number_validation" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                             placeholder="Age (years)" min="3" max="150"/>
                                   </div>
@@ -440,7 +444,7 @@ content related to children's, household, cosmetic and recreational products">
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of People Affected</span></label>
-                        <input class="form-control" type="number" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Select Number" min="1"/>
+                        <input class="form-control number_validation" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Select Number" min="0" max="999"/>
                     </div>
                 </div>
              </div>
@@ -986,6 +990,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     
     validateWhereGotPrdctContactContext("This field is required when this section is completed.");
+    validateNumber('number_validation','Wrong format for age');
 });
 </script>
 <!--<![endif]-->
