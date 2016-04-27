@@ -281,14 +281,14 @@
                      </select>
          </div>
          <div class="form-group">
-                <p><small>Privacy Notice Statement: For the purposes of the Canada Vigilance -
+                <p><small>For the purposes of the Canada Vigilance -
 					Medical Device Problem Reporting Program, information related to the identity
 					of the complainant and/or reporter will be protected as personal information
 					under the <em>Privacy Act</em>, and under the <em>Access to Information Act</em> in the case of
 					an access to information request. For details with regard to personal
 					information collected under this program, visit the Personal Information Bank;
-					Health Canada; Health Products and Food Branch; Branch Incident Reporting
-					System; HC PPU 415</small></p>				
+					Health Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-eng.php" title="Info Source: Sources of Federal Government and Employee Information">
+					Medical Devices for Human Use; Medical Devices Problem Reporting Program; HC PPU 415</a>.</small></p>					
          </div>        
     </div>    
     <div id="incident">
@@ -332,7 +332,7 @@
     </div>
     <div id="device">
     	<h2>Product</h2>
-    	<p>Use one sub-form per Product. Click on the Add Product button to add each additional product. Click on the Remove button to remove a product. One sub-form is already provided.</p>
+    	<p>Enter the product details and information regarding the manufacturer and where it was purchased. To enter additional products, click on the "Add Product" button. To remove one product and its related information, click on the "Remove Product" button.</p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Product {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -508,7 +508,7 @@
 						    	</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
-						   			             <strong class="required">(required)</strong></label>
+						   			             <strong class="required">(required if the incident was reported to this organization)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>				                       
 				                    </div>
@@ -631,7 +631,7 @@
                             <div class="row">						   
 				               	 <div class="col-md-6 pull-left"> 
 						   			<div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
-						   			             <strong class="required">(required)</strong></label>
+						   			             <strong class="required">(required if the incident was reported to this organization)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
 				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>				                       
 				                    </div>						   			
