@@ -730,7 +730,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2512,17 +2512,17 @@ function validateNumberAffectedPersons(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("min", function(value, element) { 
-	    return value>0; 
+	    return this.optional(element) || value>=1; 
 	}, minMsg);		
 	$.validator.addMethod("max", function(value, element) { 
-	    return value<999; 
+	    return this.optional(element) || value<=999; 
 	}, maxMsg);
 	
 	if(groupClassName=="numAffectedPers_validation_CPS")
 	{
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {
-				required: true,
+				required:false,
 				numDec:/^[\d]+$/,
 				min:true,
 				max:true,
@@ -2537,10 +2537,10 @@ function validateNumberMonth(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var numDecMsgEn="No decimals allowed in this field"
 	var numDecMsgFr="No decimals allowed in this field(fr)"
-	var minMsgEn="less than 0"
-	var minMsgFr="less than 0 (fr)"
-	var maxMsgEn="Greater than 999"
-	var maxMsgFr="Greater than 999(fr)"
+	var minMsgEn="less than 1"
+	var minMsgFr="less than 1 (fr)"
+	var maxMsgEn="Greater than 24"
+	var maxMsgFr="Greater than 24(fr)"
 	var numDecMsg="";
 	var minMsg="";
 	var maxMsg="";	
@@ -2561,21 +2561,20 @@ function validateNumberMonth(groupClassName, language) {
 	$.validator.addMethod("numDec", function(value, element, regexpr) {		
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
-	$.validator.addMethod("min", function(value, element) { 
-	    return value>0; 
+	$.validator.addMethod("minMonth", function(value, element) { 
+	    return this.optional(element) || value>=1; 
 	}, minMsg);		
-	$.validator.addMethod("max", function(value, element) { 
-	    return value<24; 
+	$.validator.addMethod("maxMonth", function(value, element) { 
+	    return this.optional(element) || value<=24; 
 	}, maxMsg);
 	
 	if(groupClassName=="age_validation_month_CPS" || groupClassName=="age_validation_month_MD")
 	{
 		$("." + groupClassName).each(function () {
-			$(this).rules('add', {
-				required: true,
+			$(this).rules('add', {				
 				numDec:/^[\d]+$/,
-				min:true,
-				max:true,
+				minMonth:true,
+				maxMonth:true,
 			});
 		});
 	}
@@ -2588,8 +2587,8 @@ function validateNumberYearCPS(groupClassName, language) {
 			var numDecMsgFr="No decimals allowed in this field(fr)";
 			
 			//These messages are for the CPS forms
-			var minMsgCPSEn="less than 0adfsadsgagsag";
-			var minMsgCPSFr="less than 0adgsadsgagd (fr)";
+			var minMsgCPSEn="less than 3";
+			var minMsgCPSFr="less than 3 (fr)";
 			var maxMsgCPSEn="Greater than 999";
 			var maxMsgCPSFr="Greater than 999(fr)";
 			
@@ -2614,21 +2613,20 @@ function validateNumberYearCPS(groupClassName, language) {
 	$.validator.addMethod("numDec", function(value, element, regexpr) {		
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
-	$.validator.addMethod("minCPS", function(value, element) { 
-	    return value>=3; 
+	$.validator.addMethod("minYearCPS", function(value, element) { 
+	    return this.optional(element) || value>=3; 
 	}, minMsg);		
-	$.validator.addMethod("maxCPS", function(value, element) { 
-	    return value<=999; 
+	$.validator.addMethod("maxYearCPS", function(value, element) { 
+	    return this.optional(element) || value<=999; 
 	}, maxMsg);	
 
 	if(groupClassName=="age_validation_year_CPS")
 	{
 		$("." + groupClassName).each(function () {
-			$(this).rules('add', {
-				required: true,
+			$(this).rules('add', {				
 				numDec:/^[\d]+$/,
-				minCPS:true,
-				maxCPS:true,					
+				minYearCPS:true,
+				maxYearCPS:true,					
 			});
 		});
 	}
@@ -2639,10 +2637,10 @@ function validateNumberYearMD(groupClassName, language) {
 			var numDecMsgEn="No decimals allowed in this field";
 			var numDecMsgFr="No decimals allowed in this field(fr)";
 
-			var minMsgMDEn="less than 0 M";
-			var minMsgMDFr="less than 0 M(fr)";
-			var maxMsgMDEn="Greater than 999 M";
-			var maxMsgMDFr="Greater than 999 M(fr)";
+			var minMsgMDEn="less than 3 M";
+			var minMsgMDFr="less than 3 M(fr)";
+			var maxMsgMDEn="Greater than 150 M";
+			var maxMsgMDFr="Greater than 150 M(fr)";
 			
 			var numDecMsg="";
 			var minMsg="";
@@ -2664,21 +2662,20 @@ function validateNumberYearMD(groupClassName, language) {
 	$.validator.addMethod("numDec", function(value, element, regexpr) {		
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);			
-	$.validator.addMethod("minMD", function(value, element) { 
-	    return value>=3; 
+	$.validator.addMethod("minYearMD", function(value, element) { 
+	    return this.optional(element) || value>=3; 
 	}, minMsg);		
-	$.validator.addMethod("maxMD", function(value, element) { 
-	    return value<=150; 
+	$.validator.addMethod("maxYearMD", function(value, element) { 
+	    return this.optional(element) || value<=150; 
 	}, maxMsg);
 
 	if(groupClassName=="age_validation_year_MD")
 	{
 		$("." + groupClassName).each(function () {
-			$(this).rules('add', {
-				required: true,
+			$(this).rules('add', {				
 				numDec:/^[\d]+$/,
-				minMD:true,
-				maxMD:true,
+				minYearMD:true,
+				maxYearMD:true,
 					
 			});
 		});
@@ -2693,10 +2690,10 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	var numDecMsgFr="No decimals allowed in this field(fr)";	
 	
 	//These messages are for the MD forms
-	var minMsgMDEn="less than 0 M";
-	var minMsgMDFr="less than 0 M(fr)";
-	var maxMsgMDEn="Greater than 999 M";
-	var maxMsgMDFr="Greater than 999 M(fr)";
+	var minMsgMDEn="less than 1 M";
+	var minMsgMDFr="less than 1 M(fr)";
+	var maxMsgMDEn="Greater than 450 M";
+	var maxMsgMDFr="Greater than 450 M(fr)";
 	
 	var numDecMsg="";
 	var minMsg="";
@@ -2724,21 +2721,20 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	$.validator.addMethod("numDec", function(value, element, regexpr) {		
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
-	$.validator.addMethod("minMD", function(value, element) { 
-	    return value>0; 
+	$.validator.addMethod("minWeightKGMD", function(value, element) { 
+	    return this.optional(element) || value>=1; 
 	}, minMsg);		
-	$.validator.addMethod("maxMD", function(value, element) { 
-	    return value<24; 
+	$.validator.addMethod("maxWeightKGMD", function(value, element) { 
+	    return this.optional(element) || value<450; 
 	}, maxMsg);
 
 	if(groupClassName=="weight_validation_weight_KG_MD")
 	{		
 		$("." + groupClassName).each(function () {
-			$(this).rules('add', {
-				required: true,
+			$(this).rules('add', {				
 				numDec:/^\d+(\.\d{1,2})?$/,
-				minMD:true,
-				maxMD:true,
+				minWeightKGMD:true,
+				maxWeightKGMD:true,
 			});
 		});
 	}
@@ -2752,10 +2748,10 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 		var numDecMsgFr="No decimals allowed in this field(fr)";
 		
 		//These messages are for the MD forms
-		var minMsgMDEn="less than 0 M";
-		var minMsgMDFr="less than 0 M(fr)";
-		var maxMsgMDEn="Greater than 999 M";
-		var maxMsgMDFr="Greater than 999 M(fr)";
+		var minMsgMDEn="less than 1 M";
+		var minMsgMDFr="less than 1 M(fr)";
+		var maxMsgMDEn="Greater than 992 M";
+		var maxMsgMDFr="Greater than 992 M(fr)";
 		
 		var numDecMsg="";
 		var minMsg="";
@@ -2782,20 +2778,19 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 		$.validator.addMethod("numDec", function(value, element, regexpr) {		
 		    return this.optional(element) || regexpr.test(value);
 		}, numDecMsg);		
-		$.validator.addMethod("minMD", function(value, element) { 
-		    return value>0; 
+		$.validator.addMethod("minWeightLBSMD", function(value, element) { 
+		    return this.optional(element) || value>=1; 
 		}, minMsg);			
-		$.validator.addMethod("maxMD", function(value, element) { 
-		    return value<24; 
+		$.validator.addMethod("maxWeightLBSMD", function(value, element) { 
+		    return this.optional(element) || value<=992; 
 		}, maxMsg);
 		if(groupClassName=="weight_validation_weight_LBS_MD")
 		{
 			$("." + groupClassName).each(function () {
-				$(this).rules('add', {
-					required: true,
+				$(this).rules('add', {					
 					numDec:/^\d+(\.\d{1,2})?$/,
-					minMD:true,
-					maxMD:true,
+					minWeightLBSMD:true,
+					maxWeightLBSMD:true,
 				});
 			});
 		}
