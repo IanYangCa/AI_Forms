@@ -572,14 +572,14 @@
                              </div>
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months)</span></label>
-                                           <input class="form-control" type="number" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                           <input class="form-control age_validation_month_MD" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                                   ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
-                                                  min="1" max="24" size="6"/>
+                                                  placeholder="Age (months)" min="1" max="24" />
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years)</span></label>
-                                            <input class="form-control" type="number" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                            <input class="form-control age_validation_year_MD" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                                    ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
-                                                   min="3" max="150"/>
+                                                   placeholder="Age (years)" min="3" max="150"/>
                                   </div>
                              </div>
                              <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
@@ -597,12 +597,12 @@
                              </div>
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kg)</span></label>
-                                            <input class="form-control" type="number" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
-                                            ng-model="affectedPerson.weightKgs" min="0"/>
+                                            <input class="form-control weight_validation_weight_KG_MD" type="text" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
+                                            ng-model="affectedPerson.weightKgs" placeholder="Weight (Kg)" />
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Weight (Lbs)</span></label>
-                                            <input class="form-control" type="number" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
-                                           ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" min="0"/>
+                                            <input class="form-control weight_validation_weight_LBS_MD" type="text" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
+                                           ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" placeholder="Weight (Lbs)" />
                                  </div>
                              </div>
                         </div>
@@ -1237,6 +1237,11 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateComplainantTypeContactContext("This field is required if some fields in this section are filled.");
     
     validateOrganizationContactContext("0", "0", "This field is required if some fields in this section are filled.");
+    var language = $( "html" ).attr("lang");
+    validateNumberYearMD('age_validation_year_MD',language);
+    validateNumberMonth('age_validation_month_MD',language);
+    validateNumberTwoDecimalsPounds('weight_validation_weight_LBS_MD',language);
+    validateNumberTwoDecimalsKG('weight_validation_weight_KG_MD',language);
 });
 </script>
 <!--<![endif]-->

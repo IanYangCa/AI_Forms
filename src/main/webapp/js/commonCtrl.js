@@ -219,7 +219,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur et modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 10';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour consommateur soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -284,7 +284,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport d\'un formulaire pour soumettre des documents additionnels et modifier un Rapport d\'un formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 5";
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour soumettre des documents additionnels soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport pour soumettre des documents additionnels) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
@@ -349,7 +349,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique et modifier une Déclaration de cosmétique préalablement sauvegardé - Section 8";
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour une Déclaration de cosmétique soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0008.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosmeF;
@@ -418,7 +418,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché et modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé - Section 7";
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour une Demande d\'approbation de certains produits alimentaires, avant la mise en marché soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="FD-DA-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesFdF;
@@ -489,7 +489,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux et modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire pour rapporter les incidents liés aux instruments médicaux soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -555,7 +555,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux et modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de rappel pour instrument médicaux soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -619,7 +619,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé et modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
 			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de plainte d\'un produit de santé soit présenté dans votre navigateur.';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sir le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0006.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
@@ -1276,13 +1276,13 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Wyoming", "name": "Wyoming"}
        ], 
 	 	lstSubmitOptions : [
-        {"id": "0", "name": "Submit online."},
-	    {"id": "2", "name": "Print and submit by post."}   
+        {"id": "0", "name": "Submit online"},
+	    {"id": "2", "name": "Print and submit by post"}   
 	    
 	   ], 
 	   lstSubmitOptionsF : [
-       {"id": "0", "name": "Soumettez-le en ligne."},
-	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier."}   
+       {"id": "0", "name": "Soumettez-le en ligne"},
+	   {"id": "2", "name": "Imprimez-le et envoyez-le par courrier"}   
 	   
 	   ], 
 	   lstAgeRange: [
@@ -1864,9 +1864,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var statusCode = data.statusCode;
 					
 					if (successful) {
+					var formIdentifier1=scope.form.formIdentifier;	
 					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
-										
+					
+					//Rules applies only to medical forms
+					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+					//is displayed whenever the reporttypeId is set to a value of "update"
+					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+					{
+						scope.populateCaseNumber(52387);
+						scope.report.lkpReportTypeId="52387";
+					}
+				
 					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
@@ -2472,6 +2482,324 @@ function validateCaseNumber(caseNoId, errorMessage) {
 	});
 
 }
+
+function validateNumberAffectedPersons(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field"
+	var numDecMsgFr="No decimals allowed in this field(fr)"
+	var minMsgEn="less than 0"
+	var minMsgFr="less than 0 (fr)"
+	var maxMsgEn="Greater than 999"
+	var maxMsgFr="Greater than 999(fr)"
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";
+	
+	if(language=="en")
+	{
+		numDecMsg=numDecMsgEn;
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		numDecMsg=numDecMsgFr;
+		minMsg=minMsgFr;
+		maxMsg=maxMsgFr;
+	}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("min", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("max", function(value, element) { 
+	    return value<999; 
+	}, maxMsg);
+	
+	if(groupClassName=="numAffectedPers_validation_CPS")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				min:true,
+				max:true,
+			});
+		});
+	}
+
+}
+
+function validateNumberMonth(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field"
+	var numDecMsgFr="No decimals allowed in this field(fr)"
+	var minMsgEn="less than 0"
+	var minMsgFr="less than 0 (fr)"
+	var maxMsgEn="Greater than 999"
+	var maxMsgFr="Greater than 999(fr)"
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";	
+	
+	if(language=="en")
+	{
+		numDecMsg=numDecMsgEn;
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		numDecMsg=numDecMsgFr;
+		minMsg=minMsgFr;
+		maxMsg=maxMsgFr;
+	}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("min", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("max", function(value, element) { 
+	    return value<24; 
+	}, maxMsg);
+	
+	if(groupClassName=="age_validation_month_CPS" || groupClassName=="age_validation_month_MD")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				min:true,
+				max:true,
+			});
+		});
+	}
+
+}
+
+function validateNumberYearCPS(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+			var numDecMsgEn="No decimals allowed in this field";
+			var numDecMsgFr="No decimals allowed in this field(fr)";
+			
+			//These messages are for the CPS forms
+			var minMsgCPSEn="less than 0adfsadsgagsag";
+			var minMsgCPSFr="less than 0adgsadsgagd (fr)";
+			var maxMsgCPSEn="Greater than 999";
+			var maxMsgCPSFr="Greater than 999(fr)";
+			
+			var numDecMsg="";
+			var minMsg="";
+			var maxMsg="";
+			
+			console.log("language" + language + groupClassName);
+			if(language=="en")
+			{	
+					numDecMsg=numDecMsgEn;
+					minMsg=minMsgCPSEn;
+					maxMsg=maxMsgCPSEn;
+			}
+			else if(language=="fr")
+			{
+					numDecMsg=numDecMsgFr;
+					minMsg=minMsgCPSFr;
+					maxMsg=maxMsgCPSFr;
+			}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("minCPS", function(value, element) { 
+	    return value>=3; 
+	}, minMsg);		
+	$.validator.addMethod("maxCPS", function(value, element) { 
+	    return value<=999; 
+	}, maxMsg);	
+
+	if(groupClassName=="age_validation_year_CPS")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				minCPS:true,
+				maxCPS:true,					
+			});
+		});
+	}
+}
+
+function validateNumberYearMD(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+			var numDecMsgEn="No decimals allowed in this field";
+			var numDecMsgFr="No decimals allowed in this field(fr)";
+
+			var minMsgMDEn="less than 0 M";
+			var minMsgMDFr="less than 0 M(fr)";
+			var maxMsgMDEn="Greater than 999 M";
+			var maxMsgMDFr="Greater than 999 M(fr)";
+			
+			var numDecMsg="";
+			var minMsg="";
+			var maxMsg="";
+
+			if(language=="en")
+			{	
+					numDecMsg=numDecMsgEn;
+					minMsg=minMsgMDEn;
+					maxMsg=maxMsgMDEn;
+			}
+			else if(language=="fr")
+			{
+					numDecMsg=numDecMsgFr;
+					minMsg=minMsgMDFr;
+					maxMsg=maxMsgMDFr;
+			}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);			
+	$.validator.addMethod("minMD", function(value, element) { 
+	    return value>=3; 
+	}, minMsg);		
+	$.validator.addMethod("maxMD", function(value, element) { 
+	    return value<=150; 
+	}, maxMsg);
+
+	if(groupClassName=="age_validation_year_MD")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				minMD:true,
+				maxMD:true,
+					
+			});
+		});
+	}	
+}
+
+
+function validateNumberTwoDecimalsKG(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field";
+	var numDecMsgFr="No decimals allowed in this field(fr)";	
+	
+	//These messages are for the MD forms
+	var minMsgMDEn="less than 0 M";
+	var minMsgMDFr="less than 0 M(fr)";
+	var maxMsgMDEn="Greater than 999 M";
+	var maxMsgMDFr="Greater than 999 M(fr)";
+	
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";
+	
+	if(language=="en")
+	{	
+		if(groupClassName=="weight_validation_weight_KG_MD")
+		{
+			numDecMsg=numDecMsgEn;
+			minMsg=minMsgMDEn;
+			maxMsg=maxMsgMDEn;
+		}
+	}
+	else if(language=="fr")
+	{
+		if(groupClassName=="weight_validation_weight_KG_MD")
+		{
+			numDecMsg=numDecMsgFr;
+			minMsg=minMsgMDFr;
+			maxMsg=maxMsgMDFr;
+		}
+	}	
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("minMD", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("maxMD", function(value, element) { 
+	    return value<24; 
+	}, maxMsg);
+
+	if(groupClassName=="weight_validation_weight_KG_MD")
+	{		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^\d+(\.\d{1,2})?$/,
+				minMD:true,
+				maxMD:true,
+			});
+		});
+	}
+
+}
+
+	function validateNumberTwoDecimalsPounds(groupClassName, language) {
+		
+		var language = $( "html" ).attr("lang");
+		var numDecMsgEn="No decimals allowed in this field";
+		var numDecMsgFr="No decimals allowed in this field(fr)";
+		
+		//These messages are for the MD forms
+		var minMsgMDEn="less than 0 M";
+		var minMsgMDFr="less than 0 M(fr)";
+		var maxMsgMDEn="Greater than 999 M";
+		var maxMsgMDFr="Greater than 999 M(fr)";
+		
+		var numDecMsg="";
+		var minMsg="";
+		var maxMsg="";
+		
+		if(language=="en")
+		{	
+			if(groupClassName=="weight_validation_weight_LBS_MD")
+			{
+				numDecMsg=numDecMsgEn;
+				minMsg=minMsgMDEn;
+				maxMsg=maxMsgMDEn;
+			}
+		}
+		else if(language=="fr")
+		{
+			if(groupClassName=="weight_validation_weight_LBS_MD")
+			{
+				numDecMsg=numDecMsgFr;
+				minMsg=minMsgMDFr;
+				maxMsg=maxMsgMDFr;
+			}
+		}		
+		$.validator.addMethod("numDec", function(value, element, regexpr) {		
+		    return this.optional(element) || regexpr.test(value);
+		}, numDecMsg);		
+		$.validator.addMethod("minMD", function(value, element) { 
+		    return value>0; 
+		}, minMsg);			
+		$.validator.addMethod("maxMD", function(value, element) { 
+		    return value<24; 
+		}, maxMsg);
+		if(groupClassName=="weight_validation_weight_LBS_MD")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required: true,
+					numDec:/^\d+(\.\d{1,2})?$/,
+					minMD:true,
+					maxMD:true,
+				});
+			});
+		}
+	}
 
 //Format window.alert pop up box
 window.alert= function (msg) {
