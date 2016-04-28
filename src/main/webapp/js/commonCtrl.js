@@ -1811,7 +1811,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = radar_submission_endpoint;
+                var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm";//radar_submission_endpoint;
 				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
@@ -1864,9 +1864,19 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var statusCode = data.statusCode;
 					
 					if (successful) {
+					var formIdentifier1=scope.form.formIdentifier;	
 					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
 					scope.form = form;
-										
+					
+					//Rules applies only to medical forms
+					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+					//is displayed whenever the reporttypeId is set to a value of "update"
+					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+					{
+						scope.populateCaseNumber(52387);
+						scope.report.lkpReportTypeId="52387";
+					}
+				
 					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
@@ -2473,35 +2483,323 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 }
 
-function validateNumber(groupClassName, errorMessage) {
-	$.validator.addMethod("ageRegex", function(value, element, regexpr) {
+function validateNumberAffectedPersons(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field"
+	var numDecMsgFr="No decimals allowed in this field(fr)"
+	var minMsgEn="less than 0"
+	var minMsgFr="less than 0 (fr)"
+	var maxMsgEn="Greater than 999"
+	var maxMsgFr="Greater than 999(fr)"
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";
+	
+	if(language=="en")
+	{
+		numDecMsg=numDecMsgEn;
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		numDecMsg=numDecMsgFr;
+		minMsg=minMsgFr;
+		maxMsg=maxMsgFr;
+	}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
 	    return this.optional(element) || regexpr.test(value);
-	}, errorMessage);
-	console.log("hh");
-	$("." + groupClassName).each(function () {
-		$(this).rules('add', {
-			required: true,
-			ageRegex:/^[\d]+$/
-				
+	}, numDecMsg);	
+	$.validator.addMethod("min", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("max", function(value, element) { 
+	    return value<999; 
+	}, maxMsg);
+	
+	if(groupClassName=="numAffectedPers_validation_CPS")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				min:true,
+				max:true,
+			});
 		});
-	});
+	}
 
 }
 
-function validateNumberTwoDecimals(groupClassName, errorMessage) {
+function validateNumberMonth(groupClassName, language) {
 	
-	$.validator.addMethod("weightRegex", function(value, element, regexpr) {		
-	    return this.optional(element) || (regexpr.test(value) && parseInt(value));
-	}, errorMessage);
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field"
+	var numDecMsgFr="No decimals allowed in this field(fr)"
+	var minMsgEn="less than 0"
+	var minMsgFr="less than 0 (fr)"
+	var maxMsgEn="Greater than 999"
+	var maxMsgFr="Greater than 999(fr)"
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";	
 	
-	$("." + groupClassName).each(function () {
-		$(this).rules('add', {
-			required: true,
-			ageRegex:/^\d+(\.\d{1,2})?$/,	
+	if(language=="en")
+	{
+		numDecMsg=numDecMsgEn;
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		numDecMsg=numDecMsgFr;
+		minMsg=minMsgFr;
+		maxMsg=maxMsgFr;
+	}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("min", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("max", function(value, element) { 
+	    return value<24; 
+	}, maxMsg);
+	
+	if(groupClassName=="age_validation_month_CPS" || groupClassName=="age_validation_month_MD")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				min:true,
+				max:true,
+			});
 		});
-	});
+	}
 
 }
+
+function validateNumberYearCPS(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+			var numDecMsgEn="No decimals allowed in this field";
+			var numDecMsgFr="No decimals allowed in this field(fr)";
+			
+			//These messages are for the CPS forms
+			var minMsgCPSEn="less than 0adfsadsgagsag";
+			var minMsgCPSFr="less than 0adgsadsgagd (fr)";
+			var maxMsgCPSEn="Greater than 999";
+			var maxMsgCPSFr="Greater than 999(fr)";
+			
+			var numDecMsg="";
+			var minMsg="";
+			var maxMsg="";
+			
+			console.log("language" + language + groupClassName);
+			if(language=="en")
+			{	
+					numDecMsg=numDecMsgEn;
+					minMsg=minMsgCPSEn;
+					maxMsg=maxMsgCPSEn;
+			}
+			else if(language=="fr")
+			{
+					numDecMsg=numDecMsgFr;
+					minMsg=minMsgCPSFr;
+					maxMsg=maxMsgCPSFr;
+			}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("minCPS", function(value, element) { 
+	    return value>=3; 
+	}, minMsg);		
+	$.validator.addMethod("maxCPS", function(value, element) { 
+	    return value<=999; 
+	}, maxMsg);	
+
+	if(groupClassName=="age_validation_year_CPS")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				minCPS:true,
+				maxCPS:true,					
+			});
+		});
+	}
+}
+
+function validateNumberYearMD(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+			var numDecMsgEn="No decimals allowed in this field";
+			var numDecMsgFr="No decimals allowed in this field(fr)";
+
+			var minMsgMDEn="less than 0 M";
+			var minMsgMDFr="less than 0 M(fr)";
+			var maxMsgMDEn="Greater than 999 M";
+			var maxMsgMDFr="Greater than 999 M(fr)";
+			
+			var numDecMsg="";
+			var minMsg="";
+			var maxMsg="";
+
+			if(language=="en")
+			{	
+					numDecMsg=numDecMsgEn;
+					minMsg=minMsgMDEn;
+					maxMsg=maxMsgMDEn;
+			}
+			else if(language=="fr")
+			{
+					numDecMsg=numDecMsgFr;
+					minMsg=minMsgMDFr;
+					maxMsg=maxMsgMDFr;
+			}
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);			
+	$.validator.addMethod("minMD", function(value, element) { 
+	    return value>=3; 
+	}, minMsg);		
+	$.validator.addMethod("maxMD", function(value, element) { 
+	    return value<=150; 
+	}, maxMsg);
+
+	if(groupClassName=="age_validation_year_MD")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^[\d]+$/,
+				minMD:true,
+				maxMD:true,
+					
+			});
+		});
+	}	
+}
+
+
+function validateNumberTwoDecimalsKG(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEn="No decimals allowed in this field";
+	var numDecMsgFr="No decimals allowed in this field(fr)";	
+	
+	//These messages are for the MD forms
+	var minMsgMDEn="less than 0 M";
+	var minMsgMDFr="less than 0 M(fr)";
+	var maxMsgMDEn="Greater than 999 M";
+	var maxMsgMDFr="Greater than 999 M(fr)";
+	
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";
+	
+	if(language=="en")
+	{	
+		if(groupClassName=="weight_validation_weight_KG_MD")
+		{
+			numDecMsg=numDecMsgEn;
+			minMsg=minMsgMDEn;
+			maxMsg=maxMsgMDEn;
+		}
+	}
+	else if(language=="fr")
+	{
+		if(groupClassName=="weight_validation_weight_KG_MD")
+		{
+			numDecMsg=numDecMsgFr;
+			minMsg=minMsgMDFr;
+			maxMsg=maxMsgMDFr;
+		}
+	}	
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("minMD", function(value, element) { 
+	    return value>0; 
+	}, minMsg);		
+	$.validator.addMethod("maxMD", function(value, element) { 
+	    return value<24; 
+	}, maxMsg);
+
+	if(groupClassName=="weight_validation_weight_KG_MD")
+	{		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {
+				required: true,
+				numDec:/^\d+(\.\d{1,2})?$/,
+				minMD:true,
+				maxMD:true,
+			});
+		});
+	}
+
+}
+
+	function validateNumberTwoDecimalsPounds(groupClassName, language) {
+		
+		var language = $( "html" ).attr("lang");
+		var numDecMsgEn="No decimals allowed in this field";
+		var numDecMsgFr="No decimals allowed in this field(fr)";
+		
+		//These messages are for the MD forms
+		var minMsgMDEn="less than 0 M";
+		var minMsgMDFr="less than 0 M(fr)";
+		var maxMsgMDEn="Greater than 999 M";
+		var maxMsgMDFr="Greater than 999 M(fr)";
+		
+		var numDecMsg="";
+		var minMsg="";
+		var maxMsg="";
+		
+		if(language=="en")
+		{	
+			if(groupClassName=="weight_validation_weight_LBS_MD")
+			{
+				numDecMsg=numDecMsgEn;
+				minMsg=minMsgMDEn;
+				maxMsg=maxMsgMDEn;
+			}
+		}
+		else if(language=="fr")
+		{
+			if(groupClassName=="weight_validation_weight_LBS_MD")
+			{
+				numDecMsg=numDecMsgFr;
+				minMsg=minMsgMDFr;
+				maxMsg=maxMsgMDFr;
+			}
+		}		
+		$.validator.addMethod("numDec", function(value, element, regexpr) {		
+		    return this.optional(element) || regexpr.test(value);
+		}, numDecMsg);		
+		$.validator.addMethod("minMD", function(value, element) { 
+		    return value>0; 
+		}, minMsg);			
+		$.validator.addMethod("maxMD", function(value, element) { 
+		    return value<24; 
+		}, maxMsg);
+		if(groupClassName=="weight_validation_weight_LBS_MD")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required: true,
+					numDec:/^\d+(\.\d{1,2})?$/,
+					minMD:true,
+					maxMD:true,
+				});
+			});
+		}
+	}
 
 //Format window.alert pop up box
 window.alert= function (msg) {

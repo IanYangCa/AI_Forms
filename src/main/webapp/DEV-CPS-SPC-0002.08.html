@@ -335,14 +335,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                              </div>
                              <div class="col-md-6 pull-right">
                                  <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois)</span></label>
-                                    <input class="form-control number_validation" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                    <input class="form-control age_validation_month_CPS" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                            ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
-                                           min="1" max="24"/>
+                                           placeholder="Âge (mois)" min="1" max="24"/>
                                  </div>
                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années)</span></label>
-                                     <input class="form-control number_validation" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                     <input class="form-control age_validation_year_CPS" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
-                                            min="3" max="150"/>
+                                            placeholder="Âge (années)" min="3" max="150"/>
                                 </div>
                              </div>
                              <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
@@ -404,7 +404,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Nombre de personnes affectées</span></label>
-                       <input class="form-control number_validation" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Choisissez un nombre" min="0" max="999"/>
+                       <input class="form-control numAffectedPers_validation_CPS" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Choisissez un nombre" min="0" max="999"/>
                     </div>
                 </div>
              </div>
@@ -862,7 +862,10 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
     
     validateWhereGotPrdctContactContext("Ce champ est obligatoire lorsque cette section est remplie.");
-    validateNumber('number_validation','Wrong format for age');
+    var language = $( "html" ).attr("lang");
+    validateNumberYearCPS('age_validation_year_CPS',language);
+    validateNumberMonth('age_validation_month_CPS',language);
+    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
 });
 </script>
 <!--<![endif]-->

@@ -576,14 +576,14 @@
                              </div>
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois)</span></label>
-                                           <input class="form-control" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                           <input class="form-control age_validation_month_MD" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                                   ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
-                                                  min="1" max="24"/>
+                                                  placeholder="Âge (mois)"/>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années)</span></label>
-                                            <input class="form-control" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                            <input class="form-control age_validation_year_MD" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                                    ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
-                                                   min="3" max="150"/>
+                                                   placeholder="Âge (années)"/>
                                   </div>
                         	</div>
                         	<input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
@@ -601,11 +601,11 @@
                              </div>
                              <div class="col-md-6 pull-right">
                                   <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Poids (kg)</span></label>
-                                            <input class="form-control weightRegex" type="text" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
+                                            <input class="form-control weight_validation_weight_KG_MD" type="text" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
                                                    ng-model="affectedPerson.weightKgs" placeholder="Poids (kg)"/>
                                   </div>
                                   <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Poids (lb)</span></label>
-                                            <input class="form-control weightRegex" type="text" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
+                                            <input class="form-control weight_validation_weight_LBS_MD" type="text" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
                                                    ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" placeholder="Poids (lb)"/>
                                  </div>
                              </div>
@@ -1240,8 +1240,11 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateComplainantTypeContactContext("Ce champ est obligatoire si d'autre champs de cette section sont remplis.");
     
     validateOrganizationContactContext("0", "0", "Ce champ est obligatoire si d'autre champs de cette section sont remplis.");
-    validateNumberTwoDecimals("weightRegex", "wrong format for weight");
-    validateNumber('age_validation','Wrong format for age');
+    var language = $( "html" ).attr("lang");
+    validateNumberYearMD('age_validation_year_MD',language);
+    validateNumberMonth('age_validation_month_MD',language);
+    validateNumberTwoDecimalsPounds('weight_validation_weight_LBS_MD',language);
+    validateNumberTwoDecimalsKG('weight_validation_weight_KG_MD',language);
 });
 </script>
 <!--<![endif]-->
