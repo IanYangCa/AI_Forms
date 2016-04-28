@@ -79,7 +79,7 @@
 <tr>
 	<td>select</td>
 	<td>id=contact_lkpContactContextId_0</td>
-	<td>label=Fabricant</td>
+	<td>label=Consultant</td>
 </tr>
 <tr>
 	<td>type</td>
