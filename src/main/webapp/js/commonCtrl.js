@@ -730,7 +730,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2246,7 +2246,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more that 128 characters.The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached sucessfully to the online form.',		
-		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.(fr)',
+		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 	
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
