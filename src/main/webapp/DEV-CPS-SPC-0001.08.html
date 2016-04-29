@@ -338,7 +338,7 @@
                                 <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years)</span></label>
                                      <input class="form-control age_validation_year_CPS" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
-                                            placeholder="Age (years)" min="3" max="150"/>
+                                            placeholder="Age (years)" />
                                 </div>
                              </div>
                              <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
@@ -400,7 +400,7 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Number of People Affected</span></label>                        
-                         <input class="form-control numAffectedPers_validation_CPS" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Select Number" min="0" max="999"/>
+                         <input class="form-control numAffectedPers_validation_CPS" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Select Number" />
                     </div>
                 </div>
             </div>
