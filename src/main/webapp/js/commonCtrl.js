@@ -742,7 +742,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = "DEV";//radar_environment_name; 
+		$scope.formEnvironment = radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1308,7 +1308,7 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	};
 });
 
-angular.module('commonCtrl').factory('commonCtrlMethods', function ($http,$timeout) {
+angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
 			saveAndOrShowDocumentFireFoxChrome:function(href)
 			{
@@ -1481,11 +1481,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http,$timeo
 
 							//Use fileReader to read as a dataURL
 							reader.readAsDataURL(this); 
-//							  var currentNumberOfFiles = scope.documents.document.length;
-//						        $timeout(function () {
-//					        		console.log("index" + currentNumberOfFiles);
-//					        		angular.element("#document_documentType_" + currentNumberOfFiles).focus();
-//								});
 						}
 					});
 					
