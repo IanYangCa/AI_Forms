@@ -5,9 +5,9 @@
         <formLang>512051</formLang>
     </form>
     <report>
-        <lkpReportTypeId>52386</lkpReportTypeId>
         <submitterFileNumber>123456</submitterFileNumber>
         <lkpPurposeId>545629</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
     </report>
     <submission>
         <lkpCaseSubtypeId>543763</lkpCaseSubtypeId>
