@@ -507,6 +507,17 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
 			                                                                    $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'subscribe_link');}
+    $scope.$on('ngRepeatFinishedDocuments', function() {
+  		
+    	// Set focus on the first element of the newly added document block.
+    	var indexOfLastElement = $scope.documents.document.length-1;
+    	
+    	// Note if there is only one element, don't set focus 
+    	// because it is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#document_documentType_" + indexOfLastElement).focus();
+    	}
+    });
 	// End: handle adding/removing documents.
 	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
