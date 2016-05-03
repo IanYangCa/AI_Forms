@@ -90,6 +90,18 @@ angular.module('commonCtrl').directive('preventRightClickDefaultDocumentSection'
  }
  ]);
 
+angular.module('commonCtrl').directive('onFinishRenderDocuments', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedDocuments', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
 // This is a fix to the issue of WET4 datapicker: 
 // if you use the calendar to pick a date, the UI input will be populated, but 
 // the angular model will not be updated.
@@ -1496,8 +1508,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
 							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
-					    	
+							 
 							});
+							
 				      	}
 			        	else
 			        	{	

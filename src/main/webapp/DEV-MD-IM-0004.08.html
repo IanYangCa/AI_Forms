@@ -447,7 +447,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                            <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
-                                      <strong class="required">(obligatoire)</strong></label>
+                                      <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
 	                      			 </div>
@@ -702,7 +702,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Avez-vous signalé cet incident à l'importateur  </span></label>
+                                      <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Avez-vous signalé cet incident à l'importateur</span></label>
                                                 <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
                                                         ng-model="organization.lkpCntctCntxtId"
                                                           ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate',null)"
@@ -716,7 +716,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                            <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date du signalement à l'importateur </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
-                                      <strong class="required">(obligatoire)</strong></label>
+                                      <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
 	                      			 </div>

@@ -378,13 +378,13 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     
     $scope.lstRelationshipTypes = [
         {"id": "51754", "name": "Self"},
-        {"id": "51755", "name": "My child"},
-        {"id": "51756", "name": "My parent"},
+        {"id": "51755", "name": "My Child"},
+        {"id": "51756", "name": "My Parent"},
         {"id": "51757", "name": "My Spouse"},
         {"id": "51758", "name": "Other Relative"},
-        {"id": "51759", "name": "My friend / neighbour / co-worker"},
-        {"id": "51760", "name": "Professional relationship (client, student, patient)"},
-        {"id": "51761", "name": "No relationship"}
+        {"id": "51759", "name": "My Friend/Neighbour/Co-worker"},
+        {"id": "51760", "name": "Professional Relationship (client, student, patient)"},
+        {"id": "51761", "name": "No Relationship"}
     ];
     
     $scope.lstRelationshipTypesF = [
@@ -403,7 +403,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52400", "name": "Promotional Item"},
         {"id": "52397", "name": "Purchased New"},
         {"id": "52398", "name": "Purchased Used From Retailer"},
-        {"id": "52399", "name": "Purchased Used From Person e.g. yard Sale"},
+        {"id": "52399", "name": "Purchased Used From Person e.g. Yard Sale"},
         {"id": "52402", "name": "Other"}
     ];
     
@@ -510,6 +510,18 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																				'admin_lkpHowAwareIncdtId');}
+	
+    $scope.$on('ngRepeatFinishedDocuments', function() {
+  		
+    	// Set focus on the first element of the newly added document block.
+    	var indexOfLastElement = $scope.documents.document.length-1;
+    	
+    	// Note if there is only one element, don't set focus 
+    	// because it is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#document_documentType_" + indexOfLastElement).focus();
+    	}
+    });
 	// End: handle adding/removing documents.
 		
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
