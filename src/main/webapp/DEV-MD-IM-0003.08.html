@@ -441,7 +441,7 @@
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId=='1501'">
                                          <label for="manufacturer_reportedDate" class="required"><span class="field-name">Date reported to the manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
-                                             <strong class="required">(required)</strong></label>
+                                             <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>	                      			     
 	                      			 </div>
@@ -709,7 +709,7 @@
                            <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date reported to this importer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>) </span>
-                                               <strong class="required">(required)</strong></label>
+                                               <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
 	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required />
 	                      			 </div>
