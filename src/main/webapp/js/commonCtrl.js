@@ -1783,13 +1783,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		     	if (language == "en") { 
-		     		alertMsg1 = "Online submission was successful. Assigned Case Number(s) is/are: ";
+		     		alertMsg1 = "Confirmation: Online submission was successful. Assigned Case Number(s) is/are: ";
 		     		alertMsg2 = " and assigned Submission Number is: ";
 		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
 		     		alertMsg4 = "Online submission failed: ";
 		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
 		  	 	} else	{  
-		  	 		alertMsg1 = "La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
+		  	 		alertMsg1 = "Confirmation : La soumission en ligne est un succès. Le(s) Nº de cas attribué(s) est ou sont : ";
 		  	 		alertMsg2 = " et le Nº de soumission attribué est : ";
 		  	 		alertMsg3 = "La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
 		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
