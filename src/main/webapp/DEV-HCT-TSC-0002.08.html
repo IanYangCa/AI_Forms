@@ -9,7 +9,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <title>Formulaire pour soumettre des documents additionnels à Santé Canada</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Formulaire pour soumettre des documents additionnels à Santé Canada">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -136,11 +136,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   	
   	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   	      novalidate ng-submit="submitForm()">
-   	<div class="report">   	      	  		 	
+  	   <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
+   	   <div class="report">   	      	  		 	
    	 	   <h2>Soumission - Section 1</h2>
-   	 		<p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
-     		<p><small>Pour utiliser ce formulaire, vous devez identifier le programme de Santé Canada auquel ce document est destiné.</small></p>
-			<p><small>Vous devez également avoir un Nº de cas attribué par Santé Canada.</small></p>
+   	 		<p><small>Pour utiliser ce formulaire, vous devez identifier le programme de Santé Canada auquel ce document est destiné.<br>
+			Vous devez également avoir un Nº de cas attribué par Santé Canada.
+			
+   	  		    <p>
+   	  		    - Des soumission additionnelles à la Direction des aliments peuvent inclure la documentation pour les Aliments nouveaux, les Préparations pour nourrissons et les Additifs alimentaires.<br>   	  		                               
+   	  		    - Le programme Produits de santé comprend des médicaments pour usages humain et vétérinaire, des produits biologiques et des thérapies génétiques, des produits radiopharmaceutiques, des matériels médicaux et des produits de santé naturels.<br>
+   	  		    - Le programme de la sécurité des produits de consommation comprend les cosmétiques et les produits de consommation tels que les jouets, les vêtements, 
+   	  		      les articles pour la maison (commes les appareils ménagers et les meubles), les articles de sports ou de loisirs, etc.<br>    		
+   	  		    </p>
+   	  		 </small></p>
    	  		<div class="row">
    				<div class="col-md-6 pull-left">    		
     		 		<div class="form-group"><label for="submission_prgrmId" class="required"><span class="field-name">Programme</span> <strong class="required">(obligatoire)</strong></label> 
@@ -203,7 +211,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                     <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez une province</option>
+	                                <option value="">Sélectionnez une province ou un territoire</option>
 	                                <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
@@ -266,7 +274,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		<div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes
 				sont des renseignements commerciaux confidentiels.</span></label>
 		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" />
-		  						<option value="">Sélectionnez Oui ou Non</option>		  						
+		  						<option value="">Sélectionnez oui ou non</option>		  						
 		  						<option ng-repeat="obj in lstcbiClaimF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 		</div>	
@@ -274,17 +282,21 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		<div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"> <span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span></label>
 		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
-		  						<option value="">Sélectionnez Oui ou Non</option>		  						
+		  						<option value="">Sélectionnez oui ou non</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 		</div>	   	
-				<p><small>Les renseignements personnels demandés dans dans le cadre de cette présentation sont recueillis en vertu de la <em>Loi sur le ministère de la Santé</em> aux fins de l'exécution de diverses activités de Santé Canada en matière de promotion 
-				et préservation de santé, notamment du suivi des tendances à cet égard.</small></p>
-				<p><small>Ne pas les fournir peut nuire à ces activités.</small></p>
-				<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <em>Loi sur la protection des renseignements personnels</em> qui autorise la communication de tels renseignements dans
-				certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier. Vous trouverez de l'information sur les renseignements
-				personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d'InfoSource.</p></small>
-				<p><small>Si vous désirez obtenir des précisions au sujet du présent énoncé, veuillez <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-fra.php" title="Communiquer avec le coordonnateur de la protection des renseignements personnels si vous désirez des informations sur les renseignements personnels. (lien externe)">communiquer avec le coordonnateur de la protection des renseignements personnels.</a>.</small></p>
+		<div class="form-group">
+                <p><small>La <abbr title="Loi canadienne sur la sécurité des produits de consommation ">LCSPC</abbr> oblige les fabricants, les importateurs et les vendeurs de produits de consommation à des fins commerciales à fournir les renseignements concernant tout incident lié à ces produits.
+                L'information ainsi recueillie doit servir au travail d'évaluation et de réduction des risques pour la santé ou la sécurité humaine associés aux produits de consommation. Le non-respect de la LCSPC
+                peut entraîner des poursuites.</small></p>
+                <p><small>Une partie de l'information à fournir peut constituer des renseignements personnels au sens de la <em>Loi sur la protection des renseignements personnels</em>.  Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis 
+                en vertu de la <em>Loi sur le ministère de la Santé</em> aux fins de l'exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des
+                tendances à cet égard.</small></p>
+                <p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <em>Loi sur la protection des renseignements personnels</em> qui autorise la communication de tels renseignements dans
+                certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier. Vous trouverez de l'information sur les renseignements
+                personnels et leur utilisation dans la section du Système de déclaration des incidents de la Direction générale (PPU 088) du Fichier de renseignements personnels d'InfoSource.</small></p>                
+        </div>
    	</div>   
               
       <div id="document">
