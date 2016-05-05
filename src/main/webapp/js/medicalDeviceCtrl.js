@@ -64,7 +64,7 @@ formApp.directive('setRequiredStatus', [
             	 angular.element("#manufacturer_personName").prop("required", false);
             	 angular.element("#manufacturer_telephoneNumber").prop("required", false);
             	 angular.element("#incident_otherCountry").prop("required",false);
-//				 angular.element("#investigation_predictedFinalDate").prop("required", false);
+				 angular.element("#investigation_predictedFinalDate").prop("required", false);
 				 angular.element("#investigation_investigativeActionsTimeline").prop("required", false);
 				 
              }
@@ -154,8 +154,8 @@ formApp.directive('checkReporterType', function() {
 				{
 					requiredMessage=scope.requiredMessageF;
 			   	} 	
-			    
 			    //Do not run this directive if the form is autofill.
+			    //This logic of using isAutoFillReporterType only works if the directive is used for only one field.
 				if(!scope.isAutoFillForReporterType)
 				{
 				    // agent
@@ -168,9 +168,10 @@ formApp.directive('checkReporterType', function() {
 				    // health care provider
 			        else if (thisElementVal == 538274)
 			        {
-						scope.investigation = {};
-						scope.submitter.organizationIdentifier = "";
-						scope.investigation.investigativeActionsTimeline = "";
+//						scope.investigation = {};
+//						scope.
+//						scope.submitter.organizationIdentifier = "";
+//						scope.investigation.investigativeActionsTimeline = "";
 						$(scope.devices.device).each(function() {
 			        		this.manufacturer = {};
 			   			});		
@@ -340,12 +341,19 @@ formApp.directive('checkReportType', function() {
 		      			scope.showHideSection.showSection=1;
 		      		} else {
 		      			scope.showHideSection.showSection=0;
+		      		//In all cases selecting a report purpose checkbox will empty the predicted final date	 
+						 if(scope.investigation!=undefined || scope.investigation!=null)
+						 {
+							 scope.investigation.predictedFinalDate =null;
+						 }
 		      		}
 		      	}
 	    	});
 	    }
 	}
 });
+
+
 	
 //Watch for changes in the report purpose checkboxes 
 //if the report purpose checkbox of voluntary is selected then fields investigationActionsTimeLine and investigationPredictedFinalDate are not required 
@@ -355,9 +363,6 @@ formApp.directive('checkBoxList', function() {
 	    require: 'ngModel',
 	    link: function(scope, elem, attrs) {
 	    		scope.$watch(attrs.ngModel, function() {
-	    			   //Do not run this directive if the form is autofill.
-					if(!scope.isAutoFillForReportPurpose)
-					{		
 	    		     var isMatch=false;	  
 	    		     var language = $("html").attr("lang");
 	 		      	var reportPurposeObject;
@@ -379,76 +384,58 @@ formApp.directive('checkBoxList', function() {
 	 		      	}
 	 		     
 	 		     var isMatch6=false;
-				 var isMatch4=false;
 				
 	    		     angular.forEach(reportPurposeObject,function(val,key)
-	    		 			{
-								//If the reporter type is not health care provider
-  	    		 				 if(reporterTypeId!='538274')
-	    		 				{
-									//If the checkbox selected is voluntary report
-	    	    					if(val.isSelected && val.id=='545629')
-	    	    					{
-										isMatch6=true;
-										 if(scope.investigation!=undefined || scope.investigation!=null)
-										 {
-											 scope.investigation.predictedFinalDate =null;
-										 }
-
-	    	    					}
-									if(val.isSelected!='545637' && val.isSelected!='545629' && val.isSelected!='545640' && val.isSelected!='546558')
-										{
-										isMatch4=true;
-										if(scope.investigation!=undefined || scope.investigation!=null)
-										 {
-											 scope.investigation.predictedFinalDate =null;
-										 }
-										}
-									
-	    		 				}
+	    		 			{								
+								//If the checkbox selected is voluntary report then the investigationActionsTimeline is not required
+	    	    				if(val.isSelected && val.id=='545629')
+	    	    				{
+									isMatch6=true;
+	    	    				}
 							});	
+	    		     			//If the selected report purpose checkbox is voluntary then the investigativeActionsTimeline not mandatory
 								if(isMatch6)
 								{
-										angular.element("#investigation_investigativeActionsTimeline").prop("required", false);	
-										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html("");
-										 if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
-										 {
-											 angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
-										 }
-										 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
-										 if(scope.investigation!=undefined || scope.investigation!=null)
-										 {
-											 scope.investigation.predictedFinalDate =null;
-										 }
-										 
-										 
+									angular.element("#investigation_investigativeActionsTimeline").prop("required", false);	
+									angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html("");
+									if(angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
+									{
+										angular.element("label[for='investigation_investigativeActionsTimeline']").removeClass("required");
+									}
+									angular.element("label[for='investigation_investigativeActionsTimeline'] strong").addClass("required");
 								}
 								else
 								{
+									//If the selected report purpose is not voluntary then the investigativeActionsTimeline is mandatory
 									angular.element("#investigation_investigativeActionsTimeline").prop("required", true);
 									 angular.element("label[for='investigation_investigativeActionsTimeline'] strong").html(requiredMessage);
 										 if(!angular.element("label[for='investigation_investigativeActionsTimeline']").hasClass("required"))
 										 {
 											 angular.element("label[for='investigation_investigativeActionsTimeline']").addClass("required");
 										 }
-										 if(scope.investigation!=undefined || scope.investigation!=null)
-										 {
-											 scope.investigation.predictedFinalDate =null;
-										 }
-								}	
-					}
-					else
-					{
-						//Change the value for autofill back to be false so that normal checking for reporter type can be completed
-						//after autofill process is complete.
-						//Do not put this code into the other directive to check for report purpose. Both directives are run in a sequence as they show in the code.
-						scope.isAutoFillForReportPurpose = false;
-					}
-				
+								}
+								//If the reporter type is a health care provider then the investigation_predictedFinalDate is mandatory
+								if(reporterTypeId=='538274')
+		    		 			{
+									 angular.element("#investigation_predictedFinalDate").prop("required", false);
+									 angular.element("label[for='investigation_predictedFinalDate'] strong").html("");
+									 if(angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+									 {
+										 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
+									 }					
+									 angular.element("label[for='investigation_predictedFinalDate'] strong").addClass("required");
+		    		 			}
+								else
+								{
+									//If the report type is not health care provider then the investigation_predictedFinalDate is not mandatory
+									 angular.element("#investigation_predictedFinalDate").prop("required", true);
+									 angular.element("label[for='investigation_predictedFinalDate'] strong").html(requiredMessage);
+											 if(!angular.element("label[for='investigation_predictedFinalDate']").hasClass("required"))
+											 {
+												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
+											 }
+								}
 	           });
-	    		  
-	    		    	
-	    		 
 	    }
 	  };
 	});
@@ -1216,7 +1203,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ]; 
     
      //----------------------------END OF LIST------------------------------------------------------------------------------
-     
+ 	$scope.isAutoFill=false;
+ 	$scope.isAutoFillForReporterType=false;
+ 	$scope.isAutoFillForReportPurpose=false;
      //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
      $scope.exportSections = ['form',
                      	     'report',

@@ -135,7 +135,7 @@
   	<h1 property="name" id="wb-cont">Medical Device Incident Report Form</h1>
 <!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
 
-  <div class="wb-frmvld" common-message-display set-text-man>
+  <div class="wb-frmvld" common-message-display set-text-man >
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
        <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
@@ -147,7 +147,7 @@
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                     check-report-type required ng-disabled="true">
+                                     check-report-type  required ng-disabled="true">
                                 <option value="">Select Submission Type</option>
                             </select>
                     </div>          
@@ -185,7 +185,7 @@
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
                             <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"  
-                                	 check-reporter-type required>
+                                	 check-reporter-type check-box-list required>
                                    	<option value="">Select who you are</option>
                                     <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
                               </select>                        
@@ -1086,10 +1086,11 @@
            </div>
            <div class="row">
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
-                    <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span> <strong class="required">(required)</strong></label>
+                    <div class="form-group">                    	
+                    		<label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span><strong class="required">(required)</strong></label>
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" set-required-status required/>
-                    </div>
+                     </div>
                 </div>
            </div>    	               
     </div>
