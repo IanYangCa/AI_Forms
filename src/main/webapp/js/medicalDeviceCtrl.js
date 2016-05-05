@@ -170,7 +170,7 @@ formApp.directive('checkReporterType', function() {
 			        {
 //						scope.investigation = {};
 //						scope.
-//						scope.submitter.organizationIdentifier = "";
+						scope.submitter.organizationIdentifier = "";
 //						scope.investigation.investigativeActionsTimeline = "";
 						$(scope.devices.device).each(function() {
 			        		this.manufacturer = {};
