@@ -335,17 +335,21 @@ formApp.directive('checkReportType', function() {
 	      					isShowFinalDateField = false;
 	      				}
 		      		}
-			
 		      		// Display the investigation final date field if checkbox 545637 (final) has not been selected
 		      		if (isShowFinalDateField) {
 		      			scope.showHideSection.showSection=1;
 		      		} else {
 		      			scope.showHideSection.showSection=0;
 		      		//In all cases selecting a report purpose checkbox will empty the predicted final date	 
-						 if(scope.investigation!=undefined || scope.investigation!=null)
-						 {
-							 scope.investigation.predictedFinalDate =null;
-						 }
+		      		//Exception exists when updating	
+		      			if(!scope.isAutoFillForReporterType)
+						{
+		      				 if(scope.investigation!=undefined || scope.investigation!=null)
+							 {
+								 scope.investigation.predictedFinalDate =null;
+							 }
+						}
+						
 		      		}
 		      	}
 	    	});
