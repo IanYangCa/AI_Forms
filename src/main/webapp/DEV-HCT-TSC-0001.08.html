@@ -9,7 +9,7 @@
 <title>Form for submitting additional documents to Health Canada</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Health Canada Forms">
+<meta name="description" content="Form for submitting additional documents to Health Canada">
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -135,15 +135,19 @@
  <div class="wb-frmvld" common-message-display set-text-trans>
   	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
   	      novalidate ng-submit="submitForm()">
-  	      
+  	  <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>      
    	  <div class="report"> 	  		 	
-   	 		<h2>Submission - Section 1</h2>
-   	 		<p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>    		   
-   	  		
-     		<p><small>To use this form you must identify for which Health Canada Programme this submission is intended.</small></p>
-			<p><small>You must also have a case number assigned by Health Canada.</small></p>
+   	 		<h2>Submission - Section 1</h2>	
+     		<p><small>To use this form you must identify for which Health Canada Programme this submission is intended.<br>			
+			You must also have a case number assigned by Health Canada.
+			<p>
+   	  		    - Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.<br>
+   	  		    - Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives.<br>                   
+   	  		    - The Health Products Programme includes human and veterinary drugs, biologic and genetic therapies, radio-pharmaceuticals, medical devices, and natural health products.<br>   	  		         		
+   	  		</p>
+   	  	    </small></p>
    	  		<div class="row">
-   				<div class="col-md-6 pull-left">    		
+   				<div class="col-md-6 pull-left">   				    
     		 		<div class="form-group"><label for="submission_prgrmId" class="required"><span class="field-name">Programme</span> <strong class="required">(required)</strong></label> 
     					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required/> 
     						<option value="">Select Programme</option>
@@ -204,7 +208,7 @@
                          <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
 	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Select Province</option>
+	                                <option value="">Select Province or Territory</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                            </select>
 	                    </div>
@@ -218,7 +222,7 @@
                          <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control" type="text" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Other Country" rows="1" cols="60" maxlength="50">
+                                          placeholder="Country" rows="1" cols="60" maxlength="50">
                                 </textarea> 
                          </div>
                 </div>
@@ -273,20 +277,22 @@
 		  				</select>				 			
 			</div>	
 		   
-		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-					safety and/or to the supplier of the product so that they may evaluate this incident. </span></label>
+		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"><span class="field-name">I authorize Health Canada to release the contents of this report and refer my incident and product details to another organization outside Health Canada to facilitate verification of compliance, if necessary </span></label>
 		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
 		  						<option value="">Select Yes or No</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 			</div>
-				<p><small>The personal information requested in this submission is collected under the authority of the <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation 
-				promotion and preservation of health, including monitoring trends.
-				Failure to provide the personal information requested may affect Health Canada's ability to meet this purpose.</small></p>
-				<p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em>
-				gives you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch
-				Incident Reporting System" (HC PPU 088).</p></small>
-				<p><small>Should you require clarification about this Statement, <a href="http://www.hc-sc.gc.ca/contact/ahc-asc/csb-dgsg/atip-aiprp-eng.php" title="Contact the Privacy Coordinator if you you require clarification about personal information. (external link)">contact our Privacy Coordinator</a>.</small></p>
+			<div class="form-group">
+                <p><small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr> manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
+                information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
+                prosecution.</small></p>
+                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this submission is collected under the authority of the
+                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small></p>
+                <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em> gives
+                you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
+                Reporting System" (HC PPU 088).</small></p>                        
+         	</div>
    	</div>   
             
       <div id="document">
