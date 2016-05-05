@@ -272,9 +272,9 @@ return {
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
-			//$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
-			//$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
-			//$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
+			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
+			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
+			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
 			
 			$scope.DocumentsTitle="Documents and Pictures - Section 3";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
@@ -300,9 +300,9 @@ return {
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
-			//$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
-			//$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
-			//$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
+			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
+			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
+			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
 			
 			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
