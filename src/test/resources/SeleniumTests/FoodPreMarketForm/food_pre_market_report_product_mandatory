@@ -99,7 +99,7 @@
 <tr>
 	<td>select</td>
 	<td>id=admin_submitOption</td>
-	<td>label=Submit online.</td>
+	<td>label=Submit online</td>
 </tr>
 </tbody></table>
 </body>
