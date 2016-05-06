@@ -179,6 +179,9 @@
     </div>
     <div class="submitter">       
          <h2>Who is reporting</h2>
+         <p><small>The reporter can be an importer, the manufacturer or the importer on behalf of the manufacturer per Section 65.1 of the Medical Device Regulations. Alternatively, a "Submitter" 
+         is a reporter with an address which differs from the address on the relevant Medical Device Establishment or Device Licence. All correspondence will be sent to the reporter. Indicate the full legal 
+         business name, complete mailing address and contact information of the person/company submitting the report.</small></p>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
@@ -318,6 +321,7 @@
     <div class="manufacturer">
                  <div ng-show="submitter.lkpContactContextId=='51749'|| submitter.lkpContactContextId=='545597'">
           			 <h2 >Manufacturer</h2>
+          			 <p><small>Identify the manufacturer's contact information as indicated on relevant Medical Device Establishment or Device Licences.</small></p>
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='51751'" value="51751">
 						   		<div class="col-md-6 pull-left">							
@@ -404,7 +408,7 @@
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
-									 <div class="form-group"><label for="manufacturer_titleWithinOrganization"><span class="field-name">Title</span> <strong class="required">(required)</strong></label>
+									 <div class="form-group"><label for="manufacturer_titleWithinOrganization"><span class="field-name">Title</span></label>
 				                               <textarea class="form-control" id="manufacturer_titleWithinOrganization" name="manufacturer_titleWithinOrganization" ng-model="manufacturer.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"></textarea>
 				               		  </div>
 						    	</div>
@@ -440,7 +444,7 @@
                            <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId=='1501'">
-                                         <label for="manufacturer_reportedDate" class="required"><span class="field-name">Date reported to the manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+                                         <label for="manufacturer_reportedDate" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                                              <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>	                      			     
