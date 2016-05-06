@@ -31,4 +31,11 @@
         <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
         <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
     </submitter>
+    <documents>
+        <document>
+            <fileName>radar_attachment_test.txt</fileName>
+            <lkpInfoResourceTypeId>52023</lkpInfoResourceTypeId>
+            <infoResourceTitle>Test</infoResourceTitle>
+        </document>
+    </documents>
 </package>

@@ -22,4 +22,11 @@
         <telephoneNumber>613-999-9999</telephoneNumber>
         <email>j@j.com</email>
     </submitter>
+    <documents>
+        <document>
+            <fileName>radar_attachment_test.txt</fileName>
+            <lkpInfoResourceTypeId>52023</lkpInfoResourceTypeId>
+            <infoResourceTitle>Test</infoResourceTitle>
+        </document>
+    </documents>
 </package>

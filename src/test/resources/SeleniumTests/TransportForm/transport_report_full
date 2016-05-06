@@ -81,6 +81,26 @@
 	<td>id=submitter_lkpPersonalInfoReleaseId</td>
 	<td>label=Yes</td>
 </tr>
+<tr>
+	<td>type</td>
+	<td>id=document_fileName</td>
+	<td>C:\Users\hcuser\Desktop\radar_attachment_test.txt</td>
+</tr>
+<tr>
+	<td>pause</td>
+	<td>5000</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.document_documentType_0[1]</td>
+	<td>label=Test data</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=document_documentTitle_0</td>
+	<td>Test</td>
+</tr>
 </tbody></table>
 </body>
 </html>
