@@ -186,8 +186,8 @@ formApp.directive('checkReporterType', function() {
 		        	scope.manufacturer = {};
 		        	scope.manufacturer.lkpContactContextId = '51751';
 		        } 
-		       // importer or importer on behalf of the manufacturer
-	           else if(thisElementVal == 51749 || thisElementVal == 545597) {
+		       // importer or importer on behalf of the manufacturer or submitter for manufacturer or sumbitter for importer
+	           else if(thisElementVal == 51749 || thisElementVal == 545597 || thisElementVal == 550603 || thisElementVal == 550602) {
 	            	$(scope.devices.device).each(function() {
 	            		$(this.organizations).each(function() {
 		            		this.organization = [{"lkpContactContextId":"51749"}];	            		
@@ -685,13 +685,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstReporterType= [        
         {"id": "51749", "name": "Importer"},        
         {"id": "545597", "name": "Importer on behalf of the manufacturer"},
-        {"id": "51751", "name": "Manufacturer"}
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "550603", "name": "Submitter for Importer"},
+        {"id": "550602", "name": "Submitter for Manufacturer"}
     ];
                               
     $scope.lstReporterTypeF= [                
         {"id": "51751", "name": "Fabricant"},       
         {"id": "51749", "name": "Importateur"},
-        {"id": "545597", "name": "Importateur au nom du fabricant"}
+        {"id": "545597", "name": "Importateur au nom du fabricant"},
+        {"id": "550603", "name": "Déposant pour l'importateur"},
+        {"id": "550602", "name": "Déposant pour le fabricant"}
     ];
     
     $scope.lstOrganizationType= [
