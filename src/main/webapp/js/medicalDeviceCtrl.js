@@ -392,7 +392,7 @@ formApp.directive('checkBoxList', function() {
 	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{								
 								//If the checkbox selected is voluntary report then the investigationActionsTimeline is not required
-	    	    				if(val.isSelected && val.id=='545629')
+	    	    				if(val.isSelected && val.id=='545629' || val.isSelected && val.id=='546558')
 	    	    				{
 									isMatch6=true;
 	    	    				}
