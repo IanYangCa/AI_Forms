@@ -260,7 +260,7 @@ return {
 		
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Transport - Section 4";
+			$scope.submitTitleInsertVal="How to Submit your Additional Documents - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Form for submitting additional documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Form for Additional Documents";
@@ -288,7 +288,7 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'un rapport pour soumettre des documents additionnels - Section 4";
+			$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
 			$scope.howToViewFormHeader="Consulter ou modifier les données d'un formulaire pour soumettre des documents additionnels préalablement sauvegardé";
@@ -2274,7 +2274,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
-	howToSubmitSectionBulletMsg2_en:'The mandatory fields indentified on the online form and size limit of 70 Mb will be verified automatically.',
+	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the online form and size limit of 70 Mb will be verified automatically.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
