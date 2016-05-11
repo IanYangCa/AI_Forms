@@ -261,17 +261,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
     
      $scope.lstDocumentTypes= [
-        {"id": "548669", "name": "Lab Analysis"},                
-        {"id": "542564", "name": "Product Label (Image)"},
-        {"id": "542565", "name": "Product Advertising (Image)"},    
-        {"id": "538288", "name": "Other Documents "}
+        {"id": "542564", "name": "Image - Product Label"},
+        {"id": "548669", "name": "Lab Analysis"},
+        {"id": "52020", "name": "Product Advertisement"},    
+        {"id": "52089", "name": "Other Documents "}
      ];
                           
      $scope.lstDocumentTypesF= [
         {"id": "548669", "name": "Analyse de laboratoire"},
-        {"id": "542564", "name": "Étiquette du produit (image)"},        
-        {"id": "542565", "name": "Publicité du produit (image)"},
-        {"id": "538288", "name": "Autres documents"}
+        {"id": "542564", "name": "Image - Étiquette du produit"},        
+        {"id": "52020", "name": "Publicité sur le produit"},
+        {"id": "52089", "name": "Autres documents"}
      ];     
     
      $scope.lstReleaseInfo= [
