@@ -5,8 +5,8 @@
         <formLang>512051</formLang>
     </form>
     <report>
-        <lkpReportTypeId>52386</lkpReportTypeId>
         <lkpPurposeId>545629</lkpPurposeId>
+        <lkpReportTypeId>52386</lkpReportTypeId>
     </report>
     <submission>
         <lkpCaseSubtypeId>543762</lkpCaseSubtypeId>
@@ -18,6 +18,7 @@
     <submitter>
         <lkpContactContextId>538270</lkpContactContextId>
         <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
     </submitter>
     <incident>
         <incidentDescription>Incidents happened.</incidentDescription>
@@ -32,6 +33,7 @@
                 <lkpContactContextId>51747</lkpContactContextId>
             </retailer>
             <productBrandName>Product 001</productBrandName>
+            <availableForEvaluationFlg>1501</availableForEvaluationFlg>
         </device>
     </devices>
 </package>
