@@ -179,9 +179,11 @@
     </div>
     <div class="submitter">       
          <h2>Who is reporting</h2>
-         <p><small>The reporter can be an importer, the manufacturer or the importer on behalf of the manufacturer per Section 65.1 of the <em>Medical Device Regulations</em>. Alternatively, a "Submitter" 
-         is a reporter with an address which differs from the address on the relevant Medical Device Establishment or Device Licence. All correspondence will be sent to the reporter. Indicate the full legal 
-         business name, complete mailing address and contact information of the person/company submitting the report.</small></p>
+         <p><small>All correspondence will be sent to the reporter. Select "Importer", "Manufacturer" or "Importer on behalf of the manufacturer" 
+         (per Section 65.1 of the Medical Device Regulations) if you are reporting from the address listed on the Medical Device Establishment or 
+         Device Licence. Select "Submitting for Manufacturer" or "Submitting for Importer" if you are reporting from an address which differs from 
+         the address listed on the Medical Device Establishment or Device Licence.
+         </small></p>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
@@ -578,10 +580,10 @@
 		                                 <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
 		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />
 		                       </div>   
-		                  </div>
+		                  </div> 
 	                 </div>	            
 				 </fieldset>
-				 <div ng-show="submitter.lkpContactContextId==51751">
+				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
 			       <p><small>Use one sub-form per Importer. Click on the "Add Importer" button to add each additional importer. Click on the "Remove Importer" button to remove an importer. One sub-form is already provided.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	

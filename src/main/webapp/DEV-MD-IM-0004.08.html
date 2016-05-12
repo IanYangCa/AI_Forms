@@ -183,9 +183,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     <div class="submitter">       
          <h2>Auteur du rapport</h2>
-         <p><small>The reporter can be an importer, the manufacturer or the importer on behalf of the manufacturer per Section 65.1 of the Medical Device Regulations. Alternatively, a "Submitter" 
-         is a reporter with an address which differs from the address on the relevant Medical Device Establishment or Device Licence. All correspondence will be sent to the reporter. Indicate the full legal 
-         business name, complete mailing address and contact information of the person/company submitting the report.</small></p>
+         <p><small>Toute correspondance sera envoyée à l'auteur du rapport. Sélectionnez «Fabricant», «Importateur» ou «Importateur au nom du fabricant» (conformément à l'article 65.1 du Règlement sur les instruments médicaux) 
+         si vous soumettez votre rapport de l'adresse indiquée sur la Licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical. 
+         Sélectionnez «Soumis pour le fabricant» ou «Soumis pour l'importateur» si vous soumettez votre rapport d'une adresse différente de l'adresse indiquée sur la Licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical.</small></p>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
@@ -588,7 +588,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                 </div>	
 	                           
 				 </fieldset>
-				 <div ng-show="submitter.lkpContactContextId==51751">
+				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
 			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
