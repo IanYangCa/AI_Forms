@@ -581,6 +581,10 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	if (indexOfLastElement != 0) {
     		angular.element("#affectedPerson_incidentExperiencedDate_" + indexOfLastElement).focus();
     	}
+    	  var language = $( "html" ).attr("lang");
+    	    validateNumberYearCPS('age_validation_year_CPS',language);
+    	    validateNumberMonth('age_validation_month_CPS',language);
+    	    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     

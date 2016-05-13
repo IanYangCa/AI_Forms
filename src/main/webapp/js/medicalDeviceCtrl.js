@@ -688,6 +688,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	if (indexOfLastElement != 0) {
     		angular.element("#affectedPerson_lkpReltnshipToIncidentId_" + indexOfLastElement).focus();
     	}
+    	   var language = $( "html" ).attr("lang");
+    	    validateNumberYearMD('age_validation_year_MD',language);
+    	    validateNumberMonth('age_validation_month_MD',language);
+    	    validateNumberTwoDecimalsPounds('weight_validation_weight_LBS_MD',language);
+    	    validateNumberTwoDecimalsKG('weight_validation_weight_KG_MD',language);
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
