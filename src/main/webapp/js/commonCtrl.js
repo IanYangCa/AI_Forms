@@ -2950,3 +2950,6 @@ function canUseMsSaveOrOpenBlobMthd()
 	return false;
 }
 
+function noEnter(event) {
+    return !(event && event.keyCode == 13); }
+
