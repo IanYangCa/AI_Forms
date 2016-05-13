@@ -2699,13 +2699,13 @@ function validateNumberYearMD(groupClassName, language) {
 function validateNumberTwoDecimalsKG(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="Weight (kg) - This field accept a maximum of 2 decimal numbers.";
+	var numDecMsgEnKG="Weight (Kg) - This field accept a maximum of 2 decimal numbers.";
 	var numDecMsgFrKG="Poids (kg) - Ce champ accepte au maximum 2 décimales.";	
 	
 	//These messages are for the MD forms
-	var minMsgMDEn="Weight (kg) - Please enter a value greater than or equal to 1.";
+	var minMsgMDEn="Weight (Kg) - Please enter a value greater than or equal to 1.";
 	var minMsgMDFr="Poids (kg) - Veuillez fournir une valeur supérieure ou égale à 1.";
-	var maxMsgMDEn="Weight (kg) - Please enter a value less than or equal to 450.";
+	var maxMsgMDEn="Weight (Kg) - Please enter a value less than or equal to 450.";
 	var maxMsgMDFr=" Poids (kg) - Veuillez fournir une valeur inférieure ou égale à 450.";
 	
 	var numDecMsg="";
@@ -2758,13 +2758,13 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 		
 		var language = $( "html" ).attr("lang");
 		var numDecMsgEnLBS="Weight (Lbs) - This field accept a maximum of 2 decimal numbers.";
-		var numDecMsgFrLBS="Poids (Lb) - Ce champ accepte au maximum 2 décimales.";
+		var numDecMsgFrLBS="Poids (lb) - Ce champ accepte au maximum 2 décimales.";
 		
 		//These messages are for the MD forms
 		var minMsgMDEn="Weight (Lbs) - Please enter a value greater than or equal to 1.";
-		var minMsgMDFr="Poids (Lb) - Veuillez fournir une valeur supérieure ou égale à 1.";
+		var minMsgMDFr="Poids (lb) - Veuillez fournir une valeur supérieure ou égale à 1.";
 		var maxMsgMDEn=" Weight (Lbs) - Please enter a value less than or equal to 992.";
-		var maxMsgMDFr="Poids (Lb) - Veuillez fournir une valeur inférieure ou égale à 992.";
+		var maxMsgMDFr="Poids (lb) - Veuillez fournir une valeur inférieure ou égale à 992.";
 		
 		var numDecMsg="";
 		var minMsg="";
