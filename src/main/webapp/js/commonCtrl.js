@@ -2498,8 +2498,8 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnNAP="Number of People Affected - This field does not accept decimal number."
-	var numDecMsgFrNAP="Nombre de personnes affectées - Ce champ n'accepte pas de valeur décimale."
+	var numDecMsgEnNAP="Number of People Affected - This field does not accept decimal numbers."
+	var numDecMsgFrNAP="Nombre de personnes affectées - Ce champ n'accepte pas de nombre décimal."
 	var minMsgEn="Number of People Affected - Please enter a value greater than or equal to 0."
 	var minMsgFr="Nombre de personnes affectées - Veuillez fournir une valeur supérieure ou égale à 0."
 	var maxMsgEn="Number of People Affected - Please enter a value less than or equal to 999."
@@ -2548,8 +2548,8 @@ function validateNumberAffectedPersons(groupClassName, language) {
 function validateNumberMonth(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnM="Age (months) - This field does not accept decimal number.";
-	var numDecMsgFrM="Âge (mois) - Ce champ n'accepte pas de valeur décimale.";
+	var numDecMsgEnM="Age (months) - This field does not accept decimal numbers.";
+	var numDecMsgFrM="Âge (mois) - Ce champ n'accepte pas de nombre décimal.";
 	var minMsgEn="Age (months) - Please enter a value greater than or equal to 1.";
 	var minMsgFr=" Âge (mois) - Veuillez fournir une valeur supérieure ou égale à 1.";
 	var maxMsgEn="Age (months) - Please enter a value less than or equal to 24.";
@@ -2596,8 +2596,8 @@ function validateNumberMonth(groupClassName, language) {
 
 function validateNumberYearCPS(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnMn="Age (years) - This field does not accept decimal number.";
-			var numDecMsgFrMn="Âge (années) - Ce champ n'accepte pas de valeur décimale.";
+			var numDecMsgEnMn="Age (years) - This field does not accept decimal numbers.";
+			var numDecMsgFrMn="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
 			
 			//These messages are for the CPS forms
 			var minMsgCPSEn="Age (years) - Please enter a value greater than or equal to 3.";
@@ -2647,8 +2647,8 @@ function validateNumberYearCPS(groupClassName, language) {
 
 function validateNumberYearMD(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnYMD="Age (years) - This field does not accept decimal number.";
-			var numDecMsgFrYMD="Âge (années) - Ce champ n'accepte pas de valeur décimale.";
+			var numDecMsgEnYMD="Age (years) - This field does not accept decimal numbers.";
+			var numDecMsgFrYMD="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
 
 			var minMsgMDEn="Age (years) - Please enter a value greater than or equal to 3.";
 			var minMsgMDFr="Âge (années) - Veuillez fournir une valeur supérieure ou égale à 3.";
