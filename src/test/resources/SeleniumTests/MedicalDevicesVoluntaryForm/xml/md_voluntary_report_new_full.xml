@@ -30,6 +30,7 @@
         <email>wilson.church@outlook.com</email>
         <faxNumber>888-777-0000</faxNumber>
         <lkpPersonalInfoReleaseId>1501</lkpPersonalInfoReleaseId>
+        <lkpPrivacyNoticeCbiId>1501</lkpPrivacyNoticeCbiId>
     </submitter>
     <incident>
         <lkpNatureOfComplaintId>542394</lkpNatureOfComplaintId>

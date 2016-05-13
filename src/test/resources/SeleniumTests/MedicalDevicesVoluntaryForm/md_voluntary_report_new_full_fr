@@ -93,6 +93,11 @@
 </tr>
 <tr>
 	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Oui</td>
+</tr>
+<tr>
+	<td>select</td>
 	<td>id=incident_lkpNatureOfComplaintId</td>
 	<td>label=Publicité</td>
 </tr>

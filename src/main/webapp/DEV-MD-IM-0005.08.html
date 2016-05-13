@@ -271,24 +271,43 @@
                       <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60"/>
                   </div>
               </div>
-         </div>         
-         <div><h3>Privacy Notice</h3></div>        
-         <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-					safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
+         </div>      
+         <div><h3>Privacy Notice</h3></div>         
+         <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">I authorize Health Canada to provide the contents of this form, including my contact information, to the manufacturer, importer, distributer, or supplier, if necessary, 
+                  to facilitate follow-up on my complaint by Health Canada and/or the manufacturer, importer, distributer, or supplier</span> <strong class="required">(required)</strong></label>
                     <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
                                 <option value="">Select Yes or No</option>
                                 <option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
                      </select>
          </div>
+         <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">I authorize Health Canada to release the contents of this form, including my contact information, to another organization outside Health Canada such as provincial, territorial or federal regulatory agencies or associations, 
+                      if necessary, to facilitate follow-up on my complaint by Health Canada and/or the other organization</span> <strong class="required"> (required)</strong></label>
+                   <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" required>
+                                <option value="">Select Yes or No</option>
+                                <option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
+                  </select>
+         </div>
          <div class="form-group">
-                <p><small>For the purposes of the Canada Vigilance -
-					Medical Device Problem Reporting Program, information related to the identity
-					of the complainant and/or reporter will be protected as personal information
-					under the <em>Privacy Act</em>, and under the <em>Access to Information Act</em> in the case of
-					an access to information request. For details with regard to personal
-					information collected under this program, visit the Personal Information Bank;
-					Health Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-eng.php" title="Info Source: Sources of Federal Government and Employee Information">
-					Medical Devices for Human Use; Medical Devices Problem Reporting Program; HC PPU 415</a>.</small></p>					
+               <p><small>The personal information you provide to Health Canada is governed in accordance with the <em>Privacy Act</em>. 
+                We only collect the information we need to administer national compliance and enforcement activities for health products under Health Canada’s mandate 
+                authorized under the <em>Food and Drugs Act</em>.
+               </small></p>
+               <p><small><strong>Purpose of collection:</strong> To contact you for additional information regarding your complaint and/or, with your consent, 
+               follow up with or refer your complaint to another organization outside Health Canada .
+               </small></p>
+               <p><small><strong>Other uses or disclosures:</strong> In limited and specific situations, your personal information may be disclosed 
+               without your consent in accordance with subsection 8(2) of the <em>Privacy Act</em>.
+               </small></p>
+               <p><small><strong>For more information:</strong> This personal information collection is described in Info Source, available online at 
+               <a href="http://infosource.gc.ca/index-eng.asp" title="infosource.gc.ca (external link)">infosource.gc.ca</a>. Refer to the personal information bank HC PPU 405 - 
+               Inspectorate - Medical Devices, HC PPU 406 - Inspectorate - Natural Health Products, HC PPU 407 - Inspectorate - Pharmaceutical Drugs, and HC PPU 408 - Inspectorate - 
+               Biologics & Radiopharmaceuticals.
+               </small></p>
+               <p><small><strong>Your rights under the <em>Privacy Act</em>:</strong> In addition to protecting your personal information, the <em>Privacy Act</em> gives you the right 
+               to request access to and correction of your personal information. For more information about these rights, or about our privacy practices, please 
+               contact Health Canada's Privacy Coordinator at 613-948-1219 or privacy-vie.privee@hc-sc.gc.ca. You also have the right to file a complaint with 
+               the Privacy Commissioner of Canada if you think your personal information has been handled improperly.
+               </small></p>               				
          </div>        
     </div>    
     <div id="incident">
@@ -392,15 +411,17 @@
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Is the Health Product, label or advertising available for evaluation</span></label>
+	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}" class="required"><span class="field-name">Is the Health Product, label or advertising available for evaluation (by selecting "Yes", I authorize Health Canada, upon submission of the health product, label and/or advertising sample, to evaluate it and/or release it to the manufacturer/importer for evaluation.
+                              NOTE: Submission of sample(s) to Health Canada relinquishes your ownership rights to that sample.)</span> <strong class="required">(required)</strong>
+                 		      </label>
 		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
 		                                ng-model="device.availableForEvaluationFlg"
-		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluation">
+		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluation" required>
 							  			<option value="">Select Yes or No or Unknown</option>
 								</select>							  
-		                   </div>       
-	                  </div>
-                 </div>                    
+		                  </div>
+	                  </div> 
+                 </div>                                            
         		 <div class="panel panel-primary" >  
         			  <div class="panel-heading"><h3 class="panel-title">Manufacturer of the Product</h3></div>    	
           	          <div class="panel-body">

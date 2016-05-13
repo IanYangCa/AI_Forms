@@ -183,9 +183,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     <div class="submitter">       
          <h2>Auteur du rapport</h2>
-         <p><small>The reporter can be an importer, the manufacturer or the importer on behalf of the manufacturer per Section 65.1 of the Medical Device Regulations. Alternatively, a "Submitter" 
-         is a reporter with an address which differs from the address on the relevant Medical Device Establishment or Device Licence. All correspondence will be sent to the reporter. Indicate the full legal 
-         business name, complete mailing address and contact information of the person/company submitting the report.</small></p>
+         <p><small>Toute correspondance sera envoyée à l'auteur du rapport. Sélectionnez «Fabricant», «Importateur» ou «Importateur au nom du fabricant» (conformément à l'article 65.1 du Règlement sur les instruments médicaux) 
+         si vous soumettez votre rapport de l'adresse indiquée sur la Licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical. 
+         Sélectionnez «Soumis pour le fabricant» ou «Soumis pour l'importateur» si vous soumettez votre rapport d'une adresse différente de l'adresse indiquée sur la Licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical.</small></p>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
@@ -308,25 +308,33 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          </div>         
          <div><h3>Énoncé de confidentialité</h3></div>        
          <div class="form-group">
-				<p><small>Les renseignements personnels que vous pouvez fournir à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em> et ils sont 
-				       recueillis pour administrer le Programme de conformité et d'application à l'égard des instruments médicaux autorisé par la <em>Loi sur les aliments et drogues</em>.
-				</small></p>
-				<p><small>Cette collecte de renseignements personnels est décrite dans Info Source, que l'on peut consulter en ligne à l'adresse 
-				infosource.gc.ca (voir les fichiers de renseignements personnels – SC PPU 405). Pour plus d'information sur nos pratiques de 
-				protection des renseignements personnels, veuillez communiquer avec le directeur de la Division de la gestion des renseignements 
-				personnels en composant le 613‐355-1458 ou en envoyant un courriel à l'adresse privacy‐vie.privee@hc‐sc.gc.ca.</small></p> 
-				<p><small>Pour toute autre question, veuillez communiquer avec le bureau régional voulu du Programme de l'Inspectorat, indiqué à la fin du présent formulaire. 
-				L'utilisation de ce formulaire est facultative. Toute l'information recueillie dans ce formulaire sera traitée comme des renseignements commerciaux confidentiels.</small></p>
-				
-				
-		</div>
+               <p><small>Les renseignements personnels que vous communiquez à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em>. Nous recueillons seulement les renseignements dont nous avons besoin pour appliquer 
+               le Programme de conformité à l’égard des instruments médicaux, comme on l’autorise en vertu de la <em>Loi sur les aliments et drogues</em>.
+               </small></p>
+               <p><small><strong>But de la collecte :</strong> pour contacter les fabricants et les importateurs qui sont tenus à communiquer à Santé Canada avant ou au moment d’effectuer un rappel et dans les plus brefs délais après la fin d’un rappel, 
+               conformément aux articles 64 et 65 du <em>Règlement sur les instruments médicaux</em>.
+               </small></p>
+               <p><small><strong>Autres usages ou divulgations :</strong> dans des situations précises et limitées, il se peut que vos renseignements personnels soient divulgués sans votre consentement, conformément au 
+               paragraphe 8(2) de la <em>Loi sur la protection des renseignements personnels</em>.
+               </small></p>
+               <p><small><strong>Pour en savoir plus :</strong> cette collecte de renseignements personnels est décrite dans Info Source à l’adresse
+               <a href="http://infosource.gc.ca/index-fra.asp" title="infosource.gc.ca (lien externe)">infosource.gc.ca</a>. Consultez le fichier de renseignements personnels HC PPU 405 – Inspectorat – Matériel médical.
+               </small></p>
+               <p><small><strong>Vos droits en vertu de la <em>Loi sur la protection des renseignements personnels</em> :</strong> en plus de la protection de vos 
+               renseignements personnels, la <em>Loi sur la protection des renseignements personnels</em> vous permet d’avoir accès à vos renseignements personnels 
+               et de demander à ce qu’ils soient corrigés. Pour en savoir plus sur ces droits ou sur nos pratiques en matière de protection de la vie privée, 
+               veuillez communiquer avec le coordonnateur de la protection des renseignements personnels de Santé Canada au 613-948-1219 
+               ou à l’adresse privacy-vie.privee@hc-sc.gc.ca. Vous avez aussi le droit de porter plainte auprès du Commissaire à la protection 
+               de la vie privée si vous croyez que vos renseignements personnels n’ont pas été traités de façon adéquate.
+               </small></p>               				
+         </div>   
     </div>
     <!-- added for manufacturer -->
     <div class="manufacturer">
                  <div ng-show="submitter.lkpContactContextId=='51749'|| submitter.lkpContactContextId=='545597' 
                  || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
           			 <h2>Fabricant</h2>
-          			 <p><small>Identify the manufacturer's contact information as indicated on relevant Medical Device Establishment or Device Licences.</small></p>
+          			 <p><small>Entrez les coordonnées du fabricant indiquées sur la licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical.</small></p>
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='51751'" value="51751">
 						   		<div class="col-md-6 pull-left">							
@@ -588,7 +596,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                 </div>	
 	                           
 				 </fieldset>
-				 <div ng-show="submitter.lkpContactContextId==51751">
+				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
 			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	

@@ -22,6 +22,11 @@
 	<td>label=Yes</td>
 </tr>
 <tr>
+	<td>select</td>
+	<td>id=submitter_lkpPrivacyNoticeCbiId</td>
+	<td>label=Yes</td>
+</tr>
+<tr>
 	<td>type</td>
 	<td>id=incident_incidentDescription</td>
 	<td>Incidents happened.</td>
@@ -35,6 +40,11 @@
 	<td>type</td>
 	<td>id=device_productBrandName_0</td>
 	<td>Product 001</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=device_availableForEvaluationFlg_0</td>
+	<td>label=Yes</td>
 </tr>
 </tbody></table>
 </body>

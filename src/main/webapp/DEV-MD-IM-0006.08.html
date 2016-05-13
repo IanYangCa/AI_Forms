@@ -276,24 +276,41 @@
               </div>
          </div>         
          <div><h3>Énoncé de confidentialité</h3></div>        
-          <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
-				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span> <strong class="required">(obligatoire)</strong></label>
+          <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">J'autorise Santé Canada à fournir le contenu du formulaire, notamment mes coordonnées personnelles, au fabricant, à l'importateur, au distributeur ou au fournisseur, si nécessaire, 
+                  pour faciliter le suivi de ma plainte par Santé Canada ou le fabricant, l'importateur, le distributeur ou le fournisseur</span> <strong class="required">(obligatoire)</strong></label>
                         <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
                                 <option value="">Sélectionnez oui ou non</option>
                                 <option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
          </div>
+         <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span class="field-name">J'autorise Santé Canada à divulguer le contenu du formulaire, notamment mes coordonnées personnelles, à un organisme externe, comme à une association ou à un organisme de réglementation provincial, 
+                  territorial ou fédéral, si nécessaire, pour faciliter le suivi de ma plainte par Santé Canada ou l'autre organisme</span> <strong class="required">(obligatoire)</strong></label>
+                   <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" required>
+                                <option value="">Sélectionnez oui ou non</option>
+                                <option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option>
+                  </select>
+         </div>
          <div class="form-group">
-			  <p><small>Toute information relative à l'identité du plaignant
-					ou du déclarant, sont protégés comme renseignements personnels en vertu de
-					la <em>Loi sur la protection des renseignements personnels</em> et, dans les cas de
-					demande d'accès à l'information, en vertu de la <em>Loi sur l'accès à l'information</em>.
-					Pour en savoir davantage sur les renseignements personnels recueillis dans le
-					cadre de ce programme, veuillez consulter le document suivant : Fichier de
-					renseignements personnels; Santé Canada; <a href="http://www.hc-sc.gc.ca/ahc-asc/activit/atip-aiprp/infosource/index-fra.php" title="Info Source : Sources de renseignements du gouvernement fédéral et sur les fonctionnaires fédéraux">Matériel médical à usage humain; 
-					Programme de déclaration d'incidents relatifs au matériel médical; SC PPU 415</a>.</small>
-			  </p>				
-		</div> 
+               <p><small>Les renseignements personnels que vous communiquez à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em>. Nous recueillons seulement les renseignements dont nous avons besoin pour réaliser des activités 
+               de conformité et d’application de la loi à l’échelle nationale concernant des produits de santé en vertu de la <em>Loi sur les aliments et drogues</em>.
+               </small></p>
+               <p><small><strong>But de la collecte :</strong> communiquer avec vous pour obtenir des renseignements supplémentaires au sujet de votre plainte ou, avec votre consentement, effectuer un suivi de celle ci ou 
+               la transférer à une organisation autre que Santé Canada.
+               </small></p>
+               <p><small><strong>Autres usages ou divulgations :</strong> dans des situations précises et limitées, il se peut que vos renseignements personnels soient divulgués sans votre consentement, conformément au 
+               paragraphe 8(2) de la <em>Loi sur la protection des renseignements personnels</em>.
+               </small></p>
+               <p><small><strong>Pour en savoir plus :</strong> cette collecte de renseignements personnels est décrite dans Info Source à l’adresse
+               <a href="http://infosource.gc.ca/index-fra.asp" title="infosource.gc.ca (lien externe)">infosource.gc.ca</a>. Consultez le fichier de renseignements personnels HC PPU 405 – Inspectorat – Matériel médical; 
+               HC PPU 406 – Inspectorat – Produits de santé naturels; HC PPU 407 – Inspectorat – Médicaments pharmaceutiques; et HC PPU 408 – Inspectorat – Médicaments biologiques et radiopharmaceutiques.
+               </small></p>
+               <p><small><strong>Vos droits en vertu de la <em>Loi sur la protection des renseignements personnels</em> :</strong> en plus de la protection de vos 
+               renseignements personnels, la <em>Loi sur la protection des renseignements personnels</em> vous permet d’avoir accès à vos renseignements personnels 
+               et de demander à ce qu’ils soient corrigés. Pour en savoir plus sur ces droits ou sur nos pratiques en matière de protection de la vie privée, veuillez 
+               communiquer avec le coordonnateur de la protection des renseignements personnels de Santé Canada au 613-948-1219 ou à l’adresse privacy-vie.privee@hc-sc.gc.ca. Vous avez aussi le droit de porter plainte auprès du Commissaire à la protection 
+               de la vie privée si vous croyez que vos renseignements personnels n’ont pas été traités de façon adéquate.
+               </small></p>               				
+         </div>     
     </div>    
     <div id="incident">
      	<h2>Incident / Plainte</h2>     	
@@ -396,13 +413,16 @@
 	                       </div>	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
-	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}"><span class="field-name">Le produit de santé / l'étiquette / la publicité est-il(elle) disponible pour évaluation</span></label>
-		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}" 
+	                       <div class="form-group"><label for="device_availableForEvaluationFlg_{{$index}}" class="required"><span class="field-name">Le produit de santé / l'étiquette / la publicité est-il(elle) disponible pour évaluation (en choisissant « oui », j'autorise Santé Canada, 
+	                               à la réception du produit de santé, de l'étiquette ou de l'échantillon de publicité, à évaluer le produit ou à le remettre au fabricant ou à l'importateur à des fins d'évaluation.
+                                  REMARQUE : La présentation d'échantillons à Santé Canada fait en sorte que vous renoncez à vos droits de propriété sur cet échantillon.)</span> <strong class="required">(obligatoire)</strong>
+                 		      </label>
+		                        <select class="form-control" id="device_availableForEvaluationFlg_{{$index}}" name="device_availableForEvaluationFlg_{{$index}}"
 		                                ng-model="device.availableForEvaluationFlg"
-		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF">
+		                                ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF" required>
 							  			<option value="">Sélectionnez oui ou non ou inconnu</option>
 								</select>							  
-		                   </div>       
+		                  </div>	                             
 	                  </div>
                  </div>                    
         		 <div class="panel panel-primary" >  
