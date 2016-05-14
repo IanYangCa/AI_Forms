@@ -742,7 +742,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = "DEV";//radar_environment_name; 
+		$scope.formEnvironment = radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2498,7 +2498,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnNAP="Number of People Affected - This field does not accept decimal numbers."
+	var numDecMsgEnNAP="Number of People Affected - Please enter a value that is a number greater than 0 with no decimals."
 	var numDecMsgFrNAP="Nombre de personnes affectées - Ce champ n'accepte pas de nombre décimal."
 	var minMsgEn="Number of People Affected - Please enter a value greater than or equal to 0."
 	var minMsgFr="Nombre de personnes affectées - Veuillez fournir une valeur supérieure ou égale à 0."
@@ -2548,7 +2548,7 @@ function validateNumberAffectedPersons(groupClassName, language) {
 function validateNumberMonth(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnM="Age (months) - This field does not accept decimal numbers.";
+	var numDecMsgEnM="Age (months) - Please enter a value that is a number greater than 0 with no decimals.";
 	var numDecMsgFrM="Âge (mois) - Ce champ n'accepte pas de nombre décimal.";
 	var minMsgEn="Age (months) - Please enter a value greater than or equal to 1.";
 	var minMsgFr=" Âge (mois) - Veuillez fournir une valeur supérieure ou égale à 1.";
@@ -2596,7 +2596,7 @@ function validateNumberMonth(groupClassName, language) {
 
 function validateNumberYearCPS(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnMn="Age (years) - This field does not accept decimal numbers.";
+			var numDecMsgEnMn="Age (years) - Please enter a value that is a number greater than 0 with no decimals.";
 			var numDecMsgFrMn="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
 			
 			//These messages are for the CPS forms
@@ -2647,7 +2647,7 @@ function validateNumberYearCPS(groupClassName, language) {
 
 function validateNumberYearMD(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnYMD="Age (years) - This field does not accept decimal numbers.";
+			var numDecMsgEnYMD="Age (years) - Please enter a value that is a number greater than 0 with no decimals.";
 			var numDecMsgFrYMD="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
 
 			var minMsgMDEn="Age (years) - Please enter a value greater than or equal to 3.";
@@ -2699,7 +2699,7 @@ function validateNumberYearMD(groupClassName, language) {
 function validateNumberTwoDecimalsKG(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="Weight (Kg) - This field accept a maximum of 2 decimal numbers.";
+	var numDecMsgEnKG="Weight (Kg) - Please enter a value that is a number greater than 0.  It can have a maximum of 2 decimals.";
 	var numDecMsgFrKG="Poids (kg) - Ce champ accepte au maximum 2 décimales.";	
 	
 	//These messages are for the MD forms
@@ -2757,7 +2757,7 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	function validateNumberTwoDecimalsPounds(groupClassName, language) {
 		
 		var language = $( "html" ).attr("lang");
-		var numDecMsgEnLBS="Weight (Lbs) - This field accept a maximum of 2 decimal numbers.";
+		var numDecMsgEnLBS="Weight (Lbs) - Please enter a value that is a number.  It can have a maximum of 2 decimals.";
 		var numDecMsgFrLBS="Poids (lb) - Ce champ accepte au maximum 2 décimales.";
 		
 		//These messages are for the MD forms
