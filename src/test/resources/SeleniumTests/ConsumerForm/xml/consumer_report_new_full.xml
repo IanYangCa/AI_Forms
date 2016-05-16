@@ -6,8 +6,8 @@
     </form>
     <report>
         <lkpReportTypeId>52386</lkpReportTypeId>
-        <lkpPurposeId>545626</lkpPurposeId>
         <lkpGovernanceId>50518</lkpGovernanceId>
+        <lkpPurposeId>545629</lkpPurposeId>
     </report>
     <submission>
         <lkpCaseSubtypeId>51628</lkpCaseSubtypeId>
