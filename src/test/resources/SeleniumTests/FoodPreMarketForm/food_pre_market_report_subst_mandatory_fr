@@ -96,11 +96,6 @@
 	<td>id=document_documentTitle_0</td>
 	<td>Test</td>
 </tr>
-<tr>
-	<td>select</td>
-	<td>id=admin_submitOption</td>
-	<td>label=Soumettez-le en ligne</td>
-</tr>
 </tbody></table>
 </body>
 </html>
