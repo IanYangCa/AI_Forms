@@ -174,7 +174,13 @@ formApp.directive('checkReporterType', function() {
 //						scope.investigation.investigativeActionsTimeline = "";
 						$(scope.devices.device).each(function() {
 			        		this.manufacturer = {};
-			   			});		
+			   			});	
+						//do not show predicted final date
+						scope.showHideSection.showSection=0;
+						 if(scope.investigation!=undefined || scope.investigation!=null)
+						 {
+							 scope.investigation.predictedFinalDate =null;
+						 }
 			        }				    
 				    // importer or importer on behalf of the manufacturer
 		            else if(thisElementVal == 51749 || thisElementVal == 545597)
@@ -388,6 +394,7 @@ formApp.directive('checkBoxList', function() {
 	 		      	}
 	 		     
 	 		     var isMatch6=false;
+	 		     var isMatch7=false;
 				
 	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{								
@@ -396,6 +403,11 @@ formApp.directive('checkBoxList', function() {
 	    	    				{
 									isMatch6=true;
 	    	    				}
+	    	    				//If the checkbox selected is final
+	    	    				else if(val.isSelected && val.id=='545637')
+	    	    					{
+	    	    					isMatch7=true;
+	    	    					}
 							});	
 	    		     			//If the selected report purpose checkbox is voluntary then the investigativeActionsTimeline not mandatory
 								if(isMatch6)
@@ -428,6 +440,8 @@ formApp.directive('checkBoxList', function() {
 										 angular.element("label[for='investigation_predictedFinalDate']").removeClass("required");
 									 }					
 									 angular.element("label[for='investigation_predictedFinalDate'] strong").addClass("required");
+										//do not show predicted final date
+										scope.showHideSection.showSection=0;
 		    		 			}
 								else
 								{
@@ -438,6 +452,12 @@ formApp.directive('checkBoxList', function() {
 											 {
 												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
 											 }
+											 //Show when the reporter type is not health care provider
+											 if(reporterTypeId!=null && reporterTypeId!="" && !isMatch7)
+												 {
+												 scope.showHideSection.showSection=1;
+												 }
+											 
 								}
 	           });
 	    }
