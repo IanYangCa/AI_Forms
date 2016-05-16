@@ -20,7 +20,7 @@ fieldset.checkboxFieldset div label {
 	top:0px;
 	left:0px;
 	z-index:10000;
-	background-image:url(tp.png); /* required by MSIE to prevent actions on lower z-index elements */
+	background-image:url(../img/transparent.png); /* required by MSIE to prevent actions on lower z-index elements */
 }
 
 #boxMsg {

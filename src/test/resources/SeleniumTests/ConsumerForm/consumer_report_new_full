@@ -19,7 +19,7 @@
 <tr>
 	<td>select</td>
 	<td>id=submitter_lkpReltnshpAffctdPrsnId</td>
-	<td>label=My friend / neighbour / co-worker</td>
+	<td>label=My Friend/Neighbour/Co-worker</td>
 </tr>
 <tr>
 	<td>type</td>

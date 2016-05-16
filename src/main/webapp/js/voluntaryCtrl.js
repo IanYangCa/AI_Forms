@@ -264,7 +264,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "542564", "name": "Image - Product Label"},
         {"id": "548669", "name": "Lab Analysis"},
         {"id": "52020", "name": "Product Advertisement"},    
-        {"id": "52089", "name": "Other Documents "}
+        {"id": "52089", "name": "Other Documents"}
      ];
                           
      $scope.lstDocumentTypesF= [
