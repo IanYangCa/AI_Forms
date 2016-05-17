@@ -35,20 +35,6 @@
     </submitter>
     <manufacturer>
         <lkpContactContextId>51751</lkpContactContextId>
-        <organizationName>Manufacturer 1</organizationName>
-        <organizationIdentifier>250</organizationIdentifier>
-        <address>400 Carling Ave.</address>
-        <city>Ottawa</city>
-        <country>Canada</country>
-        <provinceRegion>British Columbia</provinceRegion>
-        <postalCode>K1K 0A0</postalCode>
-        <personName>Bill Owen</personName>
-        <titleWithinOrganization>Mr.</titleWithinOrganization>
-        <email>bill.owen@webemail.com</email>
-        <telephoneNumber>444-888-9999</telephoneNumber>
-        <faxNumber>444-888-8888</faxNumber>
-        <lkpCntctCntxtId>1501</lkpCntctCntxtId>
-        <reportedDate>2015-03-01</reportedDate>
     </manufacturer>
     <incident>
         <incidentDescription>I don't know the reason.</incidentDescription>

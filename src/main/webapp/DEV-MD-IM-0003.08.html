@@ -590,7 +590,7 @@
 		                  </div> 
 	                 </div>	            
 				 </fieldset>
-				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
+				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
 			       <p><small>Use one sub-form per Importer. Click on the "Add Importer" button to add each additional importer. Click on the "Remove Importer" button to remove an importer. One sub-form is already provided.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
@@ -739,7 +739,7 @@
 			   	 <div>
 				   	 <div>
 				   		  <div>
-				   		      <div ng-show="submitter.lkpContactContextId==51751">
+				   		      <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
 			        		      <button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Add Importer</button>
 			        		   </div>           			  			
 			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'">
