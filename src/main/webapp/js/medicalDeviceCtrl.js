@@ -701,18 +701,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// No need to apply "wb-init.wb-date" because there are no date types.
     	
     	// Set focus on the first element of the newly added affected person block.
-    	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    	var indexOfLastElement =null;
+    	if($scope.incident.totalAffectedPersons!=null)
+    	{
+    		indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    	}
     	
     	// Note if there is only one contact block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
     	if (indexOfLastElement != 0) {
     		angular.element("#affectedPerson_lkpReltnshipToIncidentId_" + indexOfLastElement).focus();
     	}
+    	//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
+    	//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
+    	if($scope.incident.affectedPersons.affectedPerson.length>1 && !$scope.isAutoFill)
+		{
     	   var language = $( "html" ).attr("lang");
     	    validateNumberYearMD('age_validation_year_MD',language);
     	    validateNumberMonth('age_validation_month_MD',language);
     	    validateNumberTwoDecimalsPounds('weight_validation_weight_LBS_MD',language);
     	    validateNumberTwoDecimalsKG('weight_validation_weight_KG_MD',language);
+		}
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     

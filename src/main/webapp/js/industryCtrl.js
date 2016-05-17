@@ -568,18 +568,26 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	$("input[type=date]").trigger("wb-init.wb-date");
     	
     	// Set focus on the first element of the newly added affected person block.
+    	var indexOfLastElement =null;
+    	if($scope.incident.totalAffectedPersons!=null)
+    		{
     	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
+    		}
     	
     	// Note if there is only one element, don't set focus 
     	// because it is not added by the "Add" button.
     	if (indexOfLastElement != 0) {
     		angular.element("#affectedPerson_incidentExperiencedDate_" + indexOfLastElement).focus();
     	}
-    	//Need to activate the jquery validation rules again
+    	//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
+    	//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
+    	if($scope.incident.affectedPersons.affectedPerson.length>1 && !$scope.isAutoFill)
+		{    	
     	   var language = $( "html" ).attr("lang");
     	    validateNumberYearCPS('age_validation_year_CPS',language);
     	    validateNumberMonth('age_validation_month_CPS',language);
     	    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+		}
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
 	
