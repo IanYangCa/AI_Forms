@@ -596,7 +596,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                 </div>	
 	                           
 				 </fieldset>
-				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
+				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
 			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
@@ -745,7 +745,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 			   	 <div>
 				   	 <div>
 				   		  <div>
-			        		   <div ng-show="submitter.lkpContactContextId==51751">
+			        		   <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
 			        		   		<button type="button" ng-disabled="isAutoFill" id="organization_addOrganization_{{$index}}" class="btn btn-lg btn-primary pull-left" ng-click="addOrganization($index)">Ajouter un importateur</button>           			  			
 			        	       </div>
 			        	       <div ng-show="{{devices.device.length > 1}} && report.lkpReportTypeId!='52387'">
