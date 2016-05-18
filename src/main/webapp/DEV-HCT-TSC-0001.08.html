@@ -160,7 +160,7 @@
 					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
             			<input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
-            				 required placeholder="ex.2014-000001" maxlength="11"/></div>
+            				 required placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/></div>
    				</div>
      		</div> 
     </div>   
@@ -188,7 +188,7 @@
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
 				<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code</span></label>					
-	    			 <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10"/>
+	    			 <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
 	    		</div>				
 	    	</div>
     	</div>
@@ -250,19 +250,19 @@
 	    	</div>
             <div class="col-md-6 pull-right">
      			<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
-	    			 <input class="form-control required_group"  type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60"/>
+	    			 <input class="form-control required_group"  type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
 	 </div>
      <div class="row">
 	   		<div class="col-md-6 pull-left"> 
 	    		<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both is preferred</label>
-	    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>	    						
+	    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
 	    	<div class="col-md-6 pull-right">
 	    		 <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                      <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax Number" maxlength="50" size="60"/>
+                      <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax Number" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 </div>
 	    	</div>
 	 </div> 

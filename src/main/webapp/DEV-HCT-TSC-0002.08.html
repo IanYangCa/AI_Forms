@@ -162,7 +162,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label> 
             			<input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
-            				required  placeholder="ex.2014-000001" maxlength="11"/>
+            				required  placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
         			</div>
    				</div>
      		</div>    	  			 
@@ -191,7 +191,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	    	</div>
 	    	<div class="col-md-6 pull-right">
 	    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal</span></label>					
-	    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10"/>
+	    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
 	  </div>
@@ -252,19 +252,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
 				<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>					
-	    				<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
+	    				<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
        </div>
        <div class="row">
 	   		<div class="col-md-6 pull-left">
 	    		<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br> <strong class="required">(Un Nº de téléphone OU un courriel est obligatoire)</strong><br> de préférence les deux</label>
-	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>	    						
+	    				<input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>	    		
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
 				<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>					
-		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+		    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 		    	</div>
 	    	</div>
     	</div>
