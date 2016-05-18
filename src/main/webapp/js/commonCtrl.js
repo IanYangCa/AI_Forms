@@ -742,7 +742,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2498,12 +2498,12 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnNAP="Number of People Affected - This field does not accept decimal numbers."
-	var numDecMsgFrNAP="Nombre de personnes affectées - Ce champ n'accepte pas de nombre décimal."
-	var minMsgEn="Number of People Affected - Please enter a value greater than or equal to 0."
-	var minMsgFr="Nombre de personnes affectées - Veuillez fournir une valeur supérieure ou égale à 0."
-	var maxMsgEn="Number of People Affected - Please enter a value less than or equal to 999."
-	var maxMsgFr="Nombre de personnes affectées - Veuillez fournir une valeur inférieure ou égale à 999."
+	var numDecMsgEnNAP="Number of People Affected - This field does not accept decimal nor negative numbers."
+	var numDecMsgFrNAP="Nombre de personnes affectées -  Ce champ n'accepte pas de nombre décimal ou négatif."
+	var minMsgEn="Please enter a number equal or greater than 0 and where number is not greater than 999."
+	var minMsgFr=" Veuillez fournir un nombre égal ou supérieur à 0, où le nombre ne dépasse pas 999."
+	var maxMsgEn="Please enter a value number equal or less than 999 and where number is not less than 0."
+	var maxMsgFr="Veuillez fournir un nombre égal ou inférieur à 999, où le nombre n'est pas inférieur à 0."
 	var numDecMsg="";
 	var minMsg="";
 	var maxMsg="";
@@ -2548,12 +2548,12 @@ function validateNumberAffectedPersons(groupClassName, language) {
 function validateNumberMonth(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnM="Age (months) - This field does not accept decimal numbers.";
-	var numDecMsgFrM="Âge (mois) - Ce champ n'accepte pas de nombre décimal.";
-	var minMsgEn="Age (months) - Please enter a value greater than or equal to 1.";
-	var minMsgFr=" Âge (mois) - Veuillez fournir une valeur supérieure ou égale à 1.";
-	var maxMsgEn="Age (months) - Please enter a value less than or equal to 24.";
-	var maxMsgFr="Âge (mois) - Veuillez fournir une valeur inférieure ou égale à 24.";
+	var numDecMsgEnM="Age (months) - - This field does not accept decimal nor negative numbers.";
+	var numDecMsgFrM="Âge (mois) -  Ce champ n'accepte pas de nombre décimal ou négatif.";
+	var minMsgEn="Age (months) - Please enter a number equal or greater than 1 and where number is not greater than 24.";
+	var minMsgFr=" Âge (mois) - Veuillez fournir un nombre égal ou supérieur à 1, où le nombre ne dépasse pas 24.";
+	var maxMsgEn="Age (months) - Please enter a number equal or less than 24 and where number is not less than 1.";
+	var maxMsgFr="Âge (mois) - Veuillez fournir un nombre égal ou inférieur à 24, où le nombre n'est pas inférieur à 1.";
 	var numDecMsg="";
 	var minMsg="";
 	var maxMsg="";	
@@ -2596,14 +2596,14 @@ function validateNumberMonth(groupClassName, language) {
 
 function validateNumberYearCPS(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnMn="Age (years) - This field does not accept decimal numbers.";
-			var numDecMsgFrMn="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
+			var numDecMsgEnMn="Age (years) - This field does not accept decimal nor negative numbers.";
+			var numDecMsgFrMn="Âge (années) -  Ce champ n'accepte pas de nombre décimal ou négatif.";
 			
 			//These messages are for the CPS forms
-			var minMsgCPSEn="Age (years) - Please enter a value greater than or equal to 3.";
-			var minMsgCPSFr="Âge (années) - Veuillez fournir une valeur supérieure ou égale à 3.";
-			var maxMsgCPSEn="Age (years) - Please enter a value less than or equal to 999.";
-			var maxMsgCPSFr="Âge (années) - Veuillez fournir une valeur inférieure ou égale à 999.";
+			var minMsgCPSEn="Age (years) -  Please enter a number equal or greater than  3 and where number is not greater than 999.";
+			var minMsgCPSFr="Âge (années) - Veuillez fournir un nombre égal ou supérieur à 3, où le nombre ne dépasse pas 999.";
+			var maxMsgCPSEn="Age (years) - Please enter a number equal or less than 999 and where number is not less than 3.";
+			var maxMsgCPSFr="Âge (années) - Veuillez fournir un nombre égal ou inférieur à 999, où le nombre n'est pas inférieur à 3.";
 			
 			var numDecMsg="";
 			var minMsg="";
@@ -2647,13 +2647,13 @@ function validateNumberYearCPS(groupClassName, language) {
 
 function validateNumberYearMD(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnYMD="Age (years) - This field does not accept decimal numbers.";
-			var numDecMsgFrYMD="Âge (années) - Ce champ n'accepte pas de nombre décimal.";
+			var numDecMsgEnYMD="Age (years) - This field does not accept decimal nor negative numbers.";
+			var numDecMsgFrYMD="Âge (années) - Ce champ n'accepte pas de nombre décimal ou négatif.";
 
-			var minMsgMDEn="Age (years) - Please enter a value greater than or equal to 3.";
-			var minMsgMDFr="Âge (années) - Veuillez fournir une valeur supérieure ou égale à 3.";
-			var maxMsgMDEn="Age (years) - Please enter a value less than or equal to 150.";
-			var maxMsgMDFr="Âge (années) - Veuillez fournir une valeur inférieure ou égale à 150.";
+			var minMsgMDEn="Age (years) - Please enter a number equal or greater than  3 and where number is not greater than 150.";
+			var minMsgMDFr="Âge (années) - Veuillez fournir un nombre égal ou supérieur à 3, où le nombre ne dépasse pas 150.";
+			var maxMsgMDEn="Age (years) - Please enter a number equal or less than 150 and where number is not less than 3.";
+			var maxMsgMDFr="Âge (années) - Veuillez fournir un nombre égal ou inférieur à 150, où le nombre n'est pas inférieur à 3.";
 			
 			var numDecMsg="";
 			var minMsg="";
@@ -2735,13 +2735,23 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("minWeightKGMD", function(value, element) { 
-	    return this.optional(element) || value>=1; 
+	    return this.optional(element) || value.replace(",",".")>=1; 
 	}, minMsg);		
 	$.validator.addMethod("maxWeightKGMD", function(value, element) { 
-	    return this.optional(element) || value<=450; 
+	    return this.optional(element) || value.replace(",",".")<=450; 
 	}, maxMsg);
 
-	if(groupClassName=="weight_validation_weight_KG_MD")
+	if(groupClassName=="weight_validation_weight_KG_MD" && language=="fr")
+	{		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				numDecKGMD:/^\d+(\,\d{1,2})?$/,
+				minWeightKGMD:true,
+				maxWeightKGMD:true,
+			});
+		});
+	}
+	else if(groupClassName=="weight_validation_weight_KG_MD" && language=="en")
 	{		
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {				
@@ -2792,12 +2802,22 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 		    return this.optional(element) || regexpr.test(value);
 		}, numDecMsg);		
 		$.validator.addMethod("minWeightLBSMD", function(value, element) { 
-		    return this.optional(element) || value>=1; 
+		    return this.optional(element) || value.replace(",",".")>=1; 
 		}, minMsg);			
 		$.validator.addMethod("maxWeightLBSMD", function(value, element) { 
-		    return this.optional(element) || value<=992; 
+		    return this.optional(element) || value.replace(",",".")<=992; 
 		}, maxMsg);
-		if(groupClassName=="weight_validation_weight_LBS_MD")
+		if(groupClassName=="weight_validation_weight_LBS_MD" && language=="fr")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {					
+					numDecLBS:/^\d+(\,\d{1,2})?$/,
+					minWeightLBSMD:true,
+					maxWeightLBSMD:true,
+				});
+			});
+		}
+		else if(groupClassName=="weight_validation_weight_LBS_MD" && language=="en")
 		{
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {					
