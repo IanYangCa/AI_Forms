@@ -165,7 +165,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     			<fieldset class="checkboxFieldset">
 					<legend class="required"><span class="field-name">But du rapport</span> <strong class="required">(obligatoire)</strong></legend>
 					<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index<reportPurposes.length/2" >					
-						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" check-report-type required="required"/>
+						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected" id="report_purpose_{{$index}}" check-report-type required="required" onkeypress="return noEnter(event)"/>
 						<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 					</div>
 				</fieldset>
@@ -174,7 +174,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     			<fieldset class="checkboxFieldset">
 					<legend>&nbsp;</legend>
 					<div ng-repeat ="reportPurpose in reportPurposesF" ng-if="$index>=reportPurposes.length/2" >					
-						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type />
+						<input type="checkbox" name="report_purpose" ng-model="reportPurpose.isSelected"  id="report_purpose_{{$index}}" check-report-type  onkeypress="return noEnter(event)"/>
 						<label class="alignCheckboxLabel" for="report_purpose_{{$index}}" format-txt-to-html-report-purpose></label>
 					</div>
 				</fieldset>
@@ -205,7 +205,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada (chiffres seulement)</span></label>
-                              <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true"/>
+                              <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true" onkeypress="return noEnter(event)"/>
                    </div>
             </div>      
          </div>
@@ -224,7 +224,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal</span></label>
-                             <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10"/>
+                             <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -290,19 +290,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
-                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
+                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
+                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                  </div>
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                             <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+                             <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
          </div>         
@@ -345,7 +345,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="manufacturer_organizationIdentifier"><span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada (chiffres seulement)</span></label>
 				                               <input class="form-control" id="manufacturer_organizationIdentifier" name="manufacturer_organizationIdentifier" ng-model="manufacturer.organizationIdentifier" type="text" 
-				                               				placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true"/>
+				                               				placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true" onkeypress="return noEnter(event)"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -364,7 +364,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_postalCode"><span class="field-name">Code postal</span></label>
-					                           <input class="form-control" type="text" id="manufacturer_postalCode" name="manufacturer_postalCode" ng-model="manufacturer.postalCode" placeholder="Code postal" maxlength="10"/>
+					                           <input class="form-control" type="text" id="manufacturer_postalCode" name="manufacturer_postalCode" ng-model="manufacturer.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
@@ -431,19 +431,19 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="manufacturer_email"><span class="field-name">Courriel</span><br></label>
-				                                <input class="form-control" type="email" id="manufacturer_email" name="manufacturer_email" ng-model="manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60"/>
+				                                <input class="form-control" type="email" id="manufacturer_email" name="manufacturer_email" ng-model="manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional) </span> <strong class="required">(obligatoire)</strong></label>
-				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" required/>
+				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber" name="manufacturer_telephoneNumber" ng-model="manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" required onkeypress="return noEnter(event)"/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>						   
 					    	<div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group"><label for="manufacturer_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+                                                <input class="form-control" type="tel" id="manufacturer_faxNumber" name="manufacturer_faxNumber" ng-model="manufacturer.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
@@ -462,7 +462,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
                                       <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
-	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
+	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div> 
@@ -498,10 +498,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                      <div class="col-md-6 pull-left">
 		                  <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="device_caseNo_{{$index}}"><span class="field-name">Nº de cas attribué par Santé Canada</span></label>
 		                            <input class="form-control" id="device_caseNo_{{$index}}" name="device_caseNo_{{$index}}" ng-model="device.caseNo" type="text"
-		                            placeholder="ex.2014-000001" maxlength="11" readonly="readonly"/>
+		                            placeholder="ex.2014-000001" maxlength="11" readonly="readonly" onkeypress="return noEnter(event)"/>
 		                   </div>
 		                   <div class="form-group" ng-show="report.lkpReportTypeId==52386"><label for="device_assignCaseNo_{{$index}}"><span class="field-name">Nº de cas attribué par Santé Canada</span></label>
-		                                 <input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">
+		                                 <input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly" onkeypress="return noEnter(event)">
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
@@ -513,7 +513,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  <div class="row">
 	                  <div class="col-md-6 pull-left">	                  
 	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Nº d'homologation</span></label>
-	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Nº d'homologation" maxlength="20"/>	                           
+	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Nº d'homologation" maxlength="20" onkeypress="return noEnter(event)"/>
 	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -537,7 +537,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Nº de série</span></label>
-	                            <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº de série" maxlength="45" size="60"/>
+	                            <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Nº de série" maxlength="45" size="60" onkeypress="return noEnter(event)"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -554,7 +554,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Nº de contrôle ou de lot</span></label>
-	                            <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle/de lot" maxlength="45" size="60"/>
+	                            <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Nº de contrôle/de lot" maxlength="45" size="60" onkeypress="return noEnter(event)"/>
 	                       </div> 
 	                  </div>
                  </div>
@@ -583,14 +583,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                  <div class="col-md-6 pull-left">
 		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Du </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                            <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
-		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div> 
 			                    
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
 		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Au </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                              <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
-		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div>   
 		                  </div>
 	                 </div>	
@@ -610,7 +610,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					            </div>
 								<div class="col-md-6 pull-right"> 
 									<div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada (chiffres seulement)</span></label>
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true"/>
+				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Nº d'identification de l'établissement" maxlength="6" size="35" data-rule-digits="true" onkeypress="return noEnter(event)"/>
 		               				 </div>
 							    </div>
 						   </div>
@@ -629,7 +629,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		          		   <div class="row">
 					           <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Code postal</span></label>
-					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Code postal" maxlength="10"/>
+					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
@@ -698,12 +698,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						    <div class="row">
 						    <div class="col-md-6 pull-left">	    		
 									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
-				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
+				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>	    		    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">  
 									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel @exemple.com" maxlength="50" size="60"/>
+				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel @exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	
@@ -711,7 +711,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						   <div class="row">
                                  <div class="col-md-6 pull-left">
                                       <div class="form-group"><label for="organization_faxNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                                                <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+                                                <input class="form-control" type="tel" id="organization_faxNumber_{{$parent.$index}}{{$index}}" name="organization_faxNumber_{{$parent.$index}}{{$index}}" ng-model="organization.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                                       </div>
                                  </div>
                                  <div class="col-md-6 pull-right">
@@ -731,7 +731,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date du signalement à l'importateur </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
                                       <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required/>
+	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div>    
@@ -808,13 +808,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Date de début du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallStartDate" name="investigation_proposedRecallStartDate" 
-                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Date de fin du rappel proposée </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallCompletnDate" name="investigation_proposedRecallCompletnDate" 
-                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>
@@ -822,7 +822,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Date finale du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
-                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" />
+                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>   
