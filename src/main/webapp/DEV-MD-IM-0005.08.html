@@ -191,7 +191,7 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code</span></label>
-                        <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10"/>                       
+                        <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -256,19 +256,19 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>
+                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="60"/>
+                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>                 
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
                   <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60"/>
+                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                   </div>
               </div>
          </div>      
@@ -336,7 +336,7 @@
 	         <div class="col-lg-9 pull-left">
 	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date of Incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />	                  
+	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 	              </div>	              
 	         </div>	         
 	     </div>
@@ -359,7 +359,7 @@
                      <div class="col-md-6 pull-left">		                  
 		                   <div class="form-group">                                        		
 		                    	<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada</span></label>
-		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly">		                            
+		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" ng-model="device.assignCaseNo" value="" readonly="readonly" onkeypress="return noEnter(event)"/>
 		                   </div>
                      </div>
                      <div class="col-md-6 pull-right">
@@ -371,7 +371,7 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Licence Number</span></label>
-	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Licence Number" maxlength="20"/>	                           
+	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Licence Number" maxlength="20" onkeypress="return noEnter(event)"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -383,19 +383,19 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number</span></label>
-	                            <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45" size="60"/>
+	                            <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45" size="60" onkeypress="return noEnter(event)"/>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
-	                            <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45" size="60"/>
+	                            <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45" size="60" onkeypress="return noEnter(event)"/>
 	                       </div>	                       
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_upc_{{$index}}"><span class="field-name">UPC/Bar Code</span></label>
-		                        <input class="form-control" type="text" id="device_upc_{{$index}}" name="device_upc_{{$index}}" ng-model="device.upc" placeholder="UPC/Bar Code" maxlength="20"/>
+		                        <input class="form-control" type="text" id="device_upc_{{$index}}" name="device_upc_{{$index}}" ng-model="device.upc" placeholder="UPC/Bar Code" maxlength="20" onkeypress="return noEnter(event)"/>
 		                   </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -446,7 +446,7 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
-					                      <input class="form-control" type="text" id="manufacturer_postalCode_{{$index}}" name="manufacturer_postalCode_{{$index}}" ng-model="device.manufacturer.postalCode" placeholder="Postal Code" maxlength="10"/>					                     
+					                      <input class="form-control" type="text" id="manufacturer_postalCode_{{$index}}" name="manufacturer_postalCode_{{$index}}" ng-model="device.manufacturer.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 		          		   </div>
@@ -506,12 +506,12 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">
 						   		     <div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span></label><br>
-				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>				                         
+				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Email</span><br></label>
-				                          <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="email@example.com" maxlength="50" size="60"/>
+				                          <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                     </div>	    		    		
 						    	</div>
 						    </div>
@@ -531,7 +531,7 @@
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the incident was reported to this organization)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>				                       
+				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                    </div>
 						   		</div>
 						   	</div>							   		
@@ -561,7 +561,7 @@
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="retailer_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
-					                      <input class="form-control" type="text" id="retailer_postalCode_{{$index}}" name="retailer_postalCode_{{$index}}" ng-model="device.retailer.postalCode" placeholder="Postal Code" maxlength="10"/>					                     
+					                      <input class="form-control" type="text" id="retailer_postalCode_{{$index}}" name="retailer_postalCode_{{$index}}" ng-model="device.retailer.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 		          		   </div>
@@ -621,12 +621,12 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
-				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60"/>				                         
+				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									  <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Email</span><br></label>
-				                          <input class="form-control" type="email" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="email@example.com" maxlength="50" size="60"/>
+				                          <input class="form-control" type="email" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                     </div>   		    		
 						    	</div>
 						    </div>
@@ -634,7 +634,7 @@
 				               	 <div class="col-md-6 pull-left">
 				               	 		<div class="form-group"><label for="retailer_productAcquiredDate_{{$index}}"><span class="field-name">Date acquired </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                             <input class="form-control" id="retailer_productAcquiredDate_{{$index}}" name="retailer_productAcquiredDate_{{$index}}" 
-				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" />				                       
+				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 				                       </div>
 				                  </div>
 				                  <div class="col-md-6 pull-right">
@@ -654,7 +654,7 @@
 						   			<div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the incident was reported to this organization)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
-				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required/>				                       
+				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                    </div>						   			
 						   		</div>
 						   	</div>  	   		   		  

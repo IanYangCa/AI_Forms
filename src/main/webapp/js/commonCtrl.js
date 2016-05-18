@@ -2971,7 +2971,6 @@ function canUseMsSaveOrOpenBlobMthd()
 }
 
 function noEnter(event) {
-    return true;
-    //return !(event && event.keyCode == 13);
+    return !(event && event.keyCode == 13);
 }
 

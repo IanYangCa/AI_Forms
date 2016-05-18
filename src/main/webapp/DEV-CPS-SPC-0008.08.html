@@ -159,7 +159,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					<div class="col-md-6 pull-right">
 						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
 	            			<input class="form-control" id="report_regulatoryIdentifier" name="report_regulatoryIdentifier" ng-model="report.regulatoryIdentifier" type="text"
-	            				placeholder="ex.0002654" data-rule-digits="true" maxlength="7"/>
+	            				placeholder="ex.0002654" data-rule-digits="true" maxlength="7" onkeypress="return noEnter(event)"/>
 	        			</div>					
 	   				</div>
 	     		</div>      		
@@ -306,7 +306,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 			    	</div>
 			    	<div class="col-md-6 pull-right">
 			    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal</span></label>
-			    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10"/>
+			    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 			    		</div>
 			    	</div>
 			</div>
@@ -378,19 +378,19 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 			<div class="row">
 				<div class="col-md-6 pull-left">
 	                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
-	                     <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60"/>
+	                     <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	                </div>
 	            </div>
 	            <div class="col-md-6 pull-right">
 	                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
-	                     <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60"/>
+	                     <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	                </div>
 	        	</div>
 			</div>
 			     <div class="row">
 			   		<div class="col-md-6 pull-left">
 			    		<div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-				    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+				    			<input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				    	</div>		    		
 			    	</div>	    	
 		    	</div>
@@ -439,7 +439,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    	</div>
 					    	<div class="col-md-6 pull-right">
 					    		<div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Code postal</span></label>
-					    			 <input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" ng-model="contact.postalCode" placeholder="Code postal" maxlength="10"/>
+					    			 <input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" ng-model="contact.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 					    		</div>
 					    	</div>
 					    </div>
@@ -514,19 +514,19 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">
 								 <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel</span></label>
-			                          <input class="form-control"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50" size="60"/>
+			                          <input class="form-control"  type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 			                	</div>
 					    	</div>
 					    	<div class="col-md-6 pull-right">
 								<div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
-			                                <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60"/>
+			                                <input class="form-control"  type="tel" id="contact_telephoneNumber_{{$index}}"  name="contact_telephoneNumber_{{$index}}" ng-model="contact.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 			                	</div>
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">
 					    		<div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-						    			<input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60"/>
+						    			<input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" ng-model="contact.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 						    	</div>		    		
 					    	</div>	
 					   	</div>
@@ -592,21 +592,21 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">	    		
 								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals."/>
+					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals." onkeypress="return noEnter(event)"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals." />
+					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals."  onkeypress="return noEnter(event)"/>
 			   					</div>
 					    	</div>
 					    </div>					   
 					    <div class="row">
 					    	<div class="col-md-6 pull-left"> 				    	
 							    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr"><span class="field-name">Résultat de recherche</span></label>					
-							    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="60" readonly="readonly"/>
+							    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="60" readonly="readonly" onkeypress="return noEnter(event)"/>
 						    	</div>
 						    </div>
 						</div>
