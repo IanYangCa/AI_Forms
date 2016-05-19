@@ -1798,10 +1798,32 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     	
 				var formData = {};
 				var arrayLength;
+				
 				if (!!sections) {
 					arrayLength = sections.length;
-					for (var i = 0; i < arrayLength; i++) {
+					for (var i = 0; i < arrayLength; i++) {		
 						formData[sections[i]] = angular.copy(scope[sections[i]]);
+						if(sections[i]=="incident")
+						{
+							//Modify the weight field values that contain commas and/or spaces to properly formatted numbers				
+							  angular.forEach(formData[sections[i]].affectedPersons.affectedPerson, function(value1, key1) 
+							  {
+								  var weightTmp=value1.weightKgs;
+								   	if(weightTmp!="" && weightTmp!=null)
+								 	{ 
+								   		weightTmp=weightTmp.toString();
+								    	if(language=="en")
+										{
+								    		weightTmp=weightTmp.replace(/\,/g,"").replace(/\s+/g, '');
+										}
+										else if(language=="fr")
+										{	
+											weightTmp=weightTmp.replace(/\,/g,".").replace(/\s+/g, '');
+										}
+								 	}
+								   	value1.weightKgs=weightTmp;	
+							 });
+						}
 					}
 				}
 				//working remove excluded tags
@@ -1816,7 +1838,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					 	sectionsArr[0]="";						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
-				}
+				}				
 				var x2js = new X2JS();
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
@@ -1824,7 +1846,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = radar_submission_endpoint;
+                var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';//radar_submission_endpoint;
 				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
@@ -2139,7 +2161,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		
 	                                		throw "not correct";
 	                                	}
-	                                }
+	                                }	                            
 	                                return value;
 	                            });
 							
@@ -2525,23 +2547,57 @@ function validateNumberAffectedPersons(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("min", function(value, element) { 
-	    return this.optional(element) || value>=0; 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=0; 
 	}, minMsg);		
 	$.validator.addMethod("max", function(value, element) { 
-	    return this.optional(element) || value<=999; 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}	   
+	    return this.optional(element) || valueTmpMax<=999; 
 	}, maxMsg);
 	
 	if(groupClassName=="numAffectedPers_validation_CPS")
 	{
-		$("." + groupClassName).each(function () {
-			$(this).rules('add', {
-				required:false,
-				numDecNAP:/^[\d]+$/,
-				min:true,
-				max:true,
+		if(language=="fr")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:false,
+					numDecNAP:/^\d+( \d{3})*$/,
+					min:true,
+					max:true,
+				});
 			});
-		});
+		}
+		else if(language=="en")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:false,
+					numDecNAP:/^\d+(\,\d{3})*$/,
+					min:true,
+					max:true,
+				});
+			});
+		}
+		
 	}
+	
 
 }
 
@@ -2575,22 +2631,54 @@ function validateNumberMonth(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("minMonth", function(value, element) { 
-	    return this.optional(element) || value>=1; 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=1; 
 	}, minMsg);		
 	$.validator.addMethod("maxMonth", function(value, element) { 
-	    return this.optional(element) || value<=24; 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMax<=24; 
 	}, maxMsg);
 	
 	if(groupClassName=="age_validation_month_CPS" || groupClassName=="age_validation_month_MD")
 	{
-		$("." + groupClassName).each(function () {
-			$(this).rules('add', {				
-				numDecMonth:/^[\d]+$/,
-				minMonth:true,
-				maxMonth:true,
+		if(language=="fr")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {				
+					numDecMonth:/^\d+( \d{3})*$/,
+					minMonth:true,
+					maxMonth:true,
+				});
 			});
-		});
-	}
+		}
+		else if(language=="en")
+		{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {				
+					numDecMonth:/^\d+(\,\d{3})*$/,
+					minMonth:true,
+					maxMonth:true,
+				});
+			});
+		}
+		
+	}	
 
 }
 
@@ -2627,17 +2715,46 @@ function validateNumberYearCPS(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("minYearCPS", function(value, element) { 
-	    return this.optional(element) || value>=3; 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=3; 
 	}, minMsg);		
 	$.validator.addMethod("maxYearCPS", function(value, element) { 
-	    return this.optional(element) || value<=999; 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMax<=999; 
 	}, maxMsg);	
 
-	if(groupClassName=="age_validation_year_CPS")
+	if(groupClassName=="age_validation_year_CPS" && language=="fr")
 	{
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {				
-				numDecYEARCPS:/^[\d]+$/,
+				numDecYEARCPS:/^\d+( \d{3})*$/,
+				minYearCPS:true,
+				maxYearCPS:true,					
+			});
+		});
+	}
+	else if (groupClassName=="age_validation_year_CPS" && language=="en")
+	{
+		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				numDecYEARCPS:/^\d+(\,\d{3})*$/,
 				minYearCPS:true,
 				maxYearCPS:true,					
 			});
@@ -2676,23 +2793,52 @@ function validateNumberYearMD(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);			
 	$.validator.addMethod("minYearMD", function(value, element) { 
-	    return this.optional(element) || value>=3; 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=3; 
 	}, minMsg);		
 	$.validator.addMethod("maxYearMD", function(value, element) { 
-	    return this.optional(element) || value<=150; 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMax<=150; 
 	}, maxMsg);
 
-	if(groupClassName=="age_validation_year_MD")
+	if(groupClassName=="age_validation_year_MD" && language=="fr")
 	{
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {				
-				numDecYEARMD:/^[\d]+$/,
+				numDecYEARMD:/^\d+( \d{3})*$/,
 				minYearMD:true,
 				maxYearMD:true,
 					
 			});
 		});
 	}	
+	else if(groupClassName=="age_validation_year_MD" && language=="en")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				numDecYEARMD:/^\d+(\,\d{3})*$/,
+				minYearMD:true,
+				maxYearMD:true,
+					
+			});
+		});
+	}
 }
 
 
@@ -2735,17 +2881,37 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	    return this.optional(element) || regexpr.test(value);
 	}, numDecMsg);	
 	$.validator.addMethod("minWeightKGMD", function(value, element) { 
-	    return this.optional(element) || value.replace(",",".")>=1; 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	   // return this.optional(element) || value.replace(",",".").replace(/\s+/g, '')>=1; 
+		return this.optional(element) || valueTmpMin>=1;
 	}, minMsg);		
 	$.validator.addMethod("maxWeightKGMD", function(value, element) { 
-	    return this.optional(element) || value.replace(",",".")<=450; 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    //return this.optional(element) || value.replace(",",".").replace(/\s+/g, '')<=450; 
+		return this.optional(element) || valueTmpMax<=450;
 	}, maxMsg);
 
 	if(groupClassName=="weight_validation_weight_KG_MD" && language=="fr")
 	{		
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {				
-				numDecKGMD:/^\d+(\,\d{1,2})?$/,
+				numDecKGMD:/^\d+( \d{3})*(\,\d{1,2})?$/,
 				minWeightKGMD:true,
 				maxWeightKGMD:true,
 			});
@@ -2755,7 +2921,7 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	{		
 		$("." + groupClassName).each(function () {
 			$(this).rules('add', {				
-				numDecKGMD:/^\d+(\.\d{1,2})?$/,
+				numDecKGMD:/^\d+(\,\d{3})*(\.\d{1,2})?$/,
 				minWeightKGMD:true,
 				maxWeightKGMD:true,
 			});
@@ -2798,20 +2964,40 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 				maxMsg=maxMsgMDFr;
 			}
 		}		
-		$.validator.addMethod("numDecLBS", function(value, element, regexpr) {		
-		    return this.optional(element) || regexpr.test(value);
+		$.validator.addMethod("numDecLBS", function(value, element, regexpr) {	
+			return this.optional(element) || regexpr.test(value);
 		}, numDecMsg);		
 		$.validator.addMethod("minWeightLBSMD", function(value, element) { 
-		    return this.optional(element) || value.replace(",",".")>=1; 
+			var valueTmpMin="";
+			if(language=="fr")
+			{
+				valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
+		  //  return this.optional(element) || value.replace(",",".")>=1; 
+			 return this.optional(element) || valueTmpMin>=1; 
 		}, minMsg);			
-		$.validator.addMethod("maxWeightLBSMD", function(value, element) { 
-		    return this.optional(element) || value.replace(",",".")<=992; 
+		$.validator.addMethod("maxWeightLBSMD", function(value, element) {
+			var valueTmpMax="";
+			if(language=="fr")
+			{
+				valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
+		   // return this.optional(element) || value.replace(",",".")<=992; 
+			 return this.optional(element) || valueTmpMax<=992; 
 		}, maxMsg);
 		if(groupClassName=="weight_validation_weight_LBS_MD" && language=="fr")
 		{
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {					
-					numDecLBS:/^\d+(\,\d{1,2})?$/,
+					numDecLBS:/^\d+( \d{3})*(\,\d{1,2})?$/,
 					minWeightLBSMD:true,
 					maxWeightLBSMD:true,
 				});
@@ -2821,7 +3007,7 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 		{
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {					
-					numDecLBS:/^\d+(\.\d{1,2})?$/,
+					numDecLBS:/^\d+(\,\d{3})*(\.\d{1,2})?$/,
 					minWeightLBSMD:true,
 					maxWeightLBSMD:true,
 				});
@@ -2971,6 +3157,7 @@ function canUseMsSaveOrOpenBlobMthd()
 }
 
 function noEnter(event) {
-    return !(event && event.keyCode == 13);
+    return true;
+    //return !(event && event.keyCode == 13);
 }
 

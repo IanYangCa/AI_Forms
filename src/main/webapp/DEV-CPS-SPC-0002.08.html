@@ -334,12 +334,12 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois)</span></label>
+                                 <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Âge (mois - accepte uniquement un nombre entre 1 et 24)</span></label>
                                     <input class="form-control age_validation_month_CPS" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                            ng-model="affectedPerson.ageMths_temp"  ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
                                            placeholder="Âge (mois)" />
                                  </div>
-                                 <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années)</span></label>
+                                 <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Âge (années - accepte uniquement un nombre entre 3 et 999)</span></label>
                                      <input class="form-control age_validation_year_CPS" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                             placeholder="Âge (années)"/>
@@ -403,7 +403,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <br>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Nombre de personnes affectées</span></label>
+                    <div class="form-group"><label for="incident_numberAffectedPersons"><span class="field-name">Nombre de personnes affectées (accepte uniquement un nombre entre 0 et 999)</span></label>
                        <input class="form-control numAffectedPers_validation_CPS" type="text" id="incident_numberAffectedPersons" name="incident_numberAffectedPersons" ng-model="incident.numberAffectedPersons" placeholder="Choisissez un nombre" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>

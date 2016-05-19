@@ -571,12 +571,12 @@
                                   </div>
                              </div>
                              <div class="col-md-6 pull-right">
-                                  <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months)</span></label>
+                                  <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months - only accepts a number between 1 and 24)</span></label>
                                            <input class="form-control age_validation_month_MD" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
                                                   ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
                                                   placeholder="Age (months)"  onkeypress="return noEnter(event)"/>
                                   </div>
-                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years)</span></label>
+                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years - only accepts a number between 3 and 150)</span></label>
                                             <input class="form-control age_validation_year_MD" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
                                                    ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                                    placeholder="Age (years)"  onkeypress="return noEnter(event)"/>

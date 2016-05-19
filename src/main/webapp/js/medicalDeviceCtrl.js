@@ -672,7 +672,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = '';
     };
     
-    $scope.populateAgeInMonths = function (type, value, index) {
+    $scope.populateAgeInMonths = function (type, value, index) {    	
     	if (type == 'year') {
     		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
     	} else if (type == 'month') {
@@ -686,6 +686,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.populateWeightKgs = function (weightLbsValue, index) {
+    	//If the value includes an accepted value that contains commas for english and spaces for french we need to remove these characters before
+    	//the calculation to months can be performed.
+    	var language = $( "html" ).attr("lang");
+    	if(language=="en")
+		{
+    		weightLbsValue=weightLbsValue.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+		else if(language=="fr")
+		{	
+			weightLbsValue=weightLbsValue.replace(/\,/g,".").replace(/\s+/g, '')
+		}
 		$scope.incident.affectedPersons.affectedPerson[index].weightKgs = Number((weightLbsValue * 0.453592).toFixed(2));
 	}
     

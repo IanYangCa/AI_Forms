@@ -544,8 +544,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = '';
     }
     
-    $scope.populateAgeInMonths = function (type, value, index) {
+    $scope.populateAgeInMonths = function (type, value, index) {    	
 		if (type == 'year') {
+		
     		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
     	} else if (type == 'month') {
     		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
