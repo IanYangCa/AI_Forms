@@ -1846,7 +1846,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = 'http://localhost:20130/external/services/rest/submitXMLForm';//radar_submission_endpoint;
+                var serviceEndPoint = radar_submission_endpoint;
 				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
@@ -3157,7 +3157,6 @@ function canUseMsSaveOrOpenBlobMthd()
 }
 
 function noEnter(event) {
-    return true;
-    //return !(event && event.keyCode == 13);
+    return !(event && event.keyCode == 13);
 }
 
