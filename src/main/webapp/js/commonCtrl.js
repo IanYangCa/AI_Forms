@@ -2524,8 +2524,8 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnNAP="Please enter a number, no decimal nor negative numbers."
-	var numDecMsgFrNAP="Veuillez fournir un nombre, sans décimal ou de valeur négative."
+	var numDecMsgEnNAP="Please enter a positive number with no decimal."
+	var numDecMsgFrNAP="Veuillez fournir un nombre positif sans décimal."
 	var minMsgEn=" Please enter a number between 0 and 999."
 	var minMsgFr="Veuillez fournir un nombre entre 0 et 999."
 	var maxMsgEn=" Please enter a number between 0 and 999."
@@ -2608,8 +2608,8 @@ function validateNumberAffectedPersons(groupClassName, language) {
 function validateNumberMonth(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnM="Please enter a number, no decimal nor negative numbers.";
-	var numDecMsgFrM="Veuillez fournir un nombre, sans décimal ou de valeur négative.";
+	var numDecMsgEnM="Please enter a positive number with no decimal.";
+	var numDecMsgFrM="Veuillez fournir un nombre positif sans décimal.";
 	var minMsgEn="Please enter a number between 1 and 24.";
 	var minMsgFr="Veuillez fournir un nombre entre 1 et 24.";
 	var maxMsgEn="Please enter a number between 1 and 24.";
@@ -2688,8 +2688,8 @@ function validateNumberMonth(groupClassName, language) {
 
 function validateNumberYearCPS(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnMn="Please enter a number, no decimal nor negative numbers.";
-			var numDecMsgFrMn="Veuillez fournir un nombre, sans décimal ou de valeur négative.";
+			var numDecMsgEnMn="Please enter a positive number with no decimal.";
+			var numDecMsgFrMn="Veuillez fournir un nombre positif sans décimal.";
 			
 			//These messages are for the CPS forms
 			var minMsgCPSEn="Please enter a number between 3 and 999.";
@@ -2768,8 +2768,8 @@ function validateNumberYearCPS(groupClassName, language) {
 
 function validateNumberYearMD(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnYMD="Please enter a number, no decimal nor negative numbers.";
-			var numDecMsgFrYMD="Veuillez fournir un nombre, sans décimal ou de valeur négative.";
+			var numDecMsgEnYMD="Please enter a positive number with no decimal";
+			var numDecMsgFrYMD="Veuillez fournir un nombre positif sans décimal.";
 
 			var minMsgMDEn="Please enter a number between 3 and 150.";
 			var minMsgMDFr="Veuillez fournir un nombre entre 3 et 150.";
@@ -2849,14 +2849,14 @@ function validateNumberYearMD(groupClassName, language) {
 function validateNumberTwoDecimalsKG(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="This field accept a maximum of 2 decimal numbers.";
-	var numDecMsgFrKG="Ce champ accepte au maximum 2 décimales.";	
+	var numDecMsgEnKG="Please enter a positive number with no more then 2 decimal.";
+	var numDecMsgFrKG="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";	
 	
 	//These messages are for the MD forms
-	var minMsgMDEn="Please enter a value greater than or equal to 1.";
-	var minMsgMDFr="Veuillez fournir une valeur supérieure ou égale à 1.";
-	var maxMsgMDEn="Please enter a value less than or equal to 450.";
-	var maxMsgMDFr="Veuillez fournir une valeur inférieure ou égale à 450.";
+	var minMsgMDEn="Please enter a number between 1 and 450.";
+	var minMsgMDFr="Veuillez fournir un nombre entre 1 et 450.";
+	var maxMsgMDEn="Please enter a number between 1 and 450.";
+	var maxMsgMDFr="Veuillez fournir un nombre entre 1 et 450.";
 	
 	var numDecMsg="";
 	var minMsg="";
@@ -2937,14 +2937,14 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	function validateNumberTwoDecimalsPounds(groupClassName, language) {
 		
 		var language = $( "html" ).attr("lang");
-		var numDecMsgEnLBS="This field accept a maximum of 2 decimal numbers.";
-		var numDecMsgFrLBS="Ce champ accepte au maximum 2 décimales.";
+		var numDecMsgEnLBS="Please enter a positive number with no more then 2 decimal.";
+		var numDecMsgFrLBS="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";
 		
 		//These messages are for the MD forms
-		var minMsgMDEn="Please enter a value greater than or equal to 1.";
-		var minMsgMDFr="Veuillez fournir une valeur supérieure ou égale à 1.";
-		var maxMsgMDEn="Please enter a value less than or equal to 992.";
-		var maxMsgMDFr="Veuillez fournir une valeur inférieure ou égale à 992.";
+		var minMsgMDEn=" Please enter a number between 1 and 992.";
+		var minMsgMDFr=" Veuillez fournir un nombre entre 1 et 992.";
+		var maxMsgMDEn="Please enter a number between 1 and 992.";
+		var maxMsgMDFr=" Veuillez fournir un nombre entre 1 et 992.";
 		
 		var numDecMsg="";
 		var minMsg="";
