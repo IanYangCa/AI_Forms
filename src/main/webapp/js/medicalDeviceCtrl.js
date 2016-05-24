@@ -1143,23 +1143,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 
      $scope.lstDocumentTypes= [
-        {"id": "52023", "name": "Correspondence"},                
-        {"id": "538288", "name": "Documents"},
-        {"id": "538290", "name": "General"},
+        {"id": "52023", "name": "Correspondence"},
         {"id": "538291", "name": "Image"},
         {"id": "538292", "name": "Letter"},
         {"id": "52087", "name": "Test data"},        
-        {"id": "52089", "name": "Other"}
+        {"id": "52089", "name": "Other Documents"}
      ];
    
      $scope.lstDocumentTypesF= [
-   	    {"id": "52023", "name": "Correspondance"},
-        {"id": "538288", "name": "Documents"},
-        {"id": "52087", "name": "Données d'essai"},  
-        {"id": "538290", "name": "Général"},        
+   	    {"id": "52023", "name": "Correspondance"},       
+        {"id": "52087", "name": "Données d'essai"},
         {"id": "538291", "name": "Image"},
         {"id": "538292", "name": "Lettre"},        
-        {"id": "52089", "name": "Autre"}
+        {"id": "52089", "name": "Autres documents"}
      ];     
     
      $scope.lstReleaseInfo= [
