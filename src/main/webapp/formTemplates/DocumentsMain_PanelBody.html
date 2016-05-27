@@ -1,7 +1,7 @@
 
                             <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
                                  <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
-                                       <a id="document_fileDataUrl_{{$index}}" click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                       <a id="document_fileDataUrl_{{$index}}" click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
                                  <div ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
                             <a id="document_fileDataUrl_{{$index}}" prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
@@ -10,7 +10,7 @@
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
 	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
 										 ng-options="obj.id as obj.name for obj in lstDocumentTypes">
-	                                        <option value="">{{SelectDocumentType}}</option>
+	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                                  </div>
                             <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">({{requiredMsg}})</strong></label>
