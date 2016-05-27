@@ -260,15 +260,15 @@ return {
 		
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to Submit your Additional Documents - Section 4";
+			$scope.submitTitleInsertVal="How to submit your Additional Documents - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="Form for submitting additional documents to Health Canada";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Form for Additional Documents";
-			$scope.howToSaveFormHeader="Saving your Form for Additional Documents Information";
-			$scope.saveViewMainTitle1='How To Save Your Form for Additional Documents Report Or Edit A Previously Saved Form for Additional Documents - Section 5';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Form for Additional Documents information, ensure that online form for the Form for Additional Documents for Industry is presented in your browser.';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Additional Documents) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
+			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Form for Submitting Additional Documents";
+			$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents Information";
+			$scope.saveViewMainTitle1='How To Save Your Form for Submitting Additional Documents Or Edit A Previously Saved Form for Submitting Additional Documents - Section 5';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Form for Submitting Additional Documents information, ensure that online form for the Form for Submitting Additional Documents is presented in your browser.';
+			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
+			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for submitting additional documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransport;
@@ -291,12 +291,12 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un formulaire pour soumettre des documents additionnels préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre rapport pour soumettre des documents additionnels";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire pour soumettre des documents additionnels et modifier un formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 5";
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour soumettre des documents additionnels soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport pour soumettre des documents additionnels) AVANT de télécharger les données.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
+			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire pour soumettre des documents additionnels";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels et modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 5";
+			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour soumettre des documents additionnels soit présenté dans votre navigateur.';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les données.';
+			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le ficher que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
