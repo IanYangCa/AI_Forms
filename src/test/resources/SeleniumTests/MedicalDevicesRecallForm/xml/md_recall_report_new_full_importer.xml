@@ -46,9 +46,7 @@
         <titleWithinOrganization>Mr.</titleWithinOrganization>
         <email>bill.owen@webemail.com</email>
         <telephoneNumber>444-888-9999</telephoneNumber>
-        <faxNumber>444-888-8888</faxNumber>
-        <lkpCntctCntxtId>1501</lkpCntctCntxtId>
-        <reportedDate>2015-03-01</reportedDate>
+        <faxNumber>444-888-8888</faxNumber>        
     </manufacturer>
     <incident>
         <incidentDescription>I don't know the reason.</incidentDescription>
