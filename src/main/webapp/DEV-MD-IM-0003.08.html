@@ -442,7 +442,7 @@
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer</span></label>
+                                      <div class="form-group" ng-show="0"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"
                                                     ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate',null)" />
                             	                    <option value="">Select Yes or No</option>                            	                    
@@ -453,7 +453,7 @@
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId=='1501'">
+                                      <div class="form-group" ng-show="0">
                                          <label for="manufacturer_reportedDate" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                                              <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
