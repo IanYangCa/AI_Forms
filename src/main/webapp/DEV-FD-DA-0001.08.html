@@ -276,7 +276,7 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span><br> <strong class="required">(required)</strong></label>
-                                <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                                <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
@@ -411,7 +411,7 @@
                     <div class="row">
                         <div class="col-md-6 pull-left">
                              <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email </span></label>
-                                        <input class="form-control" type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                                        <input class="form-control emailValidation" type="text" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
@@ -592,8 +592,10 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
     validateContactContext("0", "This field is required if some fields in this section are filled.");
     validateTotalNumberDocuments("required_document","Filename - At least one document is required.");
+    validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->

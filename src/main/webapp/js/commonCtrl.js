@@ -742,7 +742,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2523,6 +2523,40 @@ function validateCaseNumber(caseNoId, errorMessage) {
 	});
 
 }
+
+//added for validating email address
+function validateEmail(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var msgEnEmail="Please enter a valid email address."
+	var msgFrEmail="Veuillez fournir une adresse électronique valide."
+	var msgEmail="";
+	
+	if(language=="en")
+	{
+		msgEmail=msgEnEmail;
+	}
+	else if(language=="fr")
+	{		msgEmail=msgFrEmail;
+
+	}
+	
+	$.validator.addMethod("emailFormat", function(value, element, regexpr) {	
+	    return this.optional(element) || regexpr.test(value);
+	}, msgEmail);	
+	
+	if(groupClassName=="emailValidation")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:false,					
+					emailFormat:/^[^-.@]+([.-][^-.@]+)*@[^-.@]+([.-][^-.@]+)*$/
+				});
+			});		
+	}
+	
+
+}
+//end of added for validating email address
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");

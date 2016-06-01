@@ -349,6 +349,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// Note if there is only one contact block, don't set focus on its first element
     	// because this block is not added by the "Add" button.
     	if (args[0] != 0) {
+       		if(!$scope.isAutoFill)
+    		{
+    			var language = $( "html" ).attr("lang");
+    			validateEmail('emailValidation', language);
+    		}
     		angular.element("#contact_lkpContactContextId_" + + args[0]).focus();
     		validateContactContext(args[0], errorMessage);
     	}

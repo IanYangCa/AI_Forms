@@ -807,6 +807,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	      	
 	      	validateOrganizationContactContext(args[0], "0", errorMessage);
 	      	validateDeviceCaseNumber(args[0], errorMessage2);
+	   		if(!$scope.isAutoFill)
+    		{
+    			var language = $( "html" ).attr("lang");
+    			validateEmail('emailValidation', language);
+    		}
     	}
     });
     
@@ -852,6 +857,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	if (args[1] != 0) {
     		angular.element("#organization_lkpContactContextId_" + args[0] + args[1]).focus();
     		validateOrganizationContactContext(args[0], args[1], errorMessage);
+       		if(!$scope.isAutoFill)
+    		{
+    			var language = $( "html" ).attr("lang");
+    			validateEmail('emailValidation', language);
+    		}
     	}
     });
     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------

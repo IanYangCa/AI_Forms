@@ -271,7 +271,7 @@
 		 <div class="row">
               <div class="col-md-6 pull-left">
                   <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                      <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                      <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                   </div>
               </div>
          </div>         
@@ -514,7 +514,7 @@
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                          <input class="form-control emailValidation" type="text" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                     </div>   		    		
 						    	</div>
 						    </div>
@@ -630,7 +630,7 @@
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									 <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control" type="email" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                          <input class="form-control emailValidation" type="text" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                     </div>   		    		
 						    	</div>
 						    </div>
@@ -817,7 +817,9 @@
 <script src="./wet-boew/js/wet-boew.min.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
 	validateDeviceCaseNumber("0", "Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.");
+	validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->

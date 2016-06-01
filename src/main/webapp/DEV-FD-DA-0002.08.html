@@ -276,7 +276,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(obligatoire)</strong></label>	
-                            <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                            <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
@@ -413,7 +413,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div class="row">
                         <div class="col-md-6 pull-left">
                              <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Courriel </span></label>
-                                        <input class="form-control" type="email" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="Courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                                        <input class="form-control emailValidation" type="text" id="contact_email_{{$index}}" name="contact_email_{{$index}}" ng-model="contact.email" placeholder="Courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                             </div>
                         </div>
                         <div class="col-md-6 pull-right">
@@ -594,8 +594,10 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
 	validateContactContext("0", "Obligatoire si d'autre champs de cette section sont remplis.");
 	 validateTotalNumberDocuments("required_document","Nom de fichier - Au moins un document est obligatoire.");
+	 validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->

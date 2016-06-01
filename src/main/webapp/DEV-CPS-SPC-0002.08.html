@@ -258,7 +258,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	   	  <div class="row">
 		   	   <div class="col-md-6 pull-left">
 		    		<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span><br> <strong class="required">(Un courriel OU un Nº de téléphone est obligatoire)</strong><br> de préférence les deux</label>
-		    			<input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+		    			<input class="form-control emailValidation required_group" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 		    		</div>
 		    	</div> 
 		    	<div class="col-md-6 pull-right"> 
@@ -559,7 +559,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Courriel</span></label>
-                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                     <input class="form-control emailValidation" type="text" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -677,7 +677,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     		 <div class="row">
 	              <div class="col-md-6 pull-left">
 	                   <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Courriel</span></label>
-	                        <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+	                        <input class="form-control emailValidation" type="text" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	                   </div>
 	              </div>
 	              <div class="col-md-6 pull-right">
@@ -866,6 +866,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberYearCPS('age_validation_year_CPS',language);
     validateNumberMonth('age_validation_month_CPS',language);
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+    validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->

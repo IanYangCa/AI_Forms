@@ -290,7 +290,7 @@
               </div>
               <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                           <input class="form-control" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                  </div>
               </div>
          </div>
@@ -354,7 +354,7 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_email"><span class="field-name">Courriel</span></label>
-                                <input class="form-control" type="email" id="complainant_email" name="complainant_email" ng-model="complainant.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                                <input class="form-control emailValidation" type="text" id="complainant_email" name="complainant_email" ng-model="complainant.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                   </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -885,7 +885,7 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span></label>
-				                                <input class="form-control" type="email" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                                <input class="form-control emailValidation" type="text" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
@@ -1028,7 +1028,7 @@
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                                <input class="form-control" type="email" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                                <input class="form-control emailValidation" type="text" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
@@ -1259,6 +1259,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberMonth('age_validation_month_MD',language);
     validateNumberTwoDecimalsPounds('weight_validation_weight_LBS_MD',language);
     validateNumberTwoDecimalsKG('weight_validation_weight_KG_MD',language);
+    validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->

@@ -250,7 +250,7 @@
 	    	</div>
             <div class="col-md-6 pull-right">
      			<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
-	    			 <input class="form-control required_group"  type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+	    			 <input class="form-control emailValidation required_group"  type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
 	 </div>
@@ -435,10 +435,12 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
     validateGroup('required_group', 'An email or telephone is required.');
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     validateTotalNumberDocuments("required_document","Filename - At least one document is required.");
+    validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]--> 

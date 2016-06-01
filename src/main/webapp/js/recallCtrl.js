@@ -553,6 +553,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		}
     		
     		validateDeviceCaseNumber(args[0], errorMessage);
+       		if(!$scope.isAutoFill)
+    		{
+    			var language = $( "html" ).attr("lang");
+    			validateEmail('emailValidation', language);
+    		}
     	}
     });
     
@@ -588,6 +593,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	// because this block is not added by the "Add" button.
     	if (args[1] != 0) {
     		angular.element("#organization_organizationIdentifier_" + args[0] + args[1]).focus();
+       		if(!$scope.isAutoFill)
+    		{
+    			var language = $( "html" ).attr("lang");
+    			validateEmail('emailValidation', language);
+    		}
     	}
     });
     //----------------------------END OF ORGANIZATIONS-----------------------------------------------------------------------

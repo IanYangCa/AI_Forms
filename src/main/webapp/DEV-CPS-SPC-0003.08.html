@@ -286,7 +286,7 @@ content related to children's, household, cosmetic and recreational products">
             </div>
             <div class="col-md-6 pull-right">
                 <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
-                     <input class="form-control required_group" type="email" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                     <input class="form-control emailValidation required_group" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
         </div>
@@ -594,7 +594,7 @@ content related to children's, household, cosmetic and recreational products">
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="productLabel_email"><span class="field-name">Email</span></label>
-                     <input class="form-control" type="email" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                     <input class="form-control emailValidation" type="text" id="productLabel_email" name="productLabel_email" ng-model="productLabel.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -726,7 +726,7 @@ content related to children's, household, cosmetic and recreational products">
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="whereGotPrdct_email"><span class="field-name">Email</span></label>
-                         <input class="form-control" type="email" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                         <input class="form-control emailValidation" type="text" id="whereGotPrdct_email" name="whereGotPrdct_email" ng-model="whereGotPrdct.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
                 </div>
                 <div class="col-md-6 pull-right">
@@ -990,6 +990,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberYearCPS('age_validation_year_CPS',language);
     validateNumberMonth('age_validation_month_CPS',language);
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+    validateEmail('emailValidation', language);
 });
 </script>
 <!--<![endif]-->
