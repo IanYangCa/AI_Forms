@@ -682,14 +682,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	 
  	// Note the values in this array are stored in a alphabetical order based on english values
     $scope.reportPurposes = [
- 	    {"id":"545638","text":" Providing details of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 64 ", "isSelected":false},
-        {"id":"545639","text":"Reporting results of recall per \n <abbr title='Medical Device Regulations'>MDR</abbr> paragraph 65 ", "isSelected":false}
+ 	    {"id":"545638","text":"Providing details of recall per Section 64 of the \n <em>Medical Devices Regulations</em>", "isSelected":false},
+        {"id":"545639","text":"Reporting results of recall per Section 65 of the \n <em>Medical Devices Regulations</em>", "isSelected":false}
      ];
  	
     // Note the values in this array are stored in a alphabetical order based on french values
  	$scope.reportPurposesF = [
-		{"id":"545638","text":"Fournir les détails du rappel en vertu du paragraphe 64 du  \n <abbr title='Retraitement des dispositifs médicaux'>RDM</abbr>","isSelected":false},
-		{"id":"545639","text":"Rendre compte des résultats de rappel en vertu du paragraphe 65 du \n <abbr title='Retraitement des dispositifs médicaux'>RDM</abbr>","isSelected":false}
+		{"id":"545638","text":"Fournir les détails du rappel en vertu du paragraphe 64 du  \n <em>Règlement sur les instruments médicaux</em>","isSelected":false},
+		{"id":"545639","text":"Rendre compte des résultats de rappel en vertu du paragraphe 65 du \n <em>Règlement sur les instruments médicaux</em>","isSelected":false}
 	];
      
     $scope.lstReporterType= [        

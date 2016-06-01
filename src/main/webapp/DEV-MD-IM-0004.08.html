@@ -447,7 +447,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       </div>
                                  </div>
                            <div class="col-md-6 pull-right">
-                                      <div class="form-group"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
+                                      <div class="form-group" ng-show="0"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" 
                                                 ng-model="manufacturer.lkpCntctCntxtId" ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate',null)"
                                                 />
@@ -459,7 +459,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                            </div>
                            <div class="row">
                                  <div class="col-md-6 pull-left">
-                                      <div class="form-group" ng-show="manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
+                                      <div class="form-group" ng-show="0"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
                                       <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
 	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>

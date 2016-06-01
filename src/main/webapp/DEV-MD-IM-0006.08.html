@@ -520,7 +520,7 @@
 						    </div>
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
+					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cette plainte au fabricant</span></label>
 					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
 					                                 ng-model="device.manufacturer.lkpCntctCntxtId"
 					                                     ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null)"
@@ -532,7 +532,7 @@
 						    	</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement au fabricant</span> <span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
-						   			      <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
+						   			      <strong class="required">(obligatoire si la plainte a été signalée à l'entreprise)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                    </div>
@@ -642,7 +642,7 @@
 				                       </div>
 				                  </div>
 				                  <div class="col-md-6 pull-right">
-				                       <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cet incident à l'entreprise</span></label>
+				                       <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Avez-vous signalé cette plainte à l'entreprise</span></label>
 					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
 					                                ng-model="device.retailer.lkpCntctCntxtId"
 					                                    ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate',null)"
@@ -656,7 +656,7 @@
                             <div class="row">						   
 				               	 <div class="col-md-6 pull-left">
 					                  <div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
-						   			     <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
+						   			     <strong class="required">(obligatoire si la plainte a été signalée à l'entreprise)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
 				                          ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                      </div>						   			
