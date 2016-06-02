@@ -289,6 +289,7 @@ formApp.directive('checkReportType', function() {
 							angular.element("input[id='report_purpose_3']").prop("disabled", true);
 							angular.element("input[id='report_purpose_5']").prop("disabled", true);
 						 	angular.element("input[id='report_purpose_6']").prop("disabled", true);
+						 	isShowFinalDateField = false;
 		      			} else if(arrayIdsMap.indexOf("545629") > -1) {
 			      			// voluntary report
 							angular.element("input[id='report_purpose_0']").prop("disabled", true);
@@ -296,7 +297,8 @@ formApp.directive('checkReportType', function() {
 							angular.element("input[id='report_purpose_2']").prop("disabled", true);
 							angular.element("input[id='report_purpose_3']").prop("disabled", true);
 							angular.element("input[id='report_purpose_4']").prop("disabled", true);
-							angular.element("input[id='report_purpose_6']").prop("disabled", true);					
+							angular.element("input[id='report_purpose_6']").prop("disabled", true);	
+							isShowFinalDateField = false;
 		      			} else if (arrayIdsMap.indexOf("546558") > -1) {
 		      				// CMDSNet
 		      				angular.element("input[id='report_purpose_0']").prop("disabled", true);
@@ -305,6 +307,7 @@ formApp.directive('checkReportType', function() {
 		      				angular.element("input[id='report_purpose_3']").prop("disabled", true);
 		      				angular.element("input[id='report_purpose_4']").prop("disabled", true);
 		      				angular.element("input[id='report_purpose_5']").prop("disabled", true);
+		      				isShowFinalDateField = false;
 		      			} else if (arrayIdsMap.indexOf("545634") > -1) {
 		      				// prelim 10-day
 							angular.element("input[id='report_purpose_4']").prop("disabled", true);
@@ -395,6 +398,7 @@ formApp.directive('checkBoxList', function() {
 	 		     
 	 		     var isMatch6=false;
 	 		     var isMatch7=false;
+	 		     var isMatch8=false;
 				
 	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{								
@@ -403,6 +407,12 @@ formApp.directive('checkBoxList', function() {
 	    	    				{
 									isMatch6=true;
 	    	    				}
+
+	    	    				//If the checkbox selected is not 545634(10 days) and 545635(30 days) and 545636(outside)
+	    	    				else if(val.isSelected && val.id=='545634' || val.id=='545635' || val.id=='545636')
+	    	    					{
+	    	    					isMatch8=true;
+	    	    					}
 	    	    				//If the checkbox selected is final
 	    	    				else if(val.isSelected && val.id=='545637')
 	    	    					{
@@ -453,7 +463,7 @@ formApp.directive('checkBoxList', function() {
 												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
 											 }
 											 //Show when the reporter type is not health care provider
-											 if(reporterTypeId!=null && reporterTypeId!="" && !isMatch7)
+											 if(reporterTypeId!=null && reporterTypeId!="" && !isMatch7 && !isMatch8)
 												 {
 												 scope.showHideSection.showSection=1;
 												 }
