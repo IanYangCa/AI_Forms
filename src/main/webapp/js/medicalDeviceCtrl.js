@@ -1064,7 +1064,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.lstIncidentEnvironment= [
         {"id": "545502", "name": "Home"},
         {"id": "545503", "name": "Hospital"},
-        {"id": "545504", "name": "Nursing Home / Long Term Case Facility"},
+        {"id": "545504", "name": "Nursing Home / Long Term Care Facility"},
         {"id": "545505", "name": "Outpatient"},        
         {"id": "545506", "name": "Unknown"},
         {"id": "548752", "name": "Other"} 
