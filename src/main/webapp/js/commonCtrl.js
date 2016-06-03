@@ -185,7 +185,7 @@ return {
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -246,7 +246,7 @@ return {
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal+ ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -316,7 +316,7 @@ return {
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -378,7 +378,7 @@ return {
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -455,7 +455,7 @@ return {
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -520,7 +520,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -586,7 +586,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -651,7 +651,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6= $scope.alertMsg1;		
-		    $scope.title="titre";
+		    $scope.title="Titre";
 		}
 	}
 }
@@ -1924,7 +1924,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.report.lkpReportTypeId="52387";
 					}
 				
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");
+					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
@@ -1936,7 +1936,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
-					alert(alertMsg3 + status + ".");
+					alert(alertMsg3);
 					//console.log(alertMsg3 + status + ".");
 				});
 			}, 
