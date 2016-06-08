@@ -748,7 +748,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1857,7 +1857,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				stripBlanks(formDataCopy);
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
-
+				var radar_submission_endpoint='http://localhost:20130/external/services/rest/submitXMLForm';
                 var serviceEndPoint = radar_submission_endpoint;
 				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 

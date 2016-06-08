@@ -589,6 +589,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var map = {};
     	map['language']=language;
     	map['index']=index;
+    	var radar_cosmetic_endpoint='http://localhost:20170/cosmetic/api/';
 		 $.ajax({
 			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+name,
 	         async: true,
@@ -650,13 +651,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         var lkpIngredientValidationIds;
 		if(language=='en')
 		{
-			conditionTextE=data.conditions[0].textEn;
+			//conditionTextE=data.conditions[0].textEn;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsE;
 			conditionType=data.conditions[0].cosTextEn;
 		}
 		else if(language=="fr")
 		{
-			conditionTextF=data.conditions[0].textFr;
+			//conditionTextF=data.conditions[0].textFr;
 			lkpIngredientValidationIds=$scope.lkpIngredientValidationIdsF;
 			conditionType=data.conditions[0].cosTextFr;
 		}
@@ -672,8 +673,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    		value.lkpIngredientValidationIdStr=conditionType;
     		    		value.registryConditionIdentE =data.conditions[0].cosTextEn;
     		    		value.registryConditionIdentF = data.conditions[0].cosTextFr;
-    		    		value.conditionTextE=conditionTextE;
-    		    		value.conditionTextF=conditionTextF;
+    		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
+    		    		value.conditionTextF=data.conditions[0].textFr;//conditionTextF;
     		    		value.externalIdentifier = data.id;   				    	        
 						value.errorMessage="";
     		    }
@@ -685,7 +686,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                  	 {"id": "1", "lkpId": "520053","name": "Not_found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown"},                
                  	 {"id": "3", "lkpId": "520056","name": "Restricted"}, 
-                 	 {"id": "4", "lkpId": "520057","name": "Known"}, 
+                 	 {"id": "4", "lkpId": "520057","name": "Found"}, 
                  	 {"id": "5", "lkpId": "520055","name": "Prohibited"}, 
                  	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable"} 
     ];
@@ -694,7 +695,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                      {"id": "1", "lkpId": "520053","name": "Non_Trouvé"},                
                      {"id": "2", "lkpId": "520054","name": "Inconnu"},                
                      {"id": "3", "lkpId": "520056","name": "Restreint"}, 
-                     {"id": "4", "lkpId": "520057","name": "Connu"}, 
+                     {"id": "4", "lkpId": "520057","name": "Trouvé"}, 
                      {"id": "5", "lkpId": "520055","name": "Interdit"}, 
                      {"id": "6", "lkpId": "520068","name": "service_non_disponible"} 
     ];
