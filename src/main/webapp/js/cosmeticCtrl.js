@@ -670,8 +670,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds);
     		    		value.lkpIngredientValidationId=lkpIngredId;
     		    		value.lkpIngredientValidationIdStr=conditionType;
-    		    		value.registryConditionIdentE =data.conditions[0].cosTextEn;
-    		    		value.registryConditionIdentF = data.conditions[0].cosTextFr;
+    		    		value.registryConditionIdentE =data.conditions[0].id;
+    		    		value.registryConditionIdentF = data.conditions[0].id;
     		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
     		    		value.conditionTextF=data.conditions[0].textFr;//conditionTextF;
     		    		value.externalIdentifier = data.id;   				    	        
