@@ -403,13 +403,13 @@ formApp.directive('checkBoxList', function() {
 	    		     angular.forEach(reportPurposeObject,function(val,key)
 	    		 			{								
 								//If the checkbox selected is voluntary report then the investigationActionsTimeline is not required
-	    	    				if(val.isSelected && val.id=='545629' || val.isSelected && val.id=='546558')
+	    	    				if(val.isSelected && (val.id=='545629' || val.isSelected && val.id=='546558'))
 	    	    				{
 									isMatch6=true;
 	    	    				}
 
 	    	    				//If the checkbox selected is not 545634(10 days) and 545635(30 days) and 545636(outside)
-	    	    				else if(val.isSelected && val.id=='545634' || val.id=='545635' || val.id=='545636')
+	    	    				else if(val.isSelected && (val.id=='545634' || val.id=='545635' || val.id=='545636'))
 	    	    					{
 	    	    					isMatch8=true;
 	    	    					}
@@ -463,9 +463,13 @@ formApp.directive('checkBoxList', function() {
 												 angular.element("label[for='investigation_predictedFinalDate']").addClass("required");
 											 }
 											 //Show when the reporter type is not health care provider
-											 if(reporterTypeId!=null && reporterTypeId!="" && !isMatch7 && !isMatch8)
+											 if(reporterTypeId!=null && reporterTypeId!="" && !isMatch7 && isMatch8)
 												 {
 												 scope.showHideSection.showSection=1;
+												 }
+											 else
+												 {
+												 scope.showHideSection.showSection=0;
 												 }
 											 
 								}
