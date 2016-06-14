@@ -117,7 +117,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "50548", "name": "Tents"},
         {"id": "50549", "name": "Textile Flammability"},
         {"id": "50550", "name": "Toys"},
-        {"id": "546575", "name": "Vinyl Toy"},
+        {"id": "546575", "name": "Vinyl Toys"},
         {"id": "546576", "name": "Window Covering"},
         {"id": "546577", "name": "Other-Not On This List"}
     ];
@@ -338,7 +338,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52086", "name": "Storage Information"},
         {"id": "52087", "name": "Test data"},
         {"id": "52088", "name": "Transport Information"},
-        {"id": "52089", "name": "Other"}
+        {"id": "52089", "name": "Other Documents"}
     ];
     
     $scope.lstDocumentTypesF = [
@@ -361,7 +361,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52056", "name": "Rapport d'incident - Consommateur"},
         {"id": "52057", "name": "Rapport d'incident - Industrie"},
         {"id": "52069", "name": "Spécifications du produit"},
-        {"id": "52089", "name": "Autre"}
+        {"id": "52089", "name": "Autres documents"}
     ];
     
     $scope.lstReleaseInfo = [

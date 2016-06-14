@@ -960,7 +960,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52060", "name": "Label - Marketplace"},                
      {"id": "52061", "name": "Label - Text"},
      {"id": "52069", "name": "Product Specifications"},
-     {"id": "52089", "name": "Other"}
+     {"id": "52089", "name": "Other Documents"}
     ];
                                                    
     $scope.lstDocumentTypesCosmeF= [
@@ -972,7 +972,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52030", "name": "Preuve d'innocuité"},
      {"id": "52020", "name": "Publicité"},    
      {"id": "52069", "name": "Spécifications du produit"},
-     {"id": "52089", "name": "Autre"}
+     {"id": "52089", "name": "Autres documents"}
     ];
     
     $scope.lstRange=[
