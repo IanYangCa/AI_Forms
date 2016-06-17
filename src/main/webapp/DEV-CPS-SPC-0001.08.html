@@ -254,12 +254,12 @@
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_email" class="required "><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
+                <div class="form-group"><label for="submitter_email" class="required "><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both are preferred</label>
                         <input class="form-control required_group emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="100" size="60" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
-                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both is preferred</label>
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both are preferred</label>
                         <input class="form-control  required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
@@ -850,7 +850,7 @@
 <script src="./wet-boew/js/wet-boew.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'An email or telephone is required.');
+    validateGroup('required_group', 'An email or telephone number is required.');
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     
