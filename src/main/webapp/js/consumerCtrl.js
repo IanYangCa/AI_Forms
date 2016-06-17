@@ -314,7 +314,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "51602", "name": "Poignet"},
         {"id": "51598", "name": "Région pubienne"},
         {"id": "51601", "name": "Tronc"},
-        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
+        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupières et le nez)"},
         {"id": "51597", "name": "Pas enregistré"}
     ];
     
