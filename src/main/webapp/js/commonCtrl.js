@@ -278,7 +278,7 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
-			
+			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 			$scope.DocumentsTitle="Documents and Pictures - Section 3";
 			$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
@@ -306,14 +306,14 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
-			
+			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente. Au moins un document est exigé.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Téléchargez les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -576,7 +576,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel » . ";
+			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques liés au rappel » . ";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
 			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
@@ -748,7 +748,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment = radar_environment_name; 
+		$scope.formEnvironment = "DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2330,7 +2330,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg1_en:'To save your online form information on your computer, right click on',
 	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as..."',
 	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form\'s information can be saved on your computer. The file extension used is ".hcxs"',
-	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time',
+	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time.',
 	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Download online form information.',
 

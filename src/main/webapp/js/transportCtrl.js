@@ -247,7 +247,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
          {"id": "538292", "name": "Lettre"},
          {"id": "52020", "name": "Publicité sur le produit"},
          {"id": "545688", "name": "Rapport consolidé du rappel"},
-         {"id": "545599", "name": "Rapport d'évaluation des risques lié au rappel"},
+         {"id": "545599", "name": "Rapport d'évaluation des risques liés au rappel"},
          {"id": "545690", "name": "Stratégie du rappel"},
          {"id": "52089", "name": "Autres documents"}
     ];    

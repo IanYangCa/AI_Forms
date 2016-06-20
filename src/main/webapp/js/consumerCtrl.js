@@ -319,7 +319,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstDocumentTypes = [
-        {"id": "52020", "name": "Advertisement"},
+        {"id": "52020", "name": "Product Advertisement"},
         {"id": "52023", "name": "Correspondence"},
         {"id": "52027", "name": "Distribution Records (S13)"},
         {"id": "52052", "name": "Image - Incident"},
@@ -356,7 +356,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52070", "name": "Preuve d'accréditation"},
         {"id": "52071", "name": "Preuve de certification"},
         {"id": "52072", "name": "Preuve de conformité aux normes"},
-        {"id": "52020", "name": "Publicité"},
+        {"id": "52020", "name": "Publicité sur le produit"},
         {"id": "52074", "name": "Rappel - Affaires Étrangères"},
         {"id": "52056", "name": "Rapport d'incident - Consommateur"},
         {"id": "52057", "name": "Rapport d'incident - Industrie"},
