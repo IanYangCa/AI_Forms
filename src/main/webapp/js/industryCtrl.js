@@ -123,7 +123,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "50549", "name": "Textile Flammability"},
         {"id": "50550", "name": "Toys"},
         {"id": "546575", "name": "Vinyl Toys"},
-        {"id": "546576", "name": "Window Covering"},
+        {"id": "546576", "name": "Window Coverings"},
         {"id": "546577", "name": "Other-Not On This List"}
     ];
     
