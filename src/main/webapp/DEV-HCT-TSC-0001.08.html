@@ -139,7 +139,7 @@
    	  <div class="report"> 	  		 	
    	 		<h2>Submission - Section 1</h2>	
      		<p><small>To use this form you must identify for which Health Canada Programme this submission is intended.<br>			
-			You must also have a case number assigned by Health Canada.
+			You must also have a Case Number assigned by Health Canada.
 			<p>
    	  		    - Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.<br>
    	  		    - Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives.<br>                   
@@ -249,14 +249,14 @@
 	    		</div>
 	    	</div>
             <div class="col-md-6 pull-right">
-     			<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both is preferred</label>
+     			<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both are preferred</label>
 	    			 <input class="form-control emailValidation required_group"  type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
 	 </div>
      <div class="row">
 	   		<div class="col-md-6 pull-left"> 
-	    		<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both is preferred</label>
+	    		<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both are preferred</label>
 	    			 <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	    		</div>
 	    	</div>
@@ -436,7 +436,7 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
-    validateGroup('required_group', 'An email or telephone is required.');
+    validateGroup('required_group', 'An email or telephone number is required.');
     
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
     validateTotalNumberDocuments("required_document","Filename - At least one document is required.");

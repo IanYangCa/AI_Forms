@@ -296,8 +296,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstBodyPartF = [
         {"id": "51581", "name": "25-50% Du corps"},
         {"id": "51582", "name": "Toutes les parties du corps"},
-        {"id": "51584", "name": "Bras"},
         {"id": "51595", "name": "Bouche"},
+        {"id": "51584", "name": "Bras"},        
         {"id": "51583", "name": "Cheville"},
         {"id": "51596", "name": "Cou"},
         {"id": "51586", "name": "Coude"},
@@ -314,12 +314,11 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "51602", "name": "Poignet"},
         {"id": "51598", "name": "Région pubienne"},
         {"id": "51601", "name": "Tronc"},
-        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupi�res et le nez)"},
+        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupières et le nez)"},
         {"id": "51597", "name": "Pas enregistré"}
     ];
     
-    $scope.lstDocumentTypes = [
-        {"id": "52020", "name": "Product Advertisement"},
+    $scope.lstDocumentTypes = [        
         {"id": "52023", "name": "Correspondence"},
         {"id": "52027", "name": "Distribution Records (S13)"},
         {"id": "52052", "name": "Image - Incident"},
@@ -330,6 +329,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52057", "name": "Incident Report - Industry"},
         {"id": "52060", "name": "Label - Marketplace"},
         {"id": "52061", "name": "Label - Text"},
+        {"id": "52020", "name": "Product Advertisement"},
         {"id": "52069", "name": "Product Specifications"},
         {"id": "52070", "name": "Proof of Accreditation"},
         {"id": "52071", "name": "Proof of Certification"},
@@ -402,8 +402,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "52401", "name": "Gift"},
         {"id": "52400", "name": "Promotional Item"},
         {"id": "52397", "name": "Purchased New"},
-        {"id": "52398", "name": "Purchased Used From Retailer"},
         {"id": "52399", "name": "Purchased Used From Person e.g. Yard Sale"},
+        {"id": "52398", "name": "Purchased Used From Retailer"},        
         {"id": "52402", "name": "Other"}
     ];
     
