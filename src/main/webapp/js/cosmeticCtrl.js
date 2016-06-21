@@ -951,14 +951,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {"id": "51749", "name": "Importateur"}   
     ];
  
-    $scope.lstDocumentTypesCosme= [
-     {"id": "52020", "name": "Advertisement"},                
+    $scope.lstDocumentTypesCosme= [                     
      {"id": "52023", "name": "Correspondence"},
      {"id": "52030", "name": "Evidence of Safety"},
      {"id": "52054", "name": "Image - Product"},
      {"id": "52055", "name": "Import Information"},
      {"id": "52060", "name": "Label - Marketplace"},                
      {"id": "52061", "name": "Label - Text"},
+     {"id": "52020", "name": "Product Advertisement"},
      {"id": "52069", "name": "Product Specifications"},
      {"id": "52089", "name": "Other Documents"}
     ];
@@ -970,7 +970,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52054", "name": "Image - Produit"},
      {"id": "52055", "name": "Information sur l'importation"},
      {"id": "52030", "name": "Preuve d'innocuité"},
-     {"id": "52020", "name": "Publicité"},    
+     {"id": "52020", "name": "Publicité sur le produit"},    
      {"id": "52069", "name": "Spécifications du produit"},
      {"id": "52089", "name": "Autres documents"}
     ];
