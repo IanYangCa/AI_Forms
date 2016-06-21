@@ -1047,22 +1047,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    
      $scope.lstOrganizationType= [
         {"id": "51749", "name": "Importer"},       
-        {"id": "51751", "name": "Manufacturer"}
+        {"id": "51751", "name": "Manufacturer"},
+        {"id": "51769", "name": "Other"}
      ];
                                                                           
      $scope.lstOrganizationTypeF= [
         {"id": "51751", "name": "Fabricant"},       
-        {"id": "51749", "name": "Importateur"}
+        {"id": "51749", "name": "Importateur"},
+        {"id": "51769", "name": "Autre"}
      ];  
    
      $scope.lstWasReportedTo= [
         {"id": "1501", "name": "Yes"},       
-        {"id": "1502", "name": "No"}
+        {"id": "1502", "name": "No"},
+        {"id": "1503", "name": "Unknown"}
      ];
                                                                                                    
      $scope.lstWasReportedToF= [
         {"id": "1501", "name": "Oui"},       
-        {"id": "1502", "name": "Non"}
+        {"id": "1502", "name": "Non"},
+        {"id": "1503", "name": "Inconnu"}
      ]; 
    
      $scope.lstIncidentEnvironment= [
@@ -1111,7 +1115,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545643", "name": "Death"},                
         {"id": "545646", "name": "Serious Injury"},
         {"id": "545644", "name": "Injury"},
-        {"id": "545645", "name": "Potential for Death or Serious Injury"},         
+        {"id": "545645", "name": "Potential for Death or Serious Injury"},
+        {"id": "551621", "name": "Potential for Harm"},
         {"id": "545647", "name": "Unknown"}
      ];
 
@@ -1119,7 +1124,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545643", "name": "Décès"},                
         {"id": "545646", "name": "Blessure grave"},
         {"id": "545644", "name": "Blessure"},
-        {"id": "545645", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "545645", "name": "Possibilité de décès ou de blessure grave"},
+        {"id": "551621", "name": "Possibilité d'un préjudice"},
         {"id": "545647", "name": "Inconnu"}
      ];	
      
@@ -1127,7 +1133,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "546605", "name": "Death"},                
         {"id": "546608", "name": "Serious Injury"},
         {"id": "546606", "name": "Injury"},
-        {"id": "546607", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546607", "name": "Potential for Death or Serious Injury"},
+        {"id": "551622", "name": "Potential for Harm"},
         {"id": "546609", "name": "Unknown"}
      ];
 
@@ -1135,7 +1142,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "546605", "name": "Décès"},                
         {"id": "546608", "name": "Blessure grave"},
         {"id": "546606", "name": "Blessure"},
-        {"id": "546607", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546607", "name": "Possibilité de décès ou de blessure grave"},
+        {"id": "551622", "name": "Possibilité d'un préjudice"},
         {"id": "546609", "name": "Inconnu"}
      ];
      
@@ -1143,7 +1151,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545649", "name": "Death"},                
         {"id": "546602", "name": "Serious Injury"},
         {"id": "546600", "name": "Injury"},
-        {"id": "546601", "name": "Potential for Death or Serious Injury"},         
+        {"id": "546601", "name": "Potential for Death or Serious Injury"},
+        {"id": "551623", "name": "Potential for Harm"}, 
         {"id": "546603", "name": "Unknown"}
      ];
 
@@ -1151,7 +1160,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "545649", "name": "Décès"},                
         {"id": "546602", "name": "Blessure grave"},
         {"id": "546600", "name": "Blessure"},
-        {"id": "546601", "name": "Possibilité de décès ou de blessure grave"},       
+        {"id": "546601", "name": "Possibilité de décès ou de blessure grave"},
+        {"id": "551623", "name": "Possibilité d'un préjudice"},
         {"id": "546603", "name": "Inconnu"}
      ];
      
