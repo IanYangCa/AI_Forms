@@ -184,12 +184,12 @@
 <tr>
 	<td>select</td>
 	<td>id=affectedPerson_lkpReltnshipToIncidentId_0</td>
-	<td>label=Patient</td>
+	<td>label=Health Care Provider</td>
 </tr>
 <tr>
 	<td>select</td>
-	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[2]</td>
-	<td>label=Serious Injury</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[3]</td>
+	<td>label=Potential for Harm</td>
 </tr>
 <tr>
 	<td>select</td>
@@ -254,6 +254,46 @@
 <tr>
 	<td>select</td>
 	<td>id=affectedPerson_lkpGenderId_1</td>
+	<td>label=Female</td>
+</tr>
+<tr>
+	<td>click</td>
+	<td>id=affectedPerson_addPerson</td>
+	<td></td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpReltnshipToIncidentId_2</td>
+	<td>label=Other</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>document.hcform.affectedPerson_lkpIncidentTypeId_2[1]</td>
+	<td>label=Potential for Death or Serious Injury</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_ageRange_2</td>
+	<td>label=More than 2 years old</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_ageYear_2</td>
+	<td>56</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_weightOption_2</td>
+	<td>label=Lbs</td>
+</tr>
+<tr>
+	<td>type</td>
+	<td>id=affectedPerson_weightLbs_2</td>
+	<td>300</td>
+</tr>
+<tr>
+	<td>select</td>
+	<td>id=affectedPerson_lkpGenderId_2</td>
 	<td>label=Female</td>
 </tr>
 <tr>
@@ -694,7 +734,7 @@
 <tr>
 	<td>select</td>
 	<td>id=organization_lkpContactContextId_10</td>
-	<td>label=Importer</td>
+	<td>label=Other</td>
 </tr>
 <tr>
 	<td>type</td>
