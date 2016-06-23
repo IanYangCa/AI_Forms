@@ -3188,7 +3188,7 @@ if(window.navigator.msSaveBlob || window.navigator.msSaveOrOpenBlob)
 	}
 	//used to test saving files and the releasing the blob
 	blobObj=null;
-	window.URL.revokeObjectURL();
+	//window.URL.revokeObjectURL();
    
 }
 };
