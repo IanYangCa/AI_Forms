@@ -48,8 +48,8 @@
     <incident>
         <affectedPersons>
             <affectedPerson>
-                <lkpReltnshipToIncidentId>546604</lkpReltnshipToIncidentId>
-                <lkpIncidentTypeId>546608</lkpIncidentTypeId>
+                <lkpReltnshipToIncidentId>545642</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>551621</lkpIncidentTypeId>
                 <ageMths>15</ageMths>
                 <weightKgs>20</weightKgs>
                 <lkpGenderId>52393</lkpGenderId>
@@ -59,6 +59,13 @@
                 <lkpIncidentTypeId>546609</lkpIncidentTypeId>
                 <ageMths>60</ageMths>
                 <weightKgs>45.36</weightKgs>
+                <lkpGenderId>52392</lkpGenderId>
+            </affectedPerson>
+            <affectedPerson>
+                <lkpReltnshipToIncidentId>545648</lkpReltnshipToIncidentId>
+                <lkpIncidentTypeId>546601</lkpIncidentTypeId>
+                <ageMths>672</ageMths>
+                <weightKgs>136.08</weightKgs>
                 <lkpGenderId>52392</lkpGenderId>
             </affectedPerson>
         </affectedPersons>
@@ -142,7 +149,7 @@
         <device>
             <organizations>
                 <organization>
-                    <lkpContactContextId>51749</lkpContactContextId>
+                    <lkpContactContextId>51769</lkpContactContextId>
                     <organizationName>Importer Q</organizationName>
                     <organizationIdentifier>456</organizationIdentifier>
                     <address>230 Cooper St.</address>

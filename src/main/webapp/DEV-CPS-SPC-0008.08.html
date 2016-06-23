@@ -592,14 +592,14 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    <div class="row">
 					    	<div class="col-md-6 pull-left">	    		
 								<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Concentration inférieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration inférieure % : Valeur entre 0 et 100, accepte les décimals." onkeypress="return noEnter(event)"/>
+					    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" name="ingredient_lowerlimit_{{$index}}" lower-limit ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration inférieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Valeur entre 0 et 100, accepte les décimals." onkeypress="return noEnter(event)"/>
 			   					</div>				    		    		
 					    	</div>
 					    </div>
 					    <div class="row">
 					   		<div class="col-md-6 pull-left">  
 								 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Concentration supérieure %</span> <strong class="required">(obligatoire)</strong></label>
-					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Concentration supérieure % : Valeur entre 0 et 100, accepte les décimals."  onkeypress="return noEnter(event)"/>
+					    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" name="ingredient_upperlimit_{{$index}}" upper-limit ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Concentration supérieure %" required size="30" min="0" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Valeur entre 0 et 100, accepte les décimals."  onkeypress="return noEnter(event)"/>
 			   					</div>
 					    	</div>
 					    </div>					   

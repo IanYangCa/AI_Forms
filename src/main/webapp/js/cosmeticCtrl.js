@@ -796,7 +796,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Solid Granules','id':'519067', 'isSelected':false},
 		 {'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},
 		 {'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
-		 {'text':'Solid-Cake','id':'519070', 'isSelected':false},
+		 {'text':'Solid - Cake','id':'519070', 'isSelected':false},
 		 {'text':'Kit (Two or more components which are mixed together)' ,'id':'519071', 'isSelected':false}];	
 			
     //Note the values in this array are stored in a alphabetical order based on french values

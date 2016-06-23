@@ -257,7 +257,7 @@
                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" required ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
              </div>
@@ -347,7 +347,7 @@
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_address"class="required" ><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
+					                 <div class="form-group"><label for="manufacturer_address" class="required" ><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
 					                           <textarea class="form-control" id="manufacturer_address" name="manufacturer_address" ng-model="manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100" required></textarea>
 					                 </div>
 					            </div>
@@ -394,7 +394,7 @@
 						                      <div ng-show="manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
 						                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" required ng-model="manufacturer.otherCountry" 
 						                                          ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
-						                                          placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+						                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
 						                      </div>
                  					</div>
 					                <input type="hidden" id="manufacturer_country" name="manufacturer_country" ng-model="manufacturer.country" value="">
@@ -444,7 +444,7 @@
                            <div class="col-md-6 pull-right">
                                       <div class="form-group" ng-show="0"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Was the incident reported to the manufacturer</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" ng-model="manufacturer.lkpCntctCntxtId"
-                                                    ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate',null)" />
+                                                    ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate',null)">
                             	                    <option value="">Select Yes or No</option>                            	                    
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturer" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -544,7 +544,7 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                        <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier</span></label>
-		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier"rows="1" cols="60" maxlength="60"></textarea>
+		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" rows="1" cols="60" maxlength="60"></textarea>
 		                   </div>	                      	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
