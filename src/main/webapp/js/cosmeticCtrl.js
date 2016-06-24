@@ -1030,7 +1030,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    	formObject=$scope.formProducts;
 	    	functionObject=$scope.functionProducts;    		 
 		}
-		else if(language="fr")
+		else if(language=="fr")
 		{
 			areaObject=$scope.areaProductsF;
 	    	formObject=$scope.formProductsF;
@@ -1063,7 +1063,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    	formObject=$scope.formProducts;
 	    	functionObject=$scope.functionProducts;    		 
 		}
-		else if(language="fr")
+		else if(language=="fr")
 		{
 			areaObject=$scope.areaProductsF;
 	    	formObject=$scope.formProductsF;
