@@ -1053,7 +1053,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     $scope.formDataChangeIEBrowserOnly = function() {
     	var language = $( "html" ).attr("lang");
+    	var areaObject;
+    	var formObject;
+    	var functionObject;
     
+    	if(language=="en")
+    	{
+			areaObject=$scope.areaProducts;
+	    	formObject=$scope.formProducts;
+	    	functionObject=$scope.functionProducts;    		 
+		}
+		else if(language="fr")
+		{
+			areaObject=$scope.areaProductsF;
+	    	formObject=$scope.formProductsF;
+	    	functionObject=$scope.functionProductsF;
+		}
+		//Check ingredient categories for any checked checkboxes
+		 
+		//Empty previous values from array in order to store the new values.
+		$scope.product.areas.lkpProductCategoryId=[];
+		$scope.product.prdctForms.lkpProductCategoryId=[];
+		$scope.product.prdctFunctions.lkpProductCategoryId=[];
+		
+		$scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
+		$scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
+		$scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
     	$scope.saveHiddenFieldValues();
 	    commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
 	    									$scope.exportExclusions,

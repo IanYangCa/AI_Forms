@@ -831,6 +831,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.formDataChangeIEBrowserOnly = function() {
      	var language = $( "html" ).attr("lang");
      
+    	var reportPurposeObject;
+    	 	
+    	if (language == "en") {
+ 		 	reportPurposeObject = $scope.reportPurposes;
+ 	 	} else {
+ 	 		reportPurposeObject = $scope.reportPurposesF;
+ 	 	}
+  	
+    	// Empty previous values from array in order to store the new values.
+ 	 	$scope.report.reportPurposes.lkpPurposeId = [];
+ 	    $scope.addCategoryForXml(reportPurposeObject, $scope.report.reportPurposes.lkpPurposeId);
      	$scope.saveHiddenFieldValues();
  	    commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
  	    									$scope.exportExclusions,
