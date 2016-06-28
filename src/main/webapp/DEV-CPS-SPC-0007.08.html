@@ -374,12 +374,12 @@ related to children's, household, cosmetic and recreational products">
 		<div class="row">
 		   		<div class="col-md-6 left">
                 	<div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span> <strong class="required">(required)</strong></label>
-                                <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                                <input class="form-control emailValidationRequired" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 	</div>
             	</div>
             	<div class="col-md-6 pull-right">
                 	<div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
-                         <input class="form-control"  type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                         <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                 	</div>
         		</div>
 		</div>
@@ -763,7 +763,7 @@ related to children's, household, cosmetic and recreational products">
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
 	validateGroup('required_group', 'An email or telephone is required.');
-	validateEmail('emailValidation', language);
+	validateEmail('emailValidationRequired', language);
 });
 </script>
 <!--<![endif]-->

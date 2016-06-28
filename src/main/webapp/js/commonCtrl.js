@@ -2559,7 +2559,16 @@ function validateEmail(groupClassName, language) {
 				});
 			});		
 	}
-	
+
+	if(groupClassName=="emailValidationRequired")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:true,					
+					emailFormat:/^[^-.@]+([.-][^-.@]+)*@[^-.@]+([.-][^-.@]+)*$/
+				});
+			});		
+	}
 
 }
 //end of added for validating email address

@@ -378,7 +378,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 			<div class="row">
 				<div class="col-md-6 pull-left">
 	                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
-	                     <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+	                     <input class="form-control emailValidationRequired" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="courriel@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 	                </div>
 	            </div>
 	            <div class="col-md-6 pull-right">
@@ -769,7 +769,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
 	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');	
-	validateEmail('emailValidation', language);
+	validateEmail('emailValidationRequired', language);
 });
 </script>
 <!--<![endif]-->
