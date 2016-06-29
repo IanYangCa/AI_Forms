@@ -480,7 +480,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		if(!$scope.isAutoFill)
     		{
     			var language = $( "html" ).attr("lang");
-    			validateEmail('emailValidationRequired', language);
+    			validateEmail('emailValidation', language);
     		}
     		angular.element("#contact_sameAsNotifier_" + args[0]).focus();
     	}
