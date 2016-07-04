@@ -688,8 +688,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	
     // Note the values in this array are stored in a alphabetical order based on french values
  	$scope.reportPurposesF = [
-		{"id":"545638","text":"Fournir les détails du rappel en vertu du paragraphe 64 du  \n <em>Règlement sur les instruments médicaux</em>","isSelected":false},
-		{"id":"545639","text":"Rendre compte des résultats de rappel en vertu du paragraphe 65 du \n <em>Règlement sur les instruments médicaux</em>","isSelected":false}
+		{"id":"545638","text":"Fournir les détails du rappel en vertu de l'article 64 du  \n <em>Règlement sur les instruments médicaux</em>","isSelected":false},
+		{"id":"545639","text":"Rendre compte des résultats de rappel en vertu de l'article 65 du \n <em>Règlement sur les instruments médicaux</em>","isSelected":false}
 	];
      
     $scope.lstReporterType= [        
