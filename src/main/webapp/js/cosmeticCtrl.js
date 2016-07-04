@@ -495,7 +495,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.ingredientSearchErrorMessage= [
 	    {"id": "1", "value": "Warning: The ingredient search service is currently not responding. Please try again later."},
-        {"id": "2", "value": 'Warning: You clicked on Search Ingredient. An "Ingredient Name" must be entered before you attempt to search condition of use for the ingredient in a cosmetic product. Please enter an ingredient name.'}
+        {"id": "2", "value": 'Warning: You clicked on "Search Ingredient". An Ingredient Name must be entered before you attempt to search condition of use for the ingredient in a cosmetic product. Please enter an ingredient name.'}
     ];
  
     $scope.ingredientSearchErrorMessageF= [
