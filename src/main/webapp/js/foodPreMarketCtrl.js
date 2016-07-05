@@ -217,15 +217,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstFdSubTypesNovelFd= [
-        {"id": "531126", "name": "GMO"},                
         {"id": "531128", "name": "New Novel Food"},
-        {"id": "531127", "name": "Novel Process"}
+        {"id": "531127", "name": "Novel Process"},
+        {"id": "531126", "name": "GMO"}                
+        
+        
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF= [
-        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},                
+        {"id": "531128", "name": "Produit nouveau"},                        
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "531128", "name": "Produit nouveau"}
+        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"}
+        
     ];
     
     $scope.lstWhoAreYouFd= [                      

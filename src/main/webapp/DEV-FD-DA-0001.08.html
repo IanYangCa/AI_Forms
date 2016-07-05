@@ -275,12 +275,12 @@
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span><br> <strong class="required">(required)</strong></label>
+                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span> <strong class="required">(required)</strong></label>
                                 <input class="form-control emailValidationRequired" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" required placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(required)</strong></label>
+                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                                 <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
@@ -305,7 +305,7 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span><br><strong class="required">(required if some fields in this section are filled)</strong></label>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span> <strong class="required">(required if some fields in this section are filled)</strong></label>
                                         <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
                                                 ng-model="contact.lkpContactContextId"
                                                 ng-options="obj.id as obj.name for obj in lstWhoAreYouFd">
