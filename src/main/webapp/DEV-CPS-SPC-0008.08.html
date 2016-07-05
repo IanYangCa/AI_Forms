@@ -352,7 +352,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	                    <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
 	                            <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
 	                                      ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-	                                      placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
+	                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
 	                    </div>                    
 	               </div>
 	               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
@@ -488,7 +488,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 				                    <div ng-show="contact.lstCountry=='Autre'"><label for="contact_region"><span class="field-name">Région</span></label>
 				                            <textarea class="form-control" id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region" 
 				                                      ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region)" 
-				                                      placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
+				                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
 				                    </div>                    
 			               		</div>
 			               		<input type="hidden" id="contact_provinceRegion" ng-model="contact.provinceRegion" value="">

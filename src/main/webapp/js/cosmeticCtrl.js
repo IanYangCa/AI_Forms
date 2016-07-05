@@ -788,7 +788,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.formProducts=[
 		 {'text':'Aerosol','id':'519058', 'isSelected':false},
 		 {'text':'Foam','id':'519059','isSelected':false},
-		 {'text':'Liquid Non-Oily','id':'519061', 'isSelected':false},
+		 {'text':'Liquid Non-oily','id':'519061', 'isSelected':false},
 		 {'text':'Liquid Oil','id':'519060', 'isSelected':false},
 		 {'text':'Liquid Suspension','id':'519062', 'isSelected':false},
 		 {'text':'Semi-solid Cream','id':'519063', 'isSelected':false},		
@@ -799,24 +799,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},
 		 {'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
 		 {'text':'Solid - Cake','id':'519070', 'isSelected':false},
-		 {'text':'Kit (Two or more components which are mixed together)' ,'id':'519071', 'isSelected':false}];	
+		 {'text':'Kit (two or more components which are mixed together)' ,'id':'519071', 'isSelected':false}];	
 			
     //Note the values in this array are stored in a alphabetical order based on french values
 	$scope.formProductsF=[
 		 {'text':'Aérosol','id':'519058', 'isSelected':false},
-		 {'text':'Barre - solide','id':'519070', 'isSelected':false},
+		 {'text':'Barre solide','id':'519070', 'isSelected':false},
 		 {'text':'Crème semi-solide','id':'519063', 'isSelected':false},
 		 {'text':'Gel semi-solide','id':'519064', 'isSelected':false},
 		 {'text':'Granules solides','id':'519067', 'isSelected':false},
 		 {'text':'Huile','id':'519060', 'isSelected':false},
-		 {'text':'Liquide non huileux','id':'519061', 'isSelected':false},
+		 {'text':'Liquide non-huileux','id':'519061', 'isSelected':false},
 		 {'text':'Lotion semi-solide','id':'519065', 'isSelected':false},	
 		 {'text':'Mousse','id':'519059', 'isSelected':false},
 		 {'text':'Onguent ou baume semi-solide','id':'519066', 'isSelected':false},
 		 {'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
 		 {'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
 		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
-		 {'text':'Trousse (Deux composants ou plus qui doivent être mélangés ensemble)','id':'519071', 'isSelected':false}];
+		 {'text':'Trousse (deux composants ou plus qui doivent être mélangés ensemble)','id':'519071', 'isSelected':false}];
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
@@ -838,9 +838,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Hair Colour - Temporary','id':'518081', 'isSelected':false},
 		 {'text':'Hair Removal After-care','id':'518089', 'isSelected':false},
 		 {'text':'Lubricant (personal, non-spermicidal)','id':'518090', 'isSelected':false},
-		 {'text':'Make-Up (non-permanent)','id':'518091', 'isSelected':false},
-		 {'text':'Make-Up (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
-		 {'text':'Make-Up Remover','id':'518093', 'isSelected':false},
+		 {'text':'Makeup (non-permanent)','id':'518091', 'isSelected':false},
+		 {'text':'Makeup (permanent)/Tattoo Ink','id':'518092', 'isSelected':false},
+		 {'text':'Makeup Remover','id':'518093', 'isSelected':false},
 		 {'text':'Massage Product','id':'518094', 'isSelected':false},
 		 {'text':'Moisturizer','id':'518095', 'isSelected':false},
 		 {'text':'Mouth Wash','id':'518096', 'isSelected':false},
@@ -851,7 +851,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Straightening, Waving and Curling Products (permanent/semi-permanent)','id':'519052', 'isSelected':false},
 		 {'text':'Styling Product','id':'519053', 'isSelected':false},
 		 {'text':'Sunless Tanning Product (non-SPF)','id':'519054', 'isSelected':false},
-		 {'text':'Toothpaste - Non-Fluorinated','id':'519056', 'isSelected':false},
+		 {'text':'Toothpaste - Non-fluorinated','id':'519056', 'isSelected':false},
 		 {'text':'Tooth Whitener','id':'519055', 'isSelected':false}];
 	 
 	 //Note the values in this array are stored in a alphabetical order based on french values
