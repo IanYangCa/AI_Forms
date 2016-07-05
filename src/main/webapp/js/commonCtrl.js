@@ -1022,7 +1022,7 @@ function() {
 					messageTextNotePart2="qui sont associés avec";
 					messageTextNotePart3=" seront aussi enlevées.";
 					textForAnd="et";
-					numberText=" numéro ";
+					numberText=" # ";
 				}	
 				
 				//Section has a sub section and that sub section has a sub section

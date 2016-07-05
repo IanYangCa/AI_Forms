@@ -213,7 +213,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 		   	</div>		
  			<div id="areafuncform">
 	    		<br>
-	    		<p>Les trois sections ci-dessous contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée pour chaque section : zone d'application, fonction du produit et forme du produit. 
+	    		<p>Les trois sections ci-dessous contiennent plusieurs cases à cocher. Veuillez choisir la case la plus appropriée pour chaque section : Zone d'application, Fonction du produit et Forme du produit. 
 	    		Choisissez toutes les cases qui s'appliquent.</p>
 		    	<div class="row">
 					<div class="col-lg-4 col-md-6">
@@ -399,7 +399,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	      	    <h2>Fabrication et distribution - Section 4</h2>
 	    		<div>
 	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tous les noms des fabricants additionnels et distributeurs canadiens. Une des personne-ressource doit être située au Canada.</p>
-	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une personne-ressource. Cliquez sur le bouton « Enlever personne » pour enlever une personne-ressource.</p>
+	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une autre personne-ressource. Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
 	    		
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
@@ -530,7 +530,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 						    	</div>		    		
 					    	</div>	
 					   	</div>
-				    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne # {{$index + 1}}</button>       	 	           	 	
+				    	<div ng-show="{{contacts.contact.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsgF}}:{{$index + 1}}">Enlever personne-ressource # {{$index + 1}}</button>       	 	           	 	
 	            	 	</div>			    	
 				    </div>
 				</div> 	
