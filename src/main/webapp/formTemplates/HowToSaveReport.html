@@ -4,14 +4,12 @@
 		    	<div>
 					<p>
 					<ol>
-							<li>{{howToSaveFormMsg1}}  <div id="saveData" class="downloadLink"> 
-							<div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
-			                    <a id="formDataLink" download="{{downloadFileName}}" href="{{exportLink}}" ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
-			                </div>
-			                <div ng-show="{{canUseMSSaveorOpenBlobMthd}}">    
-			                        <a id="formDataLink"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
-			                </div>
-			                </div>{{howToSaveFormMsg1a}}</li>
+							<li>
+								{{howToSaveFormMsg1}} 			               
+			                    <a ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink" download="{{downloadFileName}}" href="{{exportLink}}" ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
+			                    <a ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
+			              		{{howToSaveFormMsg1a}}
+			              	</li>
 							<li>{{howToSaveFormMsg2}}</li>
 							<li>{{howToSaveFormMsg3}}</li>
 					</ol>	
