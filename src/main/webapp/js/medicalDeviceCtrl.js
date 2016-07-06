@@ -986,8 +986,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	    {"id":"545634","text":"Preliminary report for incident IN Canada (10-day). <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(i) ",  "isSelected":false},
         {"id":"545635","text":"Preliminary report for incident IN Canada (30-day). <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(a)(ii) ", "isSelected":false},
         {"id":"545636","text":"Preliminary report for incident OUTSIDE of Canada. <abbr title='Medical Device Regulations'>MDR</abbr> 60.(1)(b)", "isSelected":false},
-        {"id":"545637","text":"Final report. <abbr title='World Health Organization'>MDR</abbr> 61.(1)", "isSelected":false},
-        {"id":"545640","text":"Incident report for devices authorized under Special Access. <abbr title='World Health Organization'>MDR</abbr> 77", "isSelected":false},
+        {"id":"545637","text":"Final report. <abbr title='Medical Device Regulations'>MDR</abbr> 61.(1)", "isSelected":false},
+        {"id":"545640","text":"Incident report for devices authorized under Special Access. <abbr title='Medical Device Regulations'>MDR</abbr> 77", "isSelected":false},
         {"id":"545629","text":"Voluntary report", "isSelected":false},
         {"id":"546558","text":"CMDSNet", "isSelected":false}
     ];
