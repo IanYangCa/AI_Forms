@@ -2340,7 +2340,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg3_fr:' De la fenêtre contextuelle « Enregistrer sous... » sélectionner l’emplacement sur votre ordinateur où vous désirez sauvegarder les données entrées sur votre formulaire en ligne. L\'extension de fichier est « .hcxs ».',
 	howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
 	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
-	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne.',
+	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne',
 	reportTextMsg_en:'Report',
 	reportTextMsg_fr:'Rapport',
 	informationTextMsg_en:'Information',
