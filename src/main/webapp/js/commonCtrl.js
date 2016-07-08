@@ -2916,7 +2916,7 @@ function validateNumberYearMD(groupClassName, language) {
 function validateNumberTwoDecimalsKG(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="Please enter a positive number with no more then 2 decimal.";
+	var numDecMsgEnKG="Please enter a positive number with no more than 2 decimal.";
 	var numDecMsgFrKG="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";	
 	
 	//These messages are for the MD forms
@@ -3004,7 +3004,7 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	function validateNumberTwoDecimalsPounds(groupClassName, language) {
 		
 		var language = $( "html" ).attr("lang");
-		var numDecMsgEnLBS="Please enter a positive number with no more then 2 decimal.";
+		var numDecMsgEnLBS="Please enter a positive number with no more than 2 decimal.";
 		var numDecMsgFrLBS="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";
 		
 		//These messages are for the MD forms
