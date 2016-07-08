@@ -748,7 +748,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment ="DEV";// radar_environment_name; 
+		$scope.formEnvironment =radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -2165,7 +2165,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                	}
 	                                	value=value;
 	                                }
-	                                else if(value!=null && key.indexOf("lkpProductCategoryId")==-1 && key.indexOf("lkpPurposeId")==-1 && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
+	                                else if(value!=null && key.indexOf("lkpProductCategoryId")==-1 
+	                                		&& key.indexOf("lkpPurposeId")==-1
+	                                		&& (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1) || key.indexOf("Flg")!=-1 
+	                                		|| key.indexOf("flg")!=-1 || key.indexOf("emittingRadiation")!=-1 
+	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1)
 	               			     {
 
 	                   				  if(value==0 || value=="0")
