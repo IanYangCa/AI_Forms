@@ -229,7 +229,6 @@ formApp.directive('checkReportType', function() {
 			//Rule: 1 on its own is not valid 			
 			var msg ="";
 			var isShowActualRecallCompletnDateField=false;
-			
 			if(arrayIdsMap.length==1)
 			{
 				if(arrayIdsMap[0]=="545639")
@@ -302,9 +301,15 @@ formApp.directive('checkReportType', function() {
 		else
 		{
 			scope.showHideSection.showSection=0;
-			scope.investigation.actualRecallCompletnDate ="";
+			if(scope.isAutoFillForReportPurpose!=true && scope.investigation!=null && scope.investigation!=undefined)
+				{
+				scope.investigation.actualRecallCompletnDate ="";
+				}
+			
 		}
-	 }       
+	 }  
+	      	//after inital load if form data is imported or autofilled set the value back to false so that normal functionality can proceed
+	      	scope.isAutoFillForReportPurpose=false;
 	      });
 	    }
 			
@@ -316,6 +321,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 	//new
 	  $scope.isAutoFill=false; 
+	  $scope.isAutoFillForReportPurpose=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
@@ -364,6 +370,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			//new
 	    			angular.element('#uuid').remove();
 	    			  $scope.isAutoFill=true; 
+	    			  $scope.isAutoFillForReportPurpose=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 		}
@@ -882,7 +889,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
      $scope.importFormData = function() {
      	var checkBoxArrays = [{'section': 'report.reportPurposes', 'fields': {'name': 'lkpPurposeId'},'scopeArrayE': 'reportPurposes', 'scopeArrayF': 'reportPurposesF'}];
-     	
+     	$scope.isAutoFillForReportPurpose=true;
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
      };
 
