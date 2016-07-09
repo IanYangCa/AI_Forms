@@ -592,7 +592,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var encodedName = encodeURIComponent(name);
 		 $.ajax({
 			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
-			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+encodedName,
+			 url: "http://localhost:20170/cosmetic/api/" + 'v1/substance/findSubstance?name='+encodedName,
 	         async: true,
 	         type:'GET',
 	         map:map,
@@ -669,9 +669,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     		    {	
     		    	//Default value when search ingredient button not clicked and if cosmetic validation service is not available
     		    	var lkpIngredId =lkpIngredientValidationIds[5].lkpId;
-    		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds);
+    		    	lkpIngredId = $scope.mapStringToId(conditionType,lkpIngredientValidationIds,value);
     		    		value.lkpIngredientValidationId=lkpIngredId;
-    		    		value.lkpIngredientValidationIdStr=conditionType;
+    		    		//value.lkpIngredientValidationIdStr=conditionType;
     		    		value.registryConditionIdentE =data.conditions[0].id;
     		    		value.registryConditionIdentF = data.conditions[0].id;
     		    		value.conditionTextE=data.conditions[0].textEn;//conditionTextE;
@@ -684,34 +684,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.lkpIngredientValidationIdsE=[
-                 	 {"id": "1", "lkpId": "520053","name": "Not_found"},                
-                 	 {"id": "2", "lkpId": "520054","name": "Unknown"},                
-                 	 {"id": "3", "lkpId": "520056","name": "Restricted"}, 
-                 	 {"id": "4", "lkpId": "520057","name": "Found"}, 
-                 	 {"id": "5", "lkpId": "520055","name": "Prohibited"}, 
-                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable"} 
+                 	 {"id": "1", "lkpId": "520053","name": "Not_found","nameStr": "Not Found"},                
+                 	 {"id": "2", "lkpId": "520054","name": "Unknown","nameStr": "Unknown"},                
+                 	 {"id": "3", "lkpId": "520056","name": "Restricted","nameStr": "Restricted"}, 
+                 	 {"id": "4", "lkpId": "520057","name": "Found","nameStr": "Found"}, 
+                 	 {"id": "5", "lkpId": "520055","name": "Prohibited","nameStr": "Prohibited"}, 
+                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"} 
     ];
     
     $scope.lkpIngredientValidationIdsF=[
-                     {"id": "1", "lkpId": "520053","name": "Non_Trouvé"},                
-                     {"id": "2", "lkpId": "520054","name": "Inconnu"},                
-                     {"id": "3", "lkpId": "520056","name": "Restreint"}, 
-                     {"id": "4", "lkpId": "520057","name": "Trouvé"}, 
-                     {"id": "5", "lkpId": "520055","name": "Interdit"}, 
-                     {"id": "6", "lkpId": "520068","name": "service_non_disponible"} 
+                     {"id": "1", "lkpId": "520053","name": "Non_Trouvé","nameStr": "Non trouvé"},                
+                     {"id": "2", "lkpId": "520054","name": "Inconnu","nameStr": "Inconnu"},                
+                     {"id": "3", "lkpId": "520056","name": "Restreint","nameStr": "Restreint"}, 
+                     {"id": "4", "lkpId": "520057","name": "Trouvé","nameStr": "Trouvé"}, 
+                     {"id": "5", "lkpId": "520055","name": "Interdit","nameStr": "Interdit"}, 
+                     {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"} 
     ];
     
     //Map the current text value to the id
-    $scope.mapStringToId = function (valueStr,lkpIngredientValidationIds)
+    $scope.mapStringToId = function (valueStr,lkpIngredientValidationIds,value)
     {
     	var lkpIdVal;
-    	 angular.forEach(lkpIngredientValidationIds, function(value, key) 
+    	 angular.forEach(lkpIngredientValidationIds, function(value1, key) 
     		 		{
     		 	if(valueStr!=null && valueStr!=undefined)
     		 	{
-    		 		    if(value.name.toUpperCase() == valueStr.toUpperCase())    		 		    	
+    		 		    if(value1.name.toUpperCase() == valueStr.toUpperCase())    		 		    	
     		 		    {	
-    		 		    	lkpIdVal=value.lkpId;
+    		 		    	lkpIdVal=value1.lkpId;
+    		 		    	value.lkpIngredientValidationIdStr=value1.nameStr;
     		 		    	return lkpIdVal;
     		 		    }
     		 	}
