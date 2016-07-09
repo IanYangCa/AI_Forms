@@ -2150,11 +2150,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					reader.onload = function() {
 							var jsonBuffer = reader.result;
 							try{
-	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {
+	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                	var newDate = new Date(value);
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-	                                	value=convertedDate;
+	                                	value=convertedDate;	                                	
 	                                }
                         //If atleast one assignCaseNo field contains a value for each device or product
 	                                else if(key.indexOf("assignCaseNo")!= -1)
@@ -2163,13 +2163,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                	{
 	                                		caseNoFound=true;
 	                                	}
-	                                	value=value;
+	                                	value=value;	                                	
 	                                }
-	                                else if(value!=null && key.indexOf("lkpProductCategoryId")==-1 
-	                                		&& key.indexOf("lkpPurposeId")==-1
-	                                		&& (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1) || key.indexOf("Flg")!=-1 
+	                                else if((value!=null && key.indexOf("lkpProductCategoryId")==-1 
+	                                		&& key.indexOf("lkpPurposeId")==-1)
+	                                		&& (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1 || key.indexOf("Flg")!=-1 
 	                                		|| key.indexOf("flg")!=-1 || key.indexOf("emittingRadiation")!=-1 
-	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1)
+	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1))
 	               			     {
 
 	                   				  if(value==0 || value=="0")
@@ -2189,7 +2189,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		
 	                                		throw "not correct";
 	                                	}
-	                                }	                            
+	                                }	
 	                                return value;
 	                            });
 							
