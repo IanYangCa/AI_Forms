@@ -2307,7 +2307,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
-		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters.The document was not attached.',
+		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the online form.',		
 		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 	
