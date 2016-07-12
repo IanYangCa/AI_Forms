@@ -80,7 +80,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[0].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[0].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[0].name);
 	    	  }
 	    	  else if(isMatchCommunication && isMatchRisk && !isMatchDistribution)
@@ -89,7 +89,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[1].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[1].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[1].name);
 	    	  }
 	    	  else if(isMatchRisk && !isMatchCommunication && !isMatchDistribution)
@@ -98,7 +98,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[2].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[2].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[2].name);
 	    	  }
 	    	  else if(isMatchDistribution && isMatchCommunication && !isMatchRisk)
@@ -107,7 +107,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[3].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[3].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[3].name);
 	    	  }	  
 	    	  //For REcall Distribution List
@@ -117,7 +117,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[4].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[4].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[4].name);
 	    	  }
 	    	  else if(isMatchDistribution && !isMatchCommunication && isMatchRisk)
@@ -126,7 +126,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[5].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[5].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[5].name);
 	    	  }  	
 	     	  else if(!isMatchCommunication && !isMatchRisk && !isMatchDistribution)
@@ -135,7 +135,7 @@ formApp.directive('checkDocumentType', function() {
 	    		  //Place text into the paragraph element
 	    		  //Dom manipulation is used due to angular ng-repeat having independent repeat sections
 	    		  //Changes in one section will not affect changes in the anothe section
-				 angular.element(".detailsDocType h3").html(showDocumentTypeMessageObject[6].title);
+				 angular.element(".detailsDocType h5").html(showDocumentTypeMessageObject[6].title);
 	    		angular.element(".detailsDocType p").html(showDocumentTypeMessageObject[6].name);
 	    	  }	    	 
 	    	  else if(isMatchCommunication && isMatchRisk && isMatchDistribution)
@@ -489,7 +489,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.documentTypeMessagesArrayF = [                           
 	       	                   {"id": "1", "name": "Veuillez ajouter un document de type « Rapport d'évaluation des risques lié au rappel » et « Information sur distribution du rappel ».", "title":"AVERTISSEMENT"},
 	       	                   {"id": "2", "name": "Veuillez ajouter un document de type « Information sur distribution du rappel ».", "title":"AVERTISSEMENT"},
-	       	                   {"id": "3", "name": "Veuillez ajouter un document de type « Communication de rappel » et  « Information sur distribution du rappel ».", "title":"WARNING"},
+	       	                   {"id": "3", "name": "Veuillez ajouter un document de type « Communication de rappel » et  « Information sur distribution du rappel ».", "title":"AVERTISSEMENT"},
 	       	                   {"id": "4", "name": "Veuillez ajouter un document de type « Rapport d'évaluation des risques lié au rappel ».", "title":"AVERTISSEMENT"},
 	       	                   {"id": "5", "name": "Veuillez ajouter un document de type « Communication de rappel » et « Rapport d'évaluation des risques lié au rappel ».", "title":"AVERTISSEMENT"},
 	       	                   {"id": "6", "name": "Veuillez ajouter un document de type « Communication de rappel ».", "title":"AVERTISSEMENT"},
