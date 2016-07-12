@@ -528,11 +528,11 @@
 	                     </div>
 	                </div>
               </div>
-              <h3>Personnes affectées</h3>
+              <h4>Personnes affectées</h4>
               <p><small>Vous pouvez rapporter jusqu'à 10 personnes affectées. Veuillez entrer en premier la personne la plus affectée.</small></p>
-              <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton Ajouter une personne pour ajouter une personne. Cliquez sur le bouton Enlever pour enlever une personne. Un sous-formulaire est déjà fourni.</small></p>
+              <p><small>Un sous-formulaire est utilisé par personne. Cliquez sur le bouton « Ajouter une personne » pour ajouter une personne. Cliquez sur le bouton « Enlever personne » pour enlever une personne.</small></p>
               <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
-                   <div class="panel-heading"><h3 class="panel-title">Personne affectée {{$index + 1}} </h3></div>
+                   <div class="panel-heading"><h5 class="panel-title">Personne affectée {{$index + 1}} </h5></div>
                    <div class="panel-body">                   		
                    		<div class="row">
                             <div class="col-md-6 pull-left">
@@ -653,7 +653,7 @@
     </div>
     <div id="device">
     	<h2>Instrument</h2>
-    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton Ajouter un instrument pour ajouter une nouvelle entreprise. Cliquez sur le bouton Enlever pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
+    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton « Ajouter un instrument » pour ajouter un nouveau instrument. Cliquez sur le bouton « Enlever l'instrument » pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -782,10 +782,10 @@
 		                   </div>           
 	                  </div>                
                 </div>
-                <h3>Fabricant/Importateur de l'instrument</h3>
+                <h4>Fabricant/Importateur de l'instrument</h4>
                 <div ng-show="submitter.lkpContactContextId=='51749' || submitter.lkpContactContextId=='545597'">
         			<div class="panel panel-primary" >  
-        			  <div class="panel-heading"><h3 class="panel-title">Fabricant</h3></div>
+        			  <div class="panel-heading"><h5 class="panel-title">Fabricant</h5></div>
           	          <div class="panel-body">
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" value="" set-required-status required>
@@ -916,9 +916,9 @@
 				     	 </div>					  			   		  	   		   		  
 			   		  </div>
 			    </div>	
-			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton Ajouter une entreprise pour ajouter une nouvelle entreprise. Cliquez sur le bouton Enlever pour enlever une entreprise. Un sous-formulaire est déjà fourni.</small></p>
+			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton « Ajouter une entreprise » pour ajouter une nouvelle entreprise. Cliquez sur le bouton « Enlever l'entreprise » pour enlever une entreprise. Un sous-formulaire est déjà fourni.</small></p>
                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
-        			  <div class="panel-heading"><h3 class="panel-title">Entreprise {{$index + 1}}</h3></div>    	
+        			  <div class="panel-heading"><h5 class="panel-title">Entreprise {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
