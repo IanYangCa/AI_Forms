@@ -150,7 +150,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures - Section 8";
+			$scope.DocumentsTitle="Documents and pictures - Section 8";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -213,7 +213,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures - Section 7";
+			$scope.DocumentsTitle="Documents and pictures - Section 7";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -279,7 +279,7 @@ return {
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
-			$scope.DocumentsTitle="Documents and Pictures - Section 3";
+			$scope.DocumentsTitle="Documents and pictures - Section 3";
 			$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -345,7 +345,7 @@ return {
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
-			$scope.DocumentsTitle="Documents and Pictures - Section 6";
+			$scope.DocumentsTitle="Documents and pictures - Section 6";
 			$scope.DocumentsSubText="Add any additional required documents. Consult the guide.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -414,7 +414,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and Pictures - Section 5";
+			$scope.DocumentsTitle="Documents and pictures - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -483,7 +483,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
@@ -549,7 +549,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0003.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText='Add any additional information in your control regarding the incident including "Recall Communication", "Recall Distribution List", AND "Recall Risk Evaluation Report".';
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device Name.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
@@ -614,7 +614,7 @@ return {
 			$scope.formIdentifierVal="MD-IM-0005.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Documents and Pictures";
+			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
