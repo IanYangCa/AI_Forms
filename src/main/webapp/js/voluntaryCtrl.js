@@ -213,7 +213,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
     
      $scope.lstProductType= [
-        {"id": "543759", "name": "Blood and Blood components"},       
+        {"id": "543759", "name": "Blood and Blood Components"},       
         {"id": "543760", "name": "Cells, Tissues, Organs and Xenografts"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "543761", "name": "Donor Semen"},
