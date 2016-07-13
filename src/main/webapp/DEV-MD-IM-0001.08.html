@@ -522,11 +522,11 @@
 	                     </div>
 	                </div>
               </div>
-              <h3>Affected Persons</h3>
+              <h4>Affected Persons</h4>
               <p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>
-              <p><small>Use one sub-form per person. Click on the Add a person button to add each additional person. Click on the Remove button to remove a person.</small></p>
+              <p><small>Use one sub-form per person. Click on the "Add a Person" button to add each additional person. Click on the "Remove Person" button to remove a person.</small></p>
               <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
-                   <div class="panel-heading"><h3 class="panel-title">Affected Person {{$index + 1}} </h3></div>
+                   <div class="panel-heading"><h5 class="panel-title">Affected Person {{$index + 1}} </h5></div>
                    <div class="panel-body">                   		
                    		<div class="row">
                             <div class="col-md-6 pull-left">
@@ -647,7 +647,7 @@
     </div>
     <div id="device">
     	<h2>Device</h2>
-    	<p><small>Use one sub-form per Device. Click on the Add Device button to add each additional device. Click on the Remove button to remove a device. One sub-form is already provided.</small></p>
+    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device. One sub-form is already provided.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -776,10 +776,10 @@
 		                   </div>
 	                  </div>                
                  </div>
-                <h3>Manufacturer/Importer of the device</h3>
+                <h4>Manufacturer/Importer of the device</h4>
                   <div ng-show="submitter.lkpContactContextId=='51749'  || submitter.lkpContactContextId=='545597'">   
         			<div class="panel panel-primary" >  
-        			  <div class="panel-heading"><h3 class="panel-title">Manufacturer</h3></div>    	
+        			  <div class="panel-heading"><h5 class="panel-title">Manufacturer</h5></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" value="" set-required-status required>
@@ -910,9 +910,9 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
-			     <p><small>Use one sub-form per organization. Click on the Add Organization button to add each additional organization. Click on the Remove button to remove an organization. One sub-form is already provided.</small></p>
+			     <p><small>Use one sub-form per organization. Click on the "Add Organization" button to add each additional organization. Click on the "Remove Organization" button to remove an organization. One sub-form is already provided.</small></p>
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
-        			  <div class="panel-heading"><h3 class="panel-title">Organization {{$index + 1}}</h3></div>    	
+        			  <div class="panel-heading"><h5 class="panel-title">Organization {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							

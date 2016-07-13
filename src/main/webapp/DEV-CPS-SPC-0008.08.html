@@ -544,7 +544,7 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 	   			(<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>)» si possible. Cliquez sur le bouton « Rechercher l'ingrédient » 
 	   			pour valider l'ingrédient. Le statut de l'ingrédient apparaîtra dans le champ « Résultat de recherche ». La condition s'appliquant 
 	   			à l'ingrédient apparaîtra dans le champ « Condition d'utilisation ». Vérifiez l'orthographe, les espaces et la ponctuation si le statut 
-	   			de l'ingrédient est  « Inconnu » ou « Non_Trouvé ». Pour indiquer une concentration exacte, entrez la même valeur dans les champs 
+	   			de l'ingrédient est  « Inconnu » ou « Non trouvé ». Pour indiquer une concentration exacte, entrez la même valeur dans les champs 
 	   			« Concentration inférieure % » et « Concentration supérieure % » OU sélectionnez une plage de concentration de la liste déroulante. Lorsqu'une 
 	   			plage de concentration est sélectionnée, les concentrations inférieures et supérieures seront automatiquement inscrites. 
 	   			Cochez « Peut contenir » si l'ingrédient est variable.</p>
@@ -605,15 +605,15 @@ les mises à l'essai, et la législation portant sur des sujets particuliers, te
 					    </div>					   
 					    <div class="row">
 					    	<div class="col-md-6 pull-left"> 				    	
-							    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr"><span class="field-name">Résultat de recherche</span></label>					
-							    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="60" readonly="readonly" onkeypress="return noEnter(event)"/>
+							    <div class="form-group"><label for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span class="field-name">Résultat de recherche</span></label>					
+							    			 <input class="form-control" type="text" id="ingredient_lkpIngredientValidationIdStr_{{$index}}" name="ingredient_lkpIngredientValidationIdStr_{{$index}}" ng-model="ingredient.lkpIngredientValidationIdStr" size="60" readonly="readonly" onkeypress="return noEnter(event)"/>
 						    	</div>
 						    </div>
 						</div>
 						 <div class="row">
 						 	 <div class="col-sm-10"> 				    			    	
-							    <div class="form-group"><label for="ingredient_conditionTextF"><span class="field-name">Condition d'utilisation</span></label>					
-							    	 <textarea class="form-control" id="ingredient_conditionTextF" name="ingredient_conditionTextF_{{$index}}" ng-model="ingredient.conditionTextF" rows="1" cols="150" readonly="readonly"></textarea>
+							    <div class="form-group"><label for="ingredient_conditionTextF_{{$index}}"><span class="field-name">Condition d'utilisation</span></label>					
+							    	 <textarea class="form-control" id="ingredient_conditionTextF_{{$index}}" name="ingredient_conditionTextF_{{$index}}" ng-model="ingredient.conditionTextF" rows="3" cols="150" readonly="readonly"></textarea>
 						    	</div>
 						    </div>					   			    					    
 					    </div>				    
