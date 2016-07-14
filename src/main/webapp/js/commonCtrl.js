@@ -400,7 +400,7 @@ return {
 			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry Information";
 			$scope.saveViewMainTitle1='How To Save Your Application for the Approval of Certain Food Products, Prior to Market Entry Or Edit A Previously Saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Application for the Approval of Certain Food Products, Prior to Market Entry\'s information, ensure the online form for the Application for the Approval of Certain Food Products, Prior to Market Entry form is presented in your browser.';
+			$scope.howToViewFormMsg1='As the online form is not saved with the Application for the Approval of Certain Food Products, Prior to Market Entry\'s information, ensure the online form for the Application for the Approval of Certain Food Products, Prior to Market Entry is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="FD-DA-0001.08";
