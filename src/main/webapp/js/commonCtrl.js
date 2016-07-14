@@ -336,9 +336,9 @@ return {
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 7";
 			$scope.sectionNumber="- Section 8"; 
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
-			$scope.howToViewFormHeader="Viewing Or Editing A Previously Saved Cosmetic Notification Form";
-			$scope.howToSaveFormHeader="Saving Your Cosmetic Notification Form Information";
-			$scope.saveViewMainTitle1="How To Save Your Cosmetic Notification Form Or Edit A Previously Saved Cosmetic Notification Form - Section 8";
+			$scope.howToViewFormHeader="Viewing or editing a previously saved Cosmetic Notification Form";
+			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Form information";
+			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
 			$scope.howToViewFormMsg1='As the online form is not saved with the Cosmetic Notification Form\'s information, ensure that online form for the Cosmetic Notification Form is presented in your browser.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Cosmetic Notification Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
