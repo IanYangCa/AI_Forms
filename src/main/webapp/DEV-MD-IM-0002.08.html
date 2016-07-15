@@ -658,7 +658,7 @@
     </div>
     <div id="device">
     	<h2>Instrument</h2>
-    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton « Ajouter un instrument » pour ajouter un nouveau instrument. Cliquez sur le bouton « Enlever l'instrument » pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
+    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton « Ajouter un instrument » pour ajouter un nouveau instrument. Cliquez sur le bouton « Enlever l'instrument » pour enlever un instrument.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -921,7 +921,7 @@
 				     	 </div>					  			   		  	   		   		  
 			   		  </div>
 			    </div>	
-			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton « Ajouter une entreprise » pour ajouter une nouvelle entreprise. Cliquez sur le bouton « Enlever l'entreprise » pour enlever une entreprise. Un sous-formulaire est déjà fourni.</small></p>
+			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton « Ajouter une entreprise » pour ajouter une nouvelle entreprise. Cliquez sur le bouton « Enlever l'entreprise » pour enlever une entreprise.</small></p>
                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h5 class="panel-title">Entreprise {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">

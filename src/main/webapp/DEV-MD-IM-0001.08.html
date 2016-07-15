@@ -652,7 +652,7 @@
     </div>
     <div id="device">
     	<h2>Device</h2>
-    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device. One sub-form is already provided.</small></p>
+    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -915,7 +915,7 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
-			     <p><small>Use one sub-form per organization. Click on the "Add Organization" button to add each additional organization. Click on the "Remove Organization" button to remove an organization. One sub-form is already provided.</small></p>
+			     <p><small>Use one sub-form per organization. Click on the "Add Organization" button to add each additional organization. Click on the "Remove Organization" button to remove an organization.</small></p>
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h5 class="panel-title">Organization {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">
