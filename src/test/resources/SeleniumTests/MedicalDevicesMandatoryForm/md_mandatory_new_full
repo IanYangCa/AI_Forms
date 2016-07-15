@@ -189,7 +189,7 @@
 <tr>
 	<td>select</td>
 	<td>document.hcform.affectedPerson_lkpIncidentTypeId_0[3]</td>
-	<td>label=Potential for Harm</td>
+	<td>label=Potential for Harm (non serious)</td>
 </tr>
 <tr>
 	<td>select</td>
