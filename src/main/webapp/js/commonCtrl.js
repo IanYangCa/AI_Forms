@@ -320,9 +320,9 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
-			$scope.documentAttachBullet1='Sélectionnez d\'abord une programme.';
-			$scope.documentAttachBullet2='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
-			$scope.documentAttachBullet3='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
+			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord une programme.';
+			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
+			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 		}
 	}
 }
