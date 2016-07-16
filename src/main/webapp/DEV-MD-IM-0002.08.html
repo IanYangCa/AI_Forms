@@ -9,8 +9,13 @@
 <title>Formulaire pour rapporter les incidents liés aux instruments médicaux</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux">
-<meta name="keywords" content="medeffet, document d'orientation, déclaration obligatoire des incidents, matériels médicaux, critères, incident, fabricants, importateurs, conformer" />
+<meta name="dcterms.title" content="Formulaire de déclaration obligatoire des incidents liés aux matériels médicaux à l'intention de l'industrie - Déclaration des effets indésirables - Santé Canada" />
+<meta name="dcterms.description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux" />
+<meta name="dcterms.subject" scheme="gchccv" content="Recommandations; Industrie de la santé; Exigence en matière de déclaration; Dispositifs médicaux; Erreur médicale; Conformité"" />                                                                                             
+<meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale des produits de santé et des aliments, Direction des produits de santé commercialisés" />
+<meta name="dcterms.language" title="ISO639-2" content="fra" />                                                         
+<meta name="dcterms.issued" title="W3CDTF" content="" />                                                                                            
+<meta name="dcterms.modified" title="W3CDTF" content="" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -653,7 +658,7 @@
     </div>
     <div id="device">
     	<h2>Instrument</h2>
-    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton « Ajouter un instrument » pour ajouter un nouveau instrument. Cliquez sur le bouton « Enlever l'instrument » pour enlever un instrument. Un sous-formulaire est déjà fourni.</small></p>
+    	<p><small>Utilisez un sous-formulaire par instrument. Cliquez sur le bouton « Ajouter un instrument » pour ajouter un nouveau instrument. Cliquez sur le bouton « Enlever l'instrument » pour enlever un instrument.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Instrument {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -916,7 +921,7 @@
 				     	 </div>					  			   		  	   		   		  
 			   		  </div>
 			    </div>	
-			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton « Ajouter une entreprise » pour ajouter une nouvelle entreprise. Cliquez sur le bouton « Enlever l'entreprise » pour enlever une entreprise. Un sous-formulaire est déjà fourni.</small></p>
+			    <p><small>Utilisez un sous-formulaire par entreprise. Cliquez sur le bouton « Ajouter une entreprise » pour ajouter une nouvelle entreprise. Cliquez sur le bouton « Enlever l'entreprise » pour enlever une entreprise.</small></p>
                 <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h5 class="panel-title">Entreprise {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">
@@ -1090,8 +1095,8 @@
             <div class="row">
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Source du problème</span></label><br>
-                                <small>Caractères restants : <span>{{500-investigation.rootCause.length}}</span></small>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Source du problème" rows="5" cols="150" maxlength="500"></textarea>
+                                <small>Caractères restants : <span>{{2000-investigation.rootCause.length}}</span></small>
+                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Source du problème" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
            </div> 

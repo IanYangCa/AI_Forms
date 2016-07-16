@@ -9,8 +9,13 @@
 <title>Medical Device Incident Report Form</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="description" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada">
-<meta name="keywords" content="medeffect canada, guidance document, mandatory problem reporting, medical devices, criteria, incident, manufacturers, importers, complying" />
+<meta name="dcterms.title" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada" />                                                               
+<meta name="dcterms.description" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada" />
+<meta name="dcterms.subject" scheme="gchccv" content="Guidelines; Health care industry; Reporting requirements; Equipment failure; Medical error; Compliance" />                   
+<meta name="dcterms.creator" content="Government of Canada, Health Canada, Health Products and Food Branch, Marketed Health Products Directorate" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />                                                         
+<meta name="dcterms.issued" title="W3CDTF" content="" />                                                                                            
+<meta name="dcterms.modified" title="W3CDTF" content="" /> 
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -324,7 +329,7 @@
    
     </div>
     <div class="complainant">       
-         <h2>Who informed you of the incident</h2>
+         <h2>Who informed you of the Incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_lkpContactContextId" class="required"><span class="field-name">Complainant Type</span><br/><strong class="required">(required if some fields in this section are filled)</strong></label>
@@ -647,7 +652,7 @@
     </div>
     <div id="device">
     	<h2>Device</h2>
-    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device. One sub-form is already provided.</small></p>
+    	<p><small>Use one sub-form per Device. Click on the "Add Device" button to add each additional device. Click on the "Remove Device" button to remove a device.</small></p>
     	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Device {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
@@ -776,7 +781,7 @@
 		                   </div>
 	                  </div>                
                  </div>
-                <h4>Manufacturer/Importer of the device</h4>
+                <h4>Manufacturer/Importer of the Device</h4>
                   <div ng-show="submitter.lkpContactContextId=='51749'  || submitter.lkpContactContextId=='545597'">   
         			<div class="panel panel-primary" >  
         			  <div class="panel-heading"><h5 class="panel-title">Manufacturer</h5></div>    	
@@ -910,7 +915,7 @@
 				     	   </div>					  			   		  	   		   		  
 			   		  </div>
 			         </div>	
-			     <p><small>Use one sub-form per organization. Click on the "Add Organization" button to add each additional organization. Click on the "Remove Organization" button to remove an organization. One sub-form is already provided.</small></p>
+			     <p><small>Use one sub-form per organization. Click on the "Add Organization" button to add each additional organization. Click on the "Remove Organization" button to remove an organization.</small></p>
                  <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h5 class="panel-title">Organization {{$index + 1}}</h5></div>    	
           	          <div class="panel-body">
@@ -1083,8 +1088,8 @@
             <div class="row">
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label><br>
-                                <small>Characters remaining: <span>{{500-investigation.rootCause.length}}</span></small>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="500"></textarea>
+                                <small>Characters remaining: <span>{{2000-investigation.rootCause.length}}</span></small>
+                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="2000"></textarea>
                     </div>
                 </div>
            </div> 
