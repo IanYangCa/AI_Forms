@@ -1,6 +1,19 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-
+//Check for a change in the model value for each document type values in all documents
+//There is no change then do not show any error messages
+formApp.directive('documentTypeModelValChange', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() 
+	    		  {
+	    	  		console.log("eval"+ele.val());
+	    		  });
+	    }
+	  }
+	});
+	    
 //This method watches changes in the programme menu
 //If a programme is selected then a message will appear indicating that any previously selected values for document section document type drop downs will be modified
 //Watch for changes in the drop down menu for document type
@@ -24,10 +37,15 @@ formApp.directive('checkProgram', function() {
   				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
   				{
   					scope.noDocs=false;
+  					angular.element(".detailsProg").hide();
   				}
   				else
   					{
   					scope.noDocs=true;
+  					//If a program has not been selected then show a warning message
+  					angular.element(".detailsProg").show();
+					angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
+		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
   					}
 	    	  if(scope.documents.document.length!=0)
 	    	  {
@@ -67,6 +85,7 @@ formApp.directive('checkProgram', function() {
 	    			  			//If a program has not been selected then show message to select a program above program field and also above document type fields
 	    			  				else
 	    			  				{ scope.noDocs=true;
+
 	    			  					angular.element(".detailsProg").show();
 	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
 	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
@@ -77,10 +96,6 @@ formApp.directive('checkProgram', function() {
 		    					    		angular.element(".detailsDocType"+i+" p").html(showDocumentTypeMessageObject[1].name);
 	    					    		}
 	    			  				}	   
-	    	  }
-	    	  else
-	    	  {
-	    		  angular.element(".detailsProg").hide();
 	    	  }
 	      });
 	    }
@@ -119,30 +134,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		  console.log("documentTypeValuehhhh" + documentTypeValue +"index" +index);
 		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
 			{
-			//  if(documentTypeValue=="" || documentTypeValue==undefined)
-//				 {
-//				  console.log("tt");
-//				  	angular.element(".detailsDocType"+index).show();
-//					angular.element(".detailsDocType"+index +" h5").html(showDocumentTypeMessageObject[0].title);
-//		    		angular.element(".detailsDocType"+index +" p").html(showDocumentTypeMessageObject[0].name);
-//				  }
-//			  else
-//				  {
 				  console.log("la");
 				  angular.element(".detailsDocType" + index).hide();
-//				  }
 			}
 		  //After document is added and then is no program display please select a program
 		  else
 			  {
-			  angular.element(".detailsDocType"+index).show();
+			  	angular.element(".detailsDocType"+index).show();
 				angular.element(".detailsDocType"+index +" h5").html(showDocumentTypeMessageObject[1].title);
 	    		angular.element(".detailsDocType"+index +" p").html(showDocumentTypeMessageObject[1].name);
 			  }
 		  //If all documents contain a document type value then remove message above programme field
 		  if(documentTypesSelected)
 			  {
-			  	angular.element(".detailsDocTypeProg").hide();		
+			  	angular.element(".detailsProg").hide();		
 			  }
  
    	}
@@ -254,7 +259,20 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	// because it is not added by the "Add" button.
     	if (indexOfLastElement != 0) {
     		angular.element("#document_documentType_" + indexOfLastElement).focus();
-    	}    
+    	}  
+    	//After creation of a new document, if a program has been selected do not show warning message
+    	//Show warning message is a program has not been selected
+    	if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
+			{
+    			angular.element(".detailsDocType"+indexOfLastElement).hide();
+			}
+    	else
+    		{
+    		angular.element(".detailsDocType"+indexOfLastElement).show();
+    		angular.element(".detailsDocType"+indexOfLastElement +" h5").html(showDocumentTypeMessageObject[1].title);
+    		angular.element(".detailsDocType"+indexOfLastElement +" p").html(showDocumentTypeMessageObject[1].name);
+    		}
+    	
     	
 //    	  if($scope.documents.document.length!=0)
 //    	  {
