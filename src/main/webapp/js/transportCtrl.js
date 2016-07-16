@@ -1,19 +1,6 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-//Check for a change in the model value for each document type values in all documents
-//There is no change then do not show any error messages
-formApp.directive('documentTypeModelValChange', function() {
-	  return {
-	    require: 'ngModel',
-	    link: function(scope, ele, attrs, c) {
-	      scope.$watch(attrs.ngModel, function() 
-	    		  {
-	    	  		console.log("eval"+ele.val());
-	    		  });
-	    }
-	  }
-	});
-	    
+ 
 //This method watches changes in the programme menu
 //If a programme is selected then a message will appear indicating that any previously selected values for document section document type drop downs will be modified
 //Watch for changes in the drop down menu for document type
@@ -61,19 +48,12 @@ formApp.directive('checkProgram', function() {
 	    			  					angular.element(".detailsProg").show();
 	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
 	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
-	    					    		//After changing the program only show message that previous value has changed if the current value is null or empty
 	    					    		angular.forEach(scope.documents.document, function(value, key) {
-	    					    			
-	    					       		 resourceTypeId=value.lkpInfoResourceTypeId;
-	    					       		console.log("key" +key + "value"+resourceTypeId);
-	    					   				if (resourceTypeId=='' || resourceTypeId==undefined || resourceTypeId==null) {
-	    					   					console.log("key" +key);
+	    					    			scope.documents.document[key].lkpInfoResourceTypeId="";
 	    					   					angular.element(".detailsDocType"+key).show();
 			    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
 			    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
 			    					    		allDocumentsHaveDocTypeSelected=false;
-	    					   				}	
-	    					   				
 	    					   	    	});
 	    					    		//If after changing the program all of the documents contains a document type value then remove the
 	    					    		//message above the programme field
