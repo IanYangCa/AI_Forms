@@ -8,25 +8,29 @@
                             </div>                                
                             </div>
                             <div class="form-group"><p>{{documentTypeAssistText}}</p><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
+                                  <section class="alert alert-info detailsDocType{{$index}}">
+									<h5>{{docTypeReminderMsg}}</h5>
+										<p></p>
+									</section>                                 
                                  <div ng-show="submission.prgrmId==NULL">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required>
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                                  </div>
                                  <div ng-show="submission.prgrmId==1">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
 											 ng-options="obj.id as obj.name for obj in lstDocumentTypesP">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                                  </div>
                                   <div ng-show="submission.prgrmId==2">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
 											 ng-options="obj.id as obj.name for obj in lstDocumentTypesF">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                                  </div>
                                   <div ng-show="submission.prgrmId==3">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
 											 ng-options="obj.id as obj.name for obj in lstDocumentTypesHP">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>

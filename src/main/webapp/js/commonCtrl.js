@@ -288,6 +288,9 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+		    $scope.documentAttachBullet1Trans='Select a Programme first';
+			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose File" button to add a document.';
+			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
 		{
@@ -317,6 +320,9 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.documentAttachBullet1='Sélectionnez d\'abord une programme.';
+			$scope.documentAttachBullet2='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
+			$scope.documentAttachBullet3='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 		}
 	}
 }
@@ -689,6 +695,9 @@ angular.module('commonCtrl').directive('commonSaveViewReportMain', function() {
 angular.module('commonCtrl').directive('commonAttachDocument', function() {
 	return{templateUrl:'formTemplates/DocumentAttaching.html'};
 });
+angular.module('commonCtrl').directive('commonAttachDocumentTransport', function() {
+	return{templateUrl:'formTemplates/DocumentAttachingTransport.html'};
+});
 angular.module('commonCtrl').directive('commonDocumentsNotAccepted', function() {
 	return{templateUrl:'formTemplates/DocumentsNotAccepted.html'};
 });
@@ -748,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -837,7 +846,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Browse" button to add a document.';
+					$scope.documentAttachBullet1='Click on the "Browse"/"Choose File" button to add a document.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
@@ -936,7 +945,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
 				$scope.documentAttach='Ajouter un document ';
-				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » afin d’ajouter un document.';
+				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.DocumentSubSectionsPanelTitle="Document";
@@ -2397,7 +2406,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_en:'Cumulative total size of attached documents is: ',
 		maximumFileSizeMsg_en:'(Maximum is: 70 Mb)',
 		rejectedFilesMsg_en:'Rejected Files: ',
-		fileNameMsg_en:'Filename',
+		fileNameMsg_en:'Select a file',
 		documentType_en:'Document Type',
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
@@ -2406,7 +2415,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
 		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
-		fileNameMsg_fr:'Nom de fichier',
+		fileNameMsg_fr:'Sélectionnez un ficher',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
 		docTypeReminderMsg_fr:'Rappel',

@@ -1,8 +1,152 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+
+//This method watches changes in the programme menu
+//If a programme is selected then a message will appear indicating that any previously selected values for document section document type drop downs will be modified
+//Watch for changes in the drop down menu for document type
+//A message will appear above the drop down menu until a document with document type of "communication" and a document with document type of "risk evluation report" is
+formApp.directive('checkProgram', function() {
+	  return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	      scope.$watch(attrs.ngModel, function() {
+	    	console.log("gasdagd");
+	    	  var showDocumentTypeMessageObject="";
+	    	  var language = $("html").attr("lang");
+	    		if (language == "en") 
+				{
+	    			showDocumentTypeMessageObject = scope.documentTypeMessagesArray;
+		   	 	} 
+				else 
+				{	   	 		
+					showDocumentTypeMessageObject = scope.documentTypeMessagesArrayF;
+		   	 	}
+  				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
+  				{
+  					scope.noDocs=false;
+  				}
+  				else
+  					{
+  					scope.noDocs=true;
+  					}
+	    	  if(scope.documents.document.length!=0)
+	    	  {
+	    		  var allDocumentsHaveDocTypeSelected=true;
+	    		  var resourceTypeId;
+	    		  //enable the browse button to add a document if a program has been selected
+	    		  console.log("afsdhhhh");
+	    		 
+	    		  
+	    			  				//If a program has been selected show message that previous document type values will change based on the new list
+	    			  				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
+	    			  				{ scope.noDocs=false;
+	    			  					angular.element(".detailsProg").show();
+	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
+	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
+	    					    		//After changing the program only show message that previous value has changed if the current value is null or empty
+	    					    		angular.forEach(scope.documents.document, function(value, key) {
+	    					    			
+	    					       		 resourceTypeId=value.lkpInfoResourceTypeId;
+	    					       		console.log("key" +key + "value"+resourceTypeId);
+	    					   				if (resourceTypeId=='' || resourceTypeId==undefined || resourceTypeId==null) {
+	    					   					console.log("key" +key);
+	    					   					angular.element(".detailsDocType"+key).show();
+			    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
+			    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
+			    					    		allDocumentsHaveDocTypeSelected=false;
+	    					   				}	
+	    					   				
+	    					   	    	});
+	    					    		//If after changing the program all of the documents contains a document type value then remove the
+	    					    		//message above the programme field
+	    					    		if(allDocumentsHaveDocTypeSelected)
+	    					    			{
+	    					    			angular.element(".detailsProg").hide();
+	    					    			}
+	    			  				}
+	    			  			//If a program has not been selected then show message to select a program above program field and also above document type fields
+	    			  				else
+	    			  				{ scope.noDocs=true;
+	    			  					angular.element(".detailsProg").show();
+	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
+	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
+	    					    		for(var i=0;i<scope.documents.document.length;i++)
+	    					    		{
+	    					    			angular.element(".detailsDocType"+i).show();
+		    								angular.element(".detailsDocType"+i+" h5").html(showDocumentTypeMessageObject[1].title);
+		    					    		angular.element(".detailsDocType"+i+" p").html(showDocumentTypeMessageObject[1].name);
+	    					    		}
+	    			  				}	   
+	    	  }
+	    	  else
+	    	  {
+	    		  angular.element(".detailsProg").hide();
+	    	  }
+	      });
+	    }
+	  }
+	});
+
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	
+	 $scope.showDocumentTypeMessageTitle="";
+   	$scope.showDocumentTypeMessageMessage="";
+   	
+   	$scope.processDocumentType=function(index)
+   	{
+   	 var language = $("html").attr("lang");
+	  var documentTypeValue = $scope.documents.document[index].lkpInfoResourceTypeId;	
+	  var resourceTypeId="";
+	  var documentTypesSelected=true;
+		if (language == "en") 
+		{
+			showDocumentTypeMessageObject = $scope.documentTypeMessagesArray;
+  	 	} 
+		else 
+		{	   	 		
+			showDocumentTypeMessageObject = $scope.documentTypeMessagesArrayF;
+  	 	}
+		
+	//Remove message above programme field when all document types have been selected
+		  angular.forEach($scope.documents.document, function(value, key) {
+    		 resourceTypeId=value.lkpInfoResourceTypeId;
+				if (resourceTypeId=='' || resourceTypeId==undefined || resourceTypeId==null) {							
+					documentTypesSelected=false;								
+				}	
+				
+	    	});
+		  //If the programme value is not null then display a message that 
+		  console.log("documentTypeValuehhhh" + documentTypeValue +"index" +index);
+		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
+			{
+			//  if(documentTypeValue=="" || documentTypeValue==undefined)
+//				 {
+//				  console.log("tt");
+//				  	angular.element(".detailsDocType"+index).show();
+//					angular.element(".detailsDocType"+index +" h5").html(showDocumentTypeMessageObject[0].title);
+//		    		angular.element(".detailsDocType"+index +" p").html(showDocumentTypeMessageObject[0].name);
+//				  }
+//			  else
+//				  {
+				  console.log("la");
+				  angular.element(".detailsDocType" + index).hide();
+//				  }
+			}
+		  //After document is added and then is no program display please select a program
+		  else
+			  {
+			  angular.element(".detailsDocType"+index).show();
+				angular.element(".detailsDocType"+index +" h5").html(showDocumentTypeMessageObject[1].title);
+	    		angular.element(".detailsDocType"+index +" p").html(showDocumentTypeMessageObject[1].name);
+			  }
+		  //If all documents contain a document type value then remove message above programme field
+		  if(documentTypesSelected)
+			  {
+			  	angular.element(".detailsDocTypeProg").hide();		
+			  }
+ 
+   	}
+   	
 	//This is to watch the value changes for the totalFileSize scope variable that tracks the size of the total number of documents uploaded to the form
 	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have at least one document attached to the form.
 	 $scope.$watch('totalFileSize', function( newValue, oldValue ){		   
@@ -91,7 +235,18 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 																			    'form_formIdentifierDisplay');}
     $scope.$on('ngRepeatFinishedDocuments', function() {
-  		
+    	 var showDocumentTypeMessageObject="";
+   	  var language = $("html").attr("lang");
+   		if (language == "en") 
+			{
+   			showDocumentTypeMessageObject = $scope.documentTypeMessagesArray;
+	   	 	} 
+			else 
+			{	   	 		
+				showDocumentTypeMessageObject = $scope.documentTypeMessagesArrayF;
+	   	 	} 	
+    	
+    	
     	// Set focus on the first element of the newly added document block.
     	var indexOfLastElement = $scope.documents.document.length-1;
     	
@@ -99,7 +254,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	// because it is not added by the "Add" button.
     	if (indexOfLastElement != 0) {
     		angular.element("#document_documentType_" + indexOfLastElement).focus();
-    	}
+    	}    
+    	
+//    	  if($scope.documents.document.length!=0)
+//    	  {
+//    		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
+//    			{
+//    			  angular.element(".detailsDocType").hide();
+//    			//  	$scope.showDocumentTypeMessageTitle=showDocumentTypeMessageObject[0].title;
+//  		    	//	$scope.showDocumentTypeMessageMessage=showDocumentTypeMessageObject[0].name;
+//    			}
+//    		  else
+//    		 {
+//    			  angular.element(".detailsDocType").show();
+//    			  	$scope.showDocumentTypeMessageTitle=showDocumentTypeMessageObject[1].title;
+//	  		    	$scope.showDocumentTypeMessageMessage=showDocumentTypeMessageObject[1].name;
+//    		  }
+//    	  }
+//    	  else
+//    	  {
+//				angular.element(".detailsDocType").hide();
+//    	  }
     });
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
@@ -128,6 +303,14 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
     //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
+    
+    $scope.documentTypeMessagesArray = [                           
+         {"id": "1", "name": "The Programme value was changed. This has reset the document type selection previously made. Please select a Document Type.", "title":"WARNING"},
+         {"id": "2", "name": "Please select a program.", "title":"WARNING"}]; 
+    $scope.documentTypeMessagesArrayF = [                           
+          {"id": "1", "name": "La valeur du Programme a été changée et par ce fait a réinitalisé la valeur du champ type de document. Veuillez sélectionner un type de document.", "title":"AVERTISSEMENT"},
+          {"id": "2", "name": "Please select a program.(fr)", "title":"WARNING"}]; 
+    
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      
        {"id": "2", "name": "Food Directorate"},

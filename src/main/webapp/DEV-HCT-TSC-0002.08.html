@@ -157,7 +157,11 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
    	  		<div class="row">
    				<div class="col-md-6 pull-left">    		
     		 		<div class="form-group"><label for="submission_prgrmId" class="required"><span class="field-name">Programme</span> <strong class="required">(obligatoire)</strong></label> 
-    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required/> 
+    					                                  <section class="alert alert-info detailsDocType">
+									<h5>{{showDocumentTypeMessageTitle}}</h5>
+										<p>{{showDocumentTypeMessageMessage}}</p>
+									</section>  
+    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program check-document-type/> 
     						<option value="">Sélectionnez un programme</option>
   							<option ng-repeat="obj in lstProgramsF" value="{{obj.id}}">{{obj.name}}</option> 													
   						</select>
