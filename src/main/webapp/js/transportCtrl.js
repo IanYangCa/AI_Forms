@@ -10,7 +10,6 @@ formApp.directive('checkProgram', function() {
 	    require: 'ngModel',
 	    link: function(scope, ele, attrs, c) {
 	      scope.$watch(attrs.ngModel, function() {
-	    	console.log("gasdagd");
 	    	  var showDocumentTypeMessageObject="";
 	    	  var language = $("html").attr("lang");
 	    		if (language == "en") 
@@ -38,10 +37,7 @@ formApp.directive('checkProgram', function() {
 	    	  {
 	    		  var allDocumentsHaveDocTypeSelected=true;
 	    		  var resourceTypeId;
-	    		  //enable the browse button to add a document if a program has been selected
-	    		  console.log("afsdhhhh");
-	    		 
-	    		  
+ 	    		  
 	    			  				//If a program has been selected show message that previous document type values will change based on the new list
 	    			  				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
 	    			  				{ scope.noDocs=false;
@@ -111,10 +107,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				
 	    	});
 		  //If the programme value is not null then display a message that 
-		  console.log("documentTypeValuehhhh" + documentTypeValue +"index" +index);
 		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
 			{
-				  console.log("la");
 				  angular.element(".detailsDocType" + index).hide();
 			}
 		  //After document is added and then is no program display please select a program
@@ -252,27 +246,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     		angular.element(".detailsDocType"+indexOfLastElement +" h5").html(showDocumentTypeMessageObject[1].title);
     		angular.element(".detailsDocType"+indexOfLastElement +" p").html(showDocumentTypeMessageObject[1].name);
     		}
-    	
-    	
-//    	  if($scope.documents.document.length!=0)
-//    	  {
-//    		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
-//    			{
-//    			  angular.element(".detailsDocType").hide();
-//    			//  	$scope.showDocumentTypeMessageTitle=showDocumentTypeMessageObject[0].title;
-//  		    	//	$scope.showDocumentTypeMessageMessage=showDocumentTypeMessageObject[0].name;
-//    			}
-//    		  else
-//    		 {
-//    			  angular.element(".detailsDocType").show();
-//    			  	$scope.showDocumentTypeMessageTitle=showDocumentTypeMessageObject[1].title;
-//	  		    	$scope.showDocumentTypeMessageMessage=showDocumentTypeMessageObject[1].name;
-//    		  }
-//    	  }
-//    	  else
-//    	  {
-//				angular.element(".detailsDocType").hide();
-//    	  }
     });
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------

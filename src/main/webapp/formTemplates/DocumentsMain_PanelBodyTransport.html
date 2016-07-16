@@ -18,7 +18,7 @@
 	                                 </select>
                                  </div>
                                  <div ng-show="submission.prgrmId==1">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)" document-type-model-val-change
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)" 
 											 ng-options="obj.id as obj.name for obj in lstDocumentTypesP">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
