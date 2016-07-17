@@ -32,6 +32,9 @@ formApp.directive('checkProgram', function() {
   					angular.element(".detailsProg").show();
 					angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
 		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
+		    		angular.forEach(scope.documents.document, function(value, key) {
+		    			scope.documents.document[key].lkpInfoResourceTypeId="";
+		   	    	});
   					}
 	    	  if(scope.documents.document.length!=0)
 	    	  {
@@ -236,16 +239,18 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	}  
     	//After creation of a new document, if a program has been selected do not show warning message
     	//Show warning message is a program has not been selected
-    	if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
-			{
-    			angular.element(".detailsDocType"+indexOfLastElement).hide();
-			}
-    	else
-    		{
-    		angular.element(".detailsDocType"+indexOfLastElement).show();
-    		angular.element(".detailsDocType"+indexOfLastElement +" h5").html(showDocumentTypeMessageObject[1].title);
-    		angular.element(".detailsDocType"+indexOfLastElement +" p").html(showDocumentTypeMessageObject[1].name);
-    		}
+    	 angular.forEach($scope.documents.document, function(value, key) {
+	    	if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
+				{
+	    			angular.element(".detailsDocType"+key).hide();
+				}
+	    	else
+	    		{
+	    		angular.element(".detailsDocType"+key).show();
+	    		angular.element(".detailsDocType"+key +" h5").html(showDocumentTypeMessageObject[1].title);
+	    		angular.element(".detailsDocType"+key +" p").html(showDocumentTypeMessageObject[1].name);
+	    		}
+    	 });
     });
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
