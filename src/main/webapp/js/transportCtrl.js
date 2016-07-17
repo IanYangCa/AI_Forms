@@ -32,9 +32,13 @@ formApp.directive('checkProgram', function() {
   					angular.element(".detailsProg").show();
 					angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
 		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
-		    		angular.forEach(scope.documents.document, function(value, key) {
-		    			scope.documents.document[key].lkpInfoResourceTypeId="";
-		   	    	});
+		    		//Do not remove any initial data after import or autofill
+		    		if(!scope.isAutoFillForDocumentType)
+	    			{
+			    		angular.forEach(scope.documents.document, function(value, key) {
+			    			scope.documents.document[key].lkpInfoResourceTypeId="";
+			   	    	});
+	  					}
   					}
 	    	  if(scope.documents.document.length!=0)
 	    	  {
@@ -47,13 +51,18 @@ formApp.directive('checkProgram', function() {
 	    			  					angular.element(".detailsProg").show();
 	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
 	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
-	    					    		angular.forEach(scope.documents.document, function(value, key) {
-	    					    			scope.documents.document[key].lkpInfoResourceTypeId="";
-	    					   					angular.element(".detailsDocType"+key).show();
-			    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
-			    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
-			    					    		allDocumentsHaveDocTypeSelected=false;
-	    					   	    	});
+	    					    		//Do not remove any values during initial import or autofill of data
+	    					    		if(!scope.isAutoFillForDocumentType)
+	    					    			{
+	    					    				angular.forEach(scope.documents.document, function(value, key) {
+		    					    			scope.documents.document[key].lkpInfoResourceTypeId="";
+		    					   					angular.element(".detailsDocType"+key).show();
+				    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
+				    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
+				    					    		allDocumentsHaveDocTypeSelected=false;
+	    					    				});
+	    					    			}
+	    					    		
 	    					    		//If after changing the program all of the documents contains a document type value then remove the
 	    					    		//message above the programme field
 	    					    		if(allDocumentsHaveDocTypeSelected)
@@ -76,6 +85,7 @@ formApp.directive('checkProgram', function() {
 	    					    		}
 	    			  				}	   
 	    	  }
+	    	  scope.isAutoFillForDocumentType=false;
 	      });
 	    }
 	  }
@@ -85,7 +95,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	 $scope.showDocumentTypeMessageTitle="";
    	$scope.showDocumentTypeMessageMessage="";
-   	
+   	$scope.isAutoFillForDocumentType=false;
    	$scope.processDocumentType=function(index)
    	{
    	 var language = $("html").attr("lang");
@@ -192,6 +202,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			//new
     			angular.element('#uuid').remove();
     			  $scope.isAutoFill=true; 
+    			  $scope.isAutoFillForDocumentType=true;
     			angular.element('#report_lkpReportTypeId').focus();
     		});
 	}
@@ -434,6 +445,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     };
 
     $scope.importFormData = function() {
+    	$scope.isAutoFillForDocumentType=true;
         commonCtrlMethods.formDataImport($scope);
     };
 
