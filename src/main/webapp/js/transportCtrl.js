@@ -32,14 +32,14 @@ formApp.directive('checkProgram', function() {
   					angular.element(".detailsProg").show();
 					angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
 		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
-		    		//Do not remove any initial data after import or autofill
-		    		if(!scope.isAutoFillForDocumentType)
-	    			{
+//		    		//Do not remove any initial data after import or autofill
+//		    		if(!scope.isAutoFillForDocumentType)
+//	    			{
 			    		angular.forEach(scope.documents.document, function(value, key) {
 			    			scope.documents.document[key].lkpInfoResourceTypeId="";
 			   	    	});
 	  					}
-  					}
+//  					}
 	    	  if(scope.documents.document.length!=0)
 	    	  {
 	    		  var allDocumentsHaveDocTypeSelected=true;
@@ -55,7 +55,7 @@ formApp.directive('checkProgram', function() {
 	    					    		if(!scope.isAutoFillForDocumentType)
 	    					    			{
 	    					    				angular.forEach(scope.documents.document, function(value, key) {
-		    					    			scope.documents.document[key].lkpInfoResourceTypeId="";
+		    					    			scope.documents.document[key].lkpInfoResourceTypeId=null;
 		    					   					angular.element(".detailsDocType"+key).show();
 				    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
 				    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
@@ -260,6 +260,10 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	    		angular.element(".detailsDocType"+key).show();
 	    		angular.element(".detailsDocType"+key +" h5").html(showDocumentTypeMessageObject[1].title);
 	    		angular.element(".detailsDocType"+key +" p").html(showDocumentTypeMessageObject[1].name);
+	    		if(value.lkpInfoResourceTypeId==null)
+	    			{
+	    			$scope.documents.document[key].lkpInfoResourceTypeId="";
+	    			}
 	    		}
     	 });
     });
