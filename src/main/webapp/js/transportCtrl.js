@@ -22,69 +22,67 @@ formApp.directive('checkProgram', function() {
 		   	 	}
   				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
   				{
+  					//enable browse buttong
   					scope.noDocs=false;
   					angular.element(".detailsProg").hide();
+  					//testing
+  					 if(scope.documents.document.length!=0)
+  			    	  {
+  			    		  var allDocumentsHaveDocTypeSelected=true;
+  			    		  var resourceTypeId;
+  			    		if(!scope.isAutoFillForDocumentType)
+			    			{
+  			    			  	angular.element(".detailsProg").show();
+  			    				angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
+  			    				angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
+			    			}
+  			    								angular.forEach(scope.documents.document, function(value, key) {
+  			    					    					//Do not remove any values during initial import or autofill of data
+  			    		    					    		if(!scope.isAutoFillForDocumentType)
+  			    		    					    			{
+  			    		    					    				scope.documents.document[key].lkpInfoResourceTypeId=null;
+  			    		    					    			}
+  				    					   					angular.element(".detailsDocType"+key).show();
+  						    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
+  						    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
+  						    					    		allDocumentsHaveDocTypeSelected=false;
+  			    					    				});
+  			    					    			
+  			    					    		
+  			    					    		//If after changing the program all of the documents contains a document type value then remove the
+  			    					    		//message above the programme field
+  			    					    		if(allDocumentsHaveDocTypeSelected)
+  			    					    			{
+  			    					    			angular.element(".detailsProg").hide();
+  			    					    			}  			    			  			
+  			    	  }
   				}
   				else
-  					{
+  				{
+  					//disabled browse button
   					scope.noDocs=true;
   					//If a program has not been selected then show a warning message
   					angular.element(".detailsProg").show();
 					angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
 		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
-//		    		//Do not remove any initial data after import or autofill
-//		    		if(!scope.isAutoFillForDocumentType)
-//	    			{
-			    		angular.forEach(scope.documents.document, function(value, key) {
-			    			scope.documents.document[key].lkpInfoResourceTypeId="";
-			   	    	});
-	  					}
-//  					}
-	    	  if(scope.documents.document.length!=0)
-	    	  {
-	    		  var allDocumentsHaveDocTypeSelected=true;
-	    		  var resourceTypeId;
- 	    		  
-	    			  				//If a program has been selected show message that previous document type values will change based on the new list
-	    			  				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
-	    			  				{ scope.noDocs=false;
-	    			  					angular.element(".detailsProg").show();
-	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
-	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
-	    					    		//Do not remove any values during initial import or autofill of data
-	    					    		if(!scope.isAutoFillForDocumentType)
-	    					    			{
-	    					    				angular.forEach(scope.documents.document, function(value, key) {
-		    					    			scope.documents.document[key].lkpInfoResourceTypeId=null;
-		    					   					angular.element(".detailsDocType"+key).show();
-				    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
-				    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
-				    					    		allDocumentsHaveDocTypeSelected=false;
-	    					    				});
-	    					    			}
-	    					    		
-	    					    		//If after changing the program all of the documents contains a document type value then remove the
-	    					    		//message above the programme field
-	    					    		if(allDocumentsHaveDocTypeSelected)
-	    					    			{
-	    					    			angular.element(".detailsProg").hide();
-	    					    			}
-	    			  				}
-	    			  			//If a program has not been selected then show message to select a program above program field and also above document type fields
-	    			  				else
-	    			  				{ scope.noDocs=true;
-
-	    			  					angular.element(".detailsProg").show();
-	    								angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
-	    					    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
-	    					    		for(var i=0;i<scope.documents.document.length;i++)
-	    					    		{
-	    					    			angular.element(".detailsDocType"+i).show();
-		    								angular.element(".detailsDocType"+i+" h5").html(showDocumentTypeMessageObject[1].title);
-		    					    		angular.element(".detailsDocType"+i+" p").html(showDocumentTypeMessageObject[1].name);
-	    					    		}
-	    			  				}	   
-	    	  }
+		    		 if(scope.documents.document.length!=0)
+			    	  {
+			    		  var allDocumentsHaveDocTypeSelected=true;
+			    		  var resourceTypeId;
+   			  					angular.element(".detailsProg").show();
+		 						angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
+			    				 		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
+			    				   		for(var i=0;i<scope.documents.document.length;i++)
+			    				   		{
+			    			    			angular.element(".detailsDocType"+i).show();
+				    						angular.element(".detailsDocType"+i+" h5").html(showDocumentTypeMessageObject[1].title);
+				    			    		angular.element(".detailsDocType"+i+" p").html(showDocumentTypeMessageObject[1].name);
+			    			    		}
+			    			    		angular.forEach(scope.documents.document, function(value, key) {
+						    			scope.documents.document[key].lkpInfoResourceTypeId="";
+						   	    	});		   
+			    	  }
+	  			}
 	    	  scope.isAutoFillForDocumentType=false;
 	      });
 	    }
