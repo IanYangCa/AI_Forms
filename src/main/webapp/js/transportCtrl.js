@@ -30,22 +30,22 @@ formApp.directive('checkProgram', function() {
   			    	  {
   			    		  var allDocumentsHaveDocTypeSelected=true;
   			    		  var resourceTypeId;
-  			    		if(!scope.isAutoFillForDocumentType)
-			    			{
+//  			    		if(!scope.isAutoFillForDocumentType)
+//			    			{
   			    			  	angular.element(".detailsProg").show();
   			    				angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[0].title);
   			    				angular.element(".detailsProg p").html(showDocumentTypeMessageObject[0].name);
-			    			}
+//			    			}
   			    								angular.forEach(scope.documents.document, function(value, key) {
   			    					    					//Do not remove any values during initial import or autofill of data
   			    		    					    		if(!scope.isAutoFillForDocumentType)
   			    		    					    			{
   			    		    					    				scope.documents.document[key].lkpInfoResourceTypeId=null;
   			    		    					    			}
-  				    					   					angular.element(".detailsDocType"+key).show();
-  						    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
-  						    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
-  						    					    		allDocumentsHaveDocTypeSelected=false;
+  			    		    					    				angular.element(".detailsDocType"+key).show();
+  		  						    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
+  		  						    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
+  		  						    					    		allDocumentsHaveDocTypeSelected=false;
   			    					    				});
   			    					    			
   			    					    		
@@ -54,7 +54,7 @@ formApp.directive('checkProgram', function() {
   			    					    		if(allDocumentsHaveDocTypeSelected)
   			    					    			{
   			    					    			angular.element(".detailsProg").hide();
-  			    					    			}  			    			  			
+  			    					    			} 
   			    	  }
   				}
   				else
