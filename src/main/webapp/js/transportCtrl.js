@@ -97,7 +97,7 @@ formApp.directive('checkProgram', function() {
 			    	  }
 	  			}
   			  console.log("isautofil1" + scope.isAutoFillForDocumentType);
-	    	  scope.isAutoFillForDocumentType=false;
+	    	 // scope.isAutoFillForDocumentType=false;
 	    	  console.log("isautofil2" + scope.isAutoFillForDocumentType);
 	      });
 	    }
@@ -280,7 +280,13 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 					    	{
 					    		$scope.documents.document[key].lkpInfoResourceTypeId="";
 					    	}
-					    }			    
+					    }	
+			    	 else
+			    		 {
+
+    					 angular.element(".detailsDocType"+key).hide();
+
+			    		 }
 
 	     		}
 	    		 else
