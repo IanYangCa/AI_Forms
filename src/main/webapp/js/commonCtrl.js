@@ -1525,7 +1525,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        		totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
 							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
-							 
 							});
 							
 				      	}
