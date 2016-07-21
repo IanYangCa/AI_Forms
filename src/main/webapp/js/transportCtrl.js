@@ -22,12 +22,14 @@ formApp.directive('checkProgram', function() {
 		   	 	}
   				if(scope.submission.prgrmId!="" && scope.submission.prgrmId!=null && scope.submission.prgrmId!=undefined)
   				{
-  					//enable browse buttong
+  					//enable browse button
   					scope.noDocs=false;
   					 if(scope.documents.document.length!=0)
   			    	  {
   			    		  var allDocumentsHaveDocTypeSelected=true;
   			    		  var resourceTypeId;
+  			    		  //If not importing or auto regenerating form then set the document type values for all documents to null and show a message 
+  			    		  //that changing the program will remove previously selected document type values.  New values must be selected.
   			    		if(!scope.isAutoFillForDocumentType)
 			    			{
   			    			  	angular.element(".detailsProg").show();
@@ -50,10 +52,6 @@ formApp.directive('checkProgram', function() {
   			    									{
   			    										angular.element(".detailsDocType"+key).hide();
   			    									}
-//  			    										angular.element(".detailsDocType"+key).show();
-//						    								angular.element(".detailsDocType"+key+" h5").html(showDocumentTypeMessageObject[0].title);
-//						    					    		angular.element(".detailsDocType"+key+" p").html(showDocumentTypeMessageObject[0].name);
-//						    					    		allDocumentsHaveDocTypeSelected=false;
   			    					    		});
   			    					    		
   			    					    		//If after changing the program all of the documents contains a document type value then remove the
@@ -79,7 +77,7 @@ formApp.directive('checkProgram', function() {
 		    		angular.element(".detailsProg p").html(showDocumentTypeMessageObject[1].name);
 		    		 if(scope.documents.document.length!=0)
 			    	  {
-			    		 // var allDocumentsHaveDocTypeSelected=true;
+
 			    		  var resourceTypeId;
    			  					angular.element(".detailsProg").show();
 		 						angular.element(".detailsProg h5").html(showDocumentTypeMessageObject[1].title);
@@ -96,9 +94,6 @@ formApp.directive('checkProgram', function() {
 			    			    			});	
 			    	  }
 	  			}
-  			  console.log("isautofil1" + scope.isAutoFillForDocumentType);
-	    	 // scope.isAutoFillForDocumentType=false;
-	    	  console.log("isautofil2" + scope.isAutoFillForDocumentType);
 	      });
 	    }
 	  }
@@ -132,12 +127,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}	
 				
 	    	});
-		  //If the programme value is not null then display a message that 
+		  //If the programme value is not null then do not display a message 
 		  if($scope.submission.prgrmId!="" && $scope.submission.prgrmId!=null && $scope.submission.prgrmId!=undefined)
 			{
 				  angular.element(".detailsDocType" + index).hide();
 			}
-		  //After document is added and then is no program display please select a program
+		  //If the programme value is null then dispay message to select a program
 		  else
 			  {
 			  	angular.element(".detailsDocType"+index).show();
@@ -265,9 +260,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     		angular.element("#document_documentType_" + indexOfLastElement).focus();
     	}  
     	//After creation of a new document, if a program has been selected do not show warning message
-    	//Show warning message is a program has not been selected
-//    	if($scope.isAutoFillForDocumentType)
-//    		{
+    	//Show warning message if a program has not been selected
+    	//If importing or auto regenerating form do not show any messages.
 	    	 angular.forEach($scope.documents.document, function(value, key) {
 	    		 if($scope.isAutoFillForDocumentType)
 	     		{
@@ -301,10 +295,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 						}
 	    			 }
 	   	 });
-//    	}
+
     	$scope.isAutoFillForDocumentType=false;
     });
-//   	$scope.isAutoFillForDocumentType=false;
 	// End: handle adding/removing documents.
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 
