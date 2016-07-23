@@ -757,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1429,6 +1429,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
+				var totalFileSizeVal=totalFileSize.size;
 				if (files && files.length) 
 				{ 		      	    
 					//store list of rejcted files
@@ -1449,6 +1450,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
+							totalFileSizeVal=totalFileSizeVal+size;
 							if(isMatch)
 							{
 								//stores a list of file error messages
@@ -1475,7 +1477,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
 							}
 							//Check for single file size and total file size of alll uploaded files
-							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSize);
+							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
 							if(isSizeMaxExceed==1)
 							{
 								//stores a list of file error messages
@@ -1488,17 +1490,23 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
 							}
-						
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
-						//Process file and store as dataURL into documents array
-						if(!isFileRejected)
-						{	
-							//Use fileReader to load the file and store into documents array
-							commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit);
-
-							//Use fileReader to read as a dataURL
-							reader.readAsDataURL(this); 
+						//added cannot break out of .each in angular
+						if(isSizeMaxExceed!=2)
+						{
+						//end of added							
+							//Process file and store as dataURL into documents array
+							if(!isFileRejected)
+							{	
+								//Use fileReader to load the file and store into documents array
+								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit);
+	
+								//Use fileReader to read as a dataURL
+								reader.readAsDataURL(this); 
+							}
 						}
+						//endof added
+						
 					});
 					
 				} 
@@ -1522,7 +1530,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 						if(!isFileRejected)
 				      	{
-			        		totalFileSize.size=totalFileSize.size+ size;
+							totalFileSize.size=totalFileSize.size+ size;
 			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
 							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
 							});
@@ -1673,16 +1681,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				return isMatch;
 			},
 			//Check for single file and total size of all uploade files.
-			checkTotalSize:function(size,filename,totalFileSize)
+			checkTotalSize:function(size,filename,totalFileSizeVal)
 			{
 				//To specify that the file size of single file is greater than 6 mb set numResult to 1
 				//To specify that the file size of the total files uploaded is greater than 100mb set numResult to 2
-				var isSizeExceeded =false; 				
+				var isSizeExceeded =false; 	
 				if(size>70000000)
 				{
 					return 1;
 				}
-				else if(totalFileSize.size+ size>70000000)
+				else if(totalFileSizeVal>70000000)
 				{
 					return 2;
 				}

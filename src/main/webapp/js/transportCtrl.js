@@ -149,7 +149,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	
 	//This is to watch the value changes for the totalFileSize scope variable that tracks the size of the total number of documents uploaded to the form
 	//Uplon seeing a change, the number of documents needs to be evaluated.  Must have at least one document attached to the form.
-	 $scope.$watch('totalFileSize', function( newValue, oldValue ){		   
+	 $scope.$watch('totalFileSize', function( newValue, oldValue ){	
 		   angular.element("#document_size_temp").val(newValue.size);		  
 		   if(newValue.size!=oldValue.size)
 		   {
@@ -569,7 +569,7 @@ function validateTotalNumberDocuments(groupClassName,errorMessage) {
 		if(valueInt==0 || valueInt=="")
 		{
 			return false;
-		}
+		}		
 		else
 		{
 			return true;
