@@ -320,7 +320,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
-			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord une programme.';
+			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
 			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
 			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 		}
@@ -846,7 +846,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Browse"/"Choose File" button to add a document.';
+					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to add a document.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
@@ -1446,7 +1446,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var errorMessage="";
 							var fileUnit=scope.fileUnit;
 						var	isFileRejected=false;
-							//fileCheckingError.splice(1);
+						var isMatchReject=false;
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
@@ -1454,9 +1454,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+fileUnit +')'});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")<br>"});
 								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
 							};						
 							
 							//Check for duplicate files
@@ -1465,9 +1465,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1475,28 +1475,33 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage});
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
 							if(isSizeMaxExceed==1)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg+ " ("+filename+")\n"});
 								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
 							}
 							else if(isSizeMaxExceed==2)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
+								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg + " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
+								isMatchReject=true;
 								
 							}
+							if(isMatchReject)
+							{
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
+							}
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+					
 						//added cannot break out of .each in angular
 						if(isSizeMaxExceed!=2)
 						{
@@ -1509,8 +1514,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
-							}
 						}
+				    }
 						
 						//endof added
 						
