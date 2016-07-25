@@ -289,7 +289,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first';
-			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose File" button to add a document.';
+			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to add a document.';
 			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
