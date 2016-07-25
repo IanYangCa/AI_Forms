@@ -331,7 +331,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
          {"id": "2", "name": "Please select a program.", "title":"WARNING"}]; 
     $scope.documentTypeMessagesArrayF = [                           
           {"id": "1", "name": "La valeur du Programme a été changée et par ce fait a réinitalisé la valeur du champ type de document. Veuillez sélectionner un type de document.", "title":"AVERTISSEMENT"},
-          {"id": "2", "name": "Please select a program.(fr)", "title":"WARNING"}]; 
+          {"id": "2", "name": "Veuillez sélectionner un programme", "title":"WARNING"}]; 
     
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      

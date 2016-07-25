@@ -757,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1489,6 +1489,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
+								totalFileSizeVal=totalFileSizeVal-size;
 							}
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
 						//added cannot break out of .each in angular
