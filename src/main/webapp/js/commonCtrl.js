@@ -1446,7 +1446,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var errorMessage="";
 							var fileUnit=scope.fileUnit;
 						var	isFileRejected=false;
-							fileCheckingError.splice(1);
+							//fileCheckingError.splice(1);
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
@@ -1456,6 +1456,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+fileUnit +')'});
+								totalFileSizeVal=totalFileSizeVal-size;
 							};						
 							
 							//Check for duplicate files
@@ -1466,6 +1467,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
+								totalFileSizeVal=totalFileSizeVal-size;
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1475,6 +1477,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':errorMessage});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+								totalFileSizeVal=totalFileSizeVal-size;
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
@@ -1483,6 +1486,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//stores a list of file error messages
 								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+								totalFileSizeVal=totalFileSizeVal-size;
 							}
 							else if(isSizeMaxExceed==2)
 							{
@@ -1490,6 +1494,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg});
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
 								totalFileSizeVal=totalFileSizeVal-size;
+								
 							}
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
 						//added cannot break out of .each in angular
@@ -1506,6 +1511,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								reader.readAsDataURL(this); 
 							}
 						}
+						
 						//endof added
 						
 					});
