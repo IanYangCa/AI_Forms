@@ -599,7 +599,7 @@
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
     validateContactContext("0", "This field is required if some fields in this section are filled.");
-    validateTotalNumberDocuments("required_document","Filename - At least one document is required.");
+    validateTotalNumberDocuments("required_document"," Select a file - At least one document is required.");
     validateEmail('emailValidationRequired', language);
     validateEmail('emailValidation', language);
 });
