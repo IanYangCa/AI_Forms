@@ -288,7 +288,7 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-		    $scope.documentAttachBullet1Trans='Select a Programme first';
+		    $scope.documentAttachBullet1Trans='Select a Programme first.';
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to add a document.';
 			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
@@ -321,7 +321,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
-			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
+			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir »/« Choisissez un fichier » afin d’ajouter un document. ';
 			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 		}
 	}
@@ -945,7 +945,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
 				$scope.documentAttach='Ajouter un document ';
-				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir »/« choisir le fichier » sélectionner un fichier.';
+				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir »/« Choisissez un fichier » afin d’ajouter un document. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.DocumentSubSectionsPanelTitle="Document";
@@ -1454,7 +1454,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(isMatch)
 							{
 								//stores a list of file error messages
-								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")<br>"});
+								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							};						
