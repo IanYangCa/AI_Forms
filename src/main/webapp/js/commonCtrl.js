@@ -1512,7 +1512,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(!isFileRejected)
 							{	
 								//Use fileReader to load the file and store into documents array
-								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit);
+								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject);
 	
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
@@ -1525,7 +1525,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				} 
 			},
-			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit)
+			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject)
 			{    	
 			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
@@ -1536,10 +1536,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        	var errorMessage =scope.duplicationContentMsg; 
 			        	if(isMatch)
 						{
-							fileCheckingError.push({'errorMessage':errorMessage});
-							filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+							fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
 							fileSuccessMessage.successMessage="";
+							totalFileSizeVal=totalFileSizeVal-size;
 						}  
+			        	if(!isMatchReject && isMatch)
+			        	{
+			        		filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+			        	}
 
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 						if(!isFileRejected)
