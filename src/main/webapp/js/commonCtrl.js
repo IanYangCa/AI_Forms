@@ -757,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1432,6 +1432,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			storeDocument : function (files,filesRejected,fileSuccessMessage,fileCheckingError,duplicationMsg,fileExtensionList,mimeTypeNotAcceptMsg,totalFileSize,
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				var totalFileSizeVal=totalFileSize.size;
+				var	isFileRejected=false;
 				if (files && files.length) 
 				{ 		      	    
 					//store list of rejcted files
@@ -1447,7 +1448,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var isMatch=false;		
 							var errorMessage="";
 							var fileUnit=scope.fileUnit;
-						var	isFileRejected=false;
+						
 						var isMatchReject=false;
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
@@ -1504,28 +1505,30 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							}
 						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
 					
-						//added cannot break out of .each in angular
-						if(isSizeMaxExceed!=2)
-						{
+
 						//end of added							
 							//Process file and store as dataURL into documents array
 							if(!isFileRejected)
 							{	
 								//Use fileReader to load the file and store into documents array
-								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject);
+								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
 	
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
 						}
-				    }
 						
 						//endof added
 						
 					});
-					
+				    if(isFileRejected)
+		        	{	
+		        		//Stores a list of rejected files
+		        		scope.$apply(function () {filesRejected;});		
+		        		fileSuccessMessage.successMessage="";
+					}
 				} 
 			},
-			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject)
+			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal)
 			{    	
 			var isFileRejected=false;
 			    	//Use fileReader to load the file and store into documents array
@@ -1537,15 +1540,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        	if(isMatch)
 						{
 							fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
-							fileSuccessMessage.successMessage="";
+							fileSuccessMessage.successMessage="";							
 							totalFileSizeVal=totalFileSizeVal-size;
-						}  
-			        	if(!isMatchReject && isMatch)
-			        	{
-			        		filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
-			        	}
-
-						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
+							if(!isMatchReject)
+							{
+								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+							}
+						} 
+				        	
+							isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 						if(!isFileRejected)
 				      	{
 							totalFileSize.size=totalFileSize.size+ size;
@@ -1554,12 +1557,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							});
 							
 				      	}
-			        	else
-			        	{	
-			        		//Stores a list of rejected files
-			        		scope.$apply(function () {filesRejected;});		
-			        		fileSuccessMessage.successMessage="";
-						}
+						 if(isFileRejected)
+				        	{	
+				        		//Stores a list of rejected files
+				        		scope.$apply(function () {filesRejected;});		
+				        		fileSuccessMessage.successMessage="";
+							}
+						return isFileRejected;
 				    }    	
 			},
 			//Store list of rejected filenames
@@ -1568,7 +1572,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var isFileRejectedBool=false;
 			//angular array for rejected files
 						angular.forEach(filesRejected, function(value, key) 
-						{						   	
+						{						 console.log("dd" +value);
 							if(value.filename==filename+ ' (' +size/1000000+ ' '+ fileUnit +')')
 							{
 								return isFileRejectedBool=true;
