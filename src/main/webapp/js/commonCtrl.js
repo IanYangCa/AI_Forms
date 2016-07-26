@@ -1013,7 +1013,7 @@ function() {
 				if(language=='en')
 				{
 					messageTextBeginning="Are you sure you want to remove ";
-					messageTextRemoveAll="ALL";
+					messageTextRemoveAll="All";
 					textForUnder="under";
 					messageTextNotePart1="Note the";
 					messageTextNotePart2="information associated to the";
@@ -1025,7 +1025,7 @@ function() {
 				else if(language=='fr')
 				{
 					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
-					messageTextRemoveAll="TOUS les";
+					messageTextRemoveAll="tous les";
 					textForUnder="apparaissant sous";
 					messageTextNotePart1=" Notez que les données de(s) ";
 					messageTextNotePart2="qui sont associés avec";
