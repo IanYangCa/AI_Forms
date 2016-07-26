@@ -1,4 +1,4 @@
-<label for="document_file"><span class="field-name">{{fileNameMsg}}</span></label> <br>  
+<label for="document_file"><span class="field-name">{{fileNameMsgLbl}}</span></label> <br>  
                          <input type="file" class="clearFileName" ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" ng-model="document.fileName" ng-file-select="storeDocument($files)" ng-file-change="storeDocument($files)" multiple/><br>
                          <span class="field-name"><strong>{{numFileUploadMsg}}</strong> {{documents.document.length}}</span><br>
                          <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>

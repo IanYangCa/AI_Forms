@@ -757,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -779,6 +779,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
+					$scope.fileNameMsgLbl=commonCtrlLabels.fileNameMsgLbl_en;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
 					$scope.documentType = commonCtrlLabels.documentType_en;
 					$scope.title = commonCtrlLabels.title_en;
@@ -871,6 +872,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_fr;
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_fr;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_fr;
+					$scope.fileNameMsgLbl=commonCtrlLabels.fileNameMsgLbl_fr;
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_fr;
 					$scope.documentType = commonCtrlLabels.documentType_fr;
 					$scope.title = commonCtrlLabels.title_fr;
@@ -2425,7 +2427,8 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_en:'Cumulative total size of attached documents is: ',
 		maximumFileSizeMsg_en:'(Maximum is: 70 Mb)',
 		rejectedFilesMsg_en:'Rejected Files: ',
-		fileNameMsg_en:'Select a file',
+		fileNameMsgLbl_en:'Select a file',
+		fileNameMsg_en:'Filename',
 		documentType_en:'Document Type',
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
@@ -2434,7 +2437,8 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
 		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
-		fileNameMsg_fr:'Sélectionnez un ficher',
+		fileNameMsgLbl_fr:'Sélectionnez un fichier',
+		fileNameMsg_fr:'Nom du fichier',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
 		docTypeReminderMsg_fr:'Rappel',
