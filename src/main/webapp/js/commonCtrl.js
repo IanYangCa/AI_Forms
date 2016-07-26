@@ -757,7 +757,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment ="DEV";//radar_environment_name; 
+		$scope.formEnvironment =radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1572,7 +1572,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var isFileRejectedBool=false;
 			//angular array for rejected files
 						angular.forEach(filesRejected, function(value, key) 
-						{						 console.log("dd" +value);
+						{
 							if(value.filename==filename+ ' (' +size/1000000+ ' '+ fileUnit +')')
 							{
 								return isFileRejectedBool=true;
