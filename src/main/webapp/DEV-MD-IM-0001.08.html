@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -288,14 +288,14 @@
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
+                   <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
+                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                   </div>                   
+              </div>
+              <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                              <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
-              </div>
-              <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                 </div>
               </div>
          </div>
 		 <div class="row">
@@ -332,7 +332,7 @@
          <h2>Who informed you of the Incident</h2>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="complainant_lkpContactContextId" class="required"><span class="field-name">Complainant Type</span><br/><strong class="required">(required if some fields in this section are filled)</strong></label>
+                   <div class="form-group"><label for="complainant_lkpContactContextId" class="required"><span class="field-name">Complainant Type</span><br/><strong class="required">(required when this section is completed)</strong></label>
                              <select class="form-control" id="complainant_lkpContactContextId" name="complainant_lkpContactContextId" ng-model="complainant.lkpContactContextId">
                                     <option value="">Select Complainant Type</option>
                                     <option ng-repeat="obj in lstComplainantType" value="{{obj.id}}">{{obj.name}}</option>
@@ -347,35 +347,23 @@
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="complainant_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                             <input class="form-control" type="tel" id="complainant_telephoneNumber" name="complainant_telephoneNumber" ng-model="complainant.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                   </div>
-              </div>
-         </div>
-         <div class="row">
-              <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="complainant_email"><span class="field-name">Email</span></label>
-                                <input class="form-control emailValidation" type="text" id="complainant_email" name="complainant_email" ng-model="complainant.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                  </div>
-              </div>
-              <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="complainant_address"><span class="field-name">Address (number and street)</span></label>
                               <textarea class="form-control" id="complainant_address" name="complainant_address" ng-model="complainant.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
-                	</div>
+                	</div>                	
               </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-            	   <div class="form-group"><label for="complainant_city"><span class="field-name">City</span></label>
+                   <div class="form-group"><label for="complainant_city"><span class="field-name">City</span></label>
                              <textarea class="form-control" id="complainant_city" name="complainant_city" ng-model="complainant.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
-                  </div>
+                  </div>                   
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="complainant_postalCode"><span class="field-name">Postal Code/Zip Code</span></label>
                              <input class="form-control" type="text" id="complainant_postalCode" name="complainant_postalCode" ng-model="complainant.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
-         </div>
+         </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_lstCountry"><span class="field-name">Country</span></label>
@@ -423,7 +411,19 @@
                	  </div>
                   <input type="hidden" id="complainant_provinceRegion" ng-model="complainantcomplainant.provinceRegion" value="">
              </div>
-         </div>       
+         </div>
+         <div class="row">
+              <div class="col-md-6 pull-left">                   
+                   <div class="form-group"><label for="complainant_email"><span class="field-name">Email</span></label>
+                                <input class="form-control emailValidation" type="text" id="complainant_email" name="complainant_email" ng-model="complainant.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                  </div>
+              </div>
+              <div class="col-md-6 pull-right">
+                   <div class="form-group"><label for="complainant_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
+                             <input class="form-control" type="tel" id="complainant_telephoneNumber" name="complainant_telephoneNumber" ng-model="complainant.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                   </div>
+              </div>
+         </div>            
     </div>
     <div id="incident">
      	<h2>Incident</h2>
@@ -921,7 +921,7 @@
           	          <div class="panel-body">
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Select manufacturer or importer</span><br><strong class="required">(required if some fields in this section are filled)</strong></label>
+									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Select manufacturer or importer</span><br><strong class="required">(required when this section is completed)</strong></label>
 						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"
 						    				           ng-model="organization.lkpContactContextId"
 						    				           ng-options="obj.id as obj.name for obj in lstOrganizationType">
@@ -1252,9 +1252,9 @@
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateDeviceCaseNumber("0", "Wrong format for this field. Use this format: ex. 2014-000001.");
     
-    validateComplainantTypeContactContext("This field is required if some fields in this section are filled.");
+    validateComplainantTypeContactContext("This field is required when this section is completed.");
     
-    validateOrganizationContactContext("0", "0", "This field is required if some fields in this section are filled.");
+    validateOrganizationContactContext("0", "0", "This field is required when this section is completed.");
     var language = $( "html" ).attr("lang");
     validateNumberYearMD('age_validation_year_MD',language);
     validateNumberMonth('age_validation_month_MD',language);
