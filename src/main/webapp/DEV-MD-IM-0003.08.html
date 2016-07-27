@@ -292,14 +292,14 @@
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
+                   <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
+                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                  </div>                  
+              </div>
+              <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
                              <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
                    </div>
-              </div>
-              <div class="col-md-6 pull-right">
-                 <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                 </div>
               </div>
          </div>
 		 <div class="row">
@@ -696,16 +696,15 @@
 						    </div>
 						    <div class="row">
 						    <div class="col-md-6 pull-left">	    		
-									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
-				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-				                	</div>	    		    		
+									<div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
+				                          <input class="form-control emailValidation" type="text" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                	</div>										    		    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">  
-									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
-				                                <input class="form-control emailValidation" type="text" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+									 <div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
+				                           <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
 				                	</div>
-						    	</div>
-						    	
+						    	</div>						    	
 						   </div>
 						   <div class="row">
                                  <div class="col-md-6 pull-left">
