@@ -289,7 +289,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first.';
-			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to add a document.';
+			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose files" button to select one or many documents.';
 			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
@@ -321,7 +321,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
-			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir »/« Choisissez un fichier » afin d’ajouter un document. ';
+			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 		}
 	}
@@ -847,7 +847,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to add a document.';
+					$scope.documentAttachBullet1='Click on the "Browse"/"Choose files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
@@ -947,7 +947,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
 				$scope.documentAttach='Ajouter un document ';
-				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir »/« Choisissez un fichier » afin d’ajouter un document. ';
+				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.DocumentSubSectionsPanelTitle="Document";
@@ -1518,6 +1518,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}
 						
 						//endof added
+							reader=null;
 						
 					});
 				    if(isFileRejected)
@@ -1526,6 +1527,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 					}
+					files=null;
 				} 
 			},
 			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal)
@@ -2367,15 +2369,15 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	
-	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse" button below.',
-	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse" button.',
+	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse"/"Choose File" button below.',
+	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse"/"Choose File" button.',
 	howToViewFormMsg4_en:'Next, click on the "Upload Information" button below.',
 	howToViewFormMsg5_en:'The information previously saved will be presented in the online form.',
 	howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details.',
 	howToViewformButton_en:' Upload Information',
 	
-	howToViewFormMsg2_fr:'Sélectionnez le fichier de données préalablement sauvegardé en utilisant le bouton « Parcourir » ci-dessous.',
-	howToViewFormMsg3_fr:' Le nom de fichier qui a été choisi sera présenté à la droite du bouton « Parcourir ».',
+	howToViewFormMsg2_fr:'Sélectionnez le fichier de données préalablement sauvegardé en utilisant le bouton « Parcourir » ou « Choisissez un fichier » ci-dessous.',
+	howToViewFormMsg3_fr:' Le nom de fichier qui a été choisi sera présenté à la droite du bouton « Parcourir » ou « Choisissez un fichier ».',
 	howToViewFormMsg4_fr:'Puis, cliquez sur le bouton « Télécharger les données »  ci-dessous.',
 	howToViewFormMsg5_fr:'Les données préalablement sauvegardées seront présentées dans le formulaire en ligne.',
 	howToViewFormMsg6_fr:' Si vous modifiez les données et désirez les soumettre, veuillez consulter la section « Comment soumettre » pour de plus amples détails.',
@@ -2435,7 +2437,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_en:'Cumulative total size of attached documents is: ',
 		maximumFileSizeMsg_en:'(Maximum is: 70 Mb)',
 		rejectedFilesMsg_en:'Rejected Files: ',
-		fileNameMsgLbl_en:'Select a file',
+		fileNameMsgLbl_en:'Select one or many documents',
 		fileNameMsg_en:'Filename',
 		documentType_en:'Document Type',
 		title_en:'Title',
@@ -2445,7 +2447,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
 		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
-		fileNameMsgLbl_fr:'Sélectionnez un fichier',
+		fileNameMsgLbl_fr:'Sélectionnez un ou plusieurs documents',
 		fileNameMsg_fr:'Nom du fichier',
 		documentType_fr:'Type de document ',
 		title_fr:'Titre ',
