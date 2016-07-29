@@ -289,7 +289,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first.';
-			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose files" button to select one or many documents.';
+			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
@@ -847,7 +847,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Browse"/"Choose files" button to select one or many documents.';
+					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
@@ -946,7 +946,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemove='Enlever un document :';
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
-				$scope.documentAttach='Ajouter un document ';
+				$scope.documentAttach='Ajouter un document :';
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
@@ -1519,6 +1519,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						
 						//endof added
 							reader=null;
+							
 						
 					});
 				    if(isFileRejected)
@@ -1537,34 +1538,34 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        reader.onload = function(e)
 			        {fileSuccessMessage.successMessage="";
 			        	//Check for duplicate files based on data url.  This will compare file content
-			        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
-			        	var errorMessage =scope.duplicationContentMsg; 
-			        	if(isMatch)
-						{
-							fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
-							fileSuccessMessage.successMessage="";							
-							totalFileSizeVal=totalFileSizeVal-size;
-							if(!isMatchReject)
-							{
-								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
-							}
-						} 
-				        	
-							isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
-						if(!isFileRejected)
-				      	{
-							totalFileSize.size=totalFileSize.size+ size;
-			        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-							scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
-							});
-							
-				      	}
-						 if(isFileRejected)
-				        	{	
-				        		//Stores a list of rejected files
-				        		scope.$apply(function () {filesRejected;});		
-				        		fileSuccessMessage.successMessage="";
-							}
+					        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
+					        	var errorMessage =scope.duplicationContentMsg; 
+					        	if(isMatch)
+								{
+									fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
+									fileSuccessMessage.successMessage="";							
+									totalFileSizeVal=totalFileSizeVal-size;
+									if(!isMatchReject)
+									{
+										filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+									}
+								} 
+						        	
+									isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
+								if(!isFileRejected)
+						      	{
+									totalFileSize.size=totalFileSize.size+ size;
+					        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
+									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
+									});
+									
+						      	}
+								 if(isFileRejected)
+						        	{	
+						        		//Stores a list of rejected files
+						        		scope.$apply(function () {filesRejected;});		
+						        		fileSuccessMessage.successMessage="";
+									}
 						return isFileRejected;
 				    }    	
 			},
@@ -1661,13 +1662,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			checkDuplicateFilesDataURL:function(e,documents,filename)
 			{
 				var isMatch=false;
-				angular.forEach(documents, function(value, key) 
-				{
-				    if(value.fileDataUrl==e.target.result && value.fileName!=filename)
-				    {	
-				       	return isMatch=true;
-				    }
-			    });
+					angular.forEach(documents, function(value, key) 
+					{
+	
+						    if(value.fileDataUrl==e.target.result && value.fileName!=filename)
+						    {	
+						       	return isMatch=true;
+						    }
+						
+				    });
 				return isMatch;
 			},
 			//check for duplicate files based on filename
