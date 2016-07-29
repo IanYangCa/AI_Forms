@@ -264,21 +264,21 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
-                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                   </div>
+                   <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
+                      <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                   </div>                  
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
-                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                   </div>                 
+                    <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label>
+                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                   </div>               
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
-                  <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                      <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-                  </div>
+                   <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
+                       <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                   </div> 
               </div>
          </div>         
          <div><h3>Énoncé de confidentialité</h3></div>        
@@ -514,14 +514,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				        	</div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">
-						   		     <div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label><br>
-				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-				                	 </div>
+						   		     <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
+				                          <input class="form-control emailValidation" type="text" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                     </div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control emailValidation" type="text" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-				                     </div>   		    		
+									 <div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label><br>
+				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                	 </div> 		    		
 						    	</div>
 						    </div>
 						    <div class="row">					    	
@@ -629,15 +629,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				        	</div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">
-						   		     <div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
-				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-				                	 </div>	  
-									 
+						   		     <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
+				                          <input class="form-control emailValidation" type="text" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                     </div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
-									 <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Courriel</span><br></label>
-				                          <input class="form-control emailValidation" type="text" id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" ng-model="device.retailer.email" placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
-				                     </div>   		    		
+									 <div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span><br></label>
+				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" ng-model="device.retailer.telephoneNumber" placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                	 </div>	  		    		
 						    	</div>
 						    </div>
 						    <div class="row">						   
