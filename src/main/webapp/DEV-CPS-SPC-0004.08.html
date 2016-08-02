@@ -233,8 +233,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                     placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                      </div>
                 </div>
-            </div>
-            <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+            </div>           
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
@@ -258,8 +257,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                       placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                     </div>                    
-                </div>
-                <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                </div>                
             </div>
             <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="submitter_website"><span class="field-name">Site Web</span></label>
@@ -384,8 +382,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                             placeholder="Âge (années)"  onkeypress="return noEnter(event)"/>
                                 </div>
-                             </div>
-                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
+                             </div>                             
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
@@ -395,8 +392,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                             ng-options="obj.id as obj.name for obj in lstIncidentTypeF"
                                             ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Sélectionnez un type d'incident</option>
-                                    </select>
-                                    <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value=""/>
+                                    </select>                                    
                                  </div>
                              </div>
                              <div class="col-md-6 pull-right">
@@ -515,9 +511,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
 
     <div id="productLabel">
-        <h2>Étiquette ou emballage - Section 5</h2>
-        <input type="text" style="display: none;" id="productLabel_lkpContactContextId" name="productLabel_lkpContactContextId" ng-model="productLabel.lkpContactContextId" 
-               ng-init="productLabel.lkpContactContextId='51765'" value="51765">
+        <h2>Étiquette ou emballage - Section 5</h2>        
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span></label>
@@ -561,8 +555,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                      </div>
                 </div>
-             </div>
-             <input type="hidden" id="productLabel_country" name="productLabel_country" ng-model="productLabel.country" value="">
+             </div>            
           </div>
           <div class="row">
              <div class="col-md-6 pull-left">
@@ -586,8 +579,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                      ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion')" 
 	                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                    </div>                    
-                </div>
-                <input type="hidden" id="productLabel_provinceRegion" name="productLabel_provinceRegion" ng-model="productLabel.provinceRegion" value="">
+                </div>                
             </div>
             <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="productLabel_website"><span class="field-name">Site Web</span></label>
@@ -680,8 +672,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 	                     </div>
 	                </div>
-	            </div>
-            	<input type="hidden" id="whereGotPrdct_country" ng-model="whereGotPrdct.country" value="">
+	            </div>            	
        		 </div>
              <div class="row">
                 <div class="col-md-6 pull-left">
@@ -706,8 +697,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                      placeholder="Région" rows="1" cols="60" maxlength="50">
 	                        </textarea>
 	                     </div>                    
-		                </div>
-		                <input type="hidden" id="whereGotPrdct_provinceRegion" ng-model="whereGotPrdct.provinceRegion" value="">
+		                </div>		                
 	            </div>
 	            <div class="col-md-6 pull-right">
 	                 <div class="form-group"><label for="whereGotPrdct_website"><span class="field-name">Site Web</span></label>
