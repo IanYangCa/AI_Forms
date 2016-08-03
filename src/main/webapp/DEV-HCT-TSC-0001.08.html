@@ -166,8 +166,7 @@
 					</div>				
 					 
 				</div>
-				<div class="col-md-6 pull-right">
-					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
+				<div class="col-md-6 pull-right">					
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
             			<input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
             				 required placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/></div>
@@ -177,8 +176,7 @@
     <div class="submitter"> 	
       <h2>Who is submitting - Section 2</h2>
       <div class="row">
-           <div class="col-md-6 pull-left">
-           		<input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51752'" value="51752">           		
+           <div class="col-md-6 pull-left">           		
     			<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
                                 <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
                 </div>					          
@@ -236,8 +234,7 @@
                                 </textarea> 
                          </div>
                 </div>
-            </div>
-            <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+            </div>           
       </div>
 	  <div class="row">
             <div class="col-md-6 pull-left">
@@ -247,8 +244,7 @@
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                       placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                     </div>                    
-               </div>
-               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+               </div>              
             </div>
       </div>	     
       <div class="row">	   		

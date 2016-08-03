@@ -580,10 +580,12 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     });
     //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
     
-	//START OF SUBMISSION AND FORM
+	//START OF SUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 	$scope.submission={};
 	$scope.form={};
-	//END OF SUBMISSION AND FORM
+	$scope.submitter={}; 
+	$scope.productLabel={};
+	//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 	
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     $scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
@@ -730,6 +732,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
    	 $scope.submission.subjectDefId=1; 
    	 $scope.submission.lkpSubmissionTypeId=1531;
    	 $scope.report.lkpPurposeId=545629;
+   	 $scope.submitter.lkpContactContextId=51746;
+   	 $scope.productLabel.lkpContactContextId=51765;
     }
 
     $scope.importFormData = function() {

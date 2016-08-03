@@ -154,8 +154,7 @@
                                     ng-change="populateCaseNumber(report.lkpReportTypeId)" 
                                     required>                                    
                                     <option value="">Select Report Type</option>                                                                
-                            </select>
-                            <input type="hidden" id="report_lkpPurposeId" ng-model="report.lkpPurposeId">
+                            </select>                            
                     </div>
                     <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
                           <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
@@ -174,8 +173,7 @@
 	</div>
     <div class="submitter">
         <h2>Who is reporting - Section 2</h2>
-        <div class="row">
-          	<input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter_lkpContactContextId" ng-init="submitter.lkpContactContextId='51746'" value="51746" onkeypress="return noEnter(event)">
+        <div class="row">          	
           	<div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Relationship to injured / involved person</span></label>
                         <select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId" name="submitter_lkpReltnshpAffctdPrsnId" ng-model="submitter.lkpReltnshpAffctdPrsnId">
@@ -226,8 +224,7 @@
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
                                           placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
-                         </div>
-                         <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+                         </div>                        
                          <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>                            
                                 <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
                                         ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
@@ -253,8 +250,7 @@
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                       placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                     </div>
-                 </div>
-                 <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">                
+                 </div>                               
             </div>
         </div>
         <div class="row">
@@ -345,8 +341,7 @@
                                             ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                             placeholder="Age (years)"  onkeypress="return noEnter(event)"/>
                                 </div>
-                             </div>
-                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
+                             </div>                            
                         </div>
                         <div class="row">
                             <div class="col-md-6 pull-left">
@@ -356,8 +351,7 @@
                                              ng-options="obj.id as obj.name for obj in lstIncidentType"
                                              ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)" required>
                                                 <option value="">Select Incident Type</option>
-                                     </select>
-                                     <input ng-if="$first" type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" value=""/>
+                                     </select>                                     
                                 </div>
                             </div>
                             <div class="col-md-6 pull-right">
@@ -475,9 +469,7 @@
             </div>            
     </div>    
     <div id="productLabel">
-        <h2>Manufacturer from the Product label or package - Section 5</h2>
-        <input type="text" style="display: none;" id="productLabel_lkpContactContextId" name="productLabel_lkpContactContextId" ng-model="productLabel.lkpContactContextId" 
-               ng-init="productLabel.lkpContactContextId='51765'" value="51765">
+        <h2>Manufacturer from the Product label or package - Section 5</h2>        
         <div class="row">
             <div class="col-md-6 pull-left">
                  <div class="form-group"><label for="productLabel_organizationName"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>                      
@@ -521,8 +513,7 @@
                                         placeholder="Country" rows="1" cols="60" maxlength="50" size="60"></textarea>
                          </div>
                 </div>
-            </div>
-            <input type="hidden" id="productLabel_country" ng-model="productLabel.country" value="">
+            </div>            
         </div>
         <div class="row">
             <div class="col-md-6 pull-left">
@@ -546,8 +537,7 @@
                                    ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion')" 
                                   placeholder="Region" rows="1" cols="60" maxlength="50" size="60"></textarea>
                     </div>                    
-               </div>
-               <input type="hidden" id="productLabel_provinceRegion" ng-model="productLabel.provinceRegion" value="">
+               </div>              
             </div>
             <div class="col-md-6 pull-right">
                     <div class="form-group"><label for="productLabel_website"><span class="field-name">Website</span></label>
@@ -638,8 +628,7 @@
 	                                          placeholder="Country" rows="1" cols="60" maxlength="50" size="60"></textarea>
 	                         </div>
 	                </div>
-	            </div>
-            	<input type="hidden" id="whereGotPrdct_country" ng-model="whereGotPrdct.country" value="">
+	            </div>            	
        		</div>
             <div class="row">
                  <div class="col-md-6 pull-left">
@@ -664,8 +653,7 @@
 	                                   placeholder="Region" rows="1" cols="60" maxlength="50" size="60">
 	                        </textarea>
 	                    </div>                    
-	                 </div>
-	                 <input type="hidden" id="whereGotPrdct_provinceRegion"  ng-model="whereGotPrdct.provinceRegion" value="">
+	                 </div>	                 
                  </div>
                  <div class="col-md-6 pull-right">
                         <div class="form-group"><label for="whereGotPrdct_website"><span class="field-name">Website</span></label>
