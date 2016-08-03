@@ -228,7 +228,7 @@
 	                            </select>
 	                    </div>
                          <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
-                                <textarea class="form-control" type="text" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
+                                <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
                                           placeholder="Country" rows="1" cols="60" maxlength="50">
                                 </textarea> 
@@ -250,7 +250,7 @@
       <div class="row">	   		
 	    	<div class="col-md-6 pull-left">
 	    		<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>					
-	    			<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Name" rows="1" cols="60" maxlength="50">
+	    			<textarea class="form-control" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Name" rows="1" cols="60" maxlength="50">
 	    						</textarea>
 	    		</div>
 	    	</div>
