@@ -896,6 +896,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 	$scope.report = {};
 	 	$scope.submission={};
 		$scope.form={};
+		$scope.submitter={};		
 		//END OF SUBMISSION REPORT AND FORM
 		
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -1118,6 +1119,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1533;
    	 $scope.report.lkpReportTypeId=52386;
+   	 $scope.submitter.lkpContactContextId=51753;
     }
 
     $scope.importFormData = function() {
