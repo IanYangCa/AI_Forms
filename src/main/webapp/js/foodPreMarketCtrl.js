@@ -393,7 +393,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
-	$scope.report={};
+	$scope.report={}; 
+	$scope.submitter={};
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
@@ -466,6 +467,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	$scope.submission.lkpSubmissionTypeId=1535;
      	$scope.report.lkpPurposeId=purposeId;
      	$scope.report.lkpReportTypeId=52386;
+     	$scope.submitter.lkpContactContextId=531062;
     }
     
     $scope.importFormData = function() {

@@ -304,6 +304,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
+	$scope.report={};
+	$scope.submitter={};
 	//END OF SUBMISSION AND FORM
 	
 	//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -530,6 +532,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1534;
    	 $scope.report.lkpPurposeId=545628;
+   	 $scope.report.lkpReportTypeId=52387;
+   	 $scope.submitter.lkpContactContextId=51752;
     }
      
     $scope.exportModel = function () {

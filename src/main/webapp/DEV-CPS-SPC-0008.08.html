@@ -9,13 +9,13 @@
 <title>Déclaration de cosmétique - Formulaire</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="dcterms.title" content="Signaler un incident concernant un produit de consommation ou d'un cosmétique - Santé Canada" />
+<meta name="dcterms.title" content="Déclaration de cosmétique - Formulaire" />
 <meta name="dcterms.description" content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques et les produits pour les sports et les loisirs" />    
 <meta name="dcterms.subject" scheme="gchccv" content="Produit de consommation; Protection du consommateur; Produit dangereux; Plainte; Sécurité des produits; Cosmétiques; Effet indésirable" />
 <meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale de la santé environnementale et de la sécurité des consommateurs, Direction de la sécurité des produits de consommation" />
 <meta name="dcterms.language" title="ISO639-2" content="fra" />
-<meta name="dcterms.issued" title="W3CDTF" content="" />
-<meta name="dcterms.modified" title="W3CDTF" content="" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -286,8 +286,7 @@
 	    <div class="submitter">    	
 			<h2>Déclarant - Section 3</h2>
 			<p>Le déclarant peut être le fabricant, un importateur ou la personne responsable désignée. Toute correspondance sera envoyée au déclarant. Indiquez la dénomination sociale officielle complète, 
-			l'adresse postale en entier et les coordonnées de la personne/entreprise qui soumet la déclaration.</p>
-			<input type="hidden" id="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51753'" value="51753">
+			l'adresse postale en entier et les coordonnées de la personne/entreprise qui soumet la déclaration.</p>			
 	     		
 		    <div class="row">
 			   		<div class="col-md-6 pull-left">     		
@@ -369,7 +368,7 @@
 		    <div class="row">
 			   		<div class="col-md-6 pull-left">   		  		
 			   			<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-			    				<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50"></textarea>
+			    				<textarea class="form-control" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50"></textarea>
 			    		</div>
 					</div>
 					<div class="col-md-6 pull-right"> 	
@@ -505,7 +504,7 @@
 				   		<div class="row">
 					   		<div class="col-md-6 pull-left">
 					   			<div class="form-group"><label for="contact_personName_{{$index}}" class="required"><span class="field-name">Nom de la personne-ressource (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-					                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50" required></textarea>
+					                                <textarea class="form-control" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-ressource" rows="1" cols="60" maxlength="50" required></textarea>
 					           </div>
 							</div>
 							<div class="col-md-6 pull-right"> 	

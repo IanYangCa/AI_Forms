@@ -14,8 +14,8 @@
 <meta name="dcterms.subject" scheme="gchccv" content="Recommandations; Industrie de la santé; Exigence en matière de déclaration; Dispositifs médicaux; Erreur médicale; Conformité"" />                                                                                             
 <meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale des produits de santé et des aliments, Direction des produits de santé commercialisés" />
 <meta name="dcterms.language" title="ISO639-2" content="fra" />                                                         
-<meta name="dcterms.issued" title="W3CDTF" content="" />                                                                                            
-<meta name="dcterms.modified" title="W3CDTF" content="" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />                                                                                            
+<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -278,7 +278,7 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-                                <textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
+                                <textarea class="form-control" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
                 </div>
             </div>
             <div class="col-md-6 pull-right">
@@ -347,7 +347,7 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_personName"><span class="field-name">Nom (prénom et nom)</span></label>
-                             <textarea class="form-control" type="text" id="complainant_personName" name="complainant_personName" ng-model="complainant.personName" placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
+                             <textarea class="form-control" id="complainant_personName" name="complainant_personName" ng-model="complainant.personName" placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -878,7 +878,7 @@
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="manufacturer_personName_{{$index}}" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
-						                       <textarea class="form-control" type="text" id="manufacturer_personName_{{$index}}" name="manufacturer_personName_{{$index}}" ng-model="device.manufacturer.personName" placeholder="Nom" rows="1" cols="60" maxlength="50" set-required-status required></textarea>
+						                       <textarea class="form-control" id="manufacturer_personName_{{$index}}" name="manufacturer_personName_{{$index}}" ng-model="device.manufacturer.personName" placeholder="Nom" rows="1" cols="60" maxlength="50" set-required-status required></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
@@ -1021,7 +1021,7 @@
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Nom (prénom et nom)</span></label>
-						                       <textarea class="form-control" type="text" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
+						                       <textarea class="form-control" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Nom" rows="1" cols="60" maxlength="50"></textarea>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	

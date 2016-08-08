@@ -14,7 +14,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <meta name="dcterms.subject" scheme="gchccv" content="Santé Canada, Demande d'approbation de certains produits alimentaires, avant la mise en marché" />
 <meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale des produits de santé et des aliments, Direction des aliments" />
 <meta name="dcterms.language" title="ISO639-2" content="fra" />
-<meta name="dcterms.issued" title="W3CDTF" content="" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" />
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -183,9 +184,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     
     <div class="submitter">
-         <h2>Requérant - Section 2</h2>
-         <input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId=531062" value="531062">
-
+         <h2>Requérant - Section 2</h2>        
            <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation) </span><strong class="required">(obligatoire)</strong></label> 
@@ -230,8 +229,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                         </textarea>
                                  </div>
                         </div>
-                    </div>
-                    <input type="hidden" id="submitter_country" name="submitter_country" ng-model="submitter.country" value="">
+                    </div>                    
              </div>
              <div class="row">
                 <div class="col-md-6 pull-left">
@@ -256,8 +254,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                           placeholder="Région" rows="1" cols="60" maxlength="50">
                                 </textarea>
                         </div>
-                   </div>
-                   <input type="hidden" id="submitter_provinceRegion" name="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                   </div>                   
                 </div>
                 <div class="col-md-6 pull-right">
                         <div class="form-group"><label for="submitter_website"><span class="field-name">Site Web</span></label>
@@ -268,7 +265,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom de la personne-contact (prénom et nom) </span><strong class="required">(obligatoire)</strong></label> 
-                                    <textarea class="form-control" type="text" id="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50">
+                                    <textarea class="form-control" id="submitter_personName" ng-model="submitter.personName" required placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50">
                                     </textarea>
                     </div>
                 </div>
@@ -364,8 +361,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                              </textarea>
                                        </div>
                             </div>
-                        </div>
-                        <input type="hidden" id="contact_country_{{$index}}" name="contact_country_{{$index}}" ng-model="contact.country" value="">
+                        </div>                       
                      </div>
                      <div class="row">
                         <div class="col-md-6 pull-left">
@@ -393,8 +389,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                                   placeholder="Région" rows="1" cols="60" maxlength="50">
                                         </textarea>
                                 </div>
-                           </div>
-                           <input type="hidden" id="contact_provinceRegion_{{$index}}" name="contact_provinceRegion_{{$index}}" ng-model="contact.provinceRegion" value="">
+                           </div>                          
                         </div>
                         <div class="col-md-6 pull-right">
                                 <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Site Web</span></label>
@@ -406,7 +401,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     <div class="row">
                         <div class="col-md-6 pull-left">
                                 <div class="form-group"><label for="contact_personName_{{$index}}"><span class="field-name">Nom de la personne-contact (prénom et nom)</span></label>
-                                                <textarea class="form-control" type="text" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50"></textarea>
+                                                <textarea class="form-control" id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" ng-model="contact.personName" placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50"></textarea>
                                 </div>
                         </div>
                         <div class="col-md-6 pull-right">

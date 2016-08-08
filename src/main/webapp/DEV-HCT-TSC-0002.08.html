@@ -14,8 +14,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <meta name="dcterms.subject" scheme="gchccv" content="Des soumissions additionnelles à la Direction des aliments peuvent inclure la documentation pour les Aliments nouveaux, les Préparations pour nourrissons et les Additifs alimentaires. Le programme Produits de santé comprend des médicaments pour usage humain et vétérinaire, des produits biologiques et des thérapies génétiques, des produits radiopharmaceutiques, des matériels médicaux et des produits de santé naturels. Le programme de la sécurité des produits de consommation comprend les cosmétiques et les produits de consommation tels que les jouets, les vêtements, les articles pour la maison (comme les appareils ménagers et les meubles), les articles de sport ou de loisirs, etc." />
 <meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada" />
 <meta name="dcterms.language" title="ISO639-2" content="fra">
-<meta name="dcterms.issued" title="W3CDTF" content="" />
-<meta name="dcterms.modified" title="W3CDTF" content="" /> 
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" /> 
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -168,8 +168,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   						</select>
 					</div>	
 				</div>
-				<div class="col-md-6 pull-right">
-					<input type="text" style="display: none;" id="report_lkpReportTypeId" name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId" ng-init="report.lkpReportTypeId='52387'" value="52387">
+				<div class="col-md-6 pull-right">					
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label> 
             			<input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"          			
             				required  placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
@@ -180,8 +179,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <div class="submitter">
       <h2>Auteur de la soumission - Section 2</h2>
       <div class="row">
-           <div class="col-md-6 pull-left">
-             	<input type="text" style="display: none;" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId" ng-init="submitter.lkpContactContextId='51752'" value="51752">
+           <div class="col-md-6 pull-left">             	
     			<div class="form-group"><label for="submitter_organizationName"><span class="field-name">Nom de l'entreprise<br> (dénomination sociale officielle – pas d'abréviations) </span></label>				
 	    						<textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"/></textarea>
 	    		</div>					           
@@ -239,8 +237,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                 </textarea>
                         </div>
                 </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+             </div>            
      </div>
 	 <div class="row">
             <div class="col-md-6 pull-left">
@@ -250,14 +247,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                       placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                     </div>                    
-               </div>
-               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+               </div>               
             </div>        
        </div>	     
        <div class="row">	   		
 	    	<div class="col-md-6 pull-left">
 	    		 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label> 				
-	    			<textarea class="form-control" type="text" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" rows="1" cols="60" maxlength="50"/></textarea>
+	    			<textarea class="form-control" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required placeholder="Nom" rows="1" cols="60" maxlength="50"/></textarea>
 	    		</div>
 	    	</div>
 	    	<div class="col-md-6 pull-right"> 
