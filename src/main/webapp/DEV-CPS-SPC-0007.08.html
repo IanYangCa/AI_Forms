@@ -407,7 +407,7 @@
 							<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
 				    						<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 				    						        ng-model="contact.lkpContactContextId"
-				    						        ng-options="obj.id as obj.name for obj in lstContactTypes" required/>
+				    						        ng-options="obj.id as obj.name for obj in lstContactTypes" required>
 				  									<option value="">Select Contact Type</option>
 											</select>
 							</div>

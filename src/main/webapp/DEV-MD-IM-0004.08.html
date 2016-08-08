@@ -455,7 +455,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group" ng-show="0"><label for="manufacturer_lkpCntctCntxtId"><span class="field-name">Avez-vous signalé cet incident au fabricant</span></label>
                                                 <select class="form-control" id="manufacturer_lkpCntctCntxtId" name="manufacturer_lkpCntctCntxtId" 
                                                 ng-model="manufacturer.lkpCntctCntxtId" ng-change="populateObjectPropertyNgRepeatSection('manufacturer',null,null,'reportedDate',null)"
-                                                />
+                                                >
                             	                    <option value="">Sélectionnez oui ou non</option>
                             	                    <option ng-repeat="obj in lstIncidentReportedManufacturerF" value="{{obj.id}}">{{obj.name}}</option>
                         						</select>
@@ -467,7 +467,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group" ng-show="0"><label for="manufacturer_reportedDate" class="required"><span class="field-name">Date du signalement au fabricant </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
                                       <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
-	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
+	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div> 
@@ -523,14 +523,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Nº de l'instrument (attribué par Santé Canada) </span></label>
-	                            <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº de l'instrument" size="50" maxlength="50"></textarea>
+	                            <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Nº de l'instrument" maxlength="50"></textarea>
 	                       </div>
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Nº de catalogue ou de référence du fabricant</span> <strong class="required">(obligatoire)</strong></label>
-	                             <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº de catalogue ou de référence du fabricant" size="60" maxlength="50"></textarea>
+	                             <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Nº de catalogue ou de référence du fabricant" maxlength="50"></textarea>
 	                       </div>
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -588,21 +588,21 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		                  <div class="col-md-6 pull-left">
 		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Du </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                            <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
-		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+		                                    ng-model="device.distributionBeginDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div> 
 			                    
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
 		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">Au </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
 		                              <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
-		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div>   
 		                  </div>
 	                 </div>	
 	                           
 				 </fieldset>
 				 <div ng-show="submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==550603 || submitter.lkpContactContextId==550602">
-			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton << Ajouter un importateur >> pour ajouter un importateur. Cliquez sur le bouton << Enlever l'importateur >> pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
+			       <p><small>Un sous-formulaire est utilisé par importateur. Cliquez sur le bouton &lt;&lt; Ajouter un importateur &gt;&gt; pour ajouter un importateur. Cliquez sur le bouton &lt;&lt; Enlever l'importateur &gt;&gt; pour enlever un importateur. Un sous-formulaire est déjà fourni.</small></p>
 			       <div class="panel panel-primary" ng-repeat="organization in device.organizations.organization track by $index" on-finish-render-organizations>
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
@@ -735,7 +735,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                       <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date du signalement à l'importateur </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span>
                                       <strong class="required">(obligatoire si l'incident a été signalé à l'entreprise)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
+	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div>    
@@ -777,7 +777,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Classification du risque pour la santé </span> <strong class="required">(obligatoire)</strong></label>
-                            <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
+                            <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required>
                             	<option value="">Sélectionnez une classification du risque pour la santé </option>
                             	<option ng-repeat="obj in lstHealthRiskClassificationF" value="{{obj.id}}">{{obj.name}}</option>
                         	</select>
@@ -812,13 +812,13 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Date de début du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallStartDate" name="investigation_proposedRecallStartDate" 
-                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Date de fin du rappel proposée </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_proposedRecallCompletnDate" name="investigation_proposedRecallCompletnDate" 
-                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>
@@ -826,7 +826,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Date finale du rappel </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>) </span></label>
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
-                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>   

@@ -342,7 +342,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	         <div class="col-lg-9 pull-left">
 	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date of Incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                               ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"    data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 	              </div>	              
 	         </div>	         
 	     </div>
@@ -537,7 +537,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
+				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                    </div>
 						   		</div>
 						   	</div>							   		
@@ -640,7 +640,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 				               	 <div class="col-md-6 pull-left">
 				               	 		<div class="form-group"><label for="retailer_productAcquiredDate_{{$index}}"><span class="field-name">Date acquired </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 				                             <input class="form-control" id="retailer_productAcquiredDate_{{$index}}" name="retailer_productAcquiredDate_{{$index}}" 
-				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+				                                   ng-model="device.retailer.productAcquiredDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 				                       </div>
 				                  </div>
 				                  <div class="col-md-6 pull-right">
@@ -660,7 +660,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						   			<div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
-				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
+				                                ng-model="device.retailer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 				                    </div>						   			
 						   		</div>
 						   	</div>  	   		   		  

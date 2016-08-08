@@ -462,7 +462,7 @@
                                          <label for="manufacturer_reportedDate" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
                                              <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="manufacturer_reportedDate" name="manufacturer_reportedDate" 
-	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
+	                                     			ng-model="manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div> 
@@ -583,14 +583,14 @@
 		                  <div class="col-md-6 pull-left">
 		                  	   <div class="form-group"><label for="device_distributionBeginDate_{{$index}}"><span class="field-name">Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                                 <input class="form-control" id="device_distributionBeginDate_{{$index}}" name="device_distributionBeginDate_{{$index}}" 
-		                                      ng-model="device.distributionBeginDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+		                                      ng-model="device.distributionBeginDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div> 
 			                   
 		                  </div>	                  
 		                  <div class="col-md-6 pull-right">
 		                       <div class="form-group"><label for="device_distributionEndDate_{{$index}}"><span class="field-name">End Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 		                                 <input class="form-control" id="device_distributionEndDate_{{$index}}" name="device_distributionEndDate_{{$index}}" 
-		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+		                                      ng-model="device.distributionEndDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 		                       </div>   
 		                  </div> 
 	                 </div>	            
@@ -729,7 +729,7 @@
                                       <div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Date reported to this importer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>) </span>
                                                <strong class="required">(required if the incident was reported to this organization)</strong></label>
 	                                				<input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true" required  onkeypress="return noEnter(event)"/>
+	                                     			ng-model="organization.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required  onkeypress="return noEnter(event)"/>
 	                      			 </div>
                                  </div>
                            </div>    
@@ -771,7 +771,7 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="investigation_healthRiskClassification" class="required"><span class="field-name">Health Risk Classification</span> <strong class="required">(required)</strong></label>
-                            <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required/>
+                            <select class="form-control" id="investigation_healthRiskClassification" name="investigation_healthRiskClassification" ng-model="investigation.healthRiskClassification" required>
                             	<option value="">Select Health Risk Classification</option>
                             	<option ng-repeat="obj in lstHealthRiskClassification" value="{{obj.id}}">{{obj.name}}</option>
                         	</select>
@@ -806,13 +806,13 @@
                 <div class="col-md-6 pull-left">
                      <div class="form-group"><label for="investigation_proposedRecallStartDate"><span class="field-name">Recall Start Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_proposedRecallStartDate" name="investigation_proposedRecallStartDate" 
-                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.proposedRecallStartDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                      <div class="form-group"><label for="investigation_proposedRecallCompletnDate"><span class="field-name">Proposed Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_proposedRecallCompletnDate" name="investigation_proposedRecallCompletnDate" 
-                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.proposedRecallCompletnDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>
@@ -820,7 +820,7 @@
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_actualRecallCompletnDate"><span class="field-name">Recall Completion Date </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
                                 <input class="form-control" id="investigation_actualRecallCompletnDate" name="investigation_actualRecallCompletnDate" 
-                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date" placeholder="yyyy-mm-dd"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.actualRecallCompletnDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>   

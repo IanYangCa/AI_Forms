@@ -145,12 +145,13 @@
    	  <div class="report"> 	  		 	
    	 		<h2>Submission - Section 1</h2>	
      		<p><small>To use this form you must identify for which Health Canada Programme this submission is intended.<br>			
-			You must also have a Case Number assigned by Health Canada.
+			You must also have a Case Number assigned by Health Canada.</small></p>
 			<p>
+				<small>
    	  		    - Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.<br>
    	  		    - Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives.<br>                   
    	  		    - The Health Products Programme includes human and veterinary drugs, biologic and genetic therapies, radio-pharmaceuticals, medical devices, and natural health products.<br>   	  		         		
-   	  		</p>
+   	  		
    	  	    </small></p>
    	  		<div class="row">
    				<div class="col-md-6 pull-left">   				    
@@ -159,7 +160,7 @@
 									<h5>{{showDocumentTypeMessageTitle}}</h5>
 										<p>{{showDocumentTypeMessageMessage}}</p>
 									</section>  
-    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program/> 
+    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program> 
     						<option value="">Select Programme</option>
   							<option ng-repeat="obj in lstPrograms" value="{{obj.id}}">{{obj.name}}</option> 													
   						</select>						
@@ -277,14 +278,14 @@
 	 <div><h3>Claim of Confidentiality and Privacy Notice</h3></div>
 		    <div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Claim of Confidential Business Information. The person submitting this report claims that this report and all attachments are confidential business information.
 			</span></label>
-		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" />
+		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId">
 		  						<option value="">Select Yes or No</option>		  						
 		  						<option ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
 			</div>	
 		   
 		    <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"><span class="field-name">I authorize Health Canada to release the contents of this report and refer my incident and product details to another organization outside Health Canada to facilitate verification of compliance, if necessary </span></label>
-		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
+		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId">
 		  						<option value="">Select Yes or No</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			

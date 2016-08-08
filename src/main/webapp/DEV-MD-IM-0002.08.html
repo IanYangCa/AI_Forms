@@ -11,7 +11,7 @@
 <!-- Meta data -->
 <meta name="dcterms.title" content="Formulaire de déclaration obligatoire des incidents liés aux matériels médicaux à l'intention de l'industrie - Déclaration des effets indésirables - Santé Canada" />
 <meta name="dcterms.description" content="Instructions de Santé Canada pour remplir le formulaire de 2011 de déclaration obligatoire des incidents liés aux matériels médicaux" />
-<meta name="dcterms.subject" scheme="gchccv" content="Recommandations; Industrie de la santé; Exigence en matière de déclaration; Dispositifs médicaux; Erreur médicale; Conformité"" />                                                                                             
+<meta name="dcterms.subject" scheme="gchccv" content="Recommandations; Industrie de la santé; Exigence en matière de déclaration; Dispositifs médicaux; Erreur médicale; Conformité" />                                                                                             
 <meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale des produits de santé et des aliments, Direction des produits de santé commercialisés" />
 <meta name="dcterms.language" title="ISO639-2" content="fra" />                                                         
 <meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />                                                                                            
@@ -204,7 +204,7 @@
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
-                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597""><label for="submitter_organizationIdentifier">
+                   <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597"><label for="submitter_organizationIdentifier">
                    		<span class="field-name">Nº d'identification de l'établissement attribué par Santé Canada (chiffres seulement)</span></label>
                               <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Nº de l'établissement" maxlength="6" data-rule-digits="true" onkeypress="return noEnter(event)"/>
                    </div>
@@ -438,7 +438,7 @@
 	                  <div class="col-md-6 pull-left">
 	                   	   <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Quand est-ce que l'incident a eu lieu </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 	                            <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                                      ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"  placeholder="aaaa-mm-jj" data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                                      ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 	                       </div>
 	                  </div>
 	             </div>
@@ -463,7 +463,7 @@
 	                      <div class="form-group"><label for="incident_awareOfIncidentDate"><span class="field-name">Quand avez-vous pris connaissance de l'incident </span>
 	                      			<span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 	                                <input class="form-control" id="incident_awareOfIncidentDate" name="incident_awareOfIncidentDate" 
-	                                     ng-model="incident.awareOfIncidentDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj" data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                                     ng-model="incident.awareOfIncidentDate" hcform-datepicker type="date"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 	                      </div>
 	                 </div>
 	            </div>
@@ -914,7 +914,7 @@
 				               	 <div class="col-md-6 pull-right">
 					                  <div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date du signalement à ce fabricant</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 				                                <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 				                    </div>
 						    	</div>
 					    	</div>					    							   		
@@ -1057,7 +1057,7 @@
 						    	<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date du signalement à cette entreprise </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-				                                       ng-model="organization.reportedDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true"  onkeypress="return noEnter(event)" />
+				                                       ng-model="organization.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)" />
 				                    </div>
 						   		</div>	    	
 					    	</div>					    	
@@ -1112,7 +1112,7 @@
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                      <div class="form-group"><label for="investigation_predictedFinalDate" class="required"><span class="field-name">Date prévue du rapport final </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span> <strong class="required">(obligatoire)</strong></label>
                                 <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
-                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date" placeholder="aaaa-mm-jj"  data-rule-dateISO="true" set-required-status required onkeypress="return noEnter(event)"/>
+                                       ng-model="investigation.predictedFinalDate" hcform-datepicker type="date"   data-rule-dateISO="true" set-required-status required onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
            </div>    	               
