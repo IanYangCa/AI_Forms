@@ -162,7 +162,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 									<h5>{{showDocumentTypeMessageTitle}}</h5>
 										<p>{{showDocumentTypeMessageMessage}}</p>
 									</section>   
-    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program/> 
+    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program> 
     						<option value="">Sélectionnez un programme</option>
   							<option ng-repeat="obj in lstProgramsF" value="{{obj.id}}">{{obj.name}}</option> 													
   						</select>
@@ -283,7 +283,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     	<div><h3>Demande de confidentialité et énoncé de confidentialité</h3></div>
 		<div class="form-group"><label for="submitter_lkpPrivacyNoticeCbiId" ><span class="field-name">Revendication des renseignements commerciaux confidentiels. La personne qui soumet le présent rapport prétend que ce rapport et toutes les pièces jointes
 				sont des renseignements commerciaux confidentiels.</span></label>
-		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" />
+		    			<select class="form-control" id="submitter_lkpPrivacyNoticeCbiId" name="submitter_lkpPrivacyNoticeCbiId" ng-model="submitter.lkpPrivacyNoticeCbiId" >
 		  						<option value="">Sélectionnez oui ou non</option>		  						
 		  						<option ng-repeat="obj in lstcbiClaimF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
@@ -291,7 +291,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		   
 		<div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId"> <span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span></label>
-		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId"/>
+		    			<select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId">
 		  						<option value="">Sélectionnez oui ou non</option>		  						
 		  						<option ng-repeat="obj in lstReleaseInfoF" value="{{obj.id}}">{{obj.name}}</option> 		  						
 		  				</select>				 			
