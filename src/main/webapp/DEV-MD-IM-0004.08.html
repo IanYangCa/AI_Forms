@@ -154,7 +154,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-                                    required ng-disabled="true" check-report-type required>
+                                    ng-disabled="true" check-report-type required>
                                 <option value="">Sélectionnez un type de soumission</option>
                             </select>
                     </div>          
@@ -264,7 +264,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry" class="required"><span class="field-name">Autre pays </span> <strong class="required">(obligatoire)</strong></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" required ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
              </div>
@@ -356,7 +356,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_address"class="required" ><span class="field-name">Adresse (numéro et rue)</span> <strong class="required">(obligatoire)</strong></label>
+					                 <div class="form-group"><label for="manufacturer_address" class="required" ><span class="field-name">Adresse (numéro et rue)</span> <strong class="required">(obligatoire)</strong></label>
 					                           <textarea class="form-control" id="manufacturer_address" name="manufacturer_address" ng-model="manufacturer.address" placeholder="Adresse" rows="1" cols="60" maxlength="100" required></textarea>
 					                 </div>
 					            </div>
@@ -389,7 +389,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                       <div ng-show="manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
 					                                <textarea class="form-control" id="manufacturer_otherCountry" name="manufacturer_otherCountry" ng-model="manufacturer.otherCountry" 
                                           					ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
-                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"/>
+                                          					placeholder="Pays" rows="1" cols="60" maxlength="50">
                                           			</textarea>
 					                       </div>
 					                       <div ng-show="manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
@@ -666,7 +666,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 					                         <div ng-show="organization.lstCountry=='Autre'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Autre pays</span></label>
 					                                   <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
@@ -770,7 +770,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Évaluation du risque</span> <strong class="required">(obligatoire)</strong></label><br>
                          <small>Caractères restants : <span>{{2000-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" required placeholder="Évaluation du risque" rows="5" cols="150" maxlength="2000" required></textarea>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" placeholder="Évaluation du risque" rows="5" cols="150" maxlength="2000" required></textarea>
                     </div>
                 </div>
             </div>

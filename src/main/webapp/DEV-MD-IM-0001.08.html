@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -258,7 +258,7 @@
                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
              </div>
@@ -306,26 +306,34 @@
               </div>
          </div>         
          <div><h3>Privacy Notice</h3></div> 
-         <small><p>The personal information you provide to Health Canada is governed in accordance with the <em>Privacy Act</em>. We only collect the information we need to administer the Medical Device 
+         		<p>
+         		<small>The personal information you provide to Health Canada is governed in accordance with the <em>Privacy Act</em>. We only collect the information we need to administer the Medical Device 
                    Problem Reporting Program or surveillance activities for health products under Health Canada's mandate authorized under the <em>Food and Drugs Act</em>.  
-                 </p>          
+           	 	</small>
+            	</p>          
                  <p>
+                 <small>
                    <strong>Purpose of collection:</strong> Personal information is used to contact manufacturer and importer representatives or health care providers who are required to report to Health Canada after a medical device incident as per <em>S. 59, 60, 61 of the Medical Devices Regulations</em>. 
                    For Canadian Medical Devices Sentinel Network (CMDSNet) reports, personal information is used to contact the reporter for additional information regarding the complaint, follow up or to discuss referring the complaint to another organization outside Health Canada.
+                 </small>
                  </p>	
                  <p>
+                 <small>
                    <strong>Other uses or disclosures:</strong> In limited and specific situations, your personal information may be disclosed without your consent in accordance with subsection 8(2) of the <em>Privacy Act</em>. 
+                 </small>
                  </p>
                  <p>
+                 <small>
                    <strong>For more information:</strong> This personal information collection is described in Info Source, available online at <a href="http://infosource.gc.ca/index-eng.asp" title="infosource.gc.ca (external link)">infosource.gc.ca</a>. Refer to the personal information bank HC PPU 415- Medical Devices Problem Reporting Program. 
+                 </small>
                  </p>
                  <p>
+                 <small>
                    <strong>Your rights under the <em>Privacy Act</em>:</strong> In addition to protecting your personal information, the <em>Privacy Act</em> gives you the right to request access to and correction of your personal information. 
                     For more information about these rights, or about our privacy practices, please contact Health Canada's Privacy Management Division at 613-948-1219 or <a href="mailto:privacy-vie.privee@hc-sc.gc.ca" title="privacy-vie.privee@hc-sc.gc.ca (external link)">privacy-vie.privee@hc-sc.gc.ca</a>. You also have the right to file a complaint with the 
                    Privacy Commissioner of Canada if you think your personal information has been handled improperly.
+                 </small>
                  </p>
-          </small>
-   
    
     </div>
     <div class="complainant">       
@@ -394,7 +402,7 @@
                         <div ng-show="complainant.lstCountry=='Other'"><label for="complainant_otherCountry"><span class="field-name">Other Country</span></label>
                                 <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
                                           ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country')" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                         </div>
                         <input type="hidden" id="complainant_country" ng-model="complainant.country" value="">
                    </div>
@@ -976,7 +984,7 @@
 					                       	<div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
 					                                <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+                                          					placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
 					                        </div>					           
 					                       	<div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                 <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"

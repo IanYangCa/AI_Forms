@@ -152,7 +152,7 @@
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypesF" 
-                                    required ng-disabled="true" check-report-type required>
+                                    ng-disabled="true" check-report-type required>
                                 <option value="">Sélectionnez un type de soumission</option>
                             </select>
                     </div>          
@@ -259,7 +259,7 @@
                       <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
                                 <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
                                           ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
              </div>
@@ -307,30 +307,42 @@
               </div>
          </div>
          <div><h3>Énoncé de confidentialité</h3></div>
-         <small><p>Les renseignements personnels que vous communiquez à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em>. 
+        		<p>
+        		<small>
+        			Les renseignements personnels que vous communiquez à Santé Canada sont régis conformément à la <em>Loi sur la protection des renseignements personnels</em>. 
                     Nous recueillons seulement les renseignements dont nous avons besoin pour appliquer le Programme de déclaration des incidents liés aux matériels médicaux ou effectuer la surveillance des 
                     produits de santé, conformément au mandat de Santé Canada en vertu de la <em>Loi sur les aliments et drogues</em>.  
+                 </small>
                  </p>          
                  <p>
+                 <small>
                    <strong>But de la collecte : </strong>Les renseignements personnels recueillis sont utilisés pour communiquer avec les représentants des fabricants et des importateurs ou les professionnels de la santé, 
                        qui sont tenus de déclarer à Santé Canada tout incident lié à un matériel médical, conformément aux articles <em>59, 60 et 61 du Règlement sur les instruments médicaux</em>. <br>
                        En ce qui concerne les rapports du Réseau sentinelle canadien pour les matériels médicaux (ResSCMM), les renseignements personnels servent à communiquer avec la personne qui a fait la 
                        déclaration afin d’obtenir d’autres renseignements sur la plainte, de faire le suivi ou de discuter du renvoi de la plainte à une autre organisation ne relevant pas de Santé Canada.  
+                 </small>
                  </p>
                  <p>
+                 <small>
 	                   <strong>Autres usages ou divulgations : </strong>Dans des situations précises et limitées, il se peut que vos renseignements personnels soient divulgués sans votre consentement, conformément au paragraphe 8(2) 
 	                   de la <em>Loi sur la protection des renseignements personnels</em>.
-                 <p>
-                   <strong>Pour en savoir plus : </strong>Cette collecte de renseignements personnels est décrite dans Info Source à l’adresse <a href="http://infosource.gc.ca/index-fra.asp" title="infosource.gc.ca (lien externe)">infosource.gc.ca</a>. 
-                   Consultez le fichier de renseignements personnels HC PPU 415 – Programme de déclaration des incidents liés aux matériels médicaux. 
+                 </small>
                  </p>
                  <p>
+                 <small>
+                   <strong>Pour en savoir plus : </strong>Cette collecte de renseignements personnels est décrite dans Info Source à l’adresse <a href="http://infosource.gc.ca/index-fra.asp" title="infosource.gc.ca (lien externe)">infosource.gc.ca</a>. 
+                   Consultez le fichier de renseignements personnels HC PPU 415 – Programme de déclaration des incidents liés aux matériels médicaux. 
+                </small>
+                 </p>
+                 <p>
+                 <small>
                    <strong>Vos droits en vertu de la <em>Loi sur la protection des renseignements personnels</em> : </strong>En plus d’assurer la protection de vos renseignements personnels, la <em>Loi sur la protection des renseignements personnels</em> vous 
                    permet d’avoir accès à vos renseignements personnels et de demander à ce qu’ils soient corrigés. Pour en savoir plus sur ces droits ou sur nos pratiques en matière de protection de la vie privée, 
                    veuillez communiquer avec le coordonnateur de la protection des renseignements personnels de Santé Canada, au 613-948-1219 ou à l’adresse <a href="mailto:privacy-vie.privee@hc-sc.gc.ca" title="privacy-vie.privee@hc-sc.gc.ca (lien externe)">privacy-vie.privee@hc-sc.gc.ca</a>. 
                    Vous avez aussi le droit de porter plainte auprès du Commissaire à la protection de la vie privée si vous croyez que vos renseignements personnels n’ont pas été traités de façon adéquate.
+                 </small>
                  </p>
-          </small>         
+                  
     </div>
     <div class="complainant">           
          <h2>Qui vous a informé de l'incident</h2>
@@ -398,7 +410,7 @@
                         <div ng-show="complainant.lstCountry=='Autre'"><label for="complainant_otherCountry"><span class="field-name">Autre pays</span></label>
                                 <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
                                           ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country')" 
-                                          placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                         </div>
                         <input type="hidden" id="complainant_country" ng-model="complainant.country" value="">
                    </div>
@@ -469,7 +481,7 @@
 	            </div>
 	            <div class="row">
 		             <div class="col-md-6 pull-left">
-		                  <div class="form-group"><label for="incident_lstCountry"class="required" ><span class="field-name">Identifiez le pays où l'incident a eu lieu</span> <strong class="required">(obligatoire)</strong></label>
+		                  <div class="form-group"><label for="incident_lstCountry" class="required" ><span class="field-name">Identifiez le pays où l'incident a eu lieu</span> <strong class="required">(obligatoire)</strong></label>
 		                            <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" required ng-model="incident.lstCountry" 
 		                                    ng-change="populateObjectProperty('incident.lstCountry', 'incident.country');
 		                                               resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
@@ -982,7 +994,7 @@
 					                         <div ng-show="organization.lstCountry=='Autre'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Autre pays</span></label>
 					                                <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"/></textarea>
+                                          					placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 					                         </div>
 					                         <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                 <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"

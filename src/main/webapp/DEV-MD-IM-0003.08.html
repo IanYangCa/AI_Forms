@@ -150,7 +150,7 @@
                             <select class="form-control" id="report_lkpReportTypeId"  name="report_lkpReportTypeId" 
                                     ng-model="report.lkpReportTypeId" 
                                     ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-                                    required ng-disabled="true" check-report-type required>
+                                    ng-disabled="true" check-report-type required>
                                 <option value="">Select Submission Type</option>
                             </select>
                     </div>          
@@ -660,7 +660,7 @@
 					                         <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
 					                                   <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
                                           					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Country" rows="1" cols="60" maxlength="50"/></textarea>
+                                          					placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
 					                        </div>
 					                        <div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
 					                                  <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
@@ -764,7 +764,7 @@
                 <div class="col-sm-10">
                     <div class="form-group"><label for="investigation_incidentDescription" class="required"><span class="field-name">Evaluation of Risk</span> <strong class="required">(required)</strong></label><br>
                          <small>Characters remaining: <span>{{2000-investigation.incidentDescription.length}}</span></small>
-                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" required placeholder="Evaluation of Risk" rows="5" cols="150" maxlength="2000" required></textarea>
+                         <textarea class="form-control" id="investigation_incidentDescription" name="investigation_incidentDescription" ng-model="investigation.incidentDescription" ng-trim="false" placeholder="Evaluation of Risk" rows="5" cols="150" maxlength="2000" required></textarea>
                     </div>
                 </div>
             </div>
