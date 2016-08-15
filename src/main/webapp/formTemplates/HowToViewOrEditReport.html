@@ -2,28 +2,25 @@
         <div class="panel-heading"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
         	<div class="panel-body">
 		    	<div>
-				<p>
-					<ol>
-							<li>{{howToViewFormMsg1}}</li>
-							<li>{{howToViewFormMsg2}}</li>
-							<li>{{howToViewFormMsg3}}</li>
-							<li>{{howToViewFormMsg4}}</li>
-							<li>{{howToViewFormMsg5}}</li>
-							<li>{{howToViewFormMsg6}}</li>
-					</ol>	
-					<p><span>{{TIPSMsg}}</span></p>
-					<ul>
-						<li>{{howToViewFormMsg7}}</li>
-						<li>{{howToViewFormMsg8}}</li>
-					</ul>
-				</p>
-			 <div id="loadData">
-		                    <input type="file" id="loadfile"/><br>
-		                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
-		                      {{howToViewformButton}}
-		                    </button>
-		                    {{uploadSideBtnMsg}}
-		                </div>
-						</div>                  
+					<p>
+						<ol>
+								<li>{{howToViewFormMsg1}}</li>
+								<li>{{howToViewFormMsg2}}</li>
+								<li>{{howToViewFormMsg3}}</li>
+								<li>{{howToViewFormMsg4}}</li>
+								<li>{{howToViewFormMsg5}}</li>
+						</ol>	
+					</p>
+					
+				 	<div id="loadData">
+			                    <input type="file" id="loadfile"/><br>
+			                    <button ng-click="importFormData()" class="btn btn-primary" type="button">
+			                      {{howToViewformButton}}
+			                    </button>
+			                    {{uploadSideBtnMsg}}
+			         </div>
+			         <br>
+			     <a href="{{htmlFormHelpLinkText}}">{{htmlFormHelpLink}}</a>
+				</div>                  
 		    </div>
     	</div>

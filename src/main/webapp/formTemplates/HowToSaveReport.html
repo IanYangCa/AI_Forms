@@ -2,25 +2,23 @@
         <div class="panel-heading"><h3 class="panel-title">{{howToSaveFormHeader}}</h3></div>
         	<div class="panel-body">
 		    	<div>
+
 					<p>
 					<ol>
 							<li>
 								{{howToSaveFormMsg1}} 			               
 			                    <a ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink" download="{{downloadFileName}}" href="{{exportLink}}" ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
 			                    <a ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
-			              		{{howToSaveFormMsg1a}}
 			              	</li>
-							<li>{{howToSaveFormMsg2}}</li>
+							<li>{{howToSaveFormMsg2}}
+							 	<a ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink" download="{{downloadFileName}}" href="{{exportLink}}" ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
+			                    <a ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
+							</li>
 							<li>{{howToSaveFormMsg3}}</li>
+							<li>{{howToSaveFormMsg4}}</li>							
 					</ol>	
-					<p><span>{{TIPSMsg}}</span></p>
-					<ul>
-					
-						<li>{{howToSaveFormMsg4}}</li>
-						<li>{{howToSaveFormMsg5}}</li>
-						<li>{{howToSaveFormMsg6}}</li>	
-					</ul>
-					</p>
+					<a href="{{htmlFormHelpLinkText}}">{{htmlFormHelpLink}}</a>					 
+					</p>	
 				</div>                  
     		</div>
     	</div>

@@ -143,8 +143,9 @@ return {
 			$scope.uploadSideBtnMsg="Incident Report for Industry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
-			$scope.saveViewMainTitle1="How to save your Incident Report for Industry or edit a previously saved Incident Report for Industry - Section 11";
-			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Industry\'s information, ensure that online form for the Incident Report for Industry is presented in your browser.';
+			$scope.saveViewMainTitle1="How to save your Incident Report for Industry - Section 11";
+			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Industry - Section 12";
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Industry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
@@ -152,7 +153,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and pictures - Section 8";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+			//$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -167,23 +168,25 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 10";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Rapport d'incident pour l'industrie";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'incident pour l'industrie";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie et modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 11';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour l\'industrie soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour l'industrie";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 11';
+			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 12';
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images - Section 8";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		}
@@ -206,8 +209,11 @@ return {
 			$scope.uploadSideBtnMsg="Incident Report for Consumer";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
-			$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Incident Report for Consumer\'s information, ensure that online form for the Incident Report for Consumer is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
+			$scope.saveViewMainTitle1="How to save your Incident Report for Consumer - Section 10";
+			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 11";
+			
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
@@ -215,7 +221,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and pictures - Section 7";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -228,23 +234,25 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 			$scope.sectionNumber="- Section 9";
 			$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Rapport d'incident pour consommateur";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur et modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 10';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Rapport d\'incident pour consommateur soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
+			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images - Section 7";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal+ ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal+ ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		}
@@ -268,8 +276,10 @@ return {
 			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
 			$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
-			$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Form for Submitting Additional Documents information, ensure that online form for the Form for Submitting Additional Documents is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
+			$scope.saveViewMainTitle1="How to save your Form for Submitting Additional Documents - Section 5";
+			$scope.saveViewMainTitle2="How to view/edit your previous Form for Submitting Additional Documents - Section 6";
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Submitting Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
@@ -281,7 +291,7 @@ return {
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 			$scope.DocumentsTitle="Documents and pictures - Section 3";
 			$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -297,11 +307,13 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire pour soumettre des documents additionnels";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels et modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 5";
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour soumettre des documents additionnels soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 5";
+			$scope.saveViewMainTitle2="Comment modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 6";
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
@@ -312,12 +324,12 @@ return {
 			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente. Au moins un document est exigé.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+			//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
@@ -344,8 +356,10 @@ return {
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Cosmetic Notification Form";
 			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Form information";
-			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
-			$scope.howToViewFormMsg1='As the online form is not saved with the Cosmetic Notification Form\'s information, ensure that online form for the Cosmetic Notification Form is presented in your browser.';
+		//	$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
+			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form - Section 8";
+			$scope.saveViewMainTitle2="How to view/edit your previous Cosmetic Notification Form - Section 9";
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Cosmetic Notification Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
@@ -353,7 +367,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
 			$scope.DocumentsTitle="Documents and pictures - Section 6";
 			$scope.DocumentsSubText="Add any additional required documents. Consult the guide.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -366,23 +380,25 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 7";
 			$scope.sectionNumber="- Section 8";
 			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d\'une Déclaration de cosmétique préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Déclaration de cosmétique";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique et modifier une Déclaration de cosmétique préalablement sauvegardé - Section 8";
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour une Déclaration de cosmétique soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Déclaration de cosmétique";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 8";
+			$scope.saveViewMainTitle2="Comment modifier une Déclaration de cosmétique préalablement sauvegardé - Section 9";
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0008.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosmeF;
 			$scope.DocumentsTitle="Documents et images - Section 6";
 			$scope.DocumentsSubText="Ajoutez tous les documents supplémentaires requis. Consultez le guide.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données de la " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements de la " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		}
@@ -405,8 +421,10 @@ return {
 			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
-			$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Application for the Approval of Certain Food Products, Prior to Market Entry\'s information, ensure the online form for the Application for the Approval of Certain Food Products, Prior to Market Entry is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
+			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
+			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 8";
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="FD-DA-0001.08";
@@ -422,7 +440,7 @@ return {
 			$scope.printOptionAddress7='Address Locator:  2202E';
 			$scope.DocumentsTitle="Documents and pictures - Section 5";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -435,11 +453,13 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
 			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché et modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé - Section 7";
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour une Demande d\'approbation de certains produits alimentaires, avant la mise en marché soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 7";
+			$scope.saveViewMainTitle2="Comment modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé - Section 8";
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="FD-DA-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
@@ -454,12 +474,12 @@ return {
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
 			$scope.DocumentsTitle="Documents et images - Section 5";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		}
@@ -482,8 +502,11 @@ return {
 			$scope.uploadSideBtnMsg="Medical Device Incident Report Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Medical Device Incident Report Form";
 			$scope.howToSaveFormHeader="Saving your Medical Device Incident Report information";
-			$scope.saveViewMainTitle1='How to save your Medical Device Incident Report or edit a previously saved Medical Device Incident Report';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device Incident Report\'s information, ensure that online form for the Medical Device Incident Report is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Medical Device Incident Report or edit a previously saved Medical Device Incident Report';
+			$scope.saveViewMainTitle1="How to save your Medical Device Incident Report";
+			$scope.saveViewMainTitle2="How to view/edit your previous Medical Device Incident Report";
+
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Incident Report) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Incident Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0001.08";
@@ -492,7 +515,7 @@ return {
 			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device name.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -506,11 +529,13 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Formulaire pour rapporter les incidents liés aux instruments médicaux";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux et modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire pour rapporter les incidents liés aux instruments médicaux soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux';
+			$scope.saveViewMainTitle2='Comment modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
@@ -518,12 +543,12 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
 		    $scope.title="Titre";
@@ -548,8 +573,10 @@ return {
 			$scope.uploadSideBtnMsg="Medical Device Recall Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Medical Device Recall Form";
 			$scope.howToSaveFormHeader="Saving your Medical Device Recall Form information";
-			$scope.saveViewMainTitle1='How to save your Medical Device Recall Form or edit a previously saved Medical Device Recall Form';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Medical Device Recall Form\'s information, ensure that online form for the Medical Device Recall Form is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Medical Device Recall Form or edit a previously saved Medical Device Recall Form';
+			$scope.saveViewMainTitle1="How to save your  Medical Device Recall Form";
+			$scope.saveViewMainTitle2="How to view/edit your previous  Medical Device Recall Form";
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Recall Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Recall Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0003.08";
@@ -558,7 +585,7 @@ return {
 			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText='Add any additional information in your control regarding the incident including "Recall Communication", "Recall Distribution Information", AND "Recall Risk Evaluation Report".';
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online.  A case Number will be attributed to each Device identified in this online form.  The Case Number will be added next to the Device Name.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -572,11 +599,13 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de rappel pour instrument médicaux";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Instruments médicaux - Formulaire de rappel";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de rappel pour instrument médicaux préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de rappel pour instrument médicaux";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux et modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de rappel pour instrument médicaux soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire de rappel pour instrument médicaux préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire de rappel pour instrument médicaux";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux';
+			$scope.saveViewMainTitle2='Comment modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0004.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
@@ -584,12 +613,12 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire sous votre contrôle sur l'incident y compris « Communication de rappel », « Information sur distribution du rappel » et « Rapport d'évaluation des risques lié au rappel » . ";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des instruments identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom de l'instrument.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données des " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements des " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire de rappel pour instrument médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
 		    $scope.title="Titre";
@@ -613,8 +642,11 @@ return {
 			$scope.uploadSideBtnMsg="Health Product Complaint Form";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Health Product Complaint Form";
 			$scope.howToSaveFormHeader="Saving your Health Product Complaint Form information";
-			$scope.saveViewMainTitle1='How to save your Health Product Complaint Form or edit a previously saved Health Product Complaint Form';
-			$scope.howToViewFormMsg1='As the online form is not saved with the Health Product Complaint Form\'s information, ensure that online form for the Health Product Complaint Form is presented in your browser.';
+			//$scope.saveViewMainTitle1='How to save your Health Product Complaint Form or edit a previously saved Health Product Complaint Form';
+			$scope.saveViewMainTitle1="How to save your Health Product Complaint Form";
+			$scope.saveViewMainTitle2="How to view/edit your previous Health Product Complaint Form";
+			
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Health Product Complaint Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0005.08";
@@ -623,7 +655,7 @@ return {
 			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
-			$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
+		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
@@ -637,11 +669,13 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de plainte d\'un produit de santé";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Formulaire de plainte d\'un produit de santé";
-			$scope.howToViewFormHeader="Consulter ou modifier les données d'un Formulaire de plainte d\'un produit de santé préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les données de votre Formulaire de plainte d\'un produit de santé";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé et modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
-			$scope.howToViewFormMsg1='Puisque le formulaire en ligne n\'est pas sauvegardé avec vos données, assurez-vous que le formulaire en ligne pour un Formulaire de plainte d\'un produit de santé soit présenté dans votre navigateur.';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de données d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les données.';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire de plainte d\'un produit de santé préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire de plainte d\'un produit de santé";
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé';
+			$scope.saveViewMainTitle2='Comment modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
+
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0006.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
@@ -649,12 +683,12 @@ return {
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d\'un produit de santé.";
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Nº de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Nº de cas sera affiché à gauche du nom du produit.";
-			$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
+		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les données de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les données du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de données qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les données ». Un fichier de données pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6= $scope.alertMsg1;		
 		    $scope.title="Titre";
@@ -757,7 +791,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -810,9 +844,14 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToViewFormMsg4=commonCtrlMessages.howToViewFormMsg4_en;
 					$scope.howToViewFormMsg5=commonCtrlMessages.howToViewFormMsg5_en;
 					$scope.howToViewFormMsg6=commonCtrlMessages.howToViewFormMsg6_en;
+					$scope.htmlFormHelpLink=commonCtrlMessages.htmlFormHelpLink_en;   
+					$scope.htmlFormHelpLinkText=commonCtrlMessages.htmlFormHelpLinkText_en;
 					
+					$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_en;
+					$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_en;
+					$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_en;
 					$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_en;
-					$scope.howToSaveFormMsg1a="";
+					//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_en;
 					$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_en;
 					$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_en;
 					$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_en;
@@ -905,9 +944,15 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToViewFormMsg4=commonCtrlMessages.howToViewFormMsg4_fr;
 				$scope.howToViewFormMsg5=commonCtrlMessages.howToViewFormMsg5_fr;
 				$scope.howToViewFormMsg6=commonCtrlMessages.howToViewFormMsg6_fr;
+				$scope.htmlFormHelpLink=commonCtrlMessages.htmlFormHelpLink_fr;    
+				$scope.htmlFormHelpLinkText=commonCtrlMessages.htmlFormHelpLinkText_fr;
 				
+				
+				$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_fr;
+				$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_fr;
+				$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_fr;
 				$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_fr;
-				$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_fr;
+				//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_fr;
 				$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_fr;
 				$scope.howToSaveFormMsg3=commonCtrlMessages.howToSaveFormMsg3_fr;
 				$scope.howToSaveFormMsg4=commonCtrlMessages.howToSaveFormMsg4_fr;
@@ -1026,10 +1071,10 @@ function() {
 				}
 				else if(language=='fr')
 				{
-					messageTextBeginning="Êtes-vous certain de vouloir enlever les données pour";
+					messageTextBeginning="Êtes-vous certain de vouloir enlever les renseignements pour";
 					messageTextRemoveAll="tous les";
 					textForUnder="apparaissant sous";
-					messageTextNotePart1=" Notez que les données de(s) ";
+					messageTextNotePart1=" Notez que les renseignements de(s) ";
 					messageTextNotePart2="qui sont associés avec";
 					messageTextNotePart3=" seront aussi enlevées.";
 					textForAnd="et";
@@ -2372,34 +2417,47 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	
-	howToViewFormMsg2_en:'Select the information file you previously saved on your computer, using the "Browse"/"Choose File" button below.',
-	howToViewFormMsg3_en:'The file name of the selected file will be displayed at the right of the "Browse"/"Choose File" button.',
-	howToViewFormMsg4_en:'Next, click on the "Upload Information" button below.',
-	howToViewFormMsg5_en:'The information previously saved will be presented in the online form.',
-	howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details.',
+	howToViewFormMsg2_en:'Use "Browse/Choose File" button on webpage to select previously saved .hcxs file.',
+	howToViewFormMsg3_en:'Directly below, click on the "Upload Information" button.',
+	howToViewFormMsg4_en:'Previously saved information will be loaded into form.',
+	howToViewFormMsg5_en:'Edit, save and submit the information as desired. ',
+	//howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details.',
 	howToViewformButton_en:' Upload Information',
+	htmlFormHelpLink_en:'Click HERE for tips on how to use our HTML forms',
+	htmlFormHelpLinkText_en:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-eng.php',
 	
-	howToViewFormMsg2_fr:'Sélectionnez le fichier de données préalablement sauvegardé en utilisant le bouton « Parcourir » ou « Choisissez un fichier » ci-dessous.',
-	howToViewFormMsg3_fr:' Le nom de fichier qui a été choisi sera présenté à la droite du bouton « Parcourir » ou « Choisissez un fichier ».',
-	howToViewFormMsg4_fr:'Puis, cliquez sur le bouton « Télécharger les données »  ci-dessous.',
-	howToViewFormMsg5_fr:'Les données préalablement sauvegardées seront présentées dans le formulaire en ligne.',
-	howToViewFormMsg6_fr:' Si vous modifiez les données et désirez les soumettre, veuillez consulter la section « Comment soumettre » pour de plus amples détails.',
-	howToViewformButton_fr:'Télécharger les données',
+	howToViewFormMsg2_fr:'À l\'aide du bouton « Parcourir/Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
+	howToViewFormMsg3_fr:'Directement en dessous, cliquez sur le bouton « Télécharger les renseignements »',
+	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire',
+	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements au besoin ',
+//	howToViewFormMsg6_fr:' Si vous modifiez les renseignements et désirez les soumettre, veuillez consulter la section « Comment soumettre » pour de plus amples détails.',
+	howToViewformButton_fr:'Télécharger les renseignements',
+	htmlFormHelpLink_fr:'Cliquez ICI pour voir les conseils sur la manière d\'utiliser nos formulaires HTML',
+	htmlFormHelpLinkText_fr:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-fra.php',
 	
-	howToSaveFormMsg1_en:'To save your online form information on your computer, right click on',
-	howToSaveFormMsg2_en:'From the pop-up menu presented, left click on option "Save as..."',
-	howToSaveFormMsg3_en:'Using the "Save As" pop-up window now presented, choose where your online form\'s information can be saved on your computer. The file extension used is ".hcxs"',
-	howToSaveFormMsg4_en:'You can save your information on your computer at any point while you are filling in the online form. You can come back to complete your submission at a later time.',
-	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
-	howToSaveFormLinkMsg_en:'Download online form information.',
+	howToSaveFormMsgMain_en:'Before you save, please note:',
+	howToSaveFormMsgMain1_en:'You must save a copy of your form. You will need this copy in order to submit an update, amendment or final report.',
+	howToSaveFormMsgMain2_en:'Because you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
+	howToSaveFormMsg1_en:'For PC users: Right click on ',
+	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
+	howToSaveFormMsg2_en:'For Mac users: hold down the CMD or CTRL key and click on ',
+	howToSaveFormMsg3_en:'From pop-up menu/drop down list, click on/select "Save as.../Save Link As"',
+	howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again.',
+	//howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again. ',
+//	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
+	howToSaveFormLinkMsg_en:'Save My Form.',
 
-	howToSaveFormMsg1_fr:'Cliquez à droite sur',
-	howToSaveFormMsg1a_fr:' pour sauvegarder les données de votre formulaire en ligne sur votre ordinateur. ',
-	howToSaveFormMsg2_fr:'Du menu contextuel, cliquez à gauche sur « Enregistrer sous... »',
-	howToSaveFormMsg3_fr:' De la fenêtre contextuelle « Enregistrer sous... » sélectionner l’emplacement sur votre ordinateur où vous désirez sauvegarder les données entrées sur votre formulaire en ligne. L\'extension de fichier est « .hcxs ».',
-	howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
-	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
-	howToSaveFormLinkMsg_fr:'Téléversez l\'information entrée dans le formulaire en ligne',
+	howToSaveFormMsgMain_fr:'Avant de sauvegarder, veuillez noter ce qui suit :',
+	howToSaveFormMsgMain1_fr:'Vous devez sauvegarder une copie de votre formulaire. Vous aurez besoin de cette copie pour faire une mise à jour, une modification ou un rapport final.',
+	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
+	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
+	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',
+	howToSaveFormMsg2_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l\'icône',
+	howToSaveFormMsg3_fr:'À partir du menu contextuel ou de la liste déroulante, cliquez ou sélectionnez « Enregistrer sous ou Enregistrer le lien sous »',
+	howToSaveFormMsg4_fr:'En choisissant l\'emplacement sur votre ordinateur, choisissez un dossier que vous retrouverez facilement. ',
+	//howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
+//	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
+	howToSaveFormLinkMsg_fr:'Sauvegarder mon formulaire',
 	reportTextMsg_en:'Report',
 	reportTextMsg_fr:'Rapport',
 	informationTextMsg_en:'Information',
@@ -2408,7 +2466,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	TIPSMsg_fr:'ASTUCES :',
 	
 	saveViewMainMsg_en:'Only the information entered using this online form will be saved.  The online form itself will not be saved with your information. Later on, to view or edit the saved information, you will need to return to the web, to this online form then upload your information into it.',
-	saveViewMainMsg_fr:'Seules les données que vous saisissez en utilisant ce formulaire en ligne peuvent être sauvegardées. Le formulaire ne peut être sauvegardé avec vos données. Plus tard, si vous désirez consulter les données sauvegardées, vous devrez revenir sur la page Web où le formulaire en ligne est présenté et l\'utiliser pour y télécharger les données.',
+	saveViewMainMsg_fr:'Seules les renseignements que vous saisissez en utilisant ce formulaire en ligne peuvent être sauvegardées. Le formulaire ne peut être sauvegardé avec vos renseignements. Plus tard, si vous désirez consulter les renseignements sauvegardées, vous devrez revenir sur la page Web où le formulaire en ligne est présenté et l\'utiliser pour y télécharger les renseignements.',
 
 	
 	printOption1_en:'To print this Incident Report you must use your browser (Internet Explorer, Google Chrome, etc.)  print options.',
