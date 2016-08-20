@@ -791,7 +791,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV";//radar_environment_name; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1924,6 +1924,45 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							}
 							
 						}
+						if(sections[i]=="ingredients")
+						{
+							if(sections[i]!=undefined && sections[i]!=null)
+							{
+								//Modify the ingredient lower and upper concentration field values that contain commas and/or spaces to properly formatted numbers				
+								  angular.forEach(formData[sections[i]].ingredient, function(value1, key1) 
+								  {
+									  var concentrationUpperTmp=value1.upperlimit;
+									  var concentrationLowerTmp=value1.lowerlimit;
+									   	if(concentrationUpperTmp!="" && concentrationUpperTmp!=null)
+									 	{ 
+									   		concentrationUpperTmp=concentrationUpperTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.upperlimit=concentrationUpperTmp;
+										if(concentrationLowerTmp!="" && concentrationLowerTmp!=null)
+									 	{ 
+											concentrationLowerTmp=concentrationLowerTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.lowerlimit=concentrationLowerTmp;
+								 });
+							}
+						}
+						
 					}
 				}
 				//working remove excluded tags
@@ -2617,6 +2656,95 @@ function stripBlanks(target) {
 		}
 	}
 }
+
+//JQuey validation function
+//Validate that the field has a max of 4 decimal places and is less then the max but greater than the min
+//Cosmetic ingredients 
+function validateNumberDecimalsIngredLimit(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var numDecMsgEnKG="Please enter a positive number with no more than 6 decimal.";
+	var numDecMsgFrKG="Veuillez fournir un nombre positif avec pas plus de 6 décimals.";	
+	
+	var minMsgMDEn="Please enter a number between 0 and 100.";
+	var minMsgMDFr="Veuillez fournir un nombre entre 0 et 100.";
+	var maxMsgMDEn="Please enter a number between 0 and 100.";
+	var maxMsgMDFr="Veuillez fournir un nombre entre 0 et 100.";
+	
+	var numDecMsg="";
+	var minMsg="";
+	var maxMsg="";
+	
+	if(language=="en")
+	{	
+		if(groupClassName=="ingredLimit_validation")
+		{
+			numDecMsg=numDecMsgEnKG;
+			minMsg=minMsgMDEn;
+			maxMsg=maxMsgMDEn;
+		}
+	}
+	else if(language=="fr")
+	{
+		if(groupClassName=="ingredLimit_validation")
+		{
+			numDecMsg=numDecMsgFrKG;
+			minMsg=minMsgMDFr;
+			maxMsg=maxMsgMDFr;
+		}
+	}	
+	
+	$.validator.addMethod("numDec", function(value, element, regexpr) {		
+	    return this.optional(element) || regexpr.test(value);
+	}, numDecMsg);	
+	$.validator.addMethod("minLimit", function(value, element) { 
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+		return this.optional(element) || valueTmpMin>=0;
+	}, minMsg);		
+	$.validator.addMethod("maxLimit", function(value, element) { 
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMax=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+		return this.optional(element) || valueTmpMax<=100;
+	}, maxMsg);
+
+	if(groupClassName=="ingredLimit_validation" && language=="fr")
+	{		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				numDec:/^\d+( \d{3})*(\,\d{1,6})*(\.\d{1,6})?$/,
+				minLimit:true,
+				maxLimit:true,
+			});
+		});
+	}
+	else if(groupClassName=="ingredLimit_validation" && language=="en")
+	{		
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				numDec:/^\d+(\,\d{3})*(\.\d{1,6})?$/,
+				minLimit:true,
+				maxLimit:true,
+			});
+		});
+	}
+
+}
+
 
 // JQuery validation function.
 // Validate that at least field in a group is required.

@@ -581,14 +581,14 @@
 				    <div class="row">
 				    	<div class="col-md-6 pull-left">	    		
 							<div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration %</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Value between 0 and 100, accepts decimal points." onkeypress="return noEnter(event)"/>
+								<input class="form-control ingredLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   					</div>
 				    	</div>
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-6 pull-left">
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration %</span> <strong class="required">(required)</strong></label>
-				    				<input class="form-control" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" min="0.000000" max="100.000000" maxlength="9" pattern="^[0-9]\d*(\.\d{0,6})?$" title="Value between 0 and 100, accepts decimal points."  onkeypress="return noEnter(event)"/>
+								<input class="form-control ingredLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   					</div>
 				    	</div>
 				    </div>				  
@@ -760,6 +760,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateGroup('required_group', 'An email or telephone is required.');
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
+	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 });
 </script>
 <!--<![endif]-->
