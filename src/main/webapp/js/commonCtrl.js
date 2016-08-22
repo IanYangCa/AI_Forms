@@ -145,7 +145,7 @@ return {
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
 			$scope.saveViewMainTitle1="How to save your Incident Report for Industry - Section 11";
 			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Industry - Section 12";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Industry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0003.08";
@@ -173,7 +173,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 11';
 			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 12';
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0004.08";
@@ -213,7 +213,7 @@ return {
 			$scope.saveViewMainTitle1="How to save your Incident Report for Consumer - Section 10";
 			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 11";
 			
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0001.08";
@@ -239,7 +239,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0002.08";
@@ -279,7 +279,7 @@ return {
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
 			$scope.saveViewMainTitle1="How to save your Form for Submitting Additional Documents - Section 5";
 			$scope.saveViewMainTitle2="How to view/edit your previous Form for Submitting Additional Documents - Section 6";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Submitting Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
@@ -312,7 +312,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 5";
 			$scope.saveViewMainTitle2="Comment modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 6";
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HCT-TSC-0002.08";
@@ -359,7 +359,7 @@ return {
 		//	$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
 			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form - Section 8";
 			$scope.saveViewMainTitle2="How to view/edit your previous Cosmetic Notification Form - Section 9";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Cosmetic Notification Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="CPS-SPC-0007.08";
@@ -385,7 +385,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 8";
 			$scope.saveViewMainTitle2="Comment modifier une Déclaration de cosmétique préalablement sauvegardé - Section 9";
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="CPS-SPC-0008.08";
@@ -424,7 +424,7 @@ return {
 			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
 			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
 			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 8";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="FD-DA-0001.08";
@@ -458,7 +458,7 @@ return {
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 7";
 			$scope.saveViewMainTitle2="Comment modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardé - Section 8";
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="FD-DA-0002.08";
@@ -506,7 +506,7 @@ return {
 			$scope.saveViewMainTitle1="How to save your Medical Device Incident Report";
 			$scope.saveViewMainTitle2="How to view/edit your previous Medical Device Incident Report";
 
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Incident Report) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Incident Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0001.08";
@@ -534,7 +534,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux';
 			$scope.saveViewMainTitle2='Comment modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0002.08";
@@ -576,7 +576,7 @@ return {
 			//$scope.saveViewMainTitle1='How to save your Medical Device Recall Form or edit a previously saved Medical Device Recall Form';
 			$scope.saveViewMainTitle1="How to save your  Medical Device Recall Form";
 			$scope.saveViewMainTitle2="How to view/edit your previous  Medical Device Recall Form";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Medical Device Recall Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Medical Device Recall Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0003.08";
@@ -604,7 +604,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux';
 			$scope.saveViewMainTitle2='Comment modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0004.08";
@@ -646,7 +646,7 @@ return {
 			$scope.saveViewMainTitle1="How to save your Health Product Complaint Form";
 			$scope.saveViewMainTitle2="How to view/edit your previous Health Product Complaint Form";
 			
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page)';
+			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Health Product Complaint Form) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Health Product Complaint Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="MD-IM-0005.08";
@@ -674,7 +674,7 @@ return {
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé';
 			$scope.saveViewMainTitle2='Comment modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
 
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page)';
+			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="MD-IM-0006.08";
@@ -2466,9 +2466,9 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	htmlFormHelpLinkText_en:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-eng.php',
 	
 	howToViewFormMsg2_fr:'À l\'aide du bouton « Parcourir/Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
-	howToViewFormMsg3_fr:'Directement en dessous, cliquez sur le bouton « Télécharger les renseignements »',
-	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire',
-	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements au besoin ',
+	howToViewFormMsg3_fr:'Directement en dessous, cliquez sur le bouton « Télécharger les renseignements ».',
+	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire.',
+	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements au besoin. ',
 //	howToViewFormMsg6_fr:' Si vous modifiez les renseignements et désirez les soumettre, veuillez consulter la section « Comment soumettre » pour de plus amples détails.',
 	howToViewformButton_fr:'Télécharger les renseignements',
 	htmlFormHelpLink_fr:'Cliquez ICI pour voir les conseils sur la manière d\'utiliser nos formulaires HTML',
@@ -2480,7 +2480,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
 	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
 	howToSaveFormMsg2_en:'For Mac users: hold down the CMD or CTRL key and click on ',
-	howToSaveFormMsg3_en:'From pop-up menu/drop down list, click on/select "Save as.../Save Link As"',
+	howToSaveFormMsg3_en:'From pop-up menu/drop down list, click on/select "Save as.../Save Link As".',
 	howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again.',
 	//howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again. ',
 //	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
@@ -2492,11 +2492,11 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
 	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',
 	howToSaveFormMsg2_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l\'icône',
-	howToSaveFormMsg3_fr:'À partir du menu contextuel ou de la liste déroulante, cliquez ou sélectionnez « Enregistrer sous ou Enregistrer le lien sous »',
+	howToSaveFormMsg3_fr:'À partir du menu contextuel ou de la liste déroulante, cliquez ou sélectionnez « Enregistrer sous ou Enregistrer le lien sous ».',
 	howToSaveFormMsg4_fr:'En choisissant l\'emplacement sur votre ordinateur, choisissez un dossier que vous retrouverez facilement. ',
 	//howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
 //	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
-	howToSaveFormLinkMsg_fr:'Sauvegarder mon formulaire',
+	howToSaveFormLinkMsg_fr:'Sauvegarder mon formulaire.',
 	reportTextMsg_en:'Report',
 	reportTextMsg_fr:'Rapport',
 	informationTextMsg_en:'Information',
