@@ -2663,7 +2663,7 @@ function stripBlanks(target) {
 function validateNumberDecimalsIngredLimit(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="Please enter a positive number with no more than 6 decimal.";
+	var numDecMsgEnKG="Please enter a positive number with no more than 6 decimals.";
 	var numDecMsgFrKG="Veuillez fournir un nombre positif avec pas plus de 6 décimals.";	
 	
 	var minMsgMDEn="Please enter a number between 0 and 100.";
@@ -2822,7 +2822,7 @@ function validateEmail(groupClassName, language) {
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnNAP="Please enter a positive number with no decimal."
+	var numDecMsgEnNAP="Please enter a positive number with no decimals."
 	var numDecMsgFrNAP="Veuillez fournir un nombre positif sans décimal."
 	var minMsgEn=" Please enter a number between 0 and 999."
 	var minMsgFr="Veuillez fournir un nombre entre 0 et 999."
@@ -2906,7 +2906,7 @@ function validateNumberAffectedPersons(groupClassName, language) {
 function validateNumberMonth(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnM="Please enter a positive number with no decimal.";
+	var numDecMsgEnM="Please enter a positive number with no decimals.";
 	var numDecMsgFrM="Veuillez fournir un nombre positif sans décimal.";
 	var minMsgEn="Please enter a number between 1 and 24.";
 	var minMsgFr="Veuillez fournir un nombre entre 1 et 24.";
@@ -2986,7 +2986,7 @@ function validateNumberMonth(groupClassName, language) {
 
 function validateNumberYearCPS(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnMn="Please enter a positive number with no decimal.";
+			var numDecMsgEnMn="Please enter a positive number with no decimals.";
 			var numDecMsgFrMn="Veuillez fournir un nombre positif sans décimal.";
 			
 			//These messages are for the CPS forms
@@ -3066,7 +3066,7 @@ function validateNumberYearCPS(groupClassName, language) {
 
 function validateNumberYearMD(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-			var numDecMsgEnYMD="Please enter a positive number with no decimal";
+			var numDecMsgEnYMD="Please enter a positive number with no decimals.";
 			var numDecMsgFrYMD="Veuillez fournir un nombre positif sans décimal.";
 
 			var minMsgMDEn="Please enter a number between 3 and 150.";
@@ -3147,7 +3147,7 @@ function validateNumberYearMD(groupClassName, language) {
 function validateNumberTwoDecimalsKG(groupClassName, language) {
 	
 	var language = $( "html" ).attr("lang");
-	var numDecMsgEnKG="Please enter a positive number with no more than 2 decimal.";
+	var numDecMsgEnKG="Please enter a positive number with no more than 2 decimals.";
 	var numDecMsgFrKG="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";	
 	
 	//These messages are for the MD forms
@@ -3235,7 +3235,7 @@ function validateNumberTwoDecimalsKG(groupClassName, language) {
 	function validateNumberTwoDecimalsPounds(groupClassName, language) {
 		
 		var language = $( "html" ).attr("lang");
-		var numDecMsgEnLBS="Please enter a positive number with no more than 2 decimal.";
+		var numDecMsgEnLBS="Please enter a positive number with no more than 2 decimals.";
 		var numDecMsgFrLBS="Veuillez fournir un nombre positif avec pas plus de 2 décimals.";
 		
 		//These messages are for the MD forms
