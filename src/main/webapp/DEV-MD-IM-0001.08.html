@@ -261,8 +261,7 @@
                                           placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+             </div>            
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
@@ -270,8 +269,7 @@
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                        </div>                    
-                  </div>
-                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                  </div>                  
              </div>
          </div>         
          <div class="row">
@@ -403,8 +401,7 @@
                                 <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
                                           ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country')" 
                                           placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
-                        </div>
-                        <input type="hidden" id="complainant_country" ng-model="complainant.country" value="">
+                        </div>                        
                    </div>
               </div>
          </div>
@@ -416,8 +413,7 @@
 	                                      ng-change="populateObjectProperty('complainant.region', 'complainant.provinceRegion')" 
 	                                      placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
 	                    </div>
-               	  </div>
-                  <input type="hidden" id="complainant_provinceRegion" ng-model="complainantcomplainant.provinceRegion" value="">
+               	  </div>                  
              </div>
          </div>
          <div class="row">
@@ -502,8 +498,7 @@
 	                                     		  ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country')" 
 	                                      		  placeholder="Country" rows="1" cols="60" maxlength="50" required >
 	                                    </textarea>
-	                    	  </div>
-		            	      <input type="hidden" id="incident_country" ng-model="incident.country" value="">
+	                    	  </div>		            	      
 		                  </div>
 		             </div>
 		        </div>
@@ -516,8 +511,7 @@
                                                 placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                     		 </div> 
 		             	  </div>           
-                     </div>
-                     <input type="hidden" id="incident_provinceRegion" name="incident_provinceRegion" ng-model="incident.provinceRegion" value="">
+                     </div>                     
 		       </div> 
 		       <div class="row">
 	                <div class="col-sm-10"> 
@@ -606,8 +600,7 @@
                                                    ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
                                                    placeholder="Age (years)"  onkeypress="return noEnter(event)"/>
                                   </div>
-                             </div>
-                             <input type="hidden" id="affectedPerson_ageMths_{{$index}}" ng-model="affectedPerson.ageMths" value="">
+                             </div>                             
                         </div>
                         <div class="row">
                              <div class="col-md-6 pull-left">
@@ -863,8 +856,7 @@
 	                            				  </select>
 					                    	</div>
 					              	  </div>
-								</div>
-					            <input type="hidden" id="manufacturer_country_{{$index}}" name="manufacturer_country_{{$index}}" ng-model="device.manufacturer.country" value="">
+								</div>					            
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
 					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Region</span></label>
@@ -873,8 +865,7 @@
 	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    		  </textarea>
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="manufacturer_provinceRegion_{{$index}}" name="manufacturer_provinceRegion_{{$index}}" ng-model="device.manufacturer.provinceRegion" value=""> 
+					                </div>					               	
 					            </div>					            
 				        	</div>				        	
 				           <div class="row">
@@ -1003,8 +994,7 @@
 	                            				  </select>
 					                   	 	</div>
 									</div>
-					            </div>
-								<input type="hidden" id="organization_country_{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
+					            </div>								
 				        	</div>
 				        	<div class="row">
 					        	<div class="col-md-6 pull-left">
@@ -1015,8 +1005,7 @@
 	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    		  </textarea>
 					                    </div>                    
-					               	</div>
-					               	<input type="hidden" id="organization_provinceRegion_{{$parent.$index}}{{$index}}" name="organization_provinceRegion_{{$parent.$index}}{{$index}}" ng-model="organization.provinceRegion" value="">
+					               	</div>					               	
 					            </div>					            
 				           </div>
 				           <div class="row">
