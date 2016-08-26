@@ -267,8 +267,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                           placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" required value="">
+             </div>             
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
@@ -276,8 +275,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
                        </div>                    
-                  </div>
-                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" required value="">
+                  </div>                 
              </div>
          </div>         
          <div class="row">
@@ -340,8 +338,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                  || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
           			 <h2>Fabricant</h2>
           			 <p><small>Entrez les coordonnées du fabricant indiquées sur la licence d'établissement pour les instruments médicaux ou sur l'homologation de l'instrument médical.</small></p>
-			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='51751'" value="51751">
+			   		  	   <div class="row">			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName"  class="required"><span class="field-name required">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations) </span> <strong class="required">(obligatoire)</strong></label>
 					                          <textarea class="form-control" id="manufacturer_organizationName" name="manufacturer_organizationName" ng-model="manufacturer.organizationName"  required placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
@@ -406,8 +403,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                					  <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 	                            				    </select>
 					                     </div>
-					                </div>
-					                <input type="hidden" id="manufacturer_country" name="manufacturer_country" ng-model="manufacturer.country" value="">
+					                </div>					                
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
@@ -417,8 +413,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    		  </textarea>
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="manufacturer_provinceRegion" name="manufacturer_provinceRegion" ng-model="manufacturer.provinceRegion" value=""> 
+					                </div>					               	 
 					            </div>					            
 				        	</div>				        	
 				           <div class="row">
@@ -607,8 +602,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         			  <div class="panel-heading"><h3 class="panel-title">Importateur {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
-						   		<div class="col-md-6 pull-left">
-						   			 <input type="text" style="display: none;" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId" ng-init="organization.lkpContactContextId='51749'" value="51749">
+						   		<div class="col-md-6 pull-left">						   			 
 					                 <div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span></label>
 					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>
 					                </div>
@@ -658,8 +652,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                                      		  			placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    		     </textarea>
 					                       </div>                    
-					               	</div>
-					               	<input type="hidden" id="organization_provinceRegion_{{$parent.$index}}{{$index}}" name="organization_provinceRegion_{{$parent.$index}}{{$index}}" ng-model="organization.provinceRegion" value="">
+					               	</div>					               	
 					            </div>
 					            <div class="col-md-6 pull-left">
 					                <div class="form-group">
@@ -685,8 +678,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	                            				    </select>
 					                      </div>
 					               </div>
-					            </div>
-					            <input type="hidden" id="organization_country_{{$parent.$index}}{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
+					            </div>					            
  				           </div>
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 

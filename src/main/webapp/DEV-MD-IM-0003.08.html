@@ -265,8 +265,7 @@
                                           placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
                       </div>
                  </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" required value="">
+             </div>             
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span> </label>
@@ -274,8 +273,7 @@
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
                        </div>                    
-                  </div>
-                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                  </div>                  
              </div>
          </div>         
          <div class="row">
@@ -337,8 +335,7 @@
                         || submitter.lkpContactContextId=='550603' || submitter.lkpContactContextId=='550602'">
           			 <h2 >Manufacturer</h2>
           			 <p><small>Enter the manufacturer's contact information as indicated on relevant Medical Device Establishment or Device Licences.</small></p>
-			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId" name="manufacturer_lkpContactContextId" ng-model="manufacturer.lkpContactContextId" ng-init="manufacturer.lkpContactContextId='51751'" value="51751">
+			   		  	   <div class="row">			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName"  class="required"><span class="field-name required">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
 					                          <textarea class="form-control" id="manufacturer_organizationName" name="manufacturer_organizationName" ng-model="manufacturer.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
@@ -401,8 +398,7 @@
 						                                          ng-change="populateCounty('manufacturer.lstCountry', 'manufacturer.otherCountry', 'manufacturer.country')" 
 						                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
 						                      </div>
-                 					</div>
-					                <input type="hidden" id="manufacturer_country" name="manufacturer_country" ng-model="manufacturer.country" value="">
+                 					</div>					                
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">					                       
@@ -412,8 +408,7 @@
 	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    		  </textarea>
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="manufacturer_provinceRegion" name="manufacturer_provinceRegion" ng-model="manufacturer.provinceRegion" value=""> 
+					                </div>					               	
 					            </div>					            
 				        	</div>				        	
 				           <div class="row">
@@ -601,8 +596,7 @@
         			  <div class="panel-heading"><h3 class="panel-title">Importer {{$index + 1}}</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
-						   		<div class="col-md-6 pull-left">
-						   		     <input type="text" style="display: none;" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" ng-model="organization.lkpContactContextId" ng-init="organization.lkpContactContextId='51749'" value="51749">
+						   		<div class="col-md-6 pull-left">						   		     
 					                 <div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
 					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
 					                 </div>
@@ -652,8 +646,7 @@
 	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    		     </textarea>
 					                       </div>                    
-					               	</div>
-					               	<input type="hidden" id="organization_provinceRegion_{{$parent.$index}}{{$index}}" name="organization_provinceRegion_{{$parent.$index}}{{$index}}" ng-model="organization.provinceRegion" value="">
+					               	</div>					               	
 					            </div>
 					            <div class="col-md-6 pull-left">
 					                <div class="form-group">
@@ -679,8 +672,7 @@
 	                            				    </select>
 					                      </div>
 					               </div>
-					            </div>
-					            <input type="hidden" id="organization_country_{{$parent.$index}}{{$index}}" name="organization_country_{{$parent.$index}}{{$index}}" ng-model="organization.country" value="">
+					            </div>					            
  				           </div>
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 

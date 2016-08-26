@@ -505,7 +505,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     // Start: handle adding/removing devices.
     $scope.devices = {};
     
-    $scope.devices.device=[{'organizations':{'organization':[{}]}}];
+    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
 	$scope.devices.device.organizations={};
 	$scope.devices.device.organizations.organization=[{}];
     
@@ -570,7 +570,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     //----------------------------START ORGANIZATIONS---------------------------------------------------------------------------
     $scope.addOrganization = function (index) {
-    	$scope.devices.device[index].organizations.organization.push({});    
+    	$scope.devices.device[index].organizations.organization.push({"lkpContactContextId":"51749"});    
     }; 
     
     $scope.deleteOrganization = function (index, parentIndex) {
@@ -622,6 +622,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
+	$scope.manufacturer={};
 	//END OF SUBMISSION AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -885,6 +886,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	 $scope.submission.lkpCaseSubtypeId=545592;
     	 $scope.submission.subjectDefId=1;
     	 $scope.submission.lkpSubmissionTypeId=1539;
+    	 $scope.manufacturer.lkpContactContextId=51751;
      }
 
      $scope.importFormData = function() {
