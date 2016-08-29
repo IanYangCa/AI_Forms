@@ -156,9 +156,7 @@
 	    							  	<option value="">Sélectionnez un type de déclaration</option>
 			  							<option ng-repeat="obj in lstNotificationTypesF" value="{{obj.id}}">{{obj.name}}</option>
 	  								</select>
-								  <input type="hidden" id="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId">	
-								  							
-						</div>					
+	  					 </div>					
 					</div>					
 					<div class="col-md-6 pull-right">
 						<div class="form-group" ng-show="report.lkpPurposeId==545622 || report.lkpPurposeId==545625"><label for="report_regulatoryIdentifier"><span class="field-name">Nº de cosmétique (nombre d'un à sept chiffres)</span></label>
@@ -331,8 +329,7 @@
 	                                          placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 	                         </div>
 	                </div>
-	            </div>
-	            <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+	            </div>	            
 	        </div>
 		 	<div class="row">
 	            <div class="col-md-6 pull-left">
@@ -356,8 +353,7 @@
 	                                      ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
 	                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
 	                    </div>                    
-	               </div>
-	               <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+	               </div>	               
 	            </div>
 		        <div class="col-md-6 pull-right">
 		                    <div class="form-group"><label for="submitter_website"><span class="field-name">Site Web</span></label>
@@ -465,8 +461,7 @@
 				                                    placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>
 				                      </div>
 				                </div>
-				            </div>
-				            <input type="hidden" id="contact_country" ng-model="contact.country" value="">
+				            </div>				            
 	        			</div>
 						<div class="row">
 	            			<div class="col-md-6 pull-left">
@@ -492,8 +487,7 @@
 				                                      ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region)" 
 				                                      placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>
 				                    </div>                    
-			               		</div>
-			               		<input type="hidden" id="contact_provinceRegion" ng-model="contact.provinceRegion" value="">
+			               		</div>			               		
 			            	</div>
 				            <div class="col-md-6 pull-right">
 				                    <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Site Web</span></label>
@@ -618,8 +612,7 @@
 							    	 <textarea class="form-control" id="ingredient_conditionTextF_{{$index}}" name="ingredient_conditionTextF_{{$index}}" ng-model="ingredient.conditionTextF" rows="3" cols="150" readonly="readonly"></textarea>
 						    	</div>
 						    </div>					   			    					    
-					    </div>				    
-						<input type="hidden" id="ingredient_substanceId" name="ingredient_substanceId" ng-model="ingredient.substanceId" value="">
+					    </div>
 			    		<div ng-show="{{ingredients.ingredient.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteIngredient($index)" ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}
 	            	 	</button></div>
 				   	</div>			   	
