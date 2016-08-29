@@ -171,8 +171,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour l'industrie";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 11';
-			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 12';
-
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 12';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -237,8 +236,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
-			$scope.saveViewMainTitle2='Comment modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
-
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -310,8 +308,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 5";
-			$scope.saveViewMainTitle2="Comment modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 6";
-
+			$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 6";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -383,8 +380,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Déclaration de cosmétique";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 8";
-			$scope.saveViewMainTitle2="Comment modifier une Déclaration de cosmétique préalablement sauvegardée - Section 9";
-
+			$scope.saveViewMainTitle2="Comment consulter ou modifier une Déclaration de cosmétique préalablement sauvegardée - Section 9";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -456,8 +452,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 7";
-			$scope.saveViewMainTitle2="Comment modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 8";
-
+			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 8";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -532,8 +527,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire pour rapporter les incidents liés aux instruments médicaux';
-			$scope.saveViewMainTitle2='Comment modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
-
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Formulaire pour rapporter les incidents liés aux instruments médicaux préalablement sauvegardé';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour rapporter les incidents liés aux instruments médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour rapporter les incidents liés aux instruments médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -602,8 +596,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire de rappel pour instrument médicaux préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire de rappel pour instrument médicaux";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de rappel pour instruments médicaux';
-			$scope.saveViewMainTitle2='Comment modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
-
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Formulaire de rappel pour instruments médicaux préalablement sauvegardé';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de rappel pour instrument médicaux) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire de rappel pour instrument médicaux, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -672,8 +665,7 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire de plainte d\'un produit de santé préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire de plainte d\'un produit de santé";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Formulaire de plainte d\'un produit de santé';
-			$scope.saveViewMainTitle2='Comment modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
-
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Formulaire de plainte d\'un produit de santé préalablement sauvegardé';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire de plainte d\'un produit de santé) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre  Formulaire de plainte d\'un produit de santé, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
