@@ -234,8 +234,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                      placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>                           
                       </div>
                  </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+             </div>             
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
@@ -243,8 +242,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>                            
                        </div>                    
-                  </div>
-                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                  </div>                  
              </div>
          </div>         
          <div class="row">
@@ -432,7 +430,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
         			  <div class="panel-heading"><h3 class="panel-title">Manufacturer of the Product</h3></div>    	
           	          <div class="panel-body">
 			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" ng-init="device.manufacturer.lkpContactContextId='51751'" value="51751">
+			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
 					                     <textarea class="form-control" id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" ng-model="device.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>					                    
@@ -493,8 +491,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	                            			 </select>
 					                    </div>
 					              </div>
-					            </div>
-					            <input type="hidden" id="manufacturer_country_{{$index}}" name="manufacturer_country_{{$index}}" ng-model="device.manufacturer.country" value="">
+					            </div>					            
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
@@ -505,8 +502,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="manufacturer_provinceRegion_{{$index}}" name="manufacturer_provinceRegion_{{$index}}" ng-model="device.manufacturer.provinceRegion" value="">  
+					                </div>					               	
 						        </div>					           				            
 				        	</div>
 						    <div class="row">
@@ -547,7 +543,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
         			 <div class="panel-heading"><h3 class="panel-title">Where was the Product purchased</h3></div>    	
           	         <div class="panel-body">
 			   		  	  <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="retailer_lkpContactContextId_{{$index}}" name="retailer_lkpContactContextId_{{$index}}" ng-model="device.retailer.lkpContactContextId" ng-init="device.retailer.lkpContactContextId='51747'" value="51747">
+			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="retailer_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
 					                     <textarea class="form-control" id="retailer_organizationName_{{$index}}" name="retailer_organizationName_{{$index}}" ng-model="device.retailer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>					                     
@@ -608,8 +604,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	                            			 </select>
 					                    </div>
 					              </div>
-					            </div>
-					            <input type="hidden" id="retailer_country_{{$index}}" name="retailer_country_{{$index}}" ng-model="device.retailer.country" value="">
+					            </div>					            
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
@@ -620,8 +615,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="retailer_provinceRegion_{{$index}}" name="retailer_provinceRegion_{{$index}}" ng-model="device.retailer.provinceRegion" value="">  
+					                </div>					               	
 						        </div>					           				            
 				        	</div>
 						    <div class="row">

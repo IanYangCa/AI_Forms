@@ -366,9 +366,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     // Start: handle adding/removing device/products.
     $scope.devices = {};
     
-    $scope.devices.device = [{}];	
+    //$scope.devices.device = [{}];
+    $scope.devices.device = [{'manufacturer':{"lkpContactContextId":"51751"},'retailer':{"lkpContactContextId":"51747"}}];
     $scope.addDevice = function () {
-    	$scope.devices.device.push({});
+    	$scope.devices.device.push({'manufacturer':{"lkpContactContextId":"51751"},'retailer':{"lkpContactContextId":"51747"}});
     };    
          
     $scope.deleteDevice = function (index) {

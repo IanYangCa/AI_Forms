@@ -237,8 +237,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                      placeholder="Pays" rows="1" cols="60" maxlength="50"></textarea>                           
                       </div>
                  </div>
-             </div>
-             <input type="hidden" id="submitter_country" ng-model="submitter.country" value="">
+             </div>            
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
@@ -246,8 +245,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                           ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
                                           placeholder="Région" rows="1" cols="60" maxlength="50"></textarea>                            
                        </div>                    
-                  </div>
-                  <input type="hidden" id="submitter_provinceRegion" ng-model="submitter.provinceRegion" value="">
+                  </div>                  
              </div>
          </div>         
          <div class="row">
@@ -434,8 +432,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
         		 <div class="panel panel-primary" >  
         			  <div class="panel-heading"><h3 class="panel-title">Fabricant du produit</h3></div>    	
           	          <div class="panel-body">
-			   		  	   <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="manufacturer_lkpContactContextId_{{$index}}" name="manufacturer_lkpContactContextId_{{$index}}" ng-model="device.manufacturer.lkpContactContextId" ng-init="device.manufacturer.lkpContactContextId='51751'" value="51751">
+			   		  	   <div class="row">			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations) </span></label>
 					                     <textarea class="form-control" id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" ng-model="device.manufacturer.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>					                    
@@ -496,8 +493,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                            			 </select>
 					                    </div>
 					              </div>
-					            </div>
-					            <input type="hidden" id="manufacturer_country_{{$index}}" name="manufacturer_country_{{$index}}" ng-model="device.manufacturer.country" value="">
+					            </div>					           
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
@@ -508,8 +504,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                                      		  		placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="manufacturer_provinceRegion_{{$index}}" name="manufacturer_provinceRegion_{{$index}}" ng-model="device.manufacturer.provinceRegion" value="">  
+					                </div>					                 
 						        </div>					           				            
 				        	</div>
 						    <div class="row">
@@ -549,8 +544,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                 <div class="panel panel-primary">
         			 <div class="panel-heading"><h3 class="panel-title">Endroit où le produit a été acheté</h3></div>    	
           	         <div class="panel-body">
-			   		  	  <div class="row">
-			   		  	   	    <input type="text" style="display: none;" id="retailer_lkpContactContextId_{{$index}}" name="retailer_lkpContactContextId_{{$index}}" ng-model="device.retailer.lkpContactContextId" ng-init="device.retailer.lkpContactContextId='51747'" value="51747">
+			   		  	  <div class="row">			   		  	   	    
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="retailer_organizationName_{{$index}}"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle - pas d'abréviations)</span></label>
 					                     <textarea class="form-control" id="retailer_organizationName_{{$index}}" name="retailer_organizationName_{{$index}}" ng-model="device.retailer.organizationName" placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="60"></textarea>					                     
@@ -611,8 +605,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                            			 </select>
 					                    </div>
 					              </div>
-					            </div>
-					            <input type="hidden" id="retailer_country_{{$index}}" name="retailer_country_{{$index}}" ng-model="device.retailer.country" value="">
+					            </div>					            
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
@@ -623,8 +616,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                                      		  		placeholder="Région" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>					                         
 					                    </div>
-					                </div>
-					               	<input type="hidden" id="retailer_provinceRegion_{{$index}}" name="retailer_provinceRegion_{{$index}}" ng-model="device.retailer.provinceRegion" value="">  
+					                </div>					               	  
 						        </div>					           				            
 				        	</div>
 						    <div class="row">
