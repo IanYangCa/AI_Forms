@@ -200,7 +200,7 @@
 				   	</div>			   	
 				</div>
 				<div>
-		   			<div class="row">
+		   			<div class="row" ng-show="product.otherProducts.otherProduct.length < 150">
 	        			<button type="button" ng-disabled="isAutoFill" id="otherProduct_addAnotherName" class="btn btn-lg btn-primary pull-left" ng-click="addOtherProduct()">Ajouter un autre nom</button>           			  			
 	        		</div>
 	       		</div>
@@ -536,7 +536,7 @@
 	            	 	</div>			    	
 				    </div>
 				</div> 	
-				<div class="row">
+				<div class="row" ng-show="contacts.contact.length < 150">
 	        			<button type="button" ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Ajouter une personne-ressource</button>           			  			
 	        	</div>
 		</div>     
@@ -625,7 +625,7 @@
 				   	</div>			   	
 				 </div>
 				 <div>
-		   			<div class="row">
+		   			<div class="row" ng-show="ingredients.ingredient.length < 150">
 	        			<button type="button" ng-disabled="isAutoFill" id="ingredient_addIngredient" class="btn btn-lg btn-primary pull-left" ng-click="addIngredient()">Ajouter un ingrédient</button>           			  			
 	        		</div>
 	       		</div>
