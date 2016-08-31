@@ -23,23 +23,13 @@
 </tr>
 <tr>
 	<td>select</td>
-	<td>id=report_lkpReportTypeId</td>
-	<td>label=New</td>
-</tr>
-<tr>
-	<td>select</td>
-	<td>id=report_lkpReportTypeId</td>
-	<td>label=Update</td>
-</tr>
-<tr>
-	<td>select</td>
 	<td>id=report_lkpGovernanceId</td>
 	<td>label=Carpets</td>
 </tr>
 <tr>
 	<td>select</td>
 	<td>id=submitter_lkpReltnshpAffctdPrsnId</td>
-	<td>label=My friend / neighbour / co-worker</td>
+	<td>label=My Friend/Neighbour/Co-worker</td>
 </tr>
 <tr>
 	<td>type</td>
@@ -108,7 +98,7 @@
 </tr>
 <tr>
 	<td>type</td>
-	<td>id=affectedPerson_ageMths_0</td>
+	<td>id=affectedPerson_ageMths_temp_0</td>
 	<td>15</td>
 </tr>
 <tr>
