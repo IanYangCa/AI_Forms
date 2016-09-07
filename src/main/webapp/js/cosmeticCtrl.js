@@ -538,6 +538,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	if (args[0] != 0) {
     		angular.element("#ingredient_ingredientName_" + args[0]).focus();
     	}
+    	//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
+    	//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
+    	if($scope.ingredients.ingredient.length>1 && !$scope.isAutoFill)
+		{
+    		  var language = $( "html" ).attr("lang");
+    		  validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+    		}
     });
     
     //Call ajax sending selected ingredient name
