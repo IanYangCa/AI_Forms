@@ -199,7 +199,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "542394", "name": "Labelling or Packaging"},
         {"id": "548754", "name": "Product Licence or Marketing Authorisation issue"},
         {"id": "542395", "name": "Product Quality"},
-        {"id": "542187", "name": "Site Licence or Estatblishment License Issue"},
+        {"id": "542187", "name": "Site Licence or Establishment License Issue"},
         {"id": "545684", "name": "Unknown"}
      ];
                               
