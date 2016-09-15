@@ -377,25 +377,25 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     // Consumer
     
     $scope.lstRelationshipTypes = [
-        {"id": "51754", "name": "Self"},
-        {"id": "51755", "name": "My Child"},
-        {"id": "51756", "name": "My Parent"},
-        {"id": "51757", "name": "My Spouse"},
-        {"id": "51758", "name": "Other Relative"},
-        {"id": "51759", "name": "My Friend/Neighbour/Co-worker"},
-        {"id": "51760", "name": "Professional Relationship (client, student, patient)"},
-        {"id": "51761", "name": "No Relationship"}
+        {"id": "546553", "name": "Self"},
+        {"id": "545696", "name": "My Child"},
+        {"id": "545698", "name": "My Parent"},
+        {"id": "545695", "name": "My Spouse"},
+        {"id": "546551", "name": "Other Relative"},
+        {"id": "545697", "name": "My Friend/Neighbour/Co-worker"},
+        {"id": "546552", "name": "Professional Relationship (client, student, patient)"},
+        {"id": "545699", "name": "No Relationship"}
     ];
     
     $scope.lstRelationshipTypesF = [
-        {"id": "51754", "name": "Personne elle-même"},
-        {"id": "51759", "name": "Mon ami  ou  voisin  ou  collègue"},
-        {"id": "51757", "name": "Mon conjoint"},
-        {"id": "51755", "name": "Mon enfant"},
-        {"id": "51756", "name": "Mes parents"},
-        {"id": "51758", "name": "Autre personne apparentée"},
-        {"id": "51760", "name": "Relations professionnelles (client, étudiants, patients)"},
-        {"id": "51761", "name": "Aucune relation"}
+        {"id": "546553", "name": "Personne elle-même"},
+        {"id": "545697", "name": "Mon ami ou voisin ou collègue"},
+        {"id": "545695", "name": "Mon conjoint"},
+        {"id": "545696", "name": "Mon enfant"},
+        {"id": "545698", "name": "Mes parents"},
+        {"id": "546551", "name": "Autre personne apparentée"},
+        {"id": "546552", "name": "Relations professionnelles (client, étudiants, patients)"},
+        {"id": "545699", "name": "Aucune relation"}
     ];
     
     $scope.lstPrdctFrmWhmConsumer = [

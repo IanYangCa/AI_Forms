@@ -218,16 +218,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "543761", "name": "Donor Semen"},
         {"id": "536068", "name": "Drugs (Animal use)"},
-        {"id": "536066", "name": "Drugs (Human use including biologics)"},
-        {"id": "545590", "name": "Medical Devices"},
+        {"id": "536066", "name": "Drugs (Human use including biologics)"},        
         {"id": "536067", "name": "Natural Health Products"},
         {"id": "548762", "name": "Unknown"}
      ];
                                                                           
      $scope.lstProductTypeF= [
 	    {"id": "543760", "name": "Cellules, tissus, organes et xénogreffes"},
-	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},
-	    {"id": "545590", "name": "Instruments médicaux"}, 
+	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},	     
         {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques)"},
         {"id": "536068", "name": "Médicaments (à usage animal)"},
         {"id": "536067", "name": "Produits de santé naturels"},

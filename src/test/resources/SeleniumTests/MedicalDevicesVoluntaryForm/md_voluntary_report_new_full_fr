@@ -19,7 +19,7 @@
 <tr>
 	<td>select</td>
 	<td>id=submission_lkpCaseTypeId</td>
-	<td>label=Instruments médicaux</td>
+	<td>label=Sperme de donneur</td>
 </tr>
 <tr>
 	<td>select</td>
