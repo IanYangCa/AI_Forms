@@ -669,7 +669,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
           	</div>       
         </div>  
 	    <div class="row">
-	    	<div class="form-group">
+	    	<div class="form-group" ng-show="devices.device.length < 150">
 				<button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Ajouter un produit</button>
 			</div>
 		</div>
