@@ -695,7 +695,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                  	 {"id": "1", "lkpId": "520053","name": "Not_found","nameStr": "Not Found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown","nameStr": "Unknown"},                
                  	 {"id": "3", "lkpId": "520056","name": "Restricted","nameStr": "Restricted"}, 
-                 	 {"id": "4", "lkpId": "520057","name": "Known","nameStr": "Found"}, 
+                 	 {"id": "4", "lkpId": "520057","name": "Found","nameStr": "Found"}, 
                  	 {"id": "5", "lkpId": "520055","name": "Prohibited","nameStr": "Prohibited"}, 
                  	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"} 
     ];
@@ -704,7 +704,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                      {"id": "1", "lkpId": "520053","name": "Non_Trouvé","nameStr": "Non trouvé"},                
                      {"id": "2", "lkpId": "520054","name": "Inconnu","nameStr": "Inconnu"},                
                      {"id": "3", "lkpId": "520056","name": "Restreint","nameStr": "Restreint"}, 
-                     {"id": "4", "lkpId": "520057","name": "Connu","nameStr": "Trouvé"}, 
+                     {"id": "4", "lkpId": "520057","name": "Trouvé","nameStr": "Trouvé"}, 
                      {"id": "5", "lkpId": "520055","name": "Interdit","nameStr": "Interdit"}, 
                      {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"} 
     ];
