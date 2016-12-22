@@ -412,14 +412,14 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 6";
-			$scope.sectionNumber="- Section 6";
+			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry";
+			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
-			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
-			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
-			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 8";
+			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
+			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry";
+			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -434,7 +434,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and pictures - Section 5";
+			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -446,13 +446,13 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
-			$scope.sectionNumber="- Section 6";
+			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 7";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 8";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -467,7 +467,7 @@ return {
 			$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
 			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
-			$scope.DocumentsTitle="Documents et images - Section 5";
+			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";

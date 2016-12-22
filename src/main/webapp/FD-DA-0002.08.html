@@ -143,7 +143,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
           novalidate ng-submit="submitForm()">
     <p><small>Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small></p>
     <div class="report">
-            <h2>Type de produit alimentaire - Section 1</h2>            
+            <h2>Type de produit alimentaire</h2>            
             <p>Veuillez choisir d'abord le type d'aliment puis le sous-type d'aliment. Si vous ne connaissez pas le sous-type d'aliment, veuillez choisir selon le meilleur de vos connaissances.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -181,10 +181,21 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                     </div>
                 </div>
             </div>           
-    </div>
-    
+    </div>    
     <div class="submitter">
-         <h2>Requérant - Section 2</h2>        
+         <h2>Contact principal</h2>
+         <p>Toute correspondance sera envoyée au contact principal.</p>          
+           <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Qui êtes-vous</span> <strong class="required">(obligatoire)</strong></label>
+                          <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"
+                                  check-reporter-type required>
+                                  <option value="">Sélectionnez qui vous êtes</option>
+                                  <option ng-repeat="obj in lstWhoAreYouFdF" value="{{obj.id}}">{{obj.name}}</option>                                     
+                          </select>                         
+                      </div>
+                </div>
+           </div>        
            <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviation) </span><strong class="required">(obligatoire)</strong></label> 
@@ -295,11 +306,124 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
                 </div>
             </div>
     </div>
-    
+    <div class="petitioner">
+       <div ng-show="submitter.lkpContactContextId==531063">
+         <h2>Requérant</h2> 
+         <p>Puisque le contact principal n’est pas le requérant, inscrire l’information de ce dernier.</p>          
+           <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_organizationName" class="required"><span class="field-name">Nom de l’entreprise (dénomination sociale officielle – pas d’abréviation)</span> <strong class="required">(obligatoire)</strong></label>
+                                    <textarea class="form-control" id="petitioner_organizationName" name="petitioner_organizationName" ng-model="petitioner.organizationName"  required placeholder="Nom de l’entreprise" rows="1" cols="60" maxlength="60"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_address" class="required"><span class="field-name">Adresse (numéro et rue) </span> <strong class="required">(obligatoire)</strong></label>
+                                    <textarea class="form-control" id="petitioner_address" name="petitioner_address" ng-model="petitioner.address" required placeholder="Adresse" rows="1" cols="60" maxlength="100"></textarea>
+                    </div>
+                </div>
+          </div>
+          <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_city" class="required"><span class="field-name">Ville</span> <strong class="required">(obligatoire)</strong></label>
+                                    <textarea class="form-control" id="petitioner_city" name="petitioner_city" ng-model="petitioner.city" required placeholder="Ville" rows="1" cols="60" maxlength="50"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_postalCode" class="required"><span class="field-name">Code postal</span> <strong class="required">(obligatoire)</strong></label>
+                                    <input class="form-control" type="text" id="petitioner_postalCode" name="petitioner_postalCode" ng-model="petitioner.postalCode" required placeholder="Code postal" maxlength="10"  onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                    <div class="col-md-6 pull-left">
+                        <div class="form-group"><label for="petitioner_lstCountry" class="required"><span class="field-name">Pays</span> <strong class="required">(obligatoire)</strong></label> 
+                                         <select class="form-control" id="petitioner_lstCountry" name="petitioner_lstCountry" ng-model="petitioner.lstCountry" required
+                                                 ng-change="populateObjectProperty('petitioner.lstCountry', 'petitioner.country');
+                                                            resetCountryRelatedFields('petitioner.otherCountry', 'petitioner.lstProvince', 'petitioner.lstState', 'petitioner.region', 'petitioner.provinceRegion')" check-country>
+                                            <option value="">Sélectionnez un pays</option>
+                                            <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+                                        </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pull-right">
+                        <div class="form-group">
+                                 <div ng-show="petitioner.lstCountry=='Autre'"><label for="petitioner_otherCountry" class="required"><span class="field-name">Autre pays</span> <strong class="required">(obligatoire)</strong></label>
+                                        <textarea class="form-control" id="petitioner_otherCountry" name="petitioner_otherCountry" ng-model="petitioner.otherCountry"
+                                                  ng-change="populateCounty('petitioner.lstCountry', 'petitioner.otherCountry', 'petitioner.country')"
+                                                  placeholder="Pays" rows="1" cols="60" maxlength="50">
+                                        </textarea>
+                                 </div>
+                        </div>
+                    </div>                    
+             </div>
+             <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group">
+                        <div ng-show="petitioner.lstCountry=='Canada'"><label for="petitioner_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(obligatoire)</strong></label>
+                                <select class="form-control" id="petitioner_lstProvince" name="petitioner_lstProvince" ng-model="petitioner.lstProvince"
+                                        ng-change="populateObjectProperty('petitioner.lstProvince', 'petitioner.provinceRegion')">
+                                    <option value="">Sélectionnez une province ou un territoire</option>
+                                    <option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="petitioner.lstCountry=='États-Unis'"><label for="petitioner_lstState" class="required"><span class="field-name">État</span> <strong class="required">(obligatoire)</strong></label>
+                                <select class="form-control" id="petitioner_lstState" name="petitioner_lstState" ng-model="petitioner.lstState"
+                                        ng-change="populateObjectProperty('petitioner.lstState', 'petitioner.provinceRegion')">
+                                    <option value="">Sélectionnez un état</option>
+                                    <option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="petitioner.lstCountry=='Autre'"><label for="petitioner_region" class="required"><span class="field-name">Région</span> <strong class="required">(obligatoire)</strong></label>
+                                <textarea class="form-control" id="petitioner_region" name="petitioner_region" ng-model="petitioner.region"
+                                          ng-change="populateObjectProperty('petitioner.region', 'petitioner.provinceRegion')"
+                                          placeholder="Région" rows="1" cols="60" maxlength="50">
+                                </textarea>
+                        </div>
+                   </div>                   
+                </div>
+                <div class="col-md-6 pull-right">
+                        <div class="form-group"><label for="petitioner_website"><span class="field-name">Site Web</span></label>
+                                        <textarea class="form-control" id="petitioner_website" name="petitioner_website" ng-model="submitter.website" placeholder="Site Web" rows="1" cols="60" maxlength="50"></textarea>
+                        </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                        <div class="form-group"><label for="petitioner_personName" class="required"><span class="field-name">Nom de la personne-contact (prénom et nom)</span> <strong class="required">(obligatoire)</strong></label>
+                                        <textarea class="form-control" id="petitioner_personName" name="petitioner_personName" ng-model="petitioner.personName" required placeholder="Nom de la personne-contact" rows="1" cols="60" maxlength="50"></textarea>
+                        </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_titleWithinOrganization"><span class="field-name">Position</span></label>
+                                <textarea class="form-control" id="petitioner_titleWithinOrganization" name="petitioner_titleWithinOrganization" ng-model="petitioner.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"></textarea>
+                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="petitioner_email" class="required"><span class="field-name">Courriel </span> <strong class="required">(obligatoire)</strong></label>
+                                <input class="form-control emailValidationRequired" type="text" id="petitioner_email" name="petitioner_email" ng-model="petitioner.email" required placeholder="courriel@exemple.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_telephoneNumber" class="required"><span class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong class="required">(obligatoire)</strong></label>
+                                <input class="form-control" type="tel" id="petitioner_telephoneNumber" name="petitioner_telephoneNumber" ng-model="petitioner.telephoneNumber" required placeholder="Nº de téléphone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+             <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_faxNumber"><span class="field-name">Nº de télécopieur (inclure l'indicatif régional)</span> </label>
+                                <input class="form-control" type="tel" id="petitioner_faxNumber" name="petitioner_faxNumber" ng-model="petitioner.faxNumber" placeholder="Nº de télécopieur" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+        </div>      
+    </div>
     <div class="contact">
-            <h2>Contact - Section 3 (si différent de la section 2)</h2>
+            <h2>Contact (si différent du contact principal)</h2>
             <div>
-                <p>Utilisez un sous-formulaire par contact. Si identique à la section 2, veuillez ne pas remplir cette section. Cliquez sur le bouton &lt;&lt; Ajouter un contact &gt;&gt; pour ajouter un contact additionnel. Cliquez sur le
+                <p>Utilisez un sous-formulaire par contact. Si identique au contact principal, veuillez ne pas remplir cette section. Cliquez sur le bouton &lt;&lt; Ajouter un contact &gt;&gt; pour ajouter un contact additionnel. Cliquez sur le
                     bouton &lt;&lt; Enlever contact &gt;&gt; pour enlever un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
             <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
@@ -440,7 +564,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     
     <div id="product">
-           <h2>Substance ou produit - Section 4</h2>
+           <h2>Substance ou produit</h2>
              <div class="form-group"><div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Nom du produit </span> <strong class="required">(obligatoire)</strong></label><br></div>
                      <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance </span> <strong class="required">(obligatoire)</strong></label><br></div>
                      <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name">Nom de la substance ou du produit</span> <strong class="required">(obligatoire)</strong></label><br></div>
