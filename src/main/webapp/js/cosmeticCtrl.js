@@ -691,7 +691,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	});    	
     };
     
-    
     $scope.lkpIngredientValidationIdsE=[
                  	 {"id": "1", "lkpId": "520053","name": "Not_found","nameStr": "Not Found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown","nameStr": "Unknown"},                
