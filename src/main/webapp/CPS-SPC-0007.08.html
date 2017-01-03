@@ -172,12 +172,21 @@
 		    			<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Primary Product Brand and Name" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>		   			
 		    	</div>
-		    	<div class="col-md-6 pull-left">
+		    	<div class="col-md-6 pull-right">
 		   			 <div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Notifier's Reference</span></label>
 		    			 <textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Notifier's Reference" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
-		    </div>		    
+		    </div>
+		      <div class="row">  
+ 				<div class="col-md-6 pull-left">  
+                   	<div class="form-group"><label for="product_retailSaleBeginDate"><span class="field-name">Date of first sale in Canada, actual or predicted </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>  
+                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
+ 					</div>  
+             	</div>  
+ 			</div>	 
+   
+		    		    
 			<h3>Other Product Names</h3>
 			<div>
 			    <p>Other product names include shade/colour, scent/fragrance and aroma/flavour variations where the base formulation is the same or alternate language translations. Enter one product name per line. Click on the “Add Another Name” button to add each additional product name. 
