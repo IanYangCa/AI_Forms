@@ -349,7 +349,7 @@
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group">
-                             <div ng-show="petitioner.lstCountry=='Other'" class="required"><label for="petitioner_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+                             <div ng-show="petitioner.lstCountry=='Other'"><label for="petitioner_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
                                     <textarea class="form-control" id="petitioner_otherCountry" name="petitioner_otherCountry" ng-model="petitioner.otherCountry" 
                                               ng-change="populateCounty('petitioner.lstCountry', 'petitioner.otherCountry', 'petitioner.country')"
                                               placeholder="Country" rows="1" cols="60" maxlength="50">
@@ -361,21 +361,21 @@
             <div class="row">
                 <div class="col-md-6 pull-left">
                      <div class="form-group">
-                        <div ng-show="petitioner.lstCountry=='Canada'" class="required"><label for="petitioner_lstProvince"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
+                        <div ng-show="petitioner.lstCountry=='Canada'"><label for="petitioner_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
                                <select class="form-control" id="petitioner_lstProvince" name="petitioner_lstProvince" ng-model="petitioner.lstProvince"
                                         ng-change="populateObjectProperty('petitioner.lstProvince', 'petitioner.provinceRegion')">
                                     <option value="">Select Province or Territory</option>
                                     <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="petitioner.lstCountry=='United States'" class="required"><label for="petitioner_lstState"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
+                        <div ng-show="petitioner.lstCountry=='United States'"><label for="petitioner_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
                                 <select class="form-control" id="petitioner_lstState" name="petitioner_lstState" ng-model="petitioner.lstState"
                                         ng-change="populateObjectProperty('petitioner.lstState', 'petitioner.provinceRegion')">
                                     <option value="">Select State</option>
                                     <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                                 </select>
                         </div>
-                        <div ng-show="petitioner.lstCountry=='Other'" class="required"><label for="petitioner_region"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
+                        <div ng-show="petitioner.lstCountry=='Other'"><label for="petitioner_region" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
                                 <textarea class="form-control" id="petitioner_region" name="petitioner_region" ng-model="petitioner.region"
                                           ng-change="populateObjectProperty('petitioner.region', 'petitioner.provinceRegion')"
                                           placeholder="Region" rows="1" cols="60" maxlength="50">
