@@ -174,12 +174,21 @@
 		    			<textarea class="form-control" id="product_productBrandName" name="product_productBrandName" ng-model="product.productBrandName" required placeholder="Nom de marque primaire et nom commun du produit" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>		   			
 		    	</div>
-		    	<div class="col-md-6 pull-left">
+		    	<div class="col-md-6 pull-right">
 		   			<div class="form-group"><label for="product_industryProductIdentifier"><span class="field-name">Référence du déclarant</span></label>					
 		    			<textarea class="form-control" id="product_industryProductIdentifier" name="product_industryProductIdentifier" ng-model="product.industryProductIdentifier" placeholder="Référence du déclarant" rows="1" cols="60" maxlength="100"></textarea>
 		    		</div>
 		    	</div>
 		    </div>		   
+           <div class="row">
+			    <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="product_retailSaleBeginDate"><span class="field-name">Date de la première vente au Canada, réelle ou prévue</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
+                       <input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" 
+                        ng-model="product.retailSaleBeginDate" hcform-datepicker 
+                         type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+		 </div>	   
 			<h3>Autres noms du produit</h3>
 			 <div>
 			    <p>Les autres noms du produit inclus les variations de couleur, parfum/fragrance et arôme/saveur où la formulation de base est la même ou les traductions alternatives. 
