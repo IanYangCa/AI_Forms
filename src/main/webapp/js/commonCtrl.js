@@ -763,6 +763,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelTransport',f
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyTransport.html'};						
 });
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelFood',function()
+{
+	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyFood.html'};						
+});
 
 
 angular.module('commonCtrl').directive('commonDocumentsMainBrowseButton',function()
@@ -783,7 +787,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment =radar_environment_name; 
+		$scope.formEnvironment ="DEV"; 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1591,9 +1595,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 								if(!isFileRejected)
 						      	{
+									var lkpInfoResourceTypeId="";
 									totalFileSize.size=totalFileSize.size+ size;
+									if(scope.noDocumentType!=null && scope.noDocumentType=="1")
+									{
+										lkpInfoResourceTypeId=scope.lstDocumentTypesFd[1].id;
+									}
 					        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
+									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
 									});
 									
 						      	}
