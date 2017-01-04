@@ -1,5 +1,25 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+//Watch for changes in the drop down menu for who is reporting on medical form
+//empty section information based on reporter type drop menu selection
+formApp.directive('checkReporterType', function() {
+	return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+		        
+	    		// if submitter is petitioner reset the petitioner section
+		        if (thisElementVal == 531062)
+		        {
+		        	scope.petitioner = {};
+		        	scope.petitioner.lkpContactContextId = '531062';
+		        } 		     
+	    	});
+	    }
+	}
+});
+
 formApp.directive('onFinishRenderContacts', function ($timeout) {
     return {
     	restrict: 'A',
@@ -397,6 +417,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.form={};
 	$scope.report={}; 
 	$scope.submitter={};
+	$scope.petitioner={};
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
@@ -409,13 +430,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'report',
             				 'submission',
             				 'submitter',
+            				 'petitioner',  
             				 'contacts',           
             				 'product',
             				 'documents',
             				 'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
+    	                       {'section': 'petitioner', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+    	                       {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
@@ -469,7 +492,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	$scope.submission.lkpSubmissionTypeId=1535;
      	$scope.report.lkpPurposeId=purposeId;
      	$scope.report.lkpReportTypeId=52386;
-     	$scope.submitter.lkpContactContextId=531062;
+     	$scope.petitioner.lkpContactContextId=531062;
     }
     
     $scope.importFormData = function() {
