@@ -258,7 +258,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.lstWhoAreYouFdF= [                       
         {"id": "531063", "name": "Consultant"},        
-        {"id": "531062", "name": "Requérant"}
+        {"id": "531062", "name": "Demandeur"}
     ];
     
     $scope.lstSubjectTypes= [

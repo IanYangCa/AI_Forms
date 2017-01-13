@@ -308,8 +308,8 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     </div>
     <div class="petitioner">
        <div ng-show="submitter.lkpContactContextId==531063">
-         <h2>Requérant</h2> 
-         <p>Puisque le contact principal n’est pas le requérant, inscrire l’information de ce dernier.</p>          
+         <h2>Demandeur</h2> 
+         <p>Puisque le contact principal n’est pas le demandeur, inscrire l’information de ce dernier.</p>          
            <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="petitioner_organizationName" class="required"><span class="field-name">Nom de l’entreprise (dénomination sociale officielle – pas d’abréviation)</span> <strong class="required">(obligatoire)</strong></label>
@@ -421,9 +421,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
         </div>      
     </div>
     <div class="contact">
-            <h2>Contact (si différent du contact principal)</h2>
+            <h2>Contact (si différent du contact principal ou du demandeur)</h2>
             <div>
-                <p>Utilisez un sous-formulaire par contact. Si identique au contact principal, veuillez ne pas remplir cette section. Cliquez sur le bouton &lt;&lt; Ajouter un contact &gt;&gt; pour ajouter un contact additionnel. Cliquez sur le
+                <p>Utilisez un sous-formulaire par contact. Si identique au contact principal ou demandeur, veuillez ne pas remplir cette section. Cliquez sur le bouton &lt;&lt; Ajouter un contact &gt;&gt; pour ajouter un contact additionnel. Cliquez sur le
                     bouton &lt;&lt; Enlever contact &gt;&gt; pour enlever un contact. Un sous-formulaire est déjà fourni.</p>
             </div>
             <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
