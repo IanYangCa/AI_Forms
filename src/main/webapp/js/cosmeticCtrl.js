@@ -697,7 +697,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                  	 {"id": "3", "lkpId": "520056","name": "Restricted","nameStr": "Restricted"}, 
                  	 {"id": "4", "lkpId": "520057","name": "Found","nameStr": "Found"}, 
                  	 {"id": "5", "lkpId": "520055","name": "Prohibited","nameStr": "Prohibited"}, 
-                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"} 
+                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"},
+                 	 {"id": "7", "lkpId": "52470" ,"name": "Known","nameStr": "Known"}
     ];
     
     $scope.lkpIngredientValidationIdsF=[
@@ -706,7 +707,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                      {"id": "3", "lkpId": "520056","name": "Restreint","nameStr": "Restreint"}, 
                      {"id": "4", "lkpId": "520057","name": "Trouvé","nameStr": "Trouvé"}, 
                      {"id": "5", "lkpId": "520055","name": "Interdit","nameStr": "Interdit"}, 
-                     {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"} 
+                     {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"},
+                     {"id": "7", "lkpId": "52470" ,"name": "Connu","nameStr": "Connu"}
     ];
     
     //Map the current text value to the id
