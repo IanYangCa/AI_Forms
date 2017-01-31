@@ -204,8 +204,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    				  	    				  else
 	    				  	    				  {
     			       	value=value.toString();
-    			     }
-    			     }
+	    				  	    				  }
+    			     }	  
+	    			  else if(key.indexOf("mayContain")!=-1 && value!=null)
+	    				 {
+	    					  value=value.toString();
+	    				 }
+    			     
 	    			 return value;
 	    		});//end of parse
 	    		for (var name in jsonDoc) {
