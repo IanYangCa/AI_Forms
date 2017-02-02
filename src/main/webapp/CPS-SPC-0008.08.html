@@ -555,7 +555,7 @@
 	   			plage de concentration est sélectionnée, les concentrations inférieures et supérieures seront automatiquement inscrites. 
 	   			Cochez « Peut contenir » si l'ingrédient est variable.</p>
 	   			
-	   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient" on-finish-render-ingredients>		   			
+	   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>		   			
 		   			<div class="panel-heading"><h3 class="panel-title">Ingrédient {{$index + 1}} </h3></div>
 		   			<div class="panel-body">	   				 	   				 		
 				   		<div class="row">
