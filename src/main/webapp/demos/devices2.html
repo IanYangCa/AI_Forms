@@ -1,0 +1,246 @@
+<!DOCTYPE html><!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr">
+<!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+    <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+    wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+    <title>Device Incident Report
+      - Canada.ca</title>
+      <meta content="width=device-width,initial-scale=1" name="viewport">
+      <!-- Meta data -->
+      <meta name="description" content="Web Experience Toolkit (WET) includes reusable components for building and maintaining innovative Web sites that are accessible, usable, and interoperable. These reusable components are open source software and free for use by departments and external Web communities">
+      <!-- Meta data-->
+      <!--[if gte IE 9 | !IE ]><!-->
+      <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
+      <link rel="stylesheet" href="./GCWeb/css/theme.min.css">
+
+      <!--<![endif]-->
+    <!--[if lt IE 9]>
+    <link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
+
+    <link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
+    <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
+    <![endif]-->
+    <!--[if lte IE 9]>
+
+
+    <![endif]-->
+    <script src="../Scripts/AC_ActiveX.js" type="text/javascript"></script>
+    <script src="../Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
+
+    <noscript><link rel="stylesheet" href="./wet-boew/css/noscript.min.css" /></noscript>
+    <link rel="stylesheet" href="./radar-custom/radar.css">
+    <!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
+    <script>dataLayer1 = [];</script>
+    <!-- End Google Tag Manager -->
+  </head>
+  <body vocab="http://schema.org/" typeof="WebPage">
+    <div id="header"></div>
+    <main role="main" property="mainContentOfPage" class="container">
+      <h2>Device Product</h2>
+      <div class="panel panel-default">
+        <div class="panel-body">
+          <div class="form-group">
+            <label class="required">Device License Name <strong class="required">(required)</strong></label>
+            <input type="text"  class="form-control" size="70" />
+          </div>
+          <div class="form-group">
+            <label>Device id <span class="small">(as identified on your Health Canada Device Licence)</span></label>
+            <input type="text"  class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="">Licence or Authorization No.</label>
+            <input type="text"  class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="">Global Medical Device Nomenclature (GMDN) [text]</label>
+            <input type="text"  class="form-control wb-inv"/>
+          </div>
+          <div class="form-group mrg">
+            <label for="">Regulatory Status [text]</label>
+            <input type="text" class="form-control wb-inv"/>
+          </div>
+          <div class="form-group">
+            <label for="">Software Name and Version [text]</label>
+            <input type="text"  class="form-control wb-inv"/>
+          </div>
+          <div class="clearfix"></div>  
+          <filedset>
+            <legend class="required h5 mrgn-bttm-sm mrgn-tp-sm"><span class="field-name">Was it a single-use device?</span></legend>
+            <div class= "radio-inline">
+             <label><input type="radio" name="optradio"> Yes</label> <label class="mrgn-lft-md"><input type="radio" name="optradio"> No</label>
+           </div>
+         </filedset>
+         <div class="clearfix"></div>
+    <filedset>
+      <legend class="required h5 mrgn-bttm-sm mrgn-tp-sm"><span class="field-name">Is the device a radiation emitting device? [Y/N]</span></legend>
+      <div class= "radio-inline wb-inv">
+       <label><input type="radio" name="optradio"> Yes</label> <label class="mrgn-lft-md"><input type="radio" name="optradio"> No</label>
+     </div>
+   </filedset>
+   <div class="clearfix"></div>
+   <filedset>
+
+    <legend class="required h5 mrgn-bttm-sm mrgn-tp-sm"><span class="field-name">Was the device reprocessed? [Y/N]</span></legend>
+    <div class= "radio-inline wb-inv">
+     <label class=""><input type="radio" name="optradio"> Yes</label> <label class="mrgn-lft-md"><input type="radio" name="optradio"> No</label>
+   </div>
+ </filedset>
+ <div class="clearfix"></div>
+ <filedset>
+  <legend class="required h5 mrgn-bttm-sm mrgn-tp-sm"><span class="field-name">Is the device available for evaluation? [Y/N]</span></legend>
+  <div class= "radio-inline  wb-inv">
+   <label><input type="radio" name="optradio"> Yes</label> <label class="mrgn-lft-md"><input type="radio" name="optradio"> No</label>
+ </div>
+</filedset>
+
+<div class="clearfix"></div>
+<div class="well mrgn-tp-lg">
+<p>Devices that are parts of the system, test kit, device group, family or group family</p>
+<h3 class="mrgn-tp-0">Device 1 [product component or type]</h3>
+<div class="form-group">
+            <label class="required">Device Name <strong class="required">(required)</strong></label>
+            <input type="text"  class="form-control" size="70" />
+          </div>
+         <div class="clearfix"></div>  
+         <h4 class="h5">Device Identifier(s)</h4>
+         <fieldset class="col-md-12">
+          <legend class="required h5 mrgn-tp-0">Add Device Identifier <strong class="required">(required)</strong></legend>
+          <div class="form-row">
+
+            <div class="col-md-2">
+
+              <label for="">Identifier Type</label>
+              <span id="ident-error1" class="label label-danger hide small">Select type</span>
+              <select id="unique_identifier_opt" name = "select-test" class="form-control input-sm">
+               <option value="">Select</option>
+               <option value="Catalogue Number">Catalogue Number</option>
+               <option value="Model Number">Model Number</option>
+               <option value="Bar Code">Bar Code</option>
+             </select>
+           </div>
+           <div class="col-md-2">
+             <label for="">Identifier Value</label>
+             <span id="ident-error2" class="label label-danger hide small">Provide Value</span>
+             <input id="test" value="" size="15" class="form-control mrgn-rght-0 input-sm">
+           </div>
+           <div class="col-md-1 mrgn-rght-0">
+             <div class="mrgn-bttm-lg mrgn-rght-0 col-md-1"></div>
+             <button id="btn-test" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-plus small text-default"></span> Add</button>
+           </div> 
+         </div>
+       </fieldset>
+       <div class="col-md-5 mrgn-tp-md">
+        <dl class="dl-horizontal mrgn-bttm-0 mrgn-lft-md" id="result"></dl>
+      </div>
+      <div class="clearfix"></div>
+      <div class="disabled">
+        <h4 class="h5">Device Control Number(s)</h4>
+        <fieldset class="col-md-12">
+          <legend class="required h5 mrgn-tp-0">Add Control Number <strong class="required">(required)</strong></legend>
+          <div class="col-md-2">
+            <label for="">Control Type</label>
+            <select id="number_opt" name = "select-test" class="form-control input-sm">
+             <option value="">Select</option>
+             <option value="Lot Number">Lot Number</option>
+             <option value="Batch Number">Batch Number</option>
+             <option value="Serial Number">Bar Code</option>
+           </select>
+         </div>
+         <div class="col-md-2">
+           <label for="">Control Number(s)</label>
+           <input id="test-number" value="" size="15" class="form-control mrgn-rght-0 input-sm">
+         </div>
+         <div class="col-md-1 mrgn-rght-0">
+           <div class="mrgn-bttm-lg mrgn-rght-0 col-md-1"></div>
+           <button id="btn-test-number" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-plus small text-default"></span> Add</button>
+         </div> 
+         <div class="clearfix"></div>
+         <div class="col-md-5 mrgn-tp-md">
+          <dl class="dl-horizontal mrgn-bttm-0 mrgn-lft-md" id="result_test">
+            <dt>Lot Number(s)</dt>
+            <dd>123,345,567</dd>
+          </dl>
+        </div>
+      </fieldset>
+      </div>
+
+      <div class="col-md-5 mrgn-tp-md">
+        <dl class="dl-horizontal mrgn-bttm-0 mrgn-lft-md" id="result_number"></dl>
+      </div>
+      <div class="clearfix"></div>
+
+    </div>
+<div class="clearfix"></div>
+<div class="well mrgn-tp-lg">
+<h3 class="mrgn-tp-0">Device 2</h3>
+<p>....</p>
+</div>
+</div>
+</div><!--Pannel Body-->
+</div><!--Panne-->
+
+
+</main>
+<div id="footer"></div>
+<!--[if gte IE 9 | !IE ]><!-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.js"></script>
+<script src="./wet-boew/js/wet-boew.min.js"></script>
+<!--<![endif]-->
+<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+
+<![endif]-->
+<script src="./GCWeb/js/theme.min.js"></script>
+<script>
+  var counter =0;
+
+  $( "#btn-test" ).click(function( event ) {
+    var indent = $("#unique_identifier_opt option:selected" ).val();
+    var indent_val = $("#test").val();
+    if ($("#unique_identifier_opt option:selected" ).val() != '' && indent_val !="")
+    {
+      $("#ident-error1").attr('class', 'hide');
+      $("#ident-error2").attr('class', 'hide');
+      var unique_identifiers = '<dt class="">';
+      unique_identifiers = unique_identifiers + indent;
+      unique_identifiers = unique_identifiers + '</dt><dd><span class="mrgn-lft-lg">';
+      unique_identifiers = unique_identifiers + indent_val;
+      unique_identifiers = unique_identifiers + ' </span><button class="delete-test btn btn-default btn-xs pull-right"><span class="glyphicon glyphicon-remove small text-danger"></span> Remove</button> </dd>';
+      event.preventDefault();
+      //$("#unique_identifier_opt option:selected" ).prop('disabled', true);
+      $( "#result" )
+      .append(unique_identifiers)
+      .appendTo( "#result tdbody" );
+      counter++;
+
+      $("#unique_identifier_opt").val('');
+     // if (counter > 2)
+     // {
+    //   $(this).parent('div').parent('div.form-row').hide();
+    // }
+  }
+  else
+  {
+    $("#ident-error1").attr('class', 'label label-danger');
+    $("#ident-error2").attr('class', 'label label-danger');
+  }
+});
+
+
+  $('body').on('click', 'button.delete-test', function() {
+   $(this).parent('dd').remove();
+ });
+
+</script>
+
+<script> 
+  $(function(){
+    $("#header").load("header.html"); 
+ //$("#footer").load("footer.html"); 
+});
+</script>
+</body>
+</html>
