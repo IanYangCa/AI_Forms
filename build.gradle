@@ -1,6 +1,8 @@
+plugins {
+    id "org.sonarqube" version "2.2.1"
+}
 apply plugin: 'war'
 apply plugin: 'project-report'
-apply plugin: 'eclipse-wtp'
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
