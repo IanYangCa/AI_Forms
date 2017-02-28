@@ -1,0 +1,608 @@
+<!DOCTYPE html><!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Content page - Canada.ca</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<!-- Meta data -->
+<meta name="description" content="Web Experience Toolkit (WET) includes reusable components for building and maintaining innovative Web sites that are accessible, usable, and interoperable. These reusable components are open source software and free for use by departments and external Web communities">
+<!-- Meta data-->
+<!--[if gte IE 9 | !IE ]><!-->
+<link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
+<link rel="stylesheet" href="./GCWeb/css/theme.min.css">
+<!--<![endif]-->
+<!--[if lt IE 9]>
+<link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
+
+<link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
+<![endif]-->
+<!--[if lte IE 9]>
+
+
+<![endif]-->
+<noscript><link rel="stylesheet" href="./wet-boew/css/noscript.min.css" /></noscript>
+<link rel="stylesheet" href="./radar-custom/radar.css">
+<!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
+<script>dataLayer1 = [];</script>
+<!-- End Google Tag Manager -->
+</head>
+<body vocab="http://schema.org/" typeof="WebPage" class="design">
+  <div id="header"></div> 
+  <main role="main" property="mainContentOfPage" class="container">
+    <h1 property="name" id="wb-cont">Report Medical Device Incident </h1>
+    <p>Short description: form purpose, in what cases to use, etc. Lorem ipsum dolor sit amet, consectetur adipiscing elit. In venenatis eleifend magna vitae maximus. In in felis iaculis, tristique lectus tempor, fermentum libero. Praesent vestibulum vehicula lorem, a vehicula enim finibus fringilla. Cras dolor arcu, lobortis et orci at, dapibus egestas metus. Phasellus ut sem erat. Nulla egestas dui sed odio elementum consectetur. Nunc non viverra turpis. </p>
+    <p> <span class="glyphicon glyphicon-info-sign"></span> <a href="#centred-popup" data-wb-lbx='{"filter": "#test"}' aria-controls="centred-popup" class="wb-lbx" role="button">Help/Instructions</a></p>
+    <section id="centred-popup" class="mfp-hide modal-dialog modal-content overlay-def">
+      <header class="modal-header">
+        <h2 class="modal-title">Help/Instructions</h2>
+      </header>
+      <div class="modal-body">
+        <div id="lipsum">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. In venenatis eleifend magna vitae maximus. In in felis iaculis, tristique lectus tempor, fermentum libero. Praesent vestibulum vehicula lorem, a vehicula enim finibus fringilla. Cras dolor arcu, lobortis et orci at, dapibus egestas metus. Phasellus ut sem erat. Nulla egestas dui sed odio elementum consectetur. Nunc non viverra turpis. Cras a mattis turpis. Suspendisse augue enim, posuere at mi a, volutpat aliquam augue. Nullam dictum congue tortor. Cras fringilla et metus aliquam dapibus. Nam tempor magna ut rhoncus aliquet. Suspendisse sed purus semper, condimentum orci non, elementum magna. Sed et iaculis enim. Fusce mollis suscipit ante. Quisque ut massa et massa sagittis mattis imperdiet vel nunc. </p>
+        </div>
+      </div>
+    </section>
+    <div class="well">
+      <legend class="mrgn-bttm-sm mrgn-tp-0 mrgn-bttm-md">Load Report Data From Local File</legend>
+      <p class="mrgn-bttm-md mrgn-tp-0"><span class="label label-info">If you are starting a new report, <a href="#report-form">skip to the Form</a>. Use this option if you are viewing or editing a previously saved report.</span></p>
+      <p>Browse to select a <a class="wb-lbx" title="Example of inline content" href="#inline_content">.hcxs file</a>. When the file is selected, click on the Load Data to the Form button.</p>
+      <section id="inline_content" class="mfp-hide modal-dialog modal-content overlay-def">
+        <header class="modal-header">
+          <h2 class="modal-title">.hcxs file type</h2>
+        </header>
+        <div class="modal-body"> Short explanation ... </div>
+      </section>
+      <input type="file" class="bnt btn-default col-md-6 text-center" style="padding:6px; border-style: outset; border: 1px outset #dcdee1; border-radius: 4px;"/>
+      <div class="clearfix"></div>
+      <p class="mrgn-tp-md">
+        <button type="button" class="btn btn-default col-md-6" id="load-save"><span class = "glyphicon glyphicon-arrow-down"></span> Load Data to the Form</button>
+      </p>
+      <div class="clearfix"></div>
+    </div>
+    <h2 id="report-form">Medical Device Incident Report Form (MD-IM-0001.08)</h2>
+    <section class="alert alert-warning" id ="existing-report">
+      <p>You are working with a previosly submitted report. Health Canada Submission Number: 2017-02-03-000001</p>
+    </section>
+    <p class="mrgn-tp-md"><small><strong>Protected when completed and received by Health Canada.</strong></small></p>
+    <p>Submission size limit is 70 Mb. The limit will be verified automatically on submission.</p>
+    <section ><!--class="wb-inview bar-demo" data-inview="bottom-bar"-->
+      <div class="panel panel-default">
+        <div class="panel-body">
+          <div class="form-group">
+            <label class="required" id="lbl-purpose"> <span class="field-name">Report Purpose</span> <strong class="required small">(required)</strong> </label>
+            <p class="small">In square brackets are references to <a href="http://laws-lois.justice.gc.ca/eng/regulations/SOR-98-282/" target="_blank"><cite>Medical Device Regulations (MDR)</cite></a> <span class="glyphicon glyphicon-new-window"></span> (Opens in a new window)</p>
+            <select  class="form-control">
+              <option>Select</option>
+              <option>Preliminary report for incident in Canada (10-day) [MDR 60.(1)(a)(i)]</option>
+              <option>Preliminary report for incident in Canada (30-day) [MDR 60.(1)(a)(ii)]</option>
+              <option>Preliminary report for incident outside of Canada [MDR 60.(1)(b)]</option>
+              <option>Final report [MDR 61.(1)]</option>
+              <option>Incident report for devices authorized under Special Access [MDR 77]</option>
+              <option>Voluntary report</option>
+              <option>CMDSNet</option>
+            </select>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="reporter">
+    <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+    <h3>Reporter</h3>
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <div class="col-md-5 wb-eqht">
+          <div class="panel-body wb-eqht">
+            <fieldset >
+              <legend>Your Organization/Company</legend>
+              <div class="form-group">
+                <legend class="required h5 mrgn-tp-0">Type <spazn class="required">(required)</span></legend>
+                <div class="radio">
+                  <label><input type="radio" name="optradio" id="opt-mnf">Manufacturer</label>
+                </div>
+                <div class="radio">
+                 <label><input type="radio" name="optradio" id="opt-imp">Importer</label>
+               </div>
+               Importer on behalf of the manufacturer
+             </div>
+             <div class="form-group">
+              <label for="">Business Name (full legal name - no abbreviations)</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Address (number and street)</label>
+              <input type="email" class="form-control" id="" placeholder="" z/>
+            </div>
+            <div class="form-group">
+              <label for="">City</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Postal Code/Zip Code</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Country</label>
+              <select class="form-control" id="report-country">
+                <option value="">Select</option>
+                <option value="Canada">Canada</option>
+                <option value="US">United States</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </fieldset>
+          <div class="form-group">
+            <label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
+            <input class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" placeholder="999999-0000" maxlength="60" size="20" />
+          </div>
+        </div>
+      </div>
+      <div class=" col-md-6 pull-right">
+        <div class="panel-body">
+          <fieldset>
+            <legend>Your Representative Contact Info</legend>
+            <div class="form-group">
+              <label for="">Name (first name and last name)</label>
+              <input type="text" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="">Title</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Email</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Telephone (including area code) </label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+            <div class="form-group">
+              <label for="">Fax (including area code)</label>
+              <input type="email" class="form-control" id="" placeholder="" />
+            </div>
+          </fieldset>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><div class="clearfix"></div>
+<div id="importers">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Importer(s)</h3>
+  <div class="panel panel-default">
+    <div class="panel-body">
+     <fieldset >
+      <legend class="required h5 mrgn-tp-0">Are there known importers of the device? <span class="required">(required)</span></legend>
+      <div class="radio-inline">
+        <label><input type="radio" name="optradio">Yes</label>
+        <label class="mrgn-lft-lg"><input type="radio" name="optradio">No</label>
+        <div class="clearfix"></div>
+      </div>
+    </fieldset>
+    <fieldset  class="col-md-6 ">
+
+      <legend>Add Importer</legend>
+      <div class="form-group">
+        <label for="">Business Name (full legal name - no abbreviations)</label>
+        <input type="email" class="form-control" id="" name ="importer" placeholder="" />
+      </div>
+      <div class="form-group">
+        <label for="">Address (number and street)</label>
+        <input type="email" class="form-control" id="" placeholder="" />
+      </div>
+      <div class="form-group">
+        <label for="">City</label>
+        <input type="email" class="form-control" id="" placeholder="" />
+      </div>
+      <div class="form-group">
+        <label for="">Postal Code/Zip Code</label>
+        <input type="email" class="form-control" id="" placeholder="" />
+      </div>
+      <div class="form-group">
+        <label for="">Province/State</label>
+        <select class="form-control">
+          <option value="">Select</option>
+          <option>Canada</option>
+          <option>United States</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="">Country</label>
+        <select class="form-control">
+          <option value="">Select</option>
+          <option>Canada</option>
+          <option>United States</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <button id="add-imnporter" class="btn btn-primary btn-sm">Add to List of Importers</button>
+    </fieldset>
+    <ul class="col-md-5 mrgn-lft-md class="list-group"">
+     <h4 class="list-group-item-heading lead">List of Importers</h4>
+     <li class="list-group-item list-group-item-info"><h5 class="mrgn-bttm-md">TELEFLEX MEDICAL<a href="contact.html" class="btn btn-default btn-xs  pull-right mrgn-lft-sm"><span class="glyphicon glyphicon-remove mrgn-lft-sm text-danger"></span> Remove</a> <a href="contact.html" class="btn btn-default btn-xs pull-right mrgn-lft-sm"><span class="glyphicon glyphicon-pencil"></span> Edit</a></h5>
+      <p class="small">2917 Weck Drive, Research Triangle Park, 27709, NC, US</p></li>
+      <li class="list-group-item list-group-item-info"><h5 class="mrgn-bttm-md">TELEFLEX MEDICAL<a href="contact.html" class="btn btn-default btn-xs  pull-right mrgn-lft-sm"><span class="glyphicon glyphicon-remove mrgn-lft-sm text-danger"></span> Remove</a> <a href="contact.html" class="btn btn-default btn-xs pull-right mrgn-lft-sm"><span class="glyphicon glyphicon-pencil"></span> Edit</a></h5>
+        <p class="small">2917 Weck Drive, Research Triangle Park, 27709, NC, US</p></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="clearfix"></div>
+<div id="manufacturer">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Manufacturer</h3>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <fieldset  class="col-md-6 ">
+        <div class="form-group">
+          <label for="">Business Name (full legal name - no abbreviations)</label>
+          <input type="email" class="form-control" id="" name ="importer" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="">Address (number and street)</label>
+          <input type="email" class="form-control" id="" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="">City</label>
+          <input type="email" class="form-control" id="" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="">Postal Code/Zip Code</label>
+          <input type="email" class="form-control" id="" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="">Province/State</label>
+          <select class="form-control">
+            <option value="">Select</option>
+            <option>Canada</option>
+            <option>United States</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="">Country</label>
+          <select class="form-control">
+            <option value="">Select</option>
+            <option>Canada</option>
+            <option>United States</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+      </fieldset>
+
+    </div>
+  </div>
+</div>
+<div class="clearfix"></div>
+<div class="panel panel-default">
+  <div class="panel-body">
+    <form role="form" method="get" action="#">
+      <p class="pull-left col-md-6">Do you have contact information of the person who informed you about the incident?</p>
+      <div class="btn-group">
+        <button type="button" class="wb-toggle btn btn-sm btn-primary" data-toggle='{"selector": "#toggle1",  "type": "on"}'>Yes</button>
+        <button type="button" class="wb-toggle btn btn-sm btn-primary" data-toggle='{"selector": "#toggle1",  "type": "off"}'>No</button>
+      </div>
+      <div class="clearfix"></div>
+      <details id="toggle1" style="border:0">
+        <summary class="hide"></summary>
+        <!-- content -->
+        <fieldset>
+          <legend>Person who informed you of the incident</legend>
+          <div class="form-group">
+            <label for="">Complainant Type</label>
+            <select class="form-control">
+              <option>Select</option>
+              <option>Consumer</option>
+              <option>Health Care Provider</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="">Name (first name and last name)</label>
+            <input type="text" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="">Address</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label for="">City</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label for="">Postal Code/Zip Code</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label for="">Country</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label for="">Telephon</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+          <div class="form-group">
+            <label for="">Email</label>
+            <input type="email" class="form-control" id="" placeholder="" />
+          </div>
+        </fieldset>
+      </details>
+    </form>
+  </div>
+</div>
+</form>
+</div>
+</div>
+<div class="clearfix"></div>
+<div id="incident">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Incident</h3>
+  <form role="form" method="get" action="#">
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <div class="form-group">
+          <label for="">When did the incident occur</label>
+          <input type="text" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="">When were you made aware of the incident</label>
+          <input type="email" class="form-control" id="" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label for="">Type of environment where the incident occurred</label>
+          <select class="form-control">
+            <option>Option</option>
+            <option>Option</option>
+            <option>Option</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="">Province/State</label>
+          <select class="form-control">
+            <option value="">Select</option>
+            <option>Canada</option>
+            <option>United States</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="">Country where the incident occurred</label>
+          <select class="form-control">
+            <option>Option</option>
+            <option>Option</option>
+            <option>Option</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="">Describe the incident (required)</label>
+          <br>
+          <small>Characters remaining: 2000</small>
+          <textarea type="" class="form-control" id="" placeholder="" cols="90" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="">Describe patient and/or environmental factors that contributed to the incident</label>
+          <br>
+          <small>Characters remaining: 2000</small>
+          <textarea type="" class="form-control" id="" placeholder=""cols="90" rows="5"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="">Describe factors related to the device that contributed to the incident</label>
+          <br>
+          <small>Characters remaining: 2000</small>
+          <textarea type="" class="form-control" id="" placeholder="" cols="90" rows="5"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="clearfix"></div>
+  </form>
+</div>
+<div id="device">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Device Product</h3>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <h4>Device 1</h4>
+      <div class="form-group">
+        <label class="required">Device License Name <strong class="required">(required)</strong></label>
+        <input type="text"  class="form-control" size="70" />
+      </div>
+      <p><em>[Other device fields ...]</em></p>
+      <div id="product-importers">
+       <h5>Select Device Importers</h5>
+       <div class="checkbox">
+         <label><input type="checkbox" value="">TELEFLEX MEDICAL</label>
+       </div>
+       <div class="checkbox">
+       <label><input type="checkbox" value="">Some other importer</label>
+       </div>
+     </div>
+   </div>
+ </div>
+</div>
+
+<div id="investigation">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Investigation and Corrective Actions</h3>
+  <div class="panel panel-default">
+    <div class="panel-body">
+      <div class="form-group">
+        <label class="required">Investigative actions and timeline <strong class="required">(required)</strong> </label>
+        <br>
+        <span class="small">Characters remaining: 2000</span><br>
+        <textarea class="form-control" cols="120" rows="5"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Root cause </label>
+        <br>
+        <span class="small">Characters remaining: 2000</span><br>
+        <textarea class="form-control" cols="120" rows="5"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Corrective actions </label>
+        <br>
+        <span class="small">Characters remaining: 2000</span><br>
+        <textarea class="form-control" cols="120" rows="5"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="attachments">
+  <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation</a></p>
+  <h3>Attachments</h3>
+  <form class="form">
+    <div class="panel panel-default">
+      <div class="panel-body">
+        <p><strong>5 MB of allowed 70 MB</strong>
+          <progress value="5" max="70"><span class="wb-inv">66%</span></progress>
+        </p>
+        <div class="form-group">
+          <label>Document Type <strong class="required">(required)</strong></label>
+          <select class="form-control">
+            <option>Option
+            </select>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="exampleInputEmail1">Title</label>
+          <input type="input" class="form-control" id="exampleInputEmail1"/>
+        </div>
+        <div class="form-group">
+          <label for="exampleInputFile">File input</label>
+          <input type="file" id="exampleInputFile" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</form>
+<div class="clearfix"></div>
+<section class="alert alert-success" id="submit-confirmation">
+  <p class="lead">Your Report was successfully submitted:</p>
+  <ul>
+    <li>Assigned Case Number(s) is/are <strong>2017-000701</strong></li>
+    <li>Submission Number is <strong>2017-02-03-000005</strong></li>
+  </ul>
+  <p>Use the Case and Submission number(s) when communicating with Health Canada about your Report.</p>
+  <p><a href="#copy-save">Download and save a copy of submitted data</a>. You will need this copy .... </p>
+</section>
+<details class="panel" id="privacy">
+  <summary>Please read the Privacy Notice.</summary>
+  <p><small>The personal information you provide to Health Canada is governed in accordance with the <em>Privacy Act</em>. We only collect the information we need to administer the Medical Device 
+    Problem Reporting Program or surveillance activities for health products under Health Canada's mandate authorized under the <em>Food and Drugs Act</em>. </small> </p>
+    <p> <small> <strong>Purpose of collection:</strong> Personal information is used to contact manufacturer and importer representatives or health care providers who are required to report to Health Canada after a medical device incident as per <em>S. 59, 60, 61 of the Medical Devices Regulations</em>. 
+      For Canadian Medical Devices Sentinel Network (CMDSNet) reports, personal information is used to contact the reporter for additional information regarding the complaint, follow up or to discuss referring the complaint to another organization outside Health Canada. </small> </p>
+      <p> <small> <strong>Other uses or disclosures:</strong> In limited and specific situations, your personal information may be disclosed without your consent in accordance with subsection 8(2) of the <em>Privacy Act</em>. </small> </p>
+      <p> <small> <strong>For more information:</strong> This personal information collection is described in Info Source, available online at <a href="http://infosource.gc.ca/index-eng.asp" title="infosource.gc.ca (external link)">infosource.gc.ca</a>. Refer to the personal information bank HC PPU 415- Medical Devices Problem Reporting Program. </small> </p>
+      <p> <small> <strong>Your rights under the <em>Privacy Act</em>:</strong> In addition to protecting your personal information, the <em>Privacy Act</em> gives you the right to request access to and correction of your personal information. 
+        For more information about these rights, or about our privacy practices, please contact Health Canada's Privacy Management Division at 613-948-1219 or <a href="mailto:privacy-vie.privee@hc-sc.gc.ca" title="privacy-vie.privee@hc-sc.gc.ca (external link)">privacy-vie.privee@hc-sc.gc.ca</a>. You also have the right to file a complaint with the 
+        Privacy Commissioner of Canada if you think your personal information has been handled improperly. </small> </p>
+      </details>
+      <button class="btn btn-success pull-left mrgn-rght-lg mrgn-tp-md" id="submit-report">Submit Your Report to Health Canada</button>
+      <div class="pull-right alert alert-sm  alert-warning mrgn-tp-md"><p class="mrgn-tp-0 mrgn-bttm-0">Not ready to submit? You can <a href="#copy-save">download and save entered data</a> to complete your report later.</p></div>
+    </section>
+    <div class="clearfix"></div>
+    <div class="well well-sm"> 
+     <h3 id="copy-save" class="mrgn-tp-sm">Dawnload and Save your Medical Device Incident Report</h3>
+     <p>You must download and save a copy of data entered into the form to be able to:</p>
+     <ul>
+      <li>finalize your new report, or</li>
+      <li>submit an update or amendment to report that is already submitted, or</li>
+      <li>submit a final report.</li>
+    </ul>
+
+    <p>To save the file:</p>
+    <ol>
+      <li>Open Save Window:
+        <ul>
+          <li>For PC users: Right click on Save My Form.</li>
+          <li>For Mac users: hold down the CMD or CTRL key and click on Save My Form.</li>
+        </ul>
+      </li>
+      <li>From pop-up menu/drop down list, click on/select "Save as.../Save Link As".</li>
+      <li> When choosing a location on your computer, pick a folder you can easily find again.</li>
+    </ol>
+    <p><a class="btn btn-warning mrgn-rght-md" href="">Download Form Data <span class="glyphicon glyphicon-download-alt small" aria-hidden="true"></span> </a></p>
+  </div>
+    <div class="clearfix"></div>
+  <div>
+    <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#right-panel" aria-controls="right-panel" class="overlay-lnk" role="button">Form Navigation - Right Panel Sample</a></p>
+    <div class="clearfix"></div>
+     <p class="pull-right small"><span class="glyphicon glyphicon-list"></span> <a href="#bottom-bar" aria-controls="bottom-bar" class="overlay-lnk" role="button">Form Navigation - Bottom Panel Sample</a></p>
+  </div>
+  <div id ="footer"></div>
+  <!--[if gte IE 9 | !IE ]><!-->
+  <script src="./js/jquery/2.1.4/jquery.js"></script>
+  <script src="./wet-boew/js/wet-boew.min.js"></script>
+  <!--<![endif]-->
+<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+
+<![endif]-->
+<script src="./GCWeb/js/theme.min.js"></script>
+<script>
+  $("#existing-report").hide();
+  $("#load-save").click(function(){
+    $("#existing-report").toggle(700);
+  });
+
+  $("#submit-confirmation").hide();
+  $("#submit-report").click(function(){
+    $("#submit-confirmation").toggle(700);
+  });
+
+  $("#manufacturer").hide();
+  $("#importers").hide();
+  $("#product-importers").hide();
+
+  $("#opt-mnf").click(function(){
+   showImporters();
+ }); 
+
+$("#report-country").change(function(){
+  showImporters();
+});
+
+ $("#opt-imp").click(function(){
+  $("#importers").hide();
+  $("#product-importers").hide();
+  $("#manufacturer").show(700);
+});
+
+function showImporters()
+ {
+  $("#manufacturer").hide();
+  var selCountry = $("#report-country option:selected" ).val();
+  if (selCountry !='' && selCountry !='Canada')
+  {
+    $("#manufacturer").hide();
+    $("#importers").show(700);
+    $("#product-importers").show();
+  }
+  else
+  {
+    $("#importers").hide();
+    $("#product-importers").hide();
+  }
+}
+
+$(function(){
+  $("#header").load("header.html");
+    //$("#reporter").load("reporter.html");  
+    //$("#manufacturer").load("manufacturer.html");  
+    //$("#importer").load("importer.html");  
+    //$("#incident").load("incident.html");  
+   // $("#attachments").load("attachments.html");  
+   $("#footer").load("footer.html"); 
+ });
+</script>
+</body>
+</html>
