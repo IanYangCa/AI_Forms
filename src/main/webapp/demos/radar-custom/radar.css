@@ -4,9 +4,31 @@
         margin-right:15px !important;
       }
 
-      /*body
-      {
-        background-image: url("img/demo_watermark.png");
-        background-size: 35px; 
-        background-blend-mode: 
-      }*/
+    body.DEV, body.TEST, body.CATE, body.TRN, body.design,
+    div.DEV, div.TEST, div.CATE, div.TRN, div.design
+    {
+      background-size: 60px; 
+      background-repeat: repeat-y;
+      background-position: right;
+    }
+    body.DEV, div.DEV
+    {
+      background-image: url("img/dev.png") !important;
+    }
+    body.TEST, div.TEST
+    {
+      background-image: url("img/test.png") !important;
+    }
+    body.CATE, div.CATE
+    {
+      background-image: url("img/cate.png") !important;
+    }
+    body.TRN, div.TRN
+    {
+      background-image: url("img/training.png") !important;
+    }
+    body.design, div.design
+    {
+      background-image: url("img/design.png") !important;
+    }
+

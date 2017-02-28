@@ -1,0 +1,95 @@
+  <!DOCTYPE html>
+  <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+  <!--[if gt IE 8]><!-->
+  <html class="no-js" lang="en" dir="ltr">
+  <!--<![endif]--><head>
+  <meta charset="utf-8">
+  <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW)
+  wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+  <title>Report Medical Device Incident</title>
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <!-- Meta data -->
+  <meta name="description" content="">
+  <!-- Meta data-->
+  <!--[if gte IE 9 | !IE ]><!-->
+  <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
+  <link rel="stylesheet" href="./GCWeb/css/theme.min.css">
+  <!--<![endif]-->
+  <!--[if lt IE 9]>
+  <link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
+
+  <link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
+  <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+  <script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
+  <![endif]-->
+  <!--[if lte IE 9]>
+  <![endif]-->
+  <script src="Scripts/AC_ActiveX.js" type="text/javascript"></script>
+  <script src="Scripts/AC_RunActiveContent.js" type="text/javascript"></script>
+
+  <noscript>
+    <link rel="stylesheet" href="./wet-boew/css/noscript.min.css" />
+  </noscript>
+  <link rel="stylesheet" href="./radar-custom/radar.css">
+  <!-- Google Tag Manager DO NOT REMOVE OR MODIFY - NE PAS SUPPRIMER OU MODIFIER -->
+  <script>dataLayer1 = [];</script>
+  <!-- End Google Tag Manager -->
+</head>
+<body vocab="http://schema.org/" typeof="WebPage" class="design">
+  <div id="header"></div> 
+  <main role="main" property="mainContentOfPage" class="container">
+  <h1>Environment Indicator Demo</h1>
+    <main role="main" property="mainContentOfPage" class="container">
+    <div class="col-sm-1 DEV well mrgn-lft-md"><br><br><br><br><br><br><br><br><br><br><br><br></div>
+    <div class="col-sm-1 TEST well mrgn-lft-md"><br><br><br><br><br><br><br><br><br><br><br><br></div>
+    <div class="col-sm-1 CATE well mrgn-lft-md"><br><br><br><br><br><br><br><br><br><br><br><br></div>
+    <div class="col-sm-1 TRN well mrgn-lft-md"><br><br><br><br><br><br><br><br><br><br><br><br></div>
+</main>
+  </main>
+  <div id ="footer"></div>
+  <div id ="submit-confirmation">
+    <section class="alert alert-success" >
+      <p class="lead">Your Report was successfully submitted:</p>
+      <ul>
+        <li>Assigned Case Number(s) is/are <strong>2017-000701</strong></li>
+        <li>Submission Number is <strong>2017-02-03-000005</strong></li>
+      </ul>
+      <p>Use the Case and Submission number(s) when communicating with Health Canada about your Report.</p>
+      <p><a href="#copy-save">Download and save a copy of submitted data</a>. You will need this copy .... </p>
+    </section>
+  </div>
+
+  <!--[if gte IE 9 | !IE ]><!-->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.js"></script>
+  <script src="./wet-boew/js/wet-boew.min.js"></script>
+  <!--<![endif]-->
+  <!--[if lt IE 9]>
+  <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+
+  <![endif]-->
+  <script src="./GCWeb/js/theme.min.js"></script>
+  <script>
+
+    $( ":input" ).change(function() {
+     var val = $(this).val();
+     var name = "#" +  $(this).attr('name') + "_data";
+     $(name).text(val);
+   });
+
+    $( "#btnSubmit" ).click(function(event) {
+      event.preventDefault(); 
+      $("#name").val('');
+      var msg = $("#submit-confirmation").html();
+      $("#data-text").prepend(msg);
+      $("#testForm").attr('class', "hide disabled");
+      $("#data-text").attr('class', "");
+    });
+
+    $(function(){
+      $("#header").load("header.html");
+      $("#footer").load("footer.html"); 
+    });
+
+  </script>
+</body>
+</html>
