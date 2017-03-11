@@ -4,7 +4,6 @@ node () {
         sh './gradlew clean build'
     }
 
-
     parallel(
             sonarBranch: {
                 stage('Sonar analysis') {
