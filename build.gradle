@@ -9,10 +9,10 @@ targetCompatibility = 1.8
 
 group = 'hc.radar.forms'
 version = '9.0.' +
-        ( System.getenv('BUILD_NUMBER') ? System.getenv("BUILD_NUMBER") : 'DESKTOP-BUILD') +
+        ( System.getenv('BUILD_ID') ? System.getenv("BUILD_ID") : 'DESKTOP-BUILD') +
         ( System.getenv('RELEASE_NAME') ? '-' + System.getenv("RELEASE_NAME") : '' )
 
-def branch = ( System.getenv('GIT_BRANCH') ? System.getenv("GIT_BRANCH") : 'DESKTOP-BUILD')
+def branch = ( System.getenv('BRANCH_NAME') ? System.getenv("BRANCH_NAME") : 'DESKTOP-BUILD')
 def pull_request_no = System.getenv('CHANGE_ID')
 
 sonarqube {
