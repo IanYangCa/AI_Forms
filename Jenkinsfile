@@ -1,43 +1,39 @@
-node () {
-    stage('Initial clean & build') {
-        checkout scm
-        sh './gradlew clean build'
-    }
+pipeline {
+    agent any
 
-    parallel(
-            sonarBranch: {
-                stage('Sonar analysis') {
-                    sh './gradlew sonarqube'
-                }
-            },
-            documentationBranch: {
-                stage('Generate documentation') {
-                    sh './gradlew javadoc projectReport'
-                }
-            },
-            integrationBranch: {
-                stage('Integration tests') {
-                    sh './gradlew integration'
-                }
-            },
-            failFast: false
-    )
-
-    if (env.BRANCH_NAME == "master") {
-        stage('Publish to Artifactory') {
-            def server = Artifactory.server "default"
-            def rtGradle = Artifactory.newGradleBuild()
-            rtGradle.useWrapper = true
-            rtGradle.deployer repo: 'dev-local', server: server
-            rtGradle.resolver repo: 'dev', server: server
-
-            stage 'Gradle build'
-            def buildInfo = rtGradle.run rootDir: ".", buildFile: 'build.gradle', tasks: 'clean artifactoryPublish'
-
-            stage 'Publish build info'
-            server.publishBuildInfo buildInfo
-
+    stages {
+        stage('Initial clean & build') {
+            steps {
+                sh 'env'
+                checkout scm
+                sh './gradlew clean build'
+            }
         }
 
+        stage('Quality and documentation') {
+            steps {
+                parallel(
+                        sonar: {sh './gradlew sonarqube'},
+                        javaDoc: {sh './gradlew javadoc projectReport'},
+                        integration: {sh './gradlew integration'}
+                )
+            }
+        }
+
+        stage('Publish to Artifactory') {
+            when { environment name: 'BRANCH_NAME', value: 'master' }
+            steps {
+                script {
+                    def server = Artifactory.server "default"
+                    def rtGradle = Artifactory.newGradleBuild()
+                    rtGradle.useWrapper = true
+                    rtGradle.deployer repo: 'dev-local', server: server
+                    rtGradle.resolver repo: 'dev', server: server
+                    def buildInfo = rtGradle.run rootDir: ".", buildFile: 'build.gradle', tasks: 'clean artifactoryPublish'
+
+                    server.publishBuildInfo buildInfo
+                }
+            }
+        }
     }
 }
