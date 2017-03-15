@@ -298,7 +298,6 @@ return {
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first.';
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
-			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
 		{
@@ -443,6 +442,7 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+			$scope.documentAttachBullet2Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 		}
 		else if(language=="fr")
 		{
@@ -477,6 +477,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.documentAttachBullet2Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 		}
 	}
 }
@@ -723,6 +724,9 @@ angular.module('commonCtrl').directive('commonAttachDocument', function() {
 });
 angular.module('commonCtrl').directive('commonAttachDocumentTransport', function() {
 	return{templateUrl:'formTemplates/DocumentAttachingTransport.html'};
+});
+angular.module('commonCtrl').directive('commonAttachDocumentFood', function() {
+	return{templateUrl:'formTemplates/DocumentAttachingFood.html'};
 });
 angular.module('commonCtrl').directive('commonDocumentsNotAccepted', function() {
 	return{templateUrl:'formTemplates/DocumentsNotAccepted.html'};
@@ -979,7 +983,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.formIdentifierVal=commonCtrlLabels.formIdentifierVal_fr;
 				
 				
-				$scope.documentSizeTitle='Taille du document :';
+				$scope.documentSizeTitle='Taille des documents :';
 				$scope.documentSizeTitleBullet1=' La taille cumulative des documents ajoutés ne doit pas excéder 70 Mo.';
 				$scope.documentSizeTitleBullet2='';
 				$scope.documentNotAccepted='Documents qui ne sont pas acceptés :';
@@ -2544,9 +2548,9 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
 
-		numFileUploadMsg_fr :'Nombre de documents ajoutés :',
+		numFileUploadMsg_fr :'Nombre de documents téléchargés :',
 		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
-		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
+		maximumFileSizeMsg_fr:'(La taille maximale est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsgLbl_fr:'Sélectionnez un ou plusieurs documents',
 		fileNameMsg_fr:'Nom du fichier',
