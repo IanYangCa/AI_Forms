@@ -987,10 +987,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				
 				
 				$scope.documentSizeTitle='Taille des documents :';
-				$scope.documentSizeTitleBullet1=' La taille cumulative des documents ajoutés ne doit pas excéder 70 Mo.';
+				$scope.documentSizeTitleBullet1=' La taille cumulative des documents téléchargés ne doit pas excéder 70 Mo.';
 				$scope.documentSizeTitleBullet2='';
 				$scope.documentNotAccepted='Documents qui ne sont pas acceptés :';
-				$scope.documentNotAcceptedBullet1='Certains formats de fichiers  tels que .zip et .exe ne peuvent pas être ajoutés au formulaire en ligne.';
+				$scope.documentNotAcceptedBullet1='Certains formats de fichiers  tels que .zip et .exe ne peuvent pas être téléchargés au formulaire en ligne.';
 				$scope.documentRemove='Enlever un document :';
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
@@ -2444,16 +2444,16 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the online form.',		
-		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
+		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté de télécharger est un double d\'un document déjà téléchargé au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été téléchargé.',
 	
-		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
-		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
+		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté de télécharger est un double d\'un document déjà téléchargé au formulaire en ligne. Le document n\'a pas été téléchargé.',
+		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté de télécharger n\'a pas un format qui est accepté. Le document n\'a pas été téléchargé.',
+		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers téléchargés au formulaire en ligne dépasse les 70 Mo.',
 
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le document n\'a pas été ajouté.',
-		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté de télécharger a une taille plus de 70 Mo. Le document n\'a pas été téléchargé.',
+		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté de télécharger a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été téléchargé.',
 
-		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
+		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été téléchargé avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
