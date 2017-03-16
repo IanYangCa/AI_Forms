@@ -298,6 +298,7 @@ return {
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first.';
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 		}
 		else if(language=="fr")
 		{
@@ -442,7 +443,8 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-			$scope.documentAttachBullet2Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+			$scope.documentAttachBullet2Food='Give each document a title.';
 		}
 		else if(language=="fr")
 		{
@@ -477,7 +479,8 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
-			$scope.documentAttachBullet2Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
+		    $scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
+			$scope.documentAttachBullet2Food='Veuillez intituler chaque document téléchargé dans ce formulaire.';
 		}
 	}
 }
