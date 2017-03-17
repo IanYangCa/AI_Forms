@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<jnlp spec="1.0+"
+      href="http://was-tqa-uat:5080/i5server/i5client.jnlp?prop=/i5client/jnlp.properties&amp;connector=eu.eca.iuclid.common.communication.URLSerializedObjectConnection&amp;initHeap=64&amp;maxHeap=256"
+      codebase="http://was-tqa-uat:5080/i5server"
+      version="5.3.2"
+        >
+
+    <!--
+    ///////////////////////////////////////////////////////////////////////////////
+    //
+    // If this XML file is presented to you in the browser or a text editor
+    // your installation of Java WebStart is not correctly set up!
+    //
+    // Be sure that Java WebStart has been installed on your computer and
+    // check that the mime type 'application/x-java-jnlp-file' has been
+    // associated with the WebStart tool (javaws.exe or javaws respectively)
+    //
+    // (Generated: Tue Mar 27 13:41:53 EDT 2012)
+    ///////////////////////////////////////////////////////////////////////////////
+    -->
+
+    <information>
+        <title>IUCLID5(WAS-TQA-UAT 5080)</title>
+        <vendor>European Chemicals Agency</vendor>
+        <homepage href="http://www.iuclid.eu/"/>
+        <description>IUCLID5(WAS-TQA-UAT 5080)</description>
+        <icon href="images/start-button.png" width="48" height="48"/>
+
+        <!--
+        Disabled due to errors when JARs have been updated,
+        but the client still uses the old JNLP in the cache.
+        (Where new added JARs are not yet listed)
+        -->
+        <!--
+        <offline-allowed/>
+        -->
+    </information>
+
+    <security>
+        <all-permissions/>
+    </security>
+
+    <resources>
+        <!-- Define needed JRE version -->
+        <j2se version="1.6+" initial-heap-size="64M" max-heap-size="256M"/>
+
+        <!-- Define the URL from where to retrieve the client.properties file located on the server with global client properties for all clients -->
+        <property name="client.properties.url"
+                  value="http://was-tqa-uat:5080/i5server/client.properties?connector=eu.eca.iuclid.common.communication.URLSerializedObjectConnection"/>
+
+        <!-- Define the URL from where to retrieve the client.properties file with local client properties -->
+        <!--
+        <property name="jnlp.client.properties.url" value="file:///D:/Programme/IUCLID5/client.properties"/>
+		-->
+
+        <!-- Define the URL from where to retrieve the i5client.logging.properties file -->
+        <!--
+        <property name="jnlp.log4j.configuration" value="file:///D:/Programme/IUCLID5/i5client.logging.properties" />
+        -->
+
+        <!-- Provide information about the generation time of this JNLP descriptor (for debugging only) -->
+        <property name="client.jnlp.generation.time" value="Tue Mar 27 13:41:53 EDT 2012"/>
+
+        <!-- Provide information about the build time (for debugging only) -->
+        <property name="webstart.explicit_timestamp" value="Thu Nov 10 09:44:13 EST 2011"/>
+
+        <!-- If parameter 'mode' was given, a SystemProperty called 'client.start.mode' will be created here -->
+
+
+        <!-- Define also needed jar files -->
+        <jar href="i5client/jars/slf4j-api.jar" main="false"/>
+        <jar href="i5client/jars/glazedlists.jar" main="false"/>
+        <jar href="i5client/jars/jpf.jar" main="false"/>
+        <jar href="i5client/jars/jdom.jar" main="false"/>
+        <jar href="i5client/jars/validation.jar" main="false"/>
+        <jar href="i5client/jars/commons-codec.jar" main="false"/>
+        <jar href="i5client/jars/activation.jar" main="false"/>
+        <jar href="i5client/jars/slf4j-log4j12.jar" main="false"/>
+        <jar href="i5client/jars/serializer.jar" main="false"/>
+        <jar href="i5client/jars/commons-collections.jar" main="false"/>
+        <jar href="i5client/jars/jxl.jar" main="false"/>
+        <jar href="i5client/jars/i5common.jar" main="false"/>
+        <jar href="i5client/jars/balloontip.jar" main="false"/>
+        <jar href="i5client/jars/i5jpf.jar" main="false"/>
+        <jar href="i5client/jars/l2fprod-common-outlookbar.jar" main="false"/>
+        <jar href="i5client/jars/browserlauncher2.jar" main="false"/>
+        <jar href="i5client/jars/jaxen.jar" main="false"/>
+        <jar href="i5client/jars/swingx.jar" main="false"/>
+        <jar href="i5client/jars/xmlwriter.jar" main="false"/>
+        <jar href="i5client/jars/xmlenc.jar" main="false"/>
+        <jar href="i5client/jars/binding.jar" main="false"/>
+        <jar href="i5client/jars/xercesImpl.jar" main="false"/>
+        <jar href="i5client/jars/xalan.jar" main="false"/>
+        <jar href="i5client/jars/jh.jar" main="false"/>
+        <jar href="i5client/jars/looks.jar" main="false"/>
+        <jar href="i5client/jars/l2fprod-common-buttonbar.jar" main="false"/>
+        <jar href="i5client/jars/forms.jar" main="false"/>
+        <jar href="i5client/jars/HTMLEditorEnterprise.jar" main="false"/>
+        <jar href="i5client/jars/quartz.jar" main="false"/>
+        <jar href="i5client/jars/commons-httpclient.jar" main="false"/>
+        <jar href="i5client/jars/commons-logging.jar" main="false"/>
+        <jar href="i5client/jars/log4j.jar" main="false"/>
+        <jar href="i5client/jars/itext.jar" main="false"/>
+        <jar href="i5client/jars/commons-lang.jar" main="false"/>
+        <jar href="i5client/jars/xml-apis.jar" main="false"/>
+        <jar href="i5client/jars/jpf-boot.jar" main="false"/>
+        <jar href="i5client/jars/myswing.jar" main="false"/>
+        <jar href="i5client/jars/jazzy.jar" main="false"/>
+        <jar href="i5client/jars/iuclid5-jxpath-1.2.jar" main="false"/>
+        <jar href="i5client/jars/commons-beanutils.jar" main="false"/>
+        <jar href="i5client/jars/i5client.jar" main="true"/>
+        <jar href="i5client/jars/l2fprod-common-tasks.jar" main="false"/>
+        <jar href="i5client/jars/jcalendar.jar" main="false"/>
+        <jar href="i5client/jars/jdic.jar" main="false"/>
+        <jar href="i5client/jars/l2fprod-common-directorychooser.jar" main="false"/>
+
+
+        <!-- Define native libs -->
+        <nativelib href="i5client/jars/jdic-native.jar"/>
+
+
+        <!-- debugging options -->
+        <!--
+        Note: for debugging, go to system settings -> Java -> Extended -> Java Console
+              and select 'enable'
+        <property name="javaws.debug.0" value="+TraceSecurity"/>
+        <property name="javaws.debug.1" value="+TraceCache"/>
+        <property name="javaws.debug.2" value="+TraceDiskCache"/>
+        <property name="javaws.debug.3" value="+TraceDownload"/>
+        <property name="javaws.debug.4" value="+TraceXMLParsing"/>
+        -->
+
+    </resources>
+    <application-desc main-class="eu.eca.iuclid.client.ClientLauncher"/>
+</jnlp>
+

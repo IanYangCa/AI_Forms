@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE taglib
+        PUBLIC "-//Sun Microsystems, Inc.//DTD JSP Tag Library 1.1//EN"
+        "http://java.sun.com/j2ee/dtds/web-jsptaglib_1_1.dtd">
+
+<taglib>
+    <tlibversion>1.0</tlibversion>
+    <jspversion>1.1</jspversion>
+    <shortname>jndi</shortname>
+    <uri>http://radar.hc.gc.ca/taglib/jndi</uri>
+    <info>
+        Tag for displaying values from the JNDI tree
+    </info>
+    <tag>
+        <name>lookup</name>
+        <tagclass>hc.radar.app.util.JndiTag</tagclass>
+        <bodycontent>empty</bodycontent>
+        <info>Convert a JNDI path to a String</info>
+        <attribute>
+            <name>path</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+    <tag>
+        <name>setvalue</name>
+        <tagclass>hc.radar.app.util.JndiSetTag</tagclass>
+        <bodycontent>empty</bodycontent>
+        <info>Sets a JNDI value into the page context</info>
+        <attribute>
+            <name>path</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+        <attribute>
+            <name>variable</name>
+            <required>true</required>
+            <rtexprvalue>true</rtexprvalue>
+        </attribute>
+    </tag>
+</taglib>

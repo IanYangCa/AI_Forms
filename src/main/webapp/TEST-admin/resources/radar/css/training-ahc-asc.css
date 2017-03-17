@@ -1,0 +1,524 @@
+/* CLF 2.0 TEMPLATE VERSION 1.04 | VERSION 1.04 DU GABARIT NSI 2.0 */
+
+a:link {
+    color: #347C17;
+}
+
+a:visited {
+    color: #347C17;
+}
+
+/* INSTITUTIONAL BANNER CSS BE/*COLOUR CLASS'S */
+GINS | DEBUT DU CSS DE LA BANNIERE INSTITUTIONNELLE *
+
+/
+div.banner {
+    background-color: #090;
+
+}
+
+/* INSTITUTIONAL BANNER CSS ENDS | FIN DU CSS DE LA BANNIERE INSTITUTIONNELLE */
+
+/***********START NEW************************************/
+
+/* GENERAL NAVIGATION CSS BEGINS | DEBUT DU CSS DE NAVIGATION GENERALE */
+div.left h2.nav, div.left h2.nav a:link, div.left h2.nav a:visited, div.left div.h2nav, div.left div.h2nav a:link, div.left div.h2nav a:visited, div.left p.h2nav, div.left p.h2nav a:link, div.left p.h2nav a:visited {
+    background-color: #4AA02C;
+    color: #4FD520;
+}
+
+div.right h2.nav, div.right h2.nav a:link, div.right h2.nav a:visited, div.right div.h2nav, div.right div.h2nav a:link, div.right div.h2nav a:visited, div.right p.h2nav, div.right p.h2nav a:link, div.right p.h2nav a:visited {
+    background-color: #090;
+}
+
+/* GENERAL NAVIGATION CSS ENDS | FIN DU CSS DE NAVIGATION GENERALE */
+
+/* SIDE MENU CSS BEGINS | DEBUT DU CSS DU MENU LATERAL */
+div.left ul.nav li div.menucontent {
+    background: #347C17;
+}
+
+div.right ul.nav li div.menucontent {
+    background: #4AA02C;
+}
+
+div.left ul.nav li div.menucontent_readonly {
+    background: #616D7E;
+}
+
+div.right ul.nav li div.menucontent_readonly {
+    background: #616D7E;
+}
+
+div.left ul.nav ul.nav a.menulink, div.left ul.nav div.menucontent a.menulink {
+    border-top: 1px solid #fff;
+    border-bottom: 1px solid #4E9258;
+    background-color: #347C17;
+}
+
+div.left ul.nav ul.nav a.menulink_readonly, div.left ul.nav div.menucontent_readonly a.menulink_readonly {
+    border-top: 1px solid #98AFC7;
+    border-bottom: 1px solid #463E3F;
+    background-color: #657383;
+}
+
+div.right ul.nav ul.nav a.menulink, div.right ul.nav div.menucontent a.menulink {
+    border-top: 1px solid #d0dee5;
+    border-bottom: 1px solid #a7b8c1;
+    background-color: #4AA02C;
+    color: #4FD520;
+}
+
+div.right ul.nav ul.nav a.menulink_readonly, div.right ul.nav div.menucontent_readonly a.menulink_readonly {
+    border-top: 1px solid #98AFC7;
+    border-bottom: 1px solid #463E3F;
+    background-color: #657383;
+    color: #4FD520;
+}
+
+ul.nav li.submenu {
+    margin: 0;
+    padding: 2px 0px 1px 0px;
+    vertical-align: middle;
+    border-bottom: 1px solid #4E9258;
+    border-top: 1px solid #fff;
+    color: white;
+    font-weight: bold;
+    font-size: 100%;
+    width: 150px;
+    background-color: #4E9258;
+}
+
+/*#77896C light green*/
+ul.nav li.submenuSearch {
+    margin: 0;
+    padding: 2px 0px 1px 0px;
+    vertical-align: middle;
+    border-bottom: 1px solid #4E9258;
+    border-top: 1px solid #fff;
+    color: white;
+    font-weight: bold;
+    font-size: 100%;
+    width: 150px;
+    background-color: #4E9258;
+}
+
+ul.nav li.submenu_readonly {
+    margin: 0;
+    padding: 2px 0px 1px 0px;
+    vertical-align: middle;
+    border-bottom: 1px solid #463E3F;
+    border-top: 1px solid #98AFC7;
+    color: white;
+    font-weight: bold;
+    font-size: 100%;
+    width: 150px;
+    background-color: #657383;
+}
+
+ul.nav li.submenu:hover {
+    background: none repeat scroll 0 0 #4FD520;
+    border-bottom: 1px solid #4FD520;
+    border-top: 1px solid #4FD520;
+}
+
+ul.nav ul.submenuItem {
+    display: none;
+}
+
+/*This grey class must remain or colour CSS will override it*/
+div ul.nav ul.nav ul.nav2 a.menulink, div ul.nav ul.nav ul.nav2 strong {
+    color: #000;
+    border-top: 1px solid #EEE;
+    border-bottom: 1px solid #c4c4c4;
+    border-right: 1px solid #c4c4c4;
+    border-left: 1px solid #c4c4c4;
+    background-color: #DDD;
+}
+
+div ul.nav ul.nav a.menulink:hover, div ul.nav div.menucontent a.menulink:hover {
+    text-decoration: none;
+    background: #4FD520;
+    border-top: 1px solid #4FD520;
+    border-bottom: 1px solid #4FD520;
+}
+
+div ul.nav ul.nav a.menulink_readonly:hover, div ul.nav div.menucontent_readonly a.menulink_readonly:hover {
+    text-decoration: none;
+    background: #565051;
+    border-top: 1px solid #565051;
+    border-bottom: 1px solid #565051;
+}
+
+div.right ul.nav ul.nav a.menulink:hover, div.right ul.nav div.menucontent a.menulink:hover {
+    text-decoration: none;
+    background: #b3c6d0;
+    border-top: 1px solid #bcced7;
+    border-bottom: 1px solid #bcced7;
+}
+
+div.right ul.nav ul.nav a.menulink_readonly:hover, div.right ul.nav div.menucontent_readonly a.menulink_readonly:hover {
+    text-decoration: none;
+    background: #565051;
+    border-top: 1px solid #565051;
+    border-bottom: 1px solid #565051;
+}
+
+div ul.nav ul.nav ul.nav2 a.menulink:hover {
+    text-decoration: none;
+    background: #C4C4C4;
+    border-top: 1px solid #bcced7;
+    border-bottom: 1px solid #bcced7;
+}
+
+div ul.nav ul.nav ul.nav2 a.menulink_readonly:hover {
+    text-decoration: none;
+    background: #6D7B8D;
+    border-top: 1px solid #bcced7;
+    border-bottom: 1px solid #bcced7;
+}
+
+div ul.nav ul.nav a.menulink:focus, div ul.nav div.menucontent a.menulink:focus {
+    background: #4FD520;
+    border-top: 1px solid #4FD520;
+    border-bottom: 1px solid #4FD520;
+}
+
+div.prodis {
+    background-color: #4AA02C;
+}
+
+/* SIDE MENU CSS ENDS | FIN DU CSS DU MENU LATERAL */
+
+/* CONTENT CSS BEGINS | DEBUT DU CSS DU CONTENU */
+div.center h2, h3, h4, h5, h6 {
+    color: #347C17;
+}
+
+div.colLayout div.center h1, div.core div.center h1 {
+    background: #347C17 no-repeat top right;
+}
+
+div.center h3 {
+    border-bottom: #4AA02C solid 2px
+}
+
+div.center h4 {
+    border-bottom: #4AA02C dotted 2px
+}
+
+div.center a:link {
+    color: #347C17;
+}
+
+div.center a:visited {
+    color: #347C17;
+}
+
+div.blackborder {
+    border: solid #347C17 1px;
+}
+
+div#subjectHeader {
+    background: url(<%=request.getContextPath() % > /resources/ radar /images/ ahc-asc / subject-sujet-bg . gif);
+    color: #4FD520;
+    font-weight: bold
+}
+
+div#subjectHeader strong {
+    color: #4FD520;
+    background-color: #4AA02C;
+    background-image: url(<%=request.getContextPath() % > /resources/ radar /images/ ahc-asc / subject-sujet . gif);
+}
+
+h1#subjectHeader {
+    background-color: #347C17
+}
+
+#tools a {
+    color: #347C17;
+}
+
+/* CONTENT CSS ENDS | FIN DU CSS DU CONTENU */
+
+div.bannerBigText {
+    text-align: center;
+    min-height: 5px;
+    margin-top: 1px;
+    padding-bottom: 1px;
+    color: #347C17;
+    font-size: 110%;
+    font-weight: bold;
+
+}
+
+/* HEADER CSS BEGINS | DEBUT DU CSS DU HAUT DE LA PAGE */
+.header {
+    height: 125px;
+    vertical-align: bottom;
+    color: #ffffff;
+    text-align: center;
+    background-position: bottom left;
+    background-repeat: repeat-x;
+}
+
+div.headerline {
+    width: 100%;
+    clear: both;
+    margin-top: 7px;
+    min-height: 7px;
+    background-color: #347C17;
+    height: 7px;
+    margin-bottom: 1px;
+}
+
+div.head1, div.head2, div.head3 {
+    float: left;
+    min-width: 6.6em;
+    margin: 0;
+    padding: 0;
+}
+
+div.head1 {
+    width: 25%;
+    text-align: left;
+}
+
+div.head2 {
+    width: 49.5%;
+    text-align: center;
+}
+
+div.head3 {
+    width: 25%;
+    text-align: right;
+}
+
+.banner {
+    width: 100%;
+}
+
+/* FOOTER CSS BEGINS | DEBUT DU CSS DU PIED DE LA PAGE */
+
+div.footer div.footerline {
+    background-color: #347C17;
+}
+
+div.footer a:link, div.footer a:visited, div.center div.footer a:link, div.center div.footer a:visited, div.center div.topPage a:link, div.center div.topPage a:visited, div.center p.topPage a:link, div.center p.topPage a:visited {
+    color: #347C17;
+}
+
+div.footer {
+    width: 100%;
+    clear: both;
+    font-size: 10.0pt;
+    margin-top: 5px;
+    height: 4.69em;
+    min-height: 40px;
+    background-color: #FFF;
+}
+
+div.footer div.footerline {
+    color: #FFF;
+    height: 7px;
+    min-height: 7px;
+    margin-bottom: 7px;
+}
+
+/* FOOTER CSS ENDS | FIN DU CSS DU PIED DE LA PAGE */
+
+/* LIST UTILITY CSS BEGINS | DEBUT DU CSS D'UTILITE DE LISTE */
+ul.subjectBullet {
+}
+
+/*COLOUR CLASS'S */
+.subjectColour {
+    color: #347C17;
+}
+
+.subjectDarkColour {
+    color: #4FD520;
+}
+
+/*BACKGROUND COLOUR CLASS'S */
+.subjectBG, table tr.subjectBG td, table tr.subjectBG th {
+    background-color: #347C17;
+    color: #FFF;
+}
+
+.lightsubjectBG, table tr.lightsubjectBG td, table tr.lightsubjectBG th {
+    background-color: #4AA02C;
+    color: #FFF;
+}
+
+.darksubjectBG, table tr.darksubjectBG td, table tr.darksubjectBG th {
+    background-color: #4FD520;
+    color: #FFF;
+}
+
+/* BORDER CLASS'S */
+.borderSubject {
+    border: 1px solid #347C17;
+}
+
+/* FORM TAGS */
+legend {
+    background: #347C17;
+}
+
+fieldset {
+    border: 1px solid #347C17;
+}
+
+input.subject, p.submit input, #close {
+    background: #347C17;
+    border-top: 2px solid #347C2C;
+    border-left: 2px solid #347C2C;
+    border-right: 2px solid #347235;
+    border-bottom: 2px solid #347235;
+    color: #FFF;
+}
+
+table.subject th {
+    background: #347C17;
+    color: #FFF;
+}
+
+div.center h2.promotion {
+    color: #4FD520;
+    background: none;
+    background-color: #4AA02C;
+}
+
+/* In this topic style */
+div.topic ul {
+}
+
+div.topic p {
+    color: #4FD520;
+}
+
+/* publications */
+.next, .previous, .toc {
+    border: 1px solid #4AA02C;
+}
+
+.quickLinks p, .quickLinks p a {
+    background-color: #347C17
+}
+
+div.HighlightFloat2 p#header, div.HighlightFloat2 p.header {
+    background: #4AA02C no-repeat left top;
+    color: #4FD520;
+}
+
+div.HighlightFloat2 p {
+    color: #4FD520;
+}
+
+div.HighlightFloat2 p.second {
+    color: #4FD520;
+}
+
+div.HighlightFloat2 ul {
+}
+
+div.HighlightFloat2 ul li a {
+    color: #4FD520;
+!important;
+}
+
+div.highlightFloat, p.highlightFloat {
+    border: 1px solid #347C17
+}
+
+/* top nav for applications */
+ul.topnav li {
+    background-color: #4AA02C;
+}
+
+ul.topnav li a {
+    color: #4FD520 !important
+}
+
+ul.topnav li a:hover {
+    background: #347C17;
+    color: #fff
+}
+
+div.center h2.promotion {
+    color: #4FD520;
+    background: none;
+    background-color: #4AA02C;
+}
+
+/* date format */
+div.date ul {
+}
+
+/* hover boxes for months, a-z listing etc */
+ul.alpha li a {
+    color: #347C17 !important;
+}
+
+ul.alpha li a:hover {
+    background: #369;
+}
+
+.button-container {
+    color: #347C17;
+
+}
+
+#userSearchResult .button-container, #assessmentList .button-container {
+    margin-top: 20px;
+    float: left;
+}
+
+.button-container table {
+    border: none;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: auto;
+}
+
+.button-container table td {
+
+}
+
+.button-container div {
+    display: inline;
+    vertical-align: bottom;
+}
+
+.button-container input {
+    padding: 2px 15px;
+    background-color: #ffffff;
+    color: #347C17;
+    border: 1px solid #AFAFBF;
+}
+
+.button-container2 input {
+    color: #347C17;
+    border: 0px none #7F7F7F;
+    cursor: pointer;
+    cursor: hand;
+    background-color: transparent;
+    text-decoration: underline;
+
+}
+
+.button-container a {
+    padding: 2px 15px;
+    text-decoration: none;
+    display: inline-block;
+    background-color: #ffffff;
+    color: #347C17;
+    border: 2px solid #7F7F7F;
+}
+
+.cpirs-menu-container .logged-in-user-area {
+    border: 1px solid #347C17;
+    padding: 5px;
+}
+

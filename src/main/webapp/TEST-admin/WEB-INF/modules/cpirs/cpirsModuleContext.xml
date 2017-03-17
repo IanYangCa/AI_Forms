@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+       xmlns:rabbit="http://www.springframework.org/schema/rabbit"
+
+
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+			http://www.springframework.org/schema/mvc
+			http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-3.0.xsd
+           
+                  http://www.springframework.org/schema/rabbit
+     http://www.springframework.org/schema/rabbit/spring-rabbit-1.0.xsd">
+
+
+    <mvc:annotation-driven/>
+
+    <context:annotation-config/>
+
+    <context:component-scan base-package="hc.radar.app.controller"/>
+
+    <mvc:interceptors>
+        <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor">
+            <property name="paramName" value="lang"/>
+        </bean>
+    </mvc:interceptors>
+
+
+    <bean id="cpirsViewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix">
+            <value>/WEB-INF/modules/</value>
+        </property>
+        <property name="suffix" value=".jsp"/>
+        <property name="order" value="1"></property>
+    </bean>
+
+    <!-- Url Handler mapping -->
+    <bean id="cpirsHandlerMapping" class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+
+        <property name="interceptors">
+            <list>
+                <ref bean="localeChangeInterceptor"/>
+            </list>
+        </property>
+
+        <property name="mappings">
+            <props>
+                <prop key="index.htm">homeController</prop>
+                <prop key="/error.htm">jspUrlHandlerMappingController</prop>
+                <prop key="/pagenotfound.htm">jspUrlHandlerMappingController</prop>
+                <prop key="/accessDenied.htm">jspUrlHandlerMappingController</prop>
+                <prop key="/login.htm">jspUrlHandlerMappingController</prop>
+                <prop key="/home.htm">jspUrlHandlerMappingController</prop>
+                <prop key="/overload.htm">jspUrlHandlerMappingController</prop>
+
+                <prop key="/app/canary*">canaryController</prop>
+
+                <prop key="/app/user.htm">userController</prop>
+                <prop key="/app/userprofile*">userProfileController</prop>
+                <prop key="/changePassword*">passwordChangeController</prop>
+                <prop key="/app/mycase*">myCaseController</prop>
+
+                <prop key="/app/casesearch_advanced.htm">caseSearchControllerAdvanced</prop>
+                <prop key="/app/casesearch_quick.htm">caseSearchControllerQuick</prop>
+
+
+                <prop key="/app/casesearchresult.htm">caseSearchResultController</prop>
+
+                <prop key="/app/caseview.htm">caseViewController</prop>
+                <prop key="/app/caseedit_casemeta.htm">caseEdit_CaseMetaController</prop>
+                <prop key="/app/caseedit_casecategory.htm">caseEdit_CaseCategoryController</prop>
+                <prop key="/app/caseedit_casegovernance.htm">caseEdit_CaseGovernanceController</prop>
+
+                <prop key="/app/caseedit_productcategory.htm">caseEdit_ProductCategoryController</prop>
+
+                <prop key="/app/caseedit_casenote.htm">caseEdit_CaseNoteController</prop>
+                <prop key="/app/caseedit_casecontact.htm">caseEdit_CaseContactController</prop>
+                <prop key="/app/caseedit_caseproduct.htm">caseEdit_CaseProductController</prop>
+                <prop key="/app/caseedit_caseproductreference.htm">caseEdit_CaseProductReferenceController</prop>
+                <prop key="/app/caseedit_casecontactreference.htm">caseEdit_CaseContactReferenceController</prop>
+                <prop key="/app/caseedit_contactnote.htm">caseEdit_ContactNoteController</prop>
+                <prop key="/app/caseedit_productnote.htm">caseEdit_ProductNoteController</prop>
+
+                <prop key="/app/caseedit_doc.htm">caseEdit_InternalDocController</prop>
+                <prop key="/app/caseedit_externaldoc.htm">caseEdit_ExternalDocController</prop>
+
+                <prop key="/app/mytimer*">myTimerController</prop>
+                <prop key="/app/timerview*">timerViewController</prop>
+                <prop key="/app/timeredit_timerdetails.htm">timerEdit_TimerDetailsController</prop>
+                <prop key="/app/timerdelete*">timerDeleteController</prop>
+
+                <prop key="/app/merge_contact.htm">mergeContactController</prop>
+                <prop key="/app/merge_product.htm">mergeProductController</prop>
+
+                <prop key="/app/weightedsearch_contact.htm">weightedSearch_ContactController</prop>
+                <prop key="/app/weightedsearch_product.htm">weightedSearch_ProductController</prop>
+                <prop key="/app/caseArchiveWizard.htm">caseArchiveWizardController</prop>
+                <prop key="/app/archiveWizard_ProductOtherNames.htm">caseArchiveWizardController</prop>
+                <prop key="/app/archiveWizard_ProductSpecification_Error.htm">caseArchiveWizardController</prop>
+                <prop key="/app/archiveWizard_SubjectUnsupported_Error.htm">caseArchiveWizardController</prop>
+                <prop key="/app/archiveWizard_Ingredient_Error.htm">caseArchiveWizardController</prop>
+                <prop key="/app/archiveWizard_ProductSpecification_Summary.htm">caseArchiveWizardController</prop>
+                <prop key="/app/caseedit_caseresource.htm">caseEdit_CaseResourceController</prop>
+
+                <prop key="/app/category*">categoryController</prop>
+                <prop key="/app/tracking*">trackingController</prop>
+
+<!--                 <prop key="/app/casesummary.htm">caseSummaryController</prop> -->
+
+                <prop key="/app/caseedit_productspecification.htm">caseEdit_ProductSpecificationController</prop>
+                <prop key="/app/caseedit_caseclone.htm">caseEdit_CaseCloneController</prop>
+
+                <prop key="/app/caseedit_caselink.htm">caseEdit_CaseLinkController</prop>
+                <prop key="/app/caseedit_casedelink.htm">caseEdit_CaseDeLinkController</prop>
+                <prop key="/app/caseedit_casesync.htm">caseEdit_CaseSyncController</prop>
+                <prop key="/app/caseedit_casedesync.htm">caseEdit_CaseDeSyncController</prop>
+                <prop key="/app/caseedit_casedelete.htm">caseEdit_CaseDeleteController</prop>
+
+                <prop key="/app/caseedit_productothername.htm">caseEdit_ProductOtherNameController</prop>
+
+                <prop key="/app/caseedit_productothername.htm">caseEdit_ProductOtherNameController</prop>
+
+                <prop key="/app/casetombstone.htm">caseTombstoneController</prop>
+                <prop key="/app/alertsubscription.htm">alertSubscriptionController</prop>
+                <!-- Subject -->
+                <prop key="/app/subjectdefinition.htm">subjectDefinitionController</prop>
+                <prop key="/app/caseSubjectCategory.htm">caseSubjectCategoryController</prop>
+                <prop key="/app/caseSubjectSubjectX.htm">caseSubjectSubjectXController</prop>
+                <prop key="/app/caseSubjectSubstance.htm">caseSubjectSubstanceController</prop>
+
+                <prop key="/app/formmanagement.htm">formManagementController</prop>
+                <prop key="/app/templatemanager.htm">templateManagerController</prop>
+              
+                <prop key="/app/caseedit_casenumbercrosswalk.htm">caseNumberCrossWalkController</prop>
+                <prop key="/app/caseedit_casenumberlaunchpad.htm">caseNumberLaunchPadController</prop>
+                
+                <!-- <prop key="/app/report.htm">reportController</prop>
+                <prop key="/app/export.htm">exportController</prop>
+                <prop key="/app/casesearch_export.htm">caseSearchExportController</prop>
+                <prop key="/app/casesearchresultexport.htm">caseSearchResultExportController</prop> -->
+
+            </props>
+        </property>
+
+    </bean>
+
+    <!-- Url to jsp file mappins  -->
+    <bean id="jspUrlHandlerMappingController" class="hc.radar.app.controller.JspUrlHandlerMappingController">
+        <property name="mappings">
+            <props>
+                <prop key="/error.htm">error</prop>
+                <prop key="/pagenotfound.htm">pageNotFound</prop>
+                <prop key="/login.htm">loginForm</prop>
+                <prop key="/home.htm">home</prop>
+                <prop key="/overload.htm">overload</prop>
+                <prop key="/accessDenied.htm">accessDenied</prop>
+            </props>
+        </property>
+    </bean>
+
+    <!-- Controllers -->
+    <bean id="homeController" class="hc.radar.app.controller.HomeController"/>
+
+    <bean id="userController" class="hc.radar.app.controller.UserController">
+        <property name="userService" ref="userService"/>
+        <property name="passwordEncoder" ref="passwordShaEncoder"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <!--  
+        <property name="commonDao" ref="commonDao"/>  
+        -->
+    </bean>
+
+    <bean id="caseNumberCrossWalkController" class="hc.radar.app.controller.CaseNumberCrossWalkController"/>
+    <bean id="caseNumberLaunchPadController" class="hc.radar.app.controller.CaseNumberLaunchPadController"/>
+
+    <bean id="caseViewController" class="hc.radar.app.controller.CaseViewController">
+        <property name="primaryContactYes" value="52455"/>
+        <property name="primaryContactNo" value="52456"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="incidentDao" ref="incidentDao"/>
+        <property name="noteDao" ref="noteDao"/>
+        <property name="bringForwardDao" ref="bringForwardDao"/>
+        <property name="userDao" ref="userDao"/>
+        <property name="resourceDao" ref="resourceDao"/>
+        <property name="caseService" ref="caseService"/>
+        <!-- <property name="accessHelper" ref="accessHelper"/>-->
+        <property name="notesHelper" ref="notesHelper"/>
+        <!--  <property name="caseDocDao" ref="caseDocDao"/> -->
+        <property name="documentsDao" ref="documentsDao"/>
+        <property name="caseHelper" ref="caseHelper"/>
+        <property name="contactDao" ref="contactDao"/>
+        <property name="resourceHelper" ref="resourceHelper"/>
+        <property name="productService" ref="productService"/>
+        <property name="contactReferenceService" ref="contactReferenceService"/>
+        <property name="productOtherNameDao" ref="productOtherNameDao"/>
+        <property name="productIngredientDao" ref="productIngredientDao"/>
+    </bean>
+
+    <bean id="popController" class="hc.radar.app.controller.pop.PopController">
+        <property name="notesHelper" ref="notesHelper"/>
+    </bean>
+    
+    <bean id="userProfileController" class="hc.radar.app.controller.UserProfileController">
+        <property name="userService" ref="userService"/>
+        <property name="passwordEncoder" ref="passwordShaEncoder"/>
+    </bean>
+
+    <bean id="passwordChangeController" class="hc.radar.app.controller.PasswordChangeController">
+        <property name="userService" ref="userService"/>
+        <property name="passwordEncoder" ref="passwordShaEncoder"/>
+        <property name="providerManager" ref="authenticationManager"/>
+    </bean>
+
+    <bean id="categoryController" class="hc.radar.app.controller.CategoryController">
+        <property name="categoryService" ref="categoryService"/>
+        <property name="commandClass">
+            <value>hc.radar.app.controller.CategoryFormBean</value>
+        </property>
+    </bean>
+
+    <!-- R4 -->
+    <bean id="caseEdit_CaseMetaController" class="hc.radar.app.controller.CaseEdit_CaseMetaController">
+        <property name="caseTypeRoot" value="690"/>
+        <property name="caseActivityRoot" value="16"/>
+        <property name="caseStatusRoot" value="50"/>
+        <property name="caseOutcomeRoot" value="56"/>
+        <property name="casePriorityRoot" value="864"/>
+        <property name="caseAssignGroupRoot" value="1"/>
+        <property name="caseService" ref="caseService"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="caseNumberHelper" ref="caseNumberHelper"/>
+        <property name="caseEdit_CaseContactController" ref="caseEdit_CaseContactController"/>
+        <property name="resourceHelper" ref="resourceHelper"/>
+        <property name="caseHelper" ref="caseHelper"/>
+        <property name="notesHelper" ref="notesHelper"/>
+    </bean>
+    <bean id="caseEdit_CaseDispositionController" class="hc.radar.app.controller.CaseEdit_CaseDispositionController">
+        <property name="caseTypeRoot" value="690"/>
+        <property name="caseActivityRoot" value="548552"/>
+        <property name="caseFunctionRoot" value="548551"/>
+        <property name="caseActionRoot" value="6"/>
+        <property name="caseService" ref="caseService"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="notesHelper" ref="notesHelper"/>  
+    </bean>
+    <bean id="caseSubjectSubstanceController" class="hc.radar.app.controller.CaseSubjectSubstanceController">
+        <property name="substanceRegulatoryTypeRoot" value="526066"/>
+        <property name="substanceRegulatoryStatusRoot" value="526065"/>   
+    </bean>
+
+    <!-- R4.1.0 -->
+<!--     <bean id="caseSummaryController" class="hc.radar.app.controller.CaseSummaryController"> -->
+<!--         <property name="caseTypeRoot" value="690"/> -->
+<!--         <property name="caseActivityRoot" value="16"/> -->
+<!--         <property name="caseStatusRoot" value="50"/> -->
+<!--         <property name="caseOutcomeRoot" value="56"/> -->
+<!--         <property name="casePriorityRoot" value="864"/> -->
+<!--         <property name="caseAssignGroupRoot" value="1"/> -->
+<!--         <property name="caseService" ref="caseService"/> -->
+<!--         <property name="categoryHelper" ref="categoryHelper"/> -->
+<!--         <property name="userDao" ref="userDao"/> -->
+<!--          property name="caseDocDao" ref="caseDocDao"/> -->
+<!--         <property name="documentsDao" ref="documentsDao"/>   -->
+<!--         <property name="notesHelper" ref="notesHelper"/> -->
+<!--         <property name="resourceDao" ref="resourceDao"/> -->
+<!--         <property name="incidentDao" ref="incidentDao"/> -->
+<!--         <property name="noteDao" ref="noteDao"/> -->
+<!--         <property name="bringForwardDao" ref="bringForwardDao"/> -->
+<!--         <property name="contactDao" ref="contactDao"/> -->
+<!--         <property name="primaryContactYes" value="52455"/> -->
+<!--         <property name="caseHelper" ref="caseHelper"/> -->
+<!--     </bean> -->
+
+    <bean id="caseEdit_CaseCategoryController" class="hc.radar.app.controller.CaseEdit_CaseCategoryController">
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+        <property name="caseService" ref="caseService"/>
+    </bean>
+    <bean id="caseEdit_CaseResourceController" class="hc.radar.app.controller.CaseEdit_CaseResourceController">
+        <property name="resourceFunctionRoot" value="1279"/>
+        <property name="caseStatusRoot" value="50"/>
+        <property name="caseActivityRoot" value="16"/>
+        <property name="groupRoot" value="1"/>
+        <property name="userDao" ref="userDao"/>
+        <property name="resourceDao" ref="resourceDao"/>
+        <property name="caseService" ref="caseService"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="caseNumberHelper" ref="caseNumberHelper"/>
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+    <bean id="caseEdit_CaseNoteController" class="hc.radar.app.controller.CaseEdit_CaseNoteController">
+        <property name="caseService" ref="caseService"/>
+        <property name="notesHelper" ref="notesHelper"/>
+        <property name="noteDao" ref="noteDao"/>
+        <!--  
+        <property name="userDao" ref="userDao"/> 
+        -->
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+
+    <bean id="caseEdit_CaseContactController" class="hc.radar.app.controller.CaseEdit_CaseContactController">
+        <property name="primaryContactYes" value="52455"/>
+        <property name="primaryContactNo" value="52456"/>
+        <property name="caseService" ref="caseService"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="caseNumberHelper" ref="caseNumberHelper"/>
+        <property name="contactDao" ref="contactDao"/>
+        <property name="contactHelper" ref="contactHelper"/>
+        <property name="contactReferenceService" ref="contactReferenceService"/>
+        <!-- 
+        <property name="caseHelper" ref="caseHelper"/>        
+         -->
+    </bean>
+
+    <!-- added by Carolyn -->
+    <bean id="caseEdit_CaseProductController" class="hc.radar.app.controller.CaseEdit_CaseProductController">
+        <property name="statusRoot" value="1334"/>
+        <property name="regulatoryIdTypeRoot" value="1301"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="caseHelper" ref="caseHelper"/>
+        <property name="caseService" ref="caseService"/>
+        <property name="userDao" ref="userDao"/>
+    </bean>
+
+    <bean id=" caseEdit_CaseProductReferenceController"
+          class="hc.radar.app.controller.CaseEdit_CaseProductReferenceController">
+        <property name="statusRoot" value="1334"/>
+        <property name="regulatoryIdTypeRoot" value="1301"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="referenceNotesHelper" ref="referenceNotesHelper"/>
+        <property name="notesHelper" ref="notesHelper"/>
+    </bean>
+
+    <bean id=" caseEdit_CaseContactReferenceController"
+          class="hc.radar.app.controller.CaseEdit_CaseContactReferenceController">
+        <property name="contactContextRoot" value="673"/>
+        <property name="contactInfoTypeRoot" value="200"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="contactDao" ref="contactDao"/>
+        <property name="contactReferenceService" ref="contactReferenceService"/>
+        <property name="notesHelper" ref="notesHelper"/>
+    </bean>
+
+    <bean id="caseEdit_ProductNoteController" class="hc.radar.app.controller.CaseEdit_ProductNoteController">
+        <property name="caseService" ref="caseService"/>
+        <property name="noteDao" ref="noteDao"/>
+        <property name="notesHelper" ref="notesHelper"/>
+        <property name="productService" ref="productService"/>
+        <property name="caseHelper" ref="caseHelper"/>
+    </bean>
+
+    <bean id="caseEdit_ProductCategoryController" class="hc.radar.app.controller.CaseEdit_ProductCategoryController">
+        <property name="caseService" ref="caseService"/>
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+
+    <bean id="caseSubjectCategoryController" class="hc.radar.app.controller.CaseSubjectCategoryController">
+        <property name="caseService" ref="caseService"/>
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+
+    <bean id="contactHelper" class="hc.radar.app.util.ContactHelper">
+        <property name="contactContextRoot" value="673"/>
+        <property name="contactInfoTypeRoot" value="200"/>
+        <property name="primaryContactBooleanRoot" value="300"/>
+        <property name="languageRoot" value="882"/>
+        <property name="contactDao" ref="contactDao"/>
+        <property name="caseDao" ref="caseDao"/>
+        <property name="commonDao" ref="commonDao"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+    </bean>
+
+    <bean id="caseEdit_ContactNoteController" class="hc.radar.app.controller.CaseEdit_ContactNoteController">
+        <property name="caseService" ref="caseService"/>
+        <property name="noteDao" ref="noteDao"/>
+        <property name="notesHelper" ref="notesHelper"/>
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+
+    <!-- <bean id="caseArchiveWizardController" class="hc.radar.appontroller.CaseArchiveWizardController">
+         <property name="contactDao" ref="contactDao"/>
+         <property name="productService" ref="productService"/>
+         <property name="caseService" ref="caseService"/>
+         <property name="contactHelper" ref="contactHelper"/>
+         <property name="resourceHelper" ref="resourceHelper"/>
+         <property name="caseViewController" ref="caseViewController"/>
+         <property name="caseEdit_CaseMetaController" ref="caseEdit_CaseMetaController"/>
+         <property name="caseEdit_CaseContactController" ref="caseEdit_CaseContactController"/>
+         <property name="caseEdit_CaseProductController" ref="caseEdit_CaseProductController"/>
+         <property name="caseEdit_ProductSpecificationController" ref="caseEdit_ProductSpecificationController"/>
+         <property name="caseSummaryController" ref="caseSummaryController"/>
+         <property name="caseDocService" ref="caseDocService"/>
+         <property name="caseHelper" ref="caseHelper"/>
+     </bean> -->
+    <!-- end of added -->
+
+    <bean id="caseEdit_InternalDocController" class="hc.radar.app.controller.CaseEdit_InternalDocController">
+        <property name="caseTypeRoot" value="690"/>
+        <property name="caseActivityRoot" value="16"/>
+        <property name="caseStatusRoot" value="50"/>
+        <property name="caseOutcomeRoot" value="56"/>
+        <property name="casePriorityRoot" value="864"/>
+        <property name="docTypeRoot" value="1311"/>
+        <property name="contactEmail" value="52451"/>
+        <property name="contactTelephone" value="52450"/>
+        <property name="contactFax" value="52452"/>
+        <property name="contactWebsite" value="52453"/>
+        <property name="validationRoot" value="519073"/>
+
+        <!--  property name="caseDocDao" ref="caseDocDao"/> -->
+        <property name="documentsDao" ref="documentsDao"/>
+        <!-- property name="caseDao" ref="caseDao"/ -->
+        <property name="caseService" ref="caseService"/>
+        <property name="caseNumberHelper" ref="caseNumberHelper"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <!-- property name="caseDocService" ref="caseDocService"/>  -->
+        <property name="documentsService" ref="documentsService"/>
+        <property name="notesHelper" ref="notesHelper"/>
+        <property name="caseHelper" ref="caseHelper"/>
+    </bean>
+
+    <!--
+        <bean id="caseEdit_ExternalDocController" class="hc.radar.appontroller.CaseEdit_ExternalDocController">
+            <property name="caseTypeRoot" value="690"/>
+            <property name="caseActivityRoot" value="16"/>
+            <property name="caseStatusRoot" value="50"/>
+            <property name="caseOutcomeRoot" value="56"/>
+            <property name="casePriorityRoot" value="864"/>
+            <property name="docTypeRoot" value="1311"/>
+
+            <property name="caseDao" ref="caseDao"/>
+            <property name="caseService" ref="caseService"/>
+            <property name="caseNumberHelper" ref="caseNumberHelper"/>
+            <property name="categoryHelper" ref="categoryHelper"/>
+            <property name="incidentDao" ref="incidentDao"/>
+            <property name="contactDao" ref="contactDao" />
+            <property name="productService" ref="productService" />
+            <property name="submissionProductIngredDao" ref="submissionProductIngredDao" />
+        </bean>
+     -->
+
+    <bean id="myTimerController" class="hc.radar.app.controller.MyTimerController">
+        <property name="userDao" ref="userDao"/>
+        <property name="bringForwardDao" ref="bringForwardDao"/>
+    </bean>
+
+    <bean id="timerViewController" class="hc.radar.app.controller.TimerViewController">
+        <!-- property name="bringForwardDao" ref="bringForwardDao"/ -->
+        <!-- property name="caseDao" ref="caseDao"/ -->
+    </bean>
+
+    <bean id="timerEdit_TimerDetailsController" class="hc.radar.app.controller.TimerEdit_TimerDetailsController"
+          scope="session">
+        <!-- property name="bringForwardDao" ref="bringForwardDao"/ -->
+        <!-- property name="caseDao" ref="caseDao"/ -->
+        <!-- property name="caseService" ref="caseService"/ -->
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+        <property name="notesHelper" ref="notesHelper"/>
+    </bean>
+
+    <bean id="timerDeleteController" class="hc.radar.app.controller.TimerDeleteController">
+        <!-- property name="bringForwardDao" ref="bringForwardDao"/ -->
+        <!-- property name="caseDao" ref="caseDao"/ -->
+        <!-- property name="caseService" ref="caseService"/ -->
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+    </bean>
+
+    <bean id="weightedSearch_ContactController" class="hc.radar.app.controller.WeightedSearch_ContactController">
+        <property name="weightedSearchService" ref="weightedSearchService"/>
+        <property name="contactContextRoot" value="673"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+    </bean>
+
+    <bean id="weightedSearch_ProductController" class="hc.radar.app.controller.WeightedSearch_ProductController">
+        <property name="weightedSearchService" ref="weightedSearchService"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="statusRoot" value="1334"/>
+        <property name="regulatoryIdTypeRoot" value="1301"/>
+    </bean>
+    <!-- end -->
+
+    <!-- R5.0.0 -->
+    <bean id="caseEdit_ProductSpecificationController"
+          class="hc.radar.app.controller.CaseEdit_ProductSpecificationController">
+        <property name="caseTypeRoot" value="690"/>
+        <property name="caseActivityRoot" value="16"/>
+        <property name="caseStatusRoot" value="50"/>
+        <property name="caseOutcomeRoot" value="56"/>
+        <property name="casePriorityRoot" value="864"/>
+        <property name="docTypeRoot" value="1311"/>
+        <property name="validationRoot" value="519073"/>
+        <property name="validationDefaultValue" value="520068"/>
+        <property name="ingredientNameTypeRoot" value="520050"/>
+        <property name="superUser" value="50"/>
+        <property name="primaryContactYes" value="52455"/>
+        <property name="contactEmail" value="52451"/>
+        <property name="contactTelephone" value="52450"/>
+        <property name="contactFax" value="52452"/>
+        <property name="contactWebsite" value="52453"/>
+
+        <property name="caseNumberHelper" ref="caseNumberHelper"/>
+        <property name="categoryHelper" ref="categoryHelper"/>
+        <property name="contactDao" ref="contactDao"/>
+        <property name="productService" ref="productService"/>
+        <property name="productIngredientDao" ref="productIngredientDao"/>
+        <property name="userDao" ref="userDao"/>
+    </bean>
+
+    <bean id="caseEdit_ProductOtherNameController" class="hc.radar.app.controller.CaseEdit_ProductOtherNameController">
+        <property name="caseService" ref="caseService"/>
+        <!-- property name="caseHelper" ref="caseHelper"/ -->
+        <property name="productService" ref="productService"/>
+        <!-- property name="productOtherNameDao" ref="productOtherNameDao"/ -->
+    </bean>
+
+    <bean id="alertSubscriptionController" class="hc.radar.app.controller.AlertSubscriptionController">
+        <property name="userService" ref="userService"/>
+    </bean>
+
+    <bean id="canaryController" class="hc.radar.app.controller.CanaryController"/>
+
+    <bean id="formManagementController" class="hc.radar.app.controller.FormManagementController"/>
+
+    <bean id="templateManagerController" class="hc.radar.app.controller.templatemanager.TemplateManagerController"/>
+
+    <bean id="archiveHelper" class="hc.radar.app.util.ArchiveHelper"/>
+    <!--
+         <context:component-scan base-package="hc.radar.appontroller.pop" />
+           <bean id="popController" class="hc.radar.appontroller.pop.PopController"/>
+           <bean id="ajaxDropdownList" class="hc.radar.appontroller.pop.AjaxDropDownListController"/>
+     -->
+
+	<!-- Updated for R8 -->
+	<bean id="trackingController" class="hc.radar.app.controller.TrackingController"/>
+	
+	<!-- Updated for R9 -->
+<!-- 	<bean id="reportController" class="hc.radar.app.report.ReportController"/> -->
+	
+	<!-- Updated for R9 -->
+<!-- 	<bean id="exportController" class="hc.radar.app.export.ExportController"/> -->
+	
+	<!-- Updated for R9 -->
+<!-- 	<bean id="caseSearchExportController" class="hc.radar.app.export.CaseSearchExportController"/> -->
+	
+	<!-- Updated for R9 -->
+<!-- 	<bean id="caseSearchResultExportController" class="hc.radar.app.export.CaseSearchResultExportController"/> -->
+
+</beans>
+
+

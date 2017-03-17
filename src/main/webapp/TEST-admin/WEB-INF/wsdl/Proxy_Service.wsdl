@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="ProxyService_Soap" targetNamespace="http://soapService.proxy.com/"
+                  xmlns:ns1="http://cxf.apache.org/bindings/xformat" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://soapService.proxy.com/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+        <xs:schema attributeFormDefault="unqualified" elementFormDefault="unqualified"
+                   targetNamespace="http://soapService.proxy.com/" xmlns="http://soapService.proxy.com/"
+                   xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:complexType name="responseOfProxy">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="condition_id_en" type="xs:string"/>
+                    <xs:element minOccurs="0" name="condition_id_fr" type="xs:string"/>
+                    <xs:element minOccurs="0" name="condition_text_en" type="xs:string"/>
+                    <xs:element minOccurs="0" name="condition_text_fr" type="xs:string"/>
+                    <xs:element minOccurs="0" name="cosRegCon_en" type="xs:string"/>
+                    <xs:element minOccurs="0" name="cosRegCon_fr" type="xs:string"/>
+                    <xs:element minOccurs="0" name="substance_id" type="xs:string"/>
+                    <xs:element minOccurs="0" name="totalRecords" type="xs:int"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element name="getSubstanceInfo" type="getSubstanceInfo"/>
+            <xs:complexType name="getSubstanceInfo">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="substance_name" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:element name="getSubstanceInfoResponse" type="getSubstanceInfoResponse"/>
+            <xs:complexType name="getSubstanceInfoResponse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="return" type="responseOfProxy"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="getSubstanceInfo">
+        <wsdl:part element="tns:getSubstanceInfo" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getSubstanceInfoResponse">
+        <wsdl:part element="tns:getSubstanceInfoResponse" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:portType name="Proxy_SoapWSInterface">
+        <wsdl:operation name="getSubstanceInfo">
+            <wsdl:input message="tns:getSubstanceInfo" name="getSubstanceInfo">
+            </wsdl:input>
+            <wsdl:output message="tns:getSubstanceInfoResponse" name="getSubstanceInfoResponse">
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="ProxyService_SoapSoapBinding" type="tns:Proxy_SoapWSInterface">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="getSubstanceInfo">
+            <soap:operation soapAction="" style="document"/>
+            <wsdl:input name="getSubstanceInfo">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getSubstanceInfoResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="ProxyService_Soap">
+        <wsdl:port binding="tns:ProxyService_SoapSoapBinding" name="Proxy_SoapWSPort">
+            <soap:address location="https://wasext-dev-1.hc-sc.gc.ca/CosmeticValidation-tst/Proxy_Service"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

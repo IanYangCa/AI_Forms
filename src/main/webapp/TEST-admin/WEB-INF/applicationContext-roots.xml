@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-3.1.xsd">
+
+
+    <!-- Common category root definitions -->
+    <bean id="categoryRoot_RootId" class="java.lang.Long">
+        <constructor-arg value="-99"/>
+    </bean>
+    <!-- <bean id="categoryRoot_CaseCategory" class="java.lang.Long"><constructor-arg value="1333"/></bean> -->
+    <bean id="categoryRoot_CaseCategory" class="java.lang.Long">
+        <constructor-arg value="1400"/>
+    </bean>
+    <bean id="categoryRoot_CaseGovernance" class="java.lang.Long">
+        <constructor-arg value="50514"/>
+    </bean>
+    <bean id="categoryRoot_ProductCategory" class="java.lang.Long">
+        <constructor-arg value="158"/>
+    </bean>
+    <bean id="categoryRoot_CaseType" class="java.lang.Long">
+        <constructor-arg value="690"/>
+    </bean>
+    <bean id="categoryRoot_CaseStatus" class="java.lang.Long">
+        <constructor-arg value="50"/>
+    </bean>
+    <bean id="categoryRoot_CaseOutcome" class="java.lang.Long">
+        <constructor-arg value="56"/>
+    </bean>
+    <bean id="categoryRoot_ContactContext" class="java.lang.Long">
+        <constructor-arg value="673"/>
+    </bean>
+    <bean id="categoryRoot_CaseActivity" class="java.lang.Long">
+        <constructor-arg value="16"/>
+    </bean>
+    <bean id="categoryRoot_CasePriority" class="java.lang.Long">
+        <constructor-arg value="864"/>
+    </bean>
+
+    <bean id="categorySpecial_PrimaryContact" class="java.lang.Long">
+        <constructor-arg value="52455"/>
+    </bean>
+    <bean id="categorySpecial_CaseActivityClosed" class="java.lang.Long">
+        <constructor-arg value="52359"/>
+    </bean>
+    <bean id="categorySpecial_CaseActivityArchived" class="java.lang.Long">
+        <constructor-arg value="52360"/>
+    </bean>
+
+    <bean id="productSpecificationMayContainTypeRoot" class="java.lang.Long">
+        <constructor-arg value="16"/>
+    </bean>
+    <bean id="productSpecificationValidationTypeRoot" class="java.lang.Long">
+        <constructor-arg value="519073"/>
+    </bean>
+    <bean id="substanceRegulatoryTypeRoot" class="java.lang.Long">
+        <constructor-arg value="526066"/>
+    </bean>
+    <bean id="substanceRegulatoryStatusTypeRoot" class="java.lang.Long">
+        <constructor-arg value="526065"/>
+    </bean>
+    <bean id="primaryContactRoot" class="java.lang.Long">
+        <constructor-arg value="300"/>
+    </bean>
+    <bean id="resourceFunctionTypeRoot" class="java.lang.Long">
+        <constructor-arg value="1279"/>
+    </bean>
+    <bean id="resourceActivityTypeRoot" class="java.lang.Long">
+        <constructor-arg value="16"/>
+    </bean>
+    <bean id="resourceStatusTypeRoot" class="java.lang.Long">
+        <constructor-arg value="50"/>
+    </bean>
+    <bean id="productStatusTypeRoot" class="java.lang.Long">
+        <constructor-arg value="1334"/>
+    </bean>
+    <bean id="productRegulatoryTypeRoot" class="java.lang.Long">
+        <constructor-arg value="1301"/>
+    </bean>
+    <bean id="contactInfoTypeRoot" class="java.lang.Long">
+        <constructor-arg value="200"/>
+    </bean>
+    <bean id="substanceCategoryRoot" class="java.lang.Long">
+        <constructor-arg value="526067"/>
+    </bean>
+    <bean id="casePeriodOfPermissionCategoryRoot" class="java.lang.Long">
+        <constructor-arg value="535054"/>
+    </bean>
+    <bean id="caseNumberSyStemIDTypeRoot" class="java.lang.Long">
+        <constructor-arg value="535052"/>
+    </bean>
+
+    <bean id="subjectDefIdProduct" class="java.lang.Long">
+        <constructor-arg value="1"/>
+    </bean>
+    <bean id="subjectDefIdSubstance" class="java.lang.Long">
+        <constructor-arg value="2"/>
+    </bean>
+
+    <bean id="formIDNameCPS" class="java.lang.String">
+        <constructor-arg value="CPS"/>
+    </bean>
+    <bean id="formIDNameFD" class="java.lang.String">
+        <constructor-arg value="FD"/>
+    </bean>
+    
+       <bean id="cosmeticNotificationTypeId" class="java.lang.Integer">
+        <constructor-arg value="545626"/>
+    </bean>
+
+</beans>    

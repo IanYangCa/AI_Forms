@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xmlns:jee="http://www.springframework.org/schema/jee"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+		   http://www.springframework.org/schema/util 
+		   http://www.springframework.org/schema/util/spring-util-3.0.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-3.1.xsd
+           http://www.springframework.org/schema/task
+           http://www.springframework.org/schema/task/spring-task-3.1.xsd
+           http://www.springframework.org/schema/jee
+           http://www.springframework.org/schema/jee/spring-jee-3.1.xsd ">
+
+    <task:annotation-driven/>
+
+    <context:component-scan base-package="hc.radar">
+        <context:exclude-filter type="regex" expression="hc.radar.app.controller.*"/>
+    </context:component-scan>
+
+
+    <!-- ========================= GENERAL DEFINITIONS ========================= -->
+    <!-- Configurer that replaces ${...} placeholders with values from a properties file -->
+    <!-- (in this case, JDBC-related settings for the dataSource definition below) -->
+    <bean id="propertyConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="locations">
+            <list>
+                <value>WEB-INF/jdbc.properties</value>
+                <value>WEB-INF/mail.properties</value>
+            </list>
+        </property>
+    </bean>
+
+    <!-- ========================= RESOURCE DEFINITIONS ========================= -->
+    <!-- Data source with connection pooling -->
+
+    <!-- The following configuration used for  Oracke JNDI connection-->
+
+    <!-- Declare the Language Change Interceptor -->
+    <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor">
+        <property name="paramName" value="lang"/>
+    </bean>
+    <!-- Declare the Locale Resolver -->
+    <bean id="localeResolver" class="org.springframework.web.servlet.i18n.SessionLocaleResolver">
+        <property name="defaultLocale" value="en"/>
+    </bean>
+
+    <!-- Mail Sender -->
+    <bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+        <property name="host">
+            <value>${host}</value>
+        </property>
+        <property name="port">
+            <value>${port}</value>
+        </property>
+        <property name="username">
+            <value>${user}</value>
+        </property>
+        <property name="javaMailProperties">
+            <props>
+                <prop key="mail.smtp.debug">true</prop>
+            </props>
+        </property>
+    </bean>
+
+    <bean id="templateMessage" class="org.springframework.mail.SimpleMailMessage">
+        <property name="from">
+            <value>${user}</value>
+        </property>
+    </bean>
+
+    <bean id="appContextProvider" class="hc.radar.app.util.AppContextProvider">
+        <property name="appContextCaseEmailReceiver">
+            <value>${case.email.receiver}</value>
+        </property>
+    </bean>
+
+    <bean id="messageSource" class="org.springframework.context.support.ReloadableResourceBundleMessageSource">
+        <property name="basenames">
+            <list>
+                <value>/WEB-INF/modules/cpirs/messages</value>
+                <value>/WEB-INF/modules/cpirs/cpirsMessages</value>
+                <value>WEB-INF/modules/cpirs/configMessages</value>
+                <value>WEB-INF/modules/cpirs/caseSearchConfigValues</value>
+            </list>
+        </property>
+        <property name="useCodeAsDefaultMessage" value="true"/>
+        <property name="defaultEncoding" value="UTF-8"/>
+        <property name="fallbackToSystemLocale" value="false"/>
+    </bean>
+    <!-- 
+    <bean id="messageSource" class="hc.radar.appebapp.MessageSource" init-method="init"/>
+     -->
+    <!--  Gloable application based messages -->
+    <!-- 
+    <bean id="appMessageSource" class="hc.radar.appebapp.ModuleMessageSource">
+        <property name="basename">
+            <value>WEB-INF/modules/app/messages</value>
+        </property>
+    </bean>
+     -->
+
+    <!--  Cpirs app specific messages -->
+    <!-- 
+    <bean id="cpirsMessageSource" class="hc.radar.appebapp.ModuleMessageSource">
+        <property name="basename">
+            <value>WEB-INF/modules/app/cpirsMessages</value>
+        </property>
+    </bean>
+     -->
+
+    <!--  Configuration messages -->
+    <!-- 
+    <bean id="configMessageSource" class="hc.radar.appebapp.ModuleMessageSource">
+        <property name="basename">
+            <value>WEB-INF/modules/app/configMessages</value>
+        </property>
+    </bean>
+     -->
+
+    <bean id="exceptionResolver"
+          class="org.springframework.web.servlet.handler.SimpleMappingExceptionResolver">
+        <property name="exceptionMappings">
+            <props>
+                <prop key="org.springframework.web.multipart.MaxUploadSizeExceededException">
+                    cpirs/views/uploadSizeExceeded
+                </prop>
+            </props>
+        </property>
+    </bean>
+
+    <bean id="multipartResolver"
+          class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+        <property name="maxUploadSize">
+            <value>1000000000</value>
+        </property>
+    </bean>
+
+    <import resource="applicationContext-hibernate.xml"/>
+    <import resource="applicationContext-security.xml"/>
+    <import resource="applicationContext-roots.xml"/>
+    <import resource="applicationContext-jobs.xml"/>
+
+    <!-- Helpers from old web context parked here temporarily -->
+    <bean id="notesHelper" class="hc.radar.app.util.NotesHelper">
+        <property name="noteDao" ref="noteDao"/>
+        <property name="userDao" ref="userDao"/>
+        <property name="commonDao" ref="commonDao"/>
+    </bean>
+
+    <bean id="resourceHelper" class="hc.radar.app.util.ResourceHelper">
+        <property name="resourceDao" ref="resourceDao"/>
+    </bean>
+
+    <bean id="accessHelper" class="hc.radar.app.util.AccessHelper">
+        <property name="closedId" value="52359"/>
+        <property name="archiveId" value="52360"/>
+    </bean>
+
+    <jee:jndi-lookup id="solrCaseQuickSearchUrl"
+                     jndi-name="java:comp/env/RADAR_web/search/casequicksearch_url"
+                     expected-type="java.lang.String"/>
+
+    <jee:jndi-lookup id="solrCaseQuickSearchUid"
+                     jndi-name="java:comp/env/RADAR_web/search/casequicksearch_uid"
+                     expected-type="java.lang.String"/>
+
+    <jee:jndi-lookup id="solrCaseQuickSearchPwd"
+                     jndi-name="java:comp/env/RADAR_web/search/casequicksearch_pwd"
+                     expected-type="java.lang.String"/>
+
+
+<jee:jndi-lookup id="auditProcessorThreadpool_initial"
+		jndi-name="java:comp/env/RADAR_web/auditProcessorThreadpool_initial" expected-type="java.lang.Integer" />
+
+
+<jee:jndi-lookup id="auditProcessorThreadpool_max"
+		jndi-name="java:comp/env/RADAR_web/auditProcessorThreadpool_max" expected-type="java.lang.Integer" />
+
+    <bean id="arrayBlockQueue_add" class="java.util.concurrent.ArrayBlockingQueue">
+        <constructor-arg index="0" type="int" value="500"/>
+    </bean>
+
+
+
+    <bean id="customThreadPoolExecutor_add" class="hc.radar.app.audit.CustomThreadPoolExecutor">
+        <constructor-arg index="0" type="int" value="50"/>
+        <constructor-arg index="1" type="int" value="60"/>
+        <constructor-arg index="2" type="long" value="5000"/>
+
+        <constructor-arg index="3" ref="arrayBlockQueue_add"/>
+
+    </bean>
+
+
+    <bean id="arrayBlockQueue_del" class="java.util.concurrent.ArrayBlockingQueue">
+        <constructor-arg index="0" type="int" value="5"/>
+    </bean>
+    <bean id="customThreadPoolExecutor_del" class="hc.radar.app.audit.CustomThreadPoolExecutor_Del">
+        <constructor-arg index="0" type="int" value="1"/>
+        <constructor-arg index="1" type="int" value="1"/>
+        <constructor-arg index="2" type="long" value="5000"/>
+
+        <constructor-arg index="3" ref="arrayBlockQueue_del"/>
+
+    </bean>
+
+
+		
+		
+    <bean id="arrayBlockQueueNotification" class="java.util.concurrent.ArrayBlockingQueue">
+        <constructor-arg index="0" type="int" value="50"/>
+    </bean>
+    <bean id="threadPoolExecutorNotification" class="hc.radar.app.audit.ThreadPoolExecutor_ForNotification">
+        <constructor-arg index="0" type="int" value="#{auditProcessorThreadpool_initial}"/>
+        <constructor-arg index="1" type="int" value="#{auditProcessorThreadpool_max}"/>
+        <constructor-arg index="2" type="long" value="5000"/>
+
+        <constructor-arg index="3" ref="arrayBlockQueueNotification"/>
+
+    </bean>
+
+    <bean id="auditlogQueue" class="java.util.concurrent.ArrayBlockingQueue">
+        <constructor-arg index="0" type="int" value="1024"/>
+    </bean>
+
+    <!-- Multithreads Synchronized Job for each host -->
+    <bean id="synchronizationQueue" class="java.util.concurrent.ArrayBlockingQueue" scope="prototype">
+        <constructor-arg index="0" type="int" value="1024"/>
+    </bean>
+    <bean id="synchJob" class="hc.radar.servlet.SynchJob" scope="prototype">
+        <property name="queue" ref="synchronizationQueue"/>
+    </bean>
+    
+    
+    
+    
+    	<!-- Start for configuration of CaseCheckerJOB-->
+	
+	<bean id="CaseCheckerJOB"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="taskSubmissionChecker" />
+		<property name="targetMethod" value="execute" />
+		<property name="concurrent" value="false" />
+	</bean>
+
+	<!-- Cron Trigger, run every 5 seconds -->
+	<bean id="cronTrigger_CaseCheckerJOB" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="jobDetail" ref="CaseCheckerJOB" />
+		<!-- <property name="startDelay" value="10000"/> -->
+
+		<property name="cronExpression" value="#{cronJobSubmissionChecker}" />
+
+	</bean>
+
+	<bean class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="jobDetails">
+			<list>
+				<ref bean="CaseCheckerJOB" />
+			</list>
+		</property>
+		<property name="triggers">
+			<list>
+				<ref bean="cronTrigger_CaseCheckerJOB" />
+			</list>
+		</property>
+	</bean>
+	<!-- End for configuration of CaseCheckerJOB -->
+	
+	<!-- Start for configuration of populating submissionJOB-->
+	
+	<bean id="PopulateSubmissionJOB"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="taskCopySubmissionToReport" />
+		<property name="targetMethod" value="execute" />
+		<property name="concurrent" value="false" />
+	</bean>
+
+	<!-- Cron Trigger, run every 5 seconds -->
+	<bean id="cronTrigger_PopulateSubmissionJOB" class="org.springframework.scheduling.quartz.CronTriggerBean">
+		<property name="jobDetail" ref="PopulateSubmissionJOB" />
+		<!-- <property name="startDelay" value="10000"/> -->
+		<property name="cronExpression" value="#{cronJobCopySubmissionToReport}" />
+	</bean>
+
+	<bean class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="jobDetails">
+			<list>
+				<ref bean="PopulateSubmissionJOB" />
+			</list>
+		</property>
+		<property name="triggers">
+			<list>
+				<ref bean="cronTrigger_PopulateSubmissionJOB" />
+			</list>
+		</property>
+	</bean>
+	<!-- End for configuration of populating submissionJOB-->
+	
+
+	<jee:jndi-lookup id="resourceClosedStatus" jndi-name="java:comp/env/RADAR_web/search/resourceClosedStatus" expected-type="java.lang.Long" />
+
+    <jee:jndi-lookup id="APPLICATION_ENVIRONMENT"
+                     jndi-name="java:comp/env/RADAR_web/application_environment"
+                     expected-type="java.lang.String"/>
+    <jee:jndi-lookup id="COSMETIC_VALIDATION_SUBMISSION_ENDPOINT"
+                     jndi-name="java:comp/env/RADAR_web/cosmetic_validation_submission_endpoint"
+                     expected-type="java.lang.String"/>
+    <jee:jndi-lookup id="RADAR_SUBMISSION_ENDPOINT"
+                     jndi-name="java:comp/env/RADAR_web/radar_submission_endpoint"
+                     expected-type="java.lang.String"/>
+</beans>

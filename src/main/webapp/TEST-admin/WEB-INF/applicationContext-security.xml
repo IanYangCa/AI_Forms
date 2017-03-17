@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:sec="http://www.springframework.org/schema/security"
+       xmlns:jee="http://www.springframework.org/schema/jee"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans-3.2.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context-3.2.xsd
+           http://www.springframework.org/schema/security
+           http://www.springframework.org/schema/security/spring-security-3.2.xsd
+           http://www.springframework.org/schema/jee
+           http://www.springframework.org/schema/jee/spring-jee-3.1.xsd ">
+
+    <!-- Spring Security Configuration -->
+    <sec:http pattern="/login**" security="none"/>
+    <sec:http pattern="/home**" security="none"/>
+    <sec:http pattern="/overload**" security="none"/>
+    <sec:http pattern="/resources/**" security="none"/>
+    <sec:http pattern="/sync/service/**" security="none"/>
+
+    <sec:http auto-config="true">
+        <sec:intercept-url pattern="/**" access="ROLE_SU,ROLE_ME,ROLE_ED,ROLE_RR"/>
+        <sec:intercept-url pattern="/admin/**" access="ROLE_SU"/>
+        <sec:form-login login-page="/login.htm" authentication-failure-handler-ref="authenticationFailureHandler" authentication-failure-url=""
+                        default-target-url="/" authentication-success-handler-ref="authenticationSuccessLoadFilter"/>
+        <sec:logout invalidate-session="true"/>
+    </sec:http>
+
+    <sec:authentication-manager alias="authenticationManager">
+        <sec:authentication-provider user-service-ref="userDetailsService">
+            <sec:password-encoder ref="passwordShaEncoder">
+                <sec:salt-source user-property="userName"/>
+            </sec:password-encoder>
+        </sec:authentication-provider>
+    </sec:authentication-manager>
+
+    <bean id="passwordShaEncoder" class="org.springframework.security.authentication.encoding.ShaPasswordEncoder">
+        <constructor-arg value="512"/>
+    </bean>
+
+    <jee:jndi-lookup id="securityLoadFilterLimit"
+                     jndi-name="java:comp/env/RADAR_web/security/loadFilterLimit"
+                     expected-type="java.lang.Long"/>
+
+</beans>

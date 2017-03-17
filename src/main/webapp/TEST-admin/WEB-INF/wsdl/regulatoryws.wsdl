@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="RegulatoryWSImplService" targetNamespace="http://ws.cpirs.hc.gc.ca/"
+                  xmlns:ns1="http://schemas.xmlsoap.org/soap/http" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="http://ws.cpirs.hc.gc.ca/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <wsdl:types>
+        <xs:schema targetNamespace="http://ws.cpirs.hc.gc.ca/" version="1.0"
+                   xmlns:xs="http://www.w3.org/2001/XMLSchema">
+            <xs:element name="getRegulatoryCode" type="tns:getRegulatoryCode"/>
+            <xs:element name="getRegulatoryCodeResponse" type="tns:getRegulatoryCodeResponse"/>
+            <xs:element name="getTotal" type="tns:getTotal"/>
+            <xs:element name="getTotalResponse" type="tns:getTotalResponse"/>
+            <xs:complexType name="getTotal">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="getTotalResponse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="return" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="getRegulatoryCode">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="arg0" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="getRegulatoryCodeResponse">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="return" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="getRegulatoryCode">
+        <wsdl:part element="tns:getRegulatoryCode" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getRegulatoryCodeResponse">
+        <wsdl:part element="tns:getRegulatoryCodeResponse" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTotalResponse">
+        <wsdl:part element="tns:getTotalResponse" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:message name="getTotal">
+        <wsdl:part element="tns:getTotal" name="parameters">
+        </wsdl:part>
+    </wsdl:message>
+    <wsdl:portType name="RegulatoryWS">
+        <wsdl:operation name="getTotal">
+            <wsdl:input message="tns:getTotal" name="getTotal">
+            </wsdl:input>
+            <wsdl:output message="tns:getTotalResponse" name="getTotalResponse">
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getRegulatoryCode">
+            <wsdl:input message="tns:getRegulatoryCode" name="getRegulatoryCode">
+            </wsdl:input>
+            <wsdl:output message="tns:getRegulatoryCodeResponse" name="getRegulatoryCodeResponse">
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="RegulatoryWSImplServiceSoapBinding" type="tns:RegulatoryWS">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <wsdl:operation name="getTotal">
+            <soap:operation soapAction="urn:GetTotal" style="document"/>
+            <wsdl:input name="getTotal">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getTotalResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+        <wsdl:operation name="getRegulatoryCode">
+            <soap:operation soapAction="urn:GetRegulatoryCode" style="document"/>
+            <wsdl:input name="getRegulatoryCode">
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output name="getRegulatoryCodeResponse">
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="RegulatoryWSImplService">
+        <wsdl:port binding="tns:RegulatoryWSImplServiceSoapBinding" name="RegulatoryWSImplPort">
+            <soap:address location="http://10.148.178.152:8580/RegulatoryWS/services/regulatoryws"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

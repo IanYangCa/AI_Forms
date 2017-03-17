@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+        xmlns="http://java.sun.com/xml/ns/javaee"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd"
+        version="3.0">
+
+    <display-name>
+        RADAR Application
+    </display-name>
+
+    <mime-mapping>
+        <extension>jnlp</extension>
+        <mime-type>application/x-java-jnlp-file</mime-type>
+    </mime-mapping>
+
+    <!--
+    - Location of the Log4J config file, for initialization and refresh checks.
+    - Applied by Log4jConfigListener.
+    -->
+    <context-param>
+        <param-name>log4jConfigLocation</param-name>
+        <param-value>/WEB-INF/log4j.properties</param-value>
+
+    </context-param>
+	
+    <context-param>
+        <param-name>log4jExposeWebAppRoot</param-name>
+        <param-value>false</param-value>
+    </context-param>
+
+
+    <context-param>
+        <param-name>webAppRootKey</param-name>
+        <param-value>cpirs_web</param-value>
+    </context-param>
+
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/applicationContext.xml</param-value>
+    </context-param>
+
+    <session-config>
+        <session-timeout>120</session-timeout>
+    </session-config>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>index-fra.jsp</welcome-file>
+        <welcome-file>index-eng.jsp</welcome-file>
+    </welcome-file-list>
+
+    <error-page>
+        <exception-type>java.lang.Throwable</exception-type>
+        <location>/error.htm</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/pagenotfound.htm</location>
+    </error-page>
+
+    <!-- Spring Security integration point -->
+    <filter>
+        <filter-name>springSecurityFilterChain</filter-name>
+        <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
+    </filter>
+
+    <filter-mapping>
+        <filter-name>springSecurityFilterChain</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <listener>
+        <listener-class>org.springframework.web.util.Log4jConfigListener</listener-class>
+    </listener>
+    <listener>
+        <listener-class>hc.radar.servlet.SessionListener</listener-class>
+    </listener>
+   <filter>
+<!-- 		<filter-name>CorsFilter</filter-name>
+		<filter-class>org.apache.catalina.filters.CorsFilter</filter-class>
+	</filter>
+
+	<filter-mapping>
+		<filter-name>CorsFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+    <filter>-->
+        <filter-name>encodingFilter</filter-name>
+        <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+        <init-param>
+            <param-name>forceEncoding</param-name>
+            <param-value>true</param-value>
+        </init-param>
+    </filter>
+    <filter>
+        <description/>
+        <display-name>HttpHeaderInsertionFilter</display-name>
+        <filter-name>HttpHeaderInsertionFilter</filter-name>
+        <filter-class>hc.radar.app.webapp.HttpHeaderInsertionFilter</filter-class>
+    </filter>
+    <filter>
+        <description/>
+        <display-name>HtmlEscapingFilter</display-name>
+        <filter-name>HtmlEscapingFilter</filter-name>
+        <filter-class>hc.radar.app.webapp.HtmlEscapingFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>encodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>HttpHeaderInsertionFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <filter-mapping>
+        <filter-name>HtmlEscapingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Loads root application context as per context-parm above -->
+    <listener>
+        <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+    </listener>
+
+    <!-- Loads dispatch servlet context as child of root context -->
+    <servlet>
+        <servlet-name>cpirs</servlet-name>
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+        <init-param>
+            <param-name>contextConfigLocation</param-name>
+            <param-value>/WEB-INF/modules/**/*ModuleContext.xml</param-value>
+        </init-param>
+        <load-on-startup>2</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>CaseSearchDocRetrieval</description>
+        <display-name>CaseSearchDocRetrieval</display-name>
+        <servlet-name>CaseSearchDocRetrieval</servlet-name>
+        <servlet-class>hc.radar.app.controller.CaseSearchDocRetrieval</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>SyncEntityLocker</description>
+        <display-name>SyncEntityLocker</display-name>
+        <servlet-name>SyncEntityLocker</servlet-name>
+        <servlet-class>hc.radar.servlet.SyncEntityLocker</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+        <servlet>
+        <description>JsonObjectDocRetrieval</description>
+        <display-name>JsonObjectDocRetrieval</display-name>
+        <servlet-name>JsonObjectDocRetrieval</servlet-name>
+        <servlet-class>hc.radar.htmlForm.JsonObjectDocRetrieval</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    
+        <servlet>
+        <description>JsonObjectDocRetrieval1</description>
+        <display-name>JsonObjectDocRetrieval1</display-name>
+        <servlet-name>JsonObjectDocRetrieval1</servlet-name>
+        <servlet-class>hc.radar.htmlForm.JsonObjectDocRetrieval1</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    
+
+       <servlet>
+        <description>HtmlFormTemplateRetrieval</description>
+        <display-name>HtmlFormTemplateRetrieval</display-name>
+        <servlet-name>HtmlFormTemplateRetrieval</servlet-name>
+        <servlet-class>hc.radar.htmlForm.HtmlFormTemplateRetrieval</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>programmeCategoryValue</description>
+        <display-name>Programme Category Value Servlet</display-name>
+        <servlet-name>ProgrammeCategoryValueServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ProgrammeCategoryValueServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>CategoryReload</description>
+        <display-name>CategoryReload</display-name>
+        <servlet-name>CategoryReload</servlet-name>
+        <servlet-class>hc.radar.app.controller.CategoryReload</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Category label lists to AJAX queries</description>
+        <display-name>Category List Servlet</display-name>
+        <servlet-name>CategoryListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.CategoryServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+      
+    <servlet>
+        <description>Servlet serving defaulted lists by Program to AJAX queries</description>
+        <display-name>Case Defaults Servlet</display-name>
+        <servlet-name>CaseDefaultsServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.CaseDefaultsServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    
+    <servlet>
+        <description>Servlet serving User Group lists by Program to AJAX queries</description>
+        <display-name>Groups under Programme Servlet</display-name>
+        <servlet-name>UserProgrammeGroupServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.UserProgrammeGroupServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised users for specific user by AJAX queries</description>
+        <display-name>User List Servlet</display-name>
+        <servlet-name>UserList</servlet-name>
+        <servlet-class>hc.radar.servlet.UserList</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Diagnostics servlet for retrieving runtime memory and status information</description>
+        <display-name>Status Servlet</display-name>
+        <servlet-name>StatusServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.StatusServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Search indexing control servlet</description>
+        <display-name>Search Control Servlet</display-name>
+        <servlet-name>SearchControlServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.SearchControlServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Service control interface servlet</description>
+        <display-name>Service Control Servlet</display-name>
+        <servlet-name>ServiceControlServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ServiceControlServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Log file access servlet</description>
+        <display-name>Log Access Servlet</display-name>
+        <servlet-name>LogAccessServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.LogAccessServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Resource label lists to AJAX queries</description>
+        <display-name>Resource List Servlet</display-name>
+        <servlet-name>ResourceListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ResourceServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised PrimaryOfficer label lists to AJAX queries</description>
+        <display-name>PrimaryOfficer List Servlet</display-name>
+        <servlet-name>PrimaryOfficerListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.PrimaryOfficerServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Program label lists to AJAX queries</description>
+        <display-name>Program List Servlet</display-name>
+        <servlet-name>ProgramListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ProgramServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Quick Search label lists to AJAX queries</description>
+        <display-name>quick Search List Servlet</display-name>
+        <servlet-name>QuickSearchServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.QuickSearchServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localized MyCase lists to AJAX queries</description>
+        <display-name>MyCase List Servlet</display-name>
+        <servlet-name>MyCaseServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.MyCaseServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised User Defined Category label lists to AJAX queries</description>
+        <display-name>User Defined Category List Servlet</display-name>
+        <servlet-name>UserDefinedCategoryListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.UserDefinedCategoryListServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised User Defined Regulatory Type label lists to AJAX queries</description>
+        <display-name>User Defined Regulatory Type List Servlet</display-name>
+        <servlet-name>UserDefinedRegulatoryTypeListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.UserDefinedRegulatoryTypeListServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised User Defined Status label lists to AJAX queries</description>
+        <display-name>User Defined Status List Servlet</display-name>
+        <servlet-name>UserDefinedStatusListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.UserDefinedStatusListServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised User Defined Status label lists to AJAX queries</description>
+        <display-name>User Defined Subject List Servlet</display-name>
+        <servlet-name>UserDefinedSubjectListServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.UserDefinedSubjectListServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Case Note Authors label lists to AJAX queries</description>
+        <display-name>Case Note Authors List Servlet</display-name>
+        <servlet-name>CaseNoteAuthorServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.CaseNoteAuthorServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Product Note Authors label lists to AJAX queries</description>
+        <display-name>Product Note Authors List Servlet</display-name>
+        <servlet-name>ProductNoteAuthorServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ProductNoteAuthorServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Contact Notes Authors label lists to AJAX queries</description>
+        <display-name>Contact Notes Authors List Servlet</display-name>
+        <servlet-name>ContactNoteAuthorServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ContactNoteAuthorServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised Document FileExtension Types label lists to AJAX queries</description>
+        <display-name>Document FileExtension Types List Servlet</display-name>
+        <servlet-name>DocumentFileExtensionTypeServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.DocumentFileExtensionTypeServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <description>Servlet serving localised CrossWalk type lists to AJAX queries</description>
+        <display-name>CrossWalkServlet Servlet</display-name>
+        <servlet-name>CrossWalkServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.CrossWalkServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <!-- optional start -->
+    <servlet>
+        <servlet-name>jsp</servlet-name>
+        <servlet-class>org.apache.jasper.servlet.JspServlet</servlet-class>
+        <init-param>
+            <param-name>fork</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <init-param>
+            <param-name>mappedfile</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <init-param>
+            <param-name>xpoweredBy</param-name>
+            <param-value>false</param-value>
+        </init-param>
+        <load-on-startup>3</load-on-startup>
+    </servlet>
+    <!-- optional end -->
+    <servlet>
+        <description>Load xml file</description>
+        <display-name>serviceServlet</display-name>
+        <servlet-name>ServiceServlet</servlet-name>
+        <servlet-class>hc.radar.servlet.ServiceServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>cpirs</servlet-name>
+        <url-pattern>*.htm</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CaseSearchDocRetrieval</servlet-name>
+        <url-pattern>/CaseSearchDocRetrieval</url-pattern>
+    </servlet-mapping>
+      <servlet-mapping>
+        <servlet-name>JsonObjectDocRetrieval</servlet-name>
+        <url-pattern>/JsonObjectDocRetrieval</url-pattern>
+    </servlet-mapping>
+    
+          <servlet-mapping>
+        <servlet-name>JsonObjectDocRetrieval1</servlet-name>
+        <url-pattern>/JsonObjectDocRetrieval1</url-pattern>
+    </servlet-mapping>
+       <servlet-mapping>
+        <servlet-name>HtmlFormTemplateRetrieval</servlet-name>
+        <url-pattern>/HtmlFormTemplateRetrieval</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CategoryReload</servlet-name>
+        <url-pattern>/CategoryReload</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CategoryListServlet</servlet-name>
+        <url-pattern>/CategoryList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProgrammeCategoryValueServlet</servlet-name>
+        <url-pattern>/ProgrammeCategoryValue</url-pattern>
+    </servlet-mapping>
+
+    <servlet-mapping>
+        <servlet-name>StatusServlet</servlet-name>
+        <url-pattern>/admin/status/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>SearchControlServlet</servlet-name>
+        <url-pattern>/admin/search/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ServiceControlServlet</servlet-name>
+        <url-pattern>/admin/service/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LogAccessServlet</servlet-name>
+        <url-pattern>/admin/log/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ResourceListServlet</servlet-name>
+        <url-pattern>/ResourceList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PrimaryOfficerListServlet</servlet-name>
+        <url-pattern>/PrimaryOfficerList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProgramListServlet</servlet-name>
+        <url-pattern>/ProgramList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>QuickSearchServlet</servlet-name>
+        <url-pattern>/QuickSearchList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MyCaseServlet</servlet-name>
+        <url-pattern>/MyCaseList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserDefinedCategoryListServlet</servlet-name>
+        <url-pattern>/UserDefinedCategoryListServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserDefinedRegulatoryTypeListServlet</servlet-name>
+        <url-pattern>/UserDefinedRegulatoryTypeListServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserDefinedStatusListServlet</servlet-name>
+        <url-pattern>/UserDefinedStatusListServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserDefinedSubjectListServlet</servlet-name>
+        <url-pattern>/UserDefinedSubjectListServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CaseNoteAuthorServlet</servlet-name>
+        <url-pattern>/CaseNoteAuthorServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ProductNoteAuthorServlet</servlet-name>
+        <url-pattern>/ProductNoteAuthorServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>ContactNoteAuthorServlet</servlet-name>
+        <url-pattern>/ContactNoteAuthorServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>DocumentFileExtensionTypeServlet</servlet-name>
+        <url-pattern>/DocumentFileExtensionTypeServlet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UserList</servlet-name>
+        <url-pattern>/UserList</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>CrossWalkServlet</servlet-name>
+        <url-pattern>/CrossWalkServlet</url-pattern>
+    </servlet-mapping>
+   
+    <servlet-mapping>
+        <servlet-name>CaseDefaultsServlet</servlet-name>
+        <url-pattern>/CaseDefaultsServlet</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>UserProgrammeGroupServlet</servlet-name>
+        <url-pattern>/UserProgrammeGroupServlet</url-pattern>
+    </servlet-mapping>
+
+</web-app>
