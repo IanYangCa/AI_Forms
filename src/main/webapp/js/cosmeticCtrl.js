@@ -933,6 +933,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     	var parentIndex=null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
     };
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
+    };
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
     //Cosmetic lists

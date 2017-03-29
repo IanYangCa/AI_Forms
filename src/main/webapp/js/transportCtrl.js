@@ -324,6 +324,10 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
     	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
     };
+    
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
+    };
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
     //----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
