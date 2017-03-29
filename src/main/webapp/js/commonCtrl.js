@@ -1,4 +1,4 @@
-angular.module('commonCtrl', []);
+angular.module('commonCtrl', ['monospaced.elastic']); 
 
 //This method is for Firefox and Chrome
 angular.module('commonCtrl').directive('clickDefaultDocumentSection', [
@@ -1377,6 +1377,10 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
+		   copyText:function (val, nm) {
+			    var txtDiv = "#" + nm + "_txt";
+			    $(txtDiv).text(val);
+		    },		
 			saveAndOrShowDocumentFireFoxChrome:function(href)
 			{
 				var byteStr="";

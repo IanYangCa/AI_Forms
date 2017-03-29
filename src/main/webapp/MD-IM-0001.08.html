@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]--><!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
 <!--<![endif]-->
@@ -15,7 +15,7 @@
 <meta name="dcterms.creator" content="Government of Canada, Health Canada, Health Products and Food Branch, Marketed Health Products Directorate" />
 <meta name="dcterms.language" title="ISO639-2" content="eng" />                                                         
 <meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />                                                                                            
-<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" /> 
+<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" /> 
 <!-- Meta data-->
 <!--[if gte IE 9 | !IE ]><!-->
 <link href="./GCWeb/assets/favicon.ico" rel="icon" type="image/x-icon">
@@ -41,6 +41,7 @@
 <script src="js/medicalDeviceCtrl.js"></script>
 <script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 <script src="js/fileUpload/angular-file-upload.min.js"></script>
+<script src="js/elastic/elastic.js"></script>
 <noscript>
 <link rel="stylesheet" href="./wet-boew/css/noscript.min.css" />
 </noscript>
@@ -159,7 +160,15 @@
                  </div>
                  <div class="col-md-6 pull-right">
                       <div class="form-group"><label for="report_submitterFileNumber"><span class="field-name">Reporter File Number</span></label>
-	                            <textarea class="form-control" id="report_submitterFileNumber" name="report_submitterFileNumber" ng-model="report.submitterFileNumber" placeholder="Reporter File Number" rows="1" cols="60" maxlength="60"></textarea>
+	                       <textarea class="form-control word-wrap hidden-print" msd-elastic id="report_submitterFileNumber" name="report_submitterFileNumber" 
+	                              ng-model="report.submitterFileNumber" placeholder="Reporter File Number" rows="1" cols="60" maxlength="60"
+	                              ng-change="copyText(report.submitterFileNumber, 'report_submitterFileNumber')">
+	                       </textarea>
+	                       <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="report_submitterFileNumber_txt" class="visible-print">{{report.submitterFileNumber}}</p>
+                              </div>
+                         </div>
                       </div>      
                  </div>               
             </div>
@@ -198,43 +207,69 @@
               </div>
               <div class="col-md-6 pull-right">
                  	<div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
-                              <textarea class="form-control" id="submitter_organizationName" name="submitter_organizationName" ng-model="submitter.organizationName" required placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
+                                ng-model="submitter.organizationName" required placeholder="Business Name" rows="1" cols="60" maxlength="60"
+                                ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
+                              </div>
+                         </div>
                		</div>                 
               </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group" ng-show="submitter.lkpContactContextId==538276 || submitter.lkpContactContextId==51749 || submitter.lkpContactContextId==51751 || submitter.lkpContactContextId==545597"><label for="submitter_organizationIdentifier"><span class="field-name">Company ID assigned by Health Canada (digits only)</span></label>
-                              <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" 
+                            ng-model="submitter.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true" onkeypress="return noEnter(event)"/>
                    </div>
             </div>      
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">		
             	   <div class="form-group"><label for="submitter_address"><span class="field-name">Address (number and street)</span></label>
-                             <textarea class="form-control" id="submitter_address" name="submitter_address" ng-model="submitter.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
+                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_address" name="submitter_address" 
+                               ng-model="submitter.address" placeholder="Address" rows="1" cols="60" maxlength="100"
+                               ng-change="copyText(submitter.address, 'submitter_address')">
+                        </textarea>
+                        <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
+                              </div>
+                         </div>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_city"><span class="field-name">City</span></label>
-                             <textarea class="form-control" id="submitter_city" name="submitter_city" ng-model="submitter.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
+                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_city" name="submitter_city" 
+                              ng-model="submitter.city" placeholder="City" rows="1" cols="60" maxlength="50"
+                              ng-change="copyText(submitter.city, 'submitter_city')">
+                        </textarea>
+                        <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
+                              </div>
+                        </div>
                   </div>
             </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_postalCode"><span class="field-name">Postal Code/Zip Code</span></label>
-                             <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" 
+                             ng-model="submitter.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country</span></label>
-                             <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
-                                   ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-                                    <option value="">Select Country</option>
-                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-                             </select>
+                        <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
+                                ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+                                           resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+                                <option value="">Select Country</option>
+                               <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                        </select>
                    </div>
               </div>            
         </div>
@@ -242,32 +277,46 @@
              <div class="col-md-6 pull-left">
                  <div class="form-group">
                       <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
-	                            <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
-	                                    ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+	                        <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
+	                                ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Select Province or Territory</option>
 	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
+	                        </select>
 	                  </div>
 	                  <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
-	                            <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
-	                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+	                        <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
+	                                ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Select State</option>
 	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
-	                            </select>
+	                        </select>
 	                  </div>
                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
-                                <textarea class="form-control" id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
-                                          ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
+                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
+                                   ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country')
+                                             copyText(submitter.otherCountry, 'submitter_otherCountry');" 
+                                   placeholder="Country" rows="1" cols="60" maxlength="50">
+                            </textarea>
+                            <div class="panel panel-default visible-print">
+                                 <div class="panel-body">
+                                      <p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
+                                 </div>
+                           </div>
                       </div>
                  </div>
              </div>            
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
                        <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
-                                <textarea class="form-control" id="submitter_region" name="submitter_region" ng-model="submitter.region" 
-                                          ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion')" 
-                                          placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
+                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" ng-model="submitter.region" 
+                                   ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');
+                                              copyText(submitter.region, 'submitter_region');" 
+                                   placeholder="Region" rows="1" cols="60" maxlength="50">
+                            </textarea>
+                            <div class="panel panel-default visible-print">
+                                 <div class="panel-body">
+                                      <p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
+                                 </div>
+                           </div>
                        </div>                    
                   </div>                  
              </div>
@@ -275,31 +324,57 @@
          <div class="row">
             <div class="col-md-6 pull-left">
 				<div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
-                                <textarea class="form-control" id="submitter_personName" name="submitter_personName" ng-model="submitter.personName"  required placeholder="Name" rows="1" cols="60" maxlength="50"></textarea>
+                     <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_personName" name="submitter_personName" 
+                            ng-model="submitter.personName"  required placeholder="Name" rows="1" cols="60" maxlength="50"
+                            ng-change="copyText(submitter.personName, 'submitter_personName')">
+                     </textarea>
+                     <div class="panel panel-default visible-print">
+                          <div class="panel-body">
+                               <p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
+                          </div>
+                     </div>
 				</div>
             </div>
             <div class="col-md-6 pull-right">
                  <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
-                                <textarea class="form-control" id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"></textarea>
+                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" 
+                             ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"
+                             ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
+                      </textarea>
+                      <div class="panel panel-default visible-print">
+                          <div class="panel-body">
+                               <p id="submitter_titleWithinOrganization_txt" class="visible-print">{{submitter.titleWithinOrganization}}</p>
+                          </div>
+                     </div>
                 </div>
             </div>
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                           <input class="form-control emailValidation" type="text" id="submitter_email" name="submitter_email" ng-model="submitter.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                        <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="submitter_email" name="submitter_email" 
+                              ng-model="submitter.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+                              ng-change="copyText(submitter.email, 'submitter_email')">
+                        </textarea>
+                        <div class="panel panel-default visible-print">
+                             <div class="panel-body">
+                                  <p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
+                             </div>
+                       </div>
                    </div>                   
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
-                             <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" 
+                              ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
          </div>
 		 <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
-                             <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" 
+                               ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
          </div>         
@@ -339,46 +414,71 @@
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_lkpContactContextId" class="required"><span class="field-name">Complainant Type</span><br/><strong class="required">(required when this section is completed)</strong></label>
-                             <select class="form-control" id="complainant_lkpContactContextId" name="complainant_lkpContactContextId" ng-model="complainant.lkpContactContextId">
-                                    <option value="">Select Complainant Type</option>
-                                    <option ng-repeat="obj in lstComplainantType" value="{{obj.id}}">{{obj.name}}</option>
-                             </select>
+                        <select class="form-control" id="complainant_lkpContactContextId" name="complainant_lkpContactContextId" ng-model="complainant.lkpContactContextId">
+                                 <option value="">Select Complainant Type</option>
+                                 <option ng-repeat="obj in lstComplainantType" value="{{obj.id}}">{{obj.name}}</option>
+                         </select>
                    </div>
               </div>                
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_personName"><span class="field-name">Name (first name and last name)</span></label>
-                             <textarea class="form-control" id="complainant_personName" name="complainant_personName" ng-model="complainant.personName" placeholder="Name" rows="1" cols="60" maxlength="50"></textarea>
+                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="complainant_personName" name="complainant_personName" 
+                              ng-model="complainant.personName" placeholder="Name" rows="1" cols="60" maxlength="50"
+                              ng-change="copyText(complainant.personName, 'complainant_personName')">
+                        </textarea>
+                        <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="complainant_personName_txt" class="visible-print">{{complainant.personName}}</p>
+                              </div>
+                         </div>
                    </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="complainant_address"><span class="field-name">Address (number and street)</span></label>
-                              <textarea class="form-control" id="complainant_address" name="complainant_address" ng-model="complainant.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
+                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="complainant_address" name="complainant_address" 
+                              ng-model="complainant.address" placeholder="Address" rows="1" cols="60" maxlength="100"
+                              ng-change="copyText(complainant.address, 'complainant_address')">
+                        </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="complainant_address_txt" class="visible-print">{{complainant.address}}</p>
+                              </div>
+                         </div>
                 	</div>                	
               </div>
          </div>
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_city"><span class="field-name">City</span></label>
-                             <textarea class="form-control" id="complainant_city" name="complainant_city" ng-model="complainant.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
+                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="complainant_city" name="complainant_city" 
+                              ng-model="complainant.city" placeholder="City" rows="1" cols="60" maxlength="50"
+                              ng-change="copyText(complainant.city, 'complainant_city')">
+                        </textarea>
+                        <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="complainant_city_txt" class="visible-print">{{complainant.city}}</p>
+                              </div>
+                        </div>
                   </div>                   
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="complainant_postalCode"><span class="field-name">Postal Code/Zip Code</span></label>
-                             <input class="form-control" type="text" id="complainant_postalCode" name="complainant_postalCode" ng-model="complainant.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" type="text" id="complainant_postalCode" name="complainant_postalCode" 
+                            ng-model="complainant.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
          </div>        
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="complainant_lstCountry"><span class="field-name">Country</span></label>
-                            <select class="form-control" id="complainant_lstCountry" name="complainant_lstCountry" ng-model="complainant.lstCountry" 
-                                    ng-change="populateObjectProperty('complainant.lstCountry', 'complainant.country');
-                                                   resetCountryRelatedFields('complainant.otherCountry', 'complainant.lstProvince', 'complainant.lstState', 'complainant.region', 'complainant.provinceRegion')">
-                                    <option value="">Select Country</option>
-                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-                            </select>
+                        <select class="form-control" id="complainant_lstCountry" name="complainant_lstCountry" ng-model="complainant.lstCountry" 
+                                ng-change="populateObjectProperty('complainant.lstCountry', 'complainant.country');
+                                          resetCountryRelatedFields('complainant.otherCountry', 'complainant.lstProvince', 'complainant.lstState', 'complainant.region', 'complainant.provinceRegion')">
+                                <option value="">Select Country</option>
+                                <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                        </select>
                   </div>
               </div>
               <div class="col-md-6 pull-right">
@@ -398,9 +498,16 @@
 	                            </select>
 	                    </div>
                         <div ng-show="complainant.lstCountry=='Other'"><label for="complainant_otherCountry"><span class="field-name">Other Country</span></label>
-                                <textarea class="form-control" id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
-                                          ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country')" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
+                              <textarea class="form-control word-wrap hidden-print" msd-elastic id="complainant_otherCountry" name="complainant_otherCountry" ng-model="complainant.otherCountry" 
+                                     ng-change="populateCounty('complainant.lstCountry', 'complainant.otherCountry', 'complainant.country');
+                                     copyText(complainant.otherCountry, 'complainant_otherCountry');"
+                                     placeholder="Country" rows="1" cols="60" maxlength="50">
+                              </textarea>
+                              <div class="panel panel-default visible-print">
+                                   <div class="panel-body">
+                                       <p id="complainant_otherCountry_txt" class="visible-print">{{complainant.otherCountry}}</p>
+                                   </div>
+                              </div>
                         </div>                        
                    </div>
               </div>
@@ -409,9 +516,16 @@
               <div class="col-md-6 pull-left">
                   <div class="form-group">
 	                    <div ng-show="complainant.lstCountry=='Other'"><label for="complainant_region"><span class="field-name">Region</span></label>
-	                            <textarea class="form-control" id="complainant_region" name="complainant_region" ng-model="complainant.region" 
-	                                      ng-change="populateObjectProperty('complainant.region', 'complainant.provinceRegion')" 
-	                                      placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
+	                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="complainant_region" name="complainant_region" ng-model="complainant.region" 
+	                                  ng-change="populateObjectProperty('complainant.region', 'complainant.provinceRegion');
+	                                            copyText(complainant.region, 'complainant_region');" 
+	                                  placeholder="Region" rows="1" cols="60" maxlength="50">
+	                        </textarea>
+	                        <div class="panel panel-default visible-print">
+                                 <div class="panel-body">
+                                      <p id="complainant_region_txt" class="visible-print">{{complainant.region}}</p>
+                                 </div>
+                             </div>
 	                    </div>
                	  </div>                  
              </div>
@@ -419,12 +533,21 @@
          <div class="row">
               <div class="col-md-6 pull-left">                   
                    <div class="form-group"><label for="complainant_email"><span class="field-name">Email</span></label>
-                                <input class="form-control emailValidation" type="text" id="complainant_email" name="complainant_email" ng-model="complainant.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                        <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="complainant_email" name="complainant_email" 
+                               ng-model="complainant.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50" 
+                               ng-change="copyText(complainant.email, 'complainant_email')">
+		    			</textarea>
+		    			<div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                   <p id="complainant_email_txt" class="visible-print">{{complainant.email}}</p>
+                              </div>
+                        </div>
                   </div>
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="complainant_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                             <input class="form-control" type="tel" id="complainant_telephoneNumber" name="complainant_telephoneNumber" ng-model="complainant.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+                        <input class="form-control" type="tel" id="complainant_telephoneNumber" name="complainant_telephoneNumber" 
+                               ng-model="complainant.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
                    </div>
               </div>
          </div>            
@@ -438,15 +561,23 @@
 	                  <div class="col-md-6 pull-left">
 	                   	   <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">When did the incident occur </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
 	                            <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                                      ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"    data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                                   ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"    data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 	                       </div>
 	                  </div>
 	             </div>
 	             <div class="row">
 	                  <div class="col-sm-10"> 
 	                       <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the incident</span> <strong class="required">(required)</strong></label><br>
-	                            <small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentDescription" name="incident_incidentDescription" ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Describe the incident" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
+	                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_incidentDescription" name="incident_incidentDescription" 
+	                                   ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Describe the incident" aria-multiline="true" 
+	                                   rows="5" cols="200" maxlength="2000" ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
+	                            </textarea>
+	                            <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>
+                                     </div>
+                                </div>
 	                       </div>
 	                  </div>
 	            </div>
@@ -494,10 +625,16 @@
 		                                </select>
 		                      </div>	                    	 
                     		  <div ng-show="incident.lstCountry=='Other'"><label for="incident_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
-	                            		<textarea class="form-control" id="incident_otherCountry" name="incident_otherCountry" ng-model="incident.otherCountry" 
-	                                     		  ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country')" 
-	                                      		  placeholder="Country" rows="1" cols="60" maxlength="50" required >
-	                                    </textarea>
+	                            	<textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_otherCountry" name="incident_otherCountry" ng-model="incident.otherCountry" 
+	                                      ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country');
+	                                                copyText(incident.otherCountry, 'incident_otherCountry');" 
+	                                      placeholder="Country" rows="1" cols="60" maxlength="50" required >
+	                                </textarea>
+	                                <div class="panel panel-default visible-print">
+                                        <div class="panel-body">
+                                            <p id="incident_otherCountry_txt" class="visible-print">{{incident.otherCountry}}</p>
+                                        </div>
+                                    </div>
 	                    	  </div>		            	      
 		                  </div>
 		             </div>
@@ -506,9 +643,16 @@
 		             <div class="col-md-6 pull-left">
 		             	  <div class="form-group">
 		             	      <div ng-show="incident.lstCountry=='Other'"><label for="incident_region"><span class="field-name">Region</span></label>
-                            			  <textarea class="form-control" id="incident_region" name="incident_region" ng-model="incident.region" 
-                                                ng-change="populateObjectProperty('incident.region', 'incident.provinceRegion')" 
-                                                placeholder="Region" rows="1" cols="60" maxlength="50"></textarea>
+                            		<textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_region" name="incident_region" ng-model="incident.region" 
+                                          ng-change="populateObjectProperty('incident.region', 'incident.provinceRegion');
+                                                    copyText(incident.region, 'incident_region');" 
+                                          placeholder="Region" rows="1" cols="60" maxlength="50">
+                                    </textarea>
+                                    <div class="panel panel-default visible-print">
+                                        <div class="panel-body">
+                                            <p id="incident_region_txt" class="visible-print">{{incident.region}}</p>
+                                        </div>
+                                    </div>
                     		 </div> 
 		             	  </div>           
                      </div>                     
@@ -516,16 +660,32 @@
 		       <div class="row">
 	                <div class="col-sm-10"> 
 	                   	 <div class="form-group"><label for="incident_incidentContributingFactors"><span class="field-name">Describe patient and/or environmental factors that contributed to the incident</span></label><br>
-	                            <small>Characters remaining: <span>{{2000-incident.incidentContributingFactors.length}}</span></small>
-	                            <textarea class="form-control" id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" ng-model="incident.incidentContributingFactors" ng-trim="false" placeholder="Describe the incident contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                            <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentContributingFactors.length}}</span></small></div>
+	                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" 
+	                                  ng-model="incident.incidentContributingFactors" ng-trim="false" placeholder="Describe the incident contributing factors" aria-multiline="true" 
+	                                  rows="5" cols="150" maxlength="2000" ng-change="copyText(incident.incidentContributingFactors, 'incident_incidentContributingFactors')">
+	                            </textarea>
+	                            <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_incidentContributingFactors_txt" class="visible-print">{{incident.incidentContributingFactors}}</p>
+                                     </div>
+                                </div>
 	                     </div>
 	                </div>
 	          </div>
 	          <div class="row">
 	                <div class="col-sm-10"> 
 	                     <div class="form-group"><label for="incident_deviceContributingFactors"><span class="field-name">Describe factors related to the device that contributed to the incident</span></label><br>
-	                               <small>Characters remaining: <span>{{2000-incident.deviceContributingFactors.length}}</span></small>
-	                               <textarea class="form-control" id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" ng-model="incident.deviceContributingFactors" ng-trim="false" placeholder="Describe the device contributing factors" aria-multiline="true" rows="5" cols="150" maxlength="2000"></textarea>
+	                           <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.deviceContributingFactors.length}}</span></small></div>
+	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" 
+	                                 ng-model="incident.deviceContributingFactors" ng-trim="false" placeholder="Describe the device contributing factors" aria-multiline="true" 
+	                                 rows="5" cols="150" maxlength="2000" ng-change="copyText(incident.deviceContributingFactors, 'incident_deviceContributingFactors')">
+	                           </textarea>
+	                           <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_deviceContributingFactors_txt" class="visible-print">{{incident.deviceContributingFactors}}</p>
+                                     </div>
+                               </div>
 	                     </div>
 	                </div>
               </div>
@@ -538,12 +698,12 @@
                    		<div class="row">
                             <div class="col-md-6 pull-left">
                                  <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident</span></label>
-                                           <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" 
-                                                   ng-model="affectedPerson.lkpReltnshipToIncidentId"
-                                                   ng-change="resetAffectedPersonLkpIncidentTypeId($index)"
-                                                   ng-options="obj.id as obj.name for obj in lstRelationshipToAffectedPrsn">
-                                                <option value="">Select Relationship to affected person</option>
-                                           </select>
+                                      <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" 
+                                               ng-model="affectedPerson.lkpReltnshipToIncidentId"
+                                               ng-change="resetAffectedPersonLkpIncidentTypeId($index)"
+                                               ng-options="obj.id as obj.name for obj in lstRelationshipToAffectedPrsn">
+                                               <option value="">Select Relationship to affected person</option>
+                                      </select>
                                  </div>
                             </div>
                             <div class="col-md-6 pull-right">
@@ -670,26 +830,51 @@
                      </div>
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Device Name</span> <strong class="required">(required)</strong></label>
-	                                <textarea class="form-control" id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" rows="1" cols="60" maxlength="100"></textarea>
+	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_productBrandName_{{$index}}" 
+	                                 name="device_productBrandName_{{$index}}" ng-model="device.productBrandName" required placeholder="Device Name" 
+	                                 rows="1" cols="60" maxlength="100" ng-change="copyText(device.productBrandName, 'device_productBrandName_{{$index}}')">
+	                           </textarea>
+	                           <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                          <p id="device_productBrandName_{{$index}}_txt" class="visible-print">{{device.productBrandName}}</p>                                      
+                                     </div>
+                                </div>		 
 	                      </div>
                      </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                        <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Licence or Authorization No.</span></label>
-	                                 <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" placeholder="Licence or Authorization No." size="30" maxlength="20" onkeypress="return noEnter(event)"/>
+	                             <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" 
+	                                 ng-model="device.productLicenseNumber" placeholder="Licence or Authorization No." size="40" maxlength="20" onkeypress="return noEnter(event)"/>
 	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_regulatoryIdentifier_{{$index}}"><span class="field-name">Device ID (as identified on your Health Canada Device Licence)</span></label>
-	                                  <textarea class="form-control" id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" ng-model="device.regulatoryIdentifier" placeholder="Device ID" rows="1" cols="60" maxlength="50"></textarea>
+	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_regulatoryIdentifier_{{$index}}" name="device_regulatoryIdentifier_{{$index}}" 
+	                                 ng-model="device.regulatoryIdentifier" placeholder="Device ID" rows="1" cols="60" maxlength="50"
+	                                 ng-change="copyText(device.regulatoryIdentifier, 'device_regulatoryIdentifier_{{$index}}')">
+	                           </textarea>
+	                           <div class="panel panel-default visible-print">
+                                    <div class="panel-body">
+                                         <p id="device_regulatoryIdentifier_{{$index}}_txt" class="visible-print">{{device.regulatoryIdentifier}}</p>                                      
+                                    </div>
+                               </div>		
 	                       </div>	                      
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_modelNumber_{{$index}}" class="required"><span class="field-name">Manufacturer's Catalog or Reference Number</span> <strong class="required">(required)</strong></label>
-	                                 <textarea class="form-control" id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" ng-model="device.modelNumber" required placeholder="Manufacturer's Catalog or Reference Number" rows="1" cols="60" maxlength="50"></textarea>
+	                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_modelNumber_{{$index}}" name="device_modelNumber_{{$index}}" 
+	                                  ng-model="device.modelNumber" required placeholder="Manufacturer's Catalog or Reference Number" 
+	                                  rows="1" cols="60" maxlength="50" ng-change="copyText(device.modelNumber, 'device_modelNumber_{{$index}}')">
+	                             </textarea>
+	                             <div class="panel panel-default visible-print">
+                                      <div class="panel-body">
+                                           <p id="device_modelNumber_{{$index}}_txt" class="visible-print">{{device.modelNumber}}</p>                                      
+                                      </div>
+                                 </div>		
 	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
@@ -705,40 +890,66 @@
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                        <div class="form-group"><label for="device_softwareNameAndVersion_{{$index}}"><span class="field-name">Software Name and Version</span></label>
-	                                 <textarea class="form-control" id="device_softwareNameAndVersion_{{$index}}" name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" rows="1" cols="60" maxlength="60"></textarea>
+	                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_softwareNameAndVersion_{{$index}}" 
+	                                   name="device_softwareNameAndVersion_{{$index}}" ng-model="device.softwareNameAndVersion" placeholder="Software Name and Version" 
+	                                   rows="1" cols="60" maxlength="60" ng-change="copyText(device.softwareNameAndVersion, 'device_softwareNameAndVersion_{{$index}}')">
+	                             </textarea>
+	                             <div class="panel panel-default visible-print">
+                                      <div class="panel-body">
+                                           <p id="device_softwareNameAndVersion_{{$index}}_txt" class="visible-print">{{device.softwareNameAndVersion}}</p>                                      
+                                      </div>
+                                 </div>		
 	                       </div>	                       
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_serialNumber_{{$index}}"><span class="field-name">Serial Number</span></label>
-	                                 <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45" size="60" onkeypress="return noEnter(event)"/>
+	                             <input class="form-control" type="text" id="device_serialNumber_{{$index}}" name="device_serialNumber_{{$index}}" 
+	                                 ng-model="device.serialNumber" placeholder="Serial Number" maxlength="45" size="70" onkeypress="return noEnter(event)"/>
 	                       </div>	                       
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">
 	                       <div class="form-group"><label for="device_gmdnIdentifier_{{$index}}"><span class="field-name">Global Medical Device Nomenclature <abbr title="Global Medical Device Nomenclature">(GMDN)</abbr> Number</span></label>
-	                                  <textarea class="form-control" id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature Number" rows="1" cols="60" maxlength="60"></textarea>
+	                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_gmdnIdentifier_{{$index}}" name="device_gmdnIdentifier_{{$index}}" 
+	                                 ng-model="device.gmdnIdentifier" placeholder="Global Medical Device Nomenclature Number" rows="1" cols="60" 
+	                                 maxlength="60" ng-change="copyText(device.gmdnIdentifier, 'device_gmdnIdentifier_{{$index}}')">
+	                            </textarea>
+	                            <div class="panel panel-default visible-print">
+                                      <div class="panel-body">
+                                           <p id="device_gmdnIdentifier_{{$index}}_txt" class="visible-print">{{device.gmdnIdentifier}}</p>                                      
+                                      </div>
+                                 </div>		
 	                       </div>	                       	                	
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                       <div class="form-group"><label for="device_uniqueProductIdentifier_{{$index}}"><span class="field-name">Unique Device Identifier</span></label>
-		                             <textarea class="form-control" id="device_uniqueProductIdentifier_{{$index}}" name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" rows="1" cols="60" maxlength="60"></textarea>
+		                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_uniqueProductIdentifier_{{$index}}" 
+		                               name="device_uniqueProductIdentifier_{{$index}}" ng-model="device.uniqueProductIdentifier" placeholder="Unique Device Identifier" 
+		                               rows="1" cols="60" maxlength="60" ng-change="copyText(device.uniqueProductIdentifier, 'device_uniqueProductIdentifier_{{$index}}')">
+		                        </textarea>
+		                        <div class="panel panel-default visible-print">
+                                      <div class="panel-body">
+                                           <p id="device_uniqueProductIdentifier_{{$index}}_txt" class="visible-print">{{device.uniqueProductIdentifier}}</p>                                      
+                                      </div>
+                                 </div>		                        
 		                   </div>		                  
 	                  </div>
                  </div>
                  <div class="row">
 	                  <div class="col-md-6 pull-left">                    
 		                    <div class="form-group"><label for="device_batchNumber_{{$index}}"><span class="field-name">Lot/Batch Number</span></label>
-	                                 <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45" onkeypress="return noEnter(event)"/>
+	                             <input class="form-control" type="text" id="device_batchNumber_{{$index}}" name="device_batchNumber_{{$index}}" 
+	                                 ng-model="device.batchNumber" placeholder="Lot/Batch Number" maxlength="45" size="70" onkeypress="return noEnter(event)"/>
 	                        </div>		                    
 	                  </div>
 	                  <div class="col-md-6 pull-right">
 	                  		<div class="form-group"><label for="device_lkpProductStatusId_{{$index}}" class="required"><span class="field-name">Identify if the device involved in the incident was either</span> <strong class="required">(required)</strong></label>
-							         <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}"
-							                 ng-model="device.lkpProductStatusId"
-							                 ng-options="obj.id as obj.name for obj in lstDeviceStatus" required>
-							  			   <option value="">Select Identify the involved Device</option>
-								     </select>
+							     <select class="form-control" id="device_lkpProductStatusId_{{$index}}" name="device_lkpProductStatusId_{{$index}}"
+							             ng-model="device.lkpProductStatusId"
+							             ng-options="obj.id as obj.name for obj in lstDeviceStatus" required>
+							  			 <option value="">Select Identify the involved Device</option>
+								 </select>
 		                   	</div>	                       
 	                  </div>
                  </div>
@@ -790,42 +1001,68 @@
 			   		  	   <div class="row">			   		  	   	   
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="manufacturer_organizationName_{{$index}}" class="required"><span class="field-name">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
-					                          <textarea class="form-control" id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" ng-model="device.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" set-required-status required></textarea>
+					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" 
+					                             ng-model="device.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" set-required-status required
+					                             ng-change="copyText(device.manufacturer.organizationName, 'manufacturer_organizationName_{{$index}}')">
+					                      </textarea>
+					                      <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                   <p id="manufacturer_organizationName_{{$index}}_txt" class="visible-print">{{device.manufacturer.organizationName}}</p>                                      
+                                               </div>
+                                          </div>		 
 					                </div>
 								</div>
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="manufacturer_organizationIdentifier_{{$index}}" class="required"><span class="field-name">Company ID assigned by Health Canada (digits only)</span> <strong class="required">(required)</strong></label>
-				                               <input class="form-control" id="manufacturer_organizationIdentifier_{{$index}}" name="manufacturer_organizationIdentifier_{{$index}}" ng-model="device.manufacturer.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true" set-required-status required onkeypress="return noEnter(event)"/>
+				                          <input class="form-control" id="manufacturer_organizationIdentifier_{{$index}}" name="manufacturer_organizationIdentifier_{{$index}}" 
+				                                 ng-model="device.manufacturer.organizationIdentifier" type="text" placeholder="Company ID" maxlength="6" data-rule-digits="true" set-required-status required onkeypress="return noEnter(event)"/>
 		               				 </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_address_{{$index}}"><span class="field-name">Address (number and street)</span></label>
-					                           <textarea class="form-control" id="manufacturer_address_{{$index}}" name="manufacturer_address_{{$index}}" ng-model="device.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
+					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_address_{{$index}}" name="manufacturer_address_{{$index}}" 
+					                             ng-model="device.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100"
+					                             ng-change="copyText(device.manufacturer.address, 'manufacturer_address_{{$index}}')">
+					                      </textarea>
+					                      <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                   <p id="manufacturer_address_{{$index}}_txt" class="visible-print">{{device.manufacturer.address}}</p>                                      
+                                               </div>
+                                          </div>	
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_city_{{$index}}"><span class="field-name">City</span></label>
-					                           <textarea class="form-control" id="manufacturer_city_{{$index}}" name="manufacturer_city_{{$index}}" ng-model="device.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
+					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_city_{{$index}}" name="manufacturer_city_{{$index}}" 
+					                             ng-model="device.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50"
+					                             ng-change="copyText(device.manufacturer.city, 'manufacturer_city_{{$index}}')">
+					                      </textarea>
+					                      <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                   <p id="manufacturer_city_{{$index}}_txt" class="visible-print">{{device.manufacturer.city}}</p>                                      
+                                               </div>
+                                          </div>	
 					                 </div>
 					            </div>
 		          		   </div>
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_postalCode_{{$index}}"><span class="field-name">Postal Code/Zip Code</span></label>
-					                           <input class="form-control" type="text" id="manufacturer_postalCode_{{$index}}" name="manufacturer_postalCode_{{$index}}" ng-model="device.manufacturer.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
+					                       <input class="form-control" type="text" id="manufacturer_postalCode_{{$index}}" name="manufacturer_postalCode_{{$index}}" 
+					                              ng-model="device.manufacturer.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="manufacturer_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
-					                          <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}"
-					                                  ng-model="device.manufacturer.lstCountry" 
-                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
-                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                      ng-options="obj.id as obj.name for obj in lstCountries">
-	                                    			  <option value="">Select Country</option>
-	                            			 </select>
+					                      <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}"
+					                              ng-model="device.manufacturer.lstCountry" 
+                                    			  ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
+                                                             resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                  ng-options="obj.id as obj.name for obj in lstCountries">
+	                                    		 <option value="">Select Country</option>
+	                            		  </select>
 					                </div>
 					            </div>
 				       	   </div>
@@ -833,10 +1070,16 @@
 					        	<div class="col-md-6 pull-left">
 					                  <div class="form-group">
 					                       	<div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
-					                                <textarea class="form-control" id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" ng-model="device.manufacturer.otherCountry" 
-                                          					ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry)" 
+					                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" ng-model="device.manufacturer.otherCountry" 
+                                          					ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);
+                                          					           copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');" 
                                           					placeholder="Country" rows="1" cols="60" maxlength="50">
-                                          			</textarea>
+                                          		 </textarea>
+                                          		 <div class="panel panel-default visible-print">
+                                                      <div class="panel-body">
+                                                           <p id="manufacturer_otherCountry_{{$index}}_txt" class="visible-print">{{device.manufacturer.otherCountry}}</p>                                      
+                                                      </div>
+                                                 </div>
 					                       	</div>
 					                       	<div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                                 <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
@@ -859,10 +1102,16 @@
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
 					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Region</span></label>
-					                              <textarea class="form-control" id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" ng-model="device.manufacturer.region" 
-	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region)"  
-	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
-	                                    		  </textarea>
+					                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" ng-model="device.manufacturer.region" 
+	                                     		  	ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
+	                                     		  			   copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');" 
+	                                      		  	placeholder="Region" rows="1" cols="60" maxlength="50">
+	                                    	 </textarea>
+	                                    	 <div class="panel panel-default visible-print">
+                                                  <div class="panel-body">
+                                                       <p id="manufacturer_region_{{$index}}_txt" class="visible-print">{{device.manufacturer.region}}</p>                                      
+                                                  </div>
+                                             </div>
 					                    </div>
 					                </div>					               	
 					            </div>					            
@@ -870,43 +1119,67 @@
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="manufacturer_personName_{{$index}}" class="required"><span class="field-name">Name (first name and last name)</span> <strong class="required">(required)</strong></label>
-						                       <textarea class="form-control" id="manufacturer_personName_{{$index}}" name="manufacturer_personName_{{$index}}" ng-model="device.manufacturer.personName" placeholder="Name" rows="1" cols="60" maxlength="50" set-required-status required></textarea>
+						                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_personName_{{$index}}" name="manufacturer_personName_{{$index}}" 
+						                         ng-model="device.manufacturer.personName" placeholder="Name" rows="1" cols="60" maxlength="50" set-required-status required
+						                         ng-change="copyText(device.manufacturer.personName, 'manufacturer_personName_{{$index}}')">
+						                  </textarea>
+						                  <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="manufacturer_personName_{{$index}}_txt" class="visible-print">{{device.manufacturer.personName}}</p>                                      
+                                               </div>
+                                           </div>
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
 									 <div class="form-group"><label for="manufacturer_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
-				                               <textarea class="form-control" id="manufacturer_titleWithinOrganization_{{$index}}" name="manufacturer_titleWithinOrganization_{{$index}}" ng-model="device.manufacturer.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"></textarea>
+				                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_titleWithinOrganization_{{$index}}" name="manufacturer_titleWithinOrganization_{{$index}}" 
+				                                 ng-model="device.manufacturer.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"
+				                                 ng-change="copyText(device.manufacturer.titleWithinOrganization, 'manufacturer_titleWithinOrganization_{{$index}}')">
+				                          </textarea>
+				                          <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="manufacturer_titleWithinOrganization_{{$index}}_txt" class="visible-print">{{device.manufacturer.titleWithinOrganization}}</p>                                      
+                                               </div>
+                                           </div>
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="manufacturer_email_{{$index}}"><span class="field-name">Email</span><br></label>
-				                                <input class="form-control emailValidation" type="text" id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" ng-model="device.manufacturer.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                          <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="manufacturer_email_{{$index}}" name="manufacturer_email_{{$index}}" 
+				                                ng-model="device.manufacturer.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+				                                ng-change="copyText(device.manufacturer.email, 'manufacturer_email_{{$index}}')">				                          
+				                          </textarea>
+				                          <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="manufacturer_email_{{$index}}_txt" class="visible-print">{{device.manufacturer.email}}</p>                                      
+                                               </div>
+                                           </div>
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
-				                                <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" set-required-status required onkeypress="return noEnter(event)"/>
+				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" ng-model="device.manufacturer.telephoneNumber" 
+				                                placeholder="Telephone" maxlength="50" size="70" set-required-status required onkeypress="return noEnter(event)"/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>
 						    <div class="row">					    	
 				               	 <div class="col-md-6 pull-left">
 					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the incident reported to this manufacturer</span></label>
-					                            <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
-					                                    ng-model="device.manufacturer.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null)"
- 
-					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
-					                                <option value="">Select Yes or No or Unknown</option>
-					                            </select>
+					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
+					                                 ng-model="device.manufacturer.lkpCntctCntxtId"
+					                                 ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null)" 
+					                                 ng-options="obj.id as obj.name for obj in lstWasReportedTo">
+					                                 <option value="">Select Yes or No or Unknown</option>
+					                          </select>
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}"><span class="field-name">Date reported to this manufacturer</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
-				                                <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                       ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
+				                                ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 				                    </div>
 						   		</div>
 						   	</div>							   		
@@ -920,133 +1193,199 @@
 			   		  	   <div class="row">
 						   		<div class="col-md-6 pull-left">							
 									 <div class="form-group"><label for="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" class="required"><span class="field-name">Select manufacturer or importer</span><br><strong class="required">(required when this section is completed)</strong></label>
-						    				   <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"
-						    				           ng-model="organization.lkpContactContextId"
-						    				           ng-options="obj.id as obj.name for obj in lstOrganizationType">
-						  							<option value="">Select manufacturer or importer</option>
-											   </select>
+						    			  <select class="form-control" id="organization_lkpContactContextId_{{$parent.$index}}{{$index}}" name="organization_lkpContactContextId_{{$parent.$index}}{{$index}}"
+						    				      ng-model="organization.lkpContactContextId"
+						    				      ng-options="obj.id as obj.name for obj in lstOrganizationType">
+						  						  <option value="">Select manufacturer or importer</option>
+										  </select>
 									 </div>	
 								</div>
 								<div class="col-md-6 pull-right"> 
 									<div class="form-group"><label for="organization_organizationName_{{$parent.$index}}{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
-					                          <textarea class="form-control" id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" ng-model="organization.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"></textarea>
+					                     <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_organizationName_{{$parent.$index}}{{$index}}" name="organization_organizationName_{{$parent.$index}}{{$index}}" 
+					                           ng-model="organization.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"
+					                           ng-change="copyText(organization.organizationName, 'organization_organizationName_{{$parent.$index}}{{$index}}')">
+					                     </textarea>
+					                     <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_organizationName_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.organizationName}}</p>                                      
+                                               </div>
+                                          </div>	
 					                </div>
 							    </div>
 						   </div>
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="organization_organizationIdentifier_{{$parent.$index}}{{$index}}"><span class="field-name">Company ID assigned by Health Canada (digits only)</span></label>
-				                               <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" data-rule-digits="true" maxlength="6" onkeypress="return noEnter(event)"/>
+				                          <input class="form-control" id="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" name="organization_organizationIdentifier_{{$parent.$index}}{{$index}}" 
+				                                 ng-model="organization.organizationIdentifier" type="text" placeholder="Company ID" data-rule-digits="true" maxlength="6" 
+				                                 onkeypress="return noEnter(event)"/>
 		               				 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="organization_address_{{$parent.$index}}{{$index}}"><span class="field-name">Address (number and street)</span></label>
-					                           <textarea class="form-control" id="organization_address_{{$parent.$index}}{{$index}}" name="organization_address_{{$parent.$index}}{{$index}}" ng-model="organization.address" placeholder="Address" rows="1" cols="60" maxlength="100"></textarea>
+					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_address_{{$parent.$index}}{{$index}}" name="organization_address_{{$parent.$index}}{{$index}}" 
+					                            ng-model="organization.address" placeholder="Address" rows="1" cols="60" maxlength="100"
+					                            ng-change="copyText(organization.address, 'organization_address_{{$parent.$index}}{{$index}}')">
+					                      </textarea>
+					                      <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_address_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.address}}</p>                                      
+                                               </div>
+                                          </div>	
 					                 </div>
 					            </div>
 		          		   </div>
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="organization_city_{{$parent.$index}}{{$index}}"><span class="field-name">City</span></label>
-					                           <textarea class="form-control" id="organization_city_{{$parent.$index}}{{$index}}" name="organization_city_{{$parent.$index}}{{$index}}" ng-model="organization.city" placeholder="City" rows="1" cols="60" maxlength="50"></textarea>
+					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_city_{{$parent.$index}}{{$index}}" name="organization_city_{{$parent.$index}}{{$index}}" 
+					                            ng-model="organization.city" placeholder="City" rows="1" cols="60" maxlength="50"
+					                            ng-change="copyText(organization.city, 'organization_city_{{$parent.$index}}{{$index}}')">
+					                      </textarea>
+					                      <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_city_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.city}}</p>                                      
+                                               </div>
+                                          </div>		
 					                 </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group"><label for="organization_postalCode_{{$parent.$index}}{{$index}}"><span class="field-name">Postal Code/Zip Code</span></label>
-					                           <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" ng-model="organization.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
+					                      <input class="form-control" type="text" id="organization_postalCode_{{$parent.$index}}{{$index}}" name="organization_postalCode_{{$parent.$index}}{{$index}}" 
+					                             ng-model="organization.postalCode" placeholder="Postal Code/Zip Code" maxlength="10" onkeypress="return noEnter(event)"/>
 					                 </div>
 					            </div>
 				       	   </div>
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                <div class="form-group"><label for="organization_lstCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Country</span></label>
-					                          <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}"
-					                                  ng-model="organization.lstCountry" 
-                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
-                                                                 resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                      ng-options="obj.id as obj.name for obj in lstCountries">
-	                                    			 <option value="">Select Country</option>
-	                            			 </select>
+					                     <select class="form-control" id="organization_lstCountry_{{$parent.$index}}{{$index}}" name="organization_lstCountry_{{$parent.$index}}{{$index}}"
+					                             ng-model="organization.lstCountry" 
+                                    			 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.lstCountry);
+                                                          resetCountryRelatedFieldsNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                                 ng-options="obj.id as obj.name for obj in lstCountries">
+	                                    		<option value="">Select Country</option>
+	                            		  </select> 
 					                </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                <div class="form-group">
-					                       	<div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
-					                                <textarea class="form-control" id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
-                                          					ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry)" 
-                                          					placeholder="Country" rows="1" cols="60" maxlength="50"></textarea>
-					                        </div>					           
+					                     <div ng-show="organization.lstCountry=='Other'"><label for="organization_otherCountry_{{$parent.$index}}{{$index}}"><span class="field-name">Other Country</span></label>
+					                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_otherCountry_{{$parent.$index}}{{$index}}" name="organization_otherCountry_{{$parent.$index}}{{$index}}" ng-model="organization.otherCountry" 
+                                          			 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'country',organization.otherCountry);
+                                          			           copyText(organization.otherCountry, 'organization_otherCountry_{{$parent.$index}}{{$index}}');"  
+                                          			 placeholder="Country" rows="1" cols="60" maxlength="50">
+                                              </textarea>
+                                              <div class="panel panel-default visible-print">
+                                                   <div class="panel-body">
+                                                         <p id="organization_otherCountry_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.otherCountry}}</p>                                      
+                                                   </div>
+                                               </div>		
+					                     </div>					           
 					                       	<div ng-show="organization.lstCountry=='Canada'"><label for="organization_lstProvince_{{$parent.$index}}{{$index}}"><span class="field-name">Province</span></label>
-					                                 <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
-					                                         ng-model="organization.lstProvince" 
-	                                    					 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
-	                                    					 ng-options="obj.id as obj.name for obj in lstProvinces">
-	                                						<option value="">Select Province or Territory</option>
-	                            					</select>
+					                             <select class="form-control" id="organization_lstProvince_{{$parent.$index}}{{$index}}" name="organization_lstProvince_{{$parent.$index}}{{$index}}"
+					                                     ng-model="organization.lstProvince" 
+	                                    				 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstProvince)"
+	                                    				 ng-options="obj.id as obj.name for obj in lstProvinces">
+	                                					 <option value="">Select Province or Territory</option>
+	                            				 </select>
 					                    	</div>
 					                    	<div ng-show="organization.lstCountry=='United States'"><label for="organization_lstState_{{$parent.$index}}{{$index}}"><span class="field-name">State</span></label>
-					                              <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}"
-					                                      ng-model="organization.lstState" 
-	                                    				  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)"
-	                                    				  ng-options="obj.id as obj.name for obj in lstStates">
-	                                					  <option value="">Select State</option>
-	                            				  </select>
+					                             <select class="form-control" id="organization_lstState_{{$parent.$index}}{{$index}}" name="organization_lstState_{{$parent.$index}}{{$index}}"
+					                                     ng-model="organization.lstState" 
+	                                    				 ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.lstState)"
+	                                    				 ng-options="obj.id as obj.name for obj in lstStates">
+	                                					 <option value="">Select State</option>
+	                            				</select>
 					                   	 	</div>
 									</div>
 					            </div>								
 				        	</div>
 				        	<div class="row">
 					        	<div class="col-md-6 pull-left">
-					              	  <div class="form-group">
-					                    <div ng-show="organization.lstCountry=='Other'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region</span></label>
-					                              <textarea class="form-control" id="organization_region_{{$parent.$index}}{{$index}}" name="organization_region_{{$parent.$index}}{{$index}}" ng-model="organization.region" 
-	                                     		  			ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.region)" 
-	                                      		  			placeholder="Region" rows="1" cols="60" maxlength="50">
-	                                    		  </textarea>
-					                    </div>                    
+					              	 <div class="form-group">
+					                      <div ng-show="organization.lstCountry=='Other'"><label for="organization_region_{{$parent.$index}}{{$index}}"><span class="field-name">Region</span></label>
+					                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_region_{{$parent.$index}}{{$index}}" name="organization_region_{{$parent.$index}}{{$index}}" ng-model="organization.region" 
+	                                     		  	  ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'provinceRegion',organization.region);
+	                                     		  	           copyText(organization.region, 'organization_region_{{$parent.$index}}{{$index}}');" 
+	                                      		  	  placeholder="Region" rows="1" cols="60" maxlength="50">
+	                                    	   </textarea>
+	                                    	   <div class="panel panel-default visible-print">
+                                                    <div class="panel-body">
+                                                         <p id="organization_region_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.region}}</p>                                      
+                                                    </div>
+                                               </div>		
+					                      </div>                    
 					               	</div>					               	
 					            </div>					            
 				           </div>
 				           <div class="row">
 						   		<div class="col-md-6 pull-left">				   			 
 						             <div class="form-group"><label for="organization_personName_{{$parent.$index}}{{$index}}"><span class="field-name">Name (first name and last name)</span></label>
-						                       <textarea class="form-control" id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" ng-model="organization.personName" placeholder="Name" rows="1" cols="60" maxlength="50"></textarea>
+						                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_personName_{{$parent.$index}}{{$index}}" name="organization_personName_{{$parent.$index}}{{$index}}" 
+						                         ng-model="organization.personName" placeholder="Name" rows="1" cols="60" maxlength="50"
+						                         ng-change="copyText(organization.personName, 'organization_personName_{{$parent.$index}}{{$index}}')">
+						                  </textarea>
+						                  <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_personName_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.personName}}</p>                                      
+                                               </div>
+                                           </div>		
 						             </div>				            
 								</div>
 								<div class="col-md-6 pull-right"> 	
 									 <div class="form-group"><label for="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}"><span class="field-name">Title</span></label>
-				                               <textarea class="form-control" id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"></textarea>
+				                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" 
+				                                 name="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}" ng-model="organization.titleWithinOrganization" 
+				                                 placeholder="Title" rows="1" cols="60" maxlength="50" 
+				                                 ng-change="copyText(organization.titleWithinOrganization, 'organization_titleWithinOrganization_{{$parent.$index}}{{$index}}')">
+				                          </textarea>
+				                          <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_titleWithinOrganization_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.titleWithinOrganization}}</p>                                      
+                                               </div>
+                                           </div>		
 				               		  </div>
 						    	</div>
 						    </div>
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">  
 									 <div class="form-group"><label for="organization_email_{{$parent.$index}}{{$index}}"><span class="field-name">Email</span><br></label>
-				                                <input class="form-control emailValidation" type="text" id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" ng-model="organization.email" placeholder="email@example.com" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                          <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="organization_email_{{$parent.$index}}{{$index}}" name="organization_email_{{$parent.$index}}{{$index}}" 
+				                                 ng-model="organization.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+				                                 ng-change="copyText(organization.email, 'organization_email_{{$parent.$index}}{{$index}}')">
+				                          </textarea>
+				                          <div class="panel panel-default visible-print">
+                                               <div class="panel-body">
+                                                    <p id="organization_email_{{$parent.$index}}{{$index}}_txt" class="visible-print">{{organization.email}}</p>                                      
+                                               </div>
+                                           </div>				                          
 				                	</div>
 						    	</div>
 						    	<div class="col-md-6 pull-right">	    		
 									<div class="form-group"><label for="organization_telephoneNumber_{{$parent.$index}}{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
-				                                <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" maxlength="50" size="60" onkeypress="return noEnter(event)"/>
+				                         <input class="form-control" type="tel" id="organization_telephoneNumber_{{$parent.$index}}{{$index}}" 
+				                                name="organization_telephoneNumber_{{$parent.$index}}{{$index}}" ng-model="organization.telephoneNumber" placeholder="Telephone" 
+				                                maxlength="50" size="70" onkeypress="return noEnter(event)"/>
 				                	</div>	    		    		
 						    	</div>
 						    </div>
  							<div class="row">						   
 				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
-					                            <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
-					                                    ng-model="organization.lkpCntctCntxtId"
-					                                        ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate',null)"
- 
-					                                    ng-options="obj.id as obj.name for obj in lstWasReportedTo">
-					                                <option value="">Select Yes or No or Unknown</option>
-					                            </select>
+					                  <div class="form-group"><label for="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"><span class="field-name">Was the incident reported to this organization</span></label>
+					                       <select class="form-control" id="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}" name="organization_lkpCntctCntxtId_{{$parent.$index}}{{$index}}"
+					                               ng-model="organization.lkpCntctCntxtId"
+					                               ng-change="populateObjectPropertyNgRepeatSection('devices.device.organizations.organization',$index,sectionIndex,'reportedDate',null)" 
+					                               ng-options="obj.id as obj.name for obj in lstWasReportedTo">
+					                               <option value="">Select Yes or No or Unknown</option>
+					                       </select>
 					                    </div>						    		    	
 					    		</div>
 						   		<div class="col-md-6 pull-right">
 						   			<div class="form-group" ng-show="organization.lkpCntctCntxtId==1501"><label for="organization_reportedDate_{{$parent.$index}}{{$index}}"><span class="field-name">Date reported to this organization</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
-				                                <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
-				                                       ng-model="organization.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+				                         <input class="form-control" id="organization_reportedDate_{{$parent.$index}}{{$index}}" name="organization_reportedDate_{{$parent.$index}}{{$index}}" 
+				                                ng-model="organization.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
 				                    </div>
 						   		</div>
 						   	</div>
@@ -1076,32 +1415,58 @@
             <div class="row">
                 <div class="col-sm-10">                
                     <div class="form-group"><label for="investigation_investigativeActionsTimeline"><span class="field-name">Investigative actions and timeline</span> <strong class="required">(required)</strong></label><br>
-                               	<small>Characters remaining: <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small>
-                                <textarea class="form-control" id="investigation_investigativeActionsTimeline" name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required></textarea>
+                         <div id="characterRemaining"><small>Characters remaining: <span>{{2000-investigation.investigativeActionsTimeline.length}}</span></small></div>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="investigation_investigativeActionsTimeline" 
+                               name="investigation_investigativeActionsTimeline" ng-model="investigation.investigativeActionsTimeline" ng-trim="false" 
+                               placeholder="Investigative actions and timeline" rows="5" cols="150" maxlength="2000" set-required-status required
+                               ng-change="copyText(investigation.investigativeActionsTimeline, 'investigation_investigativeActionsTimeline')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="investigation_investigativeActionsTimeline_txt" class="visible-print">{{investigation.investigativeActionsTimeline}}</p>
+                              </div>
+                         </div>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_rootCause"><span class="field-name">Root cause</span></label><br>
-                                <small>Characters remaining: <span>{{2000-investigation.rootCause.length}}</span></small>
-                                <textarea class="form-control" id="investigation_rootCause" name="investigation_rootCause" ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="2000"></textarea>
+                         <div id="characterRemaining"><small>Characters remaining: <span>{{2000-investigation.rootCause.length}}</span></small></div>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="investigation_rootCause" name="investigation_rootCause" 
+                               ng-model="investigation.rootCause" ng-trim="false" placeholder="Root cause" rows="5" cols="150" maxlength="2000"
+                               ng-change="copyText(investigation.rootCause, 'investigation_rootCause')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="investigation_rootCause_txt" class="visible-print">{{investigation.rootCause}}</p>
+                              </div>
+                         </div>
                     </div>
                 </div>
            </div> 
            <div class="row">
                 <div class="col-sm-10"> 
                     <div class="form-group"><label for="investigation_correctiveMeasureExplanation"><span class="field-name">Corrective actions</span></label><br>
-                                <small>Characters remaining: <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small>
-                                <textarea class="form-control" id="investigation_correctiveMeasureExplanation" name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" ng-trim="false" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000"></textarea>
+                         <div id="characterRemaining"><small>Characters remaining: <span>{{2000-investigation.correctiveMeasureExplanation.length}}</span></small></div>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="investigation_correctiveMeasureExplanation" 
+                               name="investigation_correctiveMeasureExplanation" ng-model="investigation.correctiveMeasureExplanation" 
+                               ng-trim="false" placeholder="Corrective actions" rows="5" cols="150" maxlength="2000" 
+                               ng-change="copyText(investigation.correctiveMeasureExplanation, 'investigation_correctiveMeasureExplanation')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="investigation_correctiveMeasureExplanation_txt" class="visible-print">{{investigation.correctiveMeasureExplanation}}</p>
+                              </div>
+                         </div>
                     </div>
                 </div>
            </div>
            <div class="row">
                 <div class="col-md-6 pull-left" ng-show="showHideSection.showSection==1">
                     <div class="form-group">                    	
-                    		<label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span><strong class="required">(required)</strong></label>
-                                <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
+                    	<label for="investigation_predictedFinalDate" class="required"><span class="field-name">Predicted date of final</span><span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span><strong class="required">(required)</strong></label>
+                               <input class="form-control" id="investigation_predictedFinalDate" name="investigation_predictedFinalDate" 
                                        ng-model="investigation.predictedFinalDate" hcform-datepicker type="date"   data-rule-dateISO="true" set-required-status required onkeypress="return noEnter(event)"/>
                      </div>
                 </div>
