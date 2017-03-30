@@ -410,7 +410,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst, index, fieldsToPopulate, fieldValueToAdd) {
     	var parentIndex =null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
-    };
+    };    
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
+    };  
     // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
