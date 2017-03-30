@@ -480,7 +480,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		    $scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
-			$scope.documentAttachBullet2Food='Veuillez intituler chaque document téléchargé dans ce formulaire.';
+			$scope.documentAttachBullet2Food='Veuillez intituler chaque document ajouté dans ce formulaire.';
 		}
 	}
 }
@@ -986,7 +986,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.formIdentifierVal=commonCtrlLabels.formIdentifierVal_fr;
 				
 				
-				$scope.documentSizeTitle='Taille des documents :';
+				$scope.documentSizeTitle='Taille du document :';
 				$scope.documentSizeTitleBullet1=' La taille cumulative des documents ajoutés ne doit pas excéder 70 Mo.';
 				$scope.documentSizeTitleBullet2='';
 				$scope.documentNotAccepted='Documents qui ne sont pas acceptés :';
@@ -2555,9 +2555,9 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
 
-		numFileUploadMsg_fr :'Nombre de documents téléchargés :',
-		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
-		maximumFileSizeMsg_fr:'(La taille maximale est de 70 Mo)',
+		numFileUploadMsg_fr :'Nombre de documents ajoutés :',
+		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents ajoutés est de :',
+		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsgLbl_fr:'Sélectionnez un ou plusieurs documents',
 		fileNameMsg_fr:'Nom du fichier',
