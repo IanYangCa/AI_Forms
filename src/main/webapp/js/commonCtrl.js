@@ -796,7 +796,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		{
 		$scope.formEnvironment =radar_environment_name; 
 		//Hide the top corner yellow box only for production environment
-		if($scope.formEnvironment=="PROD")
+		if($scope.formEnvironment=="PRODUCTION")
 		{
 			angular.element('#form_environnement').attr("type","hidden");			
 		}
@@ -806,7 +806,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		}
 		//Change the language switching link to add prefix 'DEV_'
 		//This was done to accomodate the healthy canadian and health canada websites that reference the form files with a prefix of 'DEV_'
-		if($scope.formEnvironment=="PROD" || $scope.formEnvironment=="CATE" || $scope.formEnvironment=="TRAINING")
+		if($scope.formEnvironment=="PRODUCTION" || $scope.formEnvironment=="CATE")
 		{
 			var href=$('li').find('a').attr('href');
 			var prefix="DEV_";
