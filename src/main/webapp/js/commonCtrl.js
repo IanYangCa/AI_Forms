@@ -794,7 +794,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	restrict: 'A',
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
-		$scope.formEnvironment ="TEST"; 
+		$scope.formEnvironment =radar_environment_name; 
 		//Hide the top corner yellow box only for production environment
 		if($scope.formEnvironment=="PROD")
 		{
