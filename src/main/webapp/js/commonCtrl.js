@@ -809,7 +809,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		if($scope.formEnvironment=="PROD" || $scope.formEnvironment=="CATE")
 		{
 			var href=$('li').find('a').attr('href');
-			var prefix="DEV_";
+			var prefix="DEV-";
 			var hrefVar =$("a[lang]").attr("href");
 			var hrefVarNew=prefix+hrefVar;
 			$("a[lang]").attr("href",hrefVarNew)
