@@ -806,7 +806,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		}
 		//Change the language switching link to add prefix 'DEV_'
 		//This was done to accomodate the healthy canadian and health canada websites that reference the form files with a prefix of 'DEV_'
-		if($scope.formEnvironment=="PROD" || $scope.formEnvironment=="CATE")
+		if($scope.formEnvironment=="PROD" || $scope.formEnvironment=="CATE" || $scope.formEnvironment=="TRAINING")
 		{
 			var href=$('li').find('a').attr('href');
 			var prefix="DEV-";
