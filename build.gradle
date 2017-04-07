@@ -1,8 +1,23 @@
+buildscript {
+    dependencies {
+        classpath 'org.asciidoctor:asciidoctorj-epub3:1.5.0-alpha.6'
+        classpath 'org.asciidoctor:asciidoctorj-pdf:1.5.0-alpha.11'
+    }
+}
+
 plugins {
     id "org.sonarqube" version "2.2.1"
+    id "org.asciidoctor.convert" version "1.5.3"
 }
+
+apply plugin: 'java'
 apply plugin: 'war'
+apply plugin: 'groovy'
 apply plugin: 'project-report'
+
+asciidoctor {
+    backends 'html5', 'pdf'
+}
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
@@ -48,8 +63,8 @@ configurations.all {
 sourceSets {
     integration {
         java {
-            compileClasspath += main.output + Test.output
-            runtimeClasspath += main.output + Test.output
+            compileClasspath += main.output + test.output
+            runtimeClasspath += main.output + test.output
             srcDir file('src/integration/java')
         }
         resources.srcDir file('src/integration/resources')
@@ -63,7 +78,7 @@ configurations {
 
 task integration(type: Test) {
     testClassesDir = sourceSets.integration.output.classesDir
-    Classpath = sourceSets.integration.runtimeClasspath
+    classpath = sourceSets.integration.runtimeClasspath
     outputs.upToDateWhen { false }
 }
 
