@@ -803,18 +803,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		else
 		{
 			angular.element('#form_environnement').attr("type","text");
-		}
-		//Change the language switching link to add prefix 'DEV_'
-		//This was done to accomodate the healthy canadian and health canada websites that reference the form files with a prefix of 'DEV_'
-		if($scope.formEnvironment=="PROD" || $scope.formEnvironment=="CATE" || $scope.formEnvironment=="TRAINING")
-		{
-			var href=$('li').find('a').attr('href');
-			var prefix="DEV-";
-			var hrefVar =$("a[lang]").attr("href");
-			var hrefVarNew=prefix+hrefVar;
-			$("a[lang]").attr("href",hrefVarNew)
-		}	
-		
+		}		
 	
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn

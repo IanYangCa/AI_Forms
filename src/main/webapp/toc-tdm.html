@@ -159,31 +159,17 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
      case 'CATE':
         theClass= theClass + 'default'; //grey
         theLabel = "CATE";
-        addPrefix();
         break;
     case 'TRAINING':
         theClass= theClass + 'success'; //green 
         theLabel = "Training/Formation";
-        addPrefix();
         break;
     default:
         theClass= theClass + 'primary'; //blue
         theLabel = "Production";
-        addPrefix();
         break;
 }  
   $('#env').addClass(theClass).text(theLabel);
-  function addPrefix()
-  {	
-	var prefix="DEV-";
-	var allTDHrefElements = $( "td a" );
-	$("tbody").find(allTDHrefElements)
-	.each(function( index ) {
-		var href=$( this ).attr("href");
-		var hrefPrefix=prefix+href;
-		$( this ).attr("href",hrefPrefix);
-		});
-  }
-</script>
+  </script>
 </body>
 </html> 
