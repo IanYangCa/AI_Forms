@@ -15,9 +15,13 @@ pipeline {
         stage('Quality and documentation') {
             steps {
                 parallel(
-                        sonar: {sh './gradlew sonarqube'},
-                        javaDoc: {sh './gradlew javadoc projectReport'},
-                        integration: {sh './gradlew integration'}
+                    sonar: {sh './gradlew sonarqube'},
+                    javaDoc: {
+                        sh './gradlew javadoc projectReport',
+                        publishHTML([allowMissing: true, alwaysLinkToLastBuild: true, keepAll: true, reportDir: 'build/reports/project/dependencies', reportFiles: 'root.html', reportName: 'Dependency Report'])
+
+                    },
+                    integration: {sh './gradlew integration'}
                 )
             }
         }
