@@ -15,12 +15,15 @@ apply plugin: 'war'
 apply plugin: 'groovy'
 apply plugin: 'project-report'
 
-asciidoctor {
+asciidoctorj {
     noDefaultRepositories = true
+}
+
+asciidoctor {
     backends 'html5', 'pdf'
     attributes \
         'pdf-stylesdir': "${sourceDir}/theme",
-            'pdf-style': 'radar'
+        'pdf-style': 'radar'
 }
 
 sourceCompatibility = 1.8
