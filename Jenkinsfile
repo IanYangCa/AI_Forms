@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+        label 'standard'
+    }
 
     stages {
         stage('Initial clean & build') {
