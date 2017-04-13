@@ -42,4 +42,15 @@ pipeline {
             }
         }
     }
+    post {
+        success {
+            emailext body: "<p>See build result details at: <a href='${env.JOB_URL}'>${env.JOB_URL}</a></p>", recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'DevelopersRecipientProvider'], [$class: 'UpstreamComitterRecipientProvider'], [$class: 'RequesterRecipientProvider']], replyTo: 'no-reply@scs-radar-lab.canadacentral.cloudapp.azure.com', subject: "${currentBuild.fullDisplayName} SUCCESS"
+        }
+        unstable {
+            emailext body: "<p>See build result details at: <a href='${env.JOB_URL}'>${env.JOB_URL}</a></p>", recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'DevelopersRecipientProvider'], [$class: 'UpstreamComitterRecipientProvider'], [$class: 'RequesterRecipientProvider']], replyTo: 'no-reply@scs-radar-lab.canadacentral.cloudapp.azure.com', subject: "${currentBuild.fullDisplayName} UNSTABLE"
+        }
+        failure {
+            emailext body: "<p>See build result details at: <a href='${env.JOB_URL}'>${env.JOB_URL}</a></p>", recipientProviders: [[$class: 'CulpritsRecipientProvider'], [$class: 'DevelopersRecipientProvider'], [$class: 'UpstreamComitterRecipientProvider'], [$class: 'RequesterRecipientProvider']], replyTo: 'no-reply@scs-radar-lab.canadacentral.cloudapp.azure.com', subject: "${currentBuild.fullDisplayName} FAILURE"
+        }
+    }
 }
