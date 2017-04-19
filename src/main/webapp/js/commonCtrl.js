@@ -805,6 +805,22 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			angular.element('#form_environnement').attr("type","text");
 		}		
 	
+		//Change the language switching link to add prefix for the french version of the site 
+		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
+var hrefVar =$("a[lang]").attr("href");
+var indexOfDot = hrefVar.indexOf(".");
+var formIdentifierValue=hrefVar.substring(0,indexOfDot);
+var indexDash=formIdentifierValue.lastIndexOf("-");
+var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+
+if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+{	
+	var href=$('li').find('a').attr('href'); 
+	var prefix=radar_french_url;
+	var hrefVarNew=prefix+hrefVar; 
+	$("a[lang]").attr("href",hrefVarNew) 
+}		 		
+
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";

@@ -146,30 +146,55 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <script>
   var theClass = "text-left mrgn-tp-0 text-left h4 brdr-lft label label-";
   var theLabel = "Development";
- 
+  var prefix=radar_french_url; 
   switch(radar_environment_name) {
     case 'DEV':
         theClass= theClass + 'warning'; //yellow
         theLabel = "Development/Développement";
+        console.log("here1");
+        addPrefixForFrenchSites(prefix);
         break;
     case 'TEST':
         theClass= theClass + 'info'; //light blue
         theLabel = "Test";
+        addPrefixForFrenchSites(prefix);
         break;
      case 'CATE':
         theClass= theClass + 'default'; //grey
         theLabel = "CATE";
+        addPrefixForFrenchSites(prefix);
         break;
     case 'TRAINING':
         theClass= theClass + 'success'; //green 
         theLabel = "Training/Formation";
+        addPrefixForFrenchSites(prefix);
         break;
     default:
         theClass= theClass + 'primary'; //blue
         theLabel = "Production";
+        addPrefixForFrenchSites(prefix);
         break;
 }  
   $('#env').addClass(theClass).text(theLabel);
+  function addPrefixForFrenchSites(prefix)
+  {
+	 
+	  var allTDHrefElements = $( "td a" );  
+	  	$("tbody").find(allTDHrefElements)  
+	  	.each(function( index ) { 
+	  	  var href=$( this ).attr("href");
+	  	  var indexOfDot = href.indexOf(".");
+		  var formIdentifierValue=href.substring(0,indexOfDot);
+		  var indexDash=formIdentifierValue.lastIndexOf("-");
+		  var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+		  if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+		  {	
+			var hrefPrefix=prefix+href; 
+	  		$( this ).attr("href",hrefPrefix); 
+		  }
+	  	});
+	
+  }
   </script>
 </body>
 </html> 
