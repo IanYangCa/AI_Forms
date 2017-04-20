@@ -819,7 +819,14 @@ if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf
 	var prefix=radar_french_url;
 	var hrefVarNew=prefix+hrefVar; 
 	$("a[lang]").attr("href",hrefVarNew) 
-}		 		
+}
+else
+{
+	var href=$('li').find('a').attr('href'); 
+	var prefix=radar_english_url;
+	var hrefVarNew=prefix+hrefVar; 
+	$("a[lang]").attr("href",hrefVarNew) 
+}
 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
