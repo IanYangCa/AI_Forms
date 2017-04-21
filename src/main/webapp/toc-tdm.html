@@ -146,36 +146,36 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <script>
   var theClass = "text-left mrgn-tp-0 text-left h4 brdr-lft label label-";
   var theLabel = "Development";
-  var prefix=radar_french_url; 
+
   switch(radar_environment_name) {
     case 'DEV':
         theClass= theClass + 'warning'; //yellow
         theLabel = "Development/Développement";
-        addPrefixForFrenchSites(prefix);
+        addPrefixForFrenchSites();
         break;
     case 'TEST':
         theClass= theClass + 'info'; //light blue
         theLabel = "Test";
-        addPrefixForFrenchSites(prefix);
+        addPrefixForFrenchSites();
         break;
      case 'CATE':
         theClass= theClass + 'default'; //grey
         theLabel = "CATE";
-        addPrefixForFrenchSites(prefix);
+        addPrefixForFrenchSites();
         break;
     case 'TRAINING':
         theClass= theClass + 'success'; //green 
         theLabel = "Training/Formation";
-        addPrefixForFrenchSites(prefix);
+        addPrefixForFrenchSites();
         break;
     default:
         theClass= theClass + 'primary'; //blue
         theLabel = "Production";
-        addPrefixForFrenchSites(prefix);
+        addPrefixForFrenchSites();
         break;
 }  
   $('#env').addClass(theClass).text(theLabel);
-  function addPrefixForFrenchSites(prefix)
+  function addPrefixForFrenchSites()
   {
 	 
 	  var allTDHrefElements = $( "td a" );  
@@ -188,8 +188,16 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		  var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 		  if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
 		  {	
+			  var prefix=radar_french_url; 
+
 			var hrefPrefix=prefix+href; 
 	  		$( this ).attr("href",hrefPrefix); 
+		  }
+		  else
+		  {
+			  var prefix=radar_english_url;
+			  var hrefPrefix=prefix+href; 
+		  		$( this ).attr("href",hrefPrefix); 
 		  }
 	  	});
 	
