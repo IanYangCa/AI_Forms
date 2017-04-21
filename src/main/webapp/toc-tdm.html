@@ -151,31 +151,31 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     case 'DEV':
         theClass= theClass + 'warning'; //yellow
         theLabel = "Development/Développement";
-        addPrefixForFrenchSites();
+        addPrefixForEnglishAndFrenchSites();
         break;
     case 'TEST':
         theClass= theClass + 'info'; //light blue
         theLabel = "Test";
-        addPrefixForFrenchSites();
+        addPrefixForEnglishAndFrenchSites();
         break;
      case 'CATE':
         theClass= theClass + 'default'; //grey
         theLabel = "CATE";
-        addPrefixForFrenchSites();
+        addPrefixForEnglishAndFrenchSites();
         break;
     case 'TRAINING':
         theClass= theClass + 'success'; //green 
         theLabel = "Training/Formation";
-        addPrefixForFrenchSites();
+        addPrefixForEnglishAndFrenchSites();
         break;
     default:
         theClass= theClass + 'primary'; //blue
         theLabel = "Production";
-        addPrefixForFrenchSites();
+        addPrefixForEnglishAndFrenchSites();
         break;
 }  
   $('#env').addClass(theClass).text(theLabel);
-  function addPrefixForFrenchSites()
+  function addPrefixForEnglishAndFrenchSites()
   {
 	 
 	  var allTDHrefElements = $( "td a" );  
