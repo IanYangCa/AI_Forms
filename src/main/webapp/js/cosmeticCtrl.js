@@ -708,7 +708,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lkpIngredientValidationIdsF=[
                      {"id": "1", "lkpId": "520053","name": "Non_Trouvé","nameStr": "Non trouvé"},                
                      {"id": "2", "lkpId": "520054","name": "Inconnu","nameStr": "Inconnu"},                
-                     {"id": "3", "lkpId": "520056","name": "Restreint","nameStr": "Restreint"}, 
+                     {"id": "3", "lkpId": "520056","name": "Restreinte","nameStr": "Restreinte"}, 
                      {"id": "4", "lkpId": "520057","name": "Connu","nameStr": "Connu"}, 
                      {"id": "5", "lkpId": "520055","name": "Interdit","nameStr": "Interdit"}, 
                      {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"}
