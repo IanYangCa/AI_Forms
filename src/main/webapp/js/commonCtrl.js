@@ -1979,7 +1979,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 //			     		
 //			     	}
 //			
-//			     	window.open(urlTemp);
+//		     		var myNewTab = window.open();
+//		     		myNewTab.location.href = urlTemp;
+//			     	//window.open(urlTemp);
 //		     	}
 //		     	else {
 //		     		alert("");
@@ -2186,7 +2188,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				     		
 				     	}
 				
-			     		window.open(urlTemp, '_blank');
+			     		var myNewTab = window.open();
+			     		myNewTab.location.href = urlTemp;
+//			     		window.open(urlTemp, '_blank');
 			     	}
 			     	else {
 			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
