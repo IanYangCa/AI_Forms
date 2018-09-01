@@ -1960,25 +1960,30 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 //		     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 //		     		
 //		     	var urlTemp = "";
-//		     	if(formIdNew == "0001") {
-//		     		if(paramTemp == "a"){
-//		     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
-//		     		else {
-//		     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
+//		     	if(formIdNew == "0001" || formIdNew == "0002") {
+//		     		if(formIdNew == "0001") {
+//			     		if(paramTemp == "a"){
+//			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     		else {
+//			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     	}
+//			     	else {
+//			     		if(paramTemp == "a"){
+//			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     		else {
+//			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     		
+//			     	}
+//			
+//			     	window.open(urlTemp);
 //		     	}
 //		     	else {
-//		     		if(paramTemp == "a"){
-//		     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
-//		     		else {
-//		     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
-//		     		
+//		     		alert("");
 //		     	}
-//		
-//		     	window.open(urlTemp);
 		     	
 		     	//*********************************************************************************************
 				var formData = {};
@@ -2162,25 +2167,32 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 			     		
 			     	var urlTemp = "";
-			     	if(formIdNew == "0001") {
-			     		if(paramTemp == "a"){
-			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
-			     		else {
-			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
+			     	if(formIdNew == "0001" || formIdNew == "0002") {
+			     		if(formIdNew == "0001") {
+				     		if(paramTemp == "a"){
+				     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+				     		}
+				     		else {
+				     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0001.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+				     		}
+				     	}
+				     	else {
+				     		if(paramTemp == "a"){
+				     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+				     		}
+				     		else {
+				     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+				     		}
+				     		
+				     	}
+				
+			     		window.open(urlTemp, '_blank');
 			     	}
 			     	else {
-			     		if(paramTemp == "a"){
-			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
-			     		else {
-			     			urlTemp = protocol + "//" + host + "/forms/" + "CPS-SPC-0002.08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
-			     		
+			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 			     	}
-			
-			     	window.open(urlTemp, '_blank');
+			     	
 			     	
 //					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
