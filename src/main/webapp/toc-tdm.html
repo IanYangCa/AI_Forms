@@ -191,6 +191,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	  	$("tbody").find(allTDHrefElements)  
 	  	.each(function( index ) { 
 	  	  var href=$( this ).attr("href");
+	  	  //alert(href);
 	  	  var indexOfDot = href.indexOf(".");
 		  var formIdentifierValue=href.substring(0,indexOfDot);
 		  var indexDash=formIdentifierValue.lastIndexOf("-");
@@ -200,12 +201,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 			  var prefix=radar_french_url; 
 
 			var hrefPrefix=prefix+href; 
+			hrefPrefix = hrefPrefix.replace('null', '');
 	  		$( this ).attr("href",hrefPrefix); 
 		  }
 		  else
 		  {
 			  var prefix=radar_english_url;
-			  var hrefPrefix=prefix+href; 
+			  var hrefPrefix=prefix+href;
+			  hrefPrefix = hrefPrefix.replace('null', '');
 		  		$( this ).attr("href",hrefPrefix); 
 		  }
 	  	});
