@@ -2180,9 +2180,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			     		
 			     	}
 			
-//			     	window.open(urlTemp);
+			     	window.open(urlTemp, '_blank');
 			     	
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
+//					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
