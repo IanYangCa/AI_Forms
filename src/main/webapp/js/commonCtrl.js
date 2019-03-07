@@ -2156,26 +2156,26 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 			     		
 			     	var urlTemp = "";
-			     	if(formIdNew == "0001" || formIdNew == "0002") {
-			     		if(paramTemp == "a"){
-			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
-			     		else {
-			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-			     		}
-			     		
-			     		var myNewTab = window.open();
-			     		myNewTab.location.href = urlTemp;
-				     	//window.open(urlTemp);
-			     	}
-			     	else {
-			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+//			     	if(formIdNew == "0001" || formIdNew == "0002") {
+//			     		if(paramTemp == "a"){
+//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     		else {
+//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+//			     		}
+//			     		
+//			     		var myNewTab = window.open();
+//			     		myNewTab.location.href = urlTemp;
+//				     	//window.open(urlTemp);
+//			     	}
+//			     	else {
+//			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+//						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+//			     	}
+			     	
+			     	
+					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
 						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-			     	}
-			     	
-			     	
-//					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
-						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
