@@ -11,6 +11,7 @@ import java.util.Map;
 
 /**
  * Returns environment specific information in the form of a .js file.
+ * v8.2mo
  */
 @WebServlet(name="environment",
         urlPatterns={"/js/environment.js"})
