@@ -715,19 +715,73 @@
 				</div>
 			</div>
 
-			<div id="incident">
-				<h2>Incident - Section 3</h2>
-				<div id="person">
-					<p>
-						<small>You can report up to 10 affected persons. Please
-							enter the person affected the most first.</small>
-					</p>
-				</div>
-				<p>
-					<small>Use one sub-form per person. Click on the "Add a
-						Person" button to add each additional person. Click on the "Remove
-						Person" button to remove a person.</small>
-				</p>
+				
+	<h2>Claims - Section 3</h2>
+	
+	<p><small>Are you submitting a new original or refile claim, or an update to a claim currently in evaluation?</small</p>
+	<p>If you need to submit documents only, it is easier to use the Form For Submitting Additional Documents.</p>  
+        <div class="row">
+             <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
+                         <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
+                                    ng-model="report.lkpReportTypeId" 
+                                    ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
+                                    ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
+                                <option value="">Select Claim Type</option>    
+                                <option value="594896">New</option>
+                                <option value="594897">Refile</option>
+                                <option value="">Update</option>
+                          </select>
+                    </div>
+                    <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo"><span class="field-name">Case Number</span></label>
+                         <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
+                                   placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
+                    </div>
+              </div>
+              <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Previous Registry Number (one to eight-digit number)</span> <strong class="required">(required)</strong></label>
+                         <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
+                                   placeholder="ex.00026547" minlength="8" maxlength="8" onkeypress="return noEnter(event)"/>
+              </div>
+        </div>
+        <div class="row">
+        <p>The section below has multiple check boxes. Choose all boxes that apply. Indicate the subject of the claim for exemption.</p>
+	        <div class="col-lg-4 col-md-6">
+		                    <fieldset class="checkboxFieldset">	                        
+		                        <legend class="required"><span class="field-name"></span> <strong class="required">(required)</strong></legend>	                        
+		                        <div  ng-repeat ="functionProduct in functionProducts" ng-if="$index<functionProducts.length/2" >
+<!-- 		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/> -->
+<!-- 		                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product></label> --> 
+		                        </div>
+		                        <style>
+		                        .checkboxes label {
+		                        	  display: inline-block;
+		                        	  padding-right: 10px;
+		                        	  padding-bottom: 10px;
+		                        	  white-space: nowrap;
+		                        	}
+		                        	.checkboxes input {
+		                        	  vertical-align: middle;
+		                        	}
+		                        </style>
+		                        
+		                        <form>
+		                        <div class="checkboxes"> <label for="cb1"> <input type="checkbox" id="cb1" name="cb1"> Supplier or Employer: Chemical identity of an ingredient of a hazardous product </label> <div>
+		                        <div class="checkboxes"> <label for="cb2"> <input type="checkbox" id="cb2" name="cb2"> Supplier or Employer: Concentration of an ingredient of a hazardous product </label> <div>
+		                        <div class="checkboxes"> <label for="cb3"> <input type="checkbox" id="cb3" name="cb3"> Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product. </label> <div>
+		                        <div class="checkboxes"> <label for="cb4"> <input type="checkbox" id="cb4" name="cb4"> Employer only: The product identifier, being its Product Brand and Name as reported below </label> <div>
+		                        <div class="checkboxes"> <label for="cb5"> <input type="checkbox" id="cb5" name="cb5"> Employer only: Information other than the product identifier that constitutes a means of identification </label> <div>
+		                        <div class="checkboxes"> <label for="cb6"> <input type="checkbox" id="cb6" name="cb6"> Employer only: Information that could be used to identify a supplier of a hazardous product </label> <div>
+								</form>
+		                    </fieldset>
+		    </div>    
+        </div>
+
+    <div id="incident">
+            <h2>Incident - Section 4</h2>
+            <div id="person">
+            <p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>
+            </div>
+            <p><small>Use one sub-form per person. Click on the "Add a Person" button to add each additional person. Click on the "Remove Person" button to remove a person.</small></p>
 
 				<div class="panel panel-primary"
 					ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index"
