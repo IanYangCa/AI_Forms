@@ -594,7 +594,7 @@
 
 
 
-			<h2>Claims - Section 3</h2>
+			<h2>Demandes - Section 3</h2>
 			<div class="panel panel-primary">
 				<div class="panel-heading">
 					<h3 class="panel-title">Demandes</h3>
@@ -602,29 +602,32 @@
 				<div class="panel-body">
 
 					<p>
-						<small>Are you submitting a new original or refile claim,
-							or an update to a claim currently in evaluation?</small
+						<small>Soumettez-vous une nouvelle demande originale, une
+							nouvelle demande représentée, ou une mise à jour d'une demande en
+							cours d'évaluation? Si vous ne devez envoyer que des documents,
+							il est plus facile d'utiliser le formulaire pour soumettre des
+							documents additionnels.</small
 					</p>
-					<p>If you need to submit documents only, it is easier to use
-						the Form For Submitting Additional Documents.</p>
+
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="report_lkpReportTypeId" class="required"><span
-									class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
-								<select class="form-control" id="report_lkpReportTypeId"
-									name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId"
+									class="field-name">Type de demande</span> <strong
+									class="required">(requis)</strong></label> <select class="form-control"
+									id="report_lkpReportTypeId" name="report_lkpReportTypeId"
+									ng-model="report.lkpReportTypeId"
 									ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
 									ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
-									<option value="">Select Claim Type</option>
-									<option value="594896">New</option>
-									<option value="594897">Refile</option>
-									<option value="">Update</option>
+									<option value="">Type de demande</option>
+									<option value="594896">Nouveu</option>
+									<option value="594897">Refaire</option>
+									<option value="">Mettre à jour</option>
 								</select>
 							</div>
 							<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-								<label for="report_caseNo"><span class="field-name">Case
-										Number</span></label> <input class="form-control" id="report_caseNo"
+								<label for="report_caseNo"><span class="field-name">Nº
+										de cas</span></label> <input class="form-control" id="report_caseNo"
 									name="report_caseNo" ng-model="report.caseNo" type="text"
 									placeholder="ex.2014-000001" maxlength="11"
 									onkeypress="return noEnter(event)" />
@@ -632,8 +635,8 @@
 						</div>
 						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
 							<label for="report_caseNo" class="required"><span
-								class="field-name">Previous Registry Number (one to
-									eight-digit number)</span> <strong class="required">(required)</strong></label>
+								class="field-name">Nº d’enregistrement précédent (nombre
+									d'un à huit chiffres)</span> <strong class="required">(requis)</strong></label>
 							<input class="form-control" id="report_caseNo"
 								name="report_caseNo" ng-model="report.caseNo" type="text"
 								placeholder="ex.00026547" minlength="8" maxlength="8"
@@ -641,13 +644,13 @@
 						</div>
 					</div>
 					<div class="row">
-						<p>The section below has multiple check boxes. Choose all
-							boxes that apply. Indicate the subject of the claim for
-							exemption.</p>
+						<p>Le section ci-dessous contiennent plusieurs cases à cocher.
+							Choisissez toutes les cases qui s'appliquent. Indiquez l'objet de
+							la demande de dérogation.</p>
 						<div class="col-lg-4 col-md-6">
 							<fieldset class="checkboxFieldset">
 								<legend class="required">
-									<span class="field-name"></span> <strong class="required">(required)</strong>
+									<span class="field-name"></span> <strong class="required">(requis)</strong>
 								</legend>
 								<div ng-repeat="functionProduct in functionProducts"
 									ng-if="$index<functionProducts.length/2">
@@ -670,42 +673,42 @@
 								<form>
 									<div class="checkboxes">
 										<label for="cb1"> <input type="checkbox" id="cb1"
-											name="cb1"> Supplier or Employer: Chemical identity
-											of an ingredient of a hazardous product
+											name="cb1"> Fournisseur ou employeur: Identité
+											chimique d'un ingrédient d'un produit dangereux
 										</label>
 										<div>
 											<div class="checkboxes">
 												<label for="cb2"> <input type="checkbox" id="cb2"
-													name="cb2"> Supplier or Employer: Concentration of
-													an ingredient of a hazardous product
+													name="cb2"> Fournisseur ou employeur: concentration
+													d'un ingrédient d'un produit dangereux
 												</label>
 												<div>
 													<div class="checkboxes">
 														<label for="cb3"> <input type="checkbox" id="cb3"
-															name="cb3"> Supplier or Employer: Name of a
-															toxicological study that identifies an ingredient of a
-															hazardous product.
+															name="cb3"> Fournisseur ou employeur: Nom d'une
+															étude toxicologique identifiant un ingrédient d'un
+															produit dangereux.
 														</label>
 														<div>
 															<div class="checkboxes">
 																<label for="cb4"> <input type="checkbox"
-																	id="cb4" name="cb4"> Employer only: The product
-																	identifier, being its Product Brand and Name as
-																	reported below
+																	id="cb4" name="cb4"> Employeur uniquement:
+																	l'identifiant du produit, à savoir la marque et le nom
+																	du produit, comme indiqué ci-dessous.
 																</label>
 																<div>
 																	<div class="checkboxes">
 																		<label for="cb5"> <input type="checkbox"
-																			id="cb5" name="cb5"> Employer only:
-																			Information other than the product identifier that
-																			constitutes a means of identification
+																			id="cb5" name="cb5"> Employeur uniquement:
+																			informations autres que l'identificateur de produit
+																			constituant un moyen d'identification
 																		</label>
 																		<div>
 																			<div class="checkboxes">
 																				<label for="cb6"> <input type="checkbox"
-																					id="cb6" name="cb6"> Employer only:
-																					Information that could be used to identify a
-																					supplier of a hazardous product
+																					id="cb6" name="cb6"> Employeur uniquement:
+																					informations pouvant être utilisées pour identifier
+																					le fournisseur d'un produit dangereux
 																				</label>
 																				<div>
 								</form>
@@ -713,130 +716,25 @@
 						</div>
 					</div>
 					<div class="row">
-						<p>Claim specific documents. Provide the Safety Data Sheet in
-							English and French and any other required documents. Consult the
-							guide.</p>
-						<div id="common-documents-main">
+						<p>Documents spécifiques à cette demande. Fournir la fiche de
+							données de sécurité en français et en anglais et tout autre
+							document requis. Consultez le guide.</p>
 
-							<div class="panel panel-primary">
-								<div class="panel-heading">
-									<h3 class="panel-title ng-binding">Documents</h3>
-								</div>
-								<div class="panel-body">
-									<div id="DocumentInstructions">
-										<div class="row">
-											<div class="col-md-6 pull-left">
-												<div class="form-group">
-													<div common-attach-document="">
-														<div>
-															<h4 class="ng-binding">Attaching a document:</h4>
-															<ul>
-																<li><small class="ng-binding">Click on the
-																		"Browse"/"Choose Files" button to select one or many
-																		documents.</small></li>
-																<li><small class="ng-binding">Give each
-																		document a title and select a document type from the
-																		drop-down list.</small></li>
-															</ul>
 
-														</div>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6 pull-right">
-												<div class="form-group">
-													<div common-document-size="">
-														<div>
-															<h4 class="ng-binding">Document size:</h4>
-															<ul>
-																<li><small class="ng-binding">The size of
-																		the individual document attached to the online form
-																		will be tallied and cannot exceed a total size of
-																		70Mb.</small></li>
-															</ul>
 
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-										<div class="row">
-											<div class="col-md-6 pull-left">
-												<div class="form-group">
-													<div common-documents-not-accepted="">
-														<div>
-															<h4 class="ng-binding">Documents that are not
-																accepted:</h4>
-															<ul>
-																<li><small class="ng-binding">Some file
-																		formats, such as .zip and .exe files, cannot be
-																		included on the online form.</small></li>
-															</ul>
 
-														</div>
-													</div>
-												</div>
-											</div>
-											<div class="col-md-6 pull-right">
-												<div class="form-group">
-													<div common-remove-document="">
-														<div>
-															<h4 class="ng-binding">Removing a document:</h4>
-															<ul>
-																<li><small class="ng-binding">Click on
-																		button "Remove Document" to remove a document from the
-																		online form. </small></li>
-																<li><small class="ng-binding">To remove all
-																		documents at once, click on the "Remove All Documents"
-																		button. </small></li>
-															</ul>
-
-														</div>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-									<div class="form-group">
-										<div common-documents-main-browse-button="">
-											<label for="document_file"><span
-												class="field-name ng-binding">Select one or many
-													documents</span> </label> <br> <input name="document_fileName"
-												class="clearFileName ng-pristine ng-untouched ng-valid"
-												id="document_fileName" type="file" multiple=""
-												ng-model="document.fileName" ng-disabled="isAutoFill"
-												ng-file-change="storeDocument($files)"
-												ng-file-select="storeDocument($files)"><br> <span
-												class="field-name ng-binding"><strong
-												class="ng-binding">Number of attached documents: </strong> 0</span><br>
-											<span class="field-name ng-binding"><strong
-												class="ng-binding">Cumulative total size of
-													attached documents is: </strong> 0 Mb (Maximum is: 70 Mb)</span><br>
-											<!-- ngRepeat: message in fileCheckingError -->
-											<div class="ng-binding ng-scope"
-												ng-repeat="message in fileCheckingError"></div>
-											<!-- end ngRepeat: message in fileCheckingError -->
-											<span class="field-name ng-binding ng-hide"
-												ng-show="filesRejected.length>1">Rejected Files: 0</span><br>
-											<!-- ngRepeat: file in filesRejected -->
-											<div class="ng-binding ng-scope ng-hide"
-												ng-show="filesRejected.length>1 &amp;&amp; file.filename!=''"
-												ng-repeat="file in filesRejected">0:</div>
-											<!-- end ngRepeat: file in filesRejected -->
-											<span class="field-name ng-binding"></span><br>
-										</div>
-									</div>
-									<!-- ngRepeat: document in documents.document track by $index -->
-									<div class="ng-hide" ng-show="totalFileSize.size > 0">
-										<button class="btn btn-md btn-danger pull-right ng-binding"
-											id="remove_all_documents" type="button"
-											ng-confirm-box="Documents"
-											confirm-click="deleteAllDocuments()" ng-disabled="isAutoFill">Remove
-											All Documents</button>
-									</div>
+						<div class="panel panel-primary">
+							<div class="panel-heading">
+								<h3 class="panel-title">Documents</h3>
+							</div>
+							<div class="panel-body">
+								<div id="document">
+									<div common-documents-main></div>
 								</div>
 							</div>
 						</div>
+
+
 						<!-- section 4 start for products section in section 3 -->
 						<div class="panel panel-primary">
 							<div class="panel-heading">
@@ -847,8 +745,8 @@
 									<div class="col-md-6 pull-left">
 										<div class="form-group">
 											<label for="product_productBrandName" class="required"><span
-												class="field-name">Product Identifier</span> <strong
-												class="required">(required)</strong></label>
+												class="field-name">Identificateur de produit</span> <strong
+												class="required">(requis)</strong></label>
 											<textarea class="form-control word-wrap hidden-print"
 												msd-elastic id="product_productBrandName"
 												name="product_productBrandName"
@@ -866,18 +764,18 @@
 									</div>
 								</div>
 
-								<h3>Other Product Identifiers</h3>
+								<h3>Autres identifiants de produit</h3>
 								<div>
-									<p>If the Product Identifier is the subject of this claim,
-										provide the alternative identifier. Provide any alternate
-										language translations.</p>
+									<p>Si l'identifiant de produit fait l'objet de cette
+										demande, indiquez l'identifiant de remplacement. Fournissez
+										toutes les traductions dans d'autres langues.</p>
 								</div>
 								<div id="otherProductName">
 									<div class="panel panel-primary"
 										ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index"
 										on-finish-render-other-product-names>
 										<div class="panel-heading">
-											<h4 class="panel-title">Other Product Identifier
+											<h4 class="panel-title">Autres identifiants de produit
 												{{$index + 1}}</h4>
 										</div>
 										<div class="panel-body">
@@ -885,7 +783,7 @@
 												<div class="col-sm-10">
 													<div class="form-group">
 														<label for="otherProduct_name"><span
-															class="field-name">Other</span></label>
+															class="field-name">Autre</span></label>
 														<textarea class="form-control word-wrap hidden-print"
 															msd-elastic id="otherProduct_name_{{$index}}"
 															name="otherProduct_name" ng-model="otherProduct.name"
@@ -907,8 +805,8 @@
 												<button type="button" ng-disabled="isAutoFill"
 													class="btn btn-lg btn-danger pull-right"
 													confirm-click="deleteOtherProduct($index)"
-													ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove
-													Name # {{$index + 1}}</button>
+													ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Retirer
+													Nom # {{$index + 1}}</button>
 											</div>
 										</div>
 									</div>
@@ -918,20 +816,21 @@
 											<button type="button" ng-disabled="isAutoFill"
 												id="otherProduct_addAnotherName"
 												class="btn btn-lg btn-primary pull-left"
-												ng-click="addOtherProduct()">Add Identifier</button>
+												ng-click="addOtherProduct()">Ajouter un identifiant</button>
 										</div>
 									</div>
 									<br>
 								</div>
 								<p>
-									<mark>Indicate the source of information used to prepare
-										the Safety Data Sheet (SDS) for this product.</mark>
+									<mark>Indiquez la source d'informations utilisée pour
+										préparer la fiche de données de sécurité (FDS) de ce produit.
+									</mark>
 								</p>
 								<div class="row">
 									<div class="col-md-6 pull-left">
 										<div class="form-group">
 											<label for="product_batchNumber"><span
-												class="field-name">SDS Source</span></label> <input
+												class="field-name"> Source de FDS</span></label> <input
 												class="form-control" type="text" id="product_batchNumber"
 												name="product_batchNumber" ng-model="product.batchNumber"
 												placeholder="" rows="1" cols="60" maxlength="45" size="70"
@@ -979,7 +878,7 @@
 												<!-- 	                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product></label> -->
 											</div>
 
-											
+
 											<style>
 .checkboxes label {
 	display: inline-block;
@@ -1000,7 +899,7 @@ ul {
 }
 </style>
 
-											
+
 											<form>
 												<div class="checkboxes">
 													<label for="cb1"> <input type="checkbox" id="cb1"
@@ -1205,7 +1104,7 @@ ul {
 												<!-- 	                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product ></label> -->
 											</div>
 
-											
+
 											<style>
 .checkboxes label {
 	display: inline-block;
@@ -1219,7 +1118,7 @@ ul {
 }
 </style>
 
-											
+
 											<form>
 												<div class="checkboxes">
 													<label for="cb1"> <input type="checkbox" id="cb1"
@@ -1333,7 +1232,7 @@ ul {
 												chemical identity and/or concentration of one or more
 												ingredients and/or the name of toxicological study. Please
 												list all ingredients in the products.</p>
-											
+
 
 											<form>
 												<div class="checkboxes">
@@ -1530,11 +1429,11 @@ ul {
 
 
 			<div id="product">
-				<h2>Fees - Section 4</h2>
-				<p>Fees associated with claims for exemption under the HMIRA are
-					subject to an annual fee adjustment in accordance with the Service
-					Fees Act (SFA). The fees below are valid for claims received until
-					March 31, 2019.</p>
+				<h2>Frais - Section 4</h2>
+				<p>Les droits associés aux demandes de dérogation en vertu de
+					cette loi sont assujettis à un rajustement annuel en vertu de la
+					Loi sur les frais de service. Les droits ci-dessous sont valables
+					pour les demandes de dérogation reçues jusqu'au 31 mars 2019.</p>
 				<div class="row">
 					<h2>Summary of the Annual Adjusted Fees:</h2>
 					<table class="table table-bordered">
@@ -1665,48 +1564,47 @@ ul {
 				</div>
 			</div>
 
+
 			<div id="admin">
-				<h2>Administrative information - Section 5</h2>
+				<h2>Information administrative - Section 5</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="admin_lkpHowAwareIncdtId"><span
-								class="field-name">How did you become aware of Consumer
-									Product Incident Reports</span></label> <select class="form-control"
+								class="field-name">Comment avez-vous appris l'existence
+									de ce programme</span></label> <select class="form-control"
 								id="admin_lkpHowAwareIncdtId" name="admin_lkpHowAwareIncdtId"
 								ng-model="admin.lkpHowAwareIncdtId">
-								<option value="">Select How did you became aware</option>
-								<option ng-repeat="obj in lstAwarePrograms" value="{{obj.id}}">{{obj.name}}</option>
+								<option value="">Sélectionnez comment vous avez appris
+									l'existence de ce programme</option>
+								<option ng-repeat="obj in lstAwareProgramsF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="admin_lkpReportedIncidentId"><span
-								class="field-name">Have you reported this incident to the
-									manufacturer or retail store</span></label> <select class="form-control"
+								class="field-name">Avez-vous signalé l'incident au
+									fabricant ou au détaillant</span></label> <select class="form-control"
 								id="admin_lkpReportedIncidentId"
 								name="admin_lkpReportedIncidentId"
 								ng-model="admin.lkpReportedIncidentId">
-								<option value="">Select Have you reported this incident</option>
-								<option ng-repeat="obj in lstIncidentReportedTo"
+								<option value="">Sélectionnez si l'incident a été
+									signalé</option>
+								<option ng-repeat="obj in lstIncidentReportedToF"
 									value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
 				</div>
 			</div>
-			<!-- Change the Section Number of "How to Submit your form" from 10 to 5  -->
 			<div id="submitForm">
 				<div common-submit-online-incident-report></div>
-
 			</div>
-			<!-- Change the Section Number of "How to Save your form" from 11 to 6 in part 1 and from 12 to 7 in part 2 (View/Edit)  -->
 			<div id="SaveOrExport">
-
 				<div common-save-view-report-main></div>
 			</div>
-			<br>
+
 		</form>
 	</div>
 
@@ -1716,27 +1614,31 @@ ul {
 		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
 	</div>
 	<!-- Write closure template --> <script type="text/javascript">
-		var defPreFooter = document.getElementById("def-preFooter");
-		defPreFooter.outerHTML = wet.builder.preFooter({
-			cdnEnv : "prod",
-			dateModified : "2016-12-08"
-		});
-	</script> </main>
+				var defPreFooter = document.getElementById("def-preFooter");
+				defPreFooter.outerHTML = wet.builder.preFooter({
+					cdnEnv: "prod",
+					dateModified: "2016-12-08"
+				});
+			</script> </main>
 
-	<div id="def-footer"></div>
+	<div id="def-footer">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
+		<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
+	</div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-		var defFooter = document.getElementById("def-footer");
-		defFooter.outerHTML = wet.builder.footer({
-			cdnEnv : "prod"
-		});
-	</script>
+			var defFooter = document.getElementById("def-footer");
+			defFooter.outerHTML = wet.builder.footer({
+				cdnEnv: "prod"
+			});
+		</script>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-		document.write(wet.builder.refFooter({
-			cdnEnv : "prod"
-		}));
-	</script>
+			document.write(wet.builder.refFooter({
+				cdnEnv: "prod"
+			}));
+		</script>
 	<script
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script
@@ -1748,28 +1650,23 @@ ul {
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-		$(".wb-frmvld")
-				.on(
-						"wb-ready.wb-frmvld",
-						function(event) {
-							validateGroup('required_group',
-									'An email or telephone number is required.');
-							validateCaseNumber('report_caseNo',
-									'Wrong format for this field. Use this format: ex. 2014-000001.');
-							validateWhereGotPrdctContactContext("This field is required when this section is completed.");
-							var language = $("html").attr("lang");
-							validateNumberYearCPS('age_validation_year_CPS',
-									language);
-							validateNumberMonth('age_validation_month_CPS',
-									language);
-							validateNumberAffectedPersons(
-									'numAffectedPers_validation_CPS', language);
-							validateEmail('emailValidation', language);
-						});
-	</script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
+	
+    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+    
+    validateWhereGotPrdctContactContext("Ce champ est obligatoire lorsque cette section est remplie.");
+    var language = $( "html" ).attr("lang");
+    validateNumberYearCPS('age_validation_year_CPS',language);
+    validateNumberMonth('age_validation_month_CPS',language);
+    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
+    validateEmail('emailValidation', language);
+});
+</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+
 <![endif]-->
 </body>
 </html>
