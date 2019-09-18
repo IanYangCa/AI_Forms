@@ -715,7 +715,270 @@
 				</div>
 			</div>
 
-
+			<!-- grouping test sample -->
+			
+		<div id="incident">
+     	<h2>Incident</h2>
+    	<div class="panel panel-primary">
+        	<div class="panel-heading"><h3 class="panel-title">Incident</h3></div>
+          	<div class="panel-body">
+          		 <div class="row">
+	                  <div class="col-md-6 pull-left">
+	                   	   <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">When did the incident occur </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                            <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
+	                                   ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"    data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                       </div>
+	                  </div>
+	             </div>
+	             <div class="row">
+	                  <div class="col-sm-10"> 
+	                       <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Describe the incident</span> <strong class="required">(required)</strong></label><br>
+	                            <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
+	                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_incidentDescription" name="incident_incidentDescription" 
+	                                   ng-model="incident.incidentDescription" ng-trim="false" required placeholder="Describe the incident" aria-multiline="true" 
+	                                   rows="5" cols="200" maxlength="2000" ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
+	                            </textarea>
+	                            <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>
+                                     </div>
+                                </div>
+	                       </div>
+	                  </div>
+	            </div>
+	            <div class="row">
+	                 <div class="col-md-6 pull-left">
+	                   	  <div class="form-group"><label for="incident_lkpEnvironmentId"><span class="field-name">Identify the type of environment where the incident occurred</span></label>
+	                            <select class="form-control" id="incident_lkpEnvironmentId" name="incident_lkpEnvironmentId" ng-model="incident.lkpEnvironmentId">
+	                                   <option value="">Select Type of Environment</option>
+	                                   <option ng-repeat="obj in lstIncidentEnvironment" value="{{obj.id}}">{{obj.name}}</option>
+	                            </select>
+	                      </div>
+	                 </div>
+	                 <div class="col-md-6 pull-right">
+	                     <div class="form-group"><label for="incident_awareOfIncidentDate"><span class="field-name">When were you made aware of the incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
+	                           <input class="form-control" id="incident_awareOfIncidentDate" name="incident_awareOfIncidentDate" 
+	                                 ng-model="incident.awareOfIncidentDate"  hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                      </div>
+	                 </div>
+	            </div>
+	            <div class="row">
+		             <div class="col-md-6 pull-left">
+		                  <div class="form-group"><label for="incident_lstCountry" class="required"><span class="field-name">Identify the country where the incident occurred</span> <strong class="required">(required)</strong></label>
+		                       <select class="form-control" id="incident_lstCountry" name="incident_lstCountry" required ng-model="incident.lstCountry" 
+		                              ng-change="populateObjectProperty('incident.lstCountry', 'incident.country');
+		                                               resetCountryRelatedFields('incident.otherCountry', 'incident.lstProvince', 'incident.lstState', 'incident.region', 'incident.provinceRegion')" check-country>
+		                              <option value="">Select Country</option>
+		                              <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                               </select>
+		                  </div>
+		             </div>
+		             <div class="col-md-6 pull-right">
+		                  <div class="form-group">
+		                      <div ng-show="incident.lstCountry=='Canada'"><label for="incident_lstProvince"><span class="field-name">Province</span></label>
+		                                <select class="form-control" id="incident_lstProvince" name="incident_lstProvince" ng-model="incident.lstProvince"
+		                                 ng-change="populateObjectProperty('incident.lstProvince', 'incident.provinceRegion')">
+		                                     <option value="">Select Province or Territory</option>
+		                                     <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+		                                </select>
+		                      </div>
+		                      <div ng-show="incident.lstCountry=='United States'"><label for="incident_lstState"><span class="field-name">State</span></label>
+		                                <select class="form-control" id="incident_lstState" name="incident_lstState" ng-model="incident.lstState"
+		                                ng-change="populateObjectProperty('incident.lstState', 'incident.provinceRegion')">
+		                                     <option value="">Select State</option>
+		                                     <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+		                                </select>
+		                      </div>	                    	 
+                    		  <div ng-show="incident.lstCountry=='Other'"><label for="incident_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+	                            	<textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_otherCountry" name="incident_otherCountry" ng-model="incident.otherCountry" 
+	                                      ng-change="populateCounty('incident.lstCountry', 'incident.otherCountry', 'incident.country');
+	                                                copyText(incident.otherCountry, 'incident_otherCountry');" 
+	                                      placeholder="Country" rows="1" cols="60" maxlength="50" required >
+	                                </textarea>
+	                                <div class="panel panel-default visible-print">
+                                        <div class="panel-body">
+                                            <p id="incident_otherCountry_txt" class="visible-print">{{incident.otherCountry}}</p>
+                                        </div>
+                                    </div>
+	                    	  </div>		            	      
+		                  </div>
+		             </div>
+		        </div>
+		        <div class="row">
+		             <div class="col-md-6 pull-left">
+		             	  <div class="form-group">
+		             	      <div ng-show="incident.lstCountry=='Other'"><label for="incident_region"><span class="field-name">Region</span></label>
+                            		<textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_region" name="incident_region" ng-model="incident.region" 
+                                          ng-change="populateObjectProperty('incident.region', 'incident.provinceRegion');
+                                                    copyText(incident.region, 'incident_region');" 
+                                          placeholder="Region" rows="1" cols="60" maxlength="50">
+                                    </textarea>
+                                    <div class="panel panel-default visible-print">
+                                        <div class="panel-body">
+                                            <p id="incident_region_txt" class="visible-print">{{incident.region}}</p>
+                                        </div>
+                                    </div>
+                    		 </div> 
+		             	  </div>           
+                     </div>                     
+		       </div> 
+		       <div class="row">
+	                <div class="col-sm-10"> 
+	                   	 <div class="form-group"><label for="incident_incidentContributingFactors"><span class="field-name">Describe patient and/or environmental factors that contributed to the incident</span></label><br>
+	                            <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentContributingFactors.length}}</span></small></div>
+	                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_incidentContributingFactors" name="incident_incidentContributingFactors" 
+	                                  ng-model="incident.incidentContributingFactors" ng-trim="false" placeholder="Describe the incident contributing factors" aria-multiline="true" 
+	                                  rows="5" cols="150" maxlength="2000" ng-change="copyText(incident.incidentContributingFactors, 'incident_incidentContributingFactors')">
+	                            </textarea>
+	                            <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_incidentContributingFactors_txt" class="visible-print">{{incident.incidentContributingFactors}}</p>
+                                     </div>
+                                </div>
+	                     </div>
+	                </div>
+	          </div>
+	          <div class="row">
+	                <div class="col-sm-10"> 
+	                     <div class="form-group"><label for="incident_deviceContributingFactors"><span class="field-name">Describe factors related to the device that contributed to the incident</span></label><br>
+	                           <div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.deviceContributingFactors.length}}</span></small></div>
+	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="incident_deviceContributingFactors" name="incident_deviceContributingFactors" 
+	                                 ng-model="incident.deviceContributingFactors" ng-trim="false" placeholder="Describe the device contributing factors" aria-multiline="true" 
+	                                 rows="5" cols="150" maxlength="2000" ng-change="copyText(incident.deviceContributingFactors, 'incident_deviceContributingFactors')">
+	                           </textarea>
+	                           <div class="panel panel-default visible-print">
+                                     <div class="panel-body">
+                                         <p id="incident_deviceContributingFactors_txt" class="visible-print">{{incident.deviceContributingFactors}}</p>
+                                     </div>
+                               </div>
+	                     </div>
+	                </div>
+              </div>
+              <h4>Affected Persons</h4>
+              <p><small>You can report up to 10 affected persons. Please enter the person affected the most first.</small></p>
+              <p><small>Use one sub-form per person. Click on the "Add a Person" button to add each additional person. Click on the "Remove Person" button to remove a person.</small></p>
+              <div class="panel panel-primary" ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index" on-finish-render-affected-persons>
+                   <div class="panel-heading"><h5 class="panel-title">Affected Person {{$index + 1}} </h5></div>
+                   <div class="panel-body">                   		
+                   		<div class="row">
+                            <div class="col-md-6 pull-left">
+                                 <div class="form-group"><label for="affectedPerson_lkpReltnshipToIncidentId_{{$index}}"><span class="field-name">What was relationship of affected person to incident</span></label>
+                                      <select class="form-control" id="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" name="affectedPerson_lkpReltnshipToIncidentId_{{$index}}" 
+                                               ng-model="affectedPerson.lkpReltnshipToIncidentId"
+                                               ng-change="resetAffectedPersonLkpIncidentTypeId($index)"
+                                               ng-options="obj.id as obj.name for obj in lstRelationshipToAffectedPrsn">
+                                               <option value="">Select Relationship to affected person</option>
+                                      </select>
+                                 </div>
+                            </div>
+                            <div class="col-md-6 pull-right">
+                                 <div class="form-group"><label for="affectedPerson_lkpIncidentTypeId_{{$index}}"><span class="field-name">How was the person affected by the incident</span></label>
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='' || affectedPerson.lkpReltnshipToIncidentId==NULL">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                            			           ng-model="affectedPerson.lkpIncidentTypeId">
+                                                <option value="">Select How was the person affected</option>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='545648'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                            			           ng-model="affectedPerson.lkpIncidentTypeId"
+                            			           ng-options="obj.id as obj.name for obj in lstLevelHarmOther">
+                                                <option value="">Select How was the person affected</option>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='546604'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                            			           ng-model="affectedPerson.lkpIncidentTypeId"
+                            			           ng-options="obj.id as obj.name for obj in lstLevelHarmPatient">
+                                                <option value="">Select How was the person affected</option>
+                                      	   </select>
+                                      </div> 
+                                      <div ng-show="affectedPerson.lkpReltnshipToIncidentId=='545642'">
+                            			   <select class="form-control" id="affectedPerson_lkpIncidentTypeId_{{$index}}" name="affectedPerson_lkpIncidentTypeId_{{$index}}"
+                            			           ng-model="affectedPerson.lkpIncidentTypeId"
+                            			           ng-options="obj.id as obj.name for obj in lstLevelHarmHCP">
+                                                <option value="">Select How was the person affected</option>
+                                      	   </select>
+                                      </div> 
+                                 </div>
+                             </div>
+                        </div>
+                        <div class="row">
+                             <div class="col-md-6 pull-left">
+                                  <div class="form-group"><label for="affectedPerson_ageRange_{{$index}}"><span class="field-name">Age Range</span></label>
+                                           <select class="form-control" id="affectedPerson_ageRange_{{$index}}" name="affectedPerson_ageRange_{{$index}}" 
+                                                   ng-model="affectedPerson.ageRange"
+                                                   ng-change="resetAgeInMonthsAndYears($index)"
+                                                   ng-options="obj.id as obj.name for obj in lstAgeRange">
+                                                 <option value="">Select Age Range</option>
+                                           </select>
+                                  </div>
+                             </div>
+                             <div class="col-md-6 pull-right">
+                                  <div class="form-group" ng-show="affectedPerson.ageRange==1"><label for="affectedPerson_ageMths_temp_{{$index}}"><span class="field-name">Age (months - only accepts a number between 1 and 24)</span></label>
+                                           <input class="form-control age_validation_month_MD" type="text" id="affectedPerson_ageMths_temp_{{$index}}" name="affectedPerson_ageMths_temp_{{$index}}" 
+                                                  ng-model="affectedPerson.ageMths_temp" ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)" 
+                                                  placeholder="Age (months)"  onkeypress="return noEnter(event)"/>
+                                  </div>
+                                  <div class="form-group" ng-show="affectedPerson.ageRange==2"><label for="affectedPerson_ageYear_{{$index}}"><span class="field-name">Age (years - only accepts a number between 3 and 150)</span></label>
+                                            <input class="form-control age_validation_year_MD" type="text" id="affectedPerson_ageYear_{{$index}}" name="affectedPerson_ageYear_{{$index}}" 
+                                                   ng-model="affectedPerson.ageYrs" ng-change="populateAgeInMonths('year', affectedPerson.ageYrs, $index)" 
+                                                   placeholder="Age (years)"  onkeypress="return noEnter(event)"/>
+                                  </div>
+                             </div>                             
+                        </div>
+                        <div class="row">
+                             <div class="col-md-6 pull-left">
+                                  <div class="form-group"><label for="affectedPerson_weightOption_{{$index}}"><span class="field-name">Weight</span></label>
+                                            <select class="form-control" id="affectedPerson_weightOption_{{$index}}" name="affectedPerson_weightOption_{{$index}}" 
+                                                    ng-model="affectedPerson.weightOption"
+                                                    ng-change="resetWeightKgsLbs($index)"
+                                                    ng-options="obj.id as obj.name for obj in lstWeightOptions">
+                                                  <option value="">Select Weight Option</option>
+                                            </select>
+                                  </div>
+                             </div>
+                             <div class="col-md-6 pull-right">
+                                  <div class="form-group" ng-show="affectedPerson.weightOption==1"><label for="affectedPerson_weightKgs_{{$index}}"><span class="field-name">Weight (Kg - only accepts a number between 1 and 450)</span></label>
+                                            <input class="form-control weight_validation_weight_KG_MD" type="text" id="affectedPerson_weightKgs_{{$index}}" name="affectedPerson_weightKgs_{{$index}}" 
+                                            ng-model="affectedPerson.weightKgs" placeholder="Weight (Kg)"  onkeypress="return noEnter(event)"/>
+                                  </div>
+                                  <div class="form-group" ng-show="affectedPerson.weightOption==2"><label for="affectedPerson_weightLbs_{{$index}}"><span class="field-name">Weight (Lbs - only accepts a number between 1 and 992)</span></label>
+                                            <input class="form-control weight_validation_weight_LBS_MD" type="text" id="affectedPerson_weightLbs_{{$index}}" name="affectedPerson_weightLbs_{{$index}}" 
+                                           ng-model="affectedPerson.weightLbs" ng-change="populateWeightKgs(affectedPerson.weightLbs, $index)" placeholder="Weight (Lbs)"  onkeypress="return noEnter(event)"/>
+                                 </div>
+                             </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pull-left">
+                               <div class="form-group"><label for="affectedPerson_lkpGenderId_{{$index}}"><span class="field-name">Gender</span></label>
+                                          <select class="form-control" id="affectedPerson_lkpGenderId_{{$index}}" name="affectedPerson_lkpGenderId_{{$index}}"
+                                                  ng-model="affectedPerson.lkpGenderId"
+                                                  ng-options="obj.id as obj.name for obj in lstGender">
+                                                <option value="">Select Gender</option>
+                                          </select>
+                                </div>
+                            </div>                            
+                        </div>                  
+                        <div ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
+	                    	<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteAffectedPerson($index)" ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove Person # {{$index + 1}}
+	                   		</button>
+	                    </div>
+                   </div> 
+              </div>
+              <div>
+	                <div class="row">
+	                    <div ng-show="incident.totalAffectedPersons.size < 10">
+	                    	<button type="button" ng-disabled="isAutoFill" id="affectedPerson_addPerson" class="btn btn-lg btn-primary pull-left" ng-click="addAffectedPerson()">Add a Person</button>
+	                    </div>	                   
+	                </div>
+              </div>
+          	</div>        
+	    </div>        
+    </div>
+			
+			<!-- grouping test sample -->
+			
 			<h2>Claims - Section 3</h2>
 
 			<p>
@@ -1083,8 +1346,8 @@
 								</legend>
 								<div ng-repeat="functionProduct in functionProducts"
 									ng-if="$index<functionProducts.length/2">
-									<!-- 	                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/> -->
-									<!-- 	                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product></label> -->
+										                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/>
+										                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product></label>
 								</div>
 
 								<!-- Currently hardcoded until I figure out why they disappear on local - AG -->
@@ -1109,7 +1372,7 @@ ul {
 </style>
 
 								<!-- Try and make 2 columns work - AG -->
-								<form>
+								<!-- <form>
 									<div class="checkboxes">
 										<label for="cb1"> <input type="checkbox" id="cb1"
 											name="cb1">Adhesive
@@ -1276,7 +1539,7 @@ ul {
 													name="cb33">Tooth Whitener
 												</label>
 											</div>
-								</form>
+								</form> -->
 							</fieldset>
 						</div>
 						<div class="col-lg-4 col-md-6">
@@ -1305,8 +1568,8 @@ ul {
 								</legend>
 								<div ng-repeat="formProduct in formProducts"
 									ng-if="$index<formProducts.length/2">
-									<!-- 	                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" required="required"/> -->
-									<!-- 	                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product ></label> -->
+										                            <input type="checkbox" name="product_prdctForm_lkpProductCategoryId" ng-model="formProduct.isSelected" id="product_prdctForm_lkpProductCategoryId_{{$index}}" required="required"/>
+										                            <label  class="alignCheckboxLabel" for="product_prdctForm_lkpProductCategoryId_{{$index}}" format-txt-to-html-form-product ></label>
 								</div>
 
 								<!-- Currently hardcoded until I figure out why they disappear on local - AG -->
@@ -1324,7 +1587,7 @@ ul {
 </style>
 
 								<!-- Try and make 2 columns work - AG -->
-								<form>
+								<!-- <form>
 									<div class="checkboxes">
 										<label for="cb1"> <input type="checkbox" id="cb1"
 											name="cb1">Aerosol
@@ -1403,7 +1666,7 @@ ul {
 																																					together)
 																																				</label>
 																																				<div>
-								</form>
+								</form> -->
 							</fieldset>
 						</div>
 						<div class="col-lg-4 col-md-6">
@@ -1818,9 +2081,11 @@ ul {
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
-	<!-- <script src="js/commonCtrl.js"></script> -->
+	<script src="js/commonCtrl.js"></script>
 	<script src="js/HazProdCtrl.js"></script>
-	<script src="js/consumerCtrl.js"></script>
+	<script src="js/cosmeticCtrl.js"></script>
+	<!-- Removing consumerCtrl & hcFormCtrl Shows concentration framlets and function/form of product check boxes??? -->
+	<!-- Why is that the case? -->
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
