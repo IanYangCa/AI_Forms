@@ -812,22 +812,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
 		 {'text':'Solid - Cake','id':'519070', 'isSelected':false}];	
 			
-    //Note the values in this array are stored in a alphabetical order based on french values
+  //Note the values in this array are stored in a alphabetical order based on french values
 	$scope.formProductsF=[
 		 {'text':'Aérosol','id':'519058', 'isSelected':false},
-		 {'text':'Barre solide','id':'519070', 'isSelected':false},
-		 {'text':'Crème semi-solide','id':'519063', 'isSelected':false},
-		 {'text':'Gel semi-solide','id':'519064', 'isSelected':false},
-		 {'text':'Granules solides','id':'519067', 'isSelected':false},
-		 {'text':'Huile','id':'519060', 'isSelected':false},
-		 {'text':'Liquide non-huileux','id':'519061', 'isSelected':false},
-		 {'text':'Lotion semi-solide','id':'519065', 'isSelected':false},	
 		 {'text':'Mousse','id':'519059', 'isSelected':false},
-		 {'text':'Onguent ou baume semi-solide','id':'519066', 'isSelected':false},
+		 {'text':'Gaz','id':'604850', 'isSelected':false},
+		 {'text':'Liquide non-huileux','id':'519061', 'isSelected':false},
+		 {'text':'Huile','id':'519060', 'isSelected':false},
+		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
+		 {'text':'Gel semi-solide','id':'519064', 'isSelected':false},
+		 {'text':'Granules solides','id':'519067', 'isSelected':false},	
 		 {'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
 		 {'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
-		 {'text':'Suspension liquide','id':'519062', 'isSelected':false},
-		 {'text':'Trousse (deux composants ou plus qui doivent être mélangés ensemble)','id':'519071', 'isSelected':false}];
+		 {'text':'Barre solide','id':'519070', 'isSelected':false}];
 
 	 //Note the values in this array are stored in a alphabetical order based on english values
 	 $scope.functionProducts=[
@@ -864,39 +861,36 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 
 	 //Note the values in this array are stored in a alphabetical order based on french values
 	 $scope.functionProductsF=[
-	   {'text':'Adhésif','id':'518073', 'isSelected':false},
-	   {'text':'Antisudorifique ou désodorisant','id':'518075', 'isSelected':false},
-	   {'text':'Colorant capillaire - permanent','id':'518080', 'isSelected':false},
-	   {'text':'Colorant capillaire - temporaire','id':'518081', 'isSelected':false},
-	   {'text':'Décolorant','id':'518077', 'isSelected':false},
-	   {'text':'Démaquillant','id':'518093', 'isSelected':false},
-	   {'text':'Dentifrice sans fluorure','id':'519056', 'isSelected':false},
-	   {'text':'Dépilatoire','id':'518084', 'isSelected':false},
-	   {'text':"Dissolvant d'adhésif",'id':'518074', 'isSelected':false},
-	   {'text':'Dissolvant de vernis à ongles','id':'518099', 'isSelected':false},
-	   {'text':'Douche vaginale','id':'518085', 'isSelected':false},	 
-	   {'text':'Exfoliant - chimique','id':'518087', 'isSelected':false},
-	   {'text':'Exfoliant - mécanique','id':'518088', 'isSelected':false},
-	   {'text':'Hydratant','id':'518095', 'isSelected':false},
-	   {'text':'Lubrifiant (personnel, sans spermicide)','id':'518090', 'isSelected':false},
-	   {'text':'Maquillage (permanent) ou \n encre de tatouage','id':'518092', 'isSelected':false},
-	   {'text':'Maquillage (temporaire)','id':'518091', 'isSelected':false},
-	   {'text':'Nettoyant','id':'518079', 'isSelected':false},
-	   {'text':'Produit autobronzant (sans FPS)','id':'519054', 'isSelected':false},
-	   {'text':'Produit coiffant','id':'519053', 'isSelected':false},
-	   {'text':'Produit de bain','id':'518076', 'isSelected':false},	                 		
-	   {'text':'Produit de blanchiment des dents','id':'519055', 'isSelected':false},
-	   {'text':'Produits de défrisage et de mise \n en plis  (permanent ou semi-permanent)','id':'519052', 'isSelected':false},
-	   {'text':'Produit de massage','id':'518094', 'isSelected':false},
-	   {'text':'Produit de parfum','id':'518097', 'isSelected':false},
-	   {'text':'Produit de rasage','id':'519051', 'isSelected':false},
-	   {'text':'Produit épilatoire','id':'518086', 'isSelected':false},
-	   {'text':"Rafraîchisseur d'haleine",'id':'518078', 'isSelected':false},
-	   {'text':'Revitalisant','id':'518083', 'isSelected':false},
-	   {'text':'Rince-bouche','id':'518096', 'isSelected':false},
-	   {'text':'Shampooing','id':'519050', 'isSelected':false},
-	   {'text':'Soins après épilation','id':'518089', 'isSelected':false},
-	   {'text':'Vernis à ongles','id':'518098', 'isSelected':false}];
+		   {'text':'Activateur','id':'518073', 'isSelected':false},
+		   {'text':'Adhésif','id':'518075', 'isSelected':false},
+		   {'text':'Catalyseur','id':'518080', 'isSelected':false},
+		   {'text':'Nettoyeur','id':'518081', 'isSelected':false},
+		   {'text':'Un inhibiteur de corrosion','id':'518077', 'isSelected':false},
+		   {'text':'Antimousse','id':'518093', 'isSelected':false},
+		   {'text':'Désodorisant','id':'519056', 'isSelected':false},
+		   {'text':'Agent de détartrage','id':'518084', 'isSelected':false},
+		   {'text':"Agent d'extraction",'id':'518074', 'isSelected':false},
+		   {'text':'Matière première','id':'518099', 'isSelected':false},
+		   {'text':'Engrais','id':'518085', 'isSelected':false},	 
+		   {'text':'Carburant','id':'518087', 'isSelected':false},
+		   {'text':'Diluant huile lourde','id':'518088', 'isSelected':false},
+		   {'text':'Fluide hydrolique','id':'518095', 'isSelected':false},
+		   {'text':'Isolation','id':'518090', 'isSelected':false},
+		   {'text':'Lubrifiant','id':'518092', 'isSelected':false},
+		   {'text':'Fluide de travail des métaux','id':'518091', 'isSelected':false},
+		   {'text':'Plastifiant','id':'518079', 'isSelected':false},
+		   {'text':'Agent de placage','id':'519054', 'isSelected':false},
+		   {'text':'polonais','id':'519053', 'isSelected':false},
+		   {'text':'Réactif','id':'518076', 'isSelected':false},	                 		
+		   {'text':'Réfrigérant','id':'519055', 'isSelected':false},
+		   {'text':'Assainisseur','id':'519052', 'isSelected':false},
+		   {'text':'Mastic','id':'518094', 'isSelected':false},
+		   {'text':'Solvant','id':'518097', 'isSelected':false},
+		   {'text':'Revêtement de surface','id':'519051', 'isSelected':false},
+		   {'text':'Tensioactif','id':'518086', 'isSelected':false},
+		   {'text':'Viscosifiant','id':'518078', 'isSelected':false},
+		   {'text':"Traitement de l'eau",'id':'518083', 'isSelected':false},
+		   {'text':'Autre','id':'518096', 'isSelected':false}];
     //----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
 		//START OF SUBMISSION REPORT AND FORM
