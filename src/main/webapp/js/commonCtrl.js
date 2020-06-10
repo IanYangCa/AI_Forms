@@ -2069,7 +2069,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
+				///serviceEndPoint = "http://10.224.4.20:20130/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
@@ -2100,7 +2100,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData += '\r\n';
 				
 				//console.log(formData);
-				//alert(formData);
+				alert(formData);
 
 				http({
 					method: 'POST',
