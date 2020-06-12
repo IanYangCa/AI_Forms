@@ -423,11 +423,23 @@
 
 			<div class="submitter">
 				<h2>Your Question- Section 3</h2>
+
 				<div class="form-group">
-					<label for="submitter_lkpPreviousQuestionId"><span
+					<label for="submitter_lkpProgrammeId" class="required"><span
+						class="field-name"> My inquiry is considered as a </span> <strong
+						class="required">(required)</strong></label> <select class="form-control"
+						id="submitter_lkpProgrammeId" name="submitter_lkpProgrammeId"
+						ng-model="submitter.lkpProgrammeId">
+						<option value="">Select Programme</option>
+						<option ng-repeat="obj in lstProgrammeId" value="{{obj.id}}">{{obj.name}}</option>
+					</select>
+				</div>
+
+				<div class="form-group">
+					<label for="submitter_lkpPreviousQuestionId" class="required"><span
 						class="field-name"> Is this question a follow up to a
-							previous case? </span></label> <select class="form-control"
-						id="submitter_lkpPreviousQuestionId"
+							previous case? </span> <strong class="required">(required)</strong></label> <select
+						class="form-control" id="submitter_lkpPreviousQuestionId"
 						name="submitter_lkpPreviousQuestionId"
 						ng-model="submitter.lkpPreviousQuestionId">
 						<option value="">Select Yes or No</option>
@@ -445,14 +457,27 @@
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
+
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_question"><span class="field-name">
-									Question </span></label>
+							<label for="submitter_Subject"><span class="field-name">Subject</span></label>
+							<input class="form-control" type="text" id="submitter_Subject"
+								name="submitter_Subject" ng-model="submitter.Subject"
+								placeholder="Subject" maxlength="50"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submitter_question" class="required"><span
+								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_question" name="submitter_question"
-								ng-model="submitter.question" placeholder="Question" rows="20"
-								cols="90">
+								ng-model="submitter.question" required placeholder="Question" rows="20"
+								cols="90" maxlength="1900">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -462,6 +487,7 @@
 						</div>
 					</div>
 				</div>
+
 			</div>
 
 			<div id="document">

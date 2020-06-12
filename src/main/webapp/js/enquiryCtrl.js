@@ -343,14 +343,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1", "name": "Consumer Product Safety"},      
 		{"id": "2", "name": "Food Directorate"},
 		{"id": "3", "name": "Health Products"},
-		{"id": "4", "name": "WHMB"}
+		{"id": "6", "name": "WHMB"}
 		];
 
 	$scope.lstProgramsF= [
 		{"id": "2", "name": "Direction des aliments"},
 		{"id": "3", "name": "Produits de santé"},
 		{"id": "1", "name": "Sécurité des produits de consommation"},
-		{"id": "4", "name": "WHMB"}
+		{"id": "6", "name": "HMIRA"}
 		];
 
 	$scope.lstReleaseInfo= [
@@ -381,6 +381,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstPrevQuesF= [
 		{"id": "1501", "name": "Oui"},
 		{"id": "1502", "name": "Non"}
+		];
+
+	$scope.lstProgrammeId= [
+		{"id": "1", "name": "General consumer product safety"},                
+		{"id": "2", "name": "General food directorate"},
+		{"id": "3", "name": "General health products"},                
+		{"id": "6", "name": "General WHMB"},
+		{"id": "20", "name": "Pre-market food submission inquiry"}
+		];
+
+	$scope.lstProgrammeIdF= [
+		{"id": "2", "name": "Direction des aliments générale"},                
+		{"id": "3", "name": "Produits de santé générale"},
+		{"id": "1", "name": "Sécurité des produits de consommation générale"},                
+		{"id": "6", "name": "HMIRA générale"},
+		{"id": "20", "name": "Demande de soumission de produits alimentaires avant la mise en marché"}
 		];
 
 	$scope.lstDocumentTypesProductSafety= [                     
@@ -632,6 +648,6 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 //function to show case number only when yes is selected
 document.getElementById('submitter_lkpPreviousQuestionId').addEventListener('change', function () {
-    var style = this.value == 1501 ? 'block' : 'none';
-    document.getElementById('hidden_div').style.display = style;
+	var style = this.value == 1501 ? 'block' : 'none';
+	document.getElementById('hidden_div').style.display = style;
 });
