@@ -215,7 +215,7 @@ return {
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="WHMB-HMIRA-0001";
+			$scope.formIdentifierVal="WHMB-HMIRA-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 		//	$scope.DocumentsTitle="Documents and pictures - Section 3";
@@ -240,7 +240,7 @@ return {
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
-			$scope.formIdentifierVal="WHMB-HMIRA-0002";
+			$scope.formIdentifierVal="WHMB-HMIRA-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 		//	$scope.DocumentsTitle="Documents et images - Section 3";
@@ -332,71 +332,6 @@ return {
 			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
 			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
-		}
-	}
-}
-});
-
-//This directive is used to replace text in the document, import/export and submit sections
-//for those that are not common and are specific to a form
-angular.module('commonCtrl').directive('setTextCos', function (commonCtrlMessages) {
-return {
-	restrict: 'A',
-	controller: function($scope) 
-	{
-		var language = $("html").attr("lang");
-		
-		if(language=="en")
-		{
-			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 7";
-			$scope.sectionNumber="- Section 8"; 
-			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
-			$scope.howToViewFormHeader="Viewing or editing a previously saved Cosmetic Notification Form";
-			$scope.howToSaveFormHeader="Saving your Cosmetic Notification Form information";
-		//	$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form or edit a previously saved Cosmetic Notification Form - Section 8";
-			$scope.saveViewMainTitle1="How to save your Cosmetic Notification Form - Section 8";
-			$scope.saveViewMainTitle2="How to view/edit your previous Cosmetic Notification Form - Section 9";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Cosmetic Notification Form) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Cosmetic Notification Form, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="CPS-SPC-0007.08";
-			$scope.lstSubmitOption=$scope.lstSubmitOptions;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosme;
-			$scope.DocumentsTitle="Documents and pictures - Section 6";
-			$scope.DocumentsSubText="Add any additional required documents. Consult the guide.";
-		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
-		    $scope.title="Title";
-		}
-		else if(language=="fr")
-		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 7";
-			$scope.sectionNumber="- Section 8";
-			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
-			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d\'une Déclaration de cosmétique préalablement sauvegardée";
-			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Déclaration de cosmétique";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Déclaration de cosmétique - Section 8";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier une Déclaration de cosmétique préalablement sauvegardée - Section 9";
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
-			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire de Déclaration de cosmétique) AVANT de télécharger les renseignements.';
-			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Déclaration de cosmétique, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
-			$scope.formIdentifierVal="CPS-SPC-0008.08";
-			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesCosmeF;
-			$scope.DocumentsTitle="Documents et images - Section 6";
-			$scope.DocumentsSubText="Ajoutez tous les documents supplémentaires requis. Consultez le guide.";
-		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les renseignements de la " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="Titre";
 		}
 	}
 }

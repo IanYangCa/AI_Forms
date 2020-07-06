@@ -1024,7 +1024,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
        	                    
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0007.08";    
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/WHMB-HMIRA-0001.08";    
 
     $scope.formDataChange = function() {
     	var language = $("html").attr("lang");	 
@@ -1109,12 +1109,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	if (language == "en")
      	{ 
      		languageId = 512051;
-     		formIdentifier="CPS-SPC-0007.08";
+     		formIdentifier="WHMB-HMIRA-0001.08";
   	 	} 
      	else
      	{  
      		languageId = 512052;
-     		formIdentifier="CPS-SPC-0008.08";
+     		formIdentifier="WHMB-HMIRA-0002.08";
   	 	} 
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
