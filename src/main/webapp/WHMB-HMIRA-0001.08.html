@@ -499,17 +499,17 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<div ng-show="submitter.lstCountry2=='Other'">
-								<label for="submitter_region"><span class="field-name">Website</span></label>
+								<label for="submitter_region2"><span class="field-name">Website</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region" name="submitter_region"
-									ng-model="submitter.website"
+									msd-elastic id="submitter_region2" name="submitter_region2"
+									ng-model="submitter.website2"
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									placeholder="Website" rows="1" cols="60" maxlength="50">
                             </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
-										<p id="submitter_region_txt" class="visible-print">{{submitter.website}}</p>
+										<p id="submitter_region_txt2" class="visible-print">{{submitter.website2}}</p>
 									</div>
 								</div>
 							</div>
@@ -539,18 +539,18 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
-							<div ng-show="submitter.lstCountry=='Other'">
-								<label for="submitter_region"><span class="field-name">Position</span></label>
+							<div ng-show="submitter.lstCountry2=='Other'">
+								<label for="submitter_region2"><span class="field-name">Position</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region" name="submitter_region"
-									ng-model="submitter.position"
+									msd-elastic id="submitter_region2" name="submitter_region"
+									ng-model="submitter.position2"
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									placeholder="Position" rows="1" cols="60" maxlength="50">
                             </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
-										<p id="submitter_region_txt" class="visible-print">{{submitter.position}}</p>
+										<p id="submitter_region_txt2" class="visible-print">{{submitter.position2}}</p>
 									</div>
 								</div>
 							</div>
