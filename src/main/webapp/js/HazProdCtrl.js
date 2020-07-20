@@ -203,19 +203,19 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 5";
+			$scope.submitTitleInsertVal="How to submit your Claim Form - Section 5";
 			$scope.sectionNumber="- Section 5";
 			$scope.uploadSideBtnMsg="Incident Report for Consumer";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 			//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
-			$scope.saveViewMainTitle1="How to save your Incident Report for Consumer - Section 6";
-			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 7";
+			$scope.saveViewMainTitle1="How to save your Form - Section 6";
+			$scope.saveViewMainTitle2="How to view/edit your previous Form - Section 7";
 			
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="WHMB-HMIRA-0001.08";
+			$scope.formIdentifierVal="HPP-PPD-0001.01";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 		//	$scope.DocumentsTitle="Documents and pictures - Section 3";
@@ -240,7 +240,7 @@ return {
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
-			$scope.formIdentifierVal="WHMB-HMIRA-0002.08";
+			$scope.formIdentifierVal="HPP-PPD-0001.02";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 		//	$scope.DocumentsTitle="Documents et images - Section 3";

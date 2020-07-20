@@ -65,7 +65,7 @@
 			cdnEnv : "prod",
 			lngLinks : [ {
 				lang : "fr",
-				href : "WHMB-HMIRA-0002.08.html",
+				href : "HPP-PPD-0001.02.html",
 				text : "Français"
 			} ],
 		//	breadcrumbs: [{
@@ -378,32 +378,35 @@
 								class="field-name">Will the claim be managed by a third
 									party agent authorised to act on the claimant’s behalf?</span></label> <select
 								class="form-control" id="submitter_thirdParty"
-								name="submitter_thirdParty" ng-model="submitter.thirdParty">
-								<option value="">Yes</option>
-								<option value="">No</option>
+								name="submitter_thirdParty" ng-model="submitter.thirdParty" ng-options="obj.id as obj.name for obj in lstsubmitterthirdParty">
 							</select>
 						</div>
 					</div>
 				</div>
 				<br>
+				<div ng-show="submitter.thirdParty=='1'">
 				<p>
 					<small>Provide the agent contact information.</small>
 				</p>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_agent" class="required"><strong
 								class="required">(required)</strong></label> <select
 								class="form-control" id="submitter_agent" name="submitter_agent"
-								ng-model="submitter.agent">
-								<option hidden value="" selected>Select</option>
-								<option value="51764">Agent</option>
+								ng-model="submitter.agent" ng-options="obj.id as obj.name for obj in lstsubmitterAgent">
+								<!-- Line 401 removed the default blank option from the drop-down list -->
+								<option value="" ng-if="false"></option>
 							</select>
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Business Name (full legal name)</span> <strong
@@ -421,7 +424,9 @@
 							</div>
 						</div>
 					</div>
+					</div>
 					<div class="col-md-6 pull-right">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_address2"><span class="field-name">Address
 									(number and street)</span></label>
@@ -439,8 +444,10 @@
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_city2"><span class="field-name">City</span></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
@@ -456,7 +463,9 @@
 							</div>
 						</div>
 					</div>
+					</div>
 					<div class="col-md-6 pull-right">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_postalCode2"><span
 								class="field-name">Postal Code</span></label> <input
@@ -467,8 +476,10 @@
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_lstCountry2"><span
 								class="field-name">Country</span></label> <select class="form-control"
@@ -483,8 +494,10 @@
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div ng-show="submitter.lstCountry2=='Canada'">
 							<label for="submitter_lstProvince"><span
 								class="field-name">Province</span></label> <select class="form-control"
@@ -496,7 +509,9 @@
 							</select>
 						</div>
 					</div>
+					</div>
 					<div class="col-md-6 pull-right">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<div ng-show="submitter.lstCountry2=='Other'">
 								<label for="submitter_region2"><span class="field-name">Website</span></label>
@@ -516,8 +531,10 @@
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_contactPerson2" class="required"><span
 								class="field-name">Contact Person (first name and last
@@ -537,7 +554,9 @@
 							</div>
 						</div>
 					</div>
+					</div>
 					<div class="col-md-6 pull-right">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<div ng-show="submitter.lstCountry2=='Other'">
 								<label for="submitter_region2"><span class="field-name">Position</span></label>
@@ -557,8 +576,10 @@
 						</div>
 					</div>
 				</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_email2" class="required"><span
 								class="field-name">Email</span> <strong class="required">(required)</strong></label>
@@ -576,7 +597,9 @@
 							</div>
 						</div>
 					</div>
+					</div>
 					<div class="col-md-6 pull-right">
+					<div ng-show="submitter.thirdParty=='1'">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber2" class="required"><span
 								class="field-name">Telephone (including area code)</span> <strong
@@ -589,6 +612,7 @@
 						</div>
 					</div>
 				</div>
+			</div>
 			</div>
 
 			<div id="common-documents-main">
@@ -732,34 +756,42 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="report_lkpReportTypeId" class="required"><span
+								<label for="claim_Type" class="required"><span
 									class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
-								<select class="form-control" id="report_lkpReportTypeId"
-									name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId"
-									ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
-									ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
-									<option value="">Select Claim Type</option>
+								<select class="form-control" id="claimType"
+									name="claim_Type" ng-model="claim.Type" required>
+									<option hidden value="" selected>Select Claim Type</option>
 									<option value="594896">New</option>
 									<option value="594897">Refile</option>
 									<option value="">Update</option>
 								</select>
 							</div>
-							<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-								<label for="report_caseNo"><span class="field-name">Case
-										Number</span></label> <input class="form-control" id="report_caseNo"
-									name="report_caseNo" ng-model="report.caseNo" type="text"
-									placeholder="ex.2014-000001" maxlength="11"
-									onkeypress="return noEnter(event)" />
+							<div class="form-group">
+							<div ng-show="claim.Type=='594896' || claim.Type=='594897' || claim.Type==''">
+								<div class="row">
+									<div class="col-md-3 pull-left">
+										<div class="form-group">
+											<label for="form_assignCaseNo"><span
+												class="field-name ng-binding">Case Number</span></label> <input
+												class="form-control ng-pristine ng-untouched ng-valid"
+												type="text" id="form_assignCaseNo" name="form_assignCaseNo"
+												ng-model="form.assignCaseNo" value="" readonly="readonly">
+										</div>
+									</div>
+								</div>
+							</div>
 							</div>
 						</div>
-						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-							<label for="report_caseNo" class="required"><span
+						<div class="form-group">
+						<div ng-show="claim.Type=='594897'">
+							<label for="report_PRN" class="required"><span
 								class="field-name">Previous Registry Number (one to
 									eight-digit number)</span> <strong class="required">(required)</strong></label>
-							<input class="form-control" id="report_caseNo"
-								name="report_caseNo" ng-model="report.caseNo" type="text"
+							<input class="form-control" id="report_PRN"
+								name="report_PRN" ng-model="report.PRN" type="text"
 								placeholder="ex.00026547" minlength="8" maxlength="8"
 								onkeypress="return noEnter(event)" />
+						</div>		
 						</div>
 					</div>
 					<div class="row">
@@ -1100,11 +1132,14 @@
 																		toxicological study
 																	</label>
 																</div>
+																<!-- Lines 1128-1131 were asked to be removed by the WHMB team -->
+																<!--
 																<div class="checkboxes">
 																	<label for="cb5"> <input type="checkbox"
 																		id="cb5" name="cb5">&nbsp;May Contain
 																	</label>
 																</div>
+																-->
 															</form>
 														</div>
 
@@ -1113,7 +1148,33 @@
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
 																<label for="ingredient_ingredientName_{{$index}}"
-																	class="required"><span class="field-name">Name</span>
+																	class="required"><span class="field-name">Title</span>
+																	<strong class="required">(required)</strong></label>
+																	<!-- Fix error message when logic is provided -->
+																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																<textarea class="form-control word-wrap hidden-print"
+																	msd-elastic id="ingredient_ingredientName_{{$index}}"
+																	name="ingredient_ingredientName_{{$index}}"
+																	ng-model="ingredient.ingredientName" required
+																	placeholder="Title" rows="1" cols="150"
+																	maxlength="2000"
+																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
+					    			</textarea>
+
+																<div class="panel panel-default visible-print">
+																	<div class="panel-body">
+																		<p id="ingredient_ingredientName_{{$index}}_txt"
+																			class="visible-print">{{ingredient.ingredientName}}</p>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="row">
+														<div class="col-md-9 pull-left">
+															<div class="form-group">
+																<label for="ingredient_ingredientName_{{$index}}"
+																	class="required"><span class="field-name">Chemical Name</span>
 																	<strong class="required">(required)</strong></label>
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
@@ -1133,15 +1194,87 @@
 																</div>
 															</div>
 														</div>
-														<div class="col-md-3 pull-right">
-															<div>
-																<button type="button" ng-disabled="isAutoFill"
-																	class="btn btn-lg btn-primary pull-right"
-																	ng-click="searchIngredient(ingredient.ingredientName,$index)">Search
-																	Ingredient</button>
+													</div>
+													<div class="row">
+														<div class="col-md-9 pull-left">
+															<div class="form-group">
+																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">CAS Registry Number</span>
+																	<!-- Remove required label for now -->
+																	<!-- <strong class="required">(required)</strong> --></label>
+																<!-- Replace error message when logic is provided -->	
+																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																<textarea class="form-control word-wrap hidden-print"
+																	msd-elastic id="ingredient_ingredientName_{{$index}}"
+																	name="ingredient_ingredientName_{{$index}}"
+																	ng-model="ingredient.ingredientName" required
+																	placeholder="Ingredient Name" rows="1" cols="150"
+																	maxlength="2000"
+																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
+					    			</textarea>
+
+																<div class="panel panel-default visible-print">
+																	<div class="panel-body">
+																		<p id="ingredient_ingredientName_{{$index}}_txt"
+																			class="visible-print">{{ingredient.ingredientName}}</p>
+																	</div>
+																</div>
 															</div>
 														</div>
 													</div>
+													<div class="row">
+														<div class="col-md-9 pull-left">
+															<div class="form-group">
+																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">Generic chemical name English</span>
+																	<!-- Remove required label for now -->
+																	<!-- <strong class="required">(required)</strong> --></label>
+																<!-- Replace error message when logic is provided -->	
+																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																<textarea class="form-control word-wrap hidden-print"
+																	msd-elastic id="ingredient_ingredientName_{{$index}}"
+																	name="ingredient_ingredientName_{{$index}}"
+																	ng-model="ingredient.ingredientName" required
+																	placeholder="Ingredient Name" rows="1" cols="150"
+																	maxlength="2000"
+																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
+					    			</textarea>
+
+																<div class="panel panel-default visible-print">
+																	<div class="panel-body">
+																		<p id="ingredient_ingredientName_{{$index}}_txt"
+																			class="visible-print">{{ingredient.ingredientName}}</p>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="row">
+														<div class="col-md-9 pull-left">
+															<div class="form-group">
+																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">Generic chemical name French</span>
+																	<!-- Remove required label for now -->
+																	<!-- <strong class="required">(required)</strong> --></label>
+																<!-- Replace error message when logic is provided -->	
+																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																<textarea class="form-control word-wrap hidden-print"
+																	msd-elastic id="ingredient_ingredientName_{{$index}}"
+																	name="ingredient_ingredientName_{{$index}}"
+																	ng-model="ingredient.ingredientName" required
+																	placeholder="Ingredient Name" rows="1" cols="150"
+																	maxlength="2000"
+																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
+					    			</textarea>
+
+																<div class="panel panel-default visible-print">
+																	<div class="panel-body">
+																		<p id="ingredient_ingredientName_{{$index}}_txt"
+																			class="visible-print">{{ingredient.ingredientName}}</p>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<!-- Lines 1165-1178 were asked to be removed by the WHMB team -->
+													<!--
 													<div class="row">
 														<div class="col-md-6 pull-left">
 															<div class="form-group">
@@ -1155,22 +1288,7 @@
 															</div>
 														</div>
 													</div>
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group" on-Model-Update="ngModelUpdate">
-																<label for="ingredient_range_{{$index}}"><span
-																	class="field-name">Range Code</span></label> <select
-																	class="form-control" id="ingredient_range_{{$index}}"
-																	name="ingredient_range_{{$index}}"
-																	ng-model="ingredient.range"
-																	ng-change="rangeChange(ingredient,ingredient.range)"
-																	ng-options="obj.id as obj.name for obj in lstRange"
-																	title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
-																	<option value="">Select Range Code</option>
-																</select>
-															</div>
-														</div>
-													</div>
+													-->
 													<div class="row">
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
@@ -1191,6 +1309,23 @@
 													<div class="row">
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
+																<label for="ingredient_nominallimit_{{$index}}"
+																	class="required"><span class="field-name">Nominal
+																		Concentration % (number between 0 and 100, format: 99
+																		or 99.999999)</span> <strong class="required">(required)</strong></label>
+																<input class="form-control ingredLimit_validation"
+																	type="text" id="ingredient_nominallimit_{{$index}}"
+																	name="ingredient_nominallimit_{{$index}}"
+																	ng-model="ingredient.nominallimit"
+																	ng-change="resetRangeDropDownMenu(ingredient)"
+																	placeholder="Nominal Concentration %" required
+																	size="30" onkeypress="return noEnter(event)" />
+															</div>
+														</div>
+													</div>
+													<div class="row">
+														<div class="col-md-9 pull-left">
+															<div class="form-group">
 																<label for="ingredient_upperlimit_{{$index}}"
 																	class="required"><span class="field-name">Upper
 																		Concentration % (number between 0 and 100, format: 99
@@ -1202,42 +1337,6 @@
 																	ng-change="resetRangeDropDownMenu(ingredient)"
 																	placeholder="Upper Concentration %" required size="30"
 																	onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group">
-																<label
-																	for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span
-																	class="field-name">Search Result</span></label> <input
-																	class="form-control" type="text"
-																	id="ingredient_lkpIngredientValidationIdStr_{{$index}}"
-																	name="ingredient_lkpIngredientValidationIdStr_{{$index}}"
-																	ng-model="ingredient.lkpIngredientValidationIdStr"
-																	size="70" readonly="readonly"
-																	onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-sm-10">
-															<div class="form-group">
-																<label for="ingredient_conditionTextE_{{$index}}"><span
-																	class="field-name">Condition of use</span></label>
-																<textarea class="form-control word-wrap hidden-print"
-																	msd-elastic id="ingredient_conditionTextE_{{$index}}"
-																	name="ingredient_conditionTextE_{{$index}}"
-																	ng-model="ingredient.conditionTextE" rows="3"
-																	cols="150" readonly="readonly"
-																	ng-change="copyText(ingredient.conditionTextE, 'ingredient_conditionTextE_{{$index}}')">
-						    	 </textarea>
-																<div class="panel panel-default visible-print">
-																	<div class="panel-body">
-																		<p id="ingredient_conditionTextE_{{$index}}_txt"
-																			class="visible-print">{{ingredient.conditionTextE}}</p>
-																	</div>
-																</div>
 															</div>
 														</div>
 													</div>
@@ -1260,6 +1359,19 @@
 														</div>
 													</div>
 													<!-- Current Framelet End -->
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-9 pull-left">
+													<div class="form-group">
+													<form>
+														<p><b>Concentration Total:</b></p>
+														<label for="lowerConcentrationLabel"><span class="field-name">Lower Concentration:</span></label>
+														<input type="number" id="lower_concentration" name="lowerConcentration" placeholder="%"></br>
+														<label for="upperConcentrationLabel"><span class="field-name">Upper Concentration:</span></label>
+														<input type="number" id="upper_concentration" name="upperConcentration" placeholder="%">
+													</form>	
+													</div>
 												</div>
 											</div>
 										</div>

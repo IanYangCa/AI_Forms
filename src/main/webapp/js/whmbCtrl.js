@@ -1002,6 +1002,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 {"id": "6", "name": "6 = 0.1%-0.3%", "lowerf": "0.1","upper":"0.3"}, 
 	 {"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
 	 ];
+    
+    //WHMB form new IDs
+    $scope.lstsubmitterthirdParty=[
+    	{"id": "1", "name": "Yes"},
+    	{"id": "0", "name": "No"}
+    ];
+    
+    $scope.lstsubmitterAgent=[
+    	{"id": "51764", "name": "Agent"}
+    ];
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = [
@@ -1109,12 +1119,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	if (language == "en")
      	{ 
      		languageId = 512051;
-     		formIdentifier="WHMB-HMIRA-0001.08";
+     		formIdentifier="HPP-PPD-0001.01";
   	 	} 
      	else
      	{  
      		languageId = 512052;
-     		formIdentifier="WHMB-HMIRA-0002.08";
+     		formIdentifier="HPP-PPD-0001.02";
   	 	} 
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
