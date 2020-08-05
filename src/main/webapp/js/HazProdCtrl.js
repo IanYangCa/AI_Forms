@@ -219,7 +219,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 		//	$scope.DocumentsTitle="Documents and pictures - Section 3";
-			$scope.DocumentsSubText="Add any additional information you wish to include in the Incident Report.";
+			$scope.DocumentsSubText="Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -642,7 +642,7 @@ angular.module('commonCtrl').directive('commonSubmitPrint', function() {
 	return{templateUrl:'formTemplates/HowToSubmitPrintOption.html'};	
 });
 angular.module('commonCtrl').directive('commonSubmitOnline', function() {
-	return{templateUrl:'formTemplates/HowToSubmitOnlineOption.html'};	
+	return{templateUrl:'formTemplates/HowToSubmitOnlineOptionWHMB.html'};	
 });
 angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReport', function() {
 	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReport.html'};	
@@ -807,7 +807,7 @@ else
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
-					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
+					//$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
 					$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
 					
 					$scope.howToViewFormMsg2=commonCtrlMessages.howToViewFormMsg2_en;
@@ -2612,7 +2612,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 			
 			submitProceedBtn_en:'Proceed to Submit',
-			caseNumberTextBox_en:'Case Number',
+			//caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
 			submitProceedBtn_fr:'Procéder à la soumission',

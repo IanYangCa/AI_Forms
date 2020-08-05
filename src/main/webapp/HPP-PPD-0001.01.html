@@ -146,11 +146,9 @@
 							<label for="submitter_claimantType" class="required"><span
 								class="field-name">Claimant Type</span></label> <select
 								class="form-control" id="submitter_claimantType"
-								name="submitter_lkpReltnshpAffctdPrsnId"
-								ng-model="submitter.claimantType">
-								<option value="">Select Contact Type</option>
-								<option value="574752">Employer</option>
-								<option value="574751">Supplier</option>
+								name="submitter_claimantType" ng-model="submitterclaimantType">
+								<option hidden value="">Select Contact Type</option>
+								<option ng-repeat="obj in lstsubmitterclaimantType" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -363,6 +361,7 @@
 								class="form-control" id="submitter_smallBusiness"
 								name="submitter_smallBusiness"
 								ng-model="submitter.smallBusiness">
+								<option hidden value="">Select</option>
 								<option value="">Yes</option>
 								<option value="">No</option>
 							</select>
@@ -378,241 +377,245 @@
 								class="field-name">Will the claim be managed by a third
 									party agent authorised to act on the claimant’s behalf?</span></label> <select
 								class="form-control" id="submitter_thirdParty"
-								name="submitter_thirdParty" ng-model="submitter.thirdParty" ng-options="obj.id as obj.name for obj in lstsubmitterthirdParty">
+								name="submitter_thirdParty" ng-model="submitter.thirdParty">
+								<option hidden value="">Select</option>
+								<option ng-repeat="obj in lstsubmitterthirdParty" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
 				</div>
 				<br>
-				<div ng-show="submitter.thirdParty=='1'">
-				<p>
-					<small>Provide the agent contact information.</small>
-				</p>
+				<div ng-show="submitter.thirdParty=='1501'">
+					<p>
+						<small>Provide the agent contact information.</small>
+					</p>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_agent" class="required"><strong
-								class="required">(required)</strong></label> <select
-								class="form-control" id="submitter_agent" name="submitter_agent"
-								ng-model="submitter.agent" ng-options="obj.id as obj.name for obj in lstsubmitterAgent">
-								<!-- Line 401 removed the default blank option from the drop-down list -->
-								<option value="" ng-if="false"></option>
-							</select>
-						</div>
-					</div>
-				</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_businessName" class="required"><span
-								class="field-name">Business Name (full legal name)</span> <strong
-								class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_businessName" name="submitter_personName"
-								ng-model="submitter.businessName" required
-								placeholder="Business Name" rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.businessName, 'submitter_businessName')">
-                      </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_businessName" class="visible-print">{{submitter.businessName}}</p>
-								</div>
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_agent" class="required"><strong
+									class="required">(required)</strong></label> <select
+									class="form-control" id="submitter_agent"
+									name="submitter_agent" ng-model="submitter.agent"
+									ng-options="obj.id as obj.name for obj in lstsubmitterAgent">
+									<!-- Line 401 removed the default blank option from the drop-down list -->
+									<option value="" ng-if="false"></option>
+								</select>
 							</div>
 						</div>
 					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_businessName" class="required"><span
+									class="field-name">Business Name (full legal name)</span> <strong
+									class="required">(required)</strong></label>
+								<textarea class="form-control word-wrap hidden-print"
+									msd-elastic id="submitter_businessName"
+									name="submitter_personName" ng-model="submitter.businessName"
+									required placeholder="Business Name" rows="1" cols="60"
+									maxlength="50"
+									ng-change="copyText(submitter.businessName, 'submitter_businessName')">
+                      </textarea>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_businessName" class="visible-print">{{submitter.businessName}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 					<div class="col-md-6 pull-right">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_address2"><span class="field-name">Address
-									(number and street)</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_address2" name="submitter_address2"
-								ng-model="submitter.address2" placeholder="Address" rows="1"
-								cols="60" maxlength="100"
-								ng-change="copyText(submitter.address, 'submitter_address2')">
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_address2"><span class="field-name">Address
+										(number and street)</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									msd-elastic id="submitter_address2" name="submitter_address2"
+									ng-model="submitter.address2" placeholder="Address" rows="1"
+									cols="60" maxlength="100"
+									ng-change="copyText(submitter.address, 'submitter_address2')">
                       </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_address_txt2" class="visible-print">{{submitter.address2}}</p>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_address_txt2" class="visible-print">{{submitter.address2}}</p>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_city2"><span class="field-name">City</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_city2" name="submitter_city2"
-								ng-model="submitter.city2" placeholder="City" rows="1" cols="60"
-								maxlength="50"
-								ng-change="copyText(submitter.city2, 'submitter_city2')">
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_city2"><span class="field-name">City</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									msd-elastic id="submitter_city2" name="submitter_city2"
+									ng-model="submitter.city2" placeholder="City" rows="1"
+									cols="60" maxlength="50"
+									ng-change="copyText(submitter.city2, 'submitter_city2')">
                      </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_city_txt2" class="visible-print">{{submitter.city2}}</p>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_city_txt2" class="visible-print">{{submitter.city2}}</p>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					</div>
 					<div class="col-md-6 pull-right">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_postalCode2"><span
-								class="field-name">Postal Code</span></label> <input
-								class="form-control" type="text" id="submitter_postalCode2"
-								name="submitter_postalCode2" ng-model="submitter.postalCode2"
-								placeholder="Postal Code" maxlength="10"
-								onkeypress="return noEnter(event)" />
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_postalCode2"><span
+									class="field-name">Postal Code</span></label> <input
+									class="form-control" type="text" id="submitter_postalCode2"
+									name="submitter_postalCode2" ng-model="submitter.postalCode2"
+									placeholder="Postal Code" maxlength="10"
+									onkeypress="return noEnter(event)" />
+							</div>
 						</div>
 					</div>
 				</div>
-				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_lstCountry2"><span
-								class="field-name">Country</span></label> <select class="form-control"
-								id="submitter_lstCountry2" name="submitter_lstCountry2"
-								ng-model="submitter.lstCountry2"
-								ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_lstCountry2"><span
+									class="field-name">Country</span></label> <select class="form-control"
+									id="submitter_lstCountry2" name="submitter_lstCountry2"
+									ng-model="submitter.lstCountry2"
+									ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-								<!-- <option value="">Canada</option> -->
-								<option hidden value="" selected>Select</option>
-								<option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-							</select>
+									<!-- <option value="">Canada</option> -->
+									<option hidden value="" selected>Select</option>
+									<option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
 						</div>
 					</div>
-				</div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div ng-show="submitter.lstCountry2=='Canada'">
-							<label for="submitter_lstProvince"><span
-								class="field-name">Province</span></label> <select class="form-control"
-								id="submitter_lstProvince" name="submitter_lstProvince"
-								ng-model="submitter.lstProvince"
-								ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-								<option value="">Select Province or Territory</option>
-								<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
-							</select>
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div ng-show="submitter.lstCountry2=='Canada'">
+								<label for="submitter_lstProvince"><span
+									class="field-name">Province</span></label> <select class="form-control"
+									id="submitter_lstProvince" name="submitter_lstProvince"
+									ng-model="submitter.lstProvince"
+									ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+									<option value="">Select Province or Territory</option>
+									<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
 						</div>
 					</div>
-					</div>
 					<div class="col-md-6 pull-right">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<div ng-show="submitter.lstCountry2=='Other'">
-								<label for="submitter_region2"><span class="field-name">Website</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region2" name="submitter_region2"
-									ng-model="submitter.website2"
-									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<div ng-show="submitter.lstCountry2=='Other'">
+									<label for="submitter_region2"><span class="field-name">Website</span></label>
+									<textarea class="form-control word-wrap hidden-print"
+										msd-elastic id="submitter_region2" name="submitter_region2"
+										ng-model="submitter.website2"
+										ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
-									placeholder="Website" rows="1" cols="60" maxlength="50">
+										placeholder="Website" rows="1" cols="60" maxlength="50">
                             </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_region_txt2" class="visible-print">{{submitter.website2}}</p>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="submitter_region_txt2" class="visible-print">{{submitter.website2}}</p>
+										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_contactPerson2" class="required"><span
-								class="field-name">Contact Person (first name and last
-									name)</span> <strong class="required">(required)</strong></label>
-							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group"
-								msd-elastic id="submitter_contactPerson"
-								name="submitter_contactPerson2"
-								ng-model="submitter.contactPerson2" placeholder="Contact Person"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.contactPerson2, 'submitter_contactPerson2')">
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_contactPerson2" class="required"><span
+									class="field-name">Contact Person (first name and last
+										name)</span> <strong class="required">(required)</strong></label>
+								<textarea
+									class="form-control word-wrap hidden-print emailValidation required_group"
+									msd-elastic id="submitter_contactPerson"
+									name="submitter_contactPerson2"
+									ng-model="submitter.contactPerson2"
+									placeholder="Contact Person" rows="1" cols="60" maxlength="50"
+									ng-change="copyText(submitter.contactPerson2, 'submitter_contactPerson2')">
                      </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_contact_Person_txt2" class="visible-print">{{submitter.contactPerson2}}</p>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_contact_Person_txt2" class="visible-print">{{submitter.contactPerson2}}</p>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					</div>
 					<div class="col-md-6 pull-right">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<div ng-show="submitter.lstCountry2=='Other'">
-								<label for="submitter_region2"><span class="field-name">Position</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region2" name="submitter_region"
-									ng-model="submitter.position2"
-									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<div ng-show="submitter.lstCountry2=='Other'">
+									<label for="submitter_region2"><span class="field-name">Position</span></label>
+									<textarea class="form-control word-wrap hidden-print"
+										msd-elastic id="submitter_region2" name="submitter_region"
+										ng-model="submitter.position2"
+										ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
-									placeholder="Position" rows="1" cols="60" maxlength="50">
+										placeholder="Position" rows="1" cols="60" maxlength="50">
                             </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_region_txt2" class="visible-print">{{submitter.position2}}</p>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="submitter_region_txt2" class="visible-print">{{submitter.position2}}</p>
+										</div>
 									</div>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_email2" class="required"><span
-								class="field-name">Email</span> <strong class="required">(required)</strong></label>
-							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group"
-								msd-elastic id="submitter_email2" name="submitter_email2"
-								ng-model="submitter.email2" placeholder="email@example.com"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.email2, 'submitter_email2')">
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_email2" class="required"><span
+									class="field-name">Email</span> <strong class="required">(required)</strong></label>
+								<textarea
+									class="form-control word-wrap hidden-print emailValidation required_group"
+									msd-elastic id="submitter_email2" name="submitter_email2"
+									ng-model="submitter.email2" placeholder="email@example.com"
+									rows="1" cols="60" maxlength="50"
+									ng-change="copyText(submitter.email2, 'submitter_email2')">
 	                     </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt2" class="visible-print">{{submitter.email2}}</p>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_email_txt2" class="visible-print">{{submitter.email2}}</p>
+									</div>
 								</div>
 							</div>
 						</div>
 					</div>
-					</div>
 					<div class="col-md-6 pull-right">
-					<div ng-show="submitter.thirdParty=='1'">
-						<div class="form-group">
-							<label for="submitter_telephoneNumber2" class="required"><span
-								class="field-name">Telephone (including area code)</span> <strong
-								class="required">(required)</strong></label> <input
-								class="form-control  required_group" type="tel"
-								id="submitter_telephoneNumber2"
-								name="submitter_telephoneNumber2"
-								ng-model="submitter.telephoneNumber2" placeholder="Telephone"
-								maxlength="50" size="70" onkeypress="return noEnter(event)" />
+						<div ng-show="submitter.thirdParty=='1501'">
+							<div class="form-group">
+								<label for="submitter_telephoneNumber2" class="required"><span
+									class="field-name">Telephone (including area code)</span> <strong
+									class="required">(required)</strong></label> <input
+									class="form-control  required_group" type="tel"
+									id="submitter_telephoneNumber2"
+									name="submitter_telephoneNumber2"
+									ng-model="submitter.telephoneNumber2" placeholder="Telephone"
+									maxlength="50" size="70" onkeypress="return noEnter(event)" />
+							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 			</div>
 
 			<div id="common-documents-main">
@@ -758,8 +761,8 @@
 							<div class="form-group">
 								<label for="claim_Type" class="required"><span
 									class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
-								<select class="form-control" id="claimType"
-									name="claim_Type" ng-model="claim.Type" required>
+								<select class="form-control" id="claimType" name="claim_Type"
+									ng-model="claim.Type" required>
 									<option hidden value="" selected>Select Claim Type</option>
 									<option value="594896">New</option>
 									<option value="594897">Refile</option>
@@ -767,31 +770,31 @@
 								</select>
 							</div>
 							<div class="form-group">
-							<div ng-show="claim.Type=='594896' || claim.Type=='594897' || claim.Type==''">
-								<div class="row">
-									<div class="col-md-3 pull-left">
-										<div class="form-group">
-											<label for="form_assignCaseNo"><span
-												class="field-name ng-binding">Case Number</span></label> <input
-												class="form-control ng-pristine ng-untouched ng-valid"
-												type="text" id="form_assignCaseNo" name="form_assignCaseNo"
-												ng-model="form.assignCaseNo" value="" readonly="readonly">
+								<div
+									ng-show="claim.Type=='594896' || claim.Type=='594897' || claim.Type==''">
+									<div class="row">
+										<div class="col-md-3 pull-left">
+											<div class="form-group">
+												<label for="form_assignCaseNo"><span
+													class="field-name ng-binding">Case Number</span></label> <input
+													class="form-control ng-pristine ng-untouched ng-valid"
+													type="text" id="form_assignCaseNo" name="form_assignCaseNo"
+													ng-model="form.assignCaseNo" value="" readonly="readonly">
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
-							</div>
 						</div>
 						<div class="form-group">
-						<div ng-show="claim.Type=='594897'">
-							<label for="report_PRN" class="required"><span
-								class="field-name">Previous Registry Number (one to
-									eight-digit number)</span> <strong class="required">(required)</strong></label>
-							<input class="form-control" id="report_PRN"
-								name="report_PRN" ng-model="report.PRN" type="text"
-								placeholder="ex.00026547" minlength="8" maxlength="8"
-								onkeypress="return noEnter(event)" />
-						</div>		
+							<div ng-show="claim.Type=='594897'">
+								<label for="report_PRN" class="required"><span
+									class="field-name">Previous Registry Number (one to
+										eight-digit number)</span> <strong class="required">(required)</strong></label>
+								<input class="form-control" id="report_PRN" name="report_PRN"
+									ng-model="report.PRN" type="text" placeholder="ex.00026547"
+									minlength="8" maxlength="8" onkeypress="return noEnter(event)" />
+							</div>
 						</div>
 					</div>
 					<div class="row">
@@ -827,58 +830,47 @@
 											name="cb1"> Supplier or Employer: Chemical identity
 											of an ingredient of a hazardous product
 										</label>
-										<div>
-											<div class="checkboxes">
-												<label for="cb2"> <input type="checkbox" id="cb2"
-													name="cb2"> Supplier or Employer: Concentration of
-													an ingredient of a hazardous product
-												</label>
-												<div>
-													<div class="checkboxes">
-														<label for="cb3"> <input type="checkbox" id="cb3"
-															name="cb3"> Supplier or Employer: Name of a
-															toxicological study that identifies an ingredient of a
-															hazardous product.
-														</label>
-														<div>
-															<div class="checkboxes">
-																<label for="cb4"> <input type="checkbox"
-																	id="cb4" name="cb4"> Employer only: The product
-																	identifier, being its Product Brand and Name as
-																	reported below
-																</label>
-																<div>
-																	<div class="checkboxes">
-																		<label for="cb5"> <input type="checkbox"
-																			id="cb5" name="cb5"> Employer only:
-																			Information other than the product identifier that
-																			constitutes a means of identification
-																		</label>
-																		<div>
-																			<div class="checkboxes">
-																				<label for="cb6"> <input type="checkbox"
-																					id="cb6" name="cb6"> Employer only:
-																					Information that could be used to identify a
-																					supplier of a hazardous product
-																				</label>
-																				<div>
+									</div>
+									<div class="checkboxes">
+										<label for="cb2"> <input type="checkbox" id="cb2"
+											name="cb2"> Supplier or Employer: Concentration of an
+											ingredient of a hazardous product
+										</label>
+									</div>
+									<div class="checkboxes">
+										<label for="cb3"> <input type="checkbox" id="cb3"
+											name="cb3"> Supplier or Employer: Name of a
+											toxicological study that identifies an ingredient of a
+											hazardous product.
+										</label>
+									</div>
+									<div class="checkboxes">
+										<label for="cb4"> <input type="checkbox" id="cb4"
+											name="cb4" disabled> Employer
+											only: The product identifier, being its Product Brand and
+											Name as reported below
+										</label>
+									</div>
+									<div class="checkboxes">
+										<label for="cb5"> <input type="checkbox" id="cb5"
+											name="cb5" disabled> Employer only: Information other than the
+											product identifier that constitutes a means of identification
+										</label>
+									</div>
+									<div class="checkboxes">
+										<label for="cb6"> <input type="checkbox" id="cb6"
+											name="cb6" disabled> Employer only: Information that could be
+											used to identify a supplier of a hazardous product
+										</label>
+									</div>
 								</form>
 							</fieldset>
 						</div>
 					</div>
 					<div class="row">
-						<p>Claim specific documents. Provide the Safety Data Sheet in
-							English and French and any other required documents. Consult the
-							guide.</p>
-
-						<div class="panel panel-primary">
-							<div class="panel-heading">
-								<h3 class="panel-title">Documents</h3>
-							</div>
-							<div class="panel-body">
-								<div id="document">
-									<div common-documents-main></div>
-								</div>
+						<div class="panel-body">
+							<div id="document">
+								<div common-documents-main></div>
 							</div>
 						</div>
 
@@ -1150,7 +1142,7 @@
 																<label for="ingredient_ingredientName_{{$index}}"
 																	class="required"><span class="field-name">Title</span>
 																	<strong class="required">(required)</strong></label>
-																	<!-- Fix error message when logic is provided -->
+																<!-- Fix error message when logic is provided -->
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
@@ -1174,8 +1166,8 @@
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
 																<label for="ingredient_ingredientName_{{$index}}"
-																	class="required"><span class="field-name">Chemical Name</span>
-																	<strong class="required">(required)</strong></label>
+																	class="required"><span class="field-name">Chemical
+																		Name</span> <strong class="required">(required)</strong></label>
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
@@ -1198,10 +1190,10 @@
 													<div class="row">
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
-																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">CAS Registry Number</span>
-																	<!-- Remove required label for now -->
+																<label for="ingredient_ingredientName_{{$index}}"><span
+																	class="field-name">CAS Registry Number</span> <!-- Remove required label for now -->
 																	<!-- <strong class="required">(required)</strong> --></label>
-																<!-- Replace error message when logic is provided -->	
+																<!-- Replace error message when logic is provided -->
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
@@ -1224,10 +1216,10 @@
 													<div class="row">
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
-																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">Generic chemical name English</span>
-																	<!-- Remove required label for now -->
-																	<!-- <strong class="required">(required)</strong> --></label>
-																<!-- Replace error message when logic is provided -->	
+																<label for="ingredient_ingredientName_{{$index}}"><span
+																	class="field-name">Generic chemical name English</span>
+																	<!-- Remove required label for now --> <!-- <strong class="required">(required)</strong> --></label>
+																<!-- Replace error message when logic is provided -->
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
@@ -1250,10 +1242,10 @@
 													<div class="row">
 														<div class="col-md-9 pull-left">
 															<div class="form-group">
-																<label for="ingredient_ingredientName_{{$index}}"><span class="field-name">Generic chemical name French</span>
-																	<!-- Remove required label for now -->
-																	<!-- <strong class="required">(required)</strong> --></label>
-																<!-- Replace error message when logic is provided -->	
+																<label for="ingredient_ingredientName_{{$index}}"><span
+																	class="field-name">Generic chemical name French</span>
+																	<!-- Remove required label for now --> <!-- <strong class="required">(required)</strong> --></label>
+																<!-- Replace error message when logic is provided -->
 																<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
@@ -1364,13 +1356,19 @@
 											<div class="row">
 												<div class="col-md-9 pull-left">
 													<div class="form-group">
-													<form>
-														<p><b>Concentration Total:</b></p>
-														<label for="lowerConcentrationLabel"><span class="field-name">Lower Concentration:</span></label>
-														<input type="number" id="lower_concentration" name="lowerConcentration" placeholder="%"></br>
-														<label for="upperConcentrationLabel"><span class="field-name">Upper Concentration:</span></label>
-														<input type="number" id="upper_concentration" name="upperConcentration" placeholder="%">
-													</form>	
+														<form>
+															<p>
+																<b>Concentration Total:</b>
+															</p>
+															<label for="lowerConcentrationLabel"><span
+																class="field-name">Lower Concentration:</span></label> <input
+																type="number" id="lower_concentration"
+																name="lowerConcentration" placeholder="%"></br> <label
+																for="upperConcentrationLabel"><span
+																class="field-name">Upper Concentration:</span></label> <input
+																type="number" id="upper_concentration"
+																name="upperConcentration" placeholder="%">
+														</form>
 													</div>
 												</div>
 											</div>
@@ -1400,12 +1398,14 @@
 										Type</strong></td>
 								<td class="text-center" rowspan="2"><strong>Number
 										of Claims (Filed at one time)</strong></td>
-								<td class="text-center" rowspan="2"><strong>2018-2019
+								<td class="text-center" rowspan="2"><strong>2019-2020
 										Fee Amount <br> (per claim)
 								</strong></td>
-								<td class="text-center" rowspan="2"><strong>2019-2020
+								<td class="text-center" rowspan="2"><strong>2020-2021
 										Adjusted Fee Amount <sup><a class="fn-lnk" href="#fn1.1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)
+												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup><a
+											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>Fee
+										adjustment based on the CPI, 2.0%.
 								</strong></td>
 								<td colspan="2" class="text-center"><strong>Small
 										Business<sup><a class="fn-lnk" href="#fn1.2"><span
@@ -1414,59 +1414,61 @@
 							</tr>
 							<tr class="bg-primary">
 								<td class="text-center"><p>
-										<strong>2018-2019 Fee Amount <br> (per claim)
+										<strong>2019-2020 Fee Amount <br> (per claim)
 										</strong>
 									</p></td>
-								<td class="text-center"><strong>2019-2020 Adjusted
+								<td class="text-center"><strong>2020-2021 Adjusted
 										Fee Amount <sup><a class="fn-lnk" href="#fn1.1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)
+												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup><a
+											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>Fee
+										adjustment based on the CPI, 2.0%.
 								</strong></td>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
 								<td rowspan="3" class="text-center">Original</td>
-								<td class="text-center">Claims 1 to 15</td>
-								<td class="text-center">$1800</td>
-								<td class="text-center"><strong>$1839.60 </strong></td>
-								<td class="text-center">$900</td>
-								<td class="text-center"><strong>$919.80 </strong></td>
+								<td>Claims 1 to 15</td>
+								<td>$1839.60</td>
+								<td><strong>$1876.39</strong></td>
+								<td>$919.80</td>
+								<td><strong>$938.20</strong></td>
 							</tr>
 							<tr>
-								<td class="text-center">Claims 16 to 25</td>
-								<td class="text-center">$400</td>
-								<td class="text-center"><strong>$408.80 </strong></td>
-								<td class="text-center">$200</td>
-								<td class="text-center"><strong>$204.40</strong></td>
+								<td>Claims 16 to 25</td>
+								<td>$408.80</td>
+								<td><strong>$416.98</strong></td>
+								<td>$204.40</td>
+								<td><strong>$208.49</strong></td>
 							</tr>
 							<tr>
-								<td class="text-center">Claims 26 and above</td>
-								<td class="text-center">$200</td>
-								<td class="text-center"><strong>$204.40</strong></td>
-								<td class="text-center">$100</td>
-								<td class="text-center"><strong>$102.20</strong></td>
+								<td>Claims 26 and above</td>
+								<td>$204.40</td>
+								<td><strong>$208.49</strong></td>
+								<td>$102.20</td>
+								<td><strong>$104.25</strong></td>
 							</tr>
 							<tr>
 								<td rowspan="3" class="text-center">Refile</td>
-								<td class="text-center">Claims 1 to 15</td>
-								<td class="text-center">$1440</td>
-								<td class="text-center"><strong>$1471.68 </strong></td>
-								<td class="text-center">$720</td>
-								<td class="text-center"><strong>$735.84 </strong></td>
+								<td>Claims 1 to 15</td>
+								<td>$1471.68</td>
+								<td><strong>$1501.11</strong></td>
+								<td>$735.84</td>
+								<td><strong>$750.56</strong></td>
 							</tr>
 							<tr>
-								<td class="text-center">Claims 16 to 25</td>
-								<td class="text-center">$320</td>
-								<td class="text-center"><strong>$327.04</strong></td>
-								<td class="text-center">$160</td>
-								<td class="text-center"><strong>$163.52</strong></td>
+								<td>Claims 16 to 25</td>
+								<td>$327.04</td>
+								<td><strong>$333.58</strong></td>
+								<td>$163.52</td>
+								<td><strong>$166.79</strong></td>
 							</tr>
 							<tr>
-								<td class="text-center">Claims 26 and above</td>
-								<td class="text-center">$160</td>
-								<td class="text-center"><strong>$163.52 </strong></td>
-								<td class="text-center">$80</td>
-								<td class="text-center"><strong>$81.76 </strong></td>
+								<td>Claims 26 and above</td>
+								<td>$163.52</td>
+								<td><strong>$166.79</strong></td>
+								<td>$81.76</td>
+								<td><strong>$83.40</strong></td>
 							</tr>
 						</tbody>
 						<tfoot>

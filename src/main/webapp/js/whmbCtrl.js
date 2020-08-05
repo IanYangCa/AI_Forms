@@ -1004,14 +1004,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	 ];
     
     //WHMB form new IDs
+    $scope.lstsubmitterclaimantType=[
+    	{"id": "574752", "name": "Employer"},
+    	{"id": "574751", "name": "Supplier"}
+    ];
+    
     $scope.lstsubmitterthirdParty=[
-    	{"id": "1", "name": "Yes"},
-    	{"id": "0", "name": "No"}
+    	{"id": "1501", "name": "Yes"},
+    	{"id": "1502", "name": "No"}
     ];
     
     $scope.lstsubmitterAgent=[
     	{"id": "51764", "name": "Agent"}
     ];
+    
+    //logic to disable Employer only checkboxes if Employer is not selected
+    document.getElementById('submitter_claimantType').addEventListener('change', function () {
+	    document.getElementById('cb4').disabled = (this.value == 574752 ) ? false : true;
+	    document.getElementById('cb5').disabled = (this.value == 574752 ) ? false : true;
+	    document.getElementById('cb6').disabled = (this.value == 574752 ) ? false : true;
+	});
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = [
