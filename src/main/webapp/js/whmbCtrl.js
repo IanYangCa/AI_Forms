@@ -1024,6 +1024,29 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    document.getElementById('cb5').disabled = (this.value == 574752 ) ? false : true;
 	    document.getElementById('cb6').disabled = (this.value == 574752 ) ? false : true;
 	});
+    
+    $scope.claim = {};
+	$scope.claim.addClaims  =[{}];
+	
+	$scope.addClaim = function () {
+		$scope.claim.addClaims.push({});
+	};
+	
+	$scope.deleteClaim = function (index) {
+		$scope.claim.addClaims.splice(index, 1);
+		
+		var currentSize = $scope.claim.addClaims.length;
+      	
+      	// Set focus to the first element of the next other product name block.
+      	// If there is no next block, set focus on the "Add Other Name" button.
+      	if (index == currentSize) {
+      		angular.element("#claim_addClaim").focus();
+      	} else {
+      		$timeout(function () {
+      			angular.element("#claim_addClaim_{{$index}}" + index).focus();
+			});
+      	}
+	};
  
     //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
     $scope.exportSections = [

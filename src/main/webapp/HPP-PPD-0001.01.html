@@ -741,9 +741,9 @@
 			</div>
 
 			<h2>Claims - Section 3</h2>
-			<div class="panel panel-primary">
+			<div class="panel panel-primary" ng-repeat="claim in claim.addClaims track by $index">
 				<div class="panel-heading">
-					<h3 class="panel-title">Claims</h3>
+					<h3 class="panel-title">Claim {{$index + 1}}</h3>
 				</div>
 				<div class="panel-body">
 
@@ -1378,6 +1378,24 @@
 							</div>
 						</div>
 					</div>
+					<!-- Temporary workaround | Figure out why ng-show doesn't work with {{claim.addClaims.length > 1}} -->
+					<!-- Remove claim button functionality if needed in the future -->
+<!-- 					<div ng-show="{{claim.addClaims.length > 1}}"> -->
+<!-- 						<button type="button" ng-disabled="isAutoFill" -->
+<!-- 							class="btn btn-lg btn-danger pull-right" -->
+<!-- 							confirm-click="deleteClaim($index)" -->
+<!-- 							ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">Remove -->
+<!-- 							Claim # {{$index + 1}}</button> -->
+<!-- 					</div> -->
+				</div>
+			</div>
+			
+			<!-- Add claim button -->
+			<div>
+				<div class="row">
+					<button type="button" ng-disabled="isAutoFill" id="claim_addClaim"
+						class="btn btn-lg btn-primary pull-right" ng-click="addClaim()">Add
+						Claim</button>
 				</div>
 			</div>
 
