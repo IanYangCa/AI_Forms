@@ -1025,20 +1025,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    document.getElementById('cb6').disabled = (this.value == 574752 ) ? false : true;
 	});
     
+    //logic to add a new claim using Add Claim button
     $scope.claim = {};
-	$scope.claim.addClaims  =[{}];
+    $scope.claim.addClaims = {};
+	$scope.claim.addClaims.addClaimE = [{}];
 	
 	$scope.addClaim = function () {
-		$scope.claim.addClaims.push({});
+		$scope.claim.addClaims.addClaimE.push({});
 	};
 	
 	$scope.deleteClaim = function (index) {
-		$scope.claim.addClaims.splice(index, 1);
+		$scope.claim.addClaims.addClaim.splice(index, 1);
 		
-		var currentSize = $scope.claim.addClaims.length;
+		var currentSize = $scope.claim.addClaims.addClaim.length;
       	
       	// Set focus to the first element of the next other product name block.
-      	// If there is no next block, set focus on the "Add Other Name" button.
+      	// If there is no next block, set focus on the "Add Claim" button.
       	if (index == currentSize) {
       		angular.element("#claim_addClaim").focus();
       	} else {

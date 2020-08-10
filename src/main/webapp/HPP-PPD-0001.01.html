@@ -741,7 +741,7 @@
 			</div>
 
 			<h2>Claims - Section 3</h2>
-			<div class="panel panel-primary" ng-repeat="claim in claim.addClaims track by $index">
+			<div class="panel panel-primary" ng-repeat="claim in claim.addClaims.addClaimE track by $index">
 				<div class="panel-heading">
 					<h3 class="panel-title">Claim {{$index + 1}}</h3>
 				</div>
@@ -1147,7 +1147,7 @@
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
 																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
+																	ng-model="ingredient.ingredientTitle" required
 																	placeholder="Title" rows="1" cols="150"
 																	maxlength="2000"
 																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
@@ -1172,7 +1172,7 @@
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
 																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
+																	ng-model="ingredient.ingredientChemicalName" required
 																	placeholder="Ingredient Name" rows="1" cols="150"
 																	maxlength="2000"
 																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
@@ -1198,7 +1198,7 @@
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
 																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
+																	ng-model="ingredient.ingredientRASNo" required
 																	placeholder="Ingredient Name" rows="1" cols="150"
 																	maxlength="2000"
 																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
@@ -1224,7 +1224,7 @@
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
 																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
+																	ng-model="ingredient.ingredientGenericChemicalNameE" required
 																	placeholder="Ingredient Name" rows="1" cols="150"
 																	maxlength="2000"
 																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
@@ -1250,7 +1250,7 @@
 																<textarea class="form-control word-wrap hidden-print"
 																	msd-elastic id="ingredient_ingredientName_{{$index}}"
 																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
+																	ng-model="ingredient.ingredientGenericChemicalNameF" required
 																	placeholder="Ingredient Name" rows="1" cols="150"
 																	maxlength="2000"
 																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
