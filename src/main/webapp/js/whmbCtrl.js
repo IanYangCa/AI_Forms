@@ -508,20 +508,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "2", "value": "Avertissement : Vous avez cliqué sur « Rechercher l\'ingrédient ». Un nom d\'ingrédient doit être saisi avant de rechercher les conditions d\'usage pour un ingrédient dans un produit cosmétique. Veuillez saisir un nom d\'ingrédient."}
     ];
         
-    $scope.ingredients = {};
+    //$scope.ingredients = {};
     
     //NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
     //When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
-    $scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
+    //$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
     
-    $scope.addIngredient = function () {
-       $scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+    $scope.addIngredient = function (index) {
+       //$scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
+    	$scope.claims.claim[index].ingredients.ingredient.push({});
     };
     
-    $scope.deleteIngredient = function (index) {
-    	$scope.ingredients.ingredient.splice(index, 1);
+    $scope.deleteIngredient = function (index, parentIndex) {
+    	$scope.claims.claim[parentIndex].ingredients.ingredient.splice(index, 1);
     	
-        var currentSize = $scope.ingredients.ingredient.length;
+        var currentSize = $scope.claims.claim[parentIndex].ingredients.ingredient.length;
       	
       	// Set focus to the first element of the next ingredient block.
       	// If there is no next block, set focus on the "Add ingredient" button.
@@ -1026,12 +1027,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	});
     
     //logic to add a new claim using Add Claim button
-    $scope.claim = {};
-    $scope.claim.addClaims = {};
-	$scope.claim.addClaims.addClaimE = [{}];
+   /* $scope.devices = {};
+
+    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
+    $scope.devices.device.organizations={};
+    $scope.devices.device.organizations.organization=[{}];
+
+    $scope.addDevice = function () {
+    	$scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
+    };
+    */
+    
+    $scope.claims = {};
+    
+    $scope.claims.claim = [{'ingredients':{'ingredient':[{}]}}];
+	$scope.claims.claim.ingredients = {};
+	$scope.claims.claim.ingredients.ingredient = [{}];
 	
 	$scope.addClaim = function () {
-		$scope.claim.addClaims.addClaimE.push({});
+		$scope.claims.claim.push({'ingredients':{'ingredient':[{}]}});
 	};
 	
 	$scope.deleteClaim = function (index) {
