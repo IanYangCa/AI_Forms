@@ -1364,10 +1364,10 @@
 															</div>
 														</div>
 														<!-- Remove Ingredients Button -->
-														<div ng-show="{{ingredients.ingredient.length > 1}}">
+														<div ng-show="{{claim.ingredients.ingredient.length > 1}}">
 															<button type="button" ng-disabled="isAutoFill"
 																class="btn btn-lg btn-danger pull-right"
-																confirm-click="deleteIngredient($index)"
+																confirm-click="deleteIngredient($index,$parent.$index)"
 																ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
 																Ingredient # {{$index + 1}}</button>
 														</div>
