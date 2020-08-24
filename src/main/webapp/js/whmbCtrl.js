@@ -424,10 +424,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.claims.claim[index].otherProducts.otherProduct.push({});
 			};
 
-			$scope.deleteOtherProduct = function (index) {
-				$scope.product.otherProducts.otherProduct.splice(index, 1);
+			$scope.deleteOtherProduct = function (index, parentIndex) {
+				$scope.claims.claim[parentIndex].otherProducts.otherProduct.splice(index, 1);
 
-				var currentSize = $scope.product.otherProducts.otherProduct.length;
+				var currentSize = $scope.claims.claim[parentIndex].otherProducts.otherProduct.length;
 
 				// Set focus to the first element of the next other product name block.
 				// If there is no next block, set focus on the "Add Other Name" button.
@@ -447,7 +447,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				// Note if there is only one other product name block, don't set focus on its first element
 				// because this block is not added by the "Add" button.
 				if (args[0] != 0) {
-					angular.element("#otherProduct_name_" + args[0]).focus();
+					angular.element("#otherProduct_name_" + args[1]).focus();
 				}
 			});
 			//----------------------------END OF PRODUCTS---------------------------------------------------------------------------

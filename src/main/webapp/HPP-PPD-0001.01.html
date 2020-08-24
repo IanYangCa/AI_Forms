@@ -950,18 +950,18 @@
 												<div class="row">
 													<div class="col-sm-10">
 														<div class="form-group">
-															<label for="otherProduct_name"><span
+															<label for="otherProduct_name_{{$parent.$index}}{{$index}}"><span
 																class="field-name">Other</span></label>
 															<textarea class="form-control word-wrap hidden-print"
-																msd-elastic id="otherProduct_name_{{$index}}"
-																name="otherProduct_name" ng-model="otherProduct.name"
+																msd-elastic id="otherProduct_name_{{$parent.$index}}{{$index}}"
+																name="otherProduct_name_{{$parent.$index}}{{$index}}" ng-model="otherProduct.name"
 																placeholder="Other Name" rows="1" cols="100"
 																maxlength="100"
-																ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')">
+																ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$parent.$index}}{{$index}}')">
 			    			        </textarea>
 															<div class="panel panel-default visible-print">
 																<div class="panel-body">
-																	<p id="otherProduct_name_{{$index}}_txt"
+																	<p id="otherProduct_name_{{$parent.$index}}{{$index}}_txt"
 																		class="visible-print">{{otherProduct.name}}</p>
 																</div>
 															</div>
@@ -969,10 +969,10 @@
 													</div>
 												</div>
 												<div
-													ng-show="{{product.otherProducts.otherProduct.length > 1}}">
+													ng-show="{{claim.otherProducts.otherProduct.length > 1}}">
 													<button type="button" ng-disabled="isAutoFill"
 														class="btn btn-lg btn-danger pull-right"
-														confirm-click="deleteOtherProduct($index)"
+														confirm-click="deleteOtherProduct($index,$parent.$index)"
 														ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove
 														Name # {{$index + 1}}</button>
 												</div>
