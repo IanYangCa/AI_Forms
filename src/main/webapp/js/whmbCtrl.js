@@ -417,10 +417,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------START PRODUCTS---------------------------------------------------------------------------
 			$scope.product = {};
 			$scope.product.otherProducts  ={};
-			$scope.product.otherProducts.otherProduct = [{}];
+			$scope.product.otherProducts.otherProduct = [{}];			
 
-			$scope.addOtherProduct = function () {
-				$scope.product.otherProducts.otherProduct.push({});
+			$scope.addOtherProduct = function (index) {
+				//$scope.product.otherProducts.otherProduct.push({});
+				$scope.claims.claim[index].otherProducts.otherProduct.push({});
 			};
 
 			$scope.deleteOtherProduct = function (index) {
@@ -1043,12 +1044,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.claims = {};
 
-			$scope.claims.claim = [{'ingredients':{'ingredient':[{}]}}];
+			$scope.claims.claim = [{'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}}];
 			$scope.claims.claim.ingredients = {};
 			$scope.claims.claim.ingredients.ingredient = [{}];
+			
+			$scope.claims.claim.otherProducts = {};
+			$scope.claims.claim.otherProducts.otherProduct = [{}];
+
 
 			$scope.addClaim = function () {
-				$scope.claims.claim.push({'ingredients':{'ingredient':[{}]}});
+				$scope.claims.claim.push({'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}});
 			};
 
 			$scope.deleteClaim = function (index) {

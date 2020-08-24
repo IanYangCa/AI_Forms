@@ -940,7 +940,7 @@
 									</div>
 									<div id="otherProductName">
 										<div class="panel panel-primary"
-											ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index"
+											ng-repeat="otherProduct in claim.otherProducts.otherProduct track by $index"
 											on-finish-render-other-product-names>
 											<div class="panel-heading">
 												<h4 class="panel-title">Other Product Identifier
@@ -980,11 +980,11 @@
 										</div>
 										<div>
 											<div class="row"
-												ng-show="product.otherProducts.otherProduct.length < 150">
+												ng-show="claim.otherProducts.otherProduct.length < 150">
 												<button type="button" ng-disabled="isAutoFill"
-													id="otherProduct_addAnotherName"
+													id="otherProduct_addAnotherName_{{$index}}"
 													class="btn btn-lg btn-primary pull-left"
-													ng-click="addOtherProduct()">Add Identifier</button>
+													ng-click="addOtherProduct($index)">Add Identifier</button>
 											</div>
 										</div>
 										<br>
