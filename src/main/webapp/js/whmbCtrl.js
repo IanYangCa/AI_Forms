@@ -118,8 +118,8 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	$scope.isAutoFill=false;
-	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
+	  $scope.isAutoFill=false;
+	  var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];
 
@@ -177,9 +177,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}//end of if
     //new
     //new
-    $scope.isAutoFill=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
-
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
@@ -263,14 +261,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		});
 
 	}//end of if
-
-	$scope.$on('$locationChangeStart', function( event ) {			
-			var answer = confirm("Are you sure you want to leave this page?")		
-	        
-	        if (!answer) {
-	            event.preventDefault();
-	        }
-	});    
+	
+	$scope.$on('$locationChangeStart', function( event ) {
+        var answer = confirm("Are you sure you want to leave this page?")
+        if (!answer) {
+            event.preventDefault();
+        }
+    });
 	//This method is only used for autofilling the form
     //valuesArray contains the selected product forms, areas or functions retrieved from the case
     //productArray contains the values for the checkboxes on the form for product forms, areas and functions
@@ -294,8 +291,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   }
 
 		});
-   }
-  
+   } 
+     
     //update the upper and lower limit range values based on  selected value from the range code drop down menu
 	$scope.rangeChange = function(ingredient,range)
 	{
@@ -377,6 +374,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			contact.faxNumber="";	
 		}
 	}
+	
 
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -743,7 +741,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
     //----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 	
-    // CONFIRM BOX MESSAGES
+	// CONFIRM BOX MESSAGES
 	$scope.deleteOtherProductMsg="Other Product Name";
 	$scope.deleteContactMsg="Contact";
 	$scope.deleteIngredientMsg="Ingredient";
@@ -1027,65 +1025,118 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	});
     
     //logic to add a new claim using Add Claim button
-   /* $scope.devices = {};
-
-    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
-    $scope.devices.device.organizations={};
-    $scope.devices.device.organizations.organization=[{}];
-
-    $scope.addDevice = function () {
-    	$scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
-    };
-    */
     
-    $scope.claims = {};
+	
+	//END OF CONFIRM BOX MESSAGES
+	
+
+    //----------------------------START OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+    $scope.lstReportTypes = [
+        {"id": "52386", "name": "New"},
+        {"id": "52387", "name": "Update"}
+    ];
     
-    $scope.claims.claim = [{'ingredients':{'ingredient':[{}]}}];
-	$scope.claims.claim.ingredients = {};
-	$scope.claims.claim.ingredients.ingredient = [{}];
+    $scope.lstReportTypesF = [
+        {"id": "52386", "name": "Nouveau"},
+        {"id": "52387", "name": "Mise à jour"}
+    ];
+       
+	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
+    
+    
+	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
+	// Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
+	//		 the messages are properly set based on language.   
+	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+	$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
 	
-	$scope.addClaim = function () {
-		$scope.claims.claim.push({'ingredients':{'ingredient':[{}]}});
-	};
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+            						  $scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+            						  $scope.totalFileSize,$scope.documents.document,
+            						  selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+            						  'admin_lkpHowAwareIncdtId');}
+
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
+																				$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+																				'admin_lkpHowAwareIncdtId');}
 	
-	$scope.deleteClaim = function (index) {
-		$scope.claim.addClaims.addClaim.splice(index, 1);
+    $scope.$on('ngRepeatFinishedDocuments', function() {
+  		
+    	// Set focus on the first element of the newly added document block.
+    	var indexOfLastElement = $scope.documents.document.length-1;
+    	
+    	// Note if there is only one element, don't set focus 
+    	// because it is not added by the "Add" button.
+    	if (indexOfLastElement != 0) {
+    		angular.element("#document_documentType_" + indexOfLastElement).focus();
+    	}
+    });
+	// End: handle adding/removing documents.
 		
-		var currentSize = $scope.claim.addClaims.addClaim.length;
-      	
-      	// Set focus to the first element of the next other product name block.
-      	// If there is no next block, set focus on the "Add Claim" button.
-      	if (index == currentSize) {
-      		angular.element("#claim_addClaim").focus();
-      	} else {
-      		$timeout(function () {
-      			angular.element("#claim_addClaim_{{$index}}" + index).focus();
-			});
-      	}
-	};
- 
-    //----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
-    $scope.exportSections = [
-                             'form',
+	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+    
+    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
+	$scope.incident = {};
+	$scope.incident.affectedPersons = {};
+    $scope.incident.affectedPersons.affectedPerson = [{}];
+    $scope.incident.totalAffectedPersons = {size: 1};
+    
+    
+    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    
+	//START OF SUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
+	$scope.submission={};
+	$scope.form={};
+	$scope.submitter={}; 
+	$scope.productLabel={};
+	//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
+	
+    //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
+    
+    $scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
+    	commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
+    };
+    
+    $scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
+    	commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+    };    
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
+    };
+	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
+    
+	//----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+    $scope.exportSections = ['form',
                              'report',
                              'submission',
                              'submitter',
+                             'incident',
                              'product',
-                             'contacts',
-                             'ingredients',
-                             'documents'];
+                             'productLabel',
+                             'whereGotPrdct',
+                             'documents',
+                             'admin'
+        ];
 
-	$scope.exportExclusions = [
-       	                 {'section': 'submitter', 'fields': [{'name':'lstCountry'},
-       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
-       	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-       	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
-       	                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-       	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
-       	                    
-    
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/WHMB-HMIRA-0001.08";    
+    $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+              				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+              				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+              				   {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+              				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+
+//    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.01";    
 
     $scope.formDataChange = function() {
     	var language = $("html").attr("lang");	 
@@ -1156,15 +1207,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.saveAndOrShowDoc=function(href,filename)
     {
     	return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
+    
+ 
     };
-     
-     $scope.saveAndOrShowDocIEBrowser=function(href,filename,isShow)
-     {
-     	return commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
-     }
+    
+    $scope.saveAndOrShowDocIEBrowser=function(href,filename,isShow)
+    {
+    	return commonCtrlMethods.saveAndOrShowDocument(href,filename,isShow);
+    }
     $scope.saveHiddenFieldValues = function()
     {
-    var formIdentifier="";   	
+   	var formIdentifier="";
    	var language = $("html").attr("lang");
     var languageId;     	 	
      	if (language == "en")
@@ -1176,7 +1229,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	{  
      		languageId = 512052;
      		formIdentifier="HPP-PPD-0001.02";
-  	 	} 
+  	 	}
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
@@ -1231,22 +1284,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	   				$scope.nameSpace, $scope, $http);
     };
     
-    $scope.submitForm = function(event) {
-
-   	  if(!angular.element("#hcform").valid())
-     {
-    	 angular.element("#hcform").validate();
-     }
-     else
-     {
-    	 $scope.exportModel();
-  	 }
-   	 	
-      	event.preventDefault();
-
+    $scope.submitForm = function() {
+    		$("#hcform").data("validator").settings.submitHandler = function () {
+       	 		$scope.exportModel();
+       	 	};
     };
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+
+
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
