@@ -333,7 +333,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	{
 		if(contact.sameAsNotifier)
 		{
-			contact.lkpContactContextId=submitter.lkpContactContextId;			
+			contact.lkpContactContextId=submitter.claimantType;			
 			contact.organizationName=submitter.organizationName;
 			contact.address=submitter.address;
 			contact.city=submitter.city;
@@ -958,7 +958,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {"id": "51749", "name": "Importateur"}   
     ];
  
-    $scope.lstDocumentTypesCosme= [                     
+    $scope.lstDocumentTypes= [                     
      {"id": "52023", "name": "Correspondence"},
      {"id": "52030", "name": "Evidence of Safety"},
      {"id": "52054", "name": "Image - Product"},
@@ -970,7 +970,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      {"id": "52089", "name": "Other Documents"}
     ];
                                                    
-    $scope.lstDocumentTypesCosmeF= [
+    $scope.lstDocumentTypesF= [
 	 {"id": "52023", "name": "Correspondance"},
 	 {"id": "52060", "name": "Étiquette - Marché"},                
      {"id": "52061", "name": "Étiquette - Texte"},
@@ -1114,7 +1114,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
 	//----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
-    $scope.exportSections = ['form',
+   /* $scope.exportSections = ['form',
                              'report',
                              'submission',
                              'submitter',
@@ -1133,7 +1133,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
               				   {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
-              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+              				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];*/
+    
+    $scope.exportSections = ['form',
+        'submitter',
+        'documents'
+];
+
+$scope.exportExclusions = [{'section': 'submitter', 'fields': []}, 
+	{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+			   {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]}];
+
+    
 
 //    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.01";    
@@ -1237,7 +1248,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1533;
    	 $scope.report.lkpReportTypeId=52386;
-   	 $scope.submitter.lkpContactContextId=51753;
+   	 $scope.submitter.claimantType=574572;
     }
 
     $scope.importFormData = function() {
