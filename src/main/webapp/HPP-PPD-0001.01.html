@@ -236,7 +236,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<!-- <div class="col-md-6 pull-left">
 						<div ng-show="submitter.lstCountry=='Canada'">
 							<label for="submitter_lstProvince"><span
 								class="field-name">Province</span></label> <select class="form-control"
@@ -247,9 +247,9 @@
 								<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
-					</div>
+					</div> -->
 					<div class="col-md-6 pull-right">
-						<div class="form-group">
+						<!-- <div class="form-group">
 							<div ng-show="submitter.lstCountry=='Other'">
 								<label for="submitter_region"><span class="field-name">Website</span></label>
 								<textarea class="form-control word-wrap hidden-print"
@@ -265,12 +265,12 @@
 									</div>
 								</div>
 							</div>
-						</div>
+						</div> -->
 					</div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-		                <div class="form-group"><label for="submitter_contactPerson" class="required"><span class="field-name">Contact Person (first name and last
+		                <!-- <div class="form-group"><label for="submitter_contactPerson" class="required"><span class="field-name">Contact Person (first name and last
 			name)</span> <strong class="required">(required)</strong></label>
 		                     <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required 
 		                              placeholder="Name" rows="1" cols="60" maxlength="50" ng-change="copyText(submitter_contactPerson, 'submitter_contactPerson')">
@@ -280,10 +280,10 @@
 		                              <p id="submitter_contactPerson" class="visible-print">{{submitter_contactPerson}}</p>                              
 		                         </div>
 		                     </div>
-		                </div>
+		                </div> -->
 		            </div> 
 					<div class="col-md-6 pull-right">
-						<div class="form-group">
+						<!-- <div class="form-group">
 							<div ng-show="submitter.lstCountry=='Other'">
 								<label for="submitter_region"><span class="field-name">Position</span></label>
 								<textarea class="form-control word-wrap hidden-print"
@@ -299,11 +299,11 @@
 									</div>
 								</div>
 							</div>
-						</div>
+						</div> -->
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<!-- <div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
 								class="field-name">Email</span> <strong class="required">(required)</strong></label>
@@ -320,9 +320,9 @@
 								</div>
 							</div>
 						</div>
-					</div>
+					</div> -->
 					<div class="col-md-6 pull-right">
-						<div class="form-group">
+						<!-- <div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
 								class="field-name">Telephone (including area code)</span> <strong
 								class="required">(required)</strong></label> <input
@@ -330,7 +330,7 @@
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								ng-model="submitter.telephoneNumber" placeholder="Telephone"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
-						</div>
+						</div> -->
 					</div>
 				</div>
 				<div class="row">
@@ -612,8 +612,11 @@
 					</div>
 				</div>
 			</div>
+			<div id="document">
+			  	<div common-documents-main></div>
+			</div>
 
-			<div id="common-documents-main">
+			<!-- <div id="common-documents-main">
 				<h2 class="ng-binding">Common Documents - Section 2</h2>
 				<p class="ng-binding">Consult the Guide. A payment authorisation
 					form is required. Include any additional documents which apply to
@@ -710,21 +713,21 @@
 										of attached documents: </strong> 0</span><br> <span
 									class="field-name ng-binding"><strong class="ng-binding">Cumulative
 										total size of attached documents is: </strong> 0 Mb (Maximum is: 70 Mb)</span><br>
-								<!-- ngRepeat: message in fileCheckingError -->
+								ngRepeat: message in fileCheckingError
 								<div class="ng-binding ng-scope"
 									ng-repeat="message in fileCheckingError"></div>
-								<!-- end ngRepeat: message in fileCheckingError -->
+								end ngRepeat: message in fileCheckingError
 								<span class="field-name ng-binding ng-hide"
 									ng-show="filesRejected.length>1">Rejected Files: 0</span><br>
-								<!-- ngRepeat: file in filesRejected -->
+								ngRepeat: file in filesRejected
 								<div class="ng-binding ng-scope ng-hide"
 									ng-show="filesRejected.length>1 &amp;&amp; file.filename!=''"
 									ng-repeat="file in filesRejected">0:</div>
-								<!-- end ngRepeat: file in filesRejected -->
+								end ngRepeat: file in filesRejected
 								<span class="field-name ng-binding"></span><br>
 							</div>
 						</div>
-						<!-- ngRepeat: document in documents.document track by $index -->
+						ngRepeat: document in documents.document track by $index
 						<div class="ng-hide" ng-show="totalFileSize.size > 0">
 							<button class="btn btn-md btn-danger pull-right ng-binding"
 								id="remove_all_documents" type="button"
@@ -733,7 +736,7 @@
 						</div>
 					</div>
 				</div>
-			</div>
+			</div> -->
 
 			<!-- <div id="claim">
 				<h2>Claims - Section 3</h2>

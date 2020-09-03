@@ -718,7 +718,7 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0001.01";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-		//	$scope.DocumentsTitle="Documents and pictures - Section 3";
+			$scope.DocumentsTitle="Documents and pictures - Section 3";
 			$scope.DocumentsSubText="Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -743,7 +743,7 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0001.02";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
-		//	$scope.DocumentsTitle="Documents et images - Section 3";
+			$scope.DocumentsTitle="Documents et images - Section 3";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
@@ -2253,6 +2253,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
+					//alert(alertMsg3 + "***" + data + "****" + status + "***" + config + "***" + scope);
 					//console.log(alertMsg3 + status + ".");
 				});
 			}, 
