@@ -413,40 +413,41 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
    
     //----------------------------START PRODUCTS---------------------------------------------------------------------------
-	$scope.product = {};
-	$scope.product.otherProducts  ={};
-	$scope.product.otherProducts.otherProduct = [{}];
-	
-	$scope.addOtherProduct = function () {
-		$scope.product.otherProducts.otherProduct.push({});
-	};
-	
-	$scope.deleteOtherProduct = function (index) {
-		$scope.product.otherProducts.otherProduct.splice(index, 1);
-		
-		var currentSize = $scope.product.otherProducts.otherProduct.length;
-      	
-      	// Set focus to the first element of the next other product name block.
-      	// If there is no next block, set focus on the "Add Other Name" button.
-      	if (index == currentSize) {
-      		angular.element("#otherProduct_addAnotherName").focus();
-      	} else {
-      		$timeout(function () {
-      			angular.element("#otherProduct_name_" + index).focus();
-			});
-      	}
-	};
-	
-	$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
-    	// Set focus on the first element of the newly added other product name block.
-    	// Note: args[0] is the current index ng repeat (other product name).
-    	
-    	// Note if there is only one other product name block, don't set focus on its first element
-    	// because this block is not added by the "Add" button.
-    	if (args[0] != 0) {
-    		angular.element("#otherProduct_name_" + args[0]).focus();
-    	}
-    });
+	    $scope.product = {};
+		$scope.product.otherProducts  ={};
+		$scope.product.otherProducts.otherProduct = [{}];			
+
+		$scope.addOtherProduct = function (index) {
+			//$scope.product.otherProducts.otherProduct.push({});
+			$scope.claims.claim[index].otherProducts.otherProduct.push({});
+		};
+
+		$scope.deleteOtherProduct = function (index, parentIndex) {
+			$scope.claims.claim[parentIndex].otherProducts.otherProduct.splice(index, 1);
+
+			var currentSize = $scope.claims.claim[parentIndex].otherProducts.otherProduct.length;
+
+			// Set focus to the first element of the next other product name block.
+			// If there is no next block, set focus on the "Add Other Name" button.
+			if (index == currentSize) {
+				angular.element("#otherProduct_addAnotherName").focus();
+			} else {
+				$timeout(function () {
+					angular.element("#otherProduct_name_" + index).focus();
+				});
+			}
+		};
+
+		$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
+			// Set focus on the first element of the newly added other product name block.
+			// Note: args[0] is the current index ng repeat (other product name).
+
+			// Note if there is only one other product name block, don't set focus on its first element
+			// because this block is not added by the "Add" button.
+			if (args[0] != 0) {
+				angular.element("#otherProduct_name_" + args[1]).focus();
+			}
+		});
     //----------------------------END OF PRODUCTS---------------------------------------------------------------------------
    	
     //----------------------------START CONTACTS---------------------------------------------------------------------------
@@ -1025,6 +1026,35 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	});
     
     //logic to add a new claim using Add Claim button
+    $scope.claims = {};
+
+	$scope.claims.claim = [{'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}}];
+	$scope.claims.claim.ingredients = {};
+	$scope.claims.claim.ingredients.ingredient = [{}];
+	
+	$scope.claims.claim.otherProducts = {};
+	$scope.claims.claim.otherProducts.otherProduct = [{}];
+
+
+	$scope.addClaim = function () {
+		$scope.claims.claim.push({'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}});
+	};
+
+	$scope.deleteClaim = function (index) {
+		$scope.claim.addClaims.addClaim.splice(index, 1);
+
+		var currentSize = $scope.claim.addClaims.addClaim.length;
+
+		// Set focus to the first element of the next other product name block.
+		// If there is no next block, set focus on the "Add Claim" button.
+		if (index == currentSize) {
+			angular.element("#claim_addClaim").focus();
+		} else {
+			$timeout(function () {
+				angular.element("#claim_addClaim_{{$index}}" + index).focus();
+			});
+		}
+	};
     
 	
 	//END OF CONFIRM BOX MESSAGES

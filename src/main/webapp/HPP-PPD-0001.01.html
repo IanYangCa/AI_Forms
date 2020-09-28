@@ -616,7 +616,7 @@
 			  	<div common-documents-main></div>
 			</div>
 
-			<!-- <div id="common-documents-main">
+			<div id="common-documents-main">
 				<h2 class="ng-binding">Common Documents - Section 2</h2>
 				<p class="ng-binding">Consult the Guide. A payment authorisation
 					form is required. Include any additional documents which apply to
@@ -736,9 +736,9 @@
 						</div>
 					</div>
 				</div>
-			</div> -->
+			</div>
 
-			<!-- <div id="claim">
+			<div id="claim">
 				<h2>Claims - Section 3</h2>
 				<div class="panel panel-primary"
 					ng-repeat="claim in claims.claim track by $index"
@@ -799,7 +799,7 @@
 								</div>
 							</div>
 						</div>
-						<div class="row">
+						<!-- <div class="row">
 							<p>The section below has multiple check boxes. Choose all
 								boxes that apply. Indicate the subject of the claim for
 								exemption.</p>
@@ -869,7 +869,7 @@
 									</form>
 								</fieldset>
 							</div>
-						</div>
+						</div> -->
 						<div class="row">
 							<div class="panel-body">
 								<div id="document">
@@ -878,7 +878,7 @@
 							</div>
 
 
-							section 4 start for products section in section 3
+<!-- 							section 4 start for products section in section 3 -->
 							<div class="panel panel-primary">
 								<div class="panel-heading">
 									<h3 class="panel-title">Products</h3>
@@ -1103,7 +1103,7 @@
 														<h3 class="panel-title">Ingredient {{$index + 1}}</h3>
 													</div>
 													<div class="panel-body">
-														<div class="row">
+														<!-- <div class="row">
 															<div class="col-md-9 pull-left">
 																<form>
 																	<div class="checkboxes">
@@ -1138,7 +1138,7 @@
 																</form>
 															</div>
 
-														</div>
+														</div> -->
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
@@ -1203,7 +1203,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
 																		class="field-name">CAS Registry Number</span> Remove required label for now
 																		<strong class="required">(required)</strong></label>
-																	Replace error message when logic is provided
+<!-- 																	Replace error message when logic is provided -->
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
@@ -1232,7 +1232,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
 																		class="field-name">Generic chemical name
 																			English</span> Remove required label for now <strong class="required">(required)</strong></label>
-																	Replace error message when logic is provided
+<!-- 																	Replace error message when logic is provided -->
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
@@ -1261,7 +1261,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
 																		class="field-name">Generic chemical name French</span>
 																		Remove required label for now <strong class="required">(required)</strong></label>
-																	Replace error message when logic is provided
+<!-- 																	Replace error message when logic is provided -->
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
@@ -1283,21 +1283,21 @@
 																</div>
 															</div>
 														</div>
-														Lines 1165-1178 were asked to be removed by the WHMB team
+<!-- 														Lines 1165-1178 were asked to be removed by the WHMB team -->
 														
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group">
-																<label for="ingredient_mayContain_{{$index}}"><span
-																	class="field-name">May Contain</span></label> <input
-																	type="checkbox" id="ingredient_mayContain_{{$index}}"
-																	upper-limit name="ingredient_mayContain_{{$index}}"
-																	ng-model="ingredient.mayContain" ng-true-value="'1'"
-																	ng-false-value="'0'"
-																	title="May Contain: Ingredient is variable" />
-															</div>
-														</div>
-													</div>
+<!-- 													<div class="row"> -->
+<!-- 														<div class="col-md-6 pull-left"> -->
+<!-- 															<div class="form-group"> -->
+<!-- 																<label for="ingredient_mayContain_{{$index}}"><span -->
+<!-- 																	class="field-name">May Contain</span></label> <input -->
+<!-- 																	type="checkbox" id="ingredient_mayContain_{{$index}}" -->
+<!-- 																	upper-limit name="ingredient_mayContain_{{$index}}" -->
+<!-- 																	ng-model="ingredient.mayContain" ng-true-value="'1'" -->
+<!-- 																	ng-false-value="'0'" -->
+<!-- 																	title="May Contain: Ingredient is variable" /> -->
+<!-- 															</div> -->
+<!-- 														</div> -->
+<!-- 													</div> -->
 													
 														<div class="row">
 															<div class="col-md-9 pull-left">
@@ -1359,7 +1359,7 @@
 																</div>
 															</div>
 														</div>
-														Remove Ingredients Button
+														<!-- Remove Ingredients Button-->
 														<div ng-show="{{claim.ingredients.ingredient.length > 1}}">
 															<button type="button" ng-disabled="isAutoFill"
 																class="btn btn-lg btn-danger pull-right"
@@ -1367,11 +1367,11 @@
 																ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
 																Ingredient # {{$index + 1}}</button>
 														</div>
-														Current Framelet End
+<!-- 														Current Framelet End -->
 													</div>
 												</div>
 												<div>
-													Add Ingredients Button
+													<!-- Add Ingredients Button-->
 													<button type="button" ng-disabled="isAutoFill"
 														id="ingredient_addIngredient_{{$index}}"
 														class="btn btn-lg btn-primary pull-left"
@@ -1381,7 +1381,7 @@
 										</div>
 									</div>
 								</div>
-								<div class="row">
+								<!-- <div class="row">
 									<div class="col-md-9 pull-left">
 										<div class="form-group">
 											<form>
@@ -1401,9 +1401,9 @@
 									</div>
 								</div>
 							</div>
-						</div>
-						Temporary workaround | Figure out why ng-show doesn't work with {{claim.addClaims.length > 1}}
-						Remove claim button functionality if needed in the future
+						</div> -->
+						<!-- Temporary workaround | Figure out why ng-show doesn't work with {{claim.addClaims.length > 1}}
+						Remove claim button functionality if needed in the future -->
 											<div ng-show="{{claim.addClaims.length > 1}}">
 												<button type="button" ng-disabled="isAutoFill"
 													class="btn btn-lg btn-danger pull-right"
@@ -1413,7 +1413,9 @@
 											</div>
 					</div>
 				</div>
-			</div> -->
+			</div>
+			</div>
+			</div>
 
 			<!-- Add claim button -->
 			<div>
