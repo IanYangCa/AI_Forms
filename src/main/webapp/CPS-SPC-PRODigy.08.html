@@ -82,6 +82,26 @@
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm($event)">
        <p><small>The information you submit in this form is protected under the Treasury Board Secretariat Government Security Policy.</small></p>
+       
+       <div><h3>Privacy Notice</h3></div>
+        <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
+                    <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
+                            <option value="">Select Yes or No.</option>
+                            <option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
+                    </select>
+        </div>
+        <div class="form-group">
+                <p><small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr> manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
+                information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
+                prosecution.</small></p>
+                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this submission is collected under the authority of the
+                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small></p>
+                <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em> gives
+                you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
+                Reporting System" (HC PPU 088).</small></p>                        
+         </div>
+    </div>
         
     <div class="submitter">
         <h2>Tell us how we can reach you</h2>
@@ -110,28 +130,7 @@
                         <input type="radio" ng-model="submitter.methodOfContact" value="telephone">&nbsp;Telephone                   
                 </div>
            </div>
-		</div>
-		<div class="row">
-            <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span></label><br>
-                     <textarea class="form-control word-wrap hidden-print emailValidation required_group" msd-elastic  id="submitter_email" name="submitter_email" ng-model="submitter.email" 
-                               placeholder="email@example.com" rows="1" cols="60" maxlength="50" ng-change="copyText(submitter.email, 'submitter_email')">
-                     </textarea>
-               		 <div class="panel panel-default visible-print">
-                          <div class="panel-body">
-                              	<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
-                          </div>
-                   	 </div>
-                </div>                
-            </div>
-        </div>    
-        <div class="row">
-            <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span></label><br>
-                        <input class="form-control  required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
-                </div>
-            </div>
-        </div>     
+		</div>    
         <div class="row">         	
           	<div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_lkpReltnshpAffctdPrsnId"><span class="field-name">Relationship to injured / involved person</span></label>
@@ -149,45 +148,19 @@
                 </div>
             </div>
         </div>
-        <div class="row">
-            <div class="col-md-6 pull-left">
-                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country</span></label>
-                     <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
-                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-                                    <option value="">Select Country</option>
-                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-                     </select>               
+        <div class="row">         	
+          	<div class="col-md-6 pull-left">
+                <div class="form-group"><label for="submitter_Country"><span class="field-name">Country</span></label><br>
+                        <input type="radio" ng-model="submitter.Country" value="Canada">&nbsp;Canada<br>
+                        <input type="radio" ng-model="submitter.Country" value="United States">&nbsp;United States<br>
+                        <input type="radio" ng-model="submitter.Country" value="Other">&nbsp;Other                 
                 </div>
-            </div>
-            <div class="col-md-6 pull-right">
-                <div class="form-group">
-                         <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
-                                <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
-                                          ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-                                              copyText(submitter.otherCountry, 'submitter_otherCountry');" 
-                                          placeholder="Country" rows="1" cols="60" maxlength="50">
-                                </textarea>
-                                <div class="panel panel-default visible-print">
-                                     <div class="panel-body">
-                                          <p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>                              
-                                     </div>
-                                </div> 
-                         </div>                        
-                         <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>                            
-                                <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince" 
-                                        ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-                                    <option value="">Select Province or Territory </option>
-                                    <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
-                                </select>                           
-                        </div>
-                        <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>                           
-                                <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
-                                        ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-                                    <option value="">Select State</option>
-                                    <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
-                                </select>                           
-                        </div>
+           </div>
+		</div>
+		<div class="row">
+            <div class="col-md-6 pull-left">
+                <div class="form-group"><label for="submitter_provinceState"><span class="field-name">Province or State</span></label>
+                     <input class="form-control" type="text" id="submitter_provinceState" name="submitter_provinceState" ng-model="submitter.provinceState" placeholder="Province or State" maxlength="50" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
         </div>
@@ -209,25 +182,6 @@
                  </div>                               
             </div>
         </div>
-        <div><h3>Privacy Notice</h3></div>
-        <div class="form-group"><label for="submitter_lkpPersonalInfoReleaseId" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
-                    <select class="form-control" id="submitter_lkpPersonalInfoReleaseId" name="submitter_lkpPersonalInfoReleaseId" ng-model="submitter.lkpPersonalInfoReleaseId" required>
-                            <option value="">Select Yes or No.</option>
-                            <option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
-                    </select>
-        </div>
-        <div class="form-group">
-                <p><small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr> manufacturers, importers and sellers of a consumer product for commercial purposes are required to provide information regarding any incident related to the product. The
-                information is being collected for the purpose of assessing and mitigating risks to human health or safety from consumer products. Non-compliance with the provisions of the CCPSA may result in
-                prosecution.</small></p>
-                <p><small>Some of the information required may be personal information as that term is defined under the <em>Privacy Act</em>. The personal information requested in this submission is collected under the authority of the
-                <em>Department of Health Act</em> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small></p>
-                <p><small>Personal information that you provide is protected under the provisions of the <em>Privacy Act</em> which also authorizes the disclosure of personal information in certain circumstances. The <em>Privacy Act</em> gives
-                you the right to access and/or to correct your personal information. The personal information and its use is described in Info Source under the Standard Personal Information Bank "Branch Incident
-                Reporting System" (HC PPU 088).</small></p>                        
-         </div>
-    </div>
 
     <div id="incident">
             <h2>Incident - Section 3</h2>
