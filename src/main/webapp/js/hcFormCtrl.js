@@ -606,14 +606,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',functi
         {"id": "51761", "name": "Aucune relation"}
    ];
    
-   $scope.lstPrdctFrmWhmConsumer= [
-        {"id": "52401", "name": "Gift"},
-        {"id": "52400", "name": "Promotional Item"},
-        {"id": "52397", "name": "Purchased New"},                
-        {"id": "52398", "name": "Purchased Used From Retailer"},
-        {"id": "52399", "name": "Purchased Used From Person e.g. yard Sale"},    
-        {"id": "52402", "name": "Other"}
-  ];
+   $scope.lstPrdctFrmWhmConsumer = [
+       {"id": "52401", "name": "Gift"},
+       {"id": "52400", "name": "Promotional Item"},
+       {"id": "52397", "name": "Purchased New"},
+       {"id": "52399", "name": "Purchased Used From Person e.g. Yard Sale"},
+       {"id": "52398", "name": "Purchased Used From Retailer"},        
+       {"id": "52402", "name": "Other"}
+   ];
                             
   $scope.lstPrdctFrmWhmConsumerF= [
         {"id": "52397", "name": "Achat neuf"},                
