@@ -89,15 +89,13 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Consumer form to report an unsafe
-		product to Health Canada</h1>
+	<h1 property="name" id="wb-cont">Consumer incident reporting form</h1>
 	<div class="wb-frmvld" common-message-display set-text-consum>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate ng-submit="submitForm($event)">
 			<p>
-				<small>The information you submit in this form is protected
-					under the Treasury Board Secretariat Government Security Policy.</small>
+				<small>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada. The information you submit in this form is protected under the Treasury Board Secretariat Government Security Policy.</small>
 			</p>
 
 			<div>
@@ -109,13 +107,9 @@
 						personal information to a person or a government that carries out
 						functions relating to the protection of human health or safety
 						and/or to the supplier of the product so that they may evaluate
-						this incident.</span> <strong class="required">(required)</strong></label> <select
-					class="form-control" id="submitter_lkpPersonalInfoReleaseId"
-					name="submitter_lkpPersonalInfoReleaseId"
-					ng-model="submitter.lkpPersonalInfoReleaseId" required>
-					<option value="">Select Yes or No.</option>
-					<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
-				</select>
+						this incident.</span> <strong class="required">(required)</strong></label><br>
+				<input type="radio" ng-model="submitter.lkpPersonalInfoReleaseId" value="Yes">&nbsp;Yes<br>
+				<input type="radio" ng-model="submitter.lkpPersonalInfoReleaseId" value="No">&nbsp;No<br>
 			</div>
 			<div class="form-group">
 				<p>
@@ -152,20 +146,33 @@
 				</p>
 			</div>
 	</div>
+	
+	<div class="row">
+	   	<div class="col-md-6 pull-left">
+	           <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
+	                   <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
+	                           ng-model="report.lkpReportTypeId" 
+	                           ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
+	                           ng-change="populateCaseNumber(report.lkpReportTypeId)" 
+	                           required>                                    
+	                           <option value="">Select Report Type</option>                                                                
+	                   </select>                            
+	           </div>
+	           <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
+	                 <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
+	                          placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
+	           </div>
+	       </div>
+    </div>
 
 	<div id="incident">
 		<h2>Tell us what happened</h2>
 		<div id="person">
-			<p>
-				<small>If more than one individual was involved in the
-					incident, enter the information of the person affected the most
-					first.</small>
-			</p>
+			<p>If more than one individual was involved in the
+				incident, enter the information of the person affected the most
+				first. You can report up to 10 affected persons by clicking
+				on the “Add a Person” button.</p>
 		</div>
-		<p>
-			<small>You can report up to 10 affected persons by clicking
-				on the “Add a Person” button.</small>
-		</p>
 
 		<div class="panel panel-primary"
 			ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index"
@@ -251,9 +258,10 @@
 								value="Burn">&nbsp;Burn<br> <input type="radio"
 								ng-model="affectedPerson.lkpInjuryTypeId" value="Cut">&nbsp;Cut<br>
 							<input type="radio" ng-model="affectedPerson.lkpInjuryTypeId"
-								value="Poisoning">&nbsp;Poisoning<br> <input
-								type="radio" ng-model="affectedPerson.lkpInjuryTypeId"
-								value="Other/not stated">&nbsp;Other/not stated<br>
+								value="Poisoning">&nbsp;Poisoning<br> <input type="radio"
+								ng-model="affectedPerson.lkpTreatmentTypeId" value="Other">&nbsp;Other<br>
+								<input type="radio"
+								ng-model="affectedPerson.lkpTreatmentTypeId" value="Unknown">&nbsp;Unknown<br>
 						</div>
 					</div>
 				</div>
@@ -277,6 +285,8 @@
 								value="First Aid or over the counter drugs">&nbsp;First
 							Aid or over the counter drugs<br> <input type="radio"
 								ng-model="affectedPerson.lkpTreatmentTypeId" value="Other">&nbsp;Other<br>
+								<input type="radio"
+								ng-model="affectedPerson.lkpTreatmentTypeId" value="Unknown">&nbsp;Unknown<br>
 						</div>
 					</div>
 				</div>
@@ -287,56 +297,74 @@
 							<label for="affectedPerson_lkpBodyPartId_{{$index}}"><span
 								class="field-name">What part of the body was injured?</span></label><br>
 							<input type="radio" ng-model="affectedPerson.lkpBodyPartId"
-								value="All parts of the body">&nbsp;All parts of the
-							body<br> <input type="radio"
-								ng-model="affectedPerson.lkpBodyPartId" value="25-50% of body">&nbsp;25-50%
-							of body<br> <input type="radio"
+								value="Upper body">&nbsp;Upper body<br> <input type="radio"
+								ng-model="affectedPerson.lkpBodyPartId" value="Lower body">&nbsp;Lower body<br> <input type="radio"
 								ng-model="affectedPerson.lkpBodyPartId" value="Head">&nbsp;Head<br>
 							<input type="radio" ng-model="affectedPerson.lkpBodyPartId"
 								value="Internal">&nbsp;Internal<br> <input
 								type="radio" ng-model="affectedPerson.lkpBodyPartId"
-								value="Lower body">&nbsp;Lower body<br> <input
+								value="Multiple parts of the body">&nbsp;Multiple parts of the body<br> <input
 								type="radio" ng-model="affectedPerson.lkpBodyPartId"
-								value="Upper body">&nbsp;Upper body<br> <input
-								type="radio" ng-model="affectedPerson.lkpBodyPartId"
-								value="Pubic region">&nbsp;Pubic region<br> <input
-								type="radio" ng-model="affectedPerson.lkpBodyPartId"
-								value="Not recorded">&nbsp;Not recorded<br> <label
-								for="affectedPerson_lkpGenderId2_{{$index}}"><span
-								class="field-name">Please Specify</span></label><select
+								value="All parts of the body">&nbsp;All parts of the body<br> 
+							<input type="radio" ng-model="affectedPerson.lkpBodyPartId" value="Unknown">&nbsp;Unknown<br>
+							<div class="form-group" ng-show="affectedPerson.lkpBodyPartId == 'Multiple parts of the body' || affectedPerson.lkpBodyPartId == 'Lower body' || affectedPerson.lkpBodyPartId == 'Upper body'">
+								<label for="affectedPerson_lkpGenderId2_{{$index}}"><span class="field-name">Please select the body part most affected:</span></label><select
 								class="form-control"
 								id="affectedPerson_lkpBodyPartId2_{{$index}}"
 								name="affectedPerson_lkpBodyPartId2_{{$index}}"
 								ng-model="affectedPerson.lkpBodyPartId2"
-								ng-show="affectedPerson.lkpBodyPartId == 'Head'">
-								<option value="Ear">Ear</option>
-								<option value="Eyeball">Eyeball</option>
+								ng-show="affectedPerson.lkpBodyPartId == 'Multiple parts of the body'">
+								<option value="Internal">Internal</option>
+								<option value="Head">Head</option>
 								<option value="Face">Face</option>
+								<option value="Eyeball">Eyeball</option>
+								<option value="Ear">Ear</option>
 								<option value="Mouth">Mouth</option>
+								<option value="Neck">Neck</option>
+								<option value="Trunk">Trunk</option>
+								<option value="Shoulder">Shoulder</option>
+								<option value="Arm">Arm</option>
+								<option value="Elbow">Elbow</option>
+								<option value="Wrist">Wrist</option>
+								<option value="Hand">Hand</option>
+								<option value="Finger">Finger</option>
+								<option value="Pubic region">Pubic region</option>
+								<option value="Leg">Leg</option>
+								<option value="Knee">Knee</option>
+								<option value="Ankle">Ankle</option>
+								<option value="Foot">Foot</option>
+								<option value="Toe">Toe</option>
 							</select> <select class="form-control"
 								id="affectedPerson_lkpBodyPartId3_{{$index}}"
 								name="affectedPerson_lkpBodyPartId3_{{$index}}"
 								ng-model="affectedPerson.lkpBodyPartId3"
 								ng-show="affectedPerson.lkpBodyPartId == 'Lower body'">
-								<option value="Ear">Leg</option>
-								<option value="Eyeball">Foot</option>
-								<option value="Face">Knee</option>
-								<option value="Mouth">Toe</option>
-								<option value="Mouth">Ankle</option>
+								<option value="Pubic region">Pubic region</option>
+								<option value="Leg">Leg</option>
+								<option value="Knee">Knee</option>
+								<option value="Ankle">Ankle</option>
+								<option value="Foot">Foot</option>
+								<option value="Toe">Toe</option>
 							</select> <select class="form-control"
 								id="affectedPerson_lkpBodyPartId4_{{$index}}"
 								name="affectedPerson_lkpBodyPartId4_{{$index}}"
 								ng-model="affectedPerson.lkpBodyPartId4"
 								ng-show="affectedPerson.lkpBodyPartId == 'Upper body'">
-								<option value="Ear">Hand</option>
-								<option value="Eyeball">Finger</option>
-								<option value="Face">Arm</option>
-								<option value="Mouth">Shoulder</option>
-								<option value="Mouth">Trunk</option>
-								<option value="Mouth">Neck</option>
-								<option value="Mouth">Wrist</option>
-								<option value="Mouth">Elbow</option>
+								<option value="Head">Head</option>
+								<option value="Face">Face</option>
+								<option value="Eyeball">Eyeball</option>
+								<option value="Ear">Ear</option>
+								<option value="Mouth">Mouth</option>
+								<option value="Neck">Neck</option>
+								<option value="Trunk">Trunk</option>
+								<option value="Shoulder">Shoulder</option>
+								<option value="Arm">Arm</option>
+								<option value="Elbow">Elbow</option>
+								<option value="Wrist">Wrist</option>
+								<option value="Hand">Hand</option>
+								<option value="Finger">Finger</option>
 							</select>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -358,56 +386,56 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="affectedPerson_ageRange_{{$index}}"><span
-								class="field-name">Age</span></label> <input class="form-control"
+								class="field-name">Age (0-130)</span></label> <input class="form-control"
 								type="number" id="affectedPerson_ageRange_{{$index}}"
 								name="affectedPerson_ageRange_{{$index}}"
 								ng-model="affectedPerson.ageRange"
 								ng-change="resetAgeInMonthsAndYears($index)"
-								placeholder="Age (years)" min=0 max=130
+								placeholder="" min=0 max=130
 								onkeypress="return noEnter(event)" />
 						</div>
 						<div class="form-group" ng-show="affectedPerson.ageRange==0">
 							<label for="affectedPerson_ageMths_temp_{{$index}}"><span
-								class="field-name">Please specify the toddler's age in
-									months</span></label> <input class="form-control age_validation_month_CPS"
+								class="field-name">Please specify the child's age in
+									months (0-36)</span></label> <input class="form-control age_validation_month_CPS"
 								type="number" id="affectedPerson_ageMths_temp_{{$index}}"
 								name="affectedPerson_ageMths_temp_{{$index}}"
 								ng-model="affectedPerson.ageMths_temp"
 								ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
-								placeholder="Age (months)" min=0 max=36
+								placeholder="" min=0 max=36
 								onkeypress="return noEnter(event)" />
 						</div>
 						<div class="form-group" ng-show="affectedPerson.ageRange==1">
 							<label for="affectedPerson_ageMths_temp_{{$index}}"><span
-								class="field-name">Please specify the toddler's age in
-									months</span></label> <input class="form-control age_validation_month_CPS"
+								class="field-name">Please specify the child's age in
+									months (0-36)</span></label> <input class="form-control age_validation_month_CPS"
 								type="number" id="affectedPerson_ageMths_temp_{{$index}}"
 								name="affectedPerson_ageMths_temp_{{$index}}"
 								ng-model="affectedPerson.ageMths_temp"
 								ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
-								placeholder="Age (months)" min=0 max=36
+								placeholder="" min=0 max=36
 								onkeypress="return noEnter(event)" />
 						</div>
 						<div class="form-group" ng-show="affectedPerson.ageRange==2">
 							<label for="affectedPerson_ageMths_temp_{{$index}}"><span
-								class="field-name">Please specify the toddler's age in
-									months</span></label> <input class="form-control age_validation_month_CPS"
+								class="field-name">Please specify the child's age in
+									months (0-36)</span></label> <input class="form-control age_validation_month_CPS"
 								type="number" id="affectedPerson_ageMths_temp_{{$index}}"
 								name="affectedPerson_ageMths_temp_{{$index}}"
 								ng-model="affectedPerson.ageMths_temp"
 								ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
-								placeholder="Age (months)" min=0 max=36
+								placeholder="" min=0 max=36
 								onkeypress="return noEnter(event)" />
 						</div>
 						<div class="form-group" ng-show="affectedPerson.ageRange==3">
 							<label for="affectedPerson_ageMths_temp_{{$index}}"><span
-								class="field-name">Please specify the toddler's age in
-									months</span></label> <input class="form-control age_validation_month_CPS"
+								class="field-name">Please specify the child's age in
+									months (0-36)</span></label> <input class="form-control age_validation_month_CPS"
 								type="number" id="affectedPerson_ageMths_temp_{{$index}}"
 								name="affectedPerson_ageMths_temp_{{$index}}"
 								ng-model="affectedPerson.ageMths_temp"
 								ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
-								placeholder="Age (months)" min=0 max=36
+								placeholder="" min=0 max=36
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -437,13 +465,12 @@
 			<div class="col-md-6 pull-left">
 				<div class="form-group">
 					<label for="incident_numberAffectedPersons"><span
-						class="field-name">Number of people affected (only accepts
-							a number between 0 and 999)</span></label> <input
+						class="field-name">Number of people affected</span></label> <input
 						class="form-control numAffectedPers_validation_CPS" type="text"
 						id="incident_numberAffectedPersons"
 						name="incident_numberAffectedPersons"
 						ng-model="incident.numberAffectedPersons"
-						placeholder="Select Number" onkeypress="return noEnter(event)" />
+						placeholder="" onkeypress="return noEnter(event)" />
 				</div>
 			</div>
 		</div>
