@@ -219,7 +219,7 @@ return {
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Upload documents and photos";
-			$scope.DocumentsSubText="Additional information, such as photos of the product’s packaging or incident, can help us identify the product and process your report.";
+			$scope.DocumentsSubText="More information, like photos of the incident or the product’s packaging, can help us identify the product and process your report."; //PRODigy
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -882,7 +882,7 @@ else
 					$scope.totalFileSizeUploadMsg=commonCtrlLabels.totalFileSizeUploadMsg_en;
 					$scope.maximumFileSizeMsg=commonCtrlLabels.maximumFileSizeMsg_en;
 					$scope.rejectedFilesMsg=commonCtrlLabels.rejectedFilesMsg_en;
-					$scope.fileNameMsgLbl=commonCtrlLabels.fileNameMsgLbl_en;
+					$scope.fileNameMsgLbl="";       //PRODigy
 					$scope.fileNameMsg=commonCtrlLabels.fileNameMsg_en;
 					$scope.documentType = commonCtrlLabels.documentType_en;
 					$scope.title = commonCtrlLabels.title_en;
