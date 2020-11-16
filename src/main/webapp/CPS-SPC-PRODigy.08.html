@@ -95,11 +95,11 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate ng-submit="submitForm($event)">
 			<p>
-				<small>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada. The information you submit in this form is protected under the Treasury Board Secretariat Government Security Policy.</small>
+				<small>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada.</small>
 			</p>
 
 			<div>
-				<h3>Privacy Notice</h3>
+				<h3>Privacy notice</h3>
 			</div>
 			<div class="form-group">
 				<label for="submitter_lkpPersonalInfoReleaseId" class="required"><span
@@ -149,16 +149,13 @@
 	
 	<div class="row">
 	   	<div class="col-md-6 pull-left">
-	           <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report Type</span> <strong class="required">(required)</strong></label>
-	                   <select class="form-control" id="report_lkpReportTypeId" name="report_lkpReportTypeId" 
-	                           ng-model="report.lkpReportTypeId" 
-	                           ng-options="reportType.id as reportType.name for reportType in lstReportTypes" 
-	                           ng-change="populateCaseNumber(report.lkpReportTypeId)" 
-	                           required>                                    
-	                           <option value="">Select Report Type</option>                                                                
-	                   </select>                            
+	           <div class="form-group"><label for="report_lkpReportTypeId" class="required"><span class="field-name">Report type</span> <strong class="required">(required)</strong></label><br>
+							<input type="radio"
+								ng-model="report.lkpReportTypeId" value="New">&nbsp;New<br>
+							<input type="radio" ng-model="report.lkpReportTypeId"
+								value="Update">&nbsp;Update<br>                    
 	           </div>
-	           <div class="form-group" ng-show="report.lkpReportTypeId==52387"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
+	           <div class="form-group" ng-show="report.lkpReportTypeId=='Update'"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
 	                 <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
 	                          placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
 	           </div>
@@ -259,9 +256,9 @@
 								ng-model="affectedPerson.lkpInjuryTypeId" value="Cut">&nbsp;Cut<br>
 							<input type="radio" ng-model="affectedPerson.lkpInjuryTypeId"
 								value="Poisoning">&nbsp;Poisoning<br> <input type="radio"
-								ng-model="affectedPerson.lkpTreatmentTypeId" value="Other">&nbsp;Other<br>
+								ng-model="affectedPerson.lkpInjuryTypeId" value="Other">&nbsp;Other<br>
 								<input type="radio"
-								ng-model="affectedPerson.lkpTreatmentTypeId" value="Unknown">&nbsp;Unknown<br>
+								ng-model="affectedPerson.lkpInjuryTypeId" value="Unknown">&nbsp;Unknown<br>
 						</div>
 					</div>
 				</div>
@@ -371,13 +368,12 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="affectedPerson_lkpGenderId_{{$index}}"><span
-								class="field-name">Gender</span></label> <select class="form-control"
-								id="affectedPerson_lkpGenderId_{{$index}}"
-								name="affectedPerson_lkpGenderId_{{$index}}"
-								ng-model="affectedPerson.lkpGenderId"
-								ng-options="obj.id as obj.name for obj in lstSex">
-								<option value="">Select Gender</option>
-							</select>
+								class="field-name">Gender</span></label><br>
+							<input type="radio" ng-model="affectedPerson.lkpGenderId"
+								value="Male">&nbsp;Male<br> <input type="radio"
+								ng-model="affectedPerson.lkpGenderId" value="Female">&nbsp;Female<br>
+							<input type="radio" ng-model="affectedPerson.lkpGenderId"
+								value="Other">&nbsp;Other<br>
 						</div>
 					</div>
 				</div>
