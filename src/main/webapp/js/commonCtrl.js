@@ -2076,7 +2076,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				//formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
 				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
@@ -2099,8 +2099,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
 				
-				console.log(formData);
-				alert(formData);
+//				console.log(formData);
+//				alert(formData);
 
 				http({
 					method: 'POST',
