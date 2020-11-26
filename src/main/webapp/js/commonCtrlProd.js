@@ -210,7 +210,7 @@ return {
 			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 			//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
 			$scope.saveViewMainTitle1="Save a copy of your report";
-			// PRODigy $scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 11";
+			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 11";  //PRODigy
 			
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';

@@ -1186,68 +1186,34 @@
 				</div>
 			</div>
 		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group">
-					<label for="submitter_methodOfContact" class="required"><span
-						class="field-name">Preferred method of contact </span><strong
-						class="required">(required) </strong></label><br> <input type="radio"
-						ng-model="submitter.methodOfContact" value="email">&nbsp;Email<br>
-					<input type="radio" ng-model="submitter.methodOfContact"
-						value="telephone">&nbsp;Telephone
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="submitter.methodOfContact == 'email'">
-					<label for="productLabel_email" class="required"><span
-						class="field-name">Email </span><strong class="required">(required)
-					</strong></label> <input class="form-control" type="text" id="productLabel_email"
-						name="productLabel_email" ng-model="productLabel.email"
-						maxlength="50" size="70" onkeypress="return noEnter(event)" />
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="submitter.methodOfContact == 'telephone'">
-					<label for="productLabel_telephoneNumber" class="required"><span
-						class="field-name">Telephone (including area code) </span> <strong
-						class="required">(required)</strong></label><input class="form-control"
-						type="tel" id="productLabel_telephoneNumber"
-						name="productLabel_telephoneNumber"
-						ng-model="productLabel.telephoneNumber" maxlength="50" size="70"
-						onkeypress="return noEnter(event)" />
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="submitter.methodOfContact == 'telephone'">
-					<label for="productLabel_email"><span class="field-name">Email</span></label><input
-						class="form-control" type="text" id="productLabel_email"
-						name="productLabel_email" ng-model="productLabel.email"
-						maxlength="50" size="70" onkeypress="return noEnter(event)" />
-				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="submitter.methodOfContact == 'email'">
-					<label for="productLabel_telephoneNumber"><span
-						class="field-name">Telephone (including area code)</span></label> <input
-						class="form-control" type="tel" id="productLabel_telephoneNumber"
-						name="productLabel_telephoneNumber"
-						ng-model="productLabel.telephoneNumber" maxlength="50" size="70"
-						onkeypress="return noEnter(event)" />
-				</div>
-			</div>
-		</div>
+		
+		
+		
+		  <div class="row">
+            <div class="col-md-6 pull-left">
+                <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email</span><br> <strong class="required">(Email OR Telephone is required)</strong>, both are preferred</label>
+                     <textarea class="form-control word-wrap hidden-print emailValidation required_group" msd-elastic  id="submitter_email" name="submitter_email" ng-model="submitter.email" 
+                               placeholder="email@example.com" rows="1" cols="60" maxlength="50" ng-change="copyText(submitter.email, 'submitter_email')">
+                     </textarea>
+               		 <div class="panel panel-default visible-print">
+                          <div class="panel-body">
+                              	<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
+                          </div>
+                   	 </div>
+                </div>                
+            </div>
+            <div class="col-md-6 pull-right">
+                <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span><br> <strong class="required">(Telephone OR Email is required)</strong>, both are preferred</label>
+                        <input class="form-control  required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                </div>
+            </div>
+        </div>
+		
+		
+		
+		
+		
+		
 		<div class="row">
 			<div class="col-md-6 pull-left">
 				<div class="form-group">
@@ -1389,6 +1355,9 @@
 	<div id="SaveOrExport">
 		<div common-save-view-report-main-prod></div>
 	</div>
+	
+	
+	
 
 	<br>
 	</form>
