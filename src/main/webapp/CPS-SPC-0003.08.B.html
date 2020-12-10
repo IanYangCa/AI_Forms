@@ -8,12 +8,12 @@
 <script async
 	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 <script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-                        dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'UA-127043734-1');
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'UA-127043734-1');
 </script>
 <!-- Fin des scripts Google Analytics -->
 
@@ -49,9 +49,9 @@
 </noscript>
 <!-- Write closure template -->
 <script type="text/javascript">
-            document.write(wet.builder.refTop({
-                        cdnEnv : "prod"
-            }));
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod"
+	}));
 </script>
 </head>
 
@@ -60,24 +60,24 @@
 	<div id="def-top"></div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-                        var defTop = document.getElementById("def-top");
-                        defTop.outerHTML = wet.builder.top({
-                                    cdnEnv : "prod",
-                                    lngLinks : [ {
-                                                lang : "fr",
-                                                href : "CPS-SPC-0002.08.html",
-                                                text : "Français"
-                                    } ],
-                        //          breadcrumbs: [{
-                        //                      title: "Home",
-                        //                      href: "http://www.canada.ca/en/index.html"
-                        //          }, {
-                        //                      title: "PEP",
-                        //                      acronym: "Public Engagement Portal",
-                        //                      href: "http://www.canada.ca/en/index.html"
-                        //          }]
-                        });
-            </script>
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "fr",
+				href : "CPS-SPC-0002.08.html",
+				text : "Français"
+			} ],
+		//          breadcrumbs: [{
+		//                      title: "Home",
+		//                      href: "http://www.canada.ca/en/index.html"
+		//          }, {
+		//                      title: "PEP",
+		//                      acronym: "Public Engagement Portal",
+		//                      href: "http://www.canada.ca/en/index.html"
+		//          }]
+		});
+	</script>
 
 	<!-- Main page content -->
 	<div id="version">
@@ -480,14 +480,14 @@
 			</div>
 
 			<script>
-                                                function toggleRadio() {
-                                                            if (document.getElementById('').checked) {
-                                                                        document.getElementById('hide').style.display = 'block';
-                                                            } else {
-                                                                        document.getElementById('').style.display = 'none';
-                                                            }
-                                                }
-                                    </script>
+				function toggleRadio() {
+					if (document.getElementById('').checked) {
+						document.getElementById('hide').style.display = 'block';
+					} else {
+						document.getElementById('').style.display = 'none';
+					}
+				}
+			</script>
 
 			<div id="product">
 
@@ -586,14 +586,14 @@
 
 
 				<script type="text/javascript">
-                                                            function yesnoCheck() {
-                                                                        if (document.getElementById('yesCheck').checked) {
-                                                                                    document.getElementById('ifYes').style.display = 'block';
-                                                                        } else
-                                                                                    document.getElementById('ifYes').style.display = 'none';
+					function yesnoCheck() {
+						if (document.getElementById('yesCheck').checked) {
+							document.getElementById('ifYes').style.display = 'block';
+						} else
+							document.getElementById('ifYes').style.display = 'none';
 
-                                                            }
-                                                </script>
+					}
+				</script>
 
 
 
@@ -706,14 +706,14 @@
 
 
 			<script type="text/javascript">
-                                                function yesnoCheck2() {
-                                                            if (document.getElementById('yesCheck2').checked) {
-                                                                        document.getElementById('ifYes2').style.display = 'block';
-                                                            } else
-                                                                        document.getElementById('ifYes2').style.display = 'none';
+				function yesnoCheck2() {
+					if (document.getElementById('yesCheck2').checked) {
+						document.getElementById('ifYes2').style.display = 'block';
+					} else
+						document.getElementById('ifYes2').style.display = 'none';
 
-                                                }
-                                    </script>
+				}
+			</script>
 
 			<div id="productLabel">
 
@@ -970,14 +970,14 @@
 
 
 					<script type="text/javascript">
-                                                                        function yesnoCheck3() {
-                                                                                    if (document.getElementById('yesCheck3').checked) {
-                                                                                                document.getElementById('ifYes3').style.display = 'block';
-                                                                                    } else
-                                                                                                document.getElementById('ifYes3').style.display = 'none';
+						function yesnoCheck3() {
+							if (document.getElementById('yesCheck3').checked) {
+								document.getElementById('ifYes3').style.display = 'block';
+							} else
+								document.getElementById('ifYes3').style.display = 'none';
 
-                                                                        }
-                                                            </script>
+						}
+					</script>
 
 					<div id="ifYes3" style="display: none">
 
@@ -1228,67 +1228,101 @@
 
 
 				<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group">
-					<label for="new_methodOfContact" class="required"><span
-						class="field-name">Preferred method of contact </span><strong
-						class="required">(required) </strong></label><br> <input type="radio"
-						ng-model="new.methodOfContact" value="a@a.com">&nbsp;Email<br>
-					<input type="radio" ng-model="new.methodOfContact"
-						value="6131112222">&nbsp;Telephone
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="new_methodOfContact" class="required"><span
+								class="field-name">Preferred method of contact </span><strong
+								class="required">(required) </strong></label><br> <input
+								type="radio" ng-model="new.methodOfContact" value="a@a.com">&nbsp;Email<br>
+							<input type="radio" ng-model="new.methodOfContact"
+								value="6131112222">&nbsp;Telephone
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="new.methodOfContact == 'a@a.com'">
-					<label for="productLabel_email" class="required"><span
-						class="field-name">Email </span><strong class="required">(required)
-					</strong></label> <input class="form-control" type="text" id="productLabel_email"
-						name="productLabel_email" ng-model="submitter.email"
-						maxlength="50" size="70" ng-change="copyText(submitter.email, 'productLabel_email')" onkeypress="return noEnter(event)" />
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group" ng-show="new.methodOfContact == 'a@a.com'">
+							<label for="submitter_email" class="required"><span
+								class="field-name">Email </span><strong class="required">(required)
+							</strong></label> <input class="form-control" type="text" id="submitter_email"
+								name="submitter_email" ng-model="submitter.email" maxlength="50"
+								size="70"
+								ng-change="copyText(submitter.email, 'submitter_email')"
+								onkeypress="return noEnter(event)" />
+
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
+								</div>
+							</div>
+
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="new.methodOfContact == '6131112222'">
-					<label for="productLabel_telephoneNumber" class="required"><span
-						class="field-name">Telephone (including area code) </span> <strong
-						class="required">(required)</strong></label><input class="form-control"
-						type="tel" id="productLabel_telephoneNumber"
-						name="productLabel_telephoneNumber"
-						ng-model="productLabel.telephoneNumber" maxlength="50" size="70"
-						onkeypress="return noEnter(event)" />
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group"
+							ng-show="new.methodOfContact == '6131112222'">
+							<label for="submitter_telephoneNumber" class="required"><span
+								class="field-name">Telephone (including area code) </span> <strong
+								class="required">(required)</strong></label><input class="form-control"
+								type="tel" id="submitter_telephoneNumber"
+								name="submitter_telephoneNumber"
+								ng-model="submitter.telephoneNumber" maxlength="50" size="70"
+								ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
+								onkeypress="return noEnter(event)" />
+
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="new.methodOfContact == '6131112222'">
-					<label for="productLabel_email"><span class="field-name">Email</span></label><input
-						class="form-control" type="text" id="productLabel_email"
-						name="productLabel_email" ng-model="productLabel.email"
-						maxlength="50" size="70" onkeypress="return noEnter(event)" />
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group"
+							ng-show="new.methodOfContact == '6131112222'">
+							<label for="submitter_email2"><span class="field-name">Email</span></label><input
+								class="form-control" type="text" id="submitter_email2"
+								name="submitter_email2" ng-model="submitter.email2"
+								maxlength="50" size="70"
+								ng-change="copyText(submitter.email2, 'submitter_email2')"
+								onkeypress="return noEnter(event)" />
+
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_email_txt2" class="visible-print">{{submitter.email2}}</p>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
-		<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group"
-					ng-show="new.methodOfContact == 'a@a.com'">
-					<label for="productLabel_telephoneNumber"><span
-						class="field-name">Telephone (including area code)</span></label> <input
-						class="form-control" type="tel" id="productLabel_telephoneNumber"
-						name="productLabel_telephoneNumber"
-						ng-model="productLabel.telephoneNumber" maxlength="50" size="70"
-						onkeypress="return noEnter(event)" />
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group" ng-show="new.methodOfContact == 'a@a.com'">
+							<label for="submitter_telephoneNumber2"><span
+								class="field-name">Telephone (including area code)</span></label> <input
+								class="form-control" type="tel" id="submitter_telephoneNumber2"
+								name="submitter_telephoneNumber2"
+								ng-model="submitter.telephoneNumber2" maxlength="50" size="70"
+								ng-change="copyText(submitter.telephoneNumber2, 'submitter_telephoneNumber2')"
+								onkeypress="return noEnter(event)" />
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_telephoneNumber_txt2" class="visible-print">{{submitter.telephoneNumber2}}</p>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
 				</div>
-			</div>
-		</div>
 
 
 
@@ -1461,27 +1495,27 @@
 		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
 	</div>
 	<!-- Write closure template --> <script type="text/javascript">
-                        var defPreFooter = document.getElementById("def-preFooter");
-                        defPreFooter.outerHTML = wet.builder.preFooter({
-                                    cdnEnv : "prod",
-                                    dateModified : "2016-12-08"
-                        });
-            </script> </main>
+		var defPreFooter = document.getElementById("def-preFooter");
+		defPreFooter.outerHTML = wet.builder.preFooter({
+			cdnEnv : "prod",
+			dateModified : "2016-12-08"
+		});
+	</script> </main>
 
 	<div id="def-footer"></div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-                        var defFooter = document.getElementById("def-footer");
-                        defFooter.outerHTML = wet.builder.footer({
-                                    cdnEnv : "prod"
-                        });
-            </script>
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-                        document.write(wet.builder.refFooter({
-                                    cdnEnv : "prod"
-                        }));
-            </script>
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
 	<script
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script
@@ -1493,27 +1527,27 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-                        $(".wb-frmvld")
-                                                .on(
-                                                                        "wb-ready.wb-frmvld",
-                                                                        function(event) {
-                                                                                    validateGroup('required_group',
-                                                                                                            'An email or telephone number is required.');
+		$(".wb-frmvld")
+				.on(
+						"wb-ready.wb-frmvld",
+						function(event) {
+							validateGroup('required_group',
+									'An email or telephone number is required.');
 
-                                                                                    validateCaseNumber('report_caseNo',
-                                                                                                            'Wrong format for this field. Use this format: ex. 2014-000001.');
+							validateCaseNumber('report_caseNo',
+									'Wrong format for this field. Use this format: ex. 2014-000001.');
 
-                                                                                    //validateWhereGotPrdctContactContext("This field is required when this section is completed.");
-                                                                                    var language = $("html").attr("lang");
-                                                                                    validateNumberYearCPS('age_validation_year_CPS',
-                                                                                                            language);
-                                                                                    validateNumberMonth('age_validation_month_CPS',
-                                                                                                            language);
-                                                                                    validateNumberAffectedPersons(
-                                                                                                            'numAffectedPers_validation_CPS', language);
-                                                                                    validateEmail('emailValidation', language);
-                                                                        });
-            </script>
+							//validateWhereGotPrdctContactContext("This field is required when this section is completed.");
+							var language = $("html").attr("lang");
+							validateNumberYearCPS('age_validation_year_CPS',
+									language);
+							validateNumberMonth('age_validation_month_CPS',
+									language);
+							validateNumberAffectedPersons(
+									'numAffectedPers_validation_CPS', language);
+							validateEmail('emailValidation', language);
+						});
+	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>

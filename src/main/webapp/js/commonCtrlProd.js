@@ -203,14 +203,14 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 9";
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
 			$scope.sectionNumber="- Section 9";
 			$scope.uploadSideBtnMsg="Incident Report for Consumer";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 			//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
 			$scope.saveViewMainTitle1="Save a copy of your report";
-			// PRODigy $scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer - Section 11";
+			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
 			
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
@@ -220,7 +220,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Upload documents and photos";
 			$scope.DocumentsSubText="More information, like photos of the incident or the product’s packaging, can help us identify the product and process your report."; //PRODigy
-		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+		    //$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
