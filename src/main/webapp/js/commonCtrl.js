@@ -2069,14 +2069,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
+				///serviceEndPoint = "http://10.224.4.20:20130/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				//formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2098,8 +2099,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
 				
-				//console.log(formData);
-				//alert(formData);
+//				console.log(formData);
+//				alert(formData);
 
 				http({
 					method: 'POST',
@@ -2142,20 +2143,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			     	
 			  
 			     	
-	                var paramTemp = window.location.search;
-	                if(paramTemp == '?t=report_a')
-	                	paramTemp = "a";
-	                else
-	                	paramTemp = "b";
-	               
-	                var pathName = window.location.pathname;
-	                
-			     	var indexOfDot = pathName.indexOf(".");
-			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-			     	var indexDash=formIdentifierValue.lastIndexOf("-");
-			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-			     		
-			     	var urlTemp = "";
+//	                var paramTemp = window.location.search;
+//	                if(paramTemp == '?t=report_a')
+//	                	paramTemp = "a";
+//	                else
+//	                	paramTemp = "b";
+//	               
+//	                var pathName = window.location.pathname;
+//	                
+//			     	var indexOfDot = pathName.indexOf(".");
+//			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
+//			     	var indexDash=formIdentifierValue.lastIndexOf("-");
+//			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+//			     		
+//			     	var urlTemp = "";
 //			     	if(formIdNew == "0001" || formIdNew == "0002") {
 //			     		if(paramTemp == "a"){
 //			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
@@ -2174,8 +2175,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 //			     	}
 			     	
 			     	
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
-						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+			     	alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
