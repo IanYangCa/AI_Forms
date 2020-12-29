@@ -65,7 +65,7 @@
 			cdnEnv : "prod",
 			lngLinks : [ {
 				lang : "fr",
-				href : "CPS-SPC-0002.08.html",
+				href : "CPS-SPC-0004-08.html",
 				text : "Français"
 			} ],
 		//          breadcrumbs: [{
@@ -101,8 +101,32 @@
 
 			<div>
 				<h3>Privacy notice</h3>
+				<fieldset class="chkbxrdio-grp">
+					<legend class="required"><span
+						class="field-name">I authorize Health Canada to release my
+							personal information to a person or a government that carries out
+							functions relating to the protection of human health or safety
+							and/or to the supplier of the product so that they may evaluate
+							this incident.</span> <strong class="required">(required)</strong></legend>
+					<div class="radio" data-ng-repeat="item in lstReleaseInfo">
+						<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+							<input type="radio" required="required" ng-model="submitter.lkpPersonalInfoReleaseId"
+							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+							id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+							ng-value="{{item.id}}" checked>
+							{{item.name}}
+						</label> 
+						<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+							<input type="radio" required="required" ng-model="submitter.lkpPersonalInfoReleaseId"
+							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+							id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+							ng-value="{{item.id}}">
+							{{item.name}}
+						</label> 
+					</div>
+				</fieldset>
 			</div>
-			<div class="form-group">
+<!-- 			<div class="form-group">
 				<label for="submitter_lkpPersonalInfoReleaseId" class="required"><span
 					class="field-name">I authorize Health Canada to release my
 						personal information to a person or a government that carries out
@@ -113,7 +137,7 @@
 					value=1501>&nbsp;Yes<br> <input type="radio"
 					ng-model="submitter.lkpPersonalInfoReleaseId" value=1502>&nbsp;No<br>
 			</div>
-			<div class="form-group">
+ -->			<div class="form-group">
 				<p>
 					<small>Under the <abbr
 						title="Canada Consumer Product Safety Act ">CCPSA</abbr>
@@ -150,13 +174,32 @@
 
 			<div class="row">
 				<div class="col-md-6 pull-left">
-					<div class="form-group">
+					<fieldset class="chkbxrdio-grp">
+						<legend class="required"><span
+							class="field-name">Report type</span> <strong class="required">(required)</strong></legend>
+						<div class="radio" data-ng-repeat="item in lstReportTypes">
+							<label for="report_lkpReportTypeId_{{$index}}" data-ng-if="report.lkpReportTypeId == item.id">
+							<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
+								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
+								value="{{item.id}}" checked>{{item.name}}
+							</label> 
+							<label for="report_lkpReportTypeId_{{$index}}" data-ng-if="report.lkpReportTypeId != item.id">
+							<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
+								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
+								value="{{item.id}}">{{item.name}}
+							</label> 
+						</div>
+					</fieldset>
+				
+<!-- 					<div class="form-group">
 						<label for="report_lkpReportTypeId" class="required"><span
 							class="field-name">Report type</span> <strong class="required">(required)</strong></label><br>
 						<input type="radio" ng-model="report.lkpReportTypeId" value=52386>&nbsp;New<br>
 						<input type="radio" ng-model="report.lkpReportTypeId" value=52387>&nbsp;Update<br>
-					</div>
-					<div class="form-group" ng-show="report.lkpReportTypeId==52387">
+					</div> -->
+					<div class="form-group" ng-if="report.lkpReportTypeId==52387">
 						<label for="report_caseNo" class="required"><span
 							class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
 						<input class="form-control" id="report_caseNo"
@@ -177,7 +220,7 @@
 				</div>
 
 				<div class="panel panel-primary"
-					ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index"
+					ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index; incidentPersonIdx=$index; incidentAffectedPerson = affectedPerson;"
 					on-finish-render-affected-persons>
 					<div class="panel-heading">
 						<h3 class="panel-title">Person {{$index + 1}}</h3>
@@ -214,12 +257,12 @@
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
-									<label for="affectedPerson_incidentExperiencedDate_{{$index}}"
-										class="required"><span class="field-name">When
-											did the incident happen?</span><span class="datepicker-format">(<abbr
+									<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
+										<span class="field-name">When did the incident happen?</span>
+										<span class="datepicker-format">(<abbr
 											title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-									</span> <strong class="required">(required)</strong></label> <input
-										class="form-control"
+										</span> <strong class="required">(required)</strong></label> 
+									<input class="form-control"
 										id="affectedPerson_incidentExperiencedDate_{{$index}}"
 										name="affectedPerson_incidentExperiencedDate_{{$index}}"
 										ng-model="affectedPerson.incidentExperiencedDate"
@@ -229,26 +272,49 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="col-md-6 pull-left">
-								<div class="form-group">
-									<label for="affectedPerson_lkpIncidentTypeId_{{$index}}"
-										class="required"><span class="field-name">What
-											was the nature of the incident?</span> <strong class="required">(required)</strong></label><br>
-									<input type="radio" ng-model="affectedPerson.lkpIncidentTypeId"
-										value=52128>&nbsp;No injury<br> <input
-										type="radio" ng-model="affectedPerson.lkpIncidentTypeId"
-										value=51623>&nbsp;Injury<br> <input type="radio"
-										ng-model="affectedPerson.lkpIncidentTypeId" value=52121>&nbsp;Death<br>
-									<input type="radio" ng-model="affectedPerson.lkpIncidentTypeId"
-										value=52126>&nbsp;Recalled product(s)<br> <input
-										type="radio" ng-model="affectedPerson.lkpIncidentTypeId"
-										value=52129>&nbsp;Other<br>
-								</div>
+							<div class="col-md-12">
+								<fieldset class="chkbxrdio-grp">
+									<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
+									<div class="radio" ng-repeat="obj in lstIncidentType">
+										<label for="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id">
+											<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
+												id="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" 
+												name="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}"
+												data-ng-required="!affectedPerson.lkpIncidentTypeId"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId")'
+												value="{{obj.id}}" checked>{{obj.name}}</label>
+										<label for="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
+											<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
+												id="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" 
+												name="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}"
+												data-ng-required="!affectedPerson.lkpIncidentTypeId"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId")'
+												value="{{obj.id}}">{{obj.name}}</label>
+									</div>
+								</fieldset>
 							</div>
 						</div>
-						<div class="row">
+						<div class="row" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
 							<div class="col-md-6 pull-left">
-								<div class="form-group"
+ 								<fieldset class="chkbxrdio-grp">
+									<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
+										<strong class="required">(required)</strong></legend>
+									<div class="radio" data-ng-repeat="obj in lstInjury">
+										<label for="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId == item.id">
+											<input type="radio" ng-model="affectedPerson.lkpInjuryTypeId" 
+												name="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+												value="{{obj.id}}" checked>{{obj.name}}
+										</label>
+										<label for="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId != item.id">
+											<input type="radio" ng-model="affectedPerson.lkpInjuryTypeId" 
+												name="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+												value="{{obj.id}}">{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+<!-- 								<div class="form-group"
 									ng-show="affectedPerson.lkpIncidentTypeId == 51623 || affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId == 52126 || affectedPerson.lkpIncidentTypeId == 52129">
 									<label for="affectedPerson_lkpInjuryTypeId_{{$index}}"
 										class="required"><span class="field-name">What
@@ -264,13 +330,30 @@
 									<input type="radio" ng-model="affectedPerson.lkpInjuryTypeId"
 										value=52158>&nbsp;Other<br> <input type="radio"
 										ng-model="affectedPerson.lkpInjuryTypeId" value=59999>&nbsp;Unknown<br>
-								</div>
+								</div> -->
 							</div>
 						</div>
-						<div class="row">
+						<div class="row" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
 							<div class="col-md-6 pull-left">
-								<div class="form-group"
-									ng-show="affectedPerson.lkpIncidentTypeId == 51623 || affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId == 52126 || affectedPerson.lkpIncidentTypeId == 52129">
+ 								<fieldset class="chkbxrdio-grp">
+									<legend class="required"><span class="field-name">What treatment did the person receive?</span>
+										<strong class="required">(required)</strong></legend>
+									<div class="radio" data-ng-repeat="obj in lstTreatment">
+										<label for="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id">
+											<input type="radio" ng-model="affectedPerson.lkpTreatmentTypeId" 
+												name="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+												value="{{obj.id}}" checked>{{obj.name}}
+										</label>
+										<label for="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId != obj.id">
+											<input type="radio" ng-model="affectedPerson.lkpTreatmentTypeId" 
+												name="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+												value="{{obj.id}}">{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+<!-- 								<div class="form-group" >
 									<label for="affectedPerson_lkpTreatmentTypeId_{{$index}}"
 										class="required"><span class="field-name">What
 											treatment did the person receive?</span> <strong class="required">(required)</strong></label><br>
@@ -288,39 +371,97 @@
 										ng-model="affectedPerson.lkpTreatmentTypeId" value=52307>&nbsp;Other<br>
 									<input type="radio"
 										ng-model="affectedPerson.lkpTreatmentTypeId" value=52308>&nbsp;Unknown<br>
-								</div>
+								</div> -->
 							</div>
 						</div>
-						<div class="row">
+						<div class="row" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
 							<div class="col-md-6 pull-left">
-								<div class="form-group"
-									ng-show="affectedPerson.lkpIncidentTypeId == 51623 || affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId == 52126 || affectedPerson.lkpIncidentTypeId == 52129">
-									<label for="affectedPerson_lkpBodyPartId_{{$index}}"><span
+						 		<fieldset class="chkbxrdio-grp">
+									<legend><span class="field-name">What part of the body was injured?</span> </legend>
+									<div class="radio" data-ng-repeat="obj in lstBodyCategory">
+										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.bodyCategory == obj.id">
+											<input type="radio" ng-model="affectedPerson.bodyCategory" 
+												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "affectedPerson.bodyCategory")'
+												value="{{obj.id}}" checked>{{obj.name}}
+										</label>
+										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.bodyCategory != obj.id">
+											<input type="radio" ng-model="affectedPerson.bodyCategory" 
+												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "affectedPerson.bodyCategory")'
+												value="{{obj.id}}">{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+						
+								<div class="form-group" >
+<!-- 									<label for="affectedPerson_lkpBodyPartId_{{$index}}"><span
 										class="field-name">What part of the body was injured?</span></label><br>
-									<input type="radio" ng-model="affectedPerson.lkpBodyPartId"
-										value="Upper body">&nbsp;Upper body<br> <input
-										type="radio" ng-model="affectedPerson.lkpBodyPartId"
-										value="Lower body">&nbsp;Lower body<br> <input
-										type="radio" ng-model="affectedPerson.lkpBodyPartId"
-										value="Internal">&nbsp;Internal<br> <input
-										type="radio" ng-model="affectedPerson.lkpBodyPartId"
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
+										value="Upper body">&nbsp;Upper body<br> 
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
+										value="Lower body">&nbsp;Lower body<br> 
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
+										value="Internal">&nbsp;Internal<br> 
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
 										value="Multiple parts of the body">&nbsp;Multiple
-									parts of the body<br> <input type="radio"
-										ng-model="affectedPerson.lkpBodyPartId"
+										parts of the body<br> 
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
 										value="All parts of the body">&nbsp;All parts of the
-									body<br> <input type="radio"
-										ng-model="affectedPerson.lkpBodyPartId" value="Unknown">&nbsp;Unknown<br>
-									<div class="form-group"
-										ng-show="affectedPerson.lkpBodyPartId == 'Multiple parts of the body' || affectedPerson.lkpBodyPartId == 'Lower body' || affectedPerson.lkpBodyPartId == 'Upper body'">
-										<label for="affectedPerson_lkpGenderId2_{{$index}}"><span
-											class="field-name">Please select the body part most
-												affected:</span></label><select class="form-control"
-											id="affectedPerson_lkpBodyPartId2_{{$index}}"
-											name="affectedPerson_lkpBodyPartId2_{{$index}}"
-											ng-model="affectedPerson.lkpBodyPartId2"
-											ng-show="affectedPerson.lkpBodyPartId == 'Multiple parts of the body'">
-											<option value=51592>Internal</option>
-											<option value=51111>Head</option>
+										body<br> 
+									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
+										value="Unknown">&nbsp;Unknown<br>
+ -->
+									<div class="form-group" data-ng-if="affectedPerson.bodyCategory == 'multipleBody' || affectedPerson.bodyCategory == 'lowerBody' || affectedPerson.bodyCategory == 'upperBody'">
+										<label for="affectedPerson_lkpGenderId2_{{$index}}">
+											<span class="field-name">Please select the body part most affected:</span></label>
+											<select class="form-control"
+												id="affectedPerson_lkpBodyPartId_{{$index}}"
+												name="affectedPerson_lkpBodyPartId_{{$index}}"
+												data-ng-model="affectedPerson.lkpBodyPartId"
+												data-ng-if="affectedPerson.bodyCategory == 'multipleBody'">
+												<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
+<!-- 												<option value=51592>Internal</option>
+												<option value=51111>Head</option>
+												<option value=51588>Face</option>
+												<option value=51587>Eyeball</option>
+												<option value=51585>Ear</option>
+												<option value=51595>Mouth</option>
+												<option value=51596>Neck</option>
+												<option value=51601>Trunk</option>
+												<option value=51599>Shoulder</option>
+												<option value=51584>Arm</option>
+												<option value=51586>Elbow</option>
+												<option value=51602>Wrist</option>
+												<option value=51591>Hand</option>
+												<option value=51589>Finger</option>
+												<option value=51598>Pubic region</option>
+												<option value=51594>Leg</option>
+												<option value=51593>Knee</option>
+												<option value=51583>Ankle</option>
+												<option value=51590>Foot</option>
+												<option value=51600>Toe</option> -->
+											</select>
+										<select class="form-control"
+											id="affectedPerson_lkpBodyPartId_{{$index}}"
+											name="affectedPerson_lkpBodyPartId_{{$index}}"
+											data-ng-model="affectedPerson.lkpBodyPartId"
+											data-ng-if="affectedPerson.bodyCategory == 'lowerBody'">
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+<!-- 											<option value=51598>Pubic region</option>
+											<option value=51594>Leg</option>
+											<option value=51593>Knee</option>
+											<option value=51583>Ankle</option>
+											<option value=51590>Foot</option>
+											<option value=51600>Toe</option> -->
+										</select> 
+										<select class="form-control"
+											id="affectedPerson_lkpBodyPartId_{{$index}}"
+											name="affectedPerson_lkpBodyPartId_{{$index}}"
+											data-ng-model="affectedPerson.lkpBodyPartId"
+											data-ng-if="affectedPerson.bodyCategory == 'upperBody'">
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+<!-- 											<option value=51111>Head</option>
 											<option value=51588>Face</option>
 											<option value=51587>Eyeball</option>
 											<option value=51585>Ear</option>
@@ -332,42 +473,7 @@
 											<option value=51586>Elbow</option>
 											<option value=51602>Wrist</option>
 											<option value=51591>Hand</option>
-											<option value=51589>Finger</option>
-											<option value=51598>Pubic region</option>
-											<option value=51594>Leg</option>
-											<option value=51593>Knee</option>
-											<option value=51583>Ankle</option>
-											<option value=51590>Foot</option>
-											<option value=51600>Toe</option>
-										</select> <select class="form-control"
-											id="affectedPerson_lkpBodyPartId3_{{$index}}"
-											name="affectedPerson_lkpBodyPartId3_{{$index}}"
-											ng-model="affectedPerson.lkpBodyPartId3"
-											ng-show="affectedPerson.lkpBodyPartId == 'Lower body'">
-											<option value=51598>Pubic region</option>
-											<option value=51594>Leg</option>
-											<option value=51593>Knee</option>
-											<option value=51583>Ankle</option>
-											<option value=51590>Foot</option>
-											<option value=51600>Toe</option>
-										</select> <select class="form-control"
-											id="affectedPerson_lkpBodyPartId4_{{$index}}"
-											name="affectedPerson_lkpBodyPartId4_{{$index}}"
-											ng-model="affectedPerson.lkpBodyPartId4"
-											ng-show="affectedPerson.lkpBodyPartId == 'Upper body'">
-											<option value=51111>Head</option>
-											<option value=51588>Face</option>
-											<option value=51587>Eyeball</option>
-											<option value=51585>Ear</option>
-											<option value=51595>Mouth</option>
-											<option value=51596>Neck</option>
-											<option value=51601>Trunk</option>
-											<option value=51599>Shoulder</option>
-											<option value=51584>Arm</option>
-											<option value=51586>Elbow</option>
-											<option value=51602>Wrist</option>
-											<option value=51591>Hand</option>
-											<option value=51589>Finger</option>
+											<option value=51589>Finger</option> -->
 										</select>
 									</div>
 								</div>
@@ -375,14 +481,31 @@
 						</div>
 						<div class="row">
 							<div class="col-md-6 pull-left">
-								<div class="form-group">
+								<fieldset class="chkbxrdio-grp">
+									<legend><span class="field-name">Gender</span> </legend>
+									<div class="radio" data-ng-repeat="obj in lstSex">
+										<label for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpGenderId == obj.id">
+											<input type="radio" ng-model="affectedPerson.lkpGenderId" 
+												name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}" id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")'
+												value="{{obj.id}}" checked>{{obj.name}}
+										</label>
+										<label for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpGenderId != obj.id">
+											<input type="radio" ng-model="affectedPerson.lkpGenderId" 
+												name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}" id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")'
+												value="{{obj.id}}">{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+<!-- 								<div class="form-group">
 									<label for="affectedPerson_lkpGenderId_{{$index}}"><span
 										class="field-name">Gender</span></label><br> <input type="radio"
 										ng-model="affectedPerson.lkpGenderId" value=52393>&nbsp;Male<br>
 									<input type="radio" ng-model="affectedPerson.lkpGenderId"
 										value=52392>&nbsp;Female<br> <input type="radio"
 										ng-model="affectedPerson.lkpGenderId" value=52394>&nbsp;Other<br>
-								</div>
+								</div> -->
 							</div>
 						</div>
 						<div class="row">
@@ -397,18 +520,18 @@
 										ng-change="resetAgeInMonthsAndYears($index)" placeholder=""
 										min=0 max=130 onkeypress="return noEnter(event)" />
 								</div>
-								<div class="form-group" ng-show="affectedPerson.ageRange==0">
-									<label for="affectedPerson_ageMths_temp_{{$index}}"><span
-										class="field-name">Please specify the child's age in
-											months (0-36)</span></label> <input
-										class="form-control age_validation_month_CPS" type="number"
-										id="affectedPerson_ageMths_temp_{{$index}}"
-										name="affectedPerson_ageMths_temp_{{$index}}"
-										ng-model="affectedPerson.ageMths_temp"
-										ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
-										placeholder="" min=0 max=36 onkeypress="return noEnter(event)" />
+								<div class="form-group" ng-show="affectedPerson.ageRange < 4">
+									<label for="affectedPerson_ageMths_temp_{{$index}}">
+										<span class="field-name">Please specify the child's age in
+											months (0-36)</span></label> 
+										<input class="form-control age_validation_month_CPS" type="number"
+											id="affectedPerson_ageMths_temp_{{$index}}"
+											name="affectedPerson_ageMths_temp_{{$index}}"
+											ng-model="affectedPerson.ageMths_temp"
+											ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
+											placeholder="" min=0 max=36 onkeypress="return noEnter(event)" />
 								</div>
-								<div class="form-group" ng-show="affectedPerson.ageRange==1">
+<!-- 								<div class="form-group" ng-show="affectedPerson.ageRange == 1">
 									<label for="affectedPerson_ageMths_temp_{{$index}}"><span
 										class="field-name">Please specify the child's age in
 											months (0-36)</span></label> <input
@@ -440,11 +563,11 @@
 										ng-model="affectedPerson.ageMths_temp"
 										ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
 										placeholder="" min=0 max=36 onkeypress="return noEnter(event)" />
-								</div>
+								</div> -->
 							</div>
 						</div>
 						<div
-							ng-show="{{incident.affectedPersons.affectedPerson.length > 1}}">
+							data-ng-if="incident.totalAffectedPersons.size > 1">
 							<button type="button" ng-disabled="isAutoFill"
 								class="btn btn-lg btn-danger pull-right"
 								confirm-click="deleteAffectedPerson($index)"
@@ -463,7 +586,7 @@
 						</div>
 					</div>
 				</div>
-				<br>
+<!-- 				<br>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -477,9 +600,9 @@
 						</div>
 					</div>
 				</div>
-			</div>
+ -->			</div>
 
-			<script>
+<!-- 			<script>
 				function toggleRadio() {
 					if (document.getElementById('').checked) {
 						document.getElementById('hide').style.display = 'block';
@@ -488,7 +611,7 @@
 					}
 				}
 			</script>
-
+ -->
 			<div id="product">
 
 				<h2>Tell us about the product</h2>
@@ -546,10 +669,6 @@
 					</div>
 				</div>
 
-
-
-
-
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -557,7 +676,7 @@
 									Number</span></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="product_modelNumber" name="product_modelNumber"
-								ng-model="product.modelNumber" rows="1" cols="60" maxlength="50"
+								data-ng-model="product.modelNumber" rows="1" cols="60" maxlength="50"
 								ng-change="copyText(product.modelNumber, 'product_modelNumber')">
                           </textarea>
 							<div class="panel panel-default visible-print">
@@ -565,9 +684,7 @@
 									<p id="product_modelNumber_txt" class="visible-print">{{product.modelNumber}}</p>
 								</div>
 							</div>
-
-
-							<div>
+<!-- 							<div>
 								<label class="required"> <b>Do you have more
 										information on the product or packaging (such as bar code,
 										serial number, certification)? </b><strong class="required">(required)</strong></label>
@@ -578,14 +695,34 @@
 									onclick="javascript:yesnoCheck();" name="yesno" id="noCheck"><br>
 
 							</div>
-
+ -->
 						</div>
 
 					</div>
 				</div>
 
+				<fieldset class="chkbxrdio-grp">
+					<legend class="required"><span class="field-name required">Do you have more
+						information on the product or packaging (such as bar code,
+						serial number, certification)?<strong class="required">(required)</strong></legend>
+					<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+					<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
+						<input type="radio" 
+							name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+							onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+							value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+					</label>
+					<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
+						<input type="radio" 
+							name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+							onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
+					</div>
+				</fieldset>
 
-				<script type="text/javascript">
+
+<!-- 				<script type="text/javascript">
 					function yesnoCheck() {
 						if (document.getElementById('yesCheck').checked) {
 							document.getElementById('ifYes').style.display = 'block';
@@ -594,33 +731,19 @@
 
 					}
 				</script>
-
-
-
-				<div id="ifYes" style="display: none">
-
-
+ -->
+				<div data-ng-if="product.haveMoreProdInfo1 == '1501'">
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_serialNumber"><span
 									class="field-name">Serial Numbers</span></label> <input
 									class="form-control" type="text" id="product_serialNumber"
-									name="product_serialNumber" ng-model="product.serialNumber"
+									name="product_serialNumber" data-ng-model="product.serialNumber"
 									maxlength="45" size="70" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
 					</div>
-
-
-
-
-
-
-
-
-
-
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
@@ -628,9 +751,9 @@
 										Codes</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									msd-elastic id="product_dateCode" name="product_dateCode"
-									ng-model="product.dateCode" rows="1" cols="60" maxlength="50"
+									data-ng-model="product.dateCode" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(product.dateCode, 'product_dateCode')">
-                          </textarea>
+                          		</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="product_dateCode_txt" class="visible-print">{{product.dateCode}}</p>
@@ -643,15 +766,14 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_upc"><span class="field-name">Universal
-										product code or bar code</span></label> <input class="form-control"
+										product code or bar code</span></label> 
+								<input class="form-control"
 									type="text" id="product_upc" name="product_upc"
-									ng-model="product.upc" maxlength="20" size="50"
+									data-ng-model="product.upc" maxlength="20" size="50"
 									onkeypress="return noEnter(event)" />
 							</div>
 						</div>
 					</div>
-
-
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
@@ -660,10 +782,10 @@
 										ULC stickers)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									msd-elastic id="product_certification"
-									name="product_certification" ng-model="product.certification"
+									name="product_certification" data-ng-model="product.certification"
 									maxlength="50"
 									ng-change="copyText(product.certification, 'product_certification')">
-                         </textarea>
+                         		</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="product_certification_txt" class="visible-print">{{product.certification}}</p>
@@ -676,24 +798,39 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_batchNumber"><span
-									class="field-name">Batch Number</span></label> <input
-									class="form-control" type="text" id="product_batchNumber"
-									name="product_batchNumber" ng-model="product.batchNumber"
+									class="field-name">Batch Number</span></label> 
+								<input class="form-control" type="text" id="product_batchNumber"
+									name="product_batchNumber" data-ng-model="product.batchNumber"
 									rows="1" cols="60" maxlength="45" size="70"
 									onkeypress="return noEnter(event)" />
 							</div>
-
-
-
-
-
 						</div>
 					</div>
 				</div>
 			</div>
+			<fieldset class="chkbxrdio-grp">
+				<legend class="required"><span class="field-name required">On the product label,
+						packaging or elsewhere, there is information on the manufacturer
+						of the product. Are you able to provide this information?
+						<strong class="required">(required)</strong></legend>
+				<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+				<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
+					<input type="radio" ng-model="product.haveMoreProdInfo2" 
+						name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+						value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+				</label>
+				<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 != obj.id">
+					<input type="radio" ng-model="product.haveMoreProdInfo2" 
+						name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+						value="{{obj.id}}">&nbsp;{{obj.name}}
+				</label>
+				</div>
+			</fieldset>
 
 
-			<div>
+<!-- 			<div>
 				<label class="required"> <b>On the product label,
 						packaging or elsewhere, there is information on the manufacturer
 						of the product. Are you able to provide this information?</b><strong
@@ -703,9 +840,9 @@
 					name="yesno2" id="noCheck2"><br>
 
 			</div>
+ -->
 
-
-			<script type="text/javascript">
+<!-- 			<script type="text/javascript">
 				function yesnoCheck2() {
 					if (document.getElementById('yesCheck2').checked) {
 						document.getElementById('ifYes2').style.display = 'block';
@@ -714,12 +851,8 @@
 
 				}
 			</script>
-
-			<div id="productLabel">
-
-
-				<div id="ifYes2" style="display: none">
-
+ -->
+			<div id="productLabel" data-ng-if="product.haveMoreProdInfo2 == 1501">
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
@@ -731,7 +864,7 @@
 									ng-model="productLabel.organizationName" rows="1" cols="60"
 									maxlength="60"
 									ng-change="copyText(productLabel.organizationName, 'productLabel_organizationName')">
-                      </textarea>
+                      			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="productLabel_organizationName_txt"
@@ -749,7 +882,7 @@
 									name="productLabel_address" ng-model="productLabel.address"
 									rows="1" cols="60" maxlength="100"
 									ng-change="copyText(productLabel.address, 'productLabel_address')">
-                     </textarea>
+                     			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="productLabel_address_txt" class="visible-print">{{productLabel.address}}</p>
@@ -766,7 +899,7 @@
 									msd-elastic id="productLabel_city" name="productLabel_city"
 									ng-model="productLabel.city" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(productLabel.city, 'productLabel_city')">
-                     </textarea>
+                     			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="productLabel_city_txt" class="visible-print">{{productLabel.city}}</p>
@@ -777,8 +910,8 @@
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<label for="productLabel_postalCode"><span
-									class="field-name">Postal Code</span></label> <input
-									class="form-control" type="text" id="productLabel_postalCode"
+									class="field-name">Postal Code</span></label> 
+								<input class="form-control" type="text" id="productLabel_postalCode"
 									name="productLabel_postalCode"
 									ng-model="productLabel.postalCode" maxlength="10"
 									onkeypress="return noEnter(event)" />
@@ -788,72 +921,70 @@
 
 
 					<div class="row">
-						<div class="col-md-6 pull-left">
+						<fieldset class="col-md-6 chkbxrdio-grp">
+							<legend><span class="field-name required">Country</legend>
+							<div class="radio" data-ng-repeat="obj in lstCountries">
+							<label for="productLabel_country_{{$index}}">
+								<input type="radio" ng-model="productLabel.country" 
+									name="productLabel_country" id="productLabel_country_{{$index}}"
+									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "productLabel.country")'
+									value="{{obj.id}}">&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+					
+<!-- 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="submitter_Country"><span class="field-name">Country</span></label><br>
 								<input type="radio" ng-model="submitter.Country" value="Canada">&nbsp;Canada<br>
 								<input type="radio" ng-model="submitter.Country"
-									value="United States">&nbsp;United States<br> <input
+									value="United States">&nbsp;United States<br> 
+									<input
 									type="radio" ng-model="submitter.Country" value="Other">&nbsp;Other
 							</div>
 						</div>
-					</div>
+ -->					</div>
 
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<div ng-show="submitter.Country=='Other'">
-									<label for="submitter_region"><span class="field-name">Region</span></label>
+								<div ng-show="productLabel.country=='Other'">
+									<label for="productLabel_region"><span class="field-name">Region</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="submitter_region" name="submitter_region"
-										ng-model="submitter.region"
-										ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region, 'submitter_region');"
+										msd-elastic id="productLabel_region" name="submitter_region"
+										ng-model="productLabel.region"
+										ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion'); 
+                                                copyText(productLabel.region, 'productLabel_region');"
 										rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            		</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
 										</div>
 									</div>
 								</div>
-
-
-
-
-
-								<div ng-show="submitter.Country=='Canada'">
-									<label for="submitter_lstProvince"><span
-										class="field-name">Province</span></label> <select
-										class="form-control" id="submitter_lstProvince"
-										name="submitter_lstProvince" ng-model="submitter.lstProvince"
-										ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+								<div ng-show="productLabel.country=='Canada'">
+									<label for="productLabel_lstProvince"><span
+										class="field-name">Province</span></label> 
+										<select class="form-control" id="productLabel_lstProvince"
+											name="productLabel_lstProvince" ng-model="productLabel.lstProvince"
+											ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
 										<option value="">Select Province or Territory</option>
-										<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+										<option ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 									</select>
 								</div>
-								<div ng-show="submitter.Country=='United States'">
-									<label for="submitter_lstState"><span
-										class="field-name">State</span></label> <select class="form-control"
-										id="submitter_lstState" name="submitter_lstState"
-										ng-model="submitter.lstState"
-										ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+								<div ng-show="productLabel.country=='United States'">
+									<label for="productLabel_lstState"><span
+										class="field-name">State</span></label> 
+									<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
+										ng-model="productLabel.lstState"
+										ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
 										<option value="">Select State</option>
-										<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+										<option ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
 									</select>
 								</div>
-
 							</div>
 						</div>
-
-
-
-
-
-
-
-
-
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<label for="whereGotPrdct_website"><span
@@ -863,7 +994,7 @@
 									name="whereGotPrdct_website" ng-model="whereGotPrdct.website"
 									rows="1" cols="60" maxlength="50"
 									ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
-                             </textarea>
+	                             </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
@@ -872,14 +1003,6 @@
 							</div>
 						</div>
 					</div>
-
-
-
-
-
-
-
-
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
@@ -889,7 +1012,7 @@
 									msd-elastic id="productLabel_email" name="productLabel_email"
 									ng-model="productLabel.email" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(productLabel.email, 'productLabel_email')">
-                     </textarea>
+			                    </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="productLabel_email_txt" class="visible-print">{{productLabel.email}}</p>
@@ -909,42 +1032,72 @@
 							</div>
 						</div>
 					</div>
-
-				</div>
-
 			</div>
 
 			<div id="whereGotPrdct">
+			<fieldset class="chkbxrdio-grp">
+				<legend class="required"><span class="field-name required">Are you able to provide
+							information on where the product was purchased?</b><strong
+						class="required">(required) </strong></legend>
+				<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+				<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
+					<input type="radio" ng-model="product.haveMoreProdInfo3" 
+						name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+						value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+				</label>
+				<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 != obj.id">
+					<input type="radio" ng-model="product.haveMoreProdInfo3" 
+						name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+						value="{{obj.id}}">&nbsp;{{obj.name}}
+				</label>
+				</div>
+			</fieldset>
 
 				<div>
-					<label class="required"> <b>Are you able to provide
+<!-- 					<label class="required"> <b>Are you able to provide
 							information on where the product was purchased?</b><strong
 						class="required">(required) </strong></label> <br> Yes <input
 						type="radio" onclick="javascript:yesnoCheck3();" name="yesno3"
 						id="yesCheck3"> No <input type="radio"
 						onclick="javascript:yesnoCheck3();" name="yesno3" id="noCheck3"><br>
-
+ -->
 
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="whereGotPrdct_lkpContactContextId" class="required"><span
 									class="field-name">Where was the product purchased?</span><br />
-									<strong class="required">(required)</strong></label> <select
-									class="form-control" id="whereGotPrdct_lkpContactContextId"
+									<strong class="required">(required)</strong></label> 
+								<select class="form-control" id="whereGotPrdct_lkpContactContextId"
 									name="whereGotPrdct_lkpContactContextId"
-									ng-model="whereGotPrdct.lkpContactContextId">
-									<option value="">Select From whom did you get the
-										product</option>
-									<option ng-repeat="obj in lstPrdctFrmWhmConsumer"
-										value="{{obj.id}}">{{obj.name}}</option>
+									data-ng-model="whereGotPrdct.lkpContactContextId">
+									<option value="">Select From whom did you get the product</option>
+									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 
 							<div class="form-group"
-								ng-show="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
-								Purchased new <input type="radio" name="purchased" id="purnew"><br>
-								Purchased used <input type="radio" name="purchased" id="purused"><br>
+								data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
+			<fieldset class="chkbxrdio-grp">
+				<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
+					<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
+						<input type="radio" ng-model="whereGotPrdct.newUsedProd" 
+							name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+							value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+					</label>
+					<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd != obj.id">
+						<input type="radio" ng-model="whereGotPrdct.newUsedProd" 
+							name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
+				</div>
+			</fieldset>
+<!-- 								Purchased new <input type="radio" name="purchased" id="purnew"><br>
+								Purchased used <input type="radio" name="purchased" id="purused"><br> -->
 							</div>
 
 
@@ -957,8 +1110,8 @@
 									class="field-name">When was the product acquired (may be
 										approximate) </span><span class="datepicker-format">(<abbr
 										title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-								</span></label> <input class="form-control"
-									id="whereGotPrdct_acquiredProductDate"
+								</span></label> 
+								<input class="form-control" id="whereGotPrdct_acquiredProductDate"
 									name="whereGotPrdct_acquiredProductDate"
 									ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker
 									type="date" data-rule-dateISO="true"
@@ -969,7 +1122,7 @@
 
 
 
-					<script type="text/javascript">
+<!-- 					<script type="text/javascript">
 						function yesnoCheck3() {
 							if (document.getElementById('yesCheck3').checked) {
 								document.getElementById('ifYes3').style.display = 'block';
@@ -977,9 +1130,9 @@
 								document.getElementById('ifYes3').style.display = 'none';
 
 						}
-					</script>
+					</script> -->
 
-					<div id="ifYes3" style="display: none">
+					<div data-ng-if="product.haveMoreProdInfo3 == 1501">
 
 						<div class="row">
 							<div class="col-md-6 pull-left">
@@ -992,7 +1145,7 @@
 										ng-model="whereGotPrdct.organizationName" rows="1" cols="60"
 										maxlength="60"
 										ng-change="copyText(whereGotPrdct.organizationName, 'whereGotPrdct_organizationName')">
-                          </textarea>
+		                            </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="whereGotPrdct_organizationName_txt"
@@ -1010,7 +1163,7 @@
 										name="whereGotPrdct_address" ng-model="whereGotPrdct.address"
 										rows="1" cols="60" maxlength="100"
 										ng-change="copyText(whereGotPrdct.address, 'whereGotPrdct_address')">
-                         </textarea>
+		                            </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="whereGotPrdct_address_txt" class="visible-print">{{whereGotPrdct.address}}</p>
@@ -1029,7 +1182,7 @@
 										ng-model="whereGotPrdct.city" rows="1" cols="60"
 										maxlength="50"
 										ng-change="copyText(whereGotPrdct.city, 'whereGotPrdct_city')">
-                         </textarea>
+                         		    </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="whereGotPrdct_city_txt" class="visible-print">{{whereGotPrdct.city}}</p>
@@ -1053,32 +1206,50 @@
 
 						<div class="row">
 							<div class="col-md-6 pull-left">
-								<div class="form-group">
+								<fieldset class="chkbxrdio-grp">
+									<legend><span class="field-name">Country</span></legend>
+									<div class="radio" data-ng-repeat="obj in lstCountries">
+										<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country == obj.id">
+											<input type="radio" data-ng-model="whereGotPrdct.country" 
+												name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+												value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+										</label>
+										<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country != obj.id">
+											<input type="radio" data-ng-model="whereGotPrdct.country" 
+												name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+												value="{{obj.id}}">&nbsp;{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+							
+<!-- 								<div class="form-group">
 									<label for="submitter_Country"><span class="field-name">Country</span></label><br>
 									<input type="radio" ng-model="submitter.Country2"
 										value="Canada">&nbsp;Canada<br> <input
 										type="radio" ng-model="submitter.Country2"
 										value="United States">&nbsp;United States<br> <input
 										type="radio" ng-model="submitter.Country2" value="Other">&nbsp;Other
-								</div>
+								</div> -->
 							</div>
 						</div>
 
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
-									<div ng-show="submitter.Country2=='Other'">
-										<label for="submitter_region"><span class="field-name">Region</span></label>
+									<div ng-show="whereGotPrdct.country=='Other'">
+										<label for="whereGotPrdct_region"><span class="field-name">Region</span></label>
 										<textarea class="form-control word-wrap hidden-print"
-											msd-elastic id="submitter_region" name="submitter_region"
-											ng-model="submitter.region2"
-											ng-change="populateObjectProperty('submitter.region2', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region2, 'submitter_region');"
+											msd-elastic id="whereGotPrdct_region" name="submitter_region"
+											ng-model="whereGotPrdct.region"
+											ng-change="populateObjectProperty('submitter.region2', 'whereGotPrdct.provinceRegion'); 
+                                                copyText(whereGotPrdct.region, 'whereGotPrdct_region');"
 											rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            			</textarea>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
-												<p id="submitter_region_txt" class="visible-print">{{submitter.region2}}</p>
+												<p id="whereGotPrdct_region_txt" class="visible-print">{{whereGotPrdct.region}}</p>
 											</div>
 										</div>
 									</div>
@@ -1087,23 +1258,23 @@
 
 
 
-									<div ng-show="submitter.Country2=='Canada'">
+									<div ng-show="whereGotPrdct.country == 'Canada'">
 										<label for="submitter_lstProvince"><span
-											class="field-name">Province</span></label> <select
-											class="form-control" id="submitter_lstProvince"
-											name="submitter_lstProvince"
-											ng-model="submitter.lstProvince2"
-											ng-change="populateObjectProperty('submitter.lstProvince2', 'submitter.provinceRegion')">
+											class="field-name">Province</span></label> 
+										<select class="form-control" id="submitter_lstProvince"
+											name="whereGotPrdct_lstProvince"
+											ng-model="whereGotPrdct.lstProvince"
+											ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
 											<option value="">Select Province or Territory</option>
 											<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
-									<div ng-show="submitter.Country2=='United States'">
-										<label for="submitter_lstState"><span
-											class="field-name">State</span></label> <select class="form-control"
-											id="submitter_lstState" name="submitter_lstState"
-											ng-model="submitter.lstState2"
-											ng-change="populateObjectProperty('submitter.lstState2', 'submitter.provinceRegion')">
+									<div ng-show="whereGotPrdct.country == 'United States'">
+										<label for="whereGotPrdct_lstState"><span
+											class="field-name">State</span></label> 
+										<select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
+											ng-model="whereGotPrdct.lstState"
+											ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
 											<option value="">Select State</option>
 											<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 										</select>
@@ -1129,7 +1300,7 @@
 										name="whereGotPrdct_website" ng-model="whereGotPrdct.website"
 										rows="1" cols="60" maxlength="50"
 										ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
-                             </textarea>
+                             		</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
@@ -1152,7 +1323,7 @@
 										name="whereGotPrdct_email" ng-model="whereGotPrdct.email"
 										rows="1" cols="60" maxlength="50"
 										ng-change="copyText(whereGotPrdct.email, 'whereGotPrdct_email')">
-                         </textarea>
+                         			</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="whereGotPrdct_email_txt" class="visible-print">{{whereGotPrdct.email}}</p>
@@ -1163,8 +1334,8 @@
 							<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="whereGotPrdct_telephoneNumber"><span
-										class="field-name">Telephone (including area code)</span></label> <input
-										class="form-control" type="tel"
+										class="field-name">Telephone (including area code)</span></label> 
+									<input class="form-control" type="tel"
 										id="whereGotPrdct_telephoneNumber"
 										name="whereGotPrdct_telephoneNumber"
 										ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
@@ -1205,7 +1376,7 @@
 								ng-model="submitter.personName" rows="1" cols="60"
 								maxlength="50"
 								ng-change="copyText(submitter.personName, 'submitter_personName')">
-                      </textarea>
+                      		</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
@@ -1215,39 +1386,46 @@
 					</div>
 				</div>
 
-
-
-
-
-
-
-
-
-
-
-
-
 				<div class="row">
 					<div class="col-md-6 pull-left">
-						<div class="form-group">
+						<fieldset class="chkbxrdio-grp">
+							<legend class="required"><span class="field-name">Preferred method of contact </span><strong
+								class="required">(required) </strong></legend>
+							<div class="radio" data-ng-repeat="obj in lstPreferredMethods">
+							<label for="submitter_preferredMethod_{{$index}}" data-ng-if="submitter.preferredMethod == obj.id">
+								<input type="radio" ng-model="submitter.preferredMethod" 
+									name="submitter_preferredMethod" id="submitter_preferredMethod_{{$index}}"
+									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
+									value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+							</label>
+							<label for="submitter_preferredMethod_{{$index}}" data-ng-if="submitter.preferredMethod != obj.id">
+								<input type="radio" ng-model="submitter.preferredMethod" 
+									name="submitter_preferredMethod" id="submitter_preferredMethod_{{$index}}"
+									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
+									value="{{obj.id}}">&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+					
+<!-- 						<div class="form-group">
 							<label for="new_methodOfContact" class="required"><span
 								class="field-name">Preferred method of contact </span><strong
 								class="required">(required) </strong></label><br> <input
 								type="radio" ng-model="new.methodOfContact" value="a@a.com">&nbsp;Email<br>
 							<input type="radio" ng-model="new.methodOfContact"
 								value="6131112222">&nbsp;Telephone
-						</div>
+						</div> -->
 					</div>
 				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group" ng-show="new.methodOfContact == 'a@a.com'">
-							<label for="submitter_email" class="required"><span
-								class="field-name">Email </span><strong class="required">(required)
-							</strong></label> <input class="form-control" type="text" id="submitter_email"
+				<div class="row"  data-ng-if="submitter.preferredMethod == 'email'">
+					<div class="col-md-12 pull-left">
+						<div class="form-group">
+							<label for="submitter_email" class="required">
+								<span class="field-name">Email </span><strong class="required">(required)
+							</strong></label> 
+							<input class="form-control" type="text" id="submitter_email"
 								name="submitter_email" ng-model="submitter.email" maxlength="50"
-								size="70"
-								ng-change="copyText(submitter.email, 'submitter_email')"
+								size="70" ng-change="copyText(submitter.email, 'submitter_email')"
 								onkeypress="return noEnter(event)" />
 
 							<div class="panel panel-default visible-print">
@@ -1255,18 +1433,13 @@
 									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
 								</div>
 							</div>
-
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group"
-							ng-show="new.methodOfContact == '6131112222'">
-							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Telephone (including area code) </span> <strong
-								class="required">(required)</strong></label><input class="form-control"
-								type="tel" id="submitter_telephoneNumber"
+					<div class="col-md-12 pull-left">
+						<div class="form-group">
+							<label for="submitter_telephoneNumber"><span
+								class="field-name">Telephone (including area code) </span></label>
+							<input class="form-control" type="tel" id="submitter_telephoneNumber"
 								name="submitter_telephoneNumber"
 								ng-model="submitter.telephoneNumber" maxlength="50" size="70"
 								ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
@@ -1277,68 +1450,45 @@
 									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
 								</div>
 							</div>
-
-
 						</div>
 					</div>
 				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group"
-							ng-show="new.methodOfContact == '6131112222'">
-							<label for="submitter_email2"><span class="field-name">Email</span></label><input
-								class="form-control" type="text" id="submitter_email2"
-								name="submitter_email2" ng-model="submitter.email2"
+				<div class="row" data-ng-if="submitter.preferredMethod == 'phone'">
+					<div class="col-md-12 pull-left">
+						<div class="form-group">
+							<label for="submitter_telephoneNumber" class="required"><span
+								class="field-name">Telephone (including area code) </span> <strong
+								class="required">(required)</strong></label>
+							<input class="form-control" type="tel" id="submitter_telephoneNumber"
+								name="submitter_telephoneNumber"
+								ng-model="submitter.telephoneNumber" maxlength="50" size="70"
+								ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
+								onkeypress="return noEnter(event)" />
+
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-12 pull-left">
+						<div class="form-group">
+							<label for="submitter_email"><span class="field-name">Email</span></label><input
+								class="form-control" type="text" id="submitter_email"
+								name="submitter_email" ng-model="submitter.email"
 								maxlength="50" size="70"
-								ng-change="copyText(submitter.email2, 'submitter_email2')"
+								ng-change="copyText(submitter.email, 'submitter_email')"
 								onkeypress="return noEnter(event)" />
 
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
-									<p id="submitter_email_txt2" class="visible-print">{{submitter.email2}}</p>
+									<p id="submitter_email_txt" class="visible-print">{{submitter.email2}}</p>
 								</div>
 							</div>
-
-
 						</div>
 					</div>
 				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group" ng-show="new.methodOfContact == 'a@a.com'">
-							<label for="submitter_telephoneNumber2"><span
-								class="field-name">Telephone (including area code)</span></label> <input
-								class="form-control" type="tel" id="submitter_telephoneNumber2"
-								name="submitter_telephoneNumber2"
-								ng-model="submitter.telephoneNumber2" maxlength="50" size="70"
-								ng-change="copyText(submitter.telephoneNumber2, 'submitter_telephoneNumber2')"
-								onkeypress="return noEnter(event)" />
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_telephoneNumber_txt2" class="visible-print">{{submitter.telephoneNumber2}}</p>
-								</div>
-							</div>
-
-
-						</div>
-					</div>
-				</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -1351,7 +1501,24 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<fieldset class="col-md-6 chkbxrdio-grp">
+						<legend><span class="field-name">Country</span></legend>
+						<div class="radio" data-ng-repeat="obj in lstCountries">
+						<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
+							<input type="radio" ng-model="submitter.country" 
+								name="submitter_country" id="submitter_country_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+						</label>
+						<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
+							<input type="radio" ng-model="submitter.country" 
+								name="submitter_country" id="submitter_country_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+								value="{{obj.id}}">&nbsp;{{obj.name}}
+						</label>
+						</div>
+					</fieldset>
+<!-- 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_Country"><span class="field-name">Country</span></label><br>
 							<input type="radio" ng-model="submitter.Country" value="Canada">&nbsp;Canada<br>
@@ -1359,12 +1526,12 @@
 								value="United States">&nbsp;United States<br> <input
 								type="radio" ng-model="submitter.Country" value="Other">&nbsp;Other
 						</div>
-					</div>
+					</div> -->
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div ng-show="submitter.Country=='Other'">
+							<div ng-show="submitter.country=='Other'">
 								<label for="submitter_region"><span class="field-name">Region</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									msd-elastic id="submitter_region" name="submitter_region"
@@ -1372,7 +1539,7 @@
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            	</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
@@ -1387,41 +1554,35 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 
-							<div ng-show="submitter.Country=='Canada'">
+							<div ng-show="submitter.country=='Canada'">
 								<label for="submitter_lstProvince"><span
 									class="field-name">Province</span></label> <select class="form-control"
 									id="submitter_lstProvince" name="submitter_lstProvince"
 									ng-model="submitter.lstProvince"
 									ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<option value="">Select Province or Territory</option>
-									<option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+									<option ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
-							<div ng-show="submitter.Country=='United States'">
+							<div ng-show="submitter.country=='United States'">
 								<label for="submitter_lstState"><span class="field-name">State</span></label>
 								<select class="form-control" id="submitter_lstState"
 									name="submitter_lstState" ng-model="submitter.lstState"
 									ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 									<option value="">Select State</option>
-									<option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+									<option ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
-
-
-
 						</div>
 					</div>
 				</div>
-
-
-
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_lkpReltnshpAffctdPrsnId"><span
 								class="field-name">Relationship to injured / involved
-									person</span></label> <select class="form-control"
-								id="submitter_lkpReltnshpAffctdPrsnId"
+									person</span></label> 
+							<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId"
 								name="submitter_lkpReltnshpAffctdPrsnId"
 								ng-model="submitter.lkpReltnshpAffctdPrsnId">
 								<option value="">Select Relationship to injured /
@@ -1436,8 +1597,28 @@
 
 
 				<div class="row">
+ 					<div class="col-md-6 pull-left">
+ 					<fieldset class="chkbxrdio-grp">
+						<legend><span class="field-name">Have you reported this incident to the
+									manufacturer or retail store</span></legend>
+						<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo">
+						<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
+							<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+								name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+						</label>
+						<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
+							<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+								name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+								value="{{obj.id}}">&nbsp;{{obj.name}}
+						</label>
+						</div>
+					</fieldset>
+					</div>
 
-					<div class="col-md-6 pull-left">
+<!-- 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="admin_lkpReportedIncidentId"><span
 								class="field-name">Have you reported this incident to the
@@ -1448,8 +1629,28 @@
 								type="radio" ng-model="admin.lkpReportedIncidentId"
 								value="52429">&nbsp;Yes - Retailer<br>
 						</div>
+					</div> -->
+ 					<div class="col-md-6 pull-left">
+ 					<fieldset class="chkbxrdio-grp">
+						<legend><span class="field-name">How did you become aware of Consumer
+									Product Incident Reports</span></legend>
+						<div class="radio" data-ng-repeat="obj in lstAwarePrograms">
+						<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
+							<input type="radio" ng-model="admin.lkpHowAwareIncdtId" 
+								name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+						</label>
+						<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId != obj.id">
+							<input type="radio" ng-model="admin.lkpHowAwareIncdtId" 
+								name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+								value="{{obj.id}}">&nbsp;{{obj.name}}
+						</label>
+						</div>
+					</fieldset>
 					</div>
-					<div class="col-md-6 pull-right">
+<!-- 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="admin_lkpHowAwareIncdtId"><span
 								class="field-name">How did you become aware of Consumer
@@ -1464,7 +1665,7 @@
 							Promotion e.g. Teddybear Picnic<br> <input type="radio"
 								ng-model="admin.lkpHowAwareIncdtId" value="941">&nbsp;Other<br>
 						</div>
-					</div>
+					</div> -->
 
 				</div>
 			</div>

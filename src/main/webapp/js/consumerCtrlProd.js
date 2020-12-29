@@ -175,14 +175,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstIncidentType = [
-		{"id": "52121", "name": "Death"},
-		{"id": "52122", "name": "Serious Injury"},
+		{"id": "52128", "name": "No Injury"},
+//		{"id": "52122", "name": "Serious Injury"},
 		{"id": "52123", "name": "Injury"},
-		{"id": "52124", "name": "Product Defect"},
-		{"id": "52125", "name": "Incorrect/Insufficient Information"},
-		{"id": "52126", "name": "Recall"},
-		{"id": "52127", "name": "Property Damage"},
-		{"id": "52128", "name": "Incident, No Injury"},
+		{"id": "52121", "name": "Death"},
+//		{"id": "52124", "name": "Product Defect"},
+//		{"id": "52125", "name": "Incorrect/Insufficient Information"},
+		{"id": "52126", "name": "Recalled product(s)"},
+//		{"id": "52127", "name": "Property Damage"},
 		{"id": "52129", "name": "Other"}
 		];
 
@@ -200,24 +200,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstInjury = [
 		{"id": "52135", "name": "No Injury"},
-		{"id": "52136", "name": "Amputation"},
+//		{"id": "52136", "name": "Amputation"},
 		{"id": "52138", "name": "Bruise/Abrasion/Contusion/Pinching"},
 		{"id": "52139", "name": "Burn/Scald"},
-		{"id": "52151", "name": "Choking"},
-		{"id": "52140", "name": "Concussion"},
+//		{"id": "52151", "name": "Choking"},
+//		{"id": "52140", "name": "Concussion"},
 		{"id": "52141", "name": "Cut/Laceration"},
-		{"id": "52144", "name": "Dislocation"},
-		{"id": "52145", "name": "Drowning"},
-		{"id": "52146", "name": "Electric Shock"},
-		{"id": "52137", "name": "Fracture"},
-		{"id": "511050", "name": "Inflammation/Irritation/Dermatitis"},
-		{"id": "52152", "name": "Ingested Object"},
-		{"id": "52148", "name": "Internal Organ Injury"},
-		{"id": "52147", "name": "Piercing/puncturing/penetration"},
+//		{"id": "52144", "name": "Dislocation"},
+//		{"id": "52145", "name": "Drowning"},
+//		{"id": "52146", "name": "Electric Shock"},
+//		{"id": "52137", "name": "Fracture"},
+//		{"id": "511050", "name": "Inflammation/Irritation/Dermatitis"},
+//		{"id": "52152", "name": "Ingested Object"},
+//		{"id": "52148", "name": "Internal Organ Injury"},
+//		{"id": "52147", "name": "Piercing/puncturing/penetration"},
 		{"id": "52153", "name": "Poisoning"},
-		{"id": "52157", "name": "Strain / Sprain"},
-		{"id": "52149", "name": "Strangulation"},
-		{"id": "511051", "name": "Suffocation"},
+//		{"id": "52157", "name": "Strain / Sprain"},
+//		{"id": "52149", "name": "Strangulation"},
+//		{"id": "511051", "name": "Suffocation"},
 		{"id": "52158", "name": "Other/Not Stated"}
 		];
 
@@ -246,13 +246,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstTreatment = [
 		{"id": "52299", "name": "None"},
-		{"id": "52300", "name": "First Aid"},
-		{"id": "52301", "name": "Provincial Health Care Info Service"},
-		{"id": "52302", "name": "Poison Control Centre"},
-		{"id": "52303", "name": "Family Doctor"},
-		{"id": "52304", "name": "Hospital-Emergency Room"},
 		{"id": "52305", "name": "Hospital-Other"},
-		{"id": "52306", "name": "Other Medical Professional"},
+		{"id": "52304", "name": "Hospital-Emergency Room"},
+		{"id": "52303", "name": "Family Doctor"},
+		{"id": "52300", "name": "First Aid"},
+//		{"id": "52301", "name": "Provincial Health Care Info Service"},
+//		{"id": "52302", "name": "Poison Control Centre"},
+//		{"id": "52306", "name": "Other Medical Professional"},
 		{"id": "52307", "name": "Other"},
 		{"id": "52308", "name": "Unknown"}
 		];
@@ -270,29 +270,38 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52308", "name": "Inconnu"}
 		];
 
+	$scope.lstBodyCategory = [
+		{"id": "upperBody", "name": "Upper body"},
+		{"id": "lowerBody", "name": "Lower body"},
+		{"id": "internal", "name": "Internal"},
+		{"id": "multipleBody", "name": "Multiple parts of the body"},
+		{"id": "allBody", "name": "All parts of the body"},
+		{"id": "unknownBody", "name": "Unknown"}
+	];
 	$scope.lstBodyPart = [
-		{"id": "51581", "name": "25-50% of body"},
-		{"id": "51582", "name": "All parts of the body"},
-		{"id": "51583", "name": "Ankle"},
-		{"id": "51584", "name": "Arm"},
-		{"id": "51585", "name": "Ear"},
-		{"id": "51586", "name": "Elbow"},
-		{"id": "51587", "name": "Eyeball"},
-		{"id": "51588", "name": "Face (including eyelid, eye area and nose)"},
-		{"id": "51589", "name": "Finger"},
-		{"id": "51590", "name": "Foot"},
-		{"id": "51591", "name": "Hand"},
-		{"id": "51592", "name": "Internal (use with aspiration and ingestion)"},
-		{"id": "51593", "name": "Knee"},
-		{"id": "51594", "name": "Leg"},
-		{"id": "51595", "name": "Mouth"},
-		{"id": "51596", "name": "Neck"},
-		{"id": "51598", "name": "Pubic Region"},
-		{"id": "51599", "name": "Shoulder (including clavicle, collarbone)"},
-		{"id": "51600", "name": "Toe"},
-		{"id": "51601", "name": "Trunk"},
-		{"id": "51602", "name": "Wrist"},
-		{"id": "51597", "name": "Not Recorded"}
+		{"id": "51592", "name": "Internal (use with aspiration and ingestion)", "part": "upperBody"},
+		{"id": "51588", "name": "Face (including eyelid, eye area and nose)", "part": "upperBody"},
+		{"id": "51587", "name": "Eyeball", "part": "upperBody"},
+		{"id": "51585", "name": "Ear", "part": "upperBody"},
+		{"id": "51595", "name": "Mouth", "part": "upperBody"},
+		{"id": "51596", "name": "Neck", "part": "upperBody"},
+		{"id": "51601", "name": "Trunk", "part": "upperBody"},
+		{"id": "51599", "name": "Shoulder (including clavicle, collarbone)", "part": "upperBody"},
+		{"id": "51584", "name": "Arm", "part": "upperBody"},
+		{"id": "51586", "name": "Elbow", "part": "upperBody"},
+		{"id": "51602", "name": "Wrist", "part": "upperBody"},
+		{"id": "51591", "name": "Hand", "part": "upperBody"},
+		{"id": "51589", "name": "Finger", "part": "upperBody"},
+
+		{"id": "51594", "name": "Leg", "part": "lowerBody"},
+		{"id": "51598", "name": "Pubic Region", "part": "lowerBody"},
+		{"id": "51593", "name": "Knee", "part": "lowerBody"},
+//		{"id": "51581", "name": "25-50% of body"},
+//		{"id": "51582", "name": "All parts of the body"},
+		{"id": "51583", "name": "Ankle", "part": "lowerBody"},
+		{"id": "51590", "name": "Foot", "part": "lowerBody"},
+		{"id": "51600", "name": "Toe", "part": "lowerBody"},
+//		{"id": "51597", "name": "Not Recorded"}
 		];
 
 	$scope.lstBodyPartF = [
@@ -443,6 +452,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52428", "name": "Oui - fabricant"},
 		{"id": "52429", "name": "Oui - détaillant"}
 		];
+	$scope.lstDocumentTypesFd= [
+	    {"id": "531067", "name": "Response to Deficiency"},                
+	    {"id": "531068", "name": "Submission Package"}
+	];
+	$scope.lstProdNewUsed= [
+	    {"id": "purchasedNew", "name": "Purchased new"},                
+	    {"id": "purchasedUsed", "name": "Purchased used"}
+	];
+	$scope.lstPreferredMethods= [
+	    {"id": "email", "name": "Email"},                
+	    {"id": "phone", "name": "Telephone"}
+	];
+	
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
 
 	//----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
@@ -475,6 +497,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+
+			$scope.noDocumentType="1";
 
 			// Start: handle adding/removing documents  
 			$scope.fileCheckingError=[{'errorMessage':''}];
@@ -588,8 +612,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 
 			//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-			$scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
-				if (index == 0) {
+			$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, index) {
+				$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
+				if ($scope.incidentPersonIdx == 0) {
 					var caseSubTypeValue="";
 					//Death
 					if(valueFrom=="52121")
@@ -641,11 +666,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						caseSubTypeValue="";
 					}		
 					commonCtrlMethods.populateObjectPropertyByValue(caseSubTypeValue, valueTo, $scope);
+					$scope.$apply();
 				}
 			};
-
+			$scope.populatePersonOtherTypeByRadioBtn = function (value, valueTo) {
+				$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx][valueTo] = value;
+				$scope.$apply();
+			};
 			$scope.populateObjectProperty= function (valueFrom, valueTo) {
 				commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+			};
+			$scope.populatePropertyByValue= function (value, valueTo) {
+				commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
+				$scope.$apply();
 			};
 
 			$scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
@@ -682,9 +715,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 				{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
-			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08";
+			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08.B";
 
-			$scope.repeatSections = ['incident.affectedPersons.affectedPerson'];
+			$scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
 			$scope.formDataChange = function() {
 				var language = $( "html" ).attr("lang");
@@ -734,9 +767,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.submission.lkpCaseTypeId=51605;
 				$scope.submission.subjectDefId=1; 
 				$scope.submission.lkpSubmissionTypeId=1531;
-				//testing for submit
-				$scope.submission.lkpCaseSubtypeId=51627;
-				//
 				$scope.report.lkpPurposeId=545629;
 				$scope.submitter.lkpContactContextId=51746;
 				$scope.productLabel.lkpContactContextId=51765;
