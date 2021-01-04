@@ -379,16 +379,16 @@
 						 		<fieldset class="chkbxrdio-grp">
 									<legend><span class="field-name">What part of the body was injured?</span> </legend>
 									<div class="radio" data-ng-repeat="obj in lstBodyCategory">
-										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.bodyCategory == obj.id">
-											<input type="radio" data-ng-model="affectedPerson.bodyCategory" 
+										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
+											<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
 												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "affectedPerson.bodyCategory")'
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
 												value="{{obj.id}}" checked>{{obj.name}}
 										</label>
-										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.bodyCategory != obj.id">
-											<input type="radio" data-ng-model="affectedPerson.bodyCategory" 
+										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
+											<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
 												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "affectedPerson.bodyCategory")'
+												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
 												value="{{obj.id}}">{{obj.name}}
 										</label>
 									</div>
@@ -412,14 +412,14 @@
 									<input type="radio" ng-model="affectedPerson.lkpBodyPartId1"
 										value="Unknown">&nbsp;Unknown<br>
  -->
-									<div class="form-group" data-ng-if="affectedPerson.bodyCategory == 'multipleBody' || affectedPerson.bodyCategory == 'lowerBody' || affectedPerson.bodyCategory == 'upperBody'">
+									<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody' || affectedPerson.lkpBodyCategory == 'lowerBody' || affectedPerson.lkpBodyCategory == 'upperBody'">
 										<label for="affectedPerson_lkpGenderId2_{{$index}}">
 											<span class="field-name">Please select the body part most affected:</span></label>
 											<select class="form-control"
 												id="affectedPerson_lkpBodyPartId_{{$index}}"
 												name="affectedPerson_lkpBodyPartId_{{$index}}"
 												data-ng-model="affectedPerson.lkpBodyPartId"
-												data-ng-if="affectedPerson.bodyCategory == 'multipleBody'">
+												data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody'">
 												<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
 <!-- 												<option value=51592>Internal</option>
 												<option value=51111>Head</option>
@@ -446,7 +446,7 @@
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.bodyCategory == 'lowerBody'">
+											data-ng-if="affectedPerson.lkpBodyCategory == 'lowerBody'">
 											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
 <!-- 											<option value=51598>Pubic region</option>
 											<option value=51594>Leg</option>
@@ -459,7 +459,7 @@
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.bodyCategory == 'upperBody'">
+											data-ng-if="affectedPerson.lkpBodyCategory == 'upperBody'">
 											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
 <!-- 											<option value=51111>Head</option>
 											<option value=51588>Face</option>
