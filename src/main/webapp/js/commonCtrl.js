@@ -2134,7 +2134,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var currentUrl = window.location;
 						var protocol = window.location.protocol;
 						var host = window.location.host;
-
 						var paramTemp = window.location.search;
 						if(paramTemp == '?t=report_a')
 							paramTemp = "a";
