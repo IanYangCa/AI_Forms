@@ -90,7 +90,7 @@
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont">Consumer incident reporting form</h1>
-	<div class="wb-frmvld" common-message-display set-text-consum>
+	<div class="wb-frmvld" data-common-message-display data-set-text-consum>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
@@ -221,7 +221,7 @@
 
 				<div class="panel panel-primary"
 					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index; incidentPersonIdx=$index; incidentAffectedPerson = affectedPerson;"
-					on-finish-render-affected-persons>
+					data-on-finish-render-affected-persons>
 					<div class="panel-heading">
 						<h3 class="panel-title">Person {{$index + 1}}</h3>
 					</div>
@@ -238,7 +238,7 @@
 										<small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small>
 									</div>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="incident_incidentDescription"
+										data-msd-elastic id="incident_incidentDescription"
 										name="incident_incidentDescription"
 										data-ng-model="incident.incidentDescription" data-ng-trim="false"
 										placeholder="Describe the Incident" required
@@ -266,7 +266,7 @@
 										id="affectedPerson_incidentExperiencedDate_{{$index}}"
 										name="affectedPerson_incidentExperiencedDate_{{$index}}"
 										data-ng-model="affectedPerson.incidentExperiencedDate"
-										hcform-datepicker type="date" data-rule-dateISO="true"
+										data-hcform-datepicker type="date" data-rule-dateISO="true"
 										required onkeypress="return noEnter(event)" />
 								</div>
 							</div>
@@ -621,7 +621,7 @@
 							<label for="product_productBrandName" class="required"><span
 								class="field-name">What is the brand and name of the
 									product?</span> <strong class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="product_productBrandName" name="product_productBrandName"
 								data-ng-model="product.productBrandName" required rows="1" cols="60"
 								maxlength="100"
@@ -650,10 +650,10 @@
 							</p>
 
 
-							<div id="characterRemaining">
+							<div id="characterRemaining1">
 								<small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small>
 							</div>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="product_productDescription"
 								name="product_productDescription"
 								data-ng-model="product.productDescription" data-ng-trim="false" required
@@ -674,7 +674,7 @@
 						<div class="form-group">
 							<label for="product_modelNumber"><span class="field-name">Model
 									Number</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="product_modelNumber" name="product_modelNumber"
 								data-ng-model="product.modelNumber" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(product.modelNumber, 'product_modelNumber')">
@@ -750,7 +750,7 @@
 								<label for="product_dateCode"><span class="field-name">Date
 										Codes</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="product_dateCode" name="product_dateCode"
+									data-msd-elastic id="product_dateCode" name="product_dateCode"
 									data-ng-model="product.dateCode" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(product.dateCode, 'product_dateCode')">
                           		</textarea>
@@ -781,7 +781,7 @@
 									class="field-name">Certification / Standards (e.g. CSA,
 										ULC stickers)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="product_certification"
+									data-msd-elastic id="product_certification"
 									name="product_certification" data-ng-model="product.certification"
 									maxlength="50"
 									data-ng-change="copyText(product.certification, 'product_certification')">
@@ -859,7 +859,7 @@
 								<label for="productLabel_organizationName"><span
 									class="field-name">Manufacturer name</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="productLabel_organizationName"
+									data-msd-elastic id="productLabel_organizationName"
 									name="productLabel_organizationName"
 									data-ng-model="productLabel.organizationName" rows="1" cols="60"
 									maxlength="60"
@@ -878,7 +878,7 @@
 								<label for="productLabel_address"><span
 									class="field-name">Address (number and street)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="productLabel_address"
+									data-msd-elastic id="productLabel_address"
 									name="productLabel_address" data-ng-model="productLabel.address"
 									rows="1" cols="60" maxlength="100"
 									data-ng-change="copyText(productLabel.address, 'productLabel_address')">
@@ -896,7 +896,7 @@
 							<div class="form-group">
 								<label for="productLabel_city"><span class="field-name">City</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="productLabel_city" name="productLabel_city"
+									data-msd-elastic id="productLabel_city" name="productLabel_city"
 									data-ng-model="productLabel.city" rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(productLabel.city, 'productLabel_city')">
                      			</textarea>
@@ -951,7 +951,7 @@
 								<div data-ng-show="productLabel.country=='Other'">
 									<label for="productLabel_region"><span class="field-name">Region</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="productLabel_region" name="submitter_region"
+										data-msd-elastic id="productLabel_region" name="submitter_region"
 										data-ng-model="productLabel.region"
 										data-ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion'); 
                                                 copyText(productLabel.region, 'productLabel_region');"
@@ -990,7 +990,7 @@
 								<label for="whereGotPrdct_website"><span
 									class="field-name">Website</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="whereGotPrdct_website"
+									data-msd-elastic id="whereGotPrdct_website"
 									name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
 									rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
@@ -1009,7 +1009,7 @@
 								<label for="productLabel_email"><span class="field-name">Email</span></label>
 								<textarea
 									class="form-control word-wrap hidden-print emailValidation"
-									msd-elastic id="productLabel_email" name="productLabel_email"
+									data-msd-elastic id="productLabel_email" name="productLabel_email"
 									data-ng-model="productLabel.email" rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(productLabel.email, 'productLabel_email')">
 			                    </textarea>
@@ -1113,7 +1113,7 @@
 								</span></label> 
 								<input class="form-control" id="whereGotPrdct_acquiredProductDate"
 									name="whereGotPrdct_acquiredProductDate"
-									data-ng-model="whereGotPrdct.acquiredProductDate" hcform-datepicker
+									data-ng-model="whereGotPrdct.acquiredProductDate" data-hcform-datepicker
 									type="date" data-rule-dateISO="true"
 									onkeypress="return noEnter(event)" />
 							</div>
@@ -1140,7 +1140,7 @@
 									<label for="whereGotPrdct_organizationName"><span
 										class="field-name">Retailer name</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="whereGotPrdct_organizationName"
+										data-msd-elastic id="whereGotPrdct_organizationName"
 										name="whereGotPrdct_organizationName"
 										data-ng-model="whereGotPrdct.organizationName" rows="1" cols="60"
 										maxlength="60"
@@ -1159,7 +1159,7 @@
 									<label for="whereGotPrdct_address"><span
 										class="field-name">Address (number and street)</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="whereGotPrdct_address"
+										data-msd-elastic id="whereGotPrdct_address"
 										name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
 										rows="1" cols="60" maxlength="100"
 										data-ng-change="copyText(whereGotPrdct.address, 'whereGotPrdct_address')">
@@ -1178,7 +1178,7 @@
 									<label for="whereGotPrdct_city"><span
 										class="field-name">City</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="whereGotPrdct_city" name="whereGotPrdct_city"
+										data-msd-elastic id="whereGotPrdct_city" name="whereGotPrdct_city"
 										data-ng-model="whereGotPrdct.city" rows="1" cols="60"
 										maxlength="50"
 										data-ng-change="copyText(whereGotPrdct.city, 'whereGotPrdct_city')">
@@ -1241,7 +1241,7 @@
 									<div data-ng-show="whereGotPrdct.country=='Other'">
 										<label for="whereGotPrdct_region"><span class="field-name">Region</span></label>
 										<textarea class="form-control word-wrap hidden-print"
-											msd-elastic id="whereGotPrdct_region" name="submitter_region"
+											data-msd-elastic id="whereGotPrdct_region" name="submitter_region"
 											data-ng-model="whereGotPrdct.region"
 											data-ng-change="populateObjectProperty('submitter.region2', 'whereGotPrdct.provinceRegion'); 
                                                 copyText(whereGotPrdct.region, 'whereGotPrdct_region');"
@@ -1296,7 +1296,7 @@
 									<label for="whereGotPrdct_website"><span
 										class="field-name">Website</span></label>
 									<textarea class="form-control word-wrap hidden-print"
-										msd-elastic id="whereGotPrdct_website"
+										data-msd-elastic id="whereGotPrdct_website"
 										name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
 										rows="1" cols="60" maxlength="50"
 										data-ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
@@ -1319,7 +1319,7 @@
 										class="field-name">Email</span></label>
 									<textarea
 										class="form-control word-wrap hidden-print emailValidation"
-										msd-elastic id="whereGotPrdct_email"
+										data-msd-elastic id="whereGotPrdct_email"
 										name="whereGotPrdct_email" data-ng-model="whereGotPrdct.email"
 										rows="1" cols="60" maxlength="50"
 										data-ng-change="copyText(whereGotPrdct.email, 'whereGotPrdct_email')">
@@ -1356,7 +1356,7 @@
 
 
 			<div id="document">
-				<div common-documents-main-prod></div>
+				<div data-common-documents-main-prod></div>
 			</div>
 
 			<div class="submitter">
@@ -1371,7 +1371,7 @@
 						<div class="form-group">
 							<label for="submitter_personName"><span
 								class="field-name">Name (first and last name)</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" rows="1" cols="60"
 								maxlength="50"
@@ -1534,7 +1534,7 @@
 							<div data-ng-show="submitter.country=='Other'">
 								<label for="submitter_region"><span class="field-name">Region</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region" name="submitter_region"
+									data-msd-elastic id="submitter_region" name="submitter_region"
 									data-ng-model="submitter.region"
 									data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
@@ -1673,14 +1673,14 @@
 
 
 			<div id="submitForm">
-				<div common-submit-online-incident-report></div>
+				<div data-common-submit-online-incident-report></div>
 
 			</div>
 
 
 
 			<div id="SaveOrExport">
-				<div common-save-view-report-main-prod></div>
+				<div data-common-save-view-report-main-prod></div>
 			</div>
 
 
