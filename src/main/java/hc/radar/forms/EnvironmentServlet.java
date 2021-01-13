@@ -12,8 +12,8 @@ import java.util.Map;
 /**
  * Returns environment specific information in the form of a .js file.
  */
-@WebServlet(name="environment",
-        urlPatterns={"/js/environment.js"})
+//@WebServlet(name="environment",
+//        urlPatterns={"/js/environment.js"})
 public class EnvironmentServlet extends HttpServlet {
 
     protected void doGet( HttpServletRequest request,
