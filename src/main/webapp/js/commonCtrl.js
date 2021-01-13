@@ -412,14 +412,14 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry";
-			$scope.sectionNumber="";
+			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 5";
+			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
 			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
-			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry";
-			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry";
+			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 6";
+			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -434,7 +434,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and pictures";
+			$scope.DocumentsTitle="Documents and pictures - Section 4";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -448,13 +448,13 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.sectionNumber="";
+			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 5";
+			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 7";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -469,7 +469,7 @@ return {
 			$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
 			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
-			$scope.DocumentsTitle="Documents et images";
+			$scope.DocumentsTitle="Documents et images - Section 4";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
@@ -2069,14 +2069,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2097,9 +2097,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
-				
-				//console.log(formData);
-				//alert(formData);
 
 				http({
 					method: 'POST',
@@ -2121,73 +2118,62 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var statusCode = data.statusCode;
 					
 					if (successful) {
-					var formIdentifier1=scope.form.formIdentifier;	
-					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
+						var formIdentifier1=scope.form.formIdentifier;	
+						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						scope.form = form;
+						
+						//Rules applies only to medical forms
+						//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+						//is displayed whenever the reporttypeId is set to a value of "update"
+						if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+						{
+							scope.populateCaseNumber(52387);
+							scope.report.lkpReportTypeId="52387";
+						}
 					
-					//Rules applies only to medical forms
-					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
-					//is displayed whenever the reporttypeId is set to a value of "update"
-					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
-					{
-						scope.populateCaseNumber(52387);
-						scope.report.lkpReportTypeId="52387";
-					}
-				
-					var currentUrl = window.location;
-			     	var protocol = window.location.protocol;
-			     	var host = window.location.host;
-//			     	var caseNo = "2018-001364";
-//			     	var submissionNo = "2018-10-17-000005";
-			     	
-			  
-			     	
-	                var paramTemp = window.location.search;
-	                if(paramTemp == '?t=report_a')
-	                	paramTemp = "a";
-	                else
-	                	paramTemp = "b";
-	               
-	                var pathName = window.location.pathname;
-	                
-			     	var indexOfDot = pathName.indexOf(".");
-			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-			     	var indexDash=formIdentifierValue.lastIndexOf("-");
-			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-			     		
-			     	var urlTemp = "";
-//			     	if(formIdNew == "0001" || formIdNew == "0002") {
-//			     		if(paramTemp == "a"){
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		else {
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		
-//			     		var myNewTab = window.open();
-//			     		myNewTab.location.href = urlTemp;
+						var currentUrl = window.location;
+						var protocol = window.location.protocol;
+						var host = window.location.host;
+						var paramTemp = window.location.search;
+						if(paramTemp == '?t=report_a')
+							paramTemp = "a";
+						else if ( paramTemp != '')
+							paramTemp = "b";
+					
+						var pathName = window.location.pathname;
+						
+						var indexOfDot = pathName.indexOf(".");
+						var formIdentifierValue=pathName.substring(0,indexOfDot);
+						var indexDash=formIdentifierValue.lastIndexOf("-");
+						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+							
+						var urlTemp = "";
+						if(paramTemp != '' && (formIdNew == "0001" || formIdNew == "0002")) {
+							if(paramTemp === "a"){
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							else {
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							
+							var myNewTab = window.open();
+							myNewTab.location.href = urlTemp;
 //				     	//window.open(urlTemp);
-//			     	}
-//			     	else {
-//			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
-//						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-//			     	}
-			     	
-			     	
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
-						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
+						else {
+							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							//console.log(alertMsg5 + message + ".");
 						} else {
 							alert(alertMsg4 + ": " + message);
-							//console.log(alertMsg4 + message);
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-					//console.log(alertMsg3 + status + ".");
+				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
