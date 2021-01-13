@@ -2069,14 +2069,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2097,9 +2097,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
-				
-				//console.log(formData);
-				//alert(formData);
 
 				http({
 					method: 'POST',
@@ -2121,73 +2118,62 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var statusCode = data.statusCode;
 					
 					if (successful) {
-					var formIdentifier1=scope.form.formIdentifier;	
-					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
+						var formIdentifier1=scope.form.formIdentifier;	
+						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						scope.form = form;
+						
+						//Rules applies only to medical forms
+						//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+						//is displayed whenever the reporttypeId is set to a value of "update"
+						if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+						{
+							scope.populateCaseNumber(52387);
+							scope.report.lkpReportTypeId="52387";
+						}
 					
-					//Rules applies only to medical forms
-					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
-					//is displayed whenever the reporttypeId is set to a value of "update"
-					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
-					{
-						scope.populateCaseNumber(52387);
-						scope.report.lkpReportTypeId="52387";
-					}
-				
-					var currentUrl = window.location;
-			     	var protocol = window.location.protocol;
-			     	var host = window.location.host;
-//			     	var caseNo = "2018-001364";
-//			     	var submissionNo = "2018-10-17-000005";
-			     	
-			  
-			     	
-	                var paramTemp = window.location.search;
-	                if(paramTemp == '?t=report_a')
-	                	paramTemp = "a";
-	                else
-	                	paramTemp = "b";
-	               
-	                var pathName = window.location.pathname;
-	                
-			     	var indexOfDot = pathName.indexOf(".");
-			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-			     	var indexDash=formIdentifierValue.lastIndexOf("-");
-			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-			     		
-			     	var urlTemp = "";
-//			     	if(formIdNew == "0001" || formIdNew == "0002") {
-//			     		if(paramTemp == "a"){
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		else {
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		
-//			     		var myNewTab = window.open();
-//			     		myNewTab.location.href = urlTemp;
+						var currentUrl = window.location;
+						var protocol = window.location.protocol;
+						var host = window.location.host;
+						var paramTemp = window.location.search;
+						if(paramTemp == '?t=report_a')
+							paramTemp = "a";
+						else if ( paramTemp != '')
+							paramTemp = "b";
+					
+						var pathName = window.location.pathname;
+						
+						var indexOfDot = pathName.indexOf(".");
+						var formIdentifierValue=pathName.substring(0,indexOfDot);
+						var indexDash=formIdentifierValue.lastIndexOf("-");
+						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+							
+						var urlTemp = "";
+						if(paramTemp != '' && (formIdNew == "0001" || formIdNew == "0002")) {
+							if(paramTemp === "a"){
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							else {
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							
+							var myNewTab = window.open();
+							myNewTab.location.href = urlTemp;
 //				     	//window.open(urlTemp);
-//			     	}
-//			     	else {
-//			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
-//						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-//			     	}
-			     	
-			     	
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
-						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
+						else {
+							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							//console.log(alertMsg5 + message + ".");
 						} else {
 							alert(alertMsg4 + ": " + message);
-							//console.log(alertMsg4 + message);
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-					//console.log(alertMsg3 + status + ".");
+				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
