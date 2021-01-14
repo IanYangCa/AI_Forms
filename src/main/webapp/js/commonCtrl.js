@@ -2076,8 +2076,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				//formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
-				formData += scope.form.formIdentifier + '\r\n';
+				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				//formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2143,39 +2143,39 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			     	
 			  
 			     	
-//	                var paramTemp = window.location.search;
-//	                if(paramTemp == '?t=report_a')
-//	                	paramTemp = "a";
-//	                else
-//	                	paramTemp = "b";
-//	               
-//	                var pathName = window.location.pathname;
-//	                
-//			     	var indexOfDot = pathName.indexOf(".");
-//			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-//			     	var indexDash=formIdentifierValue.lastIndexOf("-");
-//			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-//			     		
-//			     	var urlTemp = "";
-//			     	if(formIdNew == "0001" || formIdNew == "0002") {
-//			     		if(paramTemp == "a"){
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		else {
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		
-//			     		var myNewTab = window.open();
-//			     		myNewTab.location.href = urlTemp;
-//				     	//window.open(urlTemp);
-//			     	}
-//			     	else {
-//			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
-//						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-//			     	}
+  var paramTemp = window.location.search;
+	                if(paramTemp == '?t=report_a')
+	                	paramTemp = "a";
+	                else
+	                	paramTemp = "b";
+	               
+	                var pathName = window.location.pathname;
+	                
+			     	var indexOfDot = pathName.indexOf(".");
+			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
+			     	var indexDash=formIdentifierValue.lastIndexOf("-");
+			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+			     		
+			     	var urlTemp = "";
+			     	if(formIdNew == "0001" || formIdNew == "0002") {
+			     		if(paramTemp == "a"){
+			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+			     		}
+			     		else {
+			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+			     		}
+			     		
+			     		var myNewTab = window.open();
+			     		myNewTab.location.href = urlTemp;
+				     	//window.open(urlTemp);
+			     	}
+			     	else {
+			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+			     	}
 			     	
 			     	
-			     	alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+//					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
 						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 					} else {
 						if (statusCode == 7) {
