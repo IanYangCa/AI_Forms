@@ -453,8 +453,8 @@ return {
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 7";
+			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire d’application en ligne - Section 6";
+			$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire d’application en ligne - Section 7";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -469,7 +469,7 @@ return {
 			$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
 			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
-			$scope.DocumentsTitle="Documents et images - Section 4";
+			$scope.DocumentsTitle="Documents - Section 4";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
