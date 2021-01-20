@@ -16,6 +16,7 @@ formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	  $scope.isAutoFill=false;
+	  $scope.isSubmitted = false;
 	 //new
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];

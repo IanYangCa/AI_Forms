@@ -1921,6 +1921,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
+				
+				scope.isSubmitted = true;
+
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		     	if (language == "en") { 
@@ -2179,15 +2182,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							//console.log(alertMsg5 + message + ".");
+							scope.isSubmitted=false;
 						} else {
 							alert(alertMsg4 + ": " + message);
-							//console.log(alertMsg4 + message);
+							scope.isSubmitted=false;
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-					//console.log(alertMsg3 + status + ".");
+					scope.isSubmitted=false;
+				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {

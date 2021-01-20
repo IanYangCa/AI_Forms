@@ -119,6 +119,8 @@ formApp.filter('getIngredientRangeById', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isAutoFill=false;
+	$scope.isSubmitted = false;
+
 	    var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	    $scope.caseNoTemp=mapLstNo["caseNo"];
 	    $scope.formIdTemp=mapLstNo["formId"];

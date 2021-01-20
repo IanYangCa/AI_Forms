@@ -101,7 +101,9 @@ formApp.directive('checkProgram', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	 $scope.showDocumentTypeMessageTitle="";
+
+	$scope.isSubmitted = false;
+	$scope.showDocumentTypeMessageTitle="";
    	$scope.showDocumentTypeMessageMessage="";
    	$scope.isAutoFillForDocumentType=false;
    	$scope.processDocumentType=function(index)
