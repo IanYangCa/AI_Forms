@@ -155,7 +155,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_personName" class="required"><span
 								class="field-name">Business Name (full legal name)</span> <strong
@@ -165,7 +165,7 @@
 								ng-model="submitter.personName" required
 								placeholder="Business Name" rows="1" cols="60" maxlength="50"
 								ng-change="copyText(submitter.personName, 'submitter_personName')">
-                      </textarea>
+		                    </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
@@ -173,7 +173,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Address
 									(number and street)</span></label>
@@ -182,7 +182,7 @@
 								ng-model="submitter.address" placeholder="Address" rows="1"
 								cols="60" maxlength="100"
 								ng-change="copyText(submitter.address, 'submitter_address')">
-                      </textarea>
+                      		</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
@@ -200,7 +200,7 @@
 								ng-model="submitter.city" placeholder="City" rows="1" cols="60"
 								maxlength="50"
 								ng-change="copyText(submitter.city, 'submitter_city')">
-                     </textarea>
+                     		</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
@@ -258,7 +258,7 @@
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									placeholder="Website" rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            	</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_region_txt" class="visible-print">{{submitter.website}}</p>
@@ -281,7 +281,7 @@
 								ng-model="submitter.contactPerson" placeholder="Contact Person"
 								rows="1" cols="60" maxlength="50"
 								ng-change="copyText(submitter.email, 'submitter_email')">
-                     </textarea>
+                     		</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_contactPerson" class="visible-print">{{submitter.contactPerson}}</p>
@@ -299,7 +299,7 @@
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									placeholder="Position" rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            	</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_region_txt" class="visible-print">{{submitter.position}}</p>
@@ -320,7 +320,7 @@
 								ng-model="submitter.email" placeholder="email@example.com"
 								rows="1" cols="60" maxlength="50"
 								ng-change="copyText(submitter.email, 'submitter_email')">
-	                     </textarea>
+	                     	</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
@@ -421,7 +421,7 @@
 									required placeholder="Business Name" rows="1" cols="60"
 									maxlength="50"
 									ng-change="copyText(submitter.businessName, 'submitter_businessName')">
-                      </textarea>
+                      			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_businessName" class="visible-print">{{submitter.businessName}}</p>
@@ -440,7 +440,7 @@
 									ng-model="submitter.address2" placeholder="Address" rows="1"
 									cols="60" maxlength="100"
 									ng-change="copyText(submitter.address, 'submitter_address2')">
-                      </textarea>
+                      			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_address_txt2" class="visible-print">{{submitter.address2}}</p>
@@ -460,7 +460,7 @@
 									ng-model="submitter.city2" placeholder="City" rows="1"
 									cols="60" maxlength="50"
 									ng-change="copyText(submitter.city2, 'submitter_city2')">
-                     </textarea>
+                     			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_city_txt2" class="visible-print">{{submitter.city2}}</p>
@@ -526,7 +526,7 @@
 										ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 										placeholder="Website" rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            		</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="submitter_region_txt2" class="visible-print">{{submitter.website2}}</p>
@@ -551,7 +551,7 @@
 									ng-model="submitter.contactPerson2"
 									placeholder="Contact Person" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(submitter.contactPerson2, 'submitter_contactPerson2')">
-                     </textarea>
+                     			</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_contact_Person_txt2" class="visible-print">{{submitter.contactPerson2}}</p>
@@ -571,7 +571,7 @@
 										ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 										placeholder="Position" rows="1" cols="60" maxlength="50">
-                            </textarea>
+                            		</textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="submitter_region_txt2" class="visible-print">{{submitter.position2}}</p>
@@ -594,7 +594,7 @@
 									ng-model="submitter.email2" placeholder="email@example.com"
 									rows="1" cols="60" maxlength="50"
 									ng-change="copyText(submitter.email2, 'submitter_email2')">
-	                     </textarea>
+	                     		</textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_email_txt2" class="visible-print">{{submitter.email2}}</p>
@@ -696,7 +696,6 @@
 															documents at once, click on the "Remove All Documents"
 															button. </small></li>
 												</ul>
-
 											</div>
 										</div>
 									</div>
@@ -1618,7 +1617,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2019-09-27"
+			dateModified : "2021-01-18"
 		});
 	</script> </main>
 
