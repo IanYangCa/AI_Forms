@@ -468,13 +468,13 @@
 
 
 							<div id="characterRemaining1">
-								<small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small>
+								<small>Characters remaining: <span>{{2000-product.productDescription.length}}</span></small>
 							</div>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="product_productDescription"
 								name="product_productDescription"
 								data-ng-model="product.productDescription" data-ng-trim="false" required
-								rows="5" cols="150" maxlength="1500"
+								rows="5" cols="150" maxlength="2000"
 								data-ng-change="copyText(product.productDescription, 'product_productDescription')">
                            </textarea>
 							<div class="panel panel-default visible-print">
@@ -531,7 +531,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_serialNumber"><span
-									class="field-name">Serial Numbers</span></label> <input
+									class="field-name">Serial numbers</span></label> <input
 									class="form-control" type="text" id="product_serialNumber"
 									name="product_serialNumber" data-ng-model="product.serialNumber"
 									maxlength="45" size="70" onkeypress="return noEnter(event)" />
@@ -703,18 +703,7 @@
 							</label>
 							</div>
 						</fieldset>
-					
-<!-- 						<div class="col-md-6 pull-left">
-							<div class="form-group">
-								<label for="submitter_Country"><span class="field-name">Country</span></label><br>
-								<input type="radio" ng-model="submitter.Country" value="Canada">&nbsp;Canada<br>
-								<input type="radio" ng-model="submitter.Country"
-									value="United States">&nbsp;United States<br> 
-									<input
-									type="radio" ng-model="submitter.Country" value="Other">&nbsp;Other
-							</div>
-						</div>
- -->					</div>
+					</div>
 
 					<div class="row">
 						<div class="col-md-6 pull-left">
@@ -808,7 +797,7 @@
 			<div id="whereGotPrdct">
 				<fieldset class="chkbxrdio-grp">
 					<legend class="required"><span class="field-name required">Are you able to provide
-								information on where the product was purchased?</b><strong
+								information on where the product was purchased?<strong
 							class="required">(required) </strong></legend>
 					<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
 					<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
@@ -831,12 +820,12 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="whereGotPrdct_lkpContactContextId" class="required"><span
-									class="field-name">Where was the product purchased?</span><br />
+									class="field-name">Where was the product purchased?</span>
 									<strong class="required">(required)</strong></label> 
 								<select class="form-control" id="whereGotPrdct_lkpContactContextId"
 									name="whereGotPrdct_lkpContactContextId"
 									data-ng-model="whereGotPrdct.lkpContactContextId" required>
-									<option value="">Select From whom did you get the product</option>
+									<option value=""></option>
 									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -844,6 +833,7 @@
 							<div class="form-group"
 								data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
 								<fieldset class="chkbxrdio-grp">
+									<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
 									<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
 										<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
 											<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
@@ -855,7 +845,7 @@
 											<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
 												name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
 												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
-												value="{{obj.id}}">&nbsp;{{obj.name}}
+												value="{{obj.id}}" data-ng-required="product.haveMoreProdInfo3">&nbsp;{{obj.name}}
 										</label>
 									</div>
 								</fieldset>
@@ -864,9 +854,8 @@
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<label for="whereGotPrdct_acquiredProductDate"><span
-									class="field-name">When was the product acquired (may be
-										approximate) </span><span class="datepicker-format">(<abbr
-										title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+									class="field-name">When was the product acquired (may be approximate) ?</span><span class="datepicker-format">
+									(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 								</span></label> 
 								<input class="form-control" id="whereGotPrdct_acquiredProductDate"
 									name="whereGotPrdct_acquiredProductDate"
@@ -1344,7 +1333,7 @@
 
 
 			<div id="submitForm">
-				<div data-common-submit-online-incident-report></div>
+				<div data-common-submit-online-only-incident-report></div>
 			</div>
 
 
