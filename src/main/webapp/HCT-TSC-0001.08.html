@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
-<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp"><!--<![endif]-->
-	<head>
-		<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
-		<script>
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp">
+<!--<![endif]-->
+<head>
+<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
+<script async
+	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
+<script>
 		  window.dataLayer = window.dataLayer || [];
 		  function gtag(){dataLayer.push(arguments);}
 		  gtag('js', new Date());		
 		  gtag('config', 'UA-127043734-1');
 		</script>
-		<!-- Fin des scripts Google Analytics -->
-			
-		<meta charset="utf-8">
-		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<!-- Fin des scripts Google Analytics -->
+
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
 <title>Form for Submitting Additional Documents to Health Canada</title>
 		<meta content="width=device-width,initial-scale=1" name="viewport">
 		<!-- Meta data -->
@@ -30,27 +33,28 @@
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
-		<noscript>
-			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
-			<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
-		</noscript>
-		<!-- Write closure template -->
-		<script type="text/javascript">
+<noscript>
+	<!-- Write closure fall-back static file -->
+	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
+	<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
+</noscript>
+<!-- Write closure template -->
+<script type="text/javascript">
 			document.write(wet.builder.refTop({
 				cdnEnv: "prod"
 			}));
 		</script>
-	</head>
+</head>
 
-<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
-<div id="def-top">
-			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/top-en.html -->
-			<!--#include virtual="gcweb/v4_0_22/cdts/static/top-en.html" -->
-		</div>
-		<!-- Write closure template -->
-		<script type="text/javascript">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
+	ng-controller="hcFormCtrl">
+	<div id="def-top">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/top-en.html -->
+		<!--#include virtual="gcweb/v4_0_22/cdts/static/top-en.html" -->
+	</div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
 			var defTop = document.getElementById("def-top");
 			defTop.outerHTML = wet.builder.top({
 				cdnEnv: "prod",
@@ -70,44 +74,74 @@
 			});
 		</script>
 
-<!-- Main page content -->
-<div id="version">
-	 <div class="row">
-            <div class="pull-right">
-	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
-	   		</div>
-	 </div>
-</div>	
-<main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Form for Submitting Additional Documents to Health Canada</h1>
- <div class="wb-frmvld" common-message-display set-text-trans>
-  	<form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-  	      novalidate ng-submit="submitForm()">
-  	  <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>      
-   	  <div class="report"> 	  		 	
-   	 		<h2>Submission - Section 1</h2>	
-     		<p><small>To use this form you must identify for which Health Canada Programme this submission is intended.<br>			
-			You must also have a Case Number assigned by Health Canada.</small></p>
+	<!-- Main page content -->
+	<div id="version">
+		<div class="row">
+			<div class="pull-right">
+				<input type="text" id="form_environnement"
+					value="{{formEnvironment}}" size="10" ng-readonly="true" style=""><br>
+			</div>
+		</div>
+	</div>
+	<main role="main" property="mainContentOfPage" class="container">
+	<h1 property="name" id="wb-cont">Form for Submitting Additional
+		Documents to Health Canada</h1>
+	<div class="wb-frmvld" common-message-display set-text-trans>
+		<form role="form" name="hcform" action="#" method="post" id="hcform"
+			enctype="multipart/form-data" accept-charset="UTF-8"
+			autocomplete="off" novalidate ng-submit="submitForm()">
 			<p>
-				<small>
-   	  		    - Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.<br>
-   	  		    - Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives.<br>                   
-   	  		    - The Health Products Programme includes human and veterinary drugs, biologic and genetic therapies, radio-pharmaceuticals, medical devices, and natural health products.<br>   	  		         		
-   	  		
-   	  	    </small></p>
-   	  		<div class="row">
-   				<div class="col-md-6 pull-left">   				    
-    		 		<div class="form-group"><label for="submission_prgrmId" class="required"><span class="field-name">Programme</span> <strong class="required">(required)</strong></label> 
-    				                                  <section class="alert alert-info detailsProg">
-									<h5>{{showDocumentTypeMessageTitle}}</h5>
-										<p>{{showDocumentTypeMessageMessage}}</p>
-									</section>  
-    					<select class="form-control" id="submission_prgrmId" name="submission_prgrmId" ng-model="submission.prgrmId" required check-program> 
-    						<option value="">Select Programme</option>
-  							<option ng-repeat="obj in lstPrograms" value="{{obj.id}}">{{obj.name}}</option> 													
-  						</select>						
-					</div>				
-					 
+				<small>Protected when completed and received by Health
+					Canada. Treasury Board Secretariat Government Security Policy.</small>
+			</p>
+			<div class="report">
+				<h2>Submission - Section 1</h2>
+				<p>
+					<small>To use this form you must identify for which Health
+						Canada Programme this submission is intended.<br> You must
+						also have a Case Number assigned by Health Canada.
+					</small>
+				</p>
+				<p>
+					<small> - Consumer Product Safety Progamme includes
+						cosmetics and consumer products such as toys and clothes,
+						household appliances and furniture, sporting goods, etc.<br>
+						- Additional submissions to the Food Directorate may include
+						documentation for novel foods, infant formula, or food additives.<br>
+						- The Health Products Programme includes human and veterinary
+						drugs, biologic and genetic therapies, radio-pharmaceuticals,
+						medical devices, and natural health products.<br>
+
+					</small>
+				</p>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submission_prgrmId" class="required"><span
+								class="field-name">Programme</span> <strong class="required">(required)</strong></label>
+							<section class="alert alert-info detailsProg">
+								<h5>{{showDocumentTypeMessageTitle}}</h5>
+								<p>{{showDocumentTypeMessageMessage}}</p>
+							</section>
+							<select class="form-control" id="submission_prgrmId"
+								name="submission_prgrmId" ng-model="submission.prgrmId" required
+								check-program>
+								<option value="">Select Programme</option>
+								<option ng-repeat="obj in lstPrograms" value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+
+					</div>
+					<div class="col-md-6 pull-right">
+						<div class="form-group">
+							<label for="report_caseNo" class="required"><span
+								class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
+							<input class="form-control" id="report_caseNo"
+								name="report_caseNo" ng-model="report.caseNo" type="text"
+								required placeholder="ex.2014-000001" maxlength="11"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
 				</div>
 				<div class="col-md-6 pull-right">					
 					<div class="form-group"><label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
@@ -310,48 +344,62 @@
     </form>
   </div>
 
-<div id="def-preFooter">
-				<!-- Write closure fall-back static file -->
-				<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
-				<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+			<div id="document">
+				<div common-documents-main-transport></div>
 			</div>
-			<!-- Write closure template -->
-			<script type="text/javascript">
+			<div id="submitForm">
+				<div common-submit-online-only-incident-report></div>
+
+			</div>
+			<div id="SaveOrExport">
+
+				<div common-save-view-report-main></div>
+			</div>
+		</form>
+	</div>
+
+	<div id="def-preFooter">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
+		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+	</div>
+	<!-- Write closure template --> <script type="text/javascript">
 				var defPreFooter = document.getElementById("def-preFooter");
 				defPreFooter.outerHTML = wet.builder.preFooter({
 					cdnEnv: "prod",
 					dateModified: "2016-12-08"
 				});
-			</script>
-		</main>
-		
-		<div id="def-footer">
-			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
-			<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
-		</div>
-		<!-- Write closure template -->
-		<script type="text/javascript">
+			</script> </main>
+
+	<div id="def-footer">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
+		<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
+	</div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
 			var defFooter = document.getElementById("def-footer");
 			defFooter.outerHTML = wet.builder.footer({
 				cdnEnv: "prod"
 			});
 		</script>
-		<!-- Write closure template -->
-		<script type="text/javascript">
+	<!-- Write closure template -->
+	<script type="text/javascript">
 			document.write(wet.builder.refFooter({
 				cdnEnv: "prod"
 			}));
 		</script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
-<script src="js/environment.js"></script>
-<script src="js/commonCtrl.js"></script>
-<script src="js/transportCtrl.js"></script>
-<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
-<script src="js/fileUpload/angular-file-upload.min.js"></script>
-<script src="js/elastic/elastic.js"></script>
-<script>
+	<script
+		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+	<script
+		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/environment.js"></script>
+	<script src="js/commonCtrl.js"></script>
+	<script src="js/transportCtrl.js"></script>
+	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+	<script src="js/fileUpload/angular-file-upload.min.js"></script>
+	<script src="js/elastic/elastic.js"></script>
+	<script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	  var language = $( "html" ).attr("lang");
     validateGroup('required_group', 'An email or telephone number is required.');
@@ -361,8 +409,8 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateEmail('emailValidation', language);
 });
 </script>
-<!--<![endif]--> 
-<!--[if lt IE 9]>
+	<!--<![endif]-->
+	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
 <![endif]-->
 </body>
