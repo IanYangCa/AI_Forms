@@ -342,13 +342,15 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      
        {"id": "2", "name": "Food Directorate"},
-       {"id": "3", "name": "Health Products"}
+       {"id": "3", "name": "Health Products"},
+       {"id": "4", "name": "WHMB"}
     ];
     
     $scope.lstProgramsF= [
 	   {"id": "2", "name": "Direction des aliments"},
 	   {"id": "3", "name": "Produits de santé"},
-	   {"id": "1", "name": "Sécurité des produits de consommation"}                     
+	   {"id": "1", "name": "Sécurité des produits de consommation"},
+	   {"id": "4", "name": "WHMB"}
     ];
 
     $scope.lstReleaseInfo= [
