@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp"><!--<![endif]-->
+	<head>
+		<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
+		<script>
+		  window.dataLayer = window.dataLayer || [];
+		  function gtag(){dataLayer.push(arguments);}
+		  gtag('js', new Date());		
+		  gtag('config', 'UA-127043734-1');
+		</script>
+		<!-- Fin des scripts Google Analytics -->
+			
+		<meta charset="utf-8">
+		<!-- Web Experience Toolkit (WET) / BoÃ®te Ã  outils de l'expÃ©rience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Cosmetic or Consumer Product Incident Report - Form for Consumer</title>
+		<meta content="width=device-width,initial-scale=1" name="viewport">
+		<!-- Meta data -->
+<meta name="dcterms.title" content="Cosmetic or Consumer Product Incident Report - Form for Consumer" />
+<meta name="dcterms.description" content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic and recreational products"/>
+<meta name="dcterms.subject" content="Product safety; Consumer products; Consumer protection; Dangerous products; Complaints; Cosmetics; Adverse effects" />
+<meta name="dcterms.creator" content="Government of Canada, Health Canada, Healthy Environments and Consumer Safety Branch, Consumer Product Safety Directorate" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />	
+		<!-- Meta data-->
+		<!-- Load closure template scripts -->
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+
+<link rel="stylesheet" href="css/radarForms.css">
+		<noscript>
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
+		</noscript>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			document.write(wet.builder.refTop({
+				cdnEnv: "prod"
+			}));
+			
+			function qs(search_for) {
+				var query = window.location.search.substring(1);
+				var parms = query.split('&');
+				for (var i=0; i<parms.length; i++) {
+					var pos = parms[i].indexOf('=');
+					if (pos > 0  && search_for == parms[i].substring(0,pos)) {
+						return parms[i].substring(pos+1);;
+					}
+				}
+				return "";
+			}
+			
+		</script>
+	</head>
+
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
+<div id="def-top">
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/top-en.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/top-en.html" -->
+		</div>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			var defTop = document.getElementById("def-top");
+			defTop.outerHTML = wet.builder.top({
+				cdnEnv: "prod",
+				lngLinks: [{
+					lang: "fr",
+					href: "CPS-SPC-0002.08.A.html",
+					text: "Français"
+				}],
+			//	breadcrumbs: [{
+			//		title: "Home",
+			//		href: "http://www.canada.ca/en/index.html"
+			//	}, {
+			//		title: "PEP",
+			//		acronym: "Public Engagement Portal",
+			//		href: "http://www.canada.ca/en/index.html"
+			//	}]
+			});
+		</script>
+
+<!-- Main page content -->
+<div id="version">
+	 <div class="row">
+	   		<div class="pull-right">
+	   			<input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+	   		</div>
+	 </div>
+</div>	
+<main role="main" property="mainContentOfPage" class="container">
+  <h1 property="name" id="wb-cont">Cosmetic or Consumer Product Incident Report - Form for Consumer</h1>
+  	
+<!--    	<p><small>Fields marked with an asterisk(*) must be filled in.</small></p>    -->
+  
+ <div class="wb-frmvld" common-message-display set-text-cos>
+  	<form role="form" name="hcform" action="#" method="post" id="hcform" ng-controller="hcFormCtrl" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+  		  novalidate ng-submit="submitForm($event)">
+   		  
+   	<div class="report">   	 	
+
+                                  <h2 id="p1"></h2>
+                              
+                              <script>
+document.getElementById("p1").innerHTML = "Confirmation: Online submission was successful. Assigned Case Number(s) is/are: " + qs("case") + " and assigned Submission Number is: " + qs("submission") +".";
+
+</script>
+                
+     		</div>	     
+    </div>
+   	
+    
+   </form>
+</div>
+
+<div id="def-preFooter">
+				<!-- Write closure fall-back static file -->
+				<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
+				<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+			</div>
+			<!-- Write closure template -->
+			<script type="text/javascript">
+				var defPreFooter = document.getElementById("def-preFooter");
+				defPreFooter.outerHTML = wet.builder.preFooter({
+					cdnEnv: "prod",
+					dateModified: "2016-12-08"
+				});
+			</script>
+		</main>
+		
+		<div id="def-footer">
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
+		</div>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			var defFooter = document.getElementById("def-footer");
+			defFooter.outerHTML = wet.builder.footer({
+				cdnEnv: "prod"
+			});
+		</script>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			document.write(wet.builder.refFooter({
+				cdnEnv: "prod"
+			}));
+		</script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="js/environment.js"></script>
+<script src="js/commonCtrl.js"></script>
+<script src="js/cosmeticCtrl.js"></script>
+<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+<script src="js/fileUpload/angular-file-upload.min.js"></script>
+<script src="js/elastic/elastic.js"></script>
+<script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
+	validateGroup('required_group', 'An email or telephone is required.');
+	validateEmail('emailValidationRequired', language);
+	validateEmail('emailValidation', language);
+	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+});
+</script>
+<!--<![endif]-->
+<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+<![endif]-->
+</body>
+</html>
