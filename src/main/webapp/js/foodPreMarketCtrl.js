@@ -1,5 +1,25 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
+//Watch for changes in the drop down menu for who is reporting on medical form
+//empty section information based on reporter type drop menu selection
+formApp.directive('checkReporterType', function() {
+	return {
+	    require: 'ngModel',
+	    link: function(scope, ele, attrs, c) {
+	    	scope.$watch(attrs.ngModel, function() {
+	    		var thisElementVal = ele.val();
+		        
+	    		// if submitter is petitioner reset the petitioner section
+		        if (thisElementVal == 531062)
+		        {
+		        	scope.petitioner = {};
+		        	scope.petitioner.lkpContactContextId = '531062';
+		        } 		     
+	    	});
+	    }
+	}
+});
+
 formApp.directive('onFinishRenderContacts', function ($timeout) {
     return {
     	restrict: 'A',
@@ -238,7 +258,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.lstWhoAreYouFdF= [                       
         {"id": "531063", "name": "Consultant"},        
-        {"id": "531062", "name": "Requérant"}
+        {"id": "531062", "name": "Demandeur"}
     ];
     
     $scope.lstSubjectTypes= [
@@ -266,10 +286,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 		//the messages are properly set based on language. 
 	
-		$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+		$scope.storeDocument = function (files) {			
+			commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 		$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);
+		$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope)
 
+		$scope.noDocumentType="1";
 //		$timeout(function () {var validator = $( "#hcform" ).validate();
 //    		validator.element( "#document_size" );
 // 		});
@@ -388,13 +410,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst, index, fieldsToPopulate, fieldValueToAdd) {
     	var parentIndex =null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst, $scope,index,parentIndex, fieldsToPopulate, fieldValueToAdd);
-    };
+    };    
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
+    };  
     // ----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
 	$scope.report={}; 
 	$scope.submitter={};
+	$scope.petitioner={};
 	//END OF SUBMISSION AND FORM
     
     // START OF CONFIRM BOX MESSAGES
@@ -407,13 +433,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                              'report',
             				 'submission',
             				 'submitter',
+            				 'petitioner',  
             				 'contacts',           
             				 'product',
             				 'documents',
             				 'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
+    	                       {'section': 'petitioner', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+    	                       {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
                                {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
@@ -467,7 +495,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      	$scope.submission.lkpSubmissionTypeId=1535;
      	$scope.report.lkpPurposeId=purposeId;
      	$scope.report.lkpReportTypeId=52386;
-     	$scope.submitter.lkpContactContextId=531062;
+     	$scope.petitioner.lkpContactContextId=531062;
     }
     
     $scope.importFormData = function() {

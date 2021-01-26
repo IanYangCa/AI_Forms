@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp"><!--<![endif]-->
+	<head>
+		<meta charset="utf-8">
+		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Application for the Approval of Certain Food Products, Prior to Market Entry</title>
+		<meta content="width=device-width,initial-scale=1" name="viewport">
+		<!-- Meta data -->
+<meta name="dcterms.title" content="Application for the Approval of Certain Food Products, Prior to Market Entry" />
+<meta name="dcterms.description" content="Health Canada, Application form for the Approval of Certain Food Products, Prior to Market Entry" />
+<meta name="dcterms.subject" content="Health Canada, Application form for the Approval of Certain Food Products, Prior to Market Entry" />
+<meta name="dcterms.creator" content="Government of Canada, Health Canada, Health Products and Foods Branch, Foods Directorate" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />		
+		<!-- Meta data-->
+		<!-- Load closure template scripts -->
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+
+<link rel="stylesheet" href="css/radarForms.css">
+		<noscript>
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
+		</noscript>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			document.write(wet.builder.refTop({
+				cdnEnv: "prod"
+			}));
+		</script>
+	</head>
+
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
+<div id="def-top">
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/top-en.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/top-en.html" -->
+		</div>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			var defTop = document.getElementById("def-top");
+			defTop.outerHTML = wet.builder.top({
+				cdnEnv: "prod",
+				lngLinks: [{
+					lang: "fr",
+					href: "FD-DA-0002.08.html",
+					text: "Français"
+				}],
+			//	breadcrumbs: [{
+			//		title: "Home",
+			//		href: "http://www.canada.ca/en/index.html"
+			//	}, {
+			//		title: "PEP",
+			//		acronym: "Public Engagement Portal",
+			//		href: "http://www.canada.ca/en/index.html"
+			//	}]
+			});
+		</script>
+
+<!-- Main page content -->
+<div id="version">
+     <div class="row">
+            <div class="pull-right">
+                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+            </div>
+     </div>
+</div>
+<main role="main" property="mainContentOfPage" class="container">
+  <h1 property="name" id="wb-cont">Application Form for Pre-Market Submissions to the Food Directorate</h1>
+  <div class="wb-frmvld" common-message-display set-text-food>
+    <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
+          novalidate ng-submit="submitForm()">
+    <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+    <div class="report">
+            <h2>Type of Food Product - Section 1</h2>            
+            <p>Choose a Food Type first, then a Food Sub-Type. If you do not know the food sub-type, please choose to the best of your knowledge.</p>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Food Type</span> <strong class="required">(required)</strong></label>
+                        
+                            <select class="form-control" check-food-type id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" ng-model="submission.lkpCaseTypeId" required>
+                                <option value="">Select Food Type</option>
+                                <option ng-repeat="obj in lstFoodTypes" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="submission_lkpCaseSubtypeId" class="required"><span class="field-name">Food Sub-Type</span> <strong class="required">(required)</strong></label>
+                          <div ng-show="submission.lkpCaseTypeId==NULL">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                            </select>
+                          </div>
+                          <div ng-show="submission.lkpCaseTypeId==527061">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesAdditive" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==531125">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesFormula" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==531124">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesNovelFd" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                    </div>
+                </div>
+            </div>           
+    </div>
+    
+    <div class="submitter">
+         <h2>Contact - Section 2</h2>  
+           <p>All correspondence will be sent to the primary contact.</p>               
+           <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
+                          <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"
+                                  check-reporter-type required>
+                                  <option value="">Select Contact Type</option>
+                                  <option ng-repeat="obj in lstWhoAreYouFd" value="{{obj.id}}">{{obj.name}}</option>                                     
+                          </select>                         
+                      </div>
+                </div>
+           </div>         
+           <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
+                                ng-model="submitter.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"
+                                ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_organizationIdentifier" class="required"><span class="field-name">Business Number</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" 
+                                ng-model="submitter.organizationIdentifier"  required placeholder="Business Number" rows="1" cols="60" maxlength="60"
+                                ng-change="copyText(submitter.organizationIdentifier, 'submitter_organizationIdentifier')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_organizationIdentifier_txt" class="visible-print">{{submitter.organizationIdentifier}}</p>
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_address" class="required"><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_address" name="submitter_address" ng-model="submitter.address" required 
+                                placeholder="Address" rows="1" cols="60" maxlength="100"
+                                ng-change="copyText(submitter.address, 'submitter_address')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_city" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_city" name="submitter_city" 
+                                ng-model="submitter.city" required placeholder="City" rows="1" cols="60" maxlength="50"
+                                ng-change="copyText(submitter.city, 'submitter_city')">>
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_postalCode" class="required"><span class="field-name">Postal Code</span> <strong class="required">(required)</strong></label>
+                         <input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" required placeholder="Postal Code" maxlength="10"  onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_lstCountry" class="required"><span class="field-name">Country</span> <strong class="required">(required)</strong></label>
+                         <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" required
+                                 ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+                                           resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')" check-country>
+                                 <option value="">Select Country</option>
+                                 <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                         </select>
+                    </div>
+                </div>
+                <div class="col-md-6" ng-if="submitter.lstCountry=='Other'">
+                    <div class="form-group">
+                         <div class="required"><label for="submitter_otherCountry"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+                              <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" ng-model="submitter.otherCountry" 
+                                        ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
+                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"  
+                                        placeholder="Country" rows="1" cols="60" maxlength="50">
+                             </textarea>
+                             <div class="panel panel-default visible-print">
+                                  <div class="panel-body">
+                                       <p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
+                                  </div>
+                            </div>
+                         </div>
+                    </div>
+                </div>                
+                <div class="col-md-6">
+                     <div class="form-group">
+                        <div ng-show="submitter.lstCountry=='Canada'" class="required"><label for="submitter_lstProvince"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
+                               <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" ng-model="submitter.lstProvince"
+                                        ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+                                    <option value="">Select Province or Territory</option>
+                                    <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="submitter.lstCountry=='United States'" class="required"><label for="submitter_lstState"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
+                                <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState"
+                                        ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+                                    <option value="">Select State</option>
+                                    <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="submitter.lstCountry=='Other'" class="required"><label for="submitter_region"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
+                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" ng-model="submitter.region"
+                                       ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
+                                                copyText(submitter.region, 'submitter_region');"
+                                       placeholder="Region" rows="1" cols="60" maxlength="50">
+                             </textarea>
+                             <div class="panel panel-default visible-print">
+                                  <div class="panel-body">
+                                       <p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
+                                  </div>
+                            </div>
+                        </div>
+                   </div>                  
+                </div>
+                <div class="col-md-6">
+                     <div class="form-group"><label for="submitter_website"><span class="field-name">Website</span></label>
+                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_website" name="submitter_website" 
+                                 ng-model="submitter.website" placeholder="Website" rows="1" cols="60" maxlength="50" 
+                                 ng-change="copyText(submitter.website, 'submitter_website')">
+                          </textarea>
+                          <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="submitter_website_txt" class="visible-print">{{submitter.website}}</p>
+                               </div>
+                          </div>
+                      </div>
+                </div>
+           </div>
+           <div class="row">
+                <div class="col-md-6">
+                     <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong></label>
+                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_personName" name="submitter_personName" ng-model="submitter.personName" required 
+                                 placeholder="Contact Person" rows="1" cols="60" maxlength="50"
+                                 ng-change="copyText(submitter.personName, 'submitter_personName')">
+                          </textarea>
+                          <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
+                               </div>
+                          </div>
+                     </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Position</span></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" 
+                               ng-model="submitter.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"
+                               ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="submitter_titleWithinOrganization_txt" class="visible-print">{{submitter.titleWithinOrganization}}</p>
+                               </div>
+                          </div>
+                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="submitter_email" class="required"><span class="field-name">Email </span> <strong class="required">(required)</strong></label>
+                          <textarea class="form-control word-wrap hidden-print emailValidationRequired" msd-elastic id="submitter_email" name="submitter_email" 
+                                 ng-model="submitter.email" required placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+                                 ng-change="copyText(submitter.email, 'submitter_email')">
+                         </textarea>
+                		 <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                    <p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="submitter_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
+                         <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" 
+                              ng-model="submitter.telephoneNumber" required placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+             <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="submitter_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
+                          <input class="form-control" type="tel" id="submitter_faxNumber" name="submitter_faxNumber" 
+                              ng-model="submitter.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="petitioner">
+       <div ng-show="submitter.lkpContactContextId==531063">
+         <h2>Petitioner</h2> 
+         <p>As the primary contact is not the petitioner, enter the petitioner information.</p>          
+           <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_organizationName" name="petitioner_organizationName" 
+                                ng-model="petitioner.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"
+                                ng-change="copyText(petitioner.organizationName, 'petitioner_organizationName')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                    <p id="petitioner_organizationName_txt" class="visible-print">{{petitioner.organizationName}}</p> 
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_address" class="required"><span class="field-name">Address (number and street)</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_address" name="petitioner_address" 
+                                ng-model="petitioner.address" required placeholder="Address" rows="1" cols="60" maxlength="100"
+                                ng-change="copyText(petitioner.address, 'petitioner_address')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                    <p id="petitioner_address_txt" class="visible-print">{{petitioner.address}}</p> 
+                              </div>
+                         </div>
+                    </div>
+                </div>
+          </div>
+          <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_city" class="required"><span class="field-name">City</span> <strong class="required">(required)</strong></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_city" name="petitioner_city" 
+                                ng-model="petitioner.city" required placeholder="City" rows="1" cols="60" maxlength="50"
+                                ng-change="copyText(petitioner.city, 'petitioner_city')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                    <p id="petitioner_city_txt" class="visible-print">{{petitioner.city}}</p> 
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_postalCode" class="required"><span class="field-name">Postal Code</span> <strong class="required">(required)</strong></label>
+                         <input class="form-control" type="text" id="petitioner_postalCode" name="petitioner_postalCode" 
+                               ng-model="petitioner.postalCode" required placeholder="Postal Code" maxlength="10"  onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_lstCountry" class="required"><span class="field-name">Country</span> <strong class="required">(required)</strong></label>
+                         <select class="form-control" id="petitioner_lstCountry" name="petitioner_lstCountry" ng-model="petitioner.lstCountry" required
+                                 ng-change="populateObjectProperty('petitioner.lstCountry', 'petitioner.country');
+                                            resetCountryRelatedFields('petitioner.otherCountry', 'petitioner.lstProvince', 'petitioner.lstState', 'petitioner.region', 'petitioner.provinceRegion')" check-country>
+                                 <option value="">Select Country</option>
+                                 <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                         </select>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                         <div ng-show="petitioner.lstCountry=='Other'"><label for="petitioner_otherCountry" class="required"><span class="field-name">Other Country</span> <strong class="required">(required)</strong></label>
+                              <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_otherCountry" name="petitioner_otherCountry" ng-model="petitioner.otherCountry" 
+                                        ng-change="populateCounty('petitioner.lstCountry', 'petitioner.otherCountry', 'petitioner.country'); 
+                                              copyText(petitioner.otherCountry, 'petitioner_otherCountry');"
+                                        placeholder="Country" rows="1" cols="60" maxlength="50">
+                              </textarea>
+                              <div class="panel panel-default visible-print">
+                                   <div class="panel-body">
+                                        <p id="petitioner_otherCountry_txt" class="visible-print">{{petitioner.otherCountry}}</p> 
+                                   </div>
+                              </div>
+                         </div>
+                    </div>
+                </div>                
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group">
+                        <div ng-show="petitioner.lstCountry=='Canada'"><label for="petitioner_lstProvince" class="required"><span class="field-name">Province</span> <strong class="required">(required)</strong></label>
+                               <select class="form-control" id="petitioner_lstProvince" name="petitioner_lstProvince" ng-model="petitioner.lstProvince"
+                                        ng-change="populateObjectProperty('petitioner.lstProvince', 'petitioner.provinceRegion')">
+                                    <option value="">Select Province or Territory</option>
+                                    <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="petitioner.lstCountry=='United States'"><label for="petitioner_lstState" class="required"><span class="field-name">State</span> <strong class="required">(required)</strong></label>
+                                <select class="form-control" id="petitioner_lstState" name="petitioner_lstState" ng-model="petitioner.lstState"
+                                        ng-change="populateObjectProperty('petitioner.lstState', 'petitioner.provinceRegion')">
+                                    <option value="">Select State</option>
+                                    <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+                                </select>
+                        </div>
+                        <div ng-show="petitioner.lstCountry=='Other'"><label for="petitioner_region" class="required"><span class="field-name">Region</span> <strong class="required">(required)</strong></label>
+                                <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_region" name="petitioner_region" ng-model="petitioner.region"
+                                          ng-change="populateObjectProperty('petitioner.region', 'petitioner.provinceRegion'); 
+                                                copyText(petitioner.region, 'petitioner_region');"                                          
+                                          placeholder="Region" rows="1" cols="60" maxlength="50">
+                                </textarea>
+                                <div class="panel panel-default visible-print">
+                                    <div class="panel-body">
+                                         <p id="petitioner_region_txt" class="visible-print">{{petitioner.region}}</p> 
+                                    </div>
+                               </div>
+                        </div>
+                   </div>                  
+                </div>
+                <div class="col-md-6 pull-right">
+                     <div class="form-group"><label for="petitioner_website"><span class="field-name">Website</span></label>
+                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_website" name="petitioner_website" ng-model="petitioner.website" 
+                                 placeholder="Website" rows="1" cols="60" maxlength="50"
+                                 ng-change="copyText(petitioner.website, 'petitioner_website')">
+                          </textarea>
+                          <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="petitioner_website_txt" class="visible-print">{{petitioner.website}}</p> 
+                               </div>
+                          </div>
+                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="petitioner_personName" class="required"><span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong></label>
+                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_personName" name="petitioner_personName" 
+                                 ng-model="petitioner.personName" required placeholder="Contact Person" rows="1" cols="60" maxlength="50"
+                                 ng-change="copyText(petitioner.personName, 'petitioner_personName')">
+                          </textarea>
+                          <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="petitioner_personName_txt" class="visible-print">{{petitioner.personName}}</p> 
+                               </div>
+                          </div>
+                     </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_titleWithinOrganization"><span class="field-name">Position</span></label>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_titleWithinOrganization" name="petitioner_titleWithinOrganization" 
+                               ng-model="petitioner.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"
+                               ng-change="copyText(petitioner.titleWithinOrganization, 'petitioner_titleWithinOrganization')">
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                               <div class="panel-body">
+                                    <p id="petitioner_titleWithinOrganization_txt" class="visible-print">{{petitioner.titleWithinOrganization}}</p> 
+                               </div>
+                          </div>
+                     </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                     <div class="form-group"><label for="petitioner_email" class="required"><span class="field-name">Email </span> <strong class="required">(required)</strong></label>
+                          <textarea class="form-control word-wrap hidden-print emailValidationRequired" msd-elastic id="petitioner_email" name="petitioner_email" 
+                                 ng-model="petitioner.email" required placeholder="email@example.com" rows="1" cols="60" maxlength="50"
+                                 ng-change="copyText(petitioner.email, 'petitioner_email')">
+                         </textarea>
+                		 <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                    <p id="petitioner_email_txt" class="visible-print">{{petitioner.email}}</p> 
+                              </div>
+                         </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group"><label for="petitioner_telephoneNumber" class="required"><span class="field-name">Telephone (including area code)</span> <strong class="required">(required)</strong></label>
+                         <input class="form-control" type="tel" id="petitioner_telephoneNumber" name="petitioner_telephoneNumber" 
+                               ng-model="petitioner.telephoneNumber" required placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+             <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group"><label for="petitioner_faxNumber"><span class="field-name">Fax (including area code)</span> </label>
+                         <input class="form-control" type="tel" id="petitioner_faxNumber" name="petitioner_faxNumber" 
+                               ng-model="petitioner.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                    </div>
+                </div>
+            </div>
+        </div>      
+    </div>
+    <div class="contact">
+            <h2>Additional Contacts</h2>
+            <div>
+                <p>Use one sub-form per contact. If same as primary contact or petitioner, please leave blank. Click on the "Add Contact" button to add each additional contact. Click on the "Remove Contact" button to remove a contact. One sub-form
+                    is already provided.</p>
+            </div>
+            <div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
+                <div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required if some fields in this section are filled)</strong></label>
+                                 <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
+                                         ng-model="contact.lkpContactContextId"
+                                         ng-options="obj.id as obj.name for obj in lstWhoAreYouFd">
+                                         <option value="">Select Contact Type</option>
+                                 </select>
+                            </div>
+                        </div>
+                   </div>
+                  <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name)</span></label>
+                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}"                                 
+                                        ng-model="contact.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"
+                                        ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
+                                 </textarea>
+                                 <div class="panel panel-default visible-print">
+                                       <div class="panel-body">
+                                            <p id="contact_organizationName_{{$index}}_txt" class="visible-print">{{contact.organizationName}}</p>                                       
+                                      </div>
+                                 </div>	
+                            </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group"><label for="contact_address_{{$index}}"><span class="field-name">Address (number and street)</span></label>
+                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_address_{{$index}}" name="contact_address_{{$index}}" 
+                                        ng-model="contact.address" placeholder="Address" rows="1" cols="60" maxlength="100"
+                                        ng-change="copyText(contact.address, 'contact_address_{{$index}}')">
+                                 </textarea>
+                                 <div class="panel panel-default visible-print">
+                                       <div class="panel-body">
+                                            <p id="contact_address_{{$index}}_txt" class="visible-print">{{contact.address}}</p>                                       
+                                      </div>
+                                 </div>	
+                            </div>
+                        </div>
+                   </div>
+                   <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group"><label for="contact_city_{{$index}}"><span class="field-name">City</span></label>
+                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_city_{{$index}}" name="contact_city_{{$index}}" 
+                                       ng-model="contact.city" placeholder="City" rows="1" cols="60" maxlength="50"
+                                       ng-change="copyText(contact.city, 'contact_city_{{$index}}')">
+                                 </textarea>
+                                 <div class="panel panel-default visible-print">
+                                       <div class="panel-body">
+                                            <p id="contact_city_{{$index}}_txt" class="visible-print">{{contact.city}}</p>                                       
+                                      </div>
+                                 </div>	
+                            </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group"><label for="contact_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
+                                 <input class="form-control" type="text" id="contact_postalCode_{{$index}}" name="contact_postalCode_{{$index}}" 
+                                       ng-model="contact.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
+                                 <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
+                                         ng-model="contact.lstCountry" 
+                                         ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.lstCountry);
+                                                   resetCountryRelatedFieldsNgRepeatSection('contacts.contact', $index, 'otherCountry.lstProvince.lstState.region.provinceRegion')"
+                                         ng-options="obj.id as obj.name for obj in lstCountries">
+                                         <option value="">Select Country</option>
+                                  </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group">
+                                 <div ng-show="contact.lstCountry=='Other'"><label for="contact_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
+                                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_otherCountry_{{$index}}" name="contact_otherCountry_{{$index}}" ng-model="contact.otherCountry" 
+                                                ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'country', contact.otherCountry); 
+				                                           copyText(contact.otherCountry, 'contact_otherCountry_{{$index}}');" 
+                                                placeholder="Country" rows="1" cols="60" maxlength="50">
+                                      </textarea>
+                                      <div class="panel panel-default visible-print">
+                                           <div class="panel-body">
+                                                <p id="contact_otherCountry_{{$index}}_txt" class="visible-print">{{contact.otherCountry}}</p>                                       
+                                           </div>
+                                      </div>	
+                                 </div>
+                            </div>
+                        </div>                       
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group">
+                                <div ng-show="contact.lstCountry=='Canada'"><label for="contact_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+                                        <select class="form-control" id="contact_lstProvince_{{$index}}" name="contact_lstProvince_{{$index}}"
+                                                ng-model="contact.lstProvince" 
+                                                ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstProvince)"
+                                                ng-options="obj.id as obj.name for obj in lstProvinces">
+                                            <option value="">Select Province or Territory</option>
+                                        </select>
+                                </div>
+                                <div ng-show="contact.lstCountry=='United States'"><label for="contact_lstState_{{$index}}"><span class="field-name">State</span></label>
+                                       <select class="form-control" id="contact_lstState_{{$index}}" name="contact_lstState_{{$index}}"
+                                               ng-model="contact.lstState" 
+                                               ng-change="populateObjectPropertyNgRepeatSection('contacts.contact', $index, 'provinceRegion', contact.lstState)"
+                                               ng-options="obj.id as obj.name for obj in lstStates">
+                                            <option value="">Select State</option>
+                                        </select>
+                                </div>
+                                <div ng-show="contact.lstCountry=='Other'"><label for="contact_region_{{$index}}"><span class="field-name">Region</span></label>
+                                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_region_{{$index}}" name="contact_region_{{$index}}" ng-model="contact.region" 
+                                                  ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'provinceRegion',contact.region); 
+				                                              copyText(contact.region, 'contact_region_{{$index}}');" 
+                                                  placeholder="Region" rows="1" cols="60" maxlength="50">
+                                        </textarea>
+                                        <div class="panel panel-default visible-print">
+                              		 		 <div class="panel-body">
+                                    	  		  <p id="contact_region_{{$index}}_txt" class="visible-print">{{contact.region}}</p>
+                              		 		 </div>
+                         		 	    </div>
+                                </div>
+                            </div>                            
+                        </div>
+                        <div class="col-md-6 pull-right">
+                             <div class="form-group"><label for="contact_website_{{$index}}"><span class="field-name">Website</span></label>
+                                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_website_{{$index}}" name="contact_website_{{$index}}" 
+                                         ng-model="contact.website" placeholder="Website" rows="1" cols="60" maxlength="50"
+                                         ng-change="copyText(contact.website, 'contact_website_{{$index}}')">
+                                  </textarea>
+                                  <div class="panel panel-default visible-print">
+                              		    <div class="panel-body">
+                                    	     <p id="contact_website_{{$index}}_txt" class="visible-print">{{contact.website}}</p>
+                              		    </div>
+                         		  </div>
+                             </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                             <div class="form-group"><label for="contact_personName_{{$index}}"><span class="field-name">Contact Person (first name and last name)</span></label>
+                                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_personName_{{$index}}" name="contact_personName_{{$index}}" 
+                                         ng-model="contact.personName" placeholder="Contact Person" rows="1" cols="60" maxlength="50"
+                                         ng-change="copyText(contact.personName, 'contact_personName_{{$index}}')">
+                                  </textarea>
+                                  <div class="panel panel-default visible-print">
+                              		    <div class="panel-body">
+                                    	     <p id="contact_personName_{{$index}}_txt" class="visible-print">{{contact.personName}}</p>
+                              		    </div>
+                         		  </div>
+                             </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Position</span></label>
+                                 <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" 
+                                        name="contact_titleWithinOrganization_{{$index}}" ng-model="contact.titleWithinOrganization" placeholder="Position" 
+                                        rows="1" cols="60" maxlength="50" ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization_{{$index}}')">
+                                 </textarea>
+                                 <div class="panel panel-default visible-print">
+                              		    <div class="panel-body">
+                                    	     <p id="contact_titleWithinOrganization_{{$index}}_txt" class="visible-print">{{contact.titleWithinOrganization}}</p>
+                              		    </div>
+                         		  </div>
+                             </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                             <div class="form-group"><label for="contact_email_{{$index}}"><span class="field-name">Email </span></label>
+                                  <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="contact_email_{{$index}}" name="contact_email_{{$index}}" 
+                                            ng-model="contact.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50" 
+                                            ng-change="copyText(contact.email, 'contact_email_{{$index}}')">
+                                  </textarea>
+                                  <div class="panel panel-default visible-print">
+                                       <div class="panel-body">
+                                            <p id="contact_email_{{$index}}_txt" class="visible-print">{{contact.email}}</p>
+                                       </div>
+                                  </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 pull-right">
+                            <div class="form-group"><label for="contact_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span></label>
+                                 <input class="form-control" type="tel" id="contact_telephoneNumber_{{$index}}" name="contact_telephoneNumber_{{$index}}" 
+                                      ng-model="contact.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 pull-left">
+                            <div class="form-group"><label for="contact_faxNumber_{{$index}}"><span class="field-name">Fax (including area code)</span> </label>
+                                 <input class="form-control" type="tel" id="contact_faxNumber_{{$index}}" name="contact_faxNumber_{{$index}}" 
+                                       ng-model="contact.faxNumber" placeholder="Fax" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div ng-show="{{contacts.contact.length > 1}}">
+                    	<button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteContact($index)" ng-confirm-box="{{deleteContactMsg}}:{{$index + 1}}">Remove Contact # {{$index + 1}}</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row" ng-show="contacts.contact.length < 150">
+              	<button type="button" ng-disabled="isAutoFill" id="contact_addContact" class="btn btn-lg btn-primary pull-left" ng-click="addContact()">Add Contact</button>
+            </div>
+    </div>
+    
+    <div id="product" >
+        <h2>Substance or Product - Section 3</h2>
+        <div class="row">	     	
+		    <div class="col-sm-10"> 	
+                <div class="form-group">
+                    <div ng-show="product.lkpProductTypeId==1"><label for="product_productBrandName" class="required"><span class="field-name">Product Name (Title) </span> <strong class="required">(required)</strong></label><br></div>
+                    <div ng-show="product.lkpProductTypeId==2"><label for="product_productBrandName" class="required"><span class="field-name">Substance Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
+                    <div ng-show="product.lkpProductTypeId!=1 && product.lkpProductTypeId!=2 || product.lkpProductTypeId==''"><label for="product_productBrandName" class="required"><span class="field-name"> Substance or Product Name (Title)</span> <strong class="required">(required)</strong></label><br></div>
+                    <div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.productBrandName.length}}</span></small></div>
+                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productBrandName" name="product_productBrandName" 
+                                ng-model="product.productBrandName" ng-trim="false" required placeholder="Substance or Product Name" 
+                                rows="5" cols="100" maxlength="2000" ng-change="copyText(product.productBrandName, 'product_productBrandName')">>
+                         </textarea>
+                         <div class="panel panel-default visible-print">
+                              <div class="panel-body">
+                                  <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p> 
+                              </div>
+                         </div>            
+                </div>
+            </div>
+        </div>
+        <div class="row">	     	
+		    <div class="col-sm-10"> 
+                <div class="form-group"><label for="product_productDescription" class="required"><span class="field-name">Provide additional information regarding your product / substance. For example, the purpose of use or a summary description of your application.</span> <strong class="required">(required)</strong></label><br>
+                     <div id="characterRemaining"><small>Characters remaining: <span>{{2000-product.productDescription.length}}</span></small></div>
+                     <textarea class="form-control word-wrap hidden-print" msd-elastic id="product_productDescription" name="product_productDescription" 
+                           ng-model="product.productDescription" ng-trim="false" required placeholder="Additional information regarding your product / substance" 
+                           rows="5" cols="100" maxlength="2000" ng-change="copyText(product.productDescription, 'product_productDescription')">
+                     </textarea>
+                     <div class="panel panel-default visible-print">
+                         <div class="panel-body">
+                             <p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p> 
+                         </div>
+                    </div>
+                </div>
+             </div>
+         </div>
+    </div>
+    
+  
+        <div id="document">
+  	<div common-documents-main-food></div>
+  	</div>
+    
+   	<div id="submitForm" >                    
+                <div common-submit-online-only-incident-report></div>                  
+                  
+    </div>
+	<div id="SaveOrExport" >
+	
+		<div common-save-view-report-main></div>
+	</div>  
+    </form>
+  </div>
+
+<div id="def-preFooter">
+				<!-- Write closure fall-back static file -->
+				<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
+				<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+			</div>
+			<!-- Write closure template -->
+			<script type="text/javascript">
+				var defPreFooter = document.getElementById("def-preFooter");
+				defPreFooter.outerHTML = wet.builder.preFooter({
+					cdnEnv: "prod",
+					dateModified: "2016-12-08"
+				});
+			</script>
+		</main>
+		
+		<div id="def-footer">
+			<!-- Write closure fall-back static file -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
+			<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
+		</div>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			var defFooter = document.getElementById("def-footer");
+			defFooter.outerHTML = wet.builder.footer({
+				cdnEnv: "prod"
+			});
+		</script>
+		<!-- Write closure template -->
+		<script type="text/javascript">
+			document.write(wet.builder.refFooter({
+				cdnEnv: "prod"
+			}));
+		</script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="js/environment.js"></script>
+<script src="js/commonCtrl.js"></script>
+<script src="js/foodPreMarketCtrl.js"></script>
+<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+<script src="js/fileUpload/angular-file-upload.min.js"></script>
+<script src="js/elastic/elastic.js"></script>
+<script>
+$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+	  var language = $( "html" ).attr("lang");
+    validateContactContext("0", "This field is required if some fields in this section are filled.");
+    validateTotalNumberDocuments("required_document"," Select one or many documents - At least one document is required.");
+    validateEmail('emailValidationRequired', language);
+    validateEmail('emailValidation', language);
+});
+</script>
+<!--<![endif]-->
+<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+<![endif]-->
+</body>
+</html>

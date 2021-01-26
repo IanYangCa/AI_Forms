@@ -204,8 +204,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    				  	    				  else
 	    				  	    				  {
     			       	value=value.toString();
-    			     }
-    			     }
+	    				  	    				  }
+    			     }	  
+	    			  else if(key.indexOf("mayContain")!=-1 && value!=null)
+	    				 {
+	    					  value=value.toString();
+	    				 }
+    			     
 	    			 return value;
 	    		});//end of parse
 	    		for (var name in jsonDoc) {
@@ -600,7 +605,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 $.ajax({
 			 //url: "http://10.148.180.242:8780/cosmetic-server/api/"+ 'v1/substance/findSubstance?name='+encodedName,			
 			 url: radar_cosmetic_endpoint + 'v1/substance/findSubstance?name='+encodedName,
-	         async: true,
+			 //url: 'http://localhost:8080/cosmetic-server/api/'+'v1/substance/findSubstance?name='+encodedName,
+			 async: true,
 	         type:'GET',
 	         map:map,
 	         headers: {},
@@ -694,18 +700,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                  	 {"id": "1", "lkpId": "520053","name": "Not_found","nameStr": "Not Found"},                
                  	 {"id": "2", "lkpId": "520054","name": "Unknown","nameStr": "Unknown"},                
                  	 {"id": "3", "lkpId": "520056","name": "Restricted","nameStr": "Restricted"}, 
-                 	 {"id": "4", "lkpId": "520057","name": "Found","nameStr": "Found"}, 
+                 	 {"id": "4", "lkpId": "520057","name": "Known","nameStr": "Known"}, 
                  	 {"id": "5", "lkpId": "520055","name": "Prohibited","nameStr": "Prohibited"}, 
-                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"} 
+                 	 {"id": "6", "lkpId": "520068","name": "validation_service_unavailable","nameStr": "validation service unavailable"}
     ];
     
     $scope.lkpIngredientValidationIdsF=[
                      {"id": "1", "lkpId": "520053","name": "Non_Trouvé","nameStr": "Non trouvé"},                
                      {"id": "2", "lkpId": "520054","name": "Inconnu","nameStr": "Inconnu"},                
-                     {"id": "3", "lkpId": "520056","name": "Restreint","nameStr": "Restreint"}, 
-                     {"id": "4", "lkpId": "520057","name": "Trouvé","nameStr": "Trouvé"}, 
+                     {"id": "3", "lkpId": "520056","name": "Restreinte","nameStr": "Restreinte"}, 
+                     {"id": "4", "lkpId": "520057","name": "Connu","nameStr": "Connu"}, 
                      {"id": "5", "lkpId": "520055","name": "Interdit","nameStr": "Interdit"}, 
-                     {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"} 
+                     {"id": "6", "lkpId": "520068","name": "service_non_disponible","nameStr": "service non disponible"}
     ];
     
     //Map the current text value to the id
@@ -839,8 +845,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Depilator','id':'518084', 'isSelected':false},
 		 {'text':'Douche','id':'518085', 'isSelected':false},
 		 {'text':'Epilator','id':'518086', 'isSelected':false},
-		 {'text':'Exofoliant - Chemical','id':'518087', 'isSelected':false},
-		 {'text':'Exofoliant - Mechanical','id':'518088', 'isSelected':false},
+		 {'text':'Exfoliant - Chemical','id':'518087', 'isSelected':false},
+		 {'text':'Exfoliant - Mechanical','id':'518088', 'isSelected':false},
 		 {'text':'Fragrance Product','id':'518097','isSelected':false},
 		 {'text':'Hair Colour - Permanent','id':'518080', 'isSelected':false},
 		 {'text':'Hair Colour - Temporary','id':'518081', 'isSelected':false},
@@ -851,7 +857,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		 {'text':'Makeup Remover','id':'518093', 'isSelected':false},
 		 {'text':'Massage Product','id':'518094', 'isSelected':false},
 		 {'text':'Moisturizer','id':'518095', 'isSelected':false},
-		 {'text':'Mouth Wash','id':'518096', 'isSelected':false},
+		 {'text':'Mouthwash','id':'518096', 'isSelected':false},
 		 {'text':'Nail Polish','id':'518098', 'isSelected':false},
 		 {'text':'Nail Polish Remover','id':'518099', 'isSelected':false},
 		 {'text':'Shampoo','id':'519050', 'isSelected':false},
@@ -926,6 +932,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.populateObjectPropertyNgRepeatSection = function (sectionLst,index,fieldsToPopulate,fieldValueToAdd) { 
     	var parentIndex=null;
     	commonCtrlMethods.populateObjectPropertyNgRepeatSection(sectionLst,$scope,index,parentIndex,fieldsToPopulate,fieldValueToAdd);
+    };
+    $scope.copyText = function (val, nm) {
+    	commonCtrlMethods.copyText(val, nm);    	
     };
 	//----------------------------END OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
     
