@@ -481,7 +481,7 @@ formApp.directive('checkBoxList', function() {
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	                     function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isAutoFill=false;
-	$scope.isSubmitted = false;
+	$scope.isSubmitProcessing = false;
 	$scope.isAutoFillForReporterType=false;
 	$scope.isAutoFillForReportPurpose=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();

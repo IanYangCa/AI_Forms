@@ -322,7 +322,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//new
 	  $scope.isAutoFill=false; 
 	  $scope.isAutoFillForReportPurpose=false;
-	  $scope.isSubmitted = false;
+	  $scope.isSubmitProcessing = false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];

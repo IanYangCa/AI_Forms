@@ -872,6 +872,7 @@ else
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
+					$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_en;
 					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
 					$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
 					
@@ -972,6 +973,7 @@ else
 					
 			
 				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
+				$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_fr;				
 				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_fr;
 				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_fr;
 
@@ -1922,7 +1924,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
 				
-				scope.isSubmitted = true;
+				var localScope = scope;
+				localScope.isSubmitProcessing = true;
 
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
@@ -2071,15 +2074,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
+                //var serviceEndPoint = radar_submission_endpoint;
+   				var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2122,75 +2126,65 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var successful = data.successful;
 					var message = data.message;
 					var statusCode = data.statusCode;
-					
+
+					localScope.isSubmitProcessing=false;
 					if (successful) {
-					var formIdentifier1=scope.form.formIdentifier;	
-					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
+						var formIdentifier1=scope.form.formIdentifier;	
+						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						scope.form = form;
+						
+						//Rules applies only to medical forms
+						//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+						//is displayed whenever the reporttypeId is set to a value of "update"
+						if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+						{
+							scope.populateCaseNumber(52387);
+							scope.report.lkpReportTypeId="52387";
+						}
 					
-					//Rules applies only to medical forms
-					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
-					//is displayed whenever the reporttypeId is set to a value of "update"
-					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
-					{
-						scope.populateCaseNumber(52387);
-						scope.report.lkpReportTypeId="52387";
-					}
-				
-					var currentUrl = window.location;
-			     	var protocol = window.location.protocol;
-			     	var host = window.location.host;
-//			     	var caseNo = "2018-001364";
-//			     	var submissionNo = "2018-10-17-000005";
-			     	
-			  
-			     	
-	                var paramTemp = window.location.search;
-	                if(paramTemp == '?t=report_a')
-	                	paramTemp = "a";
-	                else
-	                	paramTemp = "b";
-	               
-	                var pathName = window.location.pathname;
-	                
-			     	var indexOfDot = pathName.indexOf(".");
-			     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-			     	var indexDash=formIdentifierValue.lastIndexOf("-");
-			     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-			     		
-			     	var urlTemp = "";
-//			     	if(formIdNew == "0001" || formIdNew == "0002") {
-//			     		if(paramTemp == "a"){
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		else {
-//			     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//			     		}
-//			     		
-//			     		var myNewTab = window.open();
-//			     		myNewTab.location.href = urlTemp;
+						var currentUrl = window.location;
+						var protocol = window.location.protocol;
+						var host = window.location.host;
+						var paramTemp = window.location.search;
+						if(paramTemp == '?t=report_a')
+							paramTemp = "a";
+						else if ( paramTemp != '')
+							paramTemp = "b";
+					
+						var pathName = window.location.pathname;
+						
+						var indexOfDot = pathName.indexOf(".");
+						var formIdentifierValue=pathName.substring(0,indexOfDot);
+						var indexDash=formIdentifierValue.lastIndexOf("-");
+						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+							
+						var urlTemp = "";
+						if(paramTemp != '' && (formIdNew == "0001" || formIdNew == "0002")) {
+							if(paramTemp === "a"){
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							else {
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							
+							var myNewTab = window.open();
+							myNewTab.location.href = urlTemp;
 //				     	//window.open(urlTemp);
-//			     	}
-//			     	else {
-//			     		alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
-//						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
-//			     	}
-			     	
-			     	
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". " + urlTemp);					
-						console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
+						else {
+							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							scope.isSubmitted=false;
 						} else {
 							alert(alertMsg4 + ": " + message);
-							scope.isSubmitted=false;
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-					scope.isSubmitted=false;
+					localScope.isSubmitProcessing=false;
 				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
@@ -2681,10 +2675,12 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 			
 			submitProceedBtn_en:'Proceed to Submit',
+			submitWaitBtn_en:'Please wait',
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
 			submitProceedBtn_fr:'Procéder à la soumission',
+			submitWaitBtn_fr:'Veuillez attendre',
 			caseNumberTextBox_fr:'Nº de cas',
 			submissionNumberTextBox_fr:'Nº de soumission',
 			
