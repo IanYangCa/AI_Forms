@@ -2074,16 +2074,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var xmlDoc = x2js.json2xml_str(formDataCopy);
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
-                //var serviceEndPoint = radar_submission_endpoint;
-   				var serviceEndPoint = "http://localhost:20130/external/services/rest/submitXMLForm";
+                var serviceEndPoint = radar_submission_endpoint;
+				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
-				formData += scope.form.formIdentifier + '\r\n';
+				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2185,7 +2184,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
 					localScope.isSubmitProcessing=false;
-				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
