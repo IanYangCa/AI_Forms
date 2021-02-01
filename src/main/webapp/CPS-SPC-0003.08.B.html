@@ -644,24 +644,26 @@
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
-							<div class="form-group">
-								<label for="productLabel_address"><span
-									class="field-name">Address (number and street)</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="productLabel_address"
-									name="productLabel_address" data-ng-model="productLabel.address"
-									rows="1" cols="60" maxlength="100"
-									data-ng-change="copyText(productLabel.address, 'productLabel_address')">
-                     			</textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="productLabel_address_txt" class="visible-print">{{productLabel.address}}</p>
+					</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
+								<div class="form-group">
+									<label for="productLabel_address"><span
+										class="field-name">Address (number and street)</span></label>
+									<textarea class="form-control word-wrap hidden-print"
+										data-msd-elastic id="productLabel_address"
+										name="productLabel_address" data-ng-model="productLabel.address"
+										rows="1" cols="60" maxlength="100"
+										data-ng-change="copyText(productLabel.address, 'productLabel_address')">
+	                     			</textarea>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="productLabel_address_txt" class="visible-print">{{productLabel.address}}</p>
+										</div>
 									</div>
 								</div>
 							</div>
 						</div>
-					</div>
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
@@ -678,7 +680,9 @@
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="productLabel_postalCode"><span
 									class="field-name">Postal code</span></label> 
@@ -689,8 +693,6 @@
 							</div>
 						</div>
 					</div>
-
-
 					<div class="row">
 						<fieldset class="col-md-6 chkbxrdio-grp">
 							<legend><span class="field-name required">Country</legend>
@@ -729,7 +731,7 @@
 										<select class="form-control" id="productLabel_lstProvince"
 											name="productLabel_lstProvince" data-ng-model="productLabel.lstProvince"
 											data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
-										<option value="">Select Province or Territory</option>
+<!-- 										<option value="">Select Province or Territory</option> -->
 										<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 									</select>
 								</div>
@@ -739,13 +741,15 @@
 									<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
 										data-ng-model="productLabel.lstState"
 										data-ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
-										<option value="">Select State</option>
+<!-- 										<option value="">Select State</option> -->
 										<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="whereGotPrdct_website"><span
 									class="field-name">Website</span></label>
@@ -780,7 +784,9 @@
 								</div>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="productLabel_telephoneNumber"><span
 									class="field-name">Telephone (including area code)</span></label> <input
@@ -829,6 +835,7 @@
 									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
+					</div>
 
 							<div class="form-group"
 								data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
@@ -851,20 +858,21 @@
 								</fieldset>
 							</div>
 						</div>
-						<div class="col-md-6 pull-right">
-							<div class="form-group">
-								<label for="whereGotPrdct_acquiredProductDate"><span
-									class="field-name">When was the product acquired (may be approximate) ?</span><span class="datepicker-format">
-									(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
-								</span></label> 
-								<input class="form-control" id="whereGotPrdct_acquiredProductDate"
-									name="whereGotPrdct_acquiredProductDate"
-									data-ng-model="whereGotPrdct.acquiredProductDate" data-hcform-datepicker
-									type="date" data-rule-dateISO="true"
-									onkeypress="return noEnter(event)" />
+						<div class="row">
+							<div class="col-md-6 pull-left">
+								<div class="form-group">
+									<label for="whereGotPrdct_acquiredProductDate"><span
+										class="field-name">When was the product acquired (may be approximate) ?</span><span class="datepicker-format">
+										(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+									</span></label> 
+									<input class="form-control" id="whereGotPrdct_acquiredProductDate"
+										name="whereGotPrdct_acquiredProductDate"
+										data-ng-model="whereGotPrdct.acquiredProductDate" data-hcform-datepicker
+										type="date" data-rule-dateISO="true"
+										onkeypress="return noEnter(event)" />
+								</div>
 							</div>
 						</div>
-					</div>
 
 						<div class="row">
 							<div class="col-md-6 pull-left">
@@ -886,7 +894,9 @@
 									</div>
 								</div>
 							</div>
-							<div class="col-md-6 pull-right">
+						</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="whereGotPrdct_address"><span
 										class="field-name">Address (number and street)</span></label>
@@ -922,7 +932,9 @@
 									</div>
 								</div>
 							</div>
-							<div class="col-md-6 pull-right">
+						</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="whereGotPrdct_postalCode"><span
 										class="field-name">Postal code</span></label> <input
@@ -933,9 +945,6 @@
 								</div>
 							</div>
 						</div>
-
-
-
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
@@ -957,7 +966,6 @@
 								</fieldset>
 							</div>
 						</div>
-
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -976,11 +984,6 @@
 											</div>
 										</div>
 									</div>
-
-
-
-
-
 									<div data-ng-show="whereGotPrdct.country == 'Canada'">
 										<label for="submitter_lstProvince"><span
 											class="field-name">Province</span></label> 
@@ -1002,11 +1005,11 @@
 											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
-
 								</div>
 							</div>
-
-							<div class="col-md-6 pull-right">
+						</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="whereGotPrdct_website"><span
 										class="field-name">Website</span></label>
@@ -1024,7 +1027,6 @@
 								</div>
 							</div>
 						</div>
-
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -1044,7 +1046,9 @@
 									</div>
 								</div>
 							</div>
-							<div class="col-md-6 pull-right">
+						</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="whereGotPrdct_telephoneNumber"><span
 										class="field-name">Telephone (including area code)</span></label> 
@@ -1075,7 +1079,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_personName"><span
-								class="field-name">Name (first and last name)</span></label>
+								class="field-name">Name</span></label>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" rows="1" cols="60"
@@ -1248,7 +1252,7 @@
 									id="submitter_lstProvince" name="submitter_lstProvince"
 									data-ng-model="submitter.lstProvince"
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-									<option value="">Select Province or Territory</option>
+									<!-- <option value="">Select Province or Territory</option> -->
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -1257,7 +1261,7 @@
 								<select class="form-control" id="submitter_lstState"
 									name="submitter_lstState" data-ng-model="submitter.lstState"
 									data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-									<option value="">Select State</option>
+									<!-- <option value="">Select State</option> -->
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -1288,7 +1292,7 @@
  					<div class="col-md-6 pull-left">
  					<fieldset class="chkbxrdio-grp">
 						<legend><span class="field-name">Have you reported this incident to the
-									manufacturer or retail store</span></legend>
+									manufacturer or retail store?</span></legend>
 						<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo">
 						<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
 							<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
@@ -1309,7 +1313,7 @@
  					<div class="col-md-6 pull-left">
  					<fieldset class="chkbxrdio-grp">
 						<legend><span class="field-name">How did you become aware of Consumer
-									Product Incident Reports</span></legend>
+									Product Incident Reports?</span></legend>
 						<div class="radio" data-ng-repeat="obj in lstAwarePrograms">
 						<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
 							<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
