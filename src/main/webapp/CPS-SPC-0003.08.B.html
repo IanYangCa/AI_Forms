@@ -90,67 +90,76 @@
 				<small>We encourage consumers to complete this form to help
 					us monitor and improve the safety of products in Canada.</small>
 			</p>
-
-			<div>
-				<h3>Privacy notice</h3>
-				<fieldset class="chkbxrdio-grp">
-					<legend class="required"><span
-						class="field-name">I authorize Health Canada to release my
-							personal information to a person or a government that carries out
-							functions relating to the protection of human health or safety
-							and/or to the supplier of the product so that they may evaluate
-							this incident.</span> <strong class="required">(required)</strong></legend>
-					<div class="radio" data-ng-repeat="item in lstReleaseInfo">
-						<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
-							<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-							id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
-							value="{{item.id}}" checked>
-							{{item.name}}
-						</label> 
-						<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
-							<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-							id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
-							value="{{item.id}}">
-							{{item.name}}
-						</label> 
-					</div>
-				</fieldset>
-			</div>
-			<div class="form-group">
-				<p>
-					<small>Under the <abbr
-						title="Canada Consumer Product Safety Act ">CCPSA</abbr>
-						manufacturers, importers and sellers of a consumer product for
-						commercial purposes are required to provide information regarding
-						any incident related to the product. The information is being
-						collected for the purpose of assessing and mitigating risks to
-						human health or safety from consumer products. Non-compliance with
-						the provisions of the CCPSA may result in prosecution.
-					</small>
-				</p>
-				<p>
-					<small>Some of the information required may be personal
-						information as that term is defined under the <em>Privacy Act</em>.
-						The personal information requested in this submission is collected
-						under the authority of the <em>Department of Health Act</em> for
-						the purpose of informing a broad range of Health Canada's
-						activities in relation to promotion and preservation of health,
-						including monitoring trends.
-					</small>
-				</p>
-				<p>
-					<small>Personal information that you provide is protected
-						under the provisions of the <em>Privacy Act</em> which also
-						authorizes the disclosure of personal information in certain
-						circumstances. The <em>Privacy Act</em> gives you the right to
-						access and/or to correct your personal information. The personal
-						information and its use is described in Info Source under the
-						Standard Personal Information Bank "Branch Incident Reporting
-						System" (HC PPU 088).
-					</small>
-				</p>
+			
+			<p>
+				<button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false" aria-controls="collapsePrivacyNotice">
+				    Privacy Notice Statement
+			  	</button>
+			</p>
+			<div class="collapse" id="collapsePrivacyNotice">
+			  <div class="card card-body">
+    			<div>
+					<h3>Privacy notice</h3>
+					<fieldset class="chkbxrdio-grp">
+						<legend class="required"><span
+							class="field-name">I authorize Health Canada to release my
+								personal information to a person or a government that carries out
+								functions relating to the protection of human health or safety
+								and/or to the supplier of the product so that they may evaluate
+								this incident.</span> <strong class="required">(required)</strong></legend>
+						<div class="radio" data-ng-repeat="item in lstReleaseInfo">
+							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+								value="{{item.id}}" checked>
+								{{item.name}}
+							</label> 
+							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+								value="{{item.id}}">
+								{{item.name}}
+							</label> 
+						</div>
+					</fieldset>
+				</div>
+				<div class="form-group">
+					<p>
+						<small>Under the <abbr
+							title="Canada Consumer Product Safety Act ">CCPSA</abbr>
+							manufacturers, importers and sellers of a consumer product for
+							commercial purposes are required to provide information regarding
+							any incident related to the product. The information is being
+							collected for the purpose of assessing and mitigating risks to
+							human health or safety from consumer products. Non-compliance with
+							the provisions of the CCPSA may result in prosecution.
+						</small>
+					</p>
+					<p>
+						<small>Some of the information required may be personal
+							information as that term is defined under the <em>Privacy Act</em>.
+							The personal information requested in this submission is collected
+							under the authority of the <em>Department of Health Act</em> for
+							the purpose of informing a broad range of Health Canada's
+							activities in relation to promotion and preservation of health,
+							including monitoring trends.
+						</small>
+					</p>
+					<p>
+						<small>Personal information that you provide is protected
+							under the provisions of the <em>Privacy Act</em> which also
+							authorizes the disclosure of personal information in certain
+							circumstances. The <em>Privacy Act</em> gives you the right to
+							access and/or to correct your personal information. The personal
+							information and its use is described in Info Source under the
+							Standard Personal Information Bank "Branch Incident Reporting
+							System" (HC PPU 088).
+						</small>
+					</p>
+				</div>
+			  </div>
 			</div>
 
 			<div class="row">
