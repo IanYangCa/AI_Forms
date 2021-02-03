@@ -464,6 +464,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "email", "name": "Email"},                
 	    {"id": "phone", "name": "Telephone"}
 	];
+	$scope.lstPreferredMethodsF= [
+	    {"id": "email", "name": "Courriel"},                
+	    {"id": "phone", "name": "Nº de téléphone"}
+	];
 	
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
 

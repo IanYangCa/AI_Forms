@@ -113,7 +113,7 @@
 									produit afin qu'ils puissent évaluer cet incident.</span> <strong
 									class="required">(obligatoire)</strong>
 							</legend>
-							<div class="radio" data-ng-repeat="item in lstReleaseInfo">
+							<div class="radio" data-ng-repeat="item in lstReleaseInfoF">
 								<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}"
 									data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
 									<input type="radio" required="required"
@@ -178,7 +178,7 @@
 							<span class="field-name">Type de rapport</span> <strong
 								class="required">(obligatoire)</strong>
 						</legend>
-						<div class="radio" data-ng-repeat="item in lstReportTypes">
+						<div class="radio" data-ng-repeat="item in lstReportTypesF">
 							<label for="report_lkpReportTypeId_{{$index}}"
 								data-ng-if="report.lkpReportTypeId == item.id"> <input
 								type="radio" data-ng-required="!report.lkpReportTypeId"
@@ -278,7 +278,7 @@
 										<span class="field-name">Quelle était la nature de
 											l’incident?</span> <strong class="required">(obligatoire)</strong>
 									</legend>
-									<div class="radio" data-ng-repeat="obj in lstIncidentType">
+									<div class="radio" data-ng-repeat="obj in lstIncidentTypeF">
 										<label
 											for="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}"
 											data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id">
@@ -312,7 +312,7 @@
 										<span class="field-name"> Quelle blessure la personne
 											a-t-elle subie?</span> <strong class="required">(obligatoire)</strong>
 									</legend>
-									<div class="radio" data-ng-repeat="obj in lstInjury">
+									<div class="radio" data-ng-repeat="obj in lstInjuryF">
 										<label
 											for="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}"
 											data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id">
@@ -345,7 +345,7 @@
 										<span class="field-name">Quel traitement la personne
 											a-t-elle reçu?</span> <strong class="required">(obligatoire)</strong>
 									</legend>
-									<div class="radio" data-ng-repeat="obj in lstTreatment">
+									<div class="radio" data-ng-repeat="obj in lstTreatmentF">
 										<label
 											for="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}"
 											data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id">
@@ -438,7 +438,7 @@
 									<legend>
 										<span class="field-name">Genre</span>
 									</legend>
-									<div class="radio" data-ng-repeat="obj in lstSex">
+									<div class="radio" data-ng-repeat="obj in lstSexF">
 										<label
 											for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
 											data-ng-if="affectedPerson.lkpGenderId == obj.id"> <input
@@ -586,7 +586,7 @@
 					<legend class="required">
 						<span class="field-name required">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage (comme le code à barres, le numéro de série, la certification)?<strong class="required">(obligatoire)</strong>
 					</legend>
-					<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+					<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
 						<label for="product_haveMoreProdInfo1_{{$index}}"
 							data-ng-if="product.haveMoreProdInfo1 == obj.id"> <input
 							type="radio" name="product_haveMoreProdInfo1"
@@ -682,7 +682,7 @@
 					<span class="field-name required">Sur l’étiquette ou l’emballage du produit, ou ailleurs, on trouve des renseignements sur le fabricant du produit. Pouvez-vous fournir ces renseignements?<strong
 						class="required">(obligatoire)</strong>
 				</legend>
-				<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+				<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
 					<label for="product_haveMoreProdInfo2_{{$index}}"
 						data-ng-if="product.haveMoreProdInfo2 == obj.id"> <input
 						type="radio" data-ng-model="product.haveMoreProdInfo2"
@@ -776,7 +776,7 @@
 						<legend>
 							<span class="field-name required">Pays 
 						</legend>
-						<div class="radio" data-ng-repeat="obj in lstCountries">
+						<div class="radio" data-ng-repeat="obj in lstCountriesF">
 							<label for="productLabel_country_{{$index}}"> <input
 								type="radio" data-ng-model="productLabel.country"
 								name="productLabel_country" id="productLabel_country_{{$index}}"
@@ -790,7 +790,7 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div data-ng-show="productLabel.country=='Other'">
+							<div data-ng-show="productLabel.country=='Autre'">
 								<label for="productLabel_region"><span
 									class="field-name">Région</span></label>
 								<textarea class="form-control word-wrap hidden-print"
@@ -813,18 +813,18 @@
 									data-ng-model="productLabel.lstProvince"
 									data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
 									<!-- 										<option value="">Select Province or Territory</option> -->
-									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}"
 										data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="productLabel.country=='United States'">
+							<div data-ng-show="productLabel.country=='États-Unis'">
 								<label for="productLabel_lstState"><span
 									class="field-name">État</span></label> <select class="form-control"
 									id="productLabel_lstState" name="productLabel_lstState"
 									data-ng-model="productLabel.lstState"
 									data-ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
 									<!-- 										<option value="">Select State</option> -->
-									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}"
 										data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -891,7 +891,7 @@
 						<span class="field-name required">Pouvez-vous fournir des renseignements sur l’endroit où le produit a été acheté?<strong
 							class="required">(obligatoire)</strong>
 					</legend>
-					<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+					<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
 						<label for="product_haveMoreProdInfo3_{{$index}}"
 							data-ng-if="product.haveMoreProdInfo3 == obj.id"> <input
 							type="radio" data-ng-model="product.haveMoreProdInfo3"
@@ -921,7 +921,7 @@
 									name="whereGotPrdct_lkpContactContextId"
 									data-ng-model="whereGotPrdct.lkpContactContextId" required>
 									<option value=""></option>
-									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer"
+									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumerF"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -931,7 +931,7 @@
 							data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
 							<fieldset class="chkbxrdio-grp">
 								<legend class="required">
-									<span class="field-name">Please specify</span> <strong
+									<span class="field-name">Veuillez préciser</span> <strong
 										class="required">(required) </strong>
 								</legend>
 								<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
@@ -1071,7 +1071,7 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<div data-ng-show="whereGotPrdct.country=='Other'">
+								<div data-ng-show="whereGotPrdct.country=='Autre'">
 									<label for="whereGotPrdct_region"><span
 										class="field-name">Région</span></label>
 									<textarea class="form-control word-wrap hidden-print"
@@ -1094,17 +1094,17 @@
 										name="whereGotPrdct_lstProvince"
 										data-ng-model="whereGotPrdct.lstProvince"
 										data-ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
-										<option data-ng-repeat="obj in lstProvinces"
+										<option data-ng-repeat="obj in lstProvincesF"
 											value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
-								<div data-ng-show="whereGotPrdct.country == 'United States'">
+								<div data-ng-show="whereGotPrdct.country == 'États-Unis'">
 									<label for="whereGotPrdct_lstState"><span
 										class="field-name">État</span></label> <select class="form-control"
 										id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
 										data-ng-model="whereGotPrdct.lstState"
 										data-ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
-										<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
@@ -1198,10 +1198,10 @@
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
 							<legend class="required">
-								<span class="field-name">Méthode préféré de contact</span><strong
+								<span class="field-name">Méthode préféré de contact</span> <strong
 									class="required">(obligatoire)</strong>
 							</legend>
-							<div class="radio" data-ng-repeat="obj in lstPreferredMethods">
+							<div class="radio" data-ng-repeat="obj in lstPreferredMethodsF">
 								<label for="submitter_preferredMethod_{{$index}}"
 									data-ng-if="submitter.preferredMethod == obj.id"> <input
 									type="radio" data-ng-model="submitter.preferredMethod"
@@ -1228,7 +1228,7 @@
 						<div class="form-group">
 							<label for="submitter_email" class="required"> <span
 								class="field-name">Courriel
-(Un courriel OU un Nº de téléphone est obligatoire), de préférence les deux</span><strong class="required">(required)
+(Un courriel OU un Nº de téléphone est obligatoire), de préférence les deux</span> <strong class="required">(obligatoire)
 							</strong></label> <input class="form-control" type="text" id="submitter_email"
 								name="submitter_email" data-ng-model="submitter.email"
 								maxlength="50" size="70"
@@ -1280,7 +1280,7 @@
 
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
-									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
+									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber2}}</p>
 								</div>
 							</div>
 						</div>
@@ -1339,7 +1339,7 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div data-ng-show="submitter.country=='Other'">
+							<div data-ng-show="submitter.country=='Autre'">
 								<label for="submitter_region"><span class="field-name">Région</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="submitter_region" name="submitter_region"
@@ -1369,17 +1369,17 @@
 									data-ng-model="submitter.lstProvince"
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<!-- <option value="">Select Province or Territory</option> -->
-									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}"
 										data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-show="submitter.country=='United States'">
+							<div data-ng-show="submitter.country=='États-Unis'">
 								<label for="submitter_lstState"><span class="field-name">État</span></label>
 								<select class="form-control" id="submitter_lstState"
 									name="submitter_lstState" data-ng-model="submitter.lstState"
 									data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 									<!-- <option value="">Select State</option> -->
-									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}"
 										data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -1410,7 +1410,7 @@
 							<legend>
 								<span class="field-name">Avez-vous signalé l'incident au fabricant ou au détaillant?</span>
 							</legend>
-							<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo">
+							<div class="radio" data-ng-repeat="obj in lstIncidentReportedToF">
 								<label for="admin_lkpReportedIncidentId_{{$index}}"
 									data-ng-if="admin.lkpReportedIncidentId == obj.id"> <input
 									type="radio" data-ng-model="admin.lkpReportedIncidentId"
@@ -1435,7 +1435,7 @@
 							<legend>
 								<span class="field-name">Comment avez-vous appris l'existence des rapports d'incidents liés aux produits de consommation?</span>
 							</legend>
-							<div class="radio" data-ng-repeat="obj in lstAwarePrograms">
+							<div class="radio" data-ng-repeat="obj in lstAwareProgramsF">
 								<label for="admin_lkpHowAwareIncdtId_{{$index}}"
 									data-ng-if="admin.lkpHowAwareIncdtId == obj.id"> <input
 									type="radio" data-ng-model="admin.lkpHowAwareIncdtId"
