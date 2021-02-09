@@ -1,93 +1,27 @@
-buildscript {
-    dependencies {
-        classpath 'org.asciidoctor:asciidoctorj-epub3:1.5.0-alpha.6'
-        classpath 'org.asciidoctor:asciidoctorj-pdf:1.5.0-alpha.11'
-    }
-}
-
-plugins {
-    id "org.sonarqube" version "2.2.1"
-    id "org.asciidoctor.convert" version "1.5.3"
-}
-
-apply plugin: 'java'
 apply plugin: 'war'
-apply plugin: 'groovy'
 apply plugin: 'project-report'
-
-asciidoctorj {
-    noDefaultRepositories = true
-}
-
-asciidoctor {
-    backends 'html5', 'pdf'
-    attributes \
-        'pdf-stylesdir': "${sourceDir}/theme",
-        'pdf-style': 'radar'
-}
+apply plugin: 'eclipse-wtp'
 
 sourceCompatibility = 1.8
 targetCompatibility = 1.8
 
-group = 'hc.radar.forms'
-version = '9.0.' +
-        ( System.getenv('BUILD_ID') ? System.getenv("BUILD_ID") : 'DESKTOP-BUILD') +
-        ( System.getenv('RELEASE_NAME') ? '-' + System.getenv("RELEASE_NAME") : '' )
+    group = 'hc.radar.forms'
+    version = '8.2.5'
 
-def branch = ( System.getenv('BRANCH_NAME') ? System.getenv("BRANCH_NAME") : 'DESKTOP-BUILD')
-def pull_request_no = System.getenv('CHANGE_ID')
-
-sonarqube {
-    properties {
-        property "sonar.projectKey", group + ":" + project.name
-        property "sonar.projectName", project.name
-        property "sonar.projectVersion", project.version
-        property "sonar.branch", branch
-        if(pull_request_no) {
-            property "sonar.analysis.mode", "preview"
-            property "sonar.github.oauth", github_oauth
-            property "sonar.github.repository", "hc-sc/radar-" + project.name
-            property "sonar.github.pullRequest", pull_request_no
+    tasks.withType(Jar) {
+        manifest {
+            attributes.putAt("hc-radar-name", project.group + ":" + project.name)
+            attributes.putAt("hc-radar-version", version)
+            attributes.putAt("hc-radar-branch", System.getenv("GIT_BRANCH") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-commit", System.getenv("GIT_COMMIT") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-build", System.getenv("BUILD_NUMBER") ?: "DESKTOP-BUILD")
+            attributes.putAt("hc-radar-date", new Date().format("yy/MM/dd kk:mm"))
         }
     }
-}
 
-tasks.withType(Jar) {
-    manifest {
-        attributes.putAt("hc-radar-name", project.group + ":" + project.name)
-        attributes.putAt("hc-radar-version", version)
-        attributes.putAt("hc-radar-branch", System.getenv("GIT_BRANCH") ?: "DESKTOP-BUILD")
-        attributes.putAt("hc-radar-commit", System.getenv("GIT_COMMIT") ?: "DESKTOP-BUILD")
-        attributes.putAt("hc-radar-build", System.getenv("BUILD_NUMBER") ?: "DESKTOP-BUILD")
-        attributes.putAt("hc-radar-date", new Date().format("yy/MM/dd kk:mm"))
+    configurations.all {
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
     }
-}
-
-configurations.all {
-    resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
-}
-
-sourceSets {
-    integration {
-        java {
-            compileClasspath += main.output + test.output
-            runtimeClasspath += main.output + test.output
-            srcDir file('src/integration/java')
-        }
-        resources.srcDir file('src/integration/resources')
-    }
-}
-
-configurations {
-    integrationCompile.extendsFrom testCompile
-    integrationRuntime.extendsFrom testRuntime
-}
-
-task integration(type: Test) {
-    testClassesDir = sourceSets.integration.output.classesDir
-    classpath = sourceSets.integration.runtimeClasspath
-    outputs.upToDateWhen { false }
-}
 
     compileJava.options.encoding = 'UTF-8'
     javadoc.options.encoding = "UTF-8"
@@ -98,16 +32,16 @@ task integration(type: Test) {
         outputs.upToDateWhen { false }
     }
 
-    repositories {
-        maven {
-            url radar_repo_url
-            credentials {
-                username radar_repo_uid
-                password radar_repo_pwd
-            }
+repositories {
+    maven {
+        url radar_repository_uri
+        credentials {
+            username radar_repository_username
+            password radar_repository_password
         }
     }
-    
+}
+
 dependencies {
     providedCompile 'javax.servlet:javax.servlet-api:3.1.0'
 }

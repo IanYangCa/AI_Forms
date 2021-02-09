@@ -1,4 +1,4 @@
-angular.module('commonCtrl', []);
+angular.module('commonCtrl', ['monospaced.elastic']); 
 
 //This method is for Firefox and Chrome
 angular.module('commonCtrl').directive('clickDefaultDocumentSection', [
@@ -412,14 +412,14 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 6";
+			$scope.submitTitleInsertVal="How to submit your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 5";
 			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
-			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7';
-			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
-			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 8";
+			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
+			$scope.saveViewMainTitle1="How to save your Application for the Approval of Certain Food Products, Prior to Market Entry - Section 6";
+			$scope.saveViewMainTitle2="How to view/edit your previous Application for the Approval of Certain Food Products, Prior to Market Entry - Section 7";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -434,7 +434,7 @@ return {
 			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
 			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
 			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents and pictures - Section 5";
+			$scope.DocumentsTitle="Documents and pictures - Section 4";
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
@@ -443,16 +443,18 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+			$scope.documentAttachBullet2Food='Give each document a title.';
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
+			$scope.submitTitleInsertVal="Comment soumettre la Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 5";
 			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 7";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 8";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché - Section 6";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée - Section 7";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -467,16 +469,18 @@ return {
 			$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
 			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
 			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
-			$scope.DocumentsTitle="Documents et images - Section 5";
+			$scope.DocumentsTitle="Documents et images - Section 4";
 			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+			$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, veuillez sauvegarder les renseignements de votre formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+		    $scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
+			$scope.documentAttachBullet2Food='Veuillez intituler chaque document ajouté dans ce formulaire.';
 		}
 	}
 }
@@ -724,6 +728,9 @@ angular.module('commonCtrl').directive('commonAttachDocument', function() {
 angular.module('commonCtrl').directive('commonAttachDocumentTransport', function() {
 	return{templateUrl:'formTemplates/DocumentAttachingTransport.html'};
 });
+angular.module('commonCtrl').directive('commonAttachDocumentFood', function() {
+	return{templateUrl:'formTemplates/DocumentAttachingFood.html'};
+});
 angular.module('commonCtrl').directive('commonDocumentsNotAccepted', function() {
 	return{templateUrl:'formTemplates/DocumentsNotAccepted.html'};
 });
@@ -763,6 +770,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelTransport',f
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyTransport.html'};						
 });
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelFood',function()
+{
+	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyFood.html'};						
+});
 
 
 angular.module('commonCtrl').directive('commonDocumentsMainBrowseButton',function()
@@ -784,6 +795,39 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArrays,commonCtrlDropDownListValues) 
 		{
 		$scope.formEnvironment =radar_environment_name; 
+		//Hide the top corner yellow box only for production environment
+		if($scope.formEnvironment=="PROD")
+		{
+			angular.element('#form_environnement').attr("type","hidden");			
+		}
+		else
+		{
+			angular.element('#form_environnement').attr("type","text");
+		}		
+	
+		//Change the language switching link to add prefix for the french version of the site 
+		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
+var hrefVar =$("a[lang]").attr("href");
+var indexOfDot = hrefVar.indexOf(".");
+var formIdentifierValue=hrefVar.substring(0,indexOfDot);
+var indexDash=formIdentifierValue.lastIndexOf("-");
+var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+
+if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+{	
+	var href=$('li').find('a').attr('href'); 
+	var prefix=radar_french_url;
+	var hrefVarNew=prefix+hrefVar; 
+	$("a[lang]").attr("href",hrefVarNew) 
+}
+else
+{
+	var href=$('li').find('a').attr('href'); 
+	var prefix=radar_english_url;
+	var hrefVarNew=prefix+hrefVar; 
+	$("a[lang]").attr("href",hrefVarNew) 
+}
+
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
 		$scope.formEnvironmentstyleColor ="background-color:yellow";
@@ -1366,6 +1410,10 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 
 angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		return {
+		   copyText:function (val, nm) {
+			    var txtDiv = "#" + nm + "_txt";
+			    $(txtDiv).text(val);
+		    },		
 			saveAndOrShowDocumentFireFoxChrome:function(href)
 			{
 				var byteStr="";
@@ -1591,9 +1639,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 								if(!isFileRejected)
 						      	{
+									var lkpInfoResourceTypeId="";
 									totalFileSize.size=totalFileSize.size+ size;
+									if(scope.noDocumentType!=null && scope.noDocumentType=="1")
+									{
+										lkpInfoResourceTypeId=scope.lstDocumentTypesFd[1].id;
+									}
 					        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': '','infoResourceTitle':'','fileSize':size }); 	
+									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
 									});
 									
 						      	}
@@ -1883,7 +1936,45 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
 		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
-		     	
+
+		     	//****************************************************************************
+//		     	var currentUrl = window.location;
+//		     	var protocol = window.location.protocol;
+//		     	var host = window.location.host;
+//		     	var caseNo = "2018-001364";
+//		     	var submissionNo = "2018-10-17-000005";
+//		     	
+//		  
+//		     	
+//                var paramTemp = window.location.search;
+//                if(paramTemp == '?t=report_a')
+//                	paramTemp = "a";
+//                else
+//                	paramTemp = "b";
+//               
+//                var pathName = window.location.pathname;
+//                
+//		     	var indexOfDot = pathName.indexOf(".");
+//		     	var formIdentifierValue=pathName.substring(0,indexOfDot);
+//		     	var indexDash=formIdentifierValue.lastIndexOf("-");
+//		     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+//		     		
+//		     	if(formIdNew == "0001" || formIdNew == "0002") {
+//		     		if(paramTemp == "a"){
+//		     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+//		     		}
+//		     		else {
+//		     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+//		     		}
+//		     		
+//		     		var myNewTab = window.open();
+//		     		myNewTab.location.href = urlTemp;
+//			     	//window.open(urlTemp);
+//		     	}
+//		     	else {
+//		     		alert("");
+//		     	}		     	
+		     	//*********************************************************************************************
 				var formData = {};
 				var arrayLength;
 				
@@ -1978,14 +2069,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
 
                 var serviceEndPoint = radar_submission_endpoint;
-				//var serviceEndPoint = "http://localhost:8080/external/services/rest/submitXMLForm";
 
 				var boundary = '--13758877493679251113282846'
 
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
@@ -2006,9 +2097,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
-				
-				//console.log(formData);
-				//alert(formData);
 
 				http({
 					method: 'POST',
@@ -2030,33 +2118,62 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var statusCode = data.statusCode;
 					
 					if (successful) {
-					var formIdentifier1=scope.form.formIdentifier;	
-					var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
-					scope.form = form;
+						var formIdentifier1=scope.form.formIdentifier;	
+						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						scope.form = form;
+						
+						//Rules applies only to medical forms
+						//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
+						//is displayed whenever the reporttypeId is set to a value of "update"
+						if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
+						{
+							scope.populateCaseNumber(52387);
+							scope.report.lkpReportTypeId="52387";
+						}
 					
-					//Rules applies only to medical forms
-					//The code in this if statement will set the reporttypeId value to "update" and will also populate the caseNo field which
-					//is displayed whenever the reporttypeId is set to a value of "update"
-					if(formIdentifier1.indexOf("MD-IM")!= -1 && formIdentifier1!="MD-IM-0005.08" && formIdentifier1!="MD-IM-0006.08")
-					{
-						scope.populateCaseNumber(52387);
-						scope.report.lkpReportTypeId="52387";
-					}
-				
-					alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
-						//console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						var currentUrl = window.location;
+						var protocol = window.location.protocol;
+						var host = window.location.host;
+						var paramTemp = window.location.search;
+						if(paramTemp == '?t=report_a')
+							paramTemp = "a";
+						else if ( paramTemp != '')
+							paramTemp = "b";
+					
+						var pathName = window.location.pathname;
+						
+						var indexOfDot = pathName.indexOf(".");
+						var formIdentifierValue=pathName.substring(0,indexOfDot);
+						var indexDash=formIdentifierValue.lastIndexOf("-");
+						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+							
+						var urlTemp = "";
+						if(paramTemp != '' && (formIdNew == "0001" || formIdNew == "0002")) {
+							if(paramTemp === "a"){
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							else {
+								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+							}
+							
+							var myNewTab = window.open();
+							myNewTab.location.href = urlTemp;
+//				     	//window.open(urlTemp);
+						}
+						else {
+							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
+						}
 					} else {
 						if (statusCode == 7) {
 							alert(alertMsg5 + message + ".");
-							//console.log(alertMsg5 + message + ".");
 						} else {
 							alert(alertMsg4 + ": " + message);
-							//console.log(alertMsg4 + message);
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-					//console.log(alertMsg3 + status + ".");
+				//console.log(alertMsg3 + status + ".");
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -2536,7 +2653,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_en:'Reminder',
 
 		numFileUploadMsg_fr :'Nombre de documents ajoutés :',
-		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents attachés est de :',
+		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents ajoutés est de :',
 		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsgLbl_fr:'Sélectionnez un ou plusieurs documents',

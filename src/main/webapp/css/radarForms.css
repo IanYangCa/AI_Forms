@@ -103,3 +103,47 @@ color:#FF0000;
 	 border:0 none;
 	 background:white;
 }
+
+textarea.form-control{min-height: 34px; width: 97%;  }
+
+@media print {   
+    
+	 @page {
+       size: auto;   /* auto is the initial value */
+       margin:.25in; /* this affects the margin in the printer settings */
+       padding:0;
+     }  
+     #scrollbar { display:none !important; }
+     [type="button"]{ display:none !important; }
+     [type="file"]{ display:none !important; }
+     [type="submit"]{ display:none !important; }
+     [id="SaveOrExport"]{ display:none !important; }  
+     [id="characterRemaining"]{ display:none !important; }
+     [id="DocumentInstructions"]{ display:none !important; }
+     [id="wb-dtmd"]{ display:none !important; }
+     aside { display:none !important; }
+    
+    .col-xs-8,
+    .col-sm-9,
+    .col-sm-10, 
+    .col-md-1,
+    .col-md-10,
+    .col-md-11,    
+    .col-md-2,
+    .col-md-3,
+    .col-md-4,
+    .col-md-5,
+    .col-md-6,
+    .col-md-7,
+    .col-md-8,
+    .col-md-9,
+    .col-md-10,
+    .col-md-11,
+    .col-md-12
+     {
+        float: none !important;
+     }
+     
+}
+
+
