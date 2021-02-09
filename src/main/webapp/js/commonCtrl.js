@@ -1921,6 +1921,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},	
 			//Data Export Functions
 			submitFormData: function(sections, exclusions, nameSpace, scope, http) {
+				
+				var localScope = scope;
+				localScope.isSubmitProcessing = true;
+
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		     	if (language == "en") { 
@@ -2075,7 +2079,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var formData = boundary + '\r\n';
 				formData += 'Content-Disposition: form-data; name="formid"\r\n';
 				formData += '\r\n';
-				///formData += scope.form.formIdentifier + "_" + scope.formEnvironment + '\r\n';
 				formData += scope.form.formIdentifier + '\r\n';
 
 				formData += boundary + '\r\n';
@@ -2116,7 +2119,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var successful = data.successful;
 					var message = data.message;
 					var statusCode = data.statusCode;
-					
+
+					localScope.isSubmitProcessing=false;
 					if (successful) {
 						var formIdentifier1=scope.form.formIdentifier;	
 						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
@@ -2130,7 +2134,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							scope.populateCaseNumber(52387);
 							scope.report.lkpReportTypeId="52387";
 						}
-					
+
 						var currentUrl = window.location;
 						var protocol = window.location.protocol;
 						var host = window.location.host;
@@ -2139,7 +2143,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							paramTemp = "a";
 						else if ( paramTemp != '')
 							paramTemp = "b";
-					
+
 						var pathName = window.location.pathname;
 						
 						var indexOfDot = pathName.indexOf(".");
@@ -2173,7 +2177,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 				}).error(function (data, status, headers, config, scope) {
 					alert(alertMsg3);
-				//console.log(alertMsg3 + status + ".");
+					localScope.isSubmitProcessing=false;
 				});
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
@@ -2663,10 +2667,12 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 			
 			submitProceedBtn_en:'Proceed to Submit',
+			submitWaitBtn_en:'Please wait',
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
 			submitProceedBtn_fr:'Procéder à la soumission',
+			submitWaitBtn_fr:'Veuillez attendre',
 			caseNumberTextBox_fr:'Nº de cas',
 			submissionNumberTextBox_fr:'Nº de soumission',
 			
