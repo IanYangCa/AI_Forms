@@ -332,49 +332,47 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	}
 
-	$scope.sameNotifierChange=function(index,submitter,contact)
+	$scope.sameNotifierChange=function(index,submitter,agent)
 	{
-		if(contact.sameAsNotifier)
+		if(agent.sameAsNotifier)
 		{
-			contact.lkpContactContextId=submitter.lkpContactContextId;			
-			contact.organizationName=submitter.organizationName;
-			contact.address=submitter.address;
-			contact.city=submitter.city;
-			contact.postalCode=submitter.postalCode;
-			contact.lstCountry=submitter.lstCountry;
-			contact.otherCountry=submitter.otherCountry;
-			contact.country=submitter.country;
-			contact.lstProvince=submitter.lstProvince;
-			contact.lstState=submitter.lstState;
-			contact.region=submitter.region;
-			contact.provinceRegion=submitter.provinceRegion;
-			contact.website=submitter.website;
-			contact.personName=submitter.personName;
-			contact.titleWithinOrganization=submitter.titleWithinOrganization;
-			contact.email=submitter.email;
-			contact.telephoneNumber=submitter.telephoneNumber;
-			contact.faxNumber=submitter.faxNumber;
+			agent.lkpContactContextId=submitter.lkpContactContextId;			
+			agent.businessName=submitter.businessName;
+			agent.address=submitter.address;
+			agent.city=submitter.city;
+			agent.postalCode=submitter.postalCode;
+			agent.lstCountry=submitter.lstCountry;
+			agent.otherCountry=submitter.otherCountry;
+			agent.country=submitter.country;
+			agent.lstProvince=submitter.lstProvince;
+			agent.lstState=submitter.lstState;
+			agent.region=submitter.region;
+			agent.provinceRegion=submitter.provinceRegion;
+			agent.website=submitter.website;
+			agent.contact=submitter.contact;
+			agent.position=submitter.position;
+			agent.email=submitter.email;
+			agent.telephone=submitter.telephone;
 		}
 		else
 		{
-			contact.lkpContactContextId="";			
-			contact.organizationName="";	
-			contact.address="";	
-			contact.city="";	
-			contact.postalCode="";	
-			contact.lstCountry="";	
-			contact.otherCountry="";	
-			contact.country="";	
-			contact.lstProvince="";	
-			contact.lstState="";	
-			contact.region="";	
-			contact.provinceRegion="";	
-			contact.website="";	
-			contact.personName="";	
-			contact.titleWithinOrganization="";	
-			contact.email="";	
-			contact.telephoneNumber="";	
-			contact.faxNumber="";	
+			agent.lkpContactContextId="";			
+			agent.businessName="";	
+			agent.address="";	
+			agent.city="";	
+			agent.postalCode="";	
+			agent.lstCountry="";	
+			agent.otherCountry="";	
+			agent.country="";	
+			agent.lstProvince="";	
+			agent.lstState="";	
+			agent.region="";	
+			agent.provinceRegion="";	
+			agent.website="";	
+			agent.contact="";	
+			agent.position="";	
+			agent.email="";	
+			agent.telephone="";	
 		}
 	}
 
@@ -456,7 +454,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.contacts = {};
 			$scope.contacts.contact = [{}];
 
-			$scope.addContact = function () {
+/*			$scope.addContact = function () {
 				$scope.contacts.contact.push({});	
 			};
 
@@ -475,7 +473,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
-
+*/
 			$scope.$on('ngRepeatFinishedContacts', function(event, args) {
 				// Set focus on the first element of the newly added contact block.
 				// Note: args[0] is the current index ng repeat (contact).
@@ -535,7 +533,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
-
+/*
 			$scope.$on('ngRepeatFinishedIngredients', function(event, args) {
 				// Set focus on the first element of the newly added ingredient block.
 				// Note: args[0] is the current index ng repeat (ingredient).
@@ -553,7 +551,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 				}
 			});
-
+*/
 			//Call ajax sending selected ingredient name
 			//Retrieve and set the returned values to the specific fields
 			$scope.searchIngredientAll = function()
@@ -778,6 +776,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						});	
 			}
 
+
+			$scope.exemptionSubjectList=[
+				{'text':'Supplier or Employer: Chemical identity of an ingredient of a hazardous product','id':'chemicalIdentify','isSelected':false},
+				{'text':'Supplier or Employer: Concentration of an ingredient of a hazardous product','id':'concentration','isSelected':false},
+				{'text':'Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product','id':'toxicological','isSelected':false},
+				{'text':'Employer only: The product identifier, being its Product Brand and Name as reported below','id':'productIdentifier','isSelected':false},
+				{'text':'Employer only: Information other than the product identifier that constitutes a means of identification','id':'consititutes','isSelected':false},
+				{'text':'Employer only: Information that could be used to identify a supplier of a hazardous product','id':'identifySupplier','isSelected':false},
+			]
+			
+			$scope.exemptionSubjectListF=[
+				{'text':'Fr_Supplier or Employer: Chemical identity of an ingredient of a hazardous product','id':'chemicalIdentify','isSelected':false},
+				{'text':'Fr_Supplier or Employer: Concentration of an ingredient of a hazardous product','id':'concentration','isSelected':false},
+				{'text':'Fr_Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product','id':'toxicological','isSelected':false},
+				{'text':'Fr_Employer only: The product identifier, being its Product Brand and Name as reported below','id':'productIdentifier','isSelected':false},
+				{'text':'Fr_Employer only: Information other than the product identifier that constitutes a means of identification','id':'consititutes','isSelected':false},
+				{'text':'Fr_Employer only: Information that could be used to identify a supplier of a hazardous product','id':'identifySupplier','isSelected':false},
+			]
+			
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.areaProducts=[
 				{'text':'Body','id':'520059', 'isSelected':false},
@@ -961,7 +978,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "51749", "name": "Importateur"}   
 				];
 
-			$scope.lstDocumentTypesCosme= [                     
+			$scope.lstDocumentTypes= [                     
 				{"id": "52023", "name": "Correspondence"},
 				{"id": "52030", "name": "Evidence of Safety"},
 				{"id": "52054", "name": "Image - Product"},
@@ -973,7 +990,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "52089", "name": "Other Documents"}
 				];
 
-			$scope.lstDocumentTypesCosmeF= [
+			$scope.lstDocumentTypesF= [
 				{"id": "52023", "name": "Correspondance"},
 				{"id": "52060", "name": "Étiquette - Marché"},                
 				{"id": "52061", "name": "Étiquette - Texte"},
@@ -1006,17 +1023,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			//WHMB form new IDs
-			$scope.lstsubmitterclaimantType=[
+			$scope.lstSubmitterType=[
 				{"id": "574752", "name": "Employer"},
 				{"id": "574751", "name": "Supplier"}
 				];
 
-			$scope.lstsubmitterthirdParty=[
+			$scope.lstSubmitterthirdParty=[
 				{"id": "1501", "name": "Yes"},
 				{"id": "1502", "name": "No"}
 				];
 
-			$scope.lstsubmitterAgent=[
+			$scope.lstSubmitterAgent=[
 				{"id": "51764", "name": "Agent"}
 				];
 
@@ -1076,16 +1093,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//logic to disable Employer only checkboxes if Employer is not selected
 
 
-			document.getElementById('submitter_claimantType').addEventListener('change', function () {
+/*			document.getElementById('submitterType').addEventListener('change', function () {
 				document.getElementById('cb4').disabled = (this.value == 574751 ) ? true : false;		
 				document.getElementById('cb5').disabled = (this.value == 574751 ) ? true : false;	
 				document.getElementById('cb6').disabled = (this.value == 574751 ) ? true : false;	
-			});
+			});*/
 
 
 
 			/*
-			document.getElementById('submitter_claimantType').addEventListener('change', function () {
+			document.getElementById('submitterType').addEventListener('change', function () {
 
 					document.getElementById('cb4').disabled = (this.value == 574752 ) ? false : true;		
 					document.getElementById('cb5').disabled = (this.value == 574752 ) ? false : true;	
@@ -1123,7 +1140,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				'submission',
 				'submitter',
 				'product',
-				'contacts',
+				'agent',
 				'ingredients',
 				'documents'];
 
@@ -1150,12 +1167,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
 					functionObject=$scope.functionProducts;    		 
+					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
 				else if(language=="fr")
 				{
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
 					functionObject=$scope.functionProductsF;
+					exemptionSubjectListObject=$scope.exemptionSubjectListF;    		 
 				}
 				//Check ingredient categories for any checked checkboxes
 
@@ -1182,13 +1201,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
-					functionObject=$scope.functionProducts;    		 
+					functionObject=$scope.functionProducts;
+					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
 				else if(language=="fr")
 				{
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
 					functionObject=$scope.functionProductsF;
+					exemptionSubjectListObject=$scope.exemptionSubjectListF;    		 
 				}
 				//Check ingredient categories for any checked checkboxes
 
@@ -1244,6 +1265,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					[ {'section': 'product.areas', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
 						{'section': 'product.prdctForms', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
 						{'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
+						//TODO add 	exemptionSubjectList;    		 
 
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 			};
@@ -1253,18 +1275,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				var areaObject;
 				var formObject;
 				var functionObject;
+				var exemptionSubjectListObject;    		 
 
 				if(language=="en")
 				{
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
 					functionObject=$scope.functionProducts;    		 
+					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
 				else if(language="fr")    	 {
 
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
 					functionObject=$scope.functionProductsF;
+					exemptionSubjectListObject=$scope.exemptionSubjectListF;    		 
+
 				}
 				//Check ingredient categories for any checked checkboxes
 
