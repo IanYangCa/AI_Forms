@@ -14,6 +14,7 @@ import java.util.Map;
  */
 //@WebServlet(name="environment",
 //        urlPatterns={"/js/environment.js"})
+//test
 public class EnvironmentServlet extends HttpServlet {
 
     protected void doGet( HttpServletRequest request,
