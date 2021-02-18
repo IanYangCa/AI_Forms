@@ -872,6 +872,7 @@ else
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
+					$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_en;
 					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
 					$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
 					
@@ -971,7 +972,8 @@ else
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
 					
 			
-				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
+				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;	
+				$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_fr;
 				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_fr;
 				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_fr;
 
