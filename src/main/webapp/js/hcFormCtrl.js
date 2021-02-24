@@ -73,6 +73,9 @@ controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArray
 	};
 });
 formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',function ($scope,$upload,commonCtrlMethods) {
+	
+	$scope.isSubmitProcessing = false;
+	
 	$scope.storeDocument = function (files) {	
 	if (files && files.length) 
 	{ 		      	    
