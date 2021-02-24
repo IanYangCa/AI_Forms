@@ -218,7 +218,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 //		{"id": "52157", "name": "Strain / Sprain"},
 //		{"id": "52149", "name": "Strangulation"},
 //		{"id": "511051", "name": "Suffocation"},
-		{"id": "52158", "name": "Other"}
+		{"id": "52158", "name": "Other"},
 		{"id": "640901", "name": "Unknown"}
 		];
 
@@ -242,7 +242,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 //		{"id": "52152", "name": "Objet ingéré"},
 //		{"id": "52147", "name": "Perçage, perforation, pénétration"},
 //		{"id": "511051", "name": "Suffocation"},
-		{"id": "52158", "name": "Autre"}
+		{"id": "52158", "name": "Autre"},
 		{"id": "640901", "name": "Inconnu"}
 		];
 
