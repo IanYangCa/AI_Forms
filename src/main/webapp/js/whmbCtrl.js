@@ -382,24 +382,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//the messages are properly set based on language.  
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
-			// Start: handle adding/removing documents  
-			$scope.fileCheckingError=[{'errorMessage':''}];
-			$scope.fileSuccessMessage={'successMessage':''};
-			$scope.totalFileSize={'size':0};
-			$scope.filesRejected=[{'filename':''}];
-			$scope.documents={};
-			$scope.documents.document=[];
-			$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
-					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-					$scope.totalFileSize,$scope.documents.document,
-					selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
-			'form_formIdentifierDisplay');}
-			$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
-					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-			'form_formIdentifierDisplay');}
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
+			$scope.documents.document,commonCtrlMethods,$scope);};
+			
+	$scope.storeDocument = function (files, index) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
+			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);};
+			
+	// Start: handle adding/removing documents  
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	$scope.documents={};
+	$scope.documents.document=[];
+	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+			$scope.totalFileSize,$scope.documents.document,
+			selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+	'form_formIdentifierDisplay');}
+	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+	'form_formIdentifierDisplay');}
 
-			$scope.$on('ngRepeatFinishedDocuments', function() {
+	$scope.$on('ngRepeatFinishedDocuments', function() {
 
 				// Set focus on the first element of the newly added document block.
 				var indexOfLastElement = $scope.documents.document.length-1;
@@ -1058,7 +1065,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.claims = {};
 
-			$scope.claims.claim = [{'exemptionSubjects':[{}],'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}}];
+			$scope.claims.claim = [{'exemptionSubjects':[{}],'ingredients':{'ingredient':[{}]},'documents':{'document':[{}]},'otherProducts':{'otherProduct':[{}]}}];
 			$scope.claims.claim.exemptionSubjects={};
 			$scope.claims.claim.exemptionSubjects.exemptionSubject=[{}];
 			$scope.claims.claim.ingredients = {};
@@ -1066,6 +1073,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			
 			$scope.claims.claim.otherProducts = {};
 			$scope.claims.claim.otherProducts.otherProduct = [{}];
+			
+			$scope.claims.claim.documents={};
+			$scope.claims.claim.documents.document=[];
 
 
 			$scope.addClaim = function () {
