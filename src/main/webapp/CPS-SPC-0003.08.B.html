@@ -343,34 +343,36 @@
 								</fieldset>
 						
 								<div class="form-group" >
-									<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody' || affectedPerson.lkpBodyCategory == 'lowerBody' || affectedPerson.lkpBodyCategory == 'upperBody'">
+									<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
 										<label for="affectedPerson_lkpGenderId2_{{$index}}">
 											<span class="field-name">Please select the body part most affected:</span></label>
 											<select class="form-control"
 												id="affectedPerson_lkpBodyPartId_{{$index}}"
 												name="affectedPerson_lkpBodyPartId_{{$index}}"
 												data-ng-model="affectedPerson.lkpBodyPartId"
-												data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody'">
+												data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
 												<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
 											</select>
 										<select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.lkpBodyCategory == 'lowerBody'">
-											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+											data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: '640903': true">{{item.name}}</option>
 										</select> 
 										<select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.lkpBodyCategory == 'upperBody'">
-											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+											data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: '640902': true">{{item.name}}</option>
 										</select>
 									</div>
 								</div>
 							</div>
 						</div>
+						
+						<!--  
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
@@ -392,6 +394,8 @@
 								</fieldset>
 							</div>
 						</div>
+						-->
+						
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">

@@ -378,7 +378,7 @@
 										<span class="field-name">Quelle partie du corps a été
 											blessée?</span>
 									</legend>
-									<div class="radio" data-ng-repeat="obj in lstBodyCategory">
+									<div class="radio" data-ng-repeat="obj in lstBodyCategoryF">
 										<label
 											for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
 											data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
@@ -403,35 +403,37 @@
 
 								<div class="form-group">
 									<div class="form-group"
-										data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody' || affectedPerson.lkpBodyCategory == 'lowerBody' || affectedPerson.lkpBodyCategory == 'upperBody'">
+										data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
 										<label for="affectedPerson_lkpGenderId2_{{$index}}"> <span
 											class="field-name">Veuillez indiquer la partie du
 												corps la plus touchée:</span></label> <select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.lkpBodyCategory == 'multipleBody'">
+											data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
 											<option value="{{item.id}}"
-												data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
+												data-ng-repeat="item in lstBodyPartF">{{item.name}}</option>
 										</select> <select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.lkpBodyCategory == 'lowerBody'">
+											data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
 											<option value="{{item.id}}"
-												data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+												data-ng-repeat="item in lstBodyPartF | filter: '640903': true">{{item.name}}</option>
 										</select> <select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
-											data-ng-if="affectedPerson.lkpBodyCategory == 'upperBody'">
+											data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
 											<option value="{{item.id}}"
-												data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+												data-ng-repeat="item in lstBodyPartF | filter: '640902': true">{{item.name}}</option>
 										</select>
 									</div>
 								</div>
 							</div>
 						</div>
+
+						<!-- 
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
@@ -460,6 +462,8 @@
 								</fieldset>
 							</div>
 						</div>
+ -->
+
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -514,7 +518,8 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="product_productBrandName" class="required"><span
-								class="field-name">Quelle est la marque et quel est le nom du produit?</span> <strong class="required">(obligatoire)</strong></label>
+								class="field-name">Quelle est la marque et quel est le
+									nom du produit?</span> <strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print"
 								data-msd-elastic id="product_productBrandName"
 								name="product_productBrandName"
@@ -535,11 +540,13 @@
 					<div class="col-sm-10">
 						<div class="form-group">
 							<label for="product_productDescription" class="required"><span
-								class="field-name">Décrivez le produit en détail (par exemple : couleur, emballage, mises en garde sur l’étiquette).</span> <strong
-								class="required">(obligatoire)</strong></label><br>
+								class="field-name">Décrivez le produit en détail (par
+									exemple : couleur, emballage, mises en garde sur l’étiquette).</span>
+								<strong class="required">(obligatoire)</strong></label><br>
 
 							<p>
-								<small>Veuillez noter que vous pourrez téléverser des photos du produit dans la section suivante.</small>
+								<small>Veuillez noter que vous pourrez téléverser des
+									photos du produit dans la section suivante.</small>
 							</p>
 
 
@@ -565,7 +572,8 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="product_modelNumber"><span class="field-name">Nº de modèle</span></label>
+							<label for="product_modelNumber"><span class="field-name">Nº
+									de modèle</span></label>
 							<textarea class="form-control word-wrap hidden-print"
 								data-msd-elastic id="product_modelNumber"
 								name="product_modelNumber" data-ng-model="product.modelNumber"
@@ -584,7 +592,10 @@
 
 				<fieldset class="chkbxrdio-grp">
 					<legend class="required">
-						<span class="field-name required">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage (comme le code à barres, le numéro de série, la certification)?<strong class="required">(obligatoire)</strong>
+						<span class="field-name required">Pouvez-vous nous fournir
+							d’autres renseignements sur le produit ou l’emballage (comme le
+							code à barres, le numéro de série, la certification)?<strong
+							class="required">(obligatoire)</strong>
 					</legend>
 					<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
 						<label for="product_haveMoreProdInfo1_{{$index}}"
@@ -619,7 +630,8 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="product_dateCode"><span class="field-name">Codes dateurs</span></label>
+								<label for="product_dateCode"><span class="field-name">Codes
+										dateurs</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="product_dateCode" name="product_dateCode"
 									data-ng-model="product.dateCode" rows="1" cols="60"
@@ -637,10 +649,11 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="product_upc"><span class="field-name">Code universel de produit  ou code à barres</span></label> <input class="form-control"
-									type="text" id="product_upc" name="product_upc"
-									data-ng-model="product.upc" maxlength="20" size="50"
-									onkeypress="return noEnter(event)" />
+								<label for="product_upc"><span class="field-name">Code
+										universel de produit ou code à barres</span></label> <input
+									class="form-control" type="text" id="product_upc"
+									name="product_upc" data-ng-model="product.upc" maxlength="20"
+									size="50" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
 					</div>
@@ -648,7 +661,8 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_certification"><span
-									class="field-name">Certification et normes (ex. CSA, ULC ou autres)</span></label>
+									class="field-name">Certification et normes (ex. CSA, ULC
+										ou autres)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="product_certification"
 									name="product_certification"
@@ -667,11 +681,10 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="product_batchNumber"><span
-									class="field-name">Nº de lot</span></label> <input
-									class="form-control" type="text" id="product_batchNumber"
-									name="product_batchNumber" data-ng-model="product.batchNumber"
-									rows="1" cols="60" maxlength="45" size="70"
-									onkeypress="return noEnter(event)" />
+									class="field-name">Nº de lot</span></label> <input class="form-control"
+									type="text" id="product_batchNumber" name="product_batchNumber"
+									data-ng-model="product.batchNumber" rows="1" cols="60"
+									maxlength="45" size="70" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
 					</div>
@@ -679,8 +692,10 @@
 			</div>
 			<fieldset class="chkbxrdio-grp">
 				<legend class="required">
-					<span class="field-name required">Sur l’étiquette ou l’emballage du produit, ou ailleurs, on trouve des renseignements sur le fabricant du produit. Pouvez-vous fournir ces renseignements?<strong
-						class="required">(obligatoire)</strong>
+					<span class="field-name required">Sur l’étiquette ou
+						l’emballage du produit, ou ailleurs, on trouve des renseignements
+						sur le fabricant du produit. Pouvez-vous fournir ces
+						renseignements?<strong class="required">(obligatoire)</strong>
 				</legend>
 				<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
 					<label for="product_haveMoreProdInfo2_{{$index}}"
@@ -813,7 +828,8 @@
 									data-ng-model="productLabel.lstProvince"
 									data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
 									<!-- 										<option value="">Select Province or Territory</option> -->
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstProvincesF"
+										value="{{obj.id}}"
 										data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -874,8 +890,8 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="productLabel_telephoneNumber"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label> <input
-								class="form-control" type="tel"
+								class="field-name">Nº de téléphone (inclure l'indicatif
+									régional)</span></label> <input class="form-control" type="tel"
 								id="productLabel_telephoneNumber"
 								name="productLabel_telephoneNumber"
 								data-ng-model="productLabel.telephoneNumber" maxlength="50"
@@ -888,7 +904,8 @@
 			<div id="whereGotPrdct">
 				<fieldset class="chkbxrdio-grp">
 					<legend class="required">
-						<span class="field-name required">Pouvez-vous fournir des renseignements sur l’endroit où le produit a été acheté?<strong
+						<span class="field-name required">Pouvez-vous fournir des
+							renseignements sur l’endroit où le produit a été acheté?<strong
 							class="required">(obligatoire)</strong>
 					</legend>
 					<div class="radio" data-ng-repeat="obj in lstReleaseInfoF">
@@ -959,7 +976,9 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="whereGotPrdct_acquiredProductDate"><span
-									class="field-name">À quelle date avez-vous obtenu le produit (approximative, s'il y a lieu)</span><span class="datepicker-format"> (<abbr
+									class="field-name">À quelle date avez-vous obtenu le
+										produit (approximative, s'il y a lieu)</span><span
+									class="datepicker-format"> (<abbr
 										title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 								</span></label> <input class="form-control"
 									id="whereGotPrdct_acquiredProductDate"
@@ -1154,8 +1173,8 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="whereGotPrdct_telephoneNumber"><span
-									class="field-name">Nº de téléphone (inclure l'indicatif régional)</span></label> <input
-									class="form-control" type="tel"
+									class="field-name">Nº de téléphone (inclure l'indicatif
+										régional)</span></label> <input class="form-control" type="tel"
 									id="whereGotPrdct_telephoneNumber"
 									name="whereGotPrdct_telephoneNumber"
 									data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
@@ -1173,7 +1192,13 @@
 
 			<div class="submitter">
 				<h2>Veuillez indiquer vos coordonnées</h2>
-				<p>Veuillez nous fournir des renseignements sur vous. Nous pourrions devoir communiquer avec vous pour obtenir de plus amples informations afin d’évaluer les risques associés au produit. Si vous soumettez votre rapport de façon anonyme, nous ne pourrons pas communiquer avec vous. Dans le cas où d’autres renseignements seraient nécessaires, nous pourrions ne pas être en mesure d’évaluer votre dossier de façon plus approfondie.</p>
+				<p>Veuillez nous fournir des renseignements sur vous. Nous
+					pourrions devoir communiquer avec vous pour obtenir de plus amples
+					informations afin d’évaluer les risques associés au produit. Si
+					vous soumettez votre rapport de façon anonyme, nous ne pourrons pas
+					communiquer avec vous. Dans le cas où d’autres renseignements
+					seraient nécessaires, nous pourrions ne pas être en mesure
+					d’évaluer votre dossier de façon plus approfondie.</p>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -1227,9 +1252,10 @@
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"> <span
-								class="field-name">Courriel
-(Un courriel OU un Nº de téléphone est obligatoire), de préférence les deux</span> <strong class="required">(obligatoire)
-							</strong></label> <input class="form-control" type="text" id="submitter_email"
+								class="field-name">Courriel (Un courriel OU un Nº de
+									téléphone est obligatoire), de préférence les deux</span> <strong
+								class="required">(obligatoire) </strong></label> <input
+								class="form-control" type="text" id="submitter_email"
 								name="submitter_email" data-ng-model="submitter.email"
 								maxlength="50" size="70"
 								data-ng-change="copyText(submitter.email, 'submitter_email')"
@@ -1246,10 +1272,10 @@
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)
-(Un Nº de téléphone OU un courriel est obligatoire), de préférence les deux</span></label> <input
-								class="form-control" type="tel" id="submitter_telephoneNumber"
-								name="submitter_telephoneNumber"
+								class="field-name">Nº de téléphone (inclure l'indicatif
+									régional) (Un Nº de téléphone OU un courriel est obligatoire),
+									de préférence les deux</span></label> <input class="form-control" type="tel"
+								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" maxlength="50"
 								size="70"
 								data-ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
@@ -1267,11 +1293,11 @@
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)
-(Un Nº de téléphone OU un courriel est obligatoire), de préférence les deux</span> <strong
-								class="required">(obligatoire)</strong></label> <input class="form-control"
-								type="tel" id="submitter_telephoneNumber"
-								name="submitter_telephoneNumber"
+								class="field-name">Nº de téléphone (inclure l'indicatif
+									régional) (Un Nº de téléphone OU un courriel est obligatoire),
+									de préférence les deux</span> <strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" type="tel"
+								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" maxlength="50"
 								size="70"
 								data-ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
@@ -1288,10 +1314,10 @@
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="submitter_email"><span class="field-name">Courriel
-(Un courriel OU un Nº de téléphone est obligatoire), de préférence les deux</span></label><input
-								class="form-control" type="text" id="submitter_email"
-								name="submitter_email" data-ng-model="submitter.email"
-								maxlength="50" size="70"
+									(Un courriel OU un Nº de téléphone est obligatoire), de
+									préférence les deux</span></label><input class="form-control" type="text"
+								id="submitter_email" name="submitter_email"
+								data-ng-model="submitter.email" maxlength="50" size="70"
 								data-ng-change="copyText(submitter.email, 'submitter_email')"
 								onkeypress="return noEnter(event)" />
 
@@ -1369,7 +1395,8 @@
 									data-ng-model="submitter.lstProvince"
 									data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 									<!-- <option value="">Select Province or Territory</option> -->
-									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}"
+									<option data-ng-repeat="obj in lstProvincesF"
+										value="{{obj.id}}"
 										data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 								</select>
 							</div>
@@ -1390,11 +1417,13 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_lkpReltnshpAffctdPrsnId"><span
-								class="field-name">Lien avec la personne blessée ou impliquée</span></label> <select class="form-control"
+								class="field-name">Lien avec la personne blessée ou
+									impliquée</span></label> <select class="form-control"
 								id="submitter_lkpReltnshpAffctdPrsnId"
 								name="submitter_lkpReltnshpAffctdPrsnId"
 								data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
-								<option value="">Sélectionnez un lien avec la personnne blessée ou impliquée</option>
+								<option value="">Sélectionnez un lien avec la personnne
+									blessée ou impliquée</option>
 								<option data-ng-repeat="obj in lstRelationshipTypes"
 									value="{{obj.id}}">{{obj.name}}</option>
 							</select>
@@ -1408,7 +1437,8 @@
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
 							<legend>
-								<span class="field-name">Avez-vous signalé l'incident au fabricant ou au détaillant?</span>
+								<span class="field-name">Avez-vous signalé l'incident au
+									fabricant ou au détaillant?</span>
 							</legend>
 							<div class="radio" data-ng-repeat="obj in lstIncidentReportedToF">
 								<label for="admin_lkpReportedIncidentId_{{$index}}"
@@ -1433,7 +1463,9 @@
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
 							<legend>
-								<span class="field-name">Comment avez-vous appris l'existence des rapports d'incidents liés aux produits de consommation?</span>
+								<span class="field-name">Comment avez-vous appris
+									l'existence des rapports d'incidents liés aux produits de
+									consommation?</span>
 							</legend>
 							<div class="radio" data-ng-repeat="obj in lstAwareProgramsF">
 								<label for="admin_lkpHowAwareIncdtId_{{$index}}"
