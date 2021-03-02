@@ -92,7 +92,7 @@
 	<h1 property="name" id="wb-cont">Claim for Exemption under the
 		Hazardous Materials Information Review Act - Application Form</h1>
 	<div class="wb-frmvld" common-message-display set-text-whmb>
-		<form role="form" name="hcform" action="#" method="post" id="hcform"
+		<data-ng-form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate ng-submit="submitForm($event)">
 			<p>
@@ -380,7 +380,7 @@
 							<select
 								class="form-control" id="submission_isSmallBusiness"
 								name="submission_isSmallBusiness"
-								ng-model="submission.isSmallBusiness">
+								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
 								<option hidden value="">Select</option>
 								<option value="1501">Yes</option>
 								<option value="1502">No</option>
@@ -628,23 +628,24 @@
 						<h3 class="panel-title">Claim {{$index + 1}}</h3>
 					</div>
 					<div class="panel-body">
-
-						<p>
-							<small>Are you submitting a new original or refile claim,
-								or an update to a claim currently in evaluation?</small>
-						</p>
-						<p>
-							<small>If you need to submit documents only, it is easier
-								to use the Form For Submitting Additional Documents.</small>
-						</p>
-
+						<div class="row">
+							<div class="alert alert-info">
+								<p>&nbsp;<p>
+								<ul class="lst-spcd">
+									<li><small>Are you submitting a new original or refile claim,
+								or an update to a claim currently in evaluation?</small></li>
+									<li><small>If you need to submit documents only, it is easier
+								to use the Form For Submitting Additional Documents.</small></li>
+								</ul>
+							</div>
+						</div>
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="claim_Type_{{$index}}" class="required"><span
 										class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}"
-										ng-model="claim.lkpReportTypeId" required>
+										ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()">
 										<option hidden value="" selected>Select Claim Type</option>
 										<option value="594896">New</option>
 										<option value="594897">Refile</option>
@@ -687,16 +688,16 @@
 										boxes that apply. Indicate the subject of the claim for
 										exemption</span> <strong class="required">(required)</strong>
 										</legend>
-											<div ng-repeat="exemptionSubject in lstExemptionSubject">
+											<div ng-repeat="exemptionSubject in lstExemptionSubject track by $index">
 												<input type="checkbox"
-													name="claim_exemptionSubjectId_lkpProductCategoryId"
-													id="claim_exemptionSubjectId_{{$index}}" 
+													name="claim_exemptionSubjectId_lkpProductCategoryId_{{$parent.$index}}_{{$index}}"
+													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
 													ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
 													ng-checked="exemptExists(exemptionSubject, claim.subjectClaimExemptions)" 
-													ng-click="exemptListToggle(exemptionSubject, claim.subjectClaimExemptions)"/>
+													ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"/>
 												<label class="alignCheckboxLabel"
-													for="claim_exemptionSubjectId_{{$index}}"
-													format-txt-to-html-function-product>{{exemptionSubject.name}}</label>
+													for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}"
+													>{{exemptionSubject.name}}</label>
 											</div>
 									</fieldset>
 								</div>
@@ -745,9 +746,9 @@
 											provide the alternative identifier. Provide any alternate
 											language translations.</p>
 									</div>
-									<div id="otherProductName_{{$index}}">
+									<div id="otherProductName">
 										<div class="panel panel-primary"
-											ng-repeat="otherProduct in claim.otherProducts.otherProduct track by $index"
+											ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
 											on-finish-render-other-product-names>
 											<div class="panel-heading">
 												<h4 class="panel-title">Other Product Identifier
@@ -758,39 +759,37 @@
 													<div class="col-sm-10">
 														<div class="form-group">
 															<label
-																for="otherProduct_name_{{$parent.$index}}{{$index}}"><span
+																for="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"><span
 																class="field-name">Other</span></label>
 															<textarea class="form-control word-wrap hidden-print"
 																msd-elastic
-																id="otherProduct_name_{{$parent.$index}}{{$index}}"
-																name="otherProduct_name_{{$parent.$index}}{{$index}}"
+																id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
+																name="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
 																ng-model="otherProduct.name" placeholder="Other Name"
 																rows="1" cols="100" maxlength="100"
-																ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$parent.$index}}{{$index}}')">
+																ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$parent.$parent.$index}}_{{$index}}')">
 			    			        						</textarea>
 															<div class="panel panel-default visible-print">
 																<div class="panel-body">
 																	<p
-																		id="otherProduct_name_{{$parent.$index}}{{$index}}_txt"
+																		id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}_txt"
 																		class="visible-print">{{otherProduct.name}}</p>
 																</div>
 															</div>
 														</div>
 													</div>
 												</div>
-												<div
-													ng-show="{{claim.otherProducts.otherProduct.length > 1}}">
+												<div class="col-md-12" data-ng-if="$index > 0">
 													<button type="button" ng-disabled="isAutoFill"
 														class="btn btn-lg btn-danger pull-right"
-														confirm-click="deleteOtherProduct($index,$parent.$index)"
+														confirm-click="deleteOtherProduct($index,$parent.$parent.$index)"
 														ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Remove
 														Name # {{$index + 1}}</button>
 												</div>
 											</div>
 										</div>
 										<div>
-											<div class="row"
-												ng-show="claim.otherProducts.otherProduct.length < 150">
+											<div class="row col-md-9" data-ng-if="claim.product.otherProducts.otherProduct.length < 150">
 												<button type="button" ng-disabled="isAutoFill"
 													id="otherProduct_addAnotherName_{{$index}}"
 													class="btn btn-lg btn-primary pull-left"
@@ -799,10 +798,6 @@
 										</div>
 										<br>
 									</div>
-									<p>
-										<mark>Indicate the source of information used to
-											prepare the Safety Data Sheet (SDS) for this product.</mark>
-									</p>
 									<div class="row">
 										<div class="col-sm-10">
 											<div class="form-group">
@@ -832,23 +827,21 @@
 									</div>
 
 									<div class="row">
-										<div class="col-lg-4 col-md-6">
+										<div class="col-md-6">
 											<fieldset class="checkboxFieldset">
 												<legend class="required">
-													<span class="field-name">Function of Product </span> <strong
+													<span class="field-name">Function of Product</span> <strong
 														class="required">(required)</strong>
 												</legend>
-												<div ng-repeat="functionProduct in functionProducts track by $index"
+												<div ng-repeat="functionProduct in functionProducts"
 													ng-if="$index<functionProducts.length/2">
 													<input type="checkbox"
-														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$index}}_{{$index}}"
-														ng-model="claim.product.prdctFunctions"
-														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$index}}_{{$index}}"
-														value="{{functionProduct.id}}"
-														onclick='angular.element().scope()setProdCheckValue({{$parent.$index}},{{$index}},this.value,'claim.product.prdctFunctions')"
+														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-model="claim.product.prdctFunctions.isSelected[$index]"
+														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
 														required="required" /> 
-													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$index}}_{{$index}}"
-														
+													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{functionProduct.text}}</label>
 												</div>
 											</fieldset>
@@ -859,20 +852,20 @@
 												<div ng-repeat="functionProduct in functionProducts"
 													ng-if="$index>=functionProducts.length/2">
 													<input type="checkbox"
-														name="product_prdctFunction_lkpProductCategoryId"
-														ng-model="claim.product.prdctFunctions.isSelected"
-														id="product_prdctFunction_lkpProductCategoryId_{{$index}}" />
-													<label
-														for="product_prdctFunction_lkpProductCategoryId_{{$index}}"
-														format-txt-to-html-function-product
-														class="alignCheckboxLabel"></label>
+														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-model="claim.product.prdctFunctions.isSelected[$index]"
+														ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
+														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
+														required="required" />
+													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{functionProduct.text}}</label>
 												</div>
 											</fieldset>
 										</div>
 									</div>
 									<br>
 									<div class="row">
-										<div class="col-lg-4 col-md-6">
+										<div class="col-md-6">
 											<fieldset class="checkboxFieldset">
 												<legend class="required">
 													<span class="field-name">Form of Product </span> <strong
@@ -881,124 +874,111 @@
 												<div ng-repeat="formProduct in formProducts"
 													ng-if="$index<formProducts.length/2">
 													<input type="checkbox"
-														name="product_prdctForm_lkpProductCategoryId"
-														ng-model="claim.product.prdctForms.isSelected"
-														id="product_prdctForm_lkpProductCategoryId_{{$index}}"
-														required="required" /> <label
-														for="product_prdctForm_lkpProductCategoryId_{{$index}}"
-														format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-model="claim.product.prdctForms.isSelected[$index]"
+														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
+														required="required" /> 
+													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{formProduct.text}}</label>
 												</div>
 											</fieldset>
 										</div>
-										<div class="col-lg-4 col-md-6">
+										<div class="col-md-6">
 											<fieldset class="checkboxFieldset">
 												<legend>&nbsp;</legend>
 												<div ng-repeat="formProduct in formProducts"
 													ng-if="$index>=formProducts.length/2">
 													<input type="checkbox"
-														name="product_prdctForm_lkpProductCategoryId"
-														ng-model="claim.product.prdctForms.isSelected"
-														id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-													<label
-														for="product_prdctForm_lkpProductCategoryId_{{$index}}"
-														format-txt-to-html-form-product class="alignCheckboxLabel"></label>
+														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														ng-model="claim.product.prdctForms.isSelected[$index]"
+														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
+														ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
+														required="required" />
+													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{formProduct.text}}</label>
 												</div>
 											</fieldset>
 										</div>
 									</div>
-
-
+									<br/>
 									<div class="panel panel-primary">
 										<div class="panel-heading">
 											<h3 class="panel-title">Composition</h3>
 										</div>
 										<div class="panel-body">
 											<div class="row">
-												<p>Required for claims where subject matter pertains to:
+												<div class="col-md-12">Required for claims where subject matter pertains to:
 													chemical identity and/or concentration of one or more
 													ingredients and/or the name of toxicological study. Please
-													list all ingredients in the products.</p>
-
-
+													list all ingredients in the products.</div>
+											</div>
+											<div class="row">
 												<div class="panel panel-primary"
-													ng-repeat="ingredient in claim.ingredients.ingredient track by $index"
+													ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													on-finish-render-ingredients>
 													<div class="panel-heading">
 														<h3 class="panel-title">Ingredient {{$index + 1}}</h3>
 													</div>
 													<div class="panel-body">
 														<div class="row">
-															<div class="col-md-9 pull-left">
-																	<div class="checkboxes">
-																		<label for="cb1"> <input type="checkbox"
-																			id="cb1" name="cb1">&nbsp;Not claimed
-																		</label>
-																	</div>
-																	<div class="checkboxes">
-																		<label for="cb2"> <input type="checkbox"
-																			id="cb2" name="cb2">&nbsp;Chemical identity
-																		</label>
-																	</div>
-																	<div class="checkboxes">
-																		<label for="cb3"> <input type="checkbox"
-																			id="cb3" name="cb3">&nbsp;Concentration
-																		</label>
-																	</div>
-																	<div class="checkboxes">
-																		<label for="cb4"> <input type="checkbox"
-																			id="cb4" name="cb4">&nbsp;Name of a
-																			toxicological study
-																		</label>
-																	</div>
-															</div>
-
+															<fieldset class="checkboxFieldset">
+																<div class="col-md-9" data-ng-repeat="ic in lstIngConditionE">
+																	<input type="checkbox"
+																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		data-ng-click="checkPoint(ic, $parent.$parent.$index, $parent.$index, $index)"
+																		/>
+																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		class="alignCheckboxLabel">{{ic.text}}</label>
+																</div>
+															</fieldset>
 														</div>
-														<div class="row">
-															<div class="col-md-9 pull-left">
+														<div class="row" data-ng-if="claim.product.ingredients.ingredient[$parent.$index]['nameOfToxicologicalStudy']">
+															<div class="col-md-9">
 																<div class="form-group">
 																	<label
-																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
+																		for="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Title</span>
 																		<strong class="required">(required)</strong></label>
-																	<!-- Fix error message when logic is provided -->
-																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
-																		id="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		name="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		ng-model="ingredient.ingredientTitle" required
+																		id="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
+																		ng-model="ingredient.title" required
 																		placeholder="Title" rows="1" cols="150"
-																		maxlength="2000"
-																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$index}}{{$index}}')">
-					    			</textarea>
+																		maxlength="512"
+																		ng-change="copyText(ingredient.title, 'ingredient_title_{{$parent.$parent.$index}}_{{$index}}')">
+					    											</textarea>
 
 																	<div class="panel panel-default visible-print">
 																		<div class="panel-body">
 																			<p
-																				id="ingredient_ingredientName_{{$parent.$index}}{{$index}}_txt"
-																				class="visible-print">{{ingredient.ingredientName}}</p>
+																				id="ingredient_title_{{$parent.$parent.$index}}_{{$index}}_txt"
+																				class="visible-print">{{ingredient.title}}</p>
 																		</div>
 																	</div>
 																</div>
 															</div>
 														</div>
 														<div class="row">
-															<div class="col-md-9 pull-left">
+															<div class="col-md-9">
 																<div class="form-group">
 																	<label
-																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
+																		for="ingredient_ingredientName_{{$parent.$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Chemical
 																			Name</span> <strong class="required">(required)</strong></label>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
-																		id="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		name="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		ng-model="ingredient.ingredientChemicalName" required
+																		id="ingredient_ingredientName_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_ingredientName_{{$parent.$parent.$index}}{{$index}}"
+																		ng-model="ingredient.ingredientName" required
 																		placeholder="Ingredient Name" rows="1" cols="150"
 																		maxlength="2000"
-																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$index}}{{$index}}')">
-					    			</textarea>
+																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$parent.$index}}{{$index}}')">
+					    											</textarea>
 
 																	<div class="panel panel-default visible-print">
 																		<div class="panel-body">
@@ -1014,26 +994,26 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label
-																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
+																		for="ingredient_casRegistryNumber_{{$parent.$parent.$index}}_{{$index}}"><span
 																		class="field-name">CAS Registry Number</span> <!-- Remove required label for now -->
 																		<!-- <strong class="required">(required)</strong> --></label>
 																	<!-- Replace error message when logic is provided -->
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
-																		id="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		name="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		ng-model="ingredient.ingredientRASNo" required
+																		id="ingredient_casRegistryNumber_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_casRegistryNumber_{{$parent.$parent.$index}}_{{$index}}"
+																		ng-model="ingredient.casRegistryNumber" required
 																		placeholder="Ingredient Name" rows="1" cols="150"
-																		maxlength="2000"
-																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$index}}{{$index}}')">
-					    			</textarea>
+																		maxlength="60"
+																		ng-change="copyText(ingredient.casRegistryNumber, 'ingredient_casRegistryNumber_{{$parent.$parent.$index}}_{{$index}}')">
+					    											</textarea>
 
 																	<div class="panel panel-default visible-print">
 																		<div class="panel-body">
 																			<p
-																				id="ingredient_ingredientName_{{$parent.$index}}{{$index}}_txt"
-																				class="visible-print">{{ingredient.ingredientName}}</p>
+																				id="ingredient_casRegistryNumber_{{$parent.$parent.$index}}{{$index}}_txt"
+																				class="visible-print">{{ingredient.casRegistryNumber}}</p>
 																		</div>
 																	</div>
 																</div>
@@ -1043,26 +1023,24 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label
-																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
-																		class="field-name">Generic chemical name
-																			English</span> <!-- Remove required label for now --> <!-- <strong class="required">(required)</strong> --></label>
-																	<!-- Replace error message when logic is provided -->
+																		for="ingredient_genericChemicalNameEn_{{$parent.$parent.$index}}_{{$index}}"><span
+																		class="field-name">Generic chemical name English</span>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
-																		id="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		name="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		ng-model="ingredient.ingredientGenericChemicalNameE"
-																		required placeholder="Ingredient Name" rows="1"
-																		cols="150" maxlength="2000"
-																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$index}}{{$index}}')">
-					    			</textarea>
+																		id="ingredient_genericChemicalNameEn_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_genericChemicalNameEn_{{$parent.$parent.$index}}_{{$index}}"
+																		ng-model="ingredient.genericChemicalNameEn"
+																		required placeholder="Generic chemical name Englis" rows="1"
+																		cols="150" maxlength="60"
+																		ng-change="copyText(ingredient.genericChemicalNameEn, 'ingredient_genericChemicalNameEn_{{$parent.$parent.$index}}{{$index}}')">
+					    											</textarea>
 
 																	<div class="panel panel-default visible-print">
 																		<div class="panel-body">
 																			<p
-																				id="ingredient_ingredientName_{{$parent.$index}}{{$index}}_txt"
-																				class="visible-print">{{ingredient.ingredientName}}</p>
+																				id="ingredient_genericChemicalNameEn_{{$parent.$parent.$index}}{{$index}}_txt"
+																				class="visible-print">{{ingredient.genericChemicalNameEn}}</p>
 																		</div>
 																	</div>
 																</div>
@@ -1072,60 +1050,40 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label
-																		for="ingredient_ingredientName_{{$parent.$index}}{{$index}}"><span
+																		for="ingredient_genericChemicalNameFr_{{$parent.$parent.$index}}_{{$index}}"><span
 																		class="field-name">Generic chemical name French</span>
-																		<!-- Remove required label for now --> <!-- <strong class="required">(required)</strong> --></label>
-																	<!-- Replace error message when logic is provided -->
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																	<textarea class="form-control word-wrap hidden-print"
 																		msd-elastic
-																		id="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		name="ingredient_ingredientName_{{$parent.$index}}{{$index}}"
-																		ng-model="ingredient.ingredientGenericChemicalNameF"
+																		id="ingredient_genericChemicalNameFr_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_genericChemicalNameFr_{{$parent.$parent.$index}}_{{$index}}"
+																		ng-model="ingredient.genericChemicalNameFr"
 																		required placeholder="Ingredient Name" rows="1"
-																		cols="150" maxlength="2000"
-																		ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$parent.$index}}{{$index}}')">
-					    			</textarea>
+																		cols="150" maxlength="60"
+																		ng-change="copyText(ingredient.genericChemicalNameFr, 'ingredient_genericChemicalNameFr_{{$parent.$parent.$index}}_{{$index}}')">
+					    											</textarea>
 
 																	<div class="panel panel-default visible-print">
 																		<div class="panel-body">
 																			<p
-																				id="ingredient_ingredientName_{{$parent.$index}}{{$index}}_txt"
-																				class="visible-print">{{ingredient.ingredientName}}</p>
+																				id="ingredient_genericChemicalNameFr_{{$parent.$parent.$index}}_{{$index}}_txt"
+																				class="visible-print">{{ingredient.genericChemicalNameFr}}</p>
 																		</div>
 																	</div>
 																</div>
 															</div>
 														</div>
-														<!-- Lines 1165-1178 were asked to be removed by the WHMB team -->
-														<!--
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group">
-																<label for="ingredient_mayContain_{{$index}}"><span
-																	class="field-name">May Contain</span></label> <input
-																	type="checkbox" id="ingredient_mayContain_{{$index}}"
-																	upper-limit name="ingredient_mayContain_{{$index}}"
-																	ng-model="ingredient.mayContain" ng-true-value="'1'"
-																	ng-false-value="'0'"
-																	title="May Contain: Ingredient is variable" />
-															</div>
-														</div>
-													</div>
-													-->
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label
-																		for="ingredient_lowerlimit_{{$parent.$index}}{{$index}}"
-																		class="required"><span class="field-name">Lower
-																			Concentration % (number between 0 and 100, format: 99
-																			or 99.999999)</span> <strong class="required">(required)</strong></label>
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(required)</strong></label>
 																	<input class="form-control ingredLimit_validation"
 																		type="text"
-																		id="ingredient_lowerlimit_{{$parent.$index}}{{$index}}"
+																		id="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"
 																		lower-limit
-																		name="ingredient_lowerlimit_{{$parent.$index}}{{$index}}"
+																		name="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"
 																		ng-model="ingredient.lowerlimit"
 																		ng-change="resetRangeDropDownMenu(ingredient)"
 																		placeholder="Lower Concentration %" required size="30"
@@ -1136,15 +1094,13 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label
-																		for="ingredient_nominallimit_{{$parent.$index}}{{$index}}"
-																		class="required"><span class="field-name">Nominal
-																			Concentration % (number between 0 and 100, format: 99
-																			or 99.999999)</span> <strong class="required">(required)</strong></label>
+																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Nominal Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(required)</strong></label>
 																	<input class="form-control ingredLimit_validation"
 																		type="text"
-																		id="ingredient_nominallimit_{{$parent.$index}}{{$index}}"
-																		name="ingredient_nominallimit_{{$parent.$index}}{{$index}}"
+																		id="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}"
+																		name="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}"
 																		ng-model="ingredient.nominallimit"
 																		ng-change="resetRangeDropDownMenu(ingredient)"
 																		placeholder="Nominal Concentration %" required
@@ -1155,17 +1111,14 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label
-																		for="ingredient_upperlimit_{{$parent.$index}}{{$index}}"
-																		class="required"><span class="field-name">Upper
-																			Concentration % (number between 0 and 100, format: 99
-
-																			or 99.999999)</span> <strong class="required">(required)</strong></label>
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(required)</strong></label>
 																	<input class="form-control ingredLimit_validation"
 																		type="text"
-																		id="ingredient_upperlimit_{{$parent.$index}}{{$index}}"
+																		id="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}"
 																		upper-limit
-																		name="ingredient_upperlimit_{{$parent.$index}}{{$index}}"
+																		name="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}"
 																		ng-model="ingredient.upperlimit"
 																		ng-change="resetRangeDropDownMenu(ingredient)"
 																		placeholder="Upper Concentration %" required size="30"
@@ -1174,10 +1127,10 @@
 															</div>
 														</div>
 														<!-- Remove Ingredients Button -->
-														<div ng-show="{{claim.ingredients.ingredient.length > 1}}">
+														<div ng-show="{{$index > 0}}">
 															<button type="button" ng-disabled="isAutoFill"
 																class="btn btn-lg btn-danger pull-right"
-																confirm-click="deleteIngredient($index,$parent.$index)"
+																confirm-click="deleteIngredient($index,$parent.$parent.$index)"
 																ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
 																Ingredient # {{$index + 1}}</button>
 														</div>
@@ -1196,35 +1149,29 @@
 									</div>
 								</div>
 								<div class="row">
-									<div class="col-md-9 pull-left">
-										<div class="form-group">
-											<form>
+									<div class="col-md-12">
+										<div class="col-md-12">
+											<div class="form-group">
 												<p>
 													<b>Concentration Total:</b>
 												</p>
-												<label for="lowerConcentrationLabel"><span
-													class="field-name">Lower Concentration:</span></label> <input
-													type="number" id="lower_concentration"
-													name="lowerConcentration" placeholder="%"></br> <label
-													for="upperConcentrationLabel"><span
-													class="field-name">Upper Concentration:</span></label> <input
-													type="number" id="upper_concentration"
-													name="upperConcentration" placeholder="%">
-											</form>
+												<label for="lowerConcentrationLabel"><span class="field-name">Lower Concentration:</span></label>
+												<input type="number" id="lower_concentration" name="lowerConcentration" placeholder="%" data-ng-model="claim.product.lowerConcentration" readonly></br>
+												<label for="upperConcentrationLabel"><span class="field-name">Upper Concentration:</span></label> 
+												<input type="number" id="upper_concentration" name="upperConcentration" placeholder="%" data-ng-model="claim.product.upperConcentration" readonly>
+											</div>
 										</div>
 									</div>
 								</div>
 							</div>
 						</div>
-						<!-- Temporary workaround | Figure out why ng-show doesn't work with {{claim.addClaims.length > 1}} -->
-						<!-- Remove claim button functionality if needed in the future -->
-						<!-- 					<div ng-show="{{claim.addClaims.length > 1}}"> -->
-						<!-- 						<button type="button" ng-disabled="isAutoFill" -->
-						<!-- 							class="btn btn-lg btn-danger pull-right" -->
-						<!-- 							confirm-click="deleteClaim($index)" -->
-						<!-- 							ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">Remove -->
-						<!-- 							Claim # {{$index + 1}}</button> -->
-						<!-- 					</div> -->
+						<div ng-show="{{$index > 0}}">
+							<button type="button" ng-disabled="isAutoFill"
+								class="btn btn-danger pull-right"
+								confirm-click="deleteClaim($parent.$parent.$index)"
+								ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">
+								Remove Claim # {{$index + 1}}</button>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -1232,9 +1179,12 @@
 			<!-- Add claim button -->
 			<div>
 				<div class="row">
-					<button type="button" ng-disabled="isAutoFill" id="claim_addClaim"
-						class="btn btn-lg btn-primary pull-right" ng-click="addClaim()">Add
-						Claim</button>
+					<div class="col-md-12">
+					<div class="col-md-12">
+						<button type="button" ng-disabled="isAutoFill" id="claim_addClaim"
+							class="btn btn-lg btn-primary" ng-click="addClaim()">Add Claim</button>
+					</div>
+					</div>
 				</div>
 
 
@@ -1243,7 +1193,6 @@
 			</div>
 
 			<!-- Section 4 Start -->
-<!-- 
 			<div id="product">
 				<h2>Fees - Section 4</h2>
 				<p>Fees associated with claims for exemption under the HMIRA are
@@ -1288,48 +1237,18 @@
 						</thead>
 						<tbody>
 							<tr>
-								<td rowspan="3" class="text-center">Original</td>
-								<td>Claims 1 to 15</td>
-								<td>$1839.60</td>
-								<td><strong>$1876.39</strong></td>
-								<td>$919.80</td>
-								<td><strong>$938.20</strong></td>
+								<td rowspan="3" class="text-center" >Original</td>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item : '$'+( item | number: 2)}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
-								<td>Claims 16 to 25</td>
-								<td>$408.80</td>
-								<td><strong>$416.98</strong></td>
-								<td>$204.40</td>
-								<td><strong>$208.49</strong></td>
+								<td rowspan="3" class="text-center" >Refile</td>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
-							<tr>
-								<td>Claims 26 and above</td>
-								<td>$204.40</td>
-								<td><strong>$208.49</strong></td>
-								<td>$102.20</td>
-								<td><strong>$104.25</strong></td>
-							</tr>
-							<tr>
-								<td rowspan="3" class="text-center">Refile</td>
-								<td>Claims 1 to 15</td>
-								<td>$1471.68</td>
-								<td><strong>$1501.11</strong></td>
-								<td>$735.84</td>
-								<td><strong>$750.56</strong></td>
-							</tr>
-							<tr>
-								<td>Claims 16 to 25</td>
-								<td>$327.04</td>
-								<td><strong>$333.58</strong></td>
-								<td>$163.52</td>
-								<td><strong>$166.79</strong></td>
-							</tr>
-							<tr>
-								<td>Claims 26 and above</td>
-								<td>$163.52</td>
-								<td><strong>$166.79</strong></td>
-								<td>$81.76</td>
-								<td><strong>$83.40</strong></td>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
 						<tfoot>
@@ -1370,12 +1289,30 @@
 						<tfoot>
 							<tr>
 								<td colspan="6">
-									<div>
-										<p>
-											Number of Products in this submission: X <br>Original: X
-											<br>Refile: X <br>Small Business Pricing: Yes/No <br>Total
-											Fees Estimate: $X<br>
-										</p>
+									<div class="form-group">
+									<div class="col=md-12">
+									<label ><span class="field-name">Number of Products in this submission</span>: </label><input type="text" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
+									</div>
+									<div class="col=md-12">
+									<label ><span class="field-name">Original</span>: </label><input type="text" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
+									</div>
+									<div class="col=md-12">
+									<label ><span class="field-name">Refile</span>:</label> <input type="text" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
+									</div>
+									<div class="col=md-12" >
+									<label><span class="field-name">Small Business Pricing</span>:</label>
+										<select id="submission_isSmallBusiness"
+											name="submission_isSmallBusiness"
+											data-ng-model="submission.isSmallBusiness" disabled>
+											<option hidden value=""></option>
+											<option value="1501">Yes</option>
+											<option value="1502">No</option>
+										</select>
+
+									</div>
+									<div class="col=md-12">
+									<label ><span class="field-name">Total Fees Estimate</span>: </label><input type="text" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
+									</div>
 									</div>
 								</td>
 							</tr>
@@ -1383,10 +1320,10 @@
 					</table>
 				</div>
 			</div>
- -->
+
 			<!-- Change the Section Number of "How to Submit your form" from 10 to 5  -->
 			<div id="submitForm">
-				<div common-submit-online-incident-report></div>
+				<div data-common-submit-online-only-incident-report></div>
 
 			</div>
 			<!-- Change the Section Number of "How to Save your form" from 11 to 6 in part 1 and from 12 to 7 in part 2 (View/Edit)  -->
@@ -1395,7 +1332,7 @@
 				<div common-save-view-report-main></div>
 			</div>
 			<br>
-		</form>
+		</data-ng-form>
 	</div>
 
 	<div id="def-preFooter">
@@ -1430,10 +1367,8 @@
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
-	<script src="js/whmbCtrl.js"></script>
 	<script src="js/commonCtrl.js"></script>
-	<!-- Removing consumerCtrl & hcFormCtrl Shows concentration framlets and function/form of product check boxes??? -->
-	<!-- Why is that the case? -->
+	<script src="js/whmbCtrl.js"></script>
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>

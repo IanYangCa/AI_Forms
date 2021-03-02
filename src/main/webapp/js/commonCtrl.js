@@ -704,17 +704,17 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Incident Report for Industry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
-			$scope.saveViewMainTitle1="How to save your Incident Report for Industry - Section 11";
-			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Industry - Section 12";
+			$scope.saveViewMainTitle1="How to save your Incident Report for Industry - Section 6";
+			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Industry - Section 7";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Industry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="HPP-PPD-0001.01";
+			$scope.formIdentifierVal="HPP-PPD-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Common Documents - Section 2";

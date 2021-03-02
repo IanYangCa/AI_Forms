@@ -123,7 +123,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
-
+	$scope.language = $( "html" ).attr("lang");
 
 	if(angular.element('#caseNoSubmissionNo').length)
 	{
@@ -385,10 +385,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.documents.document,commonCtrlMethods,$scope);};
 			
-	$scope.storeDocument = function (files, index) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.storeClaimDocument = function (files, index,pIdx) {
+		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
-			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);};
+			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
+		};
 			
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
@@ -426,14 +428,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.product.otherProducts.otherProduct = [{}];			
 
 			$scope.addOtherProduct = function (index) {
-				//$scope.product.otherProducts.otherProduct.push({});
-				$scope.claims.claim[index].otherProducts.otherProduct.push({});
+				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
 
 			$scope.deleteOtherProduct = function (index, parentIndex) {
-				$scope.claims.claim[parentIndex].otherProducts.otherProduct.splice(index, 1);
+				$scope.claims.claim[parentIndex].product.otherProducts.otherProduct.splice(index, 1);
 
-				var currentSize = $scope.claims.claim[parentIndex].otherProducts.otherProduct.length;
+				var currentSize = $scope.claims.claim[parentIndex].product.otherProducts.otherProduct.length;
 
 				// Set focus to the first element of the next other product name block.
 				// If there is no next block, set focus on the "Add Other Name" button.
@@ -462,26 +463,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.contacts = {};
 			$scope.contacts.contact = [{}];
 
-/*			$scope.addContact = function () {
-				$scope.contacts.contact.push({});	
-			};
-
-			$scope.deleteContact = function (index) {
-				$scope.contacts.contact.splice(index, 1);
-
-				var currentSize = $scope.contacts.contact.length;
-
-				// Set focus to the first element of the next contact block.
-				// If there is no next block, set focus on the "Add Contact" button.
-				if (index == currentSize) {
-					angular.element("#contact_addContact").focus();
-				} else {
-					$timeout(function () {
-						angular.element("#contact_sameAsNotifier_" + index).focus();
-					});
-				}
-			};
-*/
 			$scope.$on('ngRepeatFinishedContacts', function(event, args) {
 				// Set focus on the first element of the newly added contact block.
 				// Note: args[0] is the current index ng repeat (contact).
@@ -515,21 +496,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{"id": "2", "value": "Avertissement : Vous avez cliqué sur « Rechercher l\'ingrédient ». Un nom d\'ingrédient doit être saisi avant de rechercher les conditions d\'usage pour un ingrédient dans un produit cosmétique. Veuillez saisir un nom d\'ingrédient."}
 				];
 
-			//$scope.ingredients = {};
-
 			//NOTE: lkpIngredientValidationId is defaulted to "not validated"  (520068)
 			//When the search ingredient button is not selected and the form is submitted this will ensure that lkpIngredientValidationId has a value
 			//$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
 
 			$scope.addIngredient = function (index) {
-				//$scope.ingredients.ingredient.push({'lkpIngredientValidationId':'520068', 'mayContain': '0'});
-				$scope.claims.claim[index].ingredients.ingredient.push({});
+				$scope.claims.claim[index].product.ingredients.ingredient.push({});
 			};
 
 			$scope.deleteIngredient = function (index, parentIndex) {
-				$scope.claims.claim[parentIndex].ingredients.ingredient.splice(index, 1);
+				$scope.claims.claim[parentIndex].product.ingredients.ingredient.splice(index, 1);
 
-				var currentSize = $scope.claims.claim[parentIndex].ingredients.ingredient.length;
+				var currentSize = $scope.claims.claim[parentIndex].product.ingredients.ingredient.length;
 
 				// Set focus to the first element of the next ingredient block.
 				// If there is no next block, set focus on the "Add ingredient" button.
@@ -541,25 +519,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
-/*
-			$scope.$on('ngRepeatFinishedIngredients', function(event, args) {
-				// Set focus on the first element of the newly added ingredient block.
-				// Note: args[0] is the current index ng repeat (ingredient).
-
-				// Note if there is only one ingredient block, don't set focus on its first element
-				// because this block is not added by the "Add" button.
-				if (args[0] != 0) {
-					angular.element("#ingredient_ingredientName_" + args[0]).focus();
-				}
-				//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
-				//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
-				if($scope.ingredients.ingredient.length>1 && !$scope.isAutoFill)
-				{
-					var language = $( "html" ).attr("lang");
-					validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
-				}
-			});
-*/
 			//Call ajax sending selected ingredient name
 			//Retrieve and set the returned values to the specific fields
 			$scope.searchIngredientAll = function()
@@ -576,7 +535,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.searchIngredient = function(name,index)
 			{
-				var language = $( "html" ).attr("lang");
 				var errorMessage ="";
 				if(name!="" && name!=undefined)
 				{
@@ -607,7 +565,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.callAjax = function(name,index,language)
 			{
 				var map = {};
-				map['language']=language;
+				map['language']=$scope.language;
 				map['index']=index;
 				var encodedName = encodeURIComponent(name);
 				$.ajax({
@@ -639,11 +597,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				var language = this.map['language'];
 				var index = this.map['index'];
 				var errorMsg="";
-				if(language=="en")
+				if($scope.language=="en")
 				{
 					errorMsg=$scope.ingredientSearchErrorMessage[0].value;
 				}
-				else if(language=="fr")
+				else if($scope.language=="fr")
 				{
 					errorMsg=$scope.ingredientSearchErrorMessageF[0].value;
 				}
@@ -785,26 +743,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}
 
 			//Note the values in this array are stored in a alphabetical order based on english values
-			$scope.areaProducts=[
-				{'text':'Body','id':'520059', 'isSelected':false},
-				{'text':'Eyes','id':'520060', 'isSelected':false},
-				{'text':'Face','id':'520061', 'isSelected':false},
-				{'text':'Genitals','id':'520065', 'isSelected':false},
-				{'text':'Hair','id':'520066', 'isSelected':false},
-				{'text':'Lips','id':'520064', 'isSelected':false},
-				{'text':'Nails','id':'520062', 'isSelected':false},
-				{'text':'Oral Cavity','id':'520063', 'isSelected':false}];
+//			$scope.areaProducts=[
+//				{'text':'Body','id':'520059', 'isSelected':false},
+//				{'text':'Eyes','id':'520060', 'isSelected':false},
+//				{'text':'Face','id':'520061', 'isSelected':false},
+//				{'text':'Genitals','id':'520065', 'isSelected':false},
+//				{'text':'Hair','id':'520066', 'isSelected':false},
+//				{'text':'Lips','id':'520064', 'isSelected':false},
+//				{'text':'Nails','id':'520062', 'isSelected':false},
+//				{'text':'Oral Cavity','id':'520063', 'isSelected':false}];
 
 			//Note the values in this array are stored in a alphabetical order based on french values
-			$scope.areaProductsF=[
-				{'text':'Cavité buccale','id':'520063', 'isSelected':false},
-				{'text':'Cheveux','id':'520066', 'isSelected':false},
-				{'text':'Corps','id':'520059', 'isSelected':false},
-				{'text':'Lèvres','id':'520064', 'isSelected':false},
-				{'text':'Ongles','id':'520062', 'isSelected':false},
-				{'text':'Organes génitaux','id':'520065', 'isSelected':false},
-				{'text':'Visage','id':'520061', 'isSelected':false},
-				{'text':'Yeux','id':'520060', 'isSelected':false}];
+//			$scope.areaProductsF=[
+//				{'text':'Cavité buccale','id':'520063', 'isSelected':false},
+//				{'text':'Cheveux','id':'520066', 'isSelected':false},
+//				{'text':'Corps','id':'520059', 'isSelected':false},
+//				{'text':'Lèvres','id':'520064', 'isSelected':false},
+//				{'text':'Ongles','id':'520062', 'isSelected':false},
+//				{'text':'Organes génitaux','id':'520065', 'isSelected':false},
+//				{'text':'Visage','id':'520061', 'isSelected':false},
+//				{'text':'Yeux','id':'520060', 'isSelected':false}];
 
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.formProducts=[
@@ -903,7 +861,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			//START OF SUBMISSION REPORT AND FORM
 			$scope.report = {};
-			$scope.submission={};
+			$scope.submission={'totalClaims':1,'totalOriginal':0,'totalRefile':0,'totalFee':0};
 			$scope.form={};
 			$scope.submitter={};		
 			//END OF SUBMISSION REPORT AND FORM
@@ -1027,59 +985,86 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstExemptionSubject=[
-			   {"id": "1", "employerOnlyType":false, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
-			   {"id": "2", "employerOnlyType":false, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
-			   {"id": "3", "employerOnlyType":false, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
-			   {"id": "4", "employerOnlyType":true, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
-			   {"id": "5", "employerOnlyType":true, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
-			   {"id": "6", "employerOnlyType":true, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
+			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
+			   {"id": "594855", "contactType":0, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
+			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
+			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
+			   {"id": "601865", "contactType":574752, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
+			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
 			   ]; 
 		   $scope.lstExemptionSubjectF=[
-			   {"id": "1", "employerOnlyType":false, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
-			   {"id": "2", "employerOnlyType":false, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
-			   {"id": "3", "employerOnlyType":false, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
-			   {"id": "4", "employerOnlyType":true, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
-			   {"id": "5", "employerOnlyType":true, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
-			   {"id": "6", "employerOnlyType":true, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
+			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
+			   {"id": "594855", "contactType":0, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
+			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
+			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
+			   {"id": "601865", "contactType":574752, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
+			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
 			   ];
 
-
-
-
-
-			//logic to add a new claim using Add Claim button
-			/* $scope.devices = {};
-
-    $scope.devices.device=[{'organizations':{'organization':[{"lkpContactContextId":"51749"}]}}];
-    $scope.devices.device.organizations={};
-    $scope.devices.device.organizations.organization=[{}];
-
-    $scope.addDevice = function () {
-    	$scope.devices.device.push({'organizations':{'organization':[{"lkpContactContextId":"51749"}]}});
-    };
-			 */
-
-
-
-
+		   $scope.lstIngConditionE = [
+			 {"id": "0", "name":"notClaimed", "text":"Not claimed"}, 
+			 {"id": "1", "name":"chemicalIdentify", "text":"Chemical Name"}, 
+			 {"id": "2", "name":"concentration", "text":"Concentration"}, 
+			 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Name of a toxicological study"}
+		   ];
+		   $scope.lstIngConditionF = [
+				 {"id": "0", "name":"notClaimed", "text":"F_Not claimed"}, 
+				 {"id": "1", "name":"chemicalIdentify", "text":"F_Chemical Name"}, 
+				 {"id": "2", "name":"concentration", "text":"F_Concentration"}, 
+				 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"F_Name of a toxicological study"}
+			   ];
+		   //52386:new, 594897:refile
+		   $scope.feeTable = [
+			   {'type':'52386','value':[
+				   ['Claims 1 to 15',1839.60, 1876.39, 919.80,938.20],
+				   ['Claims 16 to 25',408.80, 416.98,204.40,208.49],
+				   ['Claims 26 and above',204.40, 208.49,102.20, 104.25]
+			   ]},
+			   {'type':'594897','value':[
+				   ['Claims 1 to 15',1471.68, 1501.11,735.84, 750.56],
+				   ['Claims 16 to 25',327.04,333.58,163.52, 166.79],
+				   ['Claims 26 and above',163.52, 166.79,81.76, 83.40]
+			   ]}
+		   ];
 
 			$scope.claims = {};
 
-			$scope.claims.claim = [{'exemptionSubjects':[{}],'ingredients':{'ingredient':[{}]},'documents':{'document':[{}]},'otherProducts':{'otherProduct':[{}]}}];
-			$scope.claims.claim.exemptionSubjects={};
-			$scope.claims.claim.exemptionSubjects.exemptionSubject=[{}];
-			$scope.claims.claim.ingredients = {};
-			$scope.claims.claim.ingredients.ingredient = [{}];
-			
-			$scope.claims.claim.otherProducts = {};
-			$scope.claims.claim.otherProducts.otherProduct = [{}];
-			
-			$scope.claims.claim.documents={};
-			$scope.claims.claim.documents.document=[];
-
+			$scope.claims['claim'] = [{'lkpReportTypeId':{}, 
+										'regulatoryIdentifier':{}, 
+										'subjectClaimExemptions':{
+											'lkpCaseCategoryId':[]},
+										'product':{
+											'industryProductIdentifier':{}, 
+											'otherProducts':{'otherProduct':[{}]}, 
+											'prdctFunctions':{'lkpProductCategoryId':[]}, 
+											'prdctForms':{'lkpProductCategoryId':[]}, 
+											'ingredients':{
+												'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
+											'lowerConcentration':{},
+											'upperConcentration':{} },
+										'documents':{'document':[]}
+										}];
 
 			$scope.addClaim = function () {
-				$scope.claims.claim.push({'ingredients':{'ingredient':[{}]},'otherProducts':{'otherProduct':[{}]}});
+				$scope.claims.claim.push(
+						{'lkpReportTypeId':{}, 
+							'caseNo':{}, 
+							'regulatoryIdentifier':{}, 
+							'subjectClaimExemptions':{
+								'lkpCaseCategoryId':[]},
+							'product':{
+								'industryProductIdentifier':{}, 
+								'otherProducts':{'otherProduct':[{}]}, 
+								'productDescription':{}, 
+								'prdctFunctions':{'lkpProductCategoryId':[]}, 
+								'prdctForms':{'lkpProductCategoryId':[]}, 
+								'ingredients':{
+									'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
+								'lowerConcentration':{},
+								'upperConcentration':{} },
+							'documents':{'document':[]}
+							}
+						);
 			};
 
 			$scope.deleteClaim = function (index) {
@@ -1097,73 +1082,86 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
-
-
-			//logic to disable Employer only checkboxes if Employer is not selected
-
-
-/*			document.getElementById('submitterType').addEventListener('change', function () {
-				document.getElementById('cb4').disabled = (this.value == 574751 ) ? true : false;		
-				document.getElementById('cb5').disabled = (this.value == 574751 ) ? true : false;	
-				document.getElementById('cb6').disabled = (this.value == 574751 ) ? true : false;	
-			});*/
-
-
-
-			/*
-			document.getElementById('submitterType').addEventListener('change', function () {
-
-					document.getElementById('cb4').disabled = (this.value == 574752 ) ? false : true;		
-					document.getElementById('cb5').disabled = (this.value == 574752 ) ? false : true;	
-					document.getElementById('cb6').disabled = (this.value == 574752 ) ? false : true;	
-
-
-			});
-
-			 */
-
-			/*
-			document.getElementById('claim_Type').addEventListener('change', function () {
-
-				var currentSize = $scope.claims.length;
-				for (var i = 0; i <= currentSize; i++) { 	
-					document.getElementById('cb4_' + i).disabled = (this.value == 594896) ? false : true;		
+				$scope.isNumber = function(val){
+					if(angular.isNumber(val)){
+						return true;
+					}
+					return false;
+				}
+				$scope.checkPoint = function (item, pparentIdx, parentIdx, index){
+					console.log("item: " + item + "Parent Idx: " + parentIdx + "  index: " + index);
+				}
+				$scope.updateSubmissionValues = function(){
+					$scope.submission.totalClaims = $scope.claims.claim.length;
+					$scope.submission.totalOriginal = 0;
+					$scope.submission.totalRefile = 0;
+					$scope.submission.totalFee = 0;
+					for(var i = 0; i < $scope.claims.claim.length; i++){
+						if('594896' == $scope.claims.claim[i].lkpReportTypeId){
+							$scope.submission.totalOriginal++;
+						} else if('594897' == $scope.claims.claim[i].lkpReportTypeId){
+							$scope.submission.totalRefile++
+						}
+					}
+					var scale = 0;
+					var level = 0;
+					if($scope.submission.totalOriginal > 0 && $scope.submission.totalOriginal < 16){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+					} else if($scope.submission.totalOriginal > 15 && $scope.submission.totalOriginal < 26){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+						level = 1;
+					} else if($scope.submission.totalOriginal > 25){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+						level = 2;
+					}
+					$scope.submission.totalFee = $scope.feeTable[0].value[level][scale] * $scope.submission.totalOriginal;
+					if($scope.submission.totalRefile > 0 && $scope.submission.totalRefile < 16){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+						level = 0;
+					} else if($scope.submission.totalRefile > 15 && $scope.submission.totalRefile < 26){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+						level = 1;
+					} else if($scope.submission.totalRefile > 25){
+						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+						level = 2;
+					}
+					$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * $scope.submission.totalRefile;
 				}
 
-			});
-
-			 */
-
-
-		      	$scope.exemptListToggle = function (item, list) {
-			          var idx = list.indexOf(item);
-			          if (idx > -1) {
-			            list.splice(idx, 1);
-			          }
-			          else {
-			            list.push(item);
-			          }
+		      	$scope.toggleCheckboxes = function (item, index, names) {
+		      		var list = $scope.claims.claim[index];
+		      		var vars = names.split('.');
+		      		if ( vars.length > 0){
+		      			vars.forEach( function(item) {
+		      				list = list[item];
+		      			});
+		      			if ( typeof(list) == 'undefined' || ! Array.isArray(list)){
+		      				list = [];
+		      			}
+		      			var idx = list.indexOf(item.id);
+		      			if (idx > -1) {
+				            list.splice(idx, 1);
+				        } else {
+					        list.push(item.id);
+		      			}
+		      		}
 		        };
 
 		        $scope.exemptExists = function (item, list) {
-					return list.indexOf(item) > -1;
+		        	if(list != null && Array.isArray(list)){
+			        	return list.indexOf(item.id) > -1;
+		        	}
 		        };
-
-
-
-
-
-
 //			----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 			$scope.exportSections = [
 				'form',
 				'report',
 				'submission',
 				'submitter',
-				'product',
 				'agent',
-				'ingredients',
-				'documents'];
+				'documents',
+				'claims'
+				];
 
 			$scope.exportExclusions = [
 				{'section': 'submitter', 'fields': [{'name':'lstCountry'},
@@ -1175,22 +1173,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
 
-			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/WHMB-HMIRA-0001.08";    
+			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.08";    
 
 			$scope.formDataChange = function() {
-				var language = $("html").attr("lang");	 
 				var areaObject;
 				var formObject;
 				var functionObject;
 
-				if(language=="en")
+				if($scope.language=="en")
 				{
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
 					functionObject=$scope.functionProducts;    		 
 					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
-				else if(language=="fr")
+				else if($scope.language=="fr")
 				{
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
@@ -1213,19 +1210,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						$scope.nameSpace, $scope)
 			};
 			$scope.formDataChangeIEBrowserOnly = function() {
-				var language = $( "html" ).attr("lang");
 				var areaObject;
 				var formObject;
 				var functionObject;
 
-				if(language=="en")
+				if($scope.language=="en")
 				{
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
 					functionObject=$scope.functionProducts;
 					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
-				else if(language=="fr")
+				else if($scope.language=="fr")
 				{
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
@@ -1259,17 +1255,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.saveHiddenFieldValues = function()
 			{
 				var formIdentifier="";   	
-				var language = $("html").attr("lang");
 				var languageId;     	 	
-				if (language == "en")
+				if ($scope.language == "en")
 				{ 
 					languageId = 512051;
-					formIdentifier="HPP-PPD-0001.01";
+					formIdentifier="HPP-PPD-0001.08";
 				} 
 				else
 				{  
 					languageId = 512052;
-					formIdentifier="HPP-PPD-0001.02";
+					formIdentifier="HPP-PPD-0002.08";
 				} 
 				$scope.form.formIdentifier=formIdentifier;
 				$scope.form.formLang=languageId;
@@ -1286,26 +1281,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					[ {'section': 'product.areas', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE': 'areaProducts', 'scopeArrayF':'areaProductsF'},
 						{'section': 'product.prdctForms', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'formProducts','scopeArrayF':'formProductsF'},
 						{'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
-						//TODO add 	exemptionSubjectList;    		 
 
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 			};
 
 			$scope.exportModel = function () {
-				var language = $( "html" ).attr("lang");    	 
 				var areaObject;
 				var formObject;
 				var functionObject;
 				var exemptionSubjectListObject;    		 
 
-				if(language=="en")
+				if($scope.language=="en")
 				{
 					areaObject=$scope.areaProducts;
 					formObject=$scope.formProducts;
 					functionObject=$scope.functionProducts;    		 
 					exemptionSubjectListObject=$scope.exemptionSubjectList;    		 
 				}
-				else if(language="fr")    	 {
+				else if($scope.language="fr")    	 {
 
 					areaObject=$scope.areaProductsF;
 					formObject=$scope.formProductsF;
