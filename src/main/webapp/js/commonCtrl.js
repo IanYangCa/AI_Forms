@@ -407,85 +407,85 @@ return {
 //This directive is used to replace text in the document, import/export and submit sections
 //for those that are not common and are specific to a form
 angular.module('commonCtrl').directive('setTextFood', function (commonCtrlMessages) {
-return {
-	restrict: 'A',
-	controller: function($scope) 
-	{
-		var language = $("html").attr("lang");
-		if(language=="en")
+	return {
+		restrict: 'A',
+		controller: function($scope) 
 		{
-			$scope.submitTitleInsertVal="How to Submit the Online Application Form - Section 5";
-			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
-			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
-			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
-			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
-			$scope.saveViewMainTitle1="How to Save the Online Application Form - Section 6";
-			$scope.saveViewMainTitle2="How to View/Edit a Saved Online Application Form - Section 7";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
-			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
-			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="FD-DA-0001.08";
-			$scope.lstSubmitOption=$scope.lstSubmitOptions;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesFd;
-			$scope.printOption1='To print this Application for the Approval of Certain Food Products, Prior to Market Entry you must use your browser (Internet Explorer, Google Chrome, etc.)  print options.';
-			$scope.printOptionAddress1='Mail/courier the printed report to:';
-			$scope.printOptionAddress2='Submission Management and Information Unit';
-			$scope.printOptionAddress3='Food Directorate, Health Products and Food Branch';
-			$scope.printOptionAddress4='Health Canada';
-			$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
-			$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
-			$scope.printOptionAddress7='Address Locator:  2202E';
-			$scope.DocumentsTitle="Documents - Section 4";
-			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
-		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
-		    $scope.title="Title";
-			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
-			$scope.documentAttachBullet2Food='Give each document a title.';
-		}
-		else if(language=="fr")
-		{
-			$scope.submitTitleInsertVal="Comment soumettre le formulaire d’application en ligne - Section 5";
-			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
-			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
-			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire d’application en ligne - Section 6";
-			$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire d’application en ligne - Section 7";
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
-			$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
-			$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
-			$scope.formIdentifierVal="FD-DA-0002.08";
-			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
-			$scope.lstDocumentTypes=$scope.lstDocumentTypesFdF;
-			$scope.printOption1='Imprimez la Demande d\'approbation de certains produits alimentaires, avant la mise en marché à l’aide de l’option d’impression de votre navigateur internet Explorer, Google Chrome, etc.';
-			$scope.printOptionAddress1='Envoyez-le par courrier ou messagerie à :';
-			$scope.printOptionAddress2='Unité de la gestion des demandes et de l\'information';
-			$scope.printOptionAddress3='Direction des aliments, Direction générale des produits de santé et des aliments';
-			$scope.printOptionAddress4='Santé Canada';
-			$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
-			$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
-			$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
-			$scope.DocumentsTitle="Documents - Section 4";
-			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
-		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, veuillez sauvegarder les renseignements de votre formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
-			$scope.alertMsg1 = "Confirmation : Les renseignements de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
-		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
-		    $scope.title="Titre";
-		    $scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
-			$scope.documentAttachBullet2Food='Veuillez intituler chaque document ajouté dans ce formulaire.';
+			var language = $("html").attr("lang");
+			if(language=="en")
+			{
+				$scope.submitTitleInsertVal="How to Submit the Online Application Form - Section 5";
+				$scope.sectionNumber="- Section 6";
+				$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
+				$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
+				$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
+				//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
+				$scope.saveViewMainTitle1="How to Save the Online Application Form - Section 6";
+				$scope.saveViewMainTitle2="How to View/Edit a Saved Online Application Form - Section 7";
+				$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
+				$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Application for the Approval of Certain Food Products, Prior to Market Entry) BEFORE you upload your information file.';
+				$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Application for the Approval of Certain Food Products, Prior to Market Entry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+				$scope.formIdentifierVal="FD-DA-0001.08";
+				$scope.lstSubmitOption=$scope.lstSubmitOptions;
+				$scope.lstDocumentTypes=$scope.lstDocumentTypesFd;
+				$scope.printOption1='To print this Application for the Approval of Certain Food Products, Prior to Market Entry you must use your browser (Internet Explorer, Google Chrome, etc.)  print options.';
+				$scope.printOptionAddress1='Mail/courier the printed report to:';
+				$scope.printOptionAddress2='Submission Management and Information Unit';
+				$scope.printOptionAddress3='Food Directorate, Health Products and Food Branch';
+				$scope.printOptionAddress4='Health Canada';
+				$scope.printOptionAddress5='251, Sir Frederick Banting Drwy, Room E224';
+				$scope.printOptionAddress6='Ottawa, ON, K1A 0K9';
+				$scope.printOptionAddress7='Address Locator:  2202E';
+				$scope.DocumentsTitle="Documents - Section 4";
+				$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide.";
+				//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+				$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+				$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+				$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
+				$scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+				$scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
+				$scope.title="Title";
+				$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+				$scope.documentAttachBullet2Food='Give each document a title.';
+			}
+			else if(language=="fr")
+			{
+				$scope.submitTitleInsertVal="Comment soumettre le formulaire d’application en ligne - Section 5";
+				$scope.sectionNumber="- Section 6";
+				$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
+				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+				$scope.saveViewMainTitle1="Comment sauvegarder le formulaire d’application en ligne - Section 6";
+				$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire d’application en ligne - Section 7";
+				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
+				$scope.howToViewFormMsg7='Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'une autre Demande d\'approbation de certains produits alimentaires, avant la mise en marché) AVANT de télécharger les renseignements.';
+				$scope.howToViewFormMsg8='Pour permettre à d\'autre de consulter ou modifier le contenu de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
+				$scope.formIdentifierVal="FD-DA-0002.08";
+				$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
+				$scope.lstDocumentTypes=$scope.lstDocumentTypesFdF;
+				$scope.printOption1='Imprimez la Demande d\'approbation de certains produits alimentaires, avant la mise en marché à l’aide de l’option d’impression de votre navigateur internet Explorer, Google Chrome, etc.';
+				$scope.printOptionAddress1='Envoyez-le par courrier ou messagerie à :';
+				$scope.printOptionAddress2='Unité de la gestion des demandes et de l\'information';
+				$scope.printOptionAddress3='Direction des aliments, Direction générale des produits de santé et des aliments';
+				$scope.printOptionAddress4='Santé Canada';
+				$scope.printOptionAddress5='251 promenade Sir Frederick Banting, pièce E224';
+				$scope.printOptionAddress6='Ottawa, (Ontario) K1A 0K9',
+				$scope.printOptionAddress7='Indice de l\'adresse : 2202E';
+				$scope.DocumentsTitle="Documents - Section 4";
+				$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Consultez le guide.";
+				//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+				$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, veuillez sauvegarder les renseignements de votre formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+				$scope.alertMsg1 = "Confirmation : Les renseignements de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+				$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+				$scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+				"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+				$scope.title="Titre";
+				$scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
+				$scope.documentAttachBullet2Food='Veuillez intituler chaque document ajouté dans ce formulaire.';
+			}
 		}
 	}
-}
 });
 
 //This directive is used to replace text in the document, import/export and submit sections
