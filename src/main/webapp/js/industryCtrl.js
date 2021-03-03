@@ -18,7 +18,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
 	 
 	
 	//new
-	  $scope.isAutoFill=false; 
+	$scope.isAutoFill=false; 
+	$scope.isSubmitProcessing = false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
@@ -169,12 +170,14 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     
     $scope.lstSex = [
         {"id": "52392", "name": "Female"},
-        {"id": "52393", "name": "Male"}
+        {"id": "52393", "name": "Male"},
+		{"id": "616902", "name": "Other"}
     ];
     
     $scope.lstSexF = [
         {"id": "52392", "name": "Femme"},
-        {"id": "52393", "name": "Homme"}
+        {"id": "52393", "name": "Homme"},
+		{"id": "616902", "name": "Autre"}
     ];
     
     $scope.lstIncidentType = [

@@ -1,0 +1,44 @@
+
+   <p>{{ClaimDocumentsSubText}}</p>
+
+            <div class="panel panel-primary">
+                <div class="panel-heading"><h3 class="panel-title">{{DocumentMainPanelTitle}}</h3></div>
+                <div class="panel-body">
+                  <div id="DocumentInstructions">
+		                  <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                   		<div common-attach-document></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                    	<div common-document-size></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 pull-left">
+                    <div class="form-group">
+                    	<div common-documents-not-accepted></div>
+                    </div>
+                </div>
+                <div class="col-md-6 pull-right">
+                    <div class="form-group">
+                   		<div common-remove-document></div>
+                     </div>
+                </div>
+            </div>  
+                </div>
+                    <div class="form-group">
+                          <div common-documents-main-browse-button-claim></div>             
+                    </div>
+                    <div class="panel panel-primary" ng-repeat="document in claim.documents.document track by $docIndex" ng-show="{{claim.documents.document.length > 0}}" on-finish-render-documents>
+                        <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{$docIndex+1}}</h4></div>
+                        <div class="panel-body">
+                        	<div common-documents-main-Body-panel-claim></div>
+                          </div>
+                    </div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments($index)" ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
+                </div>
+            </div>        

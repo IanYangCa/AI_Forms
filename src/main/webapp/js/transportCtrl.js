@@ -101,7 +101,9 @@ formApp.directive('checkProgram', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
                          function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	 $scope.showDocumentTypeMessageTitle="";
+	
+	$scope.isSubmitProcessing = false;
+	$scope.showDocumentTypeMessageTitle="";
    	$scope.showDocumentTypeMessageMessage="";
    	$scope.isAutoFillForDocumentType=false;
    	$scope.processDocumentType=function(index)
@@ -342,13 +344,15 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstPrograms= [
        {"id": "1", "name": "Consumer Product Safety"},      
        {"id": "2", "name": "Food Directorate"},
-       {"id": "3", "name": "Health Products"}
+       {"id": "3", "name": "Health Products"},
+       {"id": "6", "name": "Workplace Hazardous Products"}
     ];
     
     $scope.lstProgramsF= [
 	   {"id": "2", "name": "Direction des aliments"},
 	   {"id": "3", "name": "Produits de santé"},
-	   {"id": "1", "name": "Sécurité des produits de consommation"}                     
+	   {"id": "1", "name": "Sécurité des produits de consommation"},
+	   {"id": "6", "name": "Produits dangereux utilisés au travail"}
     ];
 
     $scope.lstReleaseInfo= [
