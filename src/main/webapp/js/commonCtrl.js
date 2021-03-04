@@ -3,7 +3,7 @@ angular.module('commonCtrl', ['monospaced.elastic']);
 //This method is for Firefox and Chrome
 angular.module('commonCtrl').directive('clickDefaultDocumentSection', [
 
-	function() {
+	function() { 
     return {
    	 retrict:'A',
       link: function($scope, $ele,$attr) {
