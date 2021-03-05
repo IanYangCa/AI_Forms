@@ -551,7 +551,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	$scope.isAutoFillForDocumentType=true;
         commonCtrlMethods.formDataImport($scope);
     };
-;
+
     $scope.exportModel = function () {
         var language = $("html").attr("lang");
         
