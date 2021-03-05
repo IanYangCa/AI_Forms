@@ -291,6 +291,7 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
+			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 			$scope.DocumentsTitle="Documents – Section 3";
 			$scope.DocumentsSubText="Add any information that supplements your previous submission. Multiple documents can be uploaded at once. At least one document is required.";
@@ -325,6 +326,7 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
+			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 			$scope.DocumentsTitle="Documents – Section 3";
 			$scope.DocumentsSubText="Ajoutez toute information qui complète votre soumission précédente. Plusieurs documents peuvent être mis en ligne en même temps. Au moins un document est exigé. Veuillez consulter les lignes directrices pour le type de document et la nomenclature des titres.";
