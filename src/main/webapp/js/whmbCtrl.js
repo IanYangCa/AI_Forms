@@ -182,7 +182,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 				else if(key.indexOf("lkp")!=-1 && value!=null)
 				{
-
 					if(value==0 || value=="0")
 					{
 						value=null;
@@ -191,12 +190,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{
 						value=value.toString();
 					}
-				}	  
-				else if(key.indexOf("mayContain")!=-1 && value!=null)
-				{
-					value=value.toString();
 				}
-
 				return value;
 			});//end of parse
 			for (var name in jsonDoc) {
@@ -207,7 +201,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=true;
-			angular.element('#report_lkpReportTypeId').focus();
+			angular.element('#submitterType').focus();
 		});
 
 	}//end of if
@@ -940,17 +934,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 								'prdctForms':{'lkpProductCategoryId':[]}, 
 								'ingredients':{
 									'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
-								'lowerConcentration':'',
-								'upperConcentration':'' },
+								'lowerConcentration':0,
+								'upperConcentration':0 },
 							'documents':{'document':[]}
 							}
 						);
 			};
 
 			$scope.deleteClaim = function (index) {
-				$scope.claim.addClaims.addClaim.splice(index, 1);
+				$scope.claims.claim.splice(index, 1);
 
-				var currentSize = $scope.claim.addClaims.addClaim.length;
+				var currentSize = $scope.claims.claim.length;
 
 				// Set focus to the first element of the next other product name block.
 				// If there is no next block, set focus on the "Add Claim" button.
