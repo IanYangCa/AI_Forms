@@ -352,7 +352,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	   {"id": "2", "name": "Direction des aliments"},
 	   {"id": "3", "name": "Produits de santé"},
 	   {"id": "1", "name": "Sécurité des produits de consommation"},
-	   {"id": "6", "name": "Produits dangereux utilisés au travail"}
+	   {"id": "6", "name": "Produits dangereux en milieu de travail"}
     ];
 
     $scope.lstReleaseInfo= [
