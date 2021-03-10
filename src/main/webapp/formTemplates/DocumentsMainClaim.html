@@ -33,15 +33,15 @@
                 <div class="form-group">
                       <div common-documents-main-browse-button-claim></div>             
                 </div>
-                <div class="panel panel-primary" ng-repeat="document in claim.documents.document track by $docIndex" ng-show="{{claim.documents.document.length > 0}}" on-finish-render-documents>
-                    <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{$docIndex+1}}</h4></div>
+                <div class="panel panel-primary" ng-repeat="document in claim.documents.document" ng-show="{{claim.documents.document.length > 0}}" on-finish-render-documents>
+                    <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{claim.documents.document.length}}-{{$index+1}}</h4></div>
                     <div class="panel-body">
                     	<div common-documents-main-Body-panel-claim></div>
                       </div>
                 </div>
                 <div ng-show="claim.documents.document.length > 0">
-                	<button type="button" ng-disabled="isAutoFill" id="remove_all_documents" 
-                	class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments($docIndex, $parent.$parent.$index)" 
+                	<button type="button" ng-disabled="isAutoFill" id="remove_all_documents_{{$index}}" 
+                	class="btn btn-md btn-danger pull-right" confirm-click="deleteAllClaimDocuments($index)" 
                 	ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
             </div>
         </div>        

@@ -1,10 +1,11 @@
 <label for="document_size_temp"></label><br>
-<label for="document_fileName" class="required"><span class="field-name">{{fileNameMsgLbl}}</span><strong class="required"> ({{requiredMsg}})</strong></label> 
- <input type="text" class="required_document requiredDocumentCss" id="document_size_temp" name="document_size_temp" 
+<label for="document_fileName_claim" class="required"><span class="field-name">{{fileNameMsgLbl}}</span><strong class="required"> ({{requiredMsg}})</strong></label> 
+ <input type="text" class="required_document requiredDocumentCss" id="document_size_temp_{{$index}}" name="document_size_temp" 
  	value="{{totalFileSize.size/1000}}"/><br>        
-<input type="file" class="clearFileName" ng-disabled="isAutoFill || noDocs" id="document_fileName" 
-	name="document_fileName" ng-model="document.fileName" ng-file-select="storeClaimDocument($files, $index,$parent.$parent.$index)" 
-	ng-file-change="storeClaimDocument($files, $index,$parent.$parent.$index)" multiple/><br>
+<input type="file" class="clearFileName" ng-disabled="isAutoFill || noDocs" id="document_fileName_{{$index}}" 
+	name="document_fileName" ng-model="document.fileName" 
+	ng-file-select="storeClaimDocument($files, $index)" 
+	ng-file-change="storeClaimDocument($files, $index)" multiple/><br>
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{claim.documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
