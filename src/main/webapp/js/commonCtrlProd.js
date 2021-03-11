@@ -2799,8 +2799,8 @@ function findCompatibleFormList(formIdentificationId){
 		[{'formIdentifier':'HCT-TSC-0001.08', 'formName':'Form for Submitting Additional Documents to Health Canada'}, 
 			
 		    {'formIdentifier':'HCT-TSC-0002.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada'}], 
-		[{'formIdentifier':'HCT-TSC-0003.08', 'formName':'Enquiry Form'}, 
-		    {'formIdentifier':'HCT-TSC-0004.08', 'formName':'Formulaire d\'enquête'}], 
+		[{'formIdentifier':'HCE-ESC-0001.08', 'formName':'Enquiry Form'}, 
+		    {'formIdentifier':'HCE-ESC-0002.08', 'formName':'Formulaire d\'enquête'}], 
 		    
 		[{'formIdentifier':'HPP-PPD-0001.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form'}, 
 		    {'formIdentifier':'HPP-PPD-0002.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande'}] 

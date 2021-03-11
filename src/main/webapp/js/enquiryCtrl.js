@@ -503,7 +503,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
-	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0003.08";
+	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCE-ESC-0001.08";
 
 	$scope.formDataChange = function() {
 		var language = $("html").attr("lang");
@@ -550,12 +550,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if (language == "en")
 		{ 
 			languageId = 512051;
-			formIdentifier="HCT-TSC-0003.08";
+			formIdentifier="HCE-ESC-0001.08";
 		} 
 		else
 		{  
 			languageId = 512052;     		
-			formIdentifier="HCT-TSC-0004.08";
+			formIdentifier="HCE-ESC-0002.08";
 		} 
 		$scope.form.formIdentifier=formIdentifier;
 		$scope.form.formLang=languageId;

@@ -8,11 +8,13 @@
 <script async
 	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 <script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());		
-		  gtag('config', 'UA-127043734-1');
-		</script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'UA-127043734-1');
+</script>
 <!-- Fin des scripts Google Analytics -->
 
 <meta charset="utf-8">
@@ -47,10 +49,10 @@
 </noscript>
 <!-- Write closure template -->
 <script type="text/javascript">
-			document.write(wet.builder.refTop({
-				cdnEnv: "prod"
-			}));
-		</script>
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod"
+	}));
+</script>
 </head>
 
 <body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
@@ -62,24 +64,24 @@
 	</div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			var defTop = document.getElementById("def-top");
-			defTop.outerHTML = wet.builder.top({
-				cdnEnv: "prod",
-				lngLinks: [{
-					lang: "en",
-					href: "HCT-TSC-0003.08.html",
-					text: "English"
-				}],
-			//	breadcrumbs: [{
-			//		title: "Home",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}, {
-			//		title: "PEP",
-			//		acronym: "Public Engagement Portal",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}]
-			});
-		</script>
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "en",
+				href : "HCE-ESC-0001.08.html",
+				text : "English"
+			} ],
+		//	breadcrumbs: [{
+		//		title: "Home",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}, {
+		//		title: "PEP",
+		//		acronym: "Public Engagement Portal",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}]
+		});
+	</script>
 
 	<!-- Main page content -->
 	<div id="version">
@@ -92,7 +94,7 @@
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont">Formulaire d'enquête</h1>
-	<div class="wb-frmvld" common-message-display set-text-trans>
+	<div class="wb-frmvld" common-message-display set-text-enq>
 
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
@@ -129,6 +131,7 @@
 
 					</small>
 				</p>
+
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -148,7 +151,38 @@
 					</div>
 
 				</div>
+
+				<div class="row">
+					<div class="col-md-6 pull-left">
+
+						<div class="form-group">
+							<label for="submitter_lkpPreviousQuestionId" class="required"><span
+								class="field-name"> S'agit-il d'un suivi d'une enquête
+									préexistante?</span> <strong class="required">(obligatoire)</strong></label> <select
+								class="form-control" id="submitter_lkpPreviousQuestionId"
+								name="submitter_lkpPreviousQuestionId"
+								ng-model="submitter.lkpPreviousQuestionId">
+								<option value="">Sélectionnez oui ou non</option>
+								<option ng-repeat="obj in lstPrevQuesF" value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+
+					</div>
+
+					<div class="col-md-6 pull-right" id="hidden_div"
+						style="display: none;">
+						<div class="form-group">
+							<label for="report_caseNo"><span class="field-name">Nº
+									de cas</span> </label> <input class="form-control" id="report_caseNo"
+								name="report_caseNo" ng-model="report.caseNo" type="text"
+								placeholder="ex.2014-000001" maxlength="11"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
+
+				</div>
 			</div>
+
 			<div class="submitter">
 				<h2>Auteur de la soumission - Section 2</h2>
 				<div class="row">
@@ -433,43 +467,7 @@
 
 			<div class="submitter">
 				<h2>Votre Question- Section 3</h2>
-
-				<div class="form-group">
-					<label for="submitter_lkpProgrammeId" class="required"><span
-						class="field-name"> L'enquête est considéré comme une </span> <strong
-						class="required">(obligatoire)</strong></label> <select
-						class="form-control" id="submitter_lkpProgrammeId"
-						name="submitter_lkpProgrammeId"
-						ng-model="submitter.lkpProgrammeId">
-						<option value="">Sélectionez Programme</option>
-						<option ng-repeat="obj in lstProgrammeIdF" value="{{obj.id}}">{{obj.name}}</option>
-					</select>
-				</div>
-
-				<div class="form-group">
-					<label for="submitter_lkpPreviousQuestionId" class="required"><span
-						class="field-name"> S'agit-il d'un suivi d'une enquête
-							préexistante?</span> <strong class="required">(obligatoire)</strong></label> <select
-						class="form-control" id="submitter_lkpPreviousQuestionId"
-						name="submitter_lkpPreviousQuestionId"
-						ng-model="submitter.lkpPreviousQuestionId">
-						<option value="">Sélectionnez oui ou non</option>
-						<option ng-repeat="obj in lstPrevQuesF" value="{{obj.id}}">{{obj.name}}</option>
-					</select>
-				</div>
-
 				<div class="row">
-					<div class="col-md-6 pull-right" id="hidden_div"
-						style="display: none;">
-						<div class="form-group">
-							<label for="report_caseNo"><span class="field-name">Nº
-									de cas</span> </label> <input class="form-control" id="report_caseNo"
-								name="report_caseNo" ng-model="report.caseNo" type="text"
-								placeholder="ex.2014-000001" maxlength="11"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_Subject"><span class="field-name">Sujet</span></label>
@@ -489,8 +487,8 @@
 								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_question" name="submitter_question"
-								ng-model="submitter.question" required placeholder="Question" rows="20"
-								cols="90" maxlength="1900">
+								ng-model="submitter.question" required placeholder="Question"
+								rows="20" cols="90" maxlength="1900">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -527,12 +525,12 @@
 		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
 	</div>
 	<!-- Write closure template --> <script type="text/javascript">
-				var defPreFooter = document.getElementById("def-preFooter");
-				defPreFooter.outerHTML = wet.builder.preFooter({
-					cdnEnv: "prod",
-					dateModified: "2016-12-08"
-				});
-			</script> </main>
+		var defPreFooter = document.getElementById("def-preFooter");
+		defPreFooter.outerHTML = wet.builder.preFooter({
+			cdnEnv : "prod",
+			dateModified : "2016-12-08"
+		});
+	</script> </main>
 
 	<div id="def-footer">
 		<!-- Write closure fall-back static file -->
@@ -541,38 +539,44 @@
 	</div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			var defFooter = document.getElementById("def-footer");
-			defFooter.outerHTML = wet.builder.footer({
-				cdnEnv: "prod"
-			});
-		</script>
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			document.write(wet.builder.refFooter({
-				cdnEnv: "prod"
-			}));
-		</script>
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
 	<script
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
-	<script src="js/commonenquiryCtrl.js"></script>
 	<script src="js/enquiryCtrl.js"></script>
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
-	    
-    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
-    validateTotalNumberDocuments("required_document","Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
-    validateEmail('emailValidation', language);
-});
-</script>
+		$(".wb-frmvld")
+				.on(
+						"wb-ready.wb-frmvld",
+						function(event) {
+							var language = $("html").attr("lang");
+							validateGroup('required_group',
+									'Un courriel ou un Nº de téléphone est obligatoire.');
+
+							validateCaseNumber('report_caseNo',
+									'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
+							validateTotalNumberDocuments(
+									"required_document",
+									"Sélectionnez un ou plusieurs documents - Au moins un document est obligatoire.");
+							validateEmail('emailValidation', language);
+						});
+	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
