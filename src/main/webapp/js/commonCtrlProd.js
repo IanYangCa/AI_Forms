@@ -208,7 +208,7 @@ return {
 			$scope.formTitle="Cosmetic or Consumer Product Incident Report - Form for Consumer";
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
 			$scope.sectionNumber="- Section 9";
-			$scope.uploadSideBtnMsg="Incident Report for Consumer";
+			$scope.uploadSideBtnMsg="Consumer Product Incident Report - Form for Industry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 			//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
@@ -236,7 +236,7 @@ return {
 			$scope.formTitle="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs";
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 			$scope.sectionNumber="- Section 9";
-			$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
+			$scope.uploadSideBtnMsg="Rapport d'incident concernant un produit de consommation - Formulaire à l'intention de l'industrie";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';

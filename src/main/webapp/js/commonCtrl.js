@@ -508,7 +508,7 @@ return {
 			$scope.formTitle="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.submitTitleInsertVal="How to Submit the Online Application Form - Section 5";
 			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
+			$scope.uploadSideBtnMsg="Online Application Form for Pre-Market Submissions to the Food Directorate";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.howToSaveFormHeader="Saving your Application for the Approval of Certain Food Products, Prior to Market Entry information";
 			//$scope.saveViewMainTitle1='How to save your Application for the Approval of Certain Food Products, Prior to Market Entry or edit a previously saved Application for the Approval of Certain Food Products, Prior to Market Entry';
@@ -545,7 +545,7 @@ return {
 			$scope.formTitle="Demande d'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.submitTitleInsertVal="Comment soumettre le formulaire d’application en ligne - Section 5";
 			$scope.sectionNumber="- Section 6";
-			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
+			$scope.uploadSideBtnMsg="Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une Demande d\'approbation de certains produits alimentaires, avant la mise en marché préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire d’application en ligne - Section 6";
