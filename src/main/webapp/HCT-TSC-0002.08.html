@@ -133,7 +133,21 @@
                      </div>
 	    		</div>					           
            </div>
-           <div class="col-md-6 pull-right">     		
+           <div class="col-md-6 pull-right">
+    			<div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Numéro d’entreprise</span></label>
+                     <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" ng-model="submitter.organizationIdentifier" 
+                        required placeholder="Numéro d’entreprise" rows="1" cols="60" maxlength="50" ng-change="copyText(submitter.organizationIdentifier, 'submitter_organizationIdentifier')">
+                     </textarea>
+                     <div class="panel panel-default visible-print">
+                         <div class="panel-body">
+                              <p id="submitter_organizationIdentifier_txt" class="visible-print">{{submitter.organizationIdentifier}}</p>                              
+                         </div>
+                     </div>
+                </div>					          
+           </div>
+      </div>
+      <div class="row">
+      <div class="col-md-6 pull-left">     		
 	      		 <div class="form-group"><label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>					
 	    				<textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_address" name="submitter_address" ng-model="submitter.address" 
 	    				         placeholder="Adresse" rows="1" cols="60" maxlength="100" ng-change="copyText(submitter.address, 'submitter_address')">
@@ -145,9 +159,7 @@
                      </div>
 	    		</div>	      		
 	    	</div>
-      </div>
-      <div class="row">
-	   		<div class="col-md-6 pull-left"> 
+	   		<div class="col-md-6 pull-right"> 
 	    		<div class="form-group"><label for="submitter_city"><span class="field-name">Ville</span></label>					
 	    			<textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_city" name="submitter_city" ng-model="submitter.city" 
 	    					placeholder="Ville" rows="1" cols="60" maxlength="50" ng-change="copyText(submitter.city, 'submitter_city')">
@@ -159,14 +171,14 @@
                      </div>  
 	    		</div>
 	    	</div>
-	    	<div class="col-md-6 pull-right">
+	  </div>
+      <div class="row">
+	         <div class="col-md-6 pull-left">
 	    		<div class="form-group"><label for="submitter_postalCode"><span class="field-name">Code postal</span></label>					
 	    						<input class="form-control" type="text" id="submitter_postalCode" name="submitter_postalCode" ng-model="submitter.postalCode" placeholder="Code postal" maxlength="10" onkeypress="return noEnter(event)"/>
 	    		</div>
-	    	</div>
-	  </div>
-      <div class="row">
-             <div class="col-md-6 pull-left">
+	    	 </div>
+             <div class="col-md-6 pull-right">
                   <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
                         <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
                                   ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
