@@ -7,8 +7,8 @@
 	</ol>
 </div>
 <div class="row">
-	    <div id="submit" col-md-3 pull-left>
-	        <input id="submitButton" type="submit" ng-disabled="isAutoFill" ng-if="!isSubmitProcessing" value="{{submitProceedBtn}}" class="btn btn-primary"/>
-	        <input id="submitButton" type="submit" ng-disabled="true" ng-if="isSubmitProcessing" value="{{submitWaitBtn}}" class="btn btn-primary"/>
+	    <div id="submit" class="col-md-3 pull-left">
+	        <input id="submitButton" type="submit" data-ng-disabled="isAutoFill" data-ng-if="!isSubmitProcessing" value="{{submitProceedBtn}}" class="btn btn-primary"/>
+	        <input id="submitButton" type="submit" data-ng-disabled="true" data-ng-if="isSubmitProcessing" value="{{submitWaitBtn}}" class="btn btn-primary"/>
 	    </div>
 </div>

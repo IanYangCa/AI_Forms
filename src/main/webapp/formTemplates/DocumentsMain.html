@@ -9,37 +9,37 @@
 		                  <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group">
-                   		<div common-attach-document></div>
+                   		<div data-common-attach-document></div>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group">
-                    	<div common-document-size></div>
+                    	<div data-common-document-size></div>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 pull-left">
                     <div class="form-group">
-                    	<div common-documents-not-accepted></div>
+                    	<div data-common-documents-not-accepted></div>
                     </div>
                 </div>
                 <div class="col-md-6 pull-right">
                     <div class="form-group">
-                   		<div common-remove-document></div>
+                   		<div data-common-remove-document></div>
                      </div>
                 </div>
             </div>  
                 </div>
                     <div class="form-group">
-                          <div common-documents-main-browse-button></div>             
+                          <div data-common-documents-main-browse-button></div>             
                     </div>
-                    <div class="panel panel-primary" ng-repeat="document in documents.document track by $index" ng-show="{{documents.document.length > 0}}" on-finish-render-documents>
+                    <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-show="{{documents.document.length > 0}}" data-on-finish-render-documents>
                         <div class="panel-heading"><h4 class="panel-title">{{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
                         <div class="panel-body">
-                        	<div common-documents-main-Body-panel></div>
+                        	<div data-common-documents-main-Body-panel></div>
                           </div>
                     </div>
-                    <div ng-show="totalFileSize.size > 0"><button type="button" ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" confirm-click="deleteAllDocuments()" ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
+                    <div ng-show="totalFileSize.size > 0"><button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" class="btn btn-md btn-danger pull-right" data-confirm-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button></div>
                 </div>
             </div>        
