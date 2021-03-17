@@ -138,6 +138,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
+			$scope.formTitle="Consumer Product Incident Report - Form for Industry";
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Incident Report for Industry";
@@ -157,7 +158,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 
@@ -165,6 +166,7 @@ return {
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Rapport d'incident concernant un produit de consommation - Formulaire à l'intention de l'industrie";
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 10";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Rapport d'incident pour l'industrie";
@@ -184,7 +186,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -203,6 +205,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
+			$scope.formTitle="Cosmetic or Consumer Product Incident Report - Form for Consumer";
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer - Section 9";
 			$scope.sectionNumber="- Section 9";
 			$scope.uploadSideBtnMsg="Incident Report for Consumer";
@@ -224,12 +227,13 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs";
 			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 			$scope.sectionNumber="- Section 9";
 			$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
@@ -249,7 +253,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal+ ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit "
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -269,15 +273,16 @@ return {
 		
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Additional Documents - Section 4";
+			$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
+			$scope.submitTitleInsertVal="How to Submit the Transport Form – Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
-			$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
-			$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
+			$scope.howToViewFormHeader="Viewing or Editing a Saved Transport Form";
+			$scope.howToSaveFormHeader="Saving the Transport Form";
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
-			$scope.saveViewMainTitle1="How to save your Form for Submitting Additional Documents - Section 5";
-			$scope.saveViewMainTitle2="How to view/edit your previous Form for Submitting Additional Documents - Section 6";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
+			$scope.saveViewMainTitle1="How to Save the Transport Form – Section 5";
+			$scope.saveViewMainTitle2="How to View/Edit a Saved Transport Form – Section 6";
+			$scope.howToViewFormMsg1='Open a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Submitting Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HCT-TSC-0001.08";
@@ -286,29 +291,32 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
+			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
-			$scope.DocumentsTitle="Documents and pictures - Section 3";
-			$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
+			$scope.DocumentsTitle="Documents – Section 3";
+			$scope.DocumentsSubText="Add any information that supplements your previous submission. Multiple documents can be uploaded at once. At least one document is required.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.documentAttachBullet1Trans='Select a Programme first.';
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
-			$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
+			$scope.documentAttachBullet3Trans='Select a document type from the drop-down list for each document.';
+			$scope.documentAttachBullet4Trans='Give each document a title that appropriately describes its content.';
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Formulaire pour soumettre des documents additionnels à Santé Canada";
 			$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
-			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 5";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 6";
+			$scope.howToViewFormHeader="Visionner ou modifier le formulaire pour soumettre des documents additionnels sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder le formulaire pour soumettre des documents additionnels";
+			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire pour soumettre des documents additionnels – Section 5";
+			$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire pour soumettre des documents additionnels sauvegardé – Section 6";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -318,20 +326,22 @@ return {
 			$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
 			$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
+			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
-			$scope.DocumentsTitle="Documents et images - Section 3";
-			$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente. Au moins un document est exigé.";
+			$scope.DocumentsTitle="Documents – Section 3";
+			$scope.DocumentsSubText="Ajoutez toute information qui complète votre soumission précédente. Plusieurs documents peuvent être mis en ligne en même temps. Au moins un document est exigé. Veuillez consulter les lignes directrices pour le type de document et la nomenclature des titres.";
 			//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, sauvegardez les renseignements de votre formulaire pour soumettre des documents additionnels en ligne sur votre ordinateur. Pour de plus amples détails, veuillez consulter la section 5 « Comment sauvegarder ».";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 			$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
 			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
-			$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
+			$scope.documentAttachBullet3Trans='Pour chaque document, sélectionnez un type de document du menu déroulant.';
+			$scope.documentAttachBullet4Trans='Donnez au document un titre qui décrit de façon approprié son contenu.';
 		}
 	}
 }
@@ -348,6 +358,7 @@ return {
 		
 		if(language=="en")
 		{
+			$scope.formTitle="Cosmetic Notification Form";
 			$scope.submitTitleInsertVal="How to submit your Cosmetic Notification Form - Section 7";
 			$scope.sectionNumber="- Section 8"; 
 			$scope.uploadSideBtnMsg="Cosmetic Notification Form";
@@ -368,12 +379,13 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Déclaration de cosmétique - Formulaire";
 			$scope.submitTitleInsertVal="Comment soumettre votre Déclaration de cosmétique - Section 7";
 			$scope.sectionNumber="- Section 8";
 			$scope.uploadSideBtnMsg="Déclaration de cosmétique";
@@ -393,7 +405,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements de la " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -412,6 +424,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
+			$scope.formTitle="Application for the Approval of Certain Food Products, Prior to Market Entry";
 			$scope.submitTitleInsertVal="How to Submit the Online Application Form - Section 5";
 			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Application for the Approval of Certain Food Products, Prior to Market Entry";
@@ -440,7 +453,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
@@ -448,6 +461,7 @@ return {
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Demande d'approbation de certains produits alimentaires, avant la mise en marché";
 			$scope.submitTitleInsertVal="Comment soumettre le formulaire d’application en ligne - Section 5";
 			$scope.sectionNumber="- Section 6";
 			$scope.uploadSideBtnMsg="Demande d\'approbation de certains produits alimentaires, avant la mise en marché";
@@ -475,7 +489,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, veuillez sauvegarder les renseignements de votre formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements de la  " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour une " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -496,6 +510,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
+			$scope.formTitle="Medical Device Incident Report Form";
 			$scope.submitTitleInsertVal="How to submit your Medical Device Incident Report Form";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Medical Device Incident Report Form";
@@ -518,13 +533,14 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= "Warning: You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 		    $scope.title="Title";
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Formulaire pour rapporter les incidents liés aux instruments médicaux";
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire pour rapporter les incidents liés aux instruments médicaux";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Formulaire pour rapporter les incidents liés aux instruments médicaux";
@@ -545,7 +561,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
@@ -566,6 +582,7 @@ return {
 
 		if(language=="en")
 		{
+			$scope.formTitle="Medical Device - Recall Form";
 			$scope.submitTitleInsertVal="How to submit your Medical Device Recall Form";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Medical Device Recall Form";
@@ -587,13 +604,14 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= "Warning: You uploaded a Medical Device Recall Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 		    $scope.title="Title";
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Instruments médicaux - Formulaire de rappel";
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de rappel pour instrument médicaux";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Instruments médicaux - Formulaire de rappel";
@@ -614,7 +632,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements des " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un pour des " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour des "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire de rappel pour instrument médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
@@ -634,6 +652,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
+			$scope.formTitle="Health Product Complaint Form (FRM-0317)";
 			$scope.submitTitleInsertVal="How to submit your Health Product Complaint Form";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Health Product Complaint Form";
@@ -656,13 +675,14 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number(s) and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= $scope.alertMsg1;
 		    $scope.title="Title";
 		}
 		else if(language=="fr")
 		{
+			$scope.formTitle="Formulaire de plainte d\'un produit de santé (FRM-0317)";
 			$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de plainte d\'un produit de santé";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Formulaire de plainte d\'un produit de santé";
@@ -683,7 +703,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal + ".";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6= $scope.alertMsg1;		
@@ -726,7 +746,7 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-		    $scope.pageTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
+		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide."
 		}
@@ -755,7 +775,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
-		    $scope.pageTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
+		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		}
 	}
 }
@@ -893,26 +913,26 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 	
 		//Change the language switching link to add prefix for the french version of the site 
 		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
-var hrefVar =$("a[lang]").attr("href");
-var indexOfDot = hrefVar.indexOf(".");
-var formIdentifierValue=hrefVar.substring(0,indexOfDot);
-var indexDash=formIdentifierValue.lastIndexOf("-");
-var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-
-if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
-{	
-	var href=$('li').find('a').attr('href'); 
-	var prefix=radar_french_url;
-	var hrefVarNew=prefix+hrefVar; 
-	$("a[lang]").attr("href",hrefVarNew) 
-}
-else
-{
-	var href=$('li').find('a').attr('href'); 
-	var prefix=radar_english_url;
-	var hrefVarNew=prefix+hrefVar; 
-	$("a[lang]").attr("href",hrefVarNew) 
-}
+		var hrefVar =$("a[lang]").attr("href");
+		var indexOfDot = hrefVar.indexOf(".");
+		var formIdentifierValue=hrefVar.substring(0,indexOfDot);
+		var indexDash=formIdentifierValue.lastIndexOf("-");
+		var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+		
+		if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+		{	
+			var href=$('li').find('a').attr('href'); 
+			var prefix=radar_french_url;
+			var hrefVarNew=prefix+hrefVar; 
+			$("a[lang]").attr("href",hrefVarNew) 
+		}
+		else
+		{
+			var href=$('li').find('a').attr('href'); 
+			var prefix=radar_english_url;
+			var hrefVarNew=prefix+hrefVar; 
+			$("a[lang]").attr("href",hrefVarNew) 
+		}
 
 		//A style color of green identifies the environment to be Training
 		//A style color of yellow identifies the environment to be Development or CATE or TEST or PRODUCTIOn
@@ -1001,7 +1021,7 @@ else
 					$scope.formIdentifierLbl=commonCtrlLabels.formIdentifierLbl_en;
 					$scope.formIdentifierVal=commonCtrlLabels.formIdentifierVal_en;
 					$scope.documentSizeTitle='Document size:';
-					$scope.documentSizeTitleBullet1='The size of the individual document attached to the online form will be tallied and cannot exceed a total size of 70Mb.';
+					$scope.documentSizeTitleBullet1='The size of the individual documents attached to the online form will be tallied and cannot exceed a total size of 70 Mb.';
 					$scope.documentSizeTitleBullet2='';
 					$scope.documentNotAccepted='Documents that are not accepted:';
 					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the online form.';
@@ -2260,6 +2280,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				scope.downloadFileName=scope.pageTitle + "-" + new Date() + ".hcxs";
+				
+				var today = new Date();
+				var todayString = today.toISOString().substring(0,10);
+				scope.downloadFileName=scope.formTitle + " " + todayString + ".hcxs";
 				var arrayLength;
 				if (!!sections) {
 					arrayLength = sections.length;
