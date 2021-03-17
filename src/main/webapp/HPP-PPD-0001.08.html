@@ -82,7 +82,7 @@
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont">Claim for Exemption under the
 		Hazardous Materials Information Review Act - Application Form</h1>
-	<div class="wb-frmvld" common-message-display set-text-whmb>
+	<div class="wb-frmvld" data-common-message-display data-set-text-whmb>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
@@ -311,7 +311,7 @@
 		                    </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
-									<p id="submitter_personName" class="visible-print">{{submitter.personName}}</p>
+									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
 								</div>
 							</div>
 						</div>
@@ -412,7 +412,7 @@
 									class="field-name">Business Name (full legal name)</span> <strong
 									class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap hidden-print
-									msd-elastic" id="agent_organizationName" name="agent_organizationName
+									msd-elastic" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
 									placeholder="Business Name" rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(agent.organizationName, 'agent_organizationName')">
@@ -689,7 +689,7 @@
 						</div>
 						<div class="row">
 							<div class="panel-body">
-								<div id="document">
+								<div id="document_claim">
 									<div data-common-documents-main-claim></div>
 								</div>
 							</div>
@@ -726,7 +726,7 @@
 									<div id="otherProductName">
 										<div class="panel panel-primary"
 											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
-											on-finish-render-other-product-names>
+											data-on-finish-render-other-product-names>
 											<div class="panel-heading">
 												<h4 class="panel-title">Other Product Identifier {{$index + 1}}</h4>
 											</div>
@@ -885,7 +885,7 @@
 											<div class="row">
 												<div class="panel panel-primary"
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
-													on-finish-render-ingredients>
+													data-on-finish-render-ingredients>
 													<div class="panel-heading">
 														<h3 class="panel-title">Ingredient {{$index + 1}}</h3>
 													</div>
@@ -994,7 +994,7 @@
 																	<input class="form-control ingredLimit_validation"
 																		type="text"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
-																		lower-limit
+																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
@@ -1029,7 +1029,7 @@
 																	<input class="form-control ingredLimit_validation"
 																		type="text"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
-																		upper-limit
+																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
@@ -1253,7 +1253,7 @@
 			<!-- Change the Section Number of "How to Save your form" from 11 to 6 in part 1 and from 12 to 7 in part 2 (View/Edit)  -->
 			<div id="SaveOrExport">
 
-				<div common-save-view-report-main></div>
+				<div data-common-save-view-report-main></div>
 			</div>
 			<br>
 		</form>
