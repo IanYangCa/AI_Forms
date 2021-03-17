@@ -226,29 +226,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	}
 
-	$scope.setHiddenValues = function(report, submission)
-	{	
-		//Discontinue
-		if(report.lkpPurposeId=="545625")
-		{			
-			submission.lkpCaseSubtypeId="51680";			
-		}
-		//Amendment
-		else if(report.lkpPurposeId=="545622")
-		{			
-			submission.lkpCaseSubtypeId="51679";			
-		}
-		//New
-		else if(report.lkpPurposeId=="545626")
-		{			
-			submission.lkpCaseSubtypeId="51678";
-			report.regulatoryIdentifier = "";
-		}
-		else {
-			report.regulatoryIdentifier = "";
-			submission.lkpCaseSubtypeId="";			
-		}
-	}
 
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
@@ -905,6 +882,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   ]}
 		   ];
 
+			$scope.agent = {};
 			$scope.claims = {};
 
 			$scope.claims['claim'] = [{'lkpReportTypeId':'', 
@@ -1067,10 +1045,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.exportExclusions = [
 				{'section': 'submitter', 'fields': [{'name':'lstCountry'},
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-					{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
-					{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
-					{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
-					{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
+				{'section': 'agent', 'fields': [{'name':'lstCountry'},
+					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
+				{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
+				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
 
 			$scope.nameSpace="http://www.hc-sc.gc.ca/schema/HPP-PPD-0001.08";    
@@ -1138,17 +1118,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					languageId = 512052;
 					formIdentifier="HPP-PPD-0002.08";
 				} 
+				if($scope.submission.isThirdParty == '1501'){
+					$scope.agent.lkpContactContextId= '51764';
+				} else {
+					$scope.agent.lkpContactContextId= '';
+				}
 				$scope.form.formIdentifier=formIdentifier;
 				$scope.form.formLang=languageId;
 				$scope.submission.prgrmId=6;
 				$scope.submission.subjectDefId=1;
 				$scope.submission.lkpSubmissionTypeId=639904;
+				$scope.submission.lkpCaseTypeId=594895;
 				$scope.report.lkpPurposeId=545629;
 			}
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				$('#submitterType').focus();
 			};
 
 			$scope.exportModel = function () {
