@@ -303,17 +303,10 @@
 							<label for="submitter_contact" class="required"> 
 								<span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong>
 							</label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<input type="text" class="form-control msd-elastic"
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" required placeholder="Name"
-								rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
-		                    </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-								</div>
-							</div>
+								size="60" maxlength="50">
 						</div>
 					</div>
 				</div>
@@ -322,18 +315,10 @@
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
 								class="field-name">Email</span> <strong class="required">(required)</strong></label>
-							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group
-								msd-elastic" id="submitter_email" name="submitter_email"
+							<input type="text" class="form-control emailValidation required_group" 
+								id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email" placeholder="email@example.com"
-								rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.email, 'submitter_email')">
-	                     </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-								</div>
-							</div>
+								size="60" maxlength="50">
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
@@ -368,7 +353,7 @@
 								class="required">(required)</strong> ?</span></label> 
 							<select
 								class="form-control" id="submission_isSmallBusiness"
-								name="submission_isSmallBusiness"
+								name="submission_isSmallBusiness" required
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
 								<option hidden value="">Select</option>
 								<option value="1501">Yes</option>
@@ -386,8 +371,7 @@
 								class="field-name">Will the claim be managed by a third
 									party agent authorised to act on the submitter’s behalf <strong
 								class="required">(required)</strong>?</span></label> 
-							<select
-								class="form-control" id="submission_isTthirdParty"
+							<select class="form-control" id="submission_isThirdParty" required
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
 								<option hidden value="">Select</option>
 								<option data-ng-repeat="obj in lstSubmitterthirdParty"
@@ -408,10 +392,10 @@
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
-								<label for="agent_businessName" class="required"><span
+								<label for="agent_organizationName" class="required"><span
 									class="field-name">Business Name (full legal name)</span> <strong
 									class="required">(required)</strong></label>
-								<textarea class="form-control word-wrap hidden-print
+								<textarea class="form-control word-wrap hidden-print required_group
 									msd-elastic" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
 									placeholder="Business Name" rows="1" cols="60" maxlength="50"
@@ -544,18 +528,11 @@
 								<label for="agent_personName" class="required"><span
 									class="field-name">Contact Person (first name and last
 										name)</span> <strong class="required">(required)</strong></label>
-								<textarea
-									class="form-control word-wrap hidden-print emailValidation required_group
+								<input type="text"
+									class="form-control word-wrap hidden-print required_group
 									msd-elastic" id="agent_personName" name="agent_personName"
-									data-ng-model="agent.personName" placeholder="agent Person" rows="1"
-									cols="60" maxlength="50"
-									data-ng-change="copyText(agent.personName, 'agent_personName')">
-			                     </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_personName_txt" class="visible-print">{{agent.personName}}</p>
-									</div>
-								</div>
+									data-ng-model="agent.personName" placeholder="agent Person"
+									size="60" maxlength="50" required>
 							</div>
 						</div>
 					</div>
@@ -564,27 +541,19 @@
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
 									class="field-name">Email</span> <strong class="required">(required)</strong></label>
-								<textarea
-									class="form-control word-wrap hidden-print emailValidation required_group
-									msd-elastic" id="agent_email" name="agent_email"
-									data-ng-model="agent.email" placeholder="email@example.com" rows="1"
-									cols="60" maxlength="50"
-									data-ng-change="copyText(agent.email, 'agent_email')">
-	                     		</textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_email_txt" class="visible-print">{{agent.email}}</p>
-									</div>
-								</div>
+								<input class="form-control word-wrap emailValidation required_group"
+									id="agent_email" name="agent_emailPhone" required
+									data-ng-model="agent.email" placeholder="email@example.com"
+									size="60" maxlength="50">
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Telephone (including area code)</span> <strong
-										class="required">(required)</strong></label> <input
-										class="form-control  required_group" type="tel"
-										id="agent_telephoneNumber" name="agent_telephoneNumber"
+										class="field-name">Telephone (including area code)</span> 
+										<strong class="required">(required)</strong></label>
+									<input class="form-control required_group" type="tel" required
+										id="agent_telephoneNumber" name="agent_emailPhone"
 										data-ng-model="agent.telephoneNumber" placeholder="Telephone"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
@@ -675,7 +644,7 @@
 										</legend>
 											<div data-ng-repeat="exemptionSubject in lstExemptionSubject track by $index">
 												<input type="checkbox"
-													name="claim_exemptionSubjectId_lkpProductCategoryId_{{$parent.$index}}_{{$index}}"
+													name="claim_exemptionSubjectId_lkpProductCategoryId" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
@@ -704,10 +673,11 @@
 									<div class="row">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
-												<label for="product_productBrandName" class="required"><span
+												<label for="product_productBrandName_{{$index}}" class="required"><span
 													class="field-name">Product Identifier</span> <strong
 													class="required">(required)</strong></label>
-												<textarea class="form-control word-wrap hidden-print msd-elastic" id="product_productBrandName_{{$index}}"
+												<textarea class="form-control word-wrap hidden-print required-group msd-elastic" 
+													id="product_productBrandName_{{$index}}"
 													name="product_productBrandName_{{$index}}"
 													data-ng-model="claim.product.industryProductIdentifier" required
 													placeholder="Product Identifier" rows="1" cols="60"
@@ -907,12 +877,12 @@
 															<div class="col-md-9">
 																<div class="form-group">
 																	<label
-																		for="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
+																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Study Title</span>
 																		<strong class="required">(required)</strong></label>
 																	<textarea class="form-control word-wrap hidden-print msd-elastic"
-																		id="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
-																		name="ingredient_title_{{$parent.$parent.$index}}_{{$index}}"
+																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
 																		placeholder="Title" rows="1" cols="150"
 																		maxlength="512">
@@ -947,7 +917,7 @@
 																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.casRegistryNumber"
-																		rows="1" cols="150" maxlength="60">
+																		rows="1" cols="150" maxlength="12">
 					    											</textarea>
 																</div>
 															</div>
