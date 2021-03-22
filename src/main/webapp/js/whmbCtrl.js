@@ -118,50 +118,12 @@ formApp.filter('getIngredientRangeById', function() {
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
-	$scope.isAutoFill=false;
 	$scope.isSubmitProcessing = false;
 	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
 
-	if(angular.element('#uuid').length)
-	{
-
-
-		commonCtrlMethods.retrieveDataAjaxDatabase($scope.caseNoTemp,$scope.formIdTemp).then(function(data){
-			var newDate;
-			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
-				if(value!=null && key.indexOf("Date") != -1  && value!=null) {
-					newDate = new Date(value);
-					var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-					value=convertedDate;
-				}
-				else if(value!=null && key.indexOf("lkp")!=-1)
-				{
-
-					if(value==0 || value=="0")
-					{
-						value=null;
-					}
-					else
-					{
-						value=value.toString();
-					}
-				}
-				return value;
-			});//end of parse
-			for (var name in jsonDoc) {
-				if(jsonDoc.hasOwnProperty(name)) {
-					$scope[name] = jsonDoc[name];
-				}    		     
-			}//end of for
-		}).then(function(){
-			angular.element('#uuid').remove();
-			angular.element('#submitterType').focus();
-		});
-
-	}
 
 	$scope.isAutoFill=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
@@ -1135,7 +1097,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-				$('#submitterType').focus();
+				angular.element(document.getElementById('submitterType')).focus();
 			};
 
 			$scope.exportModel = function () {
