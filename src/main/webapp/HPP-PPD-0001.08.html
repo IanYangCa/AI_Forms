@@ -1012,7 +1012,7 @@
 														<div data-ng-if="$index > 0">
 															<button type="button" data-ng-disabled="isAutoFill"
 																class="btn btn-lg btn-danger pull-right"
-																confirm-click="deleteIngredient($index,$parent.$index)"
+																confirm-click="deleteIngredient($index,$parent.$parent.$index)"
 																data-ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
 																Ingredient # {{$index + 1}}</button>
 														</div>

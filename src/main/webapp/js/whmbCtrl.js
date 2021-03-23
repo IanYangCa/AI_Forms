@@ -345,6 +345,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						angular.element("#ingredient_ingredientName_" + index).focus();
 					});
 				}
+				$scope.updateLowerUpperConcentration(parentIndex);
 			};
 			//Call ajax sending selected ingredient name
 			//Retrieve and set the returned values to the specific fields
@@ -895,6 +896,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						angular.element("#claim_addClaim_{{$index}}" + index).focus();
 					});
 				}
+				$scope.updateSubmissionValues();
 			};
 				$scope.checkPoint = function (item, pparentIdx, parentIdx, index){
 					console.log("item: " + item + "Parent Idx: " + parentIdx + "  index: " + index);
