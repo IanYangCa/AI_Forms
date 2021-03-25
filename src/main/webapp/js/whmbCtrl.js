@@ -767,35 +767,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '636907', 'name':'Demande de retrait'}
 				];
 
-			$scope.lstRange=[
-				{"id": "1", "name": "1 = 30%-100%", "lower": "30", "upper":"100"},                
-				{"id": "2", "name": "2 = 10%-30%", "lower": "10", "upper":"30"},                
-				{"id": "3", "name": "3 = 3%-10%", "lower": "3", "upper":"10"}, 
-				{"id": "4", "name": "4 = 1%-3%", "lower": "1", "upper":"3"}, 
-				{"id": "5", "name": "5 = 0.3%-1%", "lower": "0.3","upper":"1"}, 
-				{"id": "6", "name": "6 = 0.1%-0.3%", "lower": "0.1","upper":"0.3"}, 
-				{"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
-				];
-
-			$scope.lstRangeF=[
-				{"id": "1", "name": "1 = 30%-100%", "lowerf": "30", "upper":"100"},                
-				{"id": "2", "name": "2 = 10%-30%", "lowerf": "10", "upper":"30"},                
-				{"id": "3", "name": "3 = 3%-10%", "lowerf": "3", "upper":"10"}, 
-				{"id": "4", "name": "4 = 1%-3%", "lowerf": "1", "upper":"3"}, 
-				{"id": "5", "name": "5 = 0.3%-1%", "lowerf": "0.3","upper":"1"}, 
-				{"id": "6", "name": "6 = 0.1%-0.3%", "lowerf": "0.1","upper":"0.3"}, 
-				{"id": "7", "name": "7 = 0%-0.1%", "lowerf": "0","upper":"0.1"} 
-				];
 
 			//WHMB form new IDs
 			$scope.lstSubmitterType=[
 				{"id": "574752", "name": "Employer"},
 				{"id": "574751", "name": "Supplier"}
 				];
+			$scope.lstSubmitterTypeF=[
+				{"id": "574752", "name": "Employeur"},
+				{"id": "574751", "name": "Fournisseur"}
+				];
 
-			$scope.lstSubmitterthirdParty=[
+			$scope.lstYesNo=[
 				{"id": "1501", "name": "Yes"},
 				{"id": "1502", "name": "No"}
+				];
+			$scope.lstYesNoF=[
+				{"id": "1501", "name": "Oui"},
+				{"id": "1502", "name": "Non"}
 				];
 			//????
 			$scope.lstSubmitterAgent=[
@@ -811,12 +800,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
 			   ]; 
 		   $scope.lstExemptionSubjectF=[
-			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
-			   {"id": "594855", "contactType":0, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
-			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
-			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
-			   {"id": "601865", "contactType":574752, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
-			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
+			   {"id": "594854", "contactType":0, "name": "Fournisseur ou employeur: Identité chimique d'un ingrédient d'un produit dangereux"},                
+			   {"id": "594855", "contactType":0, "name": "Fournisseur ou employeur: concentration d'un ingrédient d'un produit dangereux"},
+			   {"id": "594858", "contactType":0, "name": "Fournisseur ou employeur: Nom d'une étude toxicologique identifiant un ingrédient d'un produit dangereux."},
+			   {"id": "594856", "contactType":574752, "name": "Employeur uniquement: l'identifiant du produit, à savoir la marque et le nom du produit, comme indiqué ci-dessous."},
+			   {"id": "601865", "contactType":574752, "name": "Employeur uniquement: informations autres que l'identificateur de produit constituant un moyen d'identification"},
+			   {"id": "594857", "contactType":574752, "name": "Employeur uniquement: informations pouvant être utilisées pour identifier le fournisseur d'un produit dangereux"}
 			   ];
 
 		   $scope.lstIngConditionE = [
@@ -826,10 +815,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Name of a toxicological study"}
 		   ];
 		   $scope.lstIngConditionF = [
-				 {"id": "0", "name":"notClaimed", "text":"F_Not claimed"}, 
-				 {"id": "1", "name":"chemicalIdentify", "text":"F_Chemical Name"}, 
-				 {"id": "2", "name":"concentration", "text":"F_Concentration"}, 
-				 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"F_Name of a toxicological study"}
+				 {"id": "0", "name":"notClaimed", "text":"Exempt de réclamation"}, 
+				 {"id": "1", "name":"chemicalIdentify", "text":"Identité chimique"}, 
+				 {"id": "2", "name":"concentration", "text":"Concentration"}, 
+				 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Nom d'une étude toxicologique"}
 			   ];
 		   //594896:new, 594897:refile
 		   $scope.feeTable = [
