@@ -274,14 +274,14 @@ return {
 		if(language=="en")
 		{
 			$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
-			$scope.submitTitleInsertVal="How to Submit the Transport Form – Section 4";
+			$scope.submitTitleInsertVal="How to Submit the Transport Form - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing or Editing a Saved Transport Form";
 			$scope.howToSaveFormHeader="Saving the Transport Form";
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
-			$scope.saveViewMainTitle1="How to Save the Transport Form – Section 5";
-			$scope.saveViewMainTitle2="How to View/Edit a Saved Transport Form – Section 6";
+			$scope.saveViewMainTitle1="How to Save the Transport Form - Section 5";
+			$scope.saveViewMainTitle2="How to View/Edit a Saved Transport Form - Section 6";
 			$scope.howToViewFormMsg1='Open a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Submitting Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -293,10 +293,10 @@ return {
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
 			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 			$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
-			$scope.DocumentsTitle="Documents – Section 3";
-			$scope.DocumentsSubText="Add any information that supplements your previous submission. Multiple documents can be uploaded at once. At least one document is required.";
+			$scope.DocumentsTitle="Documents - Section 3";
+			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide for the document title naming conventions.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop-up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
@@ -310,13 +310,13 @@ return {
 		else if(language=="fr")
 		{
 			$scope.formTitle="Formulaire pour soumettre des documents additionnels à Santé Canada";
-			$scope.submitTitleInsertVal="Comment soumettre le formulaire pour soumettre des documents additionnels – Section 4";
+			$scope.submitTitleInsertVal="Comment soumettre le formulaire pour soumettre des documents additionnels - Section 4";
 			$scope.sectionNumber="- Section 4";
 			$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
 			$scope.howToViewFormHeader="Visionner ou modifier le formulaire pour soumettre des documents additionnels sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder le formulaire pour soumettre des documents additionnels";
-			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire pour soumettre des documents additionnels – Section 5";
-			$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire pour soumettre des documents additionnels sauvegardé – Section 6";
+			$scope.saveViewMainTitle1="Comment sauvegarder le formulaire pour soumettre des documents additionnels - Section 5";
+			$scope.saveViewMainTitle2="Comment visionner/modifier le formulaire pour soumettre des documents additionnels sauvegardé - Section 6";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
@@ -328,8 +328,8 @@ return {
 			$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
 			$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 			$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
-			$scope.DocumentsTitle="Documents – Section 3";
-			$scope.DocumentsSubText="Ajoutez toute information qui complète votre soumission précédente. Plusieurs documents peuvent être mis en ligne en même temps. Au moins un document est exigé. Veuillez consulter les lignes directrices pour le type de document et la nomenclature des titres.";
+			$scope.DocumentsTitle="Documents - Section 3";
+			$scope.DocumentsSubText="Ajoutez les documents requis. Au moins un document est exigé. Pour de plus amples renseignements, veuillez consulter le document d’orientation.";
 			//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Une fois que le Nº de cas et le Nº de soumission vous sont fournis, sauvegardez les renseignements de votre formulaire pour soumettre des documents additionnels en ligne sur votre ordinateur. Pour de plus amples détails, veuillez consulter la section 5 « Comment sauvegarder ».";
