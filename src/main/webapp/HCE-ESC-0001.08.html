@@ -339,9 +339,7 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Email</span><br> <strong
-								class="required">(Email OR Telephone is required)</strong>, both
-								are preferred</label>
+								class="field-name">Email </span><strong class="required">(required)</strong></label>
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								msd-elastic id="submitter_email" name="submitter_email"
@@ -361,12 +359,10 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Telephone (including area code)</span><br>
-								<strong class="required">(Telephone OR Email is
-									required)</strong>, both are preferred</label> <input
-								class="form-control required_group" type="tel"
-								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
+							<label for="submitter_telephoneNumber"><span
+								class="field-name">Telephone (including area code)</span> </label> <input
+								class="form-control" type="tel" id="submitter_telephoneNumber"
+								name="submitter_telephoneNumber"
 								ng-model="submitter.telephoneNumber" placeholder="Telephone"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
@@ -463,14 +459,14 @@
 				</div>
 
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12">
 						<div class="form-group">
 							<label for="submitter_question" class="required"><span
 								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_question" name="submitter_question"
 								ng-model="submitter.question" required placeholder="Question"
-								rows="20" cols="90" maxlength="1900">
+								rows="10" cols="90" maxlength="1900">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -544,8 +540,9 @@
 						"wb-ready.wb-frmvld",
 						function(event) {
 							var language = $("html").attr("lang");
+
 							validateGroup('required_group',
-									'An email or telephone number is required.');
+									'An email is required.');
 
 							validateCaseNumber('report_caseNo',
 									'Wrong format for this field. Use this format: ex. 2014-000001.');

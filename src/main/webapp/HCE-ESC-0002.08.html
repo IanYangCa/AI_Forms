@@ -351,9 +351,7 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Courriel</span><br> <strong
-								class="required">(Un courriel OU un Nº de téléphone est
-									obligatoire)</strong><br> de préférence les deux</label>
+								class="field-name">Courriel </span> <strong class="required">(obligatoire)</strong></label>
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								msd-elastic id="submitter_email" name="submitter_email"
@@ -372,13 +370,10 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_telephoneNumber" class="required"><span
+							<label for="submitter_telephoneNumber"><span
 								class="field-name">Nº de téléphone (inclure l'indicatif
-									régional)</span><br> <strong class="required">(Un Nº de
-									téléphone OU un courriel est obligatoire)</strong><br> de
-								préférence les deux</label> <input class="form-control required_group"
-								type="tel" id="submitter_telephoneNumber"
-								name="submitter_telephoneNumber"
+									régional)</span><br> </label> <input class="form-control" type="tel"
+								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								ng-model="submitter.telephoneNumber"
 								placeholder="Nº de téléphone" maxlength="50" size="70"
 								onkeypress="return noEnter(event)" />
@@ -481,14 +476,14 @@
 
 
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12">
 						<div class="form-group">
 							<label for="submitter_question" class="required"><span
 								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_question" name="submitter_question"
 								ng-model="submitter.question" required placeholder="Question"
-								rows="20" cols="90" maxlength="1900">
+								rows="10" cols="90" maxlength="1900">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -567,7 +562,7 @@
 						function(event) {
 							var language = $("html").attr("lang");
 							validateGroup('required_group',
-									'Un courriel ou un Nº de téléphone est obligatoire.');
+									'Un courriel est obligatoire.');
 
 							validateCaseNumber('report_caseNo',
 									'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
