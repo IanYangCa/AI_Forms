@@ -87,7 +87,7 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Pursuant to section 11 of the Hazardous Materials
+				<small>Pursuant to section 5 of the Hazardous Materials
 					Information Review Act. Protected when completed and received by
 					Health Canada. Treasury Board Secretariat Government Security
 					Policy.</small>
@@ -142,7 +142,7 @@
 								class="field-name">Claimant Type</span><strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="alert(submitterType)"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">Select Contact Type</option>
+								<option hidden value="">Select Claimant Type</option>
 								<option data-ng-repeat="obj in lstSubmitterType" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -154,67 +154,41 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Business Name (full legal name)</span> <strong
 								class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<textareaclass="form-control word-wrap msd-elastic"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
-								placeholder="Business Name" rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.organizationName, 'submitter_businessName_txt')">
-                      		</textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_businessName_txt" class="visible-print">{{submitter.businessName}}</p>
-								</div>
-							</div>
+								placeholder="Business Name" size="60" maxlength="512">
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_businessNumber"><span
 								class="field-name">Business number</span></label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
-								placeholder="Business Name" rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.organizationIdentifier, 'submitter_businessNumber')">
-		                    </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_businessNumber_txt" class="visible-print">{{submitter.organizationIdentifier}}</p>
-								</div>
-							</div>
+								placeholder="Business Name" rows="1" cols="60" maxlength="50"/>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Address
 									(number and street)</span></label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" placeholder="Address" rows="1"
-								cols="60" maxlength="100"
-								data-ng-change="copyText(submitter.address, 'submitter_address')">
+								cols="60" maxlength="100">
                       		</textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">City</span></label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_city" name="submitter_city"
 								data-ng-model="submitter.city" placeholder="City" rows="1" cols="60"
-								maxlength="50"
-								data-ng-change="copyText(submitter.city, 'submitter_city')">
+								maxlength="50">
                      		</textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -246,18 +220,11 @@
 							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Other Country</span></label>
-								<textarea class="form-control word-wrap hidden-print
-									msd-elastic" id="submitter_otherCountry"
+								<textarea class="form-control word-wrap msd-elastic" id="submitter_otherCountry"
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
-									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-		                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"
+									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
 									placeholder="Country" rows="1" cols="60" maxlength="50">
 		                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
-									</div>
-								</div>
 							</div>
 						</div>
 					</div>
@@ -300,7 +267,7 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_contact" class="required"> 
+							<label for="submitter_personName" class="required"> 
 								<span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong>
 							</label>
 							<input type="text" class="form-control msd-elastic"
@@ -356,8 +323,7 @@
 								name="submission_isSmallBusiness" required
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
 								<option hidden value="">Select</option>
-								<option value="1501">Yes</option>
-								<option value="1502">No</option>
+								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -374,8 +340,7 @@
 							<select class="form-control" id="submission_isThirdParty" required
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
 								<option hidden value="">Select</option>
-								<option data-ng-repeat="obj in lstSubmitterthirdParty"
-									value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -395,34 +360,21 @@
 								<label for="agent_organizationName" class="required"><span
 									class="field-name">Business Name (full legal name)</span> <strong
 									class="required">(required)</strong></label>
-								<textarea class="form-control word-wrap hidden-print required_group
+								<textarea class="form-control word-wrap required_group
 									msd-elastic" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
-									placeholder="Business Name" rows="1" cols="60" maxlength="50"
-									data-ng-change="copyText(agent.organizationName, 'agent_organizationName')">
+									placeholder="Business Name" rows="1" cols="60" maxlength="512">
                       			</textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_organizationName_txt" class="visible-print">{{agent.organizationName}}</p>
-									</div>
-								</div>
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<label for="agent_address"><span class="field-name">Address
 										(number and street)</span></label>
-								<textarea class="form-control word-wrap hidden-print
-									msd-elastic" id="agent_address" name="agent_address"
+								<textarea class="form-control word-wrap msd-elastic" id="agent_address" name="agent_address"
 									data-ng-model="agent.address" placeholder="Address" rows="1"
-									cols="60" maxlength="100"
-									data-ng-change="copyText(agent.address, 'agent_address')">
+									cols="60" maxlength="100">
                       			</textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_address_txt" class="visible-print">{{agent.address}}</p>
-									</div>
-								</div>
 							</div>
 						</div>
 					</div>
@@ -433,14 +385,8 @@
 								<textarea class="form-control word-wrap hidden-print
 									msd-elastic" id="agent_city" name="agent_city"
 									data-ng-model="agent.city" placeholder="City" rows="1" cols="60"
-									maxlength="50"
-									data-ng-change="copyText(agent.city, 'agent_city')">
+									maxlength="50">
                      			</textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_city_txt" class="visible-print">{{agent.city}}</p>
-									</div>
-								</div>
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
@@ -473,15 +419,9 @@
 									<textarea class="form-control word-wrap hidden-print
 										msd-elastic" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
-										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country'); 
-			                                              copyText(agent.otherCountry, 'agent_otherCountry');"
+										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
 										placeholder="Country" rows="1" cols="60" maxlength="50">
-			                           </textarea>
-									<div class="panel panel-default visible-print">
-										<div class="panel-body">
-											<p id="agent_otherCountry_txt" class="visible-print">{{agent.otherCountry}}</p>
-										</div>
-									</div>
+		                           </textarea>
 								</div>
 							</div>
 						</div>
@@ -508,17 +448,11 @@
 							</div>
 							<div data-ng-if="agent.lstCountry=='Other'">
 								<label for="agent_region"><span class="field-name">Region</span></label>
-								<textarea class="form-control word-wrap hidden-print msd-elastic"
+								<textarea class="form-control word-wrap msd-elastic"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
-									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion'); 
-		                                                copyText(agent.region, 'agent_region');"
+									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
 									placeholder="Region" rows="1" cols="60" maxlength="50">
 		                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="agent_region_txt" class="visible-print">{{agent.region}}</p>
-									</div>
-								</div>
 							</div>
 						</div>
 					</div>
@@ -529,7 +463,7 @@
 									class="field-name">Contact Person (first name and last
 										name)</span> <strong class="required">(required)</strong></label>
 								<input type="text"
-									class="form-control word-wrap hidden-print required_group
+									class="form-control word-wrap required_group
 									msd-elastic" id="agent_personName" name="agent_personName"
 									data-ng-model="agent.personName" placeholder="agent Person"
 									size="60" maxlength="50" required>
@@ -933,7 +867,7 @@
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
 																		placeholder="Ingredient Name" 
-																		rows="1" cols="150" maxlength="60">
+																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
 															</div>
@@ -950,7 +884,7 @@
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
 																		placeholder="Ingredient Name" rows="1"
-																		cols="150" maxlength="60">
+																		cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
 															</div>
@@ -1128,17 +1062,17 @@
 						<tbody>
 							<tr>
 								<td rowspan="3" class="text-center" >Original</td>
-								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item : '$'+( item | number: 2)}}</td>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item : '$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
 								<td rowspan="3" class="text-center" >Refile</td>
-								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
 						<tfoot>
@@ -1182,15 +1116,15 @@
 									<div class="form-group">
 									<div class="col-md-4">
 									<label ><span class="field-name">Number of Products in this submission</span>: </label>
-									<input type="text" class="form-control" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
 									</div>
 									<div class="col-md-4">
 									<label ><span class="field-name">Original</span>: </label>
-									<input type="text" class="form-control" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
 									</div>
 									<div class="col-md-4">
 									<label ><span class="field-name">Refile</span>:</label> 
-									<input type="text" class="form-control" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
 									</div>
 									<div class="col-md-4" >
 									<label><span class="field-name">Small Business Pricing</span>:</label>
@@ -1205,7 +1139,8 @@
 									</div>
 									<div class="col-md-4">
 									<label ><span class="field-name">Total Fees Estimate</span>: </label>
-									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
+<!-- 									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
+ -->									<pre class="col-md-7 text-right">{{this.submission.totalFee | number:2}}</pre>
 									</div>
 									</div>
 								</td>

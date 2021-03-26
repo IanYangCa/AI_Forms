@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
 <!--[if gt IE 8]><!-->
-<html class="no-js" lang="fr" dir="ltr" ng-app="hcFormApp">
+<html class="no-js" lang="fr" dir="ltr" data-ng-app="hcFormApp">
 <!--<![endif]-->
 <head>
 <!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
 <script async
 	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 <script>
-		  window.dataLayer = window.dataLayer || [];
-		  function gtag(){dataLayer.push(arguments);}
-		  gtag('js', new Date());		
-		  gtag('config', 'UA-127043734-1');
-		</script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'UA-127043734-1');
+</script>
 <!-- Fin des scripts Google Analytics -->
 
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Demande de dérogation en vertu de la Loi sur le contrôle
-	des renseignements relatifs aux matières dangereuses - Formulaire de
-	demande</title>
+<title>Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
-	content="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l’intention des consommateurs" />
+	content="Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande" />
 <meta name="dcterms.description"
 	content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />
 <meta name="dcterms.subject"
@@ -31,8 +31,8 @@
 <meta name="dcterms.creator"
 	content="Gouvernement du Canada, Santé Canada, Direction générale de la santé environnementale et de la sécurité des consommateurs, Direction de la sécurité des produits de consommation" />
 <meta name="dcterms.language" title="ISO639-2" content="fra" />
-<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
-<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />
+<meta name="dcterms.issued" title="W3CDTF" content="2021-03-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2021-03-31" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <script type="text/javascript"
@@ -48,259 +48,217 @@
 </noscript>
 <!-- Write closure template -->
 <script type="text/javascript">
-			document.write(wet.builder.refTop({
-				cdnEnv: "prod"
-			}));
-		</script>
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod"
+	}));
+</script>
 </head>
 
 <body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
-	ng-controller="hcFormCtrl">
-	<div id="def-top">
-		<!-- Write closure fall-back static file -->
-		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/top-en.html -->
-		<!--#include virtual="gcweb/v4_0_22/cdts/static/top-en.html" -->
-	</div>
+	data-ng-controller="hcFormCtrl">
+	<div id="def-top"></div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			var defTop = document.getElementById("def-top");
-			defTop.outerHTML = wet.builder.top({
-				cdnEnv: "prod",
-				lngLinks: [{
-					lang: "en",
-					href: "HPP-PPD-0001.01.html",
-					text: "English"
-				}],
-			//	breadcrumbs: [{
-			//		title: "Home",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}, {
-			//		title: "PEP",
-			//		acronym: "Public Engagement Portal",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}]
-			});
-		</script>
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "fr",
+				href : "HPP-PPD-0001.02.html",
+				text : "Français"
+			} ],
+		//	breadcrumbs: [{
+		//		title: "Home",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}, {
+		//		title: "PEP",
+		//		acronym: "Public Engagement Portal",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}]
+		});
+	</script>
 
 	<!-- Main page content -->
-	<div id="version">
-		<div class="row">
-			<div class="pull-right">
-				<input type="text" id="form_environnement"
-					value="{{formEnvironment}}" size="10" ng-readonly="true" style=""><br>
-			</div>
-		</div>
-	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Demande de dérogation en vertu de
-		la Loi sur le contrôle des renseignements relatifs aux matières
-		dangereuses - Formulaire de demande</h1>
-	<div class="wb-frmvld" common-message-display set-text-consum>
+	<h1 property="name" id="wb-cont">Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande</h1>
+	<div class="wb-frmvld" data-common-message-display data-set-text-whmb>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
-			autocomplete="off" novalidate ng-submit="submitForm()">
+			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Conformément à paragraph 11 de la loi sur le contrôle
-					des renseignements relatifs aux matières dangereuses. Protégé une
-					fois rempli et soumis à Santé Canada. Politique sur la sécurité, du
-					Secrétariat du Conseil du Trésor.</small>
+				<small>Conformément à paragraph 5 de la loi sur le contrôle des renseignements relatifs aux matières dangereuses. Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité, du Secrétariat du Conseil du Trésor.</small>
 			</p>
 			<h3>Énoncé de confidentialité</h3>
 			<p>
-				<small>En vertu de la Loi sur le contrôle des informations
-					relatives aux matières dangereuses (LCRMD), les fournisseurs et les
-					employeurs qui utilisent un produit dangereux sont tenus de fournir
-					des informations à l'appui d'une demande de dérogation à la
-					divulgation d'informations commerciales confidentielles. Les
-					informations sont collectées dans le but d'évaluer et d'atténuer
-					les risques pour la santé humaine ou la sécurité liés aux produits
-					dangereux. Le non-respect des dispositions du LCRMD peut entraîner
-					des mesures d'application de la loi. <Br>Une partie de
-					l'information à fournir peut constituer des renseignements
-					personnels au sens de la Loi sur la protection des renseignements
-					personnels. Les renseignements personnels demandés dans le cadre de
-					cette soumission sont recueillis en vertu de la Loi sur le
-					ministère de la Santé aux fins de l'exécution de diverses activités
-					de Santé Canada en matière de promotion et préservation de santé,
-					notamment du suivi des tendances à cet égard. <Br>Les
-					renseignements personnels que vous présentez sont protégés en vertu
-					de la Loi sur la protection des renseignements personnels qui
-					autorise la communication de tels renseignements dans certaines
-					circonstances. Cette loi prévoit également que vous pouvez avoir
-					accès à vos renseignements personnels et les modifier.
+				<small>En vertu de la Loi sur le contrôle des informations relatives aux matières dangereuses (LCRMD), 
+				les fournisseurs et les employeurs qui utilisent un produit dangereux sont tenus de fournir des 
+				informations à l'appui d'une demande de dérogation à la divulgation d'informations commerciales 
+				confidentielles. Les informations sont collectées dans le but d'évaluer et d'atténuer les risques 
+				pour la santé humaine ou la sécurité liés aux produits dangereux. Le non-respect des dispositions 
+				du LCRMD peut entraîner des mesures d'application de la loi. <Br>Une partie de l'information à 
+				fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des 
+				renseignements personnels. Les renseignements personnels demandés dans le cadre de cette soumission 
+				sont recueillis en vertu de la Loi sur le ministère de la Santé aux fins de l'exécution de diverses 
+				activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des 
+				tendances à cet égard. <Br>Les renseignements personnels que vous présentez sont protégés en vertu 
+				de la Loi sur la protection des renseignements personnels qui autorise la communication de tels 
+				renseignements dans certaines circonstances. Cette loi prévoit également que vous pouvez avoir 
+				accès à vos renseignements personnels et les modifier.
 				</small>
 			</p>
 			<h3>Déclaration</h3>
 			<p>
-				<small>La soumission d’une réclamation est une déclaration
-					selon laquelle<br> (1) L'auteur de la communication est
-					habilité à agir pour le compte du demandeur<br> (2) Les
-					renseignements faisant l'objet de la demande de dérogation sont des
-					renseignements commerciaux confidentiels qui répondent aux critères
-					énoncés à l'alinéa 3(1) de la Loi sur le contrôle des
-					renseignements relatifs aux matières dangereuses (LCRMD).<br>
-					(3) Les informations à l’appui de cette demande sont à la
-					disposition du demandeur et seront fournies sur demande.
+				<small>La soumission d’une réclamation est une déclaration selon laquelle <Br>
+					(1) L'auteur de la communication est habilité à agir pour le compte du demandeur <Br>
+					(2) Les renseignements faisant l'objet de la demande de dérogation sont des renseignements commerciaux 
+					confidentiels qui répondent aux critères énoncés à l'alinéa 3(1) de la Loi sur le contrôle des renseignements 
+					relatifs aux matières dangereuses (LCRMD). <Br> 
+					(3) Les informations à l’appui de cette demande sont à la disposition du demandeur et seront fournies sur demande.
 				</small>
 			</p>
+
+			<!-- 
+				*********************
+				* Section 1: Submitter information
+				*********************
+			 -->
+			 
 			<div class="submitter">
 				<h2>Coordonnées - Section 1</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_lkpReltnshpAffctdPrsnId"><span
-								class="field-name">Catégorie De Demandeur</span></label> <select
-								class="form-control" id="submitter_lkpReltnshpAffctdPrsnId"
-								name="submitter_lkpReltnshpAffctdPrsnId"
-								ng-model="submitter.lkpReltnshpAffctdPrsnId">
-								<option value="">Sélectionnez un lien avec la personne
-									blessée ou impliquée</option>
-								<option value="volvo">Employeur</option>
-								<option value="saab">Fournisseur</option>
-								<option ng-repeat="obj in lstRelationshipTypesF"
-									value="{{obj.id}}">{{obj.name}}</option>
+							<label for="submitterType" class="required"><span
+								class="field-name">Catégorie De Demandeur</span><strong class="required">(obligatoire)</strong></label>
+							<select class="form-control" id="submitterType" data-ng-change="alert(submitterType)"
+								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
+								<option hidden value="">fr_Select Claimant Type</option>
+								<option data-ng-repeat="obj in lstSubmitterTypeF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_personName" class="required"><span
-								class="field-name">Nom (prénom et nom)</span> <strong
+							<label for="submitter_businessName" class="required"><span
+								class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
 								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_personName" name="submitter_personName"
-								ng-model="submitter.personName" required placeholder="Nom"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.personName, 'submitter_personName')">
-	    			   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-								</div>
-							</div>
+							<textarea type="text" class="form-control word-wrap msd-elastic"
+								id="submitter_businessName" name="submitter_businessName"
+								data-ng-model="submitter.organizationName" required
+								placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="512" >
+							</textarea>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_address"><span class="field-name">Adresse
-									(numéro et rue)</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_address" name="submitter_address"
-								ng-model="submitter.address" placeholder="Adresse" rows="1"
-								cols="60" maxlength="100"
-								ng-change="copyText(submitter.address, 'submitter_address')">
-		    		   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
-								</div>
-							</div>
+							<label for="submitter_businessNumber"><span
+								class="field-name">Numéro d’entreprise</span></label>
+							<input type="text" class="form-control"
+								id="submitter_businessNumber" name="submitter_businessNumber"
+								data-ng-model="submitter.organizationIdentifier"
+								placeholder="Numéro d’entreprise" size="60" maxlength="50"
+								>
 						</div>
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_city"><span class="field-name">Ville</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_city" name="submitter_city"
-								ng-model="submitter.city" placeholder="Ville" rows="1" cols="60"
-								maxlength="50"
-								ng-change="copyText(submitter.city, 'submitter_city')">
-	      			   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
-								</div>
-							</div>
+							<label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>
+							<textarea class="form-control word-wrap msd-elastic"
+								id="submitter_address" name="submitter_address"
+								data-ng-model="submitter.address" placeholder="Adresse" rows="1"
+								cols="60" maxlength="100">
+                      		</textarea>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6">
+						<div class="form-group">
+							<label for="submitter_city"><span class="field-name">Ville</span></label>
+							<input type="text" class="form-control"
+								id="submitter_city" name="submitter_city"
+								data-ng-model="submitter.city" placeholder="Ville" size="60"
+								maxlength="50" >
+						</div>
+					</div>
+					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_postalCode"><span
-								class="field-name">Code postal</span></label> <input
-								class="form-control" type="text" id="submitter_postalCode"
-								name="submitter_postalCode" ng-model="submitter.postalCode"
+								class="field-name">Code postal</span></label> 
+							<input class="form-control" type="text" id="submitter_postalCode"
+								name="submitter_postalCode" data-ng-model="submitter.postalCode"
 								placeholder="Code postal" maxlength="10"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_lstCountry"><span
-								class="field-name">Pays</span></label> <select class="form-control"
-								id="submitter_lstCountry" name="submitter_lstCountry"
-								ng-model="submitter.lstCountry"
-								ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                               resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-								<option value="">Sélectionnez un pays</option>
-								<option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+								class="field-name">Pays</span></label> 
+							<select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry"
+								data-ng-model="submitter.lstCountry"
+								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+								<option hidden value="" selected>sélectionner</option>
+								<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Autre'">
 						<div class="form-group">
-							<div ng-show="submitter.lstCountry=='Autre'">
-								<label for="submitter_otherCountry"><span
-									class="field-name">Autre pays</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_otherCountry"
-									name="submitter_otherCountry" ng-model="submitter.otherCountry"
-									ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"
-									placeholder="Pays" rows="1" cols="60" maxlength="50">
-	                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
-									</div>
-								</div>
-							</div>
-							<div ng-show="submitter.lstCountry=='Canada'">
-								<label for="submitter_lstProvince"><span
-									class="field-name">Province</span></label> <select class="form-control"
-									id="submitter_lstProvince" name="submitter_lstProvince"
-									ng-model="submitter.lstProvince"
-									ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-									<option value="">Sélectionnez une province ou un
-										territoire</option>
-									<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
-								</select>
-							</div>
-							<div ng-show="submitter.lstCountry=='États-Unis'">
-								<label for="submitter_lstState"><span class="field-name">État</span></label>
-								<select class="form-control" id="submitter_lstState"
-									name="submitter_lstState" ng-model="submitter.lstState"
-									ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-									<option value="">Sélectionnez un état</option>
-									<option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
-								</select>
-							</div>
+							<label for="submitter_otherCountry"><span
+								class="field-name">Autre pays</span></label>
+							<input type="text" class="form-control" id="submitter_otherCountry"
+								name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
+								data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
+								placeholder="Autre pays" size="60" maxlength="50">
+						</div>
+					</div>
+					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Canada'">
+						<div class="form-group">
+							<label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+							<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince"
+								data-ng-model="submitter.lstProvince"
+								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+								<option value="">Sélectionnez une province ou un territoire</option>
+								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
+					<div class="col-md-6" data-ng-if="submitter.lstCountry=='États-Unis'">
+						<div class="form-group">
+						<label for="submitter_lstState"><span class="field-name">État</span></label>
+						<select class="form-control" id="submitter_lstState"
+							name="submitter_lstState" data-ng-model="submitter.lstState"
+							data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+							<option value="">Sélectionnez un état</option>
+							<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+						</select>
+						</div>
+					</div>
+					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Autre'">
+						<div class="form-group">
+							<label for="submitter_region"><span class="field-name">Région</span></label>
+							<input type="text" class="form-control"
+								id="submitter_region" name="submitter_region"
+								data-ng-model="submitter.region"
+								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
+								placeholder="Région" size="60" maxlength="50">
 						</div>
 					</div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<div ng-show="submitter.lstCountry=='Autre'">
-								<label for="submitter_region"><span class="field-name">Région</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region" name="submitter_region"
-									ng-model="submitter.region"
-									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region, 'submitter_region');"
-									placeholder="Région" rows="1" cols="60" maxlength="50">
-	                       </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
-									</div>
-								</div>
-							</div>
+							<label for="submitter_personName" class="required"> 
+								<span class="field-name">Nom (prénom et nom) </span> <strong class="required">(obligatoire)</strong>
+							</label>
+							<input type="text" class="form-control msd-elastic"
+								id="submitter_personName" name="submitter_personName"
+								data-ng-model="submitter.personName" required placeholder="Nom"
+								size="60" maxlength="50">
 						</div>
 					</div>
 				</div>
@@ -308,951 +266,761 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Courriel</span><br> <strong
-								class="required">(Un courriel OU un Nº de téléphone est
-									obligatoire)</strong><br> de préférence les deux</label>
-							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group"
-								msd-elastic id="submitter_email" name="submitter_email"
-								ng-model="submitter.email" placeholder="courriel@exemple.com"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.email, 'submitter_email')">
-                         </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-								</div>
-							</div>
+								class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
+							<input type="text" class="form-control emailValidation required_group" 
+								id="submitter_email" name="submitter_email"
+								data-ng-model="submitter.email" placeholder="email@example.com"
+								size="60" maxlength="50">
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif
-									régional)</span><br> <strong class="required">(Un Nº de
-									téléphone OU un courriel est obligatoire)</strong><br> de
-								préférence les deux</label> <input class="form-control required_group"
-								type="tel" id="submitter_telephoneNumber"
-								name="submitter_telephoneNumber"
-								ng-model="submitter.telephoneNumber"
-								placeholder="Nº de téléphone" maxlength="50" size="70"
-								onkeypress="return noEnter(event)" />
+								class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong
+								class="required">(obligatoire)</strong></label> 
+							<input class="form-control  required_group" type="tel"
+								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
+								data-ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone"
+								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
+				</div>
+				<div class="row alert alert-info">
+						<p><strong>Petite entreprise:</strong></p> 
+						<p>Les frais associés à une demande de dérogation correspondent à la moitié des frais normale, sous réserve des conditions suivantes :</p>
+							<ul class="lst-lwr-alph">
+								<li>le revenu annuel brut de l’entreprise ne dépasse pas trois millions de dollars au cours de l’exercice précédant immédiatement l’exercice pour lequel la demande est présentée;</li>
+								<li>l’entreprise compte 100 employés et moins.</li>
+							</ul></small>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_faxNumber"><span class="field-name">Nº
-									de télécopieur (inclure l'indicatif régional)</span> </label> <input
-								class="form-control" type="tel" id="submitter_faxNumber"
-								name="submitter_faxNumber" ng-model="submitter.faxNumber"
-								placeholder="Nº de télécopieur" maxlength="50" size="70"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-				<p>
-					Petite entreprise : Les frais associés à une demande de dérogation
-					correspondent à la moitié des frais normale, sous réserve des
-					conditions suivantes : <br> a. le revenu annuel brut de
-					l’entreprise ne dépasse pas trois millions de dollars au cours de
-					l’exercice précédant immédiatement l’exercice pour lequel la
-					demande est présentée; <br> b. l’entreprise compte 100
-					employés et moins.
-				</p>
-				<label>Le demandeur est-il une petite entreprise?</label> <select>
-					<option value="" disabled="disabled" selected="selected">Sélectionnez
-						une choix</option>
-					<option value="1">Oui</option>
-					<option value="2">Non</option>
-				</select> <label>La demande sera-t-elle gérée par un tiers agent
-					autorisé à agir pour le compte du demandeur?</label> <select>
-					<option value="" disabled="disabled" selected="selected">Sélectionnez
-						une choix</option>
-					<option value="1">Oui</option>
-					<option value="2">Non</option>
-				</select>
-				<p>Fournissez les coordonnées de l'agent.</p>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_lkpReltnshpAffctdPrsnId"><span
-								class="field-name"></span></label> <select class="form-control"
-								id="submitter_lkpReltnshpAffctdPrsnId"
-								name="submitter_lkpReltnshpAffctdPrsnId"
-								ng-model="submitter.lkpReltnshpAffctdPrsnId">
-								<option value="">Sélectionner</option>
-								<option value="">Agent</option>
-								<option ng-repeat="obj in lstRelationshipTypesF"
-									value="{{obj.id}}">{{obj.name}}</option>
+							<label for="submission_isSmallBusiness" class="required"><span
+								class="field-name">l’entreprise compte 100 employés et moins<strong
+								class="required">(obligatoire)</strong> ?</span></label> 
+							<select
+								class="form-control" id="submission_isSmallBusiness"
+								name="submission_isSmallBusiness" required
+								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
+								<option hidden value="">sélectionner</option>
+								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
 				</div>
+
+				<!-- Lines 376-599 are for the agent information -->
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_personName" class="required"><span
-								class="field-name">Nom (prénom et nom)</span> <strong
-								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_personName" name="submitter_personName"
-								ng-model="submitter.personName" required placeholder="Nom"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.personName, 'submitter_personName')">
-	    			   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="submitter_address"><span class="field-name">Adresse
-									(numéro et rue)</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_address" name="submitter_address"
-								ng-model="submitter.address" placeholder="Adresse" rows="1"
-								cols="60" maxlength="100"
-								ng-change="copyText(submitter.address, 'submitter_address')">
-		    		   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_address_txt" class="visible-print">{{submitter.address}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_city"><span class="field-name">Ville</span></label>
-							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_city" name="submitter_city"
-								ng-model="submitter.city" placeholder="Ville" rows="1" cols="60"
-								maxlength="50"
-								ng-change="copyText(submitter.city, 'submitter_city')">
-	      			   </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="submitter_postalCode"><span
-								class="field-name">Code postal</span></label> <input
-								class="form-control" type="text" id="submitter_postalCode"
-								name="submitter_postalCode" ng-model="submitter.postalCode"
-								placeholder="Code postal" maxlength="10"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_lstCountry"><span
-								class="field-name">Pays</span></label> <select class="form-control"
-								id="submitter_lstCountry" name="submitter_lstCountry"
-								ng-model="submitter.lstCountry"
-								ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-                               resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-								<option value="">Sélectionnez un pays</option>
-								<option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+							<label for="submission_isThirdParty" class="required"><span
+								class="field-name">Will the claim be managed by a third
+									party agent authorised to act on the submitter’s behalf <strong
+								class="required">(obligatoire)</strong>?</span></label> 
+							<select class="form-control" id="submission_isThirdParty" required
+								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
+								<option hidden value="">sélectionner</option>
+								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<div ng-show="submitter.lstCountry=='Autre'">
-								<label for="submitter_otherCountry"><span
-									class="field-name">Autre pays</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_otherCountry"
-									name="submitter_otherCountry" ng-model="submitter.otherCountry"
-									ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-                                              copyText(submitter.otherCountry, 'submitter_otherCountry');"
-									placeholder="Pays" rows="1" cols="60" maxlength="50">
-	                        </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
-									</div>
-								</div>
+				</div>
+				<br>
+			<!-- 
+				*********************
+				* Section 1: Agent Information
+				*********************
+			 -->
+				<div data-ng-if="submission.isThirdParty=='1501'">
+					<h3>Provide the agent contact information.</h3>
+					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
+					<div class="row">
+						<div class="col-md-6">
+							<div class="form-group">
+								<label for="agent_organizationName" class="required"><span
+									class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
+									class="required">(obligatoire)</strong></label>
+								<input type="text" class="form-control word-wrap hidden-print required_group
+									msd-elastic" id="agent_organizationName" name="agent_organizationName"
+									data-ng-model="agent.organizationName" required
+									placeholder="Nom de l'entreprise" size="60" maxlength="50"
+									>
 							</div>
-							<div ng-show="submitter.lstCountry=='Canada'">
-								<label for="submitter_lstProvince"><span
-									class="field-name">Province</span></label> <select class="form-control"
-									id="submitter_lstProvince" name="submitter_lstProvince"
-									ng-model="submitter.lstProvince"
-									ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-									<option value="">Sélectionnez une province ou un
-										territoire</option>
-									<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
-								</select>
-							</div>
-							<div ng-show="submitter.lstCountry=='États-Unis'">
-								<label for="submitter_lstState"><span class="field-name">État</span></label>
-								<select class="form-control" id="submitter_lstState"
-									name="submitter_lstState" ng-model="submitter.lstState"
-									ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-									<option value="">Sélectionnez un état</option>
-									<option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
-								</select>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="agent_address"><span class="field-name">Adresse (numéro et rue)</span></label>
+								<input type="text" class="form-control" id="agent_address" name="agent_address"
+									data-ng-model="agent.address" placeholder="Adresse"
+									size="60" maxlength="100" >
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<div ng-show="submitter.lstCountry=='Autre'">
-								<label for="submitter_region"><span class="field-name">Région</span></label>
-								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_region" name="submitter_region"
-									ng-model="submitter.region"
-									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region, 'submitter_region');"
-									placeholder="Région" rows="1" cols="60" maxlength="50">
-	                       </textarea>
-								<div class="panel panel-default visible-print">
-									<div class="panel-body">
-										<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_email" class="required"><span
-								class="field-name">Courriel</span><br> <strong
-								class="required">(Un courriel OU un Nº de téléphone est
-									obligatoire)</strong><br> de préférence les deux</label>
-							<textarea
-								class="form-control word-wrap hidden-print emailValidation required_group"
-								msd-elastic id="submitter_email" name="submitter_email"
-								ng-model="submitter.email" placeholder="courriel@exemple.com"
-								rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.email, 'submitter_email')">
-                         </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif
-									régional)</span><br> <strong class="required">(Un Nº de
-									téléphone OU un courriel est obligatoire)</strong><br> de
-								préférence les deux</label> <input class="form-control required_group"
-								type="tel" id="submitter_telephoneNumber"
-								name="submitter_telephoneNumber"
-								ng-model="submitter.telephoneNumber"
-								placeholder="Nº de téléphone" maxlength="50" size="70"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="submitter_faxNumber"><span class="field-name">Nº
-									de télécopieur (inclure l'indicatif régional)</span> </label> <input
-								class="form-control" type="tel" id="submitter_faxNumber"
-								name="submitter_faxNumber" ng-model="submitter.faxNumber"
-								placeholder="Nº de télécopieur" maxlength="50" size="70"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-			</div>
-
-			<div id="common-documents-main">
-
-				<h2 class="ng-binding">Documents communs - Section 2</h2>
-				<div common-documents-main></div>
-				<p class="ng-binding">
-					<small>Consultez le guide. Une autorisation de paiement est
-						requise. Inclure tous les documents supplémentaires qui
-						s'appliquent à toutes les demandes dans cette soumission.</small>
-				</p>
-			</div>
-
-
-
-
-			<h2>Demandes - Section 3</h2>
-			<div class="panel panel-primary">
-				<div class="panel-heading">
-					<h3 class="panel-title">Demandes</h3>
-				</div>
-				<div class="panel-body">
-
-					<p>
-						<small>Soumettez-vous une nouvelle demande originale, une
-							nouvelle demande représentée, ou une mise à jour d'une demande en
-							cours d'évaluation? Si vous ne devez envoyer que des documents,
-							il est plus facile d'utiliser le formulaire pour soumettre des
-							documents additionnels.</small
-					</p>
-
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="report_lkpReportTypeId" class="required"><span
-									class="field-name">Type de demande</span> <strong
-									class="required">(requis)</strong></label> <select class="form-control"
-									id="report_lkpReportTypeId" name="report_lkpReportTypeId"
-									ng-model="report.lkpReportTypeId"
-									ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
-									ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
-									<option value="">Type de demande</option>
-									<option value="594896">Nouveu</option>
-									<option value="594897">Refaire</option>
-									<option value="">Mettre à jour</option>
+								<label for="agent_city"><span class="field-name">Ville</span></label>
+								<input type="text" class="form-control word-wrap hidden-print
+									msd-elastic" id="agent_city" name="agent_city"
+									data-ng-model="agent.city" placeholder="Ville" size="60"
+									maxlength="50">
+							</div>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="agent_postalCode"><span class="field-name">Code postal</span></label>
+								<input class="form-control" type="text"
+									id="agent_postalCode" name="agent_postalCode"
+									data-ng-model="agent.postalCode" placeholder="Code postal"
+									maxlength="10" onkeypress="return noEnter(event)" />
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="agent_lstCountry"><span class="field-name">Pays</span></label>
+								<select class="form-control" id="agent_lstCountry"
+									name="agent_lstCountry" data-ng-model="agent.lstCountry"
+									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
+                                                   resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
+									<option hidden value="" selected>sélectionner</option>
+									<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-								<label for="report_caseNo"><span class="field-name">Nº
-										de cas</span></label> <input class="form-control" id="report_caseNo"
-									name="report_caseNo" ng-model="report.caseNo" type="text"
-									placeholder="ex.2014-000001" maxlength="11"
-									onkeypress="return noEnter(event)" />
-							</div>
 						</div>
-						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-							<label for="report_caseNo" class="required"><span
-								class="field-name">Nº d’enregistrement précédent (nombre
-									d'un à huit chiffres)</span> <strong class="required">(requis)</strong></label>
-							<input class="form-control" id="report_caseNo"
-								name="report_caseNo" ng-model="report.caseNo" type="text"
-								placeholder="ex.00026547" minlength="8" maxlength="8"
-								onkeypress="return noEnter(event)" />
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<div data-ng-if="agent.lstCountry=='Autre'">
+									<label for="agent_otherCountry"><span class="field-name">Autre pays</span></label>
+									<input type="text" class="form-control" id="agent_otherCountry" name="agent_otherCountry"
+										data-ng-model="agent.otherCountry"
+										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
+										placeholder="Autre pays" size="60" maxlength="50">
+								</div>
+							</div>
 						</div>
 					</div>
 					<div class="row">
-						<p>Le section ci-dessous contiennent plusieurs cases à cocher.
-							Choisissez toutes les cases qui s'appliquent. Indiquez l'objet de
-							la demande de dérogation.</p>
-						<div class="col-lg-4 col-md-6">
-							<fieldset class="checkboxFieldset">
-								<legend class="required">
-									<span class="field-name"></span> <strong class="required">(requis)</strong>
-								</legend>
-								<div ng-repeat="functionProduct in functionProducts"
-									ng-if="$index<functionProducts.length/2">
-									<!-- 		                            <input type="checkbox" name="product_prdctFunction_lkpProductCategoryId" ng-model="functionProduct.isSelected" id="product_prdctFunction_lkpProductCategoryId_{{$index}}" required="required"/> -->
-									<!-- 		                            <label class="alignCheckboxLabel" for="product_prdctFunction_lkpProductCategoryId_{{$index}}" format-txt-to-html-function-product></label> -->
-								</div>
-								<style>
-.checkboxes label {
-	display: inline-block;
-	padding-right: 10px;
-	padding-bottom: 10px;
-	white-space: nowrap;
-}
-
-.checkboxes input {
-	vertical-align: middle;
-}
-</style>
-
-								<form>
-									<div class="checkboxes">
-										<label for="cb1"> <input type="checkbox" id="cb1"
-											name="cb1"> Fournisseur ou employeur: Identité
-											chimique d'un ingrédient d'un produit dangereux
-										</label>
-										<div>
-											<div class="checkboxes">
-												<label for="cb2"> <input type="checkbox" id="cb2"
-													name="cb2"> Fournisseur ou employeur: concentration
-													d'un ingrédient d'un produit dangereux
-												</label>
-												<div>
-													<div class="checkboxes">
-														<label for="cb3"> <input type="checkbox" id="cb3"
-															name="cb3"> Fournisseur ou employeur: Nom d'une
-															étude toxicologique identifiant un ingrédient d'un
-															produit dangereux.
-														</label>
-														<div>
-															<div class="checkboxes">
-																<label for="cb4"> <input type="checkbox"
-																	id="cb4" name="cb4"> Employeur uniquement:
-																	l'identifiant du produit, à savoir la marque et le nom
-																	du produit, comme indiqué ci-dessous.
-																</label>
-																<div>
-																	<div class="checkboxes">
-																		<label for="cb5"> <input type="checkbox"
-																			id="cb5" name="cb5"> Employeur uniquement:
-																			informations autres que l'identificateur de produit
-																			constituant un moyen d'identification
-																		</label>
-																		<div>
-																			<div class="checkboxes">
-																				<label for="cb6"> <input type="checkbox"
-																					id="cb6" name="cb6"> Employeur uniquement:
-																					informations pouvant être utilisées pour identifier
-																					le fournisseur d'un produit dangereux
-																				</label>
-																				<div>
-								</form>
-							</fieldset>
+						<div class="col-md-6 pull-left">
+							<div data-ng-if="agent.lstCountry=='Canada'">
+								<label for="agent_lstProvince"><span class="field-name">Province</span></label>
+								<select class="form-control" id="agent_lstProvince"
+									name="agent_lstProvince" data-ng-model="agent.lstProvince"
+									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
+									<option value="">Sélectionnez une province ou un territoire</option>
+									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+							<div data-ng-if="agent.lstCountry=='United States'">
+								<label for="agent_lstState"><span class="field-name">État</span></label>
+								<select class="form-control" id="agent_lstState"
+									name="agent_lstState" data-ng-model="agent.lstState"
+									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
+									<option value="">Sélectionnez un état</option>
+									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+							<div data-ng-if="agent.lstCountry=='Autre'">
+								<label for="agent_region"><span class="field-name">Région</span></label>
+								<input type="text" class="form-control"
+									id="agent_region" name="agent_region" data-ng-model="agent.region"
+									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
+									placeholder="Région" size="60" maxlength="50">
+							</div>
 						</div>
 					</div>
 					<div class="row">
-						<p>Documents spécifiques à cette demande. Fournir la fiche de
-							données de sécurité en français et en anglais et tout autre
-							document requis. Consultez le guide.</p>
-
-
-
-
-						<div class="panel panel-primary">
-							<div class="panel-heading">
-								<h3 class="panel-title">Documents</h3>
-							</div>
-							<div class="panel-body">
-								<div id="document">
-									<div common-documents-main></div>
-								</div>
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="agent_personName" class="required"><span
+									class="field-name">Nom (prénom et nom) </span> <strong class="required">(obligatoire)</strong></label>
+								<input type="text"
+									class="form-control word-wrap hidden-print required_group
+									msd-elastic" id="agent_personName" name="agent_personName"
+									data-ng-model="agent.personName" placeholder="Nom"
+									size="60" maxlength="50" required>
 							</div>
 						</div>
-
-
-						<!-- section 4 start for products section in section 3 -->
-						<div class="panel panel-primary">
-							<div class="panel-heading">
-								<h3 class="panel-title">Produits</h3>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="agent_email" class="required"><span
+									class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
+								<input class="form-control word-wrap emailValidation required_group"
+									id="agent_email" name="agent_emailPhone" required
+									data-ng-model="agent.email" placeholder="email@example.com"
+									size="60" maxlength="50">
 							</div>
-							<div class="panel-body">
-								<div class="row">
-									<div class="col-md-6 pull-left">
-										<div class="form-group">
-											<label for="product_productBrandName" class="required"><span
-												class="field-name">Identificateur de produit</span> <strong
-												class="required">(requis)</strong></label>
-											<textarea class="form-control word-wrap hidden-print"
-												msd-elastic id="product_productBrandName"
-												name="product_productBrandName"
-												ng-model="product.productBrandName" required
-												placeholder="Product Identifier" rows="1" cols="60"
-												maxlength="100"
-												ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-                         </textarea>
-											<div class="panel panel-default visible-print">
-												<div class="panel-body">
-													<p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>
-												</div>
-											</div>
-										</div>
-									</div>
+						</div>
+						<div class="col-md-6 pull-right">
+								<div class="form-group">
+									<label for="agent_telephoneNumber" class="required"><span
+										class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> 
+										<strong class="required">(obligatoire)</strong></label>
+									<input class="form-control required_group" type="tel" required
+										id="agent_telephoneNumber" name="agent_emailPhone"
+										data-ng-model="agent.telephoneNumber" placeholder="Nº de téléphone"
+										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
-
-								<h3>Autres identifiants de produit</h3>
-								<div>
-									<p>Si l'identifiant de produit fait l'objet de cette
-										demande, indiquez l'identifiant de remplacement. Fournissez
-										toutes les traductions dans d'autres langues.</p>
-								</div>
-								<div id="otherProductName">
-									<div class="panel panel-primary"
-										ng-repeat="otherProduct in product.otherProducts.otherProduct track by $index"
-										on-finish-render-other-product-names>
-										<div class="panel-heading">
-											<h4 class="panel-title">Autres identifiants de produit
-												{{$index + 1}}</h4>
-										</div>
-										<div class="panel-body">
-											<div class="row">
-												<div class="col-sm-10">
-													<div class="form-group">
-														<label for="otherProduct_name"><span
-															class="field-name">Autre</span></label>
-														<textarea class="form-control word-wrap hidden-print"
-															msd-elastic id="otherProduct_name_{{$index}}"
-															name="otherProduct_name" ng-model="otherProduct.name"
-															placeholder="Other Name" rows="1" cols="100"
-															maxlength="100"
-															ng-change="copyText(otherProduct.name, 'otherProduct_name_{{$index}}')">
-			    			        </textarea>
-														<div class="panel panel-default visible-print">
-															<div class="panel-body">
-																<p id="otherProduct_name_{{$index}}_txt"
-																	class="visible-print">{{otherProduct.name}}</p>
-															</div>
-														</div>
-													</div>
-												</div>
-											</div>
-											<div
-												ng-show="{{product.otherProducts.otherProduct.length > 1}}">
-												<button type="button" ng-disabled="isAutoFill"
-													class="btn btn-lg btn-danger pull-right"
-													confirm-click="deleteOtherProduct($index)"
-													ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">Retirer
-													Nom # {{$index + 1}}</button>
-											</div>
-										</div>
-									</div>
-									<div>
-										<div class="row"
-											ng-show="product.otherProducts.otherProduct.length < 150">
-											<button type="button" ng-disabled="isAutoFill"
-												id="otherProduct_addAnotherName"
-												class="btn btn-lg btn-primary pull-left"
-												ng-click="addOtherProduct()">Ajouter un identifiant</button>
-										</div>
-									</div>
-									<br>
-								</div>
-								<p>
-									<mark>Indiquez la source d'informations utilisée pour
-										préparer la fiche de données de sécurité (FDS) de ce produit.
-									</mark>
-								</p>
-								<div class="row">
-									<div class="col-md-6 pull-left">
-										<div class="form-group">
-											<label for="product_batchNumber"><span
-												class="field-name"> Source de FDS</span></label> <input
-												class="form-control" type="text" id="product_batchNumber"
-												name="product_batchNumber" ng-model="product.batchNumber"
-												placeholder="" rows="1" cols="60" maxlength="45" size="70"
-												onkeypress="return noEnter(event)" />
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-sm-10">
-										<div class="form-group">
-											<label for="product_productDescription" class="required"><span
-												class="field-name">Description du produit</span> <strong
-												class="required">(requis)</strong></label><br>
-											<div id="characterRemaining">
-												<small>Caractères restants : <span>{{1500-product.productDescription.length}}</span></small>
-											</div>
-											<textarea class="form-control word-wrap hidden-print"
-												msd-elastic id="product_productDescription"
-												name="product_productDescription"
-												ng-model="product.productDescription" ng-trim="false"
-												required placeholder="Product description" rows="5"
-												cols="150" maxlength="1500"
-												ng-change="copyText(product.productDescription, 'product_productDescription')">
-                           </textarea>
-											<div class="panel panel-default visible-print">
-												<div class="panel-body">
-													<p id="product_productDescription_txt"
-														class="visible-print">{{product.productDescription}}</p>
-												</div>
-											</div>
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-lg-4 col-md-6">
-										<fieldset class="checkboxFieldset">
-											<legend class="required">
-												<span class="field-name">Fonction du produit </span> <strong
-													class="required">(obligatoire)</strong>
-											</legend>
-											<div ng-repeat="functionProduct in functionProductsF"
-												ng-if="$index<functionProducts.length/2">
-												<input type="checkbox"
-													name="product_prdctFunction_lkpProductCategoryId"
-													ng-model="functionProduct.isSelected"
-													id="product_prdctFunction_lkpProductCategoryId_{{$index}}"
-													required="required" /> <label
-													for="product_prdctFunction_lkpProductCategoryId_{{$index}}"
-													format-txt-to-html-function-product
-													class="alignCheckboxLabel"></label>
-											</div>
-										</fieldset>
-									</div>
-									<div class="col-lg-4 col-md-6">
-										<fieldset class="checkboxFieldset">
-											<legend>&nbsp;</legend>
-											<div ng-repeat="functionProduct in functionProductsF"
-												ng-if="$index>=functionProducts.length/2">
-												<input type="checkbox"
-													name="product_prdctFunction_lkpProductCategoryId"
-													ng-model="functionProduct.isSelected"
-													id="product_prdctFunction_lkpProductCategoryId_{{$index}}" />
-												<label
-													for="product_prdctFunction_lkpProductCategoryId_{{$index}}"
-													format-txt-to-html-function-product
-													class="alignCheckboxLabel"></label>
-											</div>
-										</fieldset>
-									</div>
-								</div>
-								<br>
-								<div class="row">
-									<div class="col-lg-4 col-md-6">
-										<fieldset class="checkboxFieldset">
-											<legend class="required">
-												<span class="field-name">Forme du produit </span> <strong
-													class="required">(obligatoire)</strong>
-											</legend>
-											<div ng-repeat="formProduct in formProductsF"
-												ng-if="$index<formProducts.length/2">
-												<input type="checkbox"
-													name="product_prdctForm_lkpProductCategoryId"
-													ng-model="formProduct.isSelected"
-													id="product_prdctForm_lkpProductCategoryId_{{$index}}"
-													required="required" /> <label
-													for="product_prdctForm_lkpProductCategoryId_{{$index}}"
-													format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-											</div>
-										</fieldset>
-									</div>
-									<div class="col-lg-4 col-md-6">
-										<fieldset class="checkboxFieldset">
-											<legend>&nbsp;</legend>
-											<div ng-repeat="formProduct in formProductsF"
-												ng-if="$index>=formProducts.length/2">
-												<input type="checkbox"
-													name="product_prdctForm_lkpProductCategoryId"
-													ng-model="formProduct.isSelected"
-													id="product_prdctForm_lkpProductCategoryId_{{$index}}" />
-												<label
-													for="product_prdctForm_lkpProductCategoryId_{{$index}}"
-													format-txt-to-html-form-product class="alignCheckboxLabel"></label>
-											</div>
-										</fieldset>
-									</div>
-								</div>
-
-
-								<div class="panel panel-primary">
-									<div class="panel-heading">
-										<h3 class="panel-title">Composition</h3>
-									</div>
-									<div class="panel-body">
-										<div class="row">
-											<p>Requis pour les demandes portant sur: l'identité
-												chimique et / ou la concentration d'un ou plusieurs
-												ingrédients et / ou le nom de l'étude toxicologique.
-												Veuillez énumérer tous les ingrédients dans les produits.</p>
-
-
-											<div class="panel panel-primary">
-												<div class="panel-heading">
-													<h3 class="panel-title">Ingrédient {{$index + 1}}</h3>
-												</div>
-												<div class="panel-body">
-													<div class="row">
-														<form>
-															<div class="checkboxes">
-																<label for="cb1"> <input type="checkbox"
-																	id="cb1" name="cb1">Exempt de réclamation
-																</label>
-															</div>
-															<div class="checkboxes">
-																<label for="cb2"> <input type="checkbox"
-																	id="cb2" name="cb2">Identité chimique
-																</label>
-															</div>
-															<div class="checkboxes">
-																<label for="cb3"> <input type="checkbox"
-																	id="cb3" name="cb3">Concentration
-																</label>
-															</div>
-															<div class="checkboxes">
-																<label for="cb4"> <input type="checkbox"
-																	id="cb4" name="cb4">Nom d'une étude
-																	toxicologique
-																</label>
-															</div>
-															<div class="checkboxes">
-																<label for="cb5"> <input type="checkbox"
-																	id="cb5" name="cb5">Peut contenir
-																</label>
-															</div>
-														</form>
-
-														<div class="col-md-9 pull-left">
-															<div class="form-group">
-																<label for="ingredient_ingredientName_{{$index}}"
-																	class="required"><span class="field-name">Titre</span>
-																	<strong class="required">(obligatoire)</strong></label>
-																<div class="errorMessageClr">
-																	{{ingredient.errorMessage}}</div>
-																<textarea class="form-control word-wrap hidden-print"
-																	msd-elastic id="ingredient_ingredientName_{{$index}}"
-																	name="ingredient_ingredientName_{{$index}}"
-																	ng-model="ingredient.ingredientName" required
-																	placeholder="Nom de l'ingrédient" rows="1" cols="100"
-																	maxlength="2000"
-																	ng-change="copyText(ingredient.ingredientName, 'ingredient_ingredientName_{{$index}}')">
-						    			</textarea>
-																<div class="panel panel-default visible-print">
-																	<div class="panel-body">
-																		<p id="ingredient_ingredientName_{{$index}}_txt"
-																			class="visible-print">{{ingredient.ingredientName}}</p>
-																	</div>
-																</div>
-															</div>
-														</div>
-														<div class="col-md-3 pull-right">
-															<div>
-																<button type="button" ng-disabled="isAutoFill"
-																	class="btn btn-lg btn-primary pull-right"
-																	ng-click="searchIngredient(ingredient.ingredientName,$index)">Rechercher
-																	l'ingrédient</button>
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group">
-																<label for="ingredient_mayContain"><span
-																	class="field-name">Peut contenir</span></label> <input
-																	type="checkbox" id="ingredient_mayContain"
-																	name="ingredient_mayContain"
-																	ng-model="ingredient.mayContain" ng-true-value="'1'"
-																	ng-false-value="'0'"
-																	title="Peut contenir : Cochez si l'ingrédient est variable. - Pour obtenir de plus amples renseignements sur les ingrédients variables, consultez le Guide de rédaction des formules de déclaration des cosmétiques" />
-															</div>
-
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group" on-Model-Update="ngModelUpdate">
-																<label for="ingredient_range_{{$index}}"><span
-																	class="field-name">Code de plage</span></label> <select
-																	class="form-control" id="ingredient_range_{{$index}}"
-																	name="ingredient_range_{{$index}}"
-																	ng-model="ingredient.range"
-																	ng-change="rangeChange(ingredient,ingredient.range)"
-																	ng-options="obj.id as obj.name for obj in lstRangeF"
-																	title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
-																	<option value="">Sélectionnez un code de plage</option>
-																</select>
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-9 pull-left">
-															<div class="form-group">
-																<label for="ingredient_lowerlimit_{{$index}}"
-																	class="required"><span class="field-name">Concentration
-																		inférieure % (nombre entre 0 et 100, format : 99 ou
-																		99.999999)</span> <strong class="required">(obligatoire)</strong></label>
-																<input class="form-control ingredLimit_validation"
-																	type="text" id="ingredient_lowerlimit_{{$index}}"
-																	name="ingredient_lowerlimit_{{$index}}"
-																	ng-model="ingredient.lowerlimit"
-																	ng-change="resetRangeDropDownMenu(ingredient)"
-																	placeholder="Concentration inférieure %" required
-																	size="30" onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-9 pull-left">
-															<div class="form-group">
-																<label for="ingredient_lowerlimit_{{$index}}"
-																	class="required"><span class="field-name">Concentration
-																		nominale % (nombre entre 0 et 100, format : 99 ou
-																		99.999999)</span> <strong class="required">(obligatoire)</strong></label>
-																<input class="form-control ingredLimit_validation"
-																	type="text" id="ingredient_lowerlimit_{{$index}}"
-																	name="ingredient_lowerlimit_{{$index}}"
-																	ng-model="ingredient.lowerlimit"
-																	ng-change="resetRangeDropDownMenu(ingredient)"
-																	placeholder="Concentration inférieure %" required
-																	size="30" onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-9 pull-left">
-															<div class="form-group">
-																<label for="ingredient_upperlimit_{{$index}}"
-																	class="required"><span class="field-name">Concentration
-																		supérieure % (nombre entre 0 et 100, format : 99 ou
-																		99.999999)</span> <strong class="required">(obligatoire)</strong></label>
-																<input class="form-control ingredLimit_validation"
-																	type="text" id="ingredient_upperlimit_{{$index}}"
-																	name="ingredient_upperlimit_{{$index}}" upper-limit
-																	ng-model="ingredient.upperlimit"
-																	ng-change="resetRangeDropDownMenu(ingredient)"
-																	placeholder="Concentration supérieure %" required
-																	size="30" onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-md-6 pull-left">
-															<div class="form-group">
-																<label
-																	for="ingredient_lkpIngredientValidationIdStr_{{$index}}"><span
-																	class="field-name">Résultat de recherche</span></label> <input
-																	class="form-control" type="text"
-																	id="ingredient_lkpIngredientValidationIdStr_{{$index}}"
-																	name="ingredient_lkpIngredientValidationIdStr_{{$index}}"
-																	ng-model="ingredient.lkpIngredientValidationIdStr"
-																	size="70" readonly="readonly"
-																	onkeypress="return noEnter(event)" />
-															</div>
-														</div>
-													</div>
-													<div class="row">
-														<div class="col-sm-10">
-															<div class="form-group">
-																<label for="ingredient_conditionTextF_{{$index}}"><span
-																	class="field-name">Condition d'utilisation</span></label>
-																<textarea class="form-control word-wrap hidden-print"
-																	msd-elastic id="ingredient_conditionTextF_{{$index}}"
-																	name="ingredient_conditionTextF_{{$index}}"
-																	ng-model="ingredient.conditionTextF" rows="3"
-																	cols="150" readonly="readonly"
-																	ng-change="copyText(ingredient.conditionTextF, 'ingredient_conditionTextF_{{$index}}')">
-							    	 </textarea>
-																<div class="panel panel-default visible-print">
-																	<div class="panel-body">
-																		<p id="ingredient_conditionTextF_{{$index}}_txt"
-																			class="visible-print">{{ingredient.conditionTextF}}</p>
-																	</div>
-																</div>
-															</div>
-														</div>
-													</div>
-													<div ng-show="{{ingredients.ingredient.length > 1}}">
-														<button type="button" ng-disabled="isAutoFill"
-															class="btn btn-lg btn-danger pull-right"
-															confirm-click="deleteIngredient($index)"
-															ng-confirm-box="{{deleteIngredientMsgF}}:{{$index + 1}}">Enlever
-															ingredient # {{$index + 1}}</button>
-													</div>
-												</div>
-
-												<div>
-													<div class="row"
-														ng-show="ingredients.ingredient.length < 150">
-														<button type="button" ng-disabled="isAutoFill"
-															id="ingredient_addIngredient"
-															class="btn btn-lg btn-primary pull-left"
-															ng-click="addIngredient()">Ajouter un ingrédient</button>
-													</div>
-												</div>
-
-											</div>
-
-										</div>
-									</div>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
 			</div>
+			
+			<!-- 
+				*********************
+				* Section 2: Main Documents
+				*********************
+			 -->
+ 			<div id="document">
+				<div data-common-documents-main-hazard></div>
+			</div>
+
+			<!-- 
+				*********************
+				* Section 3: Claims
+				*********************
+			 -->
+			 
+			<div id="claim">
+				<h2>Claims - Section 3</h2>
+				<ul class="list-unstyled">
+					<li data-ng-repeat="claim in claims.claim track by $index">
+						<details open="open">
+						<summary>Demande {{$index + 1}}</summary>
+					<div class="panel panel-body">
+						<div class="row">
+							<div class="alert alert-info">
+								<p>&nbsp;<p>
+								<ul class="lst-spcd">
+									<li><small>Soumettez-vous une nouvelle demande originale,  une nouvelle demande représentée, ou une mise à jour d'une demande en cours d'évaluation?</small></li>
+									<li><small>Si vous ne devez envoyer que des documents, il est plus facile d'utiliser le formulaire pour soumettre des documents additionnels.</small></li>
+								</ul>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6 pull-left">
+								<div class="form-group">
+									<label for="claim_Type_{{$index}}" class="required"><span
+										class="field-name">Type de demande</span> <strong class="required">(obligatoire)</strong></label>
+									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}"
+										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()">
+										<option hidden value="" selected>sélectionner</option>
+										<option value="594896">Nouveau</option>
+										<option value="594897">Refaire</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-6 pull-right" data-ng-if="claim.lkpReportTypeId == '594897'">
+								<div class="form-group">
+									<label for="report_PRN_{{$index}}" class="required"><span
+										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)</span> 
+										<strong class="required">(obligatoire)</strong></label>
+									<input class="form-control" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
+										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547"
+										minlength="8" maxlength="8" onkeypress="return noEnter(event)" />
+								</div>
+							</div>
+						</div>
+						<div data-ng-if="claim.assignCaseNo && claim.assignCaseNo !=''">
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label for="form_assignCaseNo"><span
+											class="field-name ng-binding">Nº de cas</span></label> 
+										<input class="form-control"
+											type="text" id="form_assignCaseNo_{{$index}}"
+											name="form_assignCaseNo" data-ng-model="claim.assignCaseNo"
+											value="" readonly="readonly">
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row" >
+							<div class="col-md-12">
+								<div class="form-group">
+									<fieldset class="checkboxFieldset">
+										<legend class="required">
+												<span class="field-name">Le section ci-dessous contiennent plusieurs cases à cocher. Choisissez toutes les cases 
+												qui s'appliquent. Indiquez l'objet de la demande de dérogation.</span> <strong class="required">(obligatoire)</strong>
+										</legend>
+											<div data-ng-repeat="exemptionSubject in lstExemptionSubjectF track by $index">
+												<input type="checkbox"
+													name="claim_exemptionSubjectId_lkpProductCategoryId" required
+													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
+													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
+													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
+													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
+													/>
+												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}</label>
+											</div>
+									</fieldset>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="panel-body">
+								<div id="document_claim">
+									<div data-common-documents-main-claim></div>
+								</div>
+							</div>
 
 
+							<!-- section 4 start for products section in section 3 -->
+							<div class="panel panel-primary">
+								<div class="panel-heading">
+									<h3 class="panel-title">Des produits</h3>
+								</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="product_productBrandName_{{$index}}" class="required"><span
+													class="field-name">Identificateur de produit</span> <strong
+													class="required">(obligatoire)</strong></label>
+												<input type="text" class="form-control" 
+													id="product_productBrandName_{{$index}}"
+													name="product_productBrandName_{{$index}}"
+													data-ng-model="claim.product.industryProductIdentifier" required
+													placeholder="Identificateur de produit" size="60" maxlength="100">
+											</div>
+										</div>
+									</div>
+
+									<h3>Autres identifiants de produit</h3>
+									<div>
+										<p>Autres identifiants de produit Si l'identifiant de produit fait l'objet de cette demande, indiquez l'identifiant de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
+									</div>
+									<div id="otherProductName">
+										<div class="panel panel-primary"
+											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
+											data-on-finish-render-other-product-names>
+											<div class="panel-heading">
+												<h4 class="panel-title">Autres identifiants de produit {{$index + 1}}</h4>
+											</div>
+											<div class="panel-body">
+												<div class="row">
+													<div class="col-sm-10">
+														<div class="form-group">
+															<label
+																for="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"><span
+																class="field-name">Autres</span></label>
+															<textarea class="form-control word-wrap hidden-print msd-elastic"
+																id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
+																name="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
+																data-ng-model="otherProduct.name" placeholder="Autres nom"
+																rows="1" cols="100" maxlength="100">
+			    			        						</textarea>
+														</div>
+													</div>
+												</div>
+												<div class="col-md-12" data-ng-if="$index > 0">
+													<button type="button" data-ng-disabled="isAutoFill"
+														class="btn btn-lg btn-danger pull-right"
+														confirm-click="deleteOtherProduct($index,$parent.$parent.$index)"
+														data-ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">
+														Remove Name # {{$index + 1}}</button>
+												</div>
+											</div>
+										</div>
+										<div>
+											<div class="row col-md-9" data-ng-if="claim.product.otherProducts.otherProduct.length < 150">
+												<button type="button" data-ng-disabled="isAutoFill"
+													id="otherProduct_addAnotherName_{{$index}}"
+													class="btn btn-lg btn-primary pull-left"
+													data-ng-click="addOtherProduct($index)">Ajouter un identifiant</button>
+											</div>
+										</div>
+										<br>
+									</div>
+									<div class="row">
+										<div class="col-sm-10">
+											<div class="form-group">
+												<label for="product_productDescription_{{$index}}" class="required"><span
+													class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette)</span> 
+													<strong class="required">(obligatoire)</strong></label><br>
+												<div id="characterRemaining">
+													<small>Caractères restants: <span>{{1500-product.productDescription.length}}</span></small>
+												</div>
+												<textarea class="form-control word-wrap hidden-print msd-elastic" id="product_productDescription_{{$index}}"
+													name="product_productDescription_{{$index}}"
+													data-ng-model="claim.product.productDescription" data-ng-trim="false"
+													required placeholder="Caractères restants" rows="5"
+													cols="150" maxlength="1500">
+                           						</textarea>
+											</div>
+										</div>
+									</div>
+
+									<div class="row">
+										<div class="col-md-6">
+											<fieldset class="checkboxFieldset">
+												<legend class="required">
+													<span class="field-name">Fonction du produit</span> <strong
+														class="required">(obligatoire)</strong>
+												</legend>
+												<div data-ng-repeat="functionProduct in functionProductsF"
+													data-ng-if="$index < functionProductsF.length/2">
+													<input type="checkbox"
+														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
+														data-ng-model="functionProduct.isSelected"
+														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
+														 required data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"/> 
+													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{functionProduct.text}}</label>
+												</div>
+											</fieldset>
+										</div>
+										<div class="col-lg-4 col-md-6">
+											<fieldset class="checkboxFieldset">
+												<legend>&nbsp;</legend>
+												<div data-ng-repeat="functionProduct in functionProductsF"
+													data-ng-if="$index >= functionProductsF.length/2">
+													<input type="checkbox"
+														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
+														data-ng-model="functionProduct.isSelected"
+														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
+														data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"
+ 														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
+													 />
+													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{functionProduct.text}}</label>
+												</div>
+											</fieldset>
+										</div>
+									</div>
+									<br>
+									<div class="row">
+										<div class="col-md-6">
+											<fieldset class="checkboxFieldset">
+												<legend class="required">
+													<span class="field-name">Forme du produit</span> <strong
+														class="required">(obligatoire)</strong>
+												</legend>
+												<div data-ng-repeat="formProduct in formProductsF"
+													data-ng-if="$index < formProductsF.length/2">
+													<input type="checkbox"
+														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
+														data-ng-model="formProduct.isSelected"
+														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
+														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
+														required /> 
+													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{formProduct.text}}</label>
+												</div>
+											</fieldset>
+										</div>
+										<div class="col-md-6">
+											<fieldset class="checkboxFieldset">
+												<legend>&nbsp;</legend>
+												<div data-ng-repeat="formProduct in formProductsF"
+													data-ng-if="$index >= formProductsF.length/2">
+													<input type="checkbox"
+														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
+														data-ng-model="formProduct.isSelected"
+														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
+														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
+														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
+														required />
+													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
+														class="alignCheckboxLabel">{{formProduct.text}}</label>
+												</div>
+											</fieldset>
+										</div>
+									</div>
+									<br/>
+									<div class="panel panel-primary">
+										<div class="panel-heading">
+											<h3 class="panel-title">Composition</h3>
+										</div>
+										<div class="panel-body">
+											<div class="row">
+												<div class="col-md-12">Requis pour les demandes portant sur: 
+												l'identité chimique et / ou la concentration d'un ou plusieurs 
+												ingrédients et / ou le nom de l'étude toxicologique. Veuillez 
+												énumérer tous les ingrédients dans les produits.</div>
+											</div>
+											<div class="row">
+												<div class="panel panel-primary"
+													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
+													data-on-finish-render-ingredients>
+													<div class="panel-heading">
+														<h3 class="panel-title">Ingrédient {{$index + 1}}</h3>
+													</div>
+													<div class="panel-body">
+														<div class="row">
+															<fieldset class="checkboxFieldset">
+																<div class="col-md-9" data-ng-repeat="ic in lstIngConditionF">
+																	<input type="checkbox"
+																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		/>
+																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		class="alignCheckboxLabel">{{ic.text}}</label>
+																</div>
+															</fieldset>
+														</div>
+														<div class="row" data-ng-show="claim.product.ingredients.ingredient[$index]['nameOfToxicologicalStudy']">
+															<div class="col-md-9">
+																<div class="form-group">
+																	<label
+																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		class="required"><span class="field-name">Titre de l'étude</span>
+																		<strong class="required">(obligatoire)</strong></label>
+																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.title" required
+																		placeholder="Titre de l'étude" rows="1" cols="150"
+																		maxlength="512">
+					    											</textarea>
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9">
+																<div class="form-group">
+																	<label
+																		for="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
+																		class="required"><span class="field-name">Identité chimique spécifique</span> 
+																		<strong class="required">(obligatoire)</strong></label>
+																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.ingredientName" required
+																		placeholder="Identité chimique spécifique" rows="1" cols="150"
+																		maxlength="2000">
+					    											</textarea>
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label
+																		for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
+																		class="field-name">Numéro de registre CAS</span> </label>
+																	<input type="text" class="form-control"
+																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.casRegistryNumber"
+																		size="150" maxlength="12">
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
+																		class="field-name">Dénomination chimique générique anglais</span></label>
+																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.genericChemicalNameEn"
+																		placeholder="Dénomination chimique générique anglais" 
+																		rows="1" cols="150" maxlength="4000">
+					    											</textarea>
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label
+																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
+																		class="field-name">Dénomination chimique générique français</span></label>
+																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.genericChemicalNameFr"
+																		placeholder="Dénomination chimique générique français" rows="1"
+																		cols="150" maxlength="4000">
+					    											</textarea>
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Concentration inférieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(obligatoire)</strong></label>
+																	<input class="form-control ingredLimit_validation"
+																		type="text"
+																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
+																		data-lower-limit
+																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.lowerlimit"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		placeholder="Concentration inférieure %" required size="30"
+																		onkeypress="return noEnter(event)" />
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Concentration nominale% (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(obligatoire)</strong></label>
+																	<input class="form-control ingredLimit_validation"
+																		type="text"
+																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.nominallimit"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		placeholder="Concentration nominale%" required
+																		size="30" onkeypress="return noEnter(event)" />
+																</div>
+															</div>
+														</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">Concentration supérieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
+																		<strong class="required">(obligatoire)</strong></label>
+																	<input class="form-control ingredLimit_validation"
+																		type="text"
+																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
+																		data-upper-limit
+																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.upperlimit"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		placeholder="Concentration supérieure %" required size="30"
+																		onkeypress="return noEnter(event)" />
+																</div>
+															</div>
+														</div>
+														<!-- Remove Ingredients Button -->
+														<div data-ng-if="$index > 0">
+															<button type="button" data-ng-disabled="isAutoFill"
+																class="btn btn-lg btn-danger pull-right"
+																confirm-click="deleteIngredient($index,$parent.$parent.$index)"
+																data-ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
+																Ingredient # {{$index + 1}}</button>
+														</div>
+														<!-- Current Framelet End -->
+													</div>
+												</div>
+												<div>
+													<!-- Add Ingredients Button -->
+													<button type="button" data-ng-disabled="isAutoFill"
+														id="ingredient_addIngredient_{{$index}}"
+														class="btn btn-lg btn-primary pull-left"
+														data-ng-click="addIngredient($index)">Ajouter un ingrédient</button>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="form-group">
+											<div class="col-md-12">
+												<b>Concentration totale:</b>
+											</div>
+											<div class="col-md-6">
+												<label for="lowerConcentrationLabel_{{$index}}"><span class="field-name">Concentration inférieure (%):</span></label>
+												<div class="errorMessageClr" id="claim_product_lowerConcentration_errorMessage_{{$index}}"></div>
+												<input type="text" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly></br>
+											</div>
+											<div class="col-md-6">
+												<label for="upperConcentrationLabel_{{$index}}"><span class="field-name">Concentration inférieure (%):</span></label> 
+												<div class="errorMessageClr" id="claim_product_upperConcentration_errorMessage_{{$index}}"></div>
+												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
+												
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div data-ng-if="$index > 0">
+							<button type="button" data-ng-disabled="isAutoFill"
+								class="btn btn-danger pull-right"
+								confirm-click="deleteClaim($parent.$index)"
+								data-ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">
+								Remove Claim # {{$index + 1}}</button>
+						</div>
+					</div>
+						</details>
+					</li>
+				</ul>
+<!-- 				</div> -->
+			</div>
+
+			<!-- Add claim button -->
+			<div>
+				<div class="row">
+					<div class="col-md-12">
+					<div class="col-md-12">
+						<button type="button" data-ng-disabled="isAutoFill" id="claim_addClaim"
+							class="btn btn-lg btn-primary" data-ng-click="addClaim()">Ajouter réclamation</button>
+					</div>
+					</div>
+				</div>
+
+
+
+
+			</div>
+
+			<!-- Section 4 Start -->
 			<div id="product">
 				<h2>Frais - Section 4</h2>
-				<p>Les droits associés aux demandes de dérogation en vertu de
-					cette loi sont assujettis à un rajustement annuel en vertu de la
-					Loi sur les frais de service. Les droits ci-dessous sont valables
-					pour les demandes de dérogation reçues jusqu'au 31 mars 2019.</p>
+				<p>Les droits associés aux demandes de dérogation en vertu de cette loi sont assujettis à un rajustement annuel en 
+				vertu de la Loi sur les frais de service. Les droits ci-dessous sont valables pour les demandes de dérogation reçues 
+				jusqu'au 31 mars 2019.</p>
 				<div class="row">
-					<h2>Résumé des frais annuels ajustés:</h2>
+					<h2>Résumé des frais rajustés:</h2>
 					<table class="table table-bordered">
 						<thead>
 							<tr class="bg-primary">
-								<td class="text-center" rowspan="2"><strong>Type
-										de Demande </strong></td>
-								<td class="text-center" rowspan="2"><strong># de
-										Demandes (Remplis une à la fois)</strong></td>
-								<td class="text-center" rowspan="2"><strong>2018-2019
-										Montant des frais <br> (par demande)
+								<td class="text-center" rowspan="2"><strong>Type de demande</strong></td>
+								<td class="text-center" rowspan="2"><strong>Nombre de demandes (déposées en une fois)</strong></td>
+								<td class="text-center" rowspan="2"><strong>Frais en 2019-2020<br/>(par demande)</strong></td>
+								<td class="text-center" rowspan="2"><strong>Rajustement<sup><a class="fn-lnk" href="#fn1.1"><span
+												class="wb-inv"></span>**</a></sup> <br> pour 2020-2021<br/>(par demande)<br> <sup><a
+											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>
+										en fonction de l’IPC, 2,0 %
 								</strong></td>
-								<td class="text-center" rowspan="2"><strong>2019-2020
-										Montant des frais adjusté <sup><a class="fn-lnk"
-											href="#fn1.1"><span class="wb-inv"></span>**</a></sup> <br>
-										(par demande)
-								</strong></td>
-								<td colspan="2" class="text-center"><strong>Petite
-										Entreprise<sup><a class="fn-lnk" href="#fn1.2"><span
-												class="wb-inv"></span>*</a></sup>
+								<td colspan="2" class="text-center"><strong>Petite entreprise<sup><a class="fn-lnk" href="#fn1.2"><span class="wb-inv"></span>*</a></sup>
 								</strong></td>
 							</tr>
 							<tr class="bg-primary">
 								<td class="text-center"><p>
-										<strong>2018-2019 Montant des frais <br> (par
-											demande)
+										<strong>Frais en 2019-2020<br/>(par demande)
 										</strong>
 									</p></td>
-								<td class="text-center"><strong>2019-2020 Montant
-										des frais adjusté <sup><a class="fn-lnk" href="#fn1.1"><span
-												class="wb-inv"></span>**</a></sup> <br> (par demande)
+								<td class="text-center"><strong>Frais en 2019-2020 (par demande)<sup><a class="fn-lnk" href="#fn1.1"><span
+												class="wb-inv"></span>**</a></sup> <br>pour 2020-2021 (par demande)<br> <sup><a
+											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>
+											en fonction de l’IPC, 2,0 % 
 								</strong></td>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td rowspan="3" class="text-center">Originaux:</td>
-								<td class="text-center">Demandes 1 à 15</td>
-								<td class="text-center">$1800</td>
-								<td class="text-center"><strong>$1839.60 </strong></td>
-								<td class="text-center">$900</td>
-								<td class="text-center"><strong>$919.80 </strong></td>
+								<td rowspan="3" class="text-center" >Originale</td>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr>
-								<td class="text-center">Demandes 16 à 25</td>
-								<td class="text-center">$400</td>
-								<td class="text-center"><strong>$408.80 </strong></td>
-								<td class="text-center">$200</td>
-								<td class="text-center"><strong>$204.40</strong></td>
+								<td rowspan="3" class="text-center" >Renouvelée</td>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
-							<tr>
-								<td class="text-center">Demandes 26 et plus</td>
-								<td class="text-center">$200</td>
-								<td class="text-center"><strong>$204.40</strong></td>
-								<td class="text-center">$100</td>
-								<td class="text-center"><strong>$102.20</strong></td>
-							</tr>
-							<tr>
-								<td rowspan="3" class="text-center">Renouvelée:</td>
-								<td class="text-center">Demandes 1 à 15</td>
-								<td class="text-center">$1440</td>
-								<td class="text-center"><strong>$1471.68 </strong></td>
-								<td class="text-center">$720</td>
-								<td class="text-center"><strong>$735.84 </strong></td>
-							</tr>
-							<tr>
-								<td class="text-center">Demandes 16 à 25</td>
-								<td class="text-center">$320</td>
-								<td class="text-center"><strong>$327.04</strong></td>
-								<td class="text-center">$160</td>
-								<td class="text-center"><strong>$163.52</strong></td>
-							</tr>
-							<tr>
-								<td class="text-center">Demandes 26 et plus</td>
-								<td class="text-center">$160</td>
-								<td class="text-center"><strong>$163.52 </strong></td>
-								<td class="text-center">$80</td>
-								<td class="text-center"><strong>$81.76 </strong></td>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 						</tbody>
 						<tfoot>
@@ -1261,31 +1029,23 @@
 									<div class="wb-fnote" role="note">
 										<dd id="fn1.2">
 											<p>
-												<strong>Petite entreprise: </strong>Les frais requis pour
-												accompagner une demande d'exemption correspondent à la
-												moitié des frais énumérés ci-dessus à condition que la
-												petite entreprise:
+												<strong>Petite entreprise: </strong>Les frais associés à une demande de dérogation correspondent à la moitié des frais ci-dessus, sous réserve des conditions suivantes : 
 											</p>
 											<ol type="a">
-												<li>Avoir eu un revenu annuel brut d’au plus trois
-													millions de dollars dans l’exercice financier du demandeur
-													précédant immédiatement celui au cours duquel la
-													réclamation est déposée; et emploie pas plus de 100
-													employés.&nbsp;</li>
+												<li>le revenu annuel brut de l’entreprise ne dépasse pas trois millions de dollars au cours de l’exercice précédant immédiatement l’exercice pour lequel la demande est présentée;</li>
+												<li>l’entreprise compte 100 employés et moins.</li>
 											</ol>
 											<p class="fn-rtn">
-												<a href="#fn1.2-rf"><span class="wb-invisible">Revenir
-														à la note de bas de page </span>*<span class="wb-invisible">
-														référant</span></a>
+												<a href="#fn1.2-rf"><span class="wb-invisible">Return
+														to footnote </span>*<span class="wb-invisible"> referrer</span></a>
 											</p>
 										</dd>
 										<dl>
 											<dd id="fn1.1">
-												<p>Ajustement des frais basé sur le CPI, 2.2%.</p>
+												<p>en fonction de l’IPC, 2,0 %</p>
 												<p class="fn-rtn">
-													<a href="#fn1.1-rf"><span class="wb-invisible">Revenir
-															à la note de bas de page</span>**<span class="wb-invisible">
-															référant</span></a>
+													<a href="#fn1.1-rf"><span class="wb-invisible">Return
+															to footnote </span>**<span class="wb-invisible"> referrer</span></a>
 												</p>
 											</dd>
 										</dl>
@@ -1293,16 +1053,38 @@
 								</td>
 							</tr>
 						</tfoot>
-						<!-- Try and place this under the original footer -->
 						<tfoot>
 							<tr>
 								<td colspan="6">
-									<div>
-										<p>
-											Nombre de produits dans cette soumission: X <br>Originaux:
-											X <br>Renouvelée: X <br>Petite entreprise: Oui/Non
-											<br>Estimation du total des frais: $X<br>
-										</p>
+									<div class="form-group">
+									<div class="col-md-4">
+									<label for="submission_totalClaims">Nombre de produits dans cette soumission:</label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalOriginal">Originale: </label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalRefile">Renouvelée:</label> 
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
+									</div>
+									<div class="col-md-4" >
+									<label for="submission_isSmallBusiness_total">Petite entreprise:</label>
+										<select id="submission_isSmallBusiness_total" class="form-control col=md-7 text-right"
+											name="submission_isSmallBusiness"
+											data-ng-model="submission.isSmallBusiness" disabled>
+											<option hidden value=""></option>
+											<option value="1501">Oui</option>
+											<option value="1502">Non</option>
+										</select>
+
+									</div>
+									<div class="col-md-4">
+									<strong class="h5">Estimation du total des frais($):</strong><br/>
+<!-- 									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
+ -->									<pre class="col-md-7 text-right">{{this.submission.totalFee | number:2}}</pre>
+									</div>
 									</div>
 								</td>
 							</tr>
@@ -1311,12 +1093,17 @@
 				</div>
 			</div>
 
+			<!-- Change the Section Number of "How to Submit your form" from 10 to 5  -->
 			<div id="submitForm">
-				<div common-submit-online-incident-report></div>
+				<div data-common-submit-online-only-incident-report></div>
+
 			</div>
+			<!-- Change the Section Number of "How to Save your form" from 11 to 6 in part 1 and from 12 to 7 in part 2 (View/Edit)  -->
 			<div id="SaveOrExport">
-				<div common-save-view-report-main></div>
+
+				<div data-common-save-view-report-main></div>
 			</div>
+			<br>
 		</form>
 	</div>
 
@@ -1326,59 +1113,63 @@
 		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
 	</div>
 	<!-- Write closure template --> <script type="text/javascript">
-				var defPreFooter = document.getElementById("def-preFooter");
-				defPreFooter.outerHTML = wet.builder.preFooter({
-					cdnEnv: "prod",
-					dateModified: "2019-09-27"
-				});
-			</script> </main>
+		var defPreFooter = document.getElementById("def-preFooter");
+		defPreFooter.outerHTML = wet.builder.preFooter({
+			cdnEnv : "prod",
+			dateModified : "2021-08-31"
+		});
+	</script> </main>
 
-	<div id="def-footer">
-		<!-- Write closure fall-back static file -->
-		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
-		<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->
-	</div>
+	<div id="def-footer"></div>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			var defFooter = document.getElementById("def-footer");
-			defFooter.outerHTML = wet.builder.footer({
-				cdnEnv: "prod"
-			});
-		</script>
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
 	<!-- Write closure template -->
 	<script type="text/javascript">
-			document.write(wet.builder.refFooter({
-				cdnEnv: "prod"
-			}));
-		</script>
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
 	<script
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-i18n/1.3.11/angular-locale_fr-fr.js"></script>
 	<script src="js/environment.js"></script>
+	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
-	<script src="js/HazProdCtrl.js"></script>
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script>
-$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	validateGroup('required_group', 'Un courriel ou un Nº de téléphone est obligatoire.');
-	
-    validateCaseNumber('report_caseNo', 'Mauvais format pour ce champ. Utilisez ce format: ex. 2014-000001.');
-    
-    validateWhereGotPrdctContactContext("Ce champ est obligatoire lorsque cette section est remplie.");
-    var language = $( "html" ).attr("lang");
-    validateNumberYearCPS('age_validation_year_CPS',language);
-    validateNumberMonth('age_validation_month_CPS',language);
-    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
-    validateEmail('emailValidation', language);
-});
-</script>
+		$(".wb-frmvld")
+				.on(
+						"wb-ready.wb-frmvld",
+						function(event) {
+							validateGroup('required_group',
+									'An email or telephone number is required.');
+
+							validateCaseNumber('report_caseNo',
+									'Wrong format for this field. Use this format: ex. 2014-000001.');
+
+							//							validateWhereGotPrdctContactContext("This field is required when this section is completed.");
+							var language = $("html").attr("lang");
+							validateNumberYearCPS('age_validation_year_CPS',
+									language);
+							validateNumberMonth('age_validation_month_CPS',
+									language);
+							validateNumberAffectedPersons(
+									'numAffectedPers_validation_CPS', language);
+							validateEmail('emailValidation', language);
+						});
+	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
-
 <![endif]-->
 </body>
 </html>
