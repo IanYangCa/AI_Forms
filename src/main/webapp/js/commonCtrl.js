@@ -996,24 +996,26 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		//Change the language switching link to add prefix for the french version of the site 
 		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
 		var hrefVar =$("a[lang]").attr("href");
-		var indexOfDot = hrefVar.indexOf(".");
-		var formIdentifierValue=hrefVar.substring(0,indexOfDot);
-		var indexDash=formIdentifierValue.lastIndexOf("-");
-		var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-		
-		if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
-		{	
-			var href=$('li').find('a').attr('href'); 
-			var prefix=radar_french_url;
-			var hrefVarNew=prefix+hrefVar; 
-			$("a[lang]").attr("href",hrefVarNew) 
-		}
-		else
-		{
-			var href=$('li').find('a').attr('href'); 
-			var prefix=radar_english_url;
-			var hrefVarNew=prefix+hrefVar; 
-			$("a[lang]").attr("href",hrefVarNew) 
+		if( hrefVar != undefined ){
+			var indexOfDot = hrefVar.indexOf(".");
+			var formIdentifierValue=hrefVar.substring(0,indexOfDot);
+			var indexDash=formIdentifierValue.lastIndexOf("-");
+			var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+			
+			if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+			{	
+				var href=$('li').find('a').attr('href'); 
+				var prefix=radar_french_url;
+				var hrefVarNew=prefix+hrefVar; 
+				$("a[lang]").attr("href",hrefVarNew) 
+			}
+			else
+			{
+				var href=$('li').find('a').attr('href'); 
+				var prefix=radar_english_url;
+				var hrefVarNew=prefix+hrefVar; 
+				$("a[lang]").attr("href",hrefVarNew) 
+			}
 		}
 
 		//A style color of green identifies the environment to be Training
@@ -2291,7 +2293,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if (successful) {
 						var formIdentifier1=scope.form.formIdentifier;
 						var form = {};
-						if(formIdentifier1.indexOf("HPP-PPD-0001")> -1){
+						if(formIdentifier1.indexOf("HPP-PPD-0001")> -1 || formIdentifier1.indexOf("HPP-PPD-0002")> -1){
 							form = {'submissionNo': submissionNo};
 							if ( scope.claims.claim.length < 2){
 									scope.claims.claim[0].assignCaseNo = caseNo;
@@ -2560,7 +2562,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var language = $("html").attr("lang");
 		     	var alertMsg1, alertMsg2, alertMsg3;
 		  	 	alertMsg1=scope.alertMsg1;
-		  	 	alertMsg2=scope.alertMsg2;
+		  	 	alertMsg2=scope.alertMsg2 + getCompatibleFormNames(scope.formIdentifierVal) + ".";
 		  	 	alertMsg3=scope.alertMsg3;
 		  	 	alertMsg6=scope.alertMsg6;
 
@@ -2677,7 +2679,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				} else {
 					alert(alertMsg3);
 				}
-				
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
@@ -2746,21 +2747,21 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the online form and size limit of 70 Mb will be verified automatically.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
-	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
+	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	
-	howToViewFormMsg2_en:'Use "Browse/Choose File" button on webpage to select previously saved .hcxs file.',
-	howToViewFormMsg3_en:'Directly below, click on the "Upload Information" button.',
-	howToViewFormMsg4_en:'Previously saved information will be loaded into form.',
-	howToViewFormMsg5_en:'Edit, save and submit the information as desired. ',
+	howToViewFormMsg2_en:'Use "Browse/Choose File" button to select previously saved .hcxs file.',
+	howToViewFormMsg3_en:'Click on the "Upload Information" button below.',
+	howToViewFormMsg4_en:'The previously saved information will be uploaded into the form.',
+	howToViewFormMsg5_en:'Edit, save and submit the information.',
 	//howToViewFormMsg6_en:'If you edit the information, and you wish to submit it, please see section on "How to submit" for more details.',
 	howToViewformButton_en:' Upload Information',
 	htmlFormHelpLink_en:'Click HERE for tips on how to use our HTML forms',
 	htmlFormHelpLinkText_en:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-eng.php',
 	
 	howToViewFormMsg2_fr:'À l\'aide du bouton « Parcourir/Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
-	howToViewFormMsg3_fr:'Directement en dessous, cliquez sur le bouton « Télécharger les renseignements ».',
+	howToViewFormMsg3_fr:'Cliquez sur le bouton « Télécharger les renseignements » ci-dessous.',
 	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire.',
-	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements au besoin. ',
+	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements.',
 //	howToViewFormMsg6_fr:' Si vous modifiez les renseignements et désirez les soumettre, veuillez consulter la section « Comment soumettre » pour de plus amples détails.',
 	howToViewformButton_fr:'Télécharger les renseignements',
 	htmlFormHelpLink_fr:'Cliquez ICI pour voir les conseils sur la manière d\'utiliser nos formulaires HTML',
@@ -2884,6 +2885,97 @@ angular.module('commonCtrl').factory('commonCtrlArrays', function () {
 });
 
 function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===undefined){v.escapeMode=true;}v.attributePrefix=v.attributePrefix||"_";v.arrayAccessForm=v.arrayAccessForm||"none";v.emptyNodeForm=v.emptyNodeForm||"text";if(v.enableToStringFunc===undefined){v.enableToStringFunc=true;}v.arrayAccessFormPaths=v.arrayAccessFormPaths||[];if(v.skipEmptyTextNodesForObj===undefined){v.skipEmptyTextNodesForObj=true;}if(v.stripWhitespaces===undefined){v.stripWhitespaces=true;}v.datetimeAccessFormPaths=v.datetimeAccessFormPaths||[];}var g={ELEMENT_NODE:1,TEXT_NODE:3,CDATA_SECTION_NODE:4,COMMENT_NODE:8,DOCUMENT_NODE:9};function r(){function x(z){var y=String(z);if(y.length===1){y="0"+y;}return y;}if(typeof String.prototype.trim!=="function"){String.prototype.trim=function(){return this.replace(/^\s+|^\n+|(\s|\n)+$/g,"");};}if(typeof Date.prototype.toISOString!=="function"){Date.prototype.toISOString=function(){return this.getUTCFullYear()+"-"+x(this.getUTCMonth()+1)+"-"+x(this.getUTCDate())+"T"+x(this.getUTCHours())+":"+x(this.getUTCMinutes())+":"+x(this.getUTCSeconds())+"."+String((this.getUTCMilliseconds()/1000).toFixed(3)).slice(2,5)+"Z";};}}function t(x){var y=x.localName;if(y==null){y=x.baseName;}if(y==null||y==""){y=x.nodeName;}return y;}function o(x){return x.prefix;}function p(x){if(typeof(x)=="string"){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#x27;").replace(/\//g,"&#x2F;");}else{return x;}}function j(x){return x.replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&#x2F;/g,"/");}function l(B,y,A){switch(v.arrayAccessForm){case"property":if(!(B[y] instanceof Array)){B[y+"_asArray"]=[B[y]];}else{B[y+"_asArray"]=B[y];}break;}if(!(B[y] instanceof Array)&&v.arrayAccessFormPaths.length>0){var x=0;for(;x<v.arrayAccessFormPaths.length;x++){var z=v.arrayAccessFormPaths[x];if(typeof z==="string"){if(z==A){break;}}else{if(z instanceof RegExp){if(z.test(A)){break;}}else{if(typeof z==="function"){if(z(B,y,A)){break;}}}}}if(x!=v.arrayAccessFormPaths.length){B[y]=[B[y]];}}}function a(C){var A=C.split(/[-T:+Z]/g);var B=new Date(A[0],A[1]-1,A[2]);var z=A[5].split(".");B.setHours(A[3],A[4],z[0]);if(z.length>1){B.setMilliseconds(z[1]);}if(A[6]&&A[7]){var y=A[6]*60+Number(A[7]);var x=/\d\d-\d\d:\d\d$/.test(C)?"-":"+";y=0+(x=="-"?-1*y:y);B.setMinutes(B.getMinutes()-y-B.getTimezoneOffset());}else{if(C.indexOf("Z",C.length-1)!==-1){B=new Date(Date.UTC(B.getFullYear(),B.getMonth(),B.getDate(),B.getHours(),B.getMinutes(),B.getSeconds(),B.getMilliseconds()));}}return B;}function n(A,y,z){if(v.datetimeAccessFormPaths.length>0){var B=z.split(".#")[0];var x=0;for(;x<v.datetimeAccessFormPaths.length;x++){var C=v.datetimeAccessFormPaths[x];if(typeof C==="string"){if(C==B){break;}}else{if(C instanceof RegExp){if(C.test(B)){break;}}else{if(typeof C==="function"){if(C(obj,y,B)){break;}}}}}if(x!=v.datetimeAccessFormPaths.length){return a(A);}else{return A;}}else{return A;}}function w(z,E){if(z.nodeType==g.DOCUMENT_NODE){var F=new Object;var x=z.childNodes;for(var G=0;G<x.length;G++){var y=x.item(G);if(y.nodeType==g.ELEMENT_NODE){var D=t(y);F[D]=w(y,D);}}return F;}else{if(z.nodeType==g.ELEMENT_NODE){var F=new Object;F.__cnt=0;var x=z.childNodes;for(var G=0;G<x.length;G++){var y=x.item(G);var D=t(y);if(y.nodeType!=g.COMMENT_NODE){F.__cnt++;if(F[D]==null){F[D]=w(y,E+"."+D);l(F,D,E+"."+D);}else{if(F[D]!=null){if(!(F[D] instanceof Array)){F[D]=[F[D]];l(F,D,E+"."+D);}}(F[D])[F[D].length]=w(y,E+"."+D);}}}for(var A=0;A<z.attributes.length;A++){var B=z.attributes.item(A);F.__cnt++;F[v.attributePrefix+B.name]=B.value;}var C=o(z);if(C!=null&&C!=""){F.__cnt++;F.__prefix=C;}if(F["#text"]!=null){F.__text=F["#text"];if(F.__text instanceof Array){F.__text=F.__text.join("\n");}if(v.escapeMode){F.__text=j(F.__text);}if(v.stripWhitespaces){F.__text=F.__text.trim();}delete F["#text"];if(v.arrayAccessForm=="property"){delete F["#text_asArray"];}F.__text=n(F.__text,D,E+"."+D);}if(F["#cdata-section"]!=null){F.__cdata=F["#cdata-section"];delete F["#cdata-section"];if(v.arrayAccessForm=="property"){delete F["#cdata-section_asArray"];}}if(F.__cnt==1&&F.__text!=null){F=F.__text;}else{if(F.__cnt==0&&v.emptyNodeForm=="text"){F="";}else{if(F.__cnt>1&&F.__text!=null&&v.skipEmptyTextNodesForObj){if((v.stripWhitespaces&&F.__text=="")||(F.__text.trim()=="")){delete F.__text;}}}}delete F.__cnt;if(v.enableToStringFunc&&(F.__text!=null||F.__cdata!=null)){F.toString=function(){return(this.__text!=null?this.__text:"")+(this.__cdata!=null?this.__cdata:"");};}return F;}else{if(z.nodeType==g.TEXT_NODE||z.nodeType==g.CDATA_SECTION_NODE){return z.nodeValue;}}}}function m(E,B,D,y){var A="<"+((E!=null&&E.__prefix!=null)?(E.__prefix+":"):"")+B;if(D!=null){for(var C=0;C<D.length;C++){var z=D[C];var x=E[z];if(v.escapeMode){x=p(x);}A+=" "+z.substr(v.attributePrefix.length)+"='"+x+"'";}}if(!y){A+=">";}else{A+="/>";}return A;}function i(y,x){return"</"+(y.__prefix!=null?(y.__prefix+":"):"")+x+">";}function s(y,x){return y.indexOf(x,y.length-x.length)!==-1;}function u(y,x){if((v.arrayAccessForm=="property"&&s(x.toString(),("_asArray")))||x.toString().indexOf(v.attributePrefix)==0||x.toString().indexOf("__")==0||(y[x] instanceof Function)){return true;}else{return false;}}function k(z){var y=0;if(z instanceof Object){for(var x in z){if(u(z,x)){continue;}y++;}}return y;}function b(z){var y=[];if(z instanceof Object){for(var x in z){if(x.toString().indexOf("__")==-1&&x.toString().indexOf(v.attributePrefix)==0){y.push(x);}}}return y;}function f(y){var x="";if(y.__cdata!=null){x+="<![CDATA["+y.__cdata+"]]>";}if(y.__text!=null){if(v.escapeMode){x+=p(y.__text);}else{x+=y.__text;}}return x;}function c(y){var x="";if(y instanceof Object){x+=f(y);}else{if(y!=null){if(v.escapeMode){x+=p(y);}else{x+=y;}}}return x;}function e(z,B,A){var x="";if(z.length==0){x+=m(z,B,A,true);}else{for(var y=0;y<z.length;y++){x+=m(z[y],B,b(z[y]),false);x+=d(z[y]);x+=i(z[y],B);}}return x;}function d(D){var x="";var B=k(D);if(B>0){for(var A in D){if(u(D,A)){continue;}var z=D[A];var C=b(z);if(z==null||z==undefined){x+=m(z,A,C,true);}else{if(z instanceof Object){if(z instanceof Array){x+=e(z,A,C);}else{if(z instanceof Date){x+=m(z,A,C,false);x+=z.toISOString();x+=i(z,A);}else{var y=k(z);if(y>0||z.__text!=null||z.__cdata!=null){x+=m(z,A,C,false);x+=d(z);x+=i(z,A);}else{x+=m(z,A,C,true);}}}}else{x+=m(z,A,C,false);x+=c(z);x+=i(z,A);}}}}x+=c(D);return x;}this.parseXmlString=function(z){var B=window.ActiveXObject||"ActiveXObject" in window;if(z===undefined){return null;}var A;if(window.DOMParser){var C=new window.DOMParser();var x=null;if(!B){try{x=C.parseFromString("INVALID","text/xml").childNodes[0].namespaceURI;}catch(y){x=null;}}try{A=C.parseFromString(z,"text/xml");if(x!=null&&A.getElementsByTagNameNS(x,"parsererror").length>0){A=null;}}catch(y){A=null;}}else{if(z.indexOf("<?")==0){z=z.substr(z.indexOf("?>")+2);}A=new ActiveXObject("Microsoft.XMLDOM");A.async="false";A.loadXML(z);}return A;};this.asArray=function(x){if(x instanceof Array){return x;}else{return[x];}};this.toXmlDateTime=function(x){if(x instanceof Date){return x.toISOString();}else{if(typeof(x)==="number"){return new Date(x).toISOString();}else{return null;}}};this.asDateTime=function(x){if(typeof(x)=="string"){return a(x);}else{return x;}};this.xml2json=function(x){return w(x);};this.xml_str2json=function(x){var y=this.parseXmlString(x);if(y!=null){return this.xml2json(y);}else{return null;}};this.json2xml_str=function(x){return d(x);};this.json2xml=function(y){var x=this.json2xml_str(y);return this.parseXmlString(x);};this.getVersion=function(){return q;};}
+
+
+// find the list of compatible forms
+function findCompatibleFormList(formIdentificationId){
+	
+	var formList = [
+		[{'formIdentifier':'CPS-SPC-0001.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer'}, 
+		    {'formIdentifier':'CPS-SPC-0002.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs'}],
+		    
+		[{'formIdentifier':'CPS-SPC-0003.08', 'formName':'Consumer Product Incident Report - Form for Industry'}, 
+		    {'formIdentifier':'CPS-SPC-0004.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie'}],
+		    
+		[{'formIdentifier':'CPS-SPC-0007.08', 'formName':'Cosmetic Notification Form'}, 
+		    {'formIdentifier':'CPS-SPC-0008.08', 'formName':'Déclaration de cosmétique - Formulaire'}], 
+		    
+		[{'formIdentifier':'FD-DA-0001.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate'}, 
+		    {'formIdentifier':'FD-DA-0002.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments'}], 
+		[{'formIdentifier':'HCT-TSC-0001.08', 'formName':'Form for Submitting Additional Documents to Health Canada'}, 
+			
+		    {'formIdentifier':'HCT-TSC-0002.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada'}], 
+		[{'formIdentifier':'HCE-ESC-0001.08', 'formName':'Enquiry Form'}, 
+		    {'formIdentifier':'HCE-ESC-0002.08', 'formName':'Formulaire d\'enquête'}], 
+		    
+		[{'formIdentifier':'HPP-PPD-0001.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form'}, 
+		    {'formIdentifier':'HPP-PPD-0002.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande'}],
+		    
+		[{'formIdentifier':'MD-IM-0001.08', 'formName':'Medical Device Incident Report Form'}, 
+		    {'formIdentifier':'MD-IM-0002.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux'}],
+		    
+		[{'formIdentifier':'MD-IM-0003.08', 'formName':'Medical Device - Recall Form'}, 
+		    {'formIdentifier':'MD-IM-0004.08', 'formName':'Instruments médicaux - Formulaire de rappel'}],
+		    
+		[{'formIdentifier':'MD-IM-0005.08', 'formName':'Health Product Complaint Form (FRM-0317)'}, 
+		    {'formIdentifier':'MD-IM-0006.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)'}]
+	    
+	 ]
+	
+	
+	var formCompatibilityList = formList;
+	
+	for (var i = 0 ; i < formCompatibilityList.length ; i ++ ){
+		var formGroup = formCompatibilityList[i];
+		var formExists = false;
+		for(var j = 0 ; j < formGroup.length ; j ++ ){
+			if(formGroup[j]['formIdentifier'] == formIdentificationId ){
+				formExists = true;
+			}
+		}
+
+		if (formExists){
+			return formGroup;
+		}
+	}
+}
+
+// return true if the forms are compatible
+function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
+	
+	var formCompatibilityMapList = findCompatibleFormList(currentFormIdentifierId);
+	
+	for (var i = 0 ; formCompatibilityMapList.length ; i++){
+		if(formCompatibilityMapList[i]['formIdentifier'] == loadedFormIdentifierId){
+			return true;
+		}
+	}
+	
+}
+
+// Get the list all the name of forms in the same group
+function getCompatibleFormNames(currentFormIdentifierId){
+	
+	var formCompatibilityMapList = findCompatibleFormList(currentFormIdentifierId);
+	
+	var formName = "";
+	
+	// put current form name first
+	for (var i = 0 ; i < formCompatibilityMapList.length ; i++){
+		if(formCompatibilityMapList[i]['formIdentifier'] == currentFormIdentifierId){
+			formName = "'" + formCompatibilityMapList[i]['formName'] + "'";
+		}
+	}
+	// put the rest of the forms after current form.
+	for (var i = 0 ; i < formCompatibilityMapList.length ; i++){
+		if(formCompatibilityMapList[i]['formIdentifier'] != currentFormIdentifierId){
+			formName = formName + ", '" + formCompatibilityMapList[i]['formName']+ "'";
+		}
+	}
+	
+	return formName;
+	
+}
 
 //Reverses the order of arrays to adjust for XMl conversion process
 function reverseArrays(target) {
@@ -3755,4 +3847,3 @@ function canUseMsSaveOrOpenBlobMthd()
 function noEnter(event) {
     return !(event && event.keyCode == 13);
 }
-
