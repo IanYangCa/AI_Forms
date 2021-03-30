@@ -132,7 +132,7 @@
 								class="field-name">Catégorie De Demandeur</span><strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="alert(submitterType)"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">fr_Select Claimant Type</option>
+								<option hidden value="">"Sélectionnez le type de demandeur</option>
 								<option data-ng-repeat="obj in lstSubmitterTypeF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -486,7 +486,7 @@
 			 -->
 			 
 			<div id="claim">
-				<h2>Claims - Section 3</h2>
+				<h2>Demandes - Section 3</h2>
 				<ul class="list-unstyled">
 					<li data-ng-repeat="claim in claims.claim track by $index">
 						<details open="open">
@@ -622,7 +622,7 @@
 														class="btn btn-lg btn-danger pull-right"
 														confirm-click="deleteOtherProduct($index,$parent.$parent.$index)"
 														data-ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">
-														Remove Name # {{$index + 1}}</button>
+														Enlever autre # {{$index + 1}}</button>
 												</div>
 											</div>
 										</div>
@@ -904,8 +904,7 @@
 															<button type="button" data-ng-disabled="isAutoFill"
 																class="btn btn-lg btn-danger pull-right"
 																confirm-click="deleteIngredient($index,$parent.$parent.$index)"
-																data-ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Remove
-																Ingredient # {{$index + 1}}</button>
+																data-ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}</button>
 														</div>
 														<!-- Current Framelet End -->
 													</div>
@@ -948,7 +947,7 @@
 								class="btn btn-danger pull-right"
 								confirm-click="deleteClaim($parent.$index)"
 								data-ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">
-								Remove Claim # {{$index + 1}}</button>
+								Enlever demande # {{$index + 1}}</button>
 						</div>
 					</div>
 						</details>
@@ -1036,16 +1035,14 @@
 												<li>l’entreprise compte 100 employés et moins.</li>
 											</ol>
 											<p class="fn-rtn">
-												<a href="#fn1.2-rf"><span class="wb-invisible">Return
-														to footnote </span>*<span class="wb-invisible"> referrer</span></a>
+												<a href="#fn1.2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>*<span class="wb-invisible"> Référant</span></a>
 											</p>
 										</dd>
 										<dl>
 											<dd id="fn1.1">
 												<p>en fonction de l’IPC, 2,0 %</p>
 												<p class="fn-rtn">
-													<a href="#fn1.1-rf"><span class="wb-invisible">Return
-															to footnote </span>**<span class="wb-invisible"> referrer</span></a>
+													<a href="#fn1.1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>**<span class="wb-invisible"> Référant</span></a>
 												</p>
 											</dd>
 										</dl>
@@ -1058,7 +1055,7 @@
 								<td colspan="6">
 									<div class="form-group">
 									<div class="col-md-4">
-									<label for="submission_totalClaims">Nombre de produits dans cette soumission:</label>
+									<label for="submission_totalClaims">Nombre de demandes dans cette soumission:</label>
 									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
 									</div>
 									<div class="col-md-4">

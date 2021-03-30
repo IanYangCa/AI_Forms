@@ -154,10 +154,11 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Business Name (full legal name)</span> <strong
 								class="required">(required)</strong></label>
-							<textareaclass="form-control word-wrap msd-elastic"
+							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
-								placeholder="Business Name" size="60" maxlength="512">
+								placeholder="Business Name" rows="1" cols="60" maxlength="512">
+							</textarea>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -1109,13 +1110,12 @@
 								</td>
 							</tr>
 						</tfoot>
-						Try and place this under the original footer
 						<tfoot>
 							<tr>
 								<td colspan="6">
 									<div class="form-group">
 									<div class="col-md-4">
-									<label ><span class="field-name">Number of Products in this submission</span>: </label>
+									<label ><span class="field-name">Number of Claims in this submission</span>: </label>
 									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
 									</div>
 									<div class="col-md-4">
