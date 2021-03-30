@@ -132,7 +132,7 @@
 								class="field-name">Catégorie De Demandeur</span><strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="alert(submitterType)"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">"Sélectionnez le type de demandeur</option>
+								<option hidden value="">Sélectionnez le type de demandeur</option>
 								<option data-ng-repeat="obj in lstSubmitterTypeF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
