@@ -3,18 +3,18 @@
  				
                     <div class="form-group">
                         <label for="admin_submitOption" class="required"><span class="field-name">{{submitOptionsLbl}} </span> <strong class="required">({{requiredMsg}})</strong></label>
-                               <select class="form-control" id="admin_submitOption" name="admin_submitOption" ng-model="admin.submitOption" required>
+                               <select class="form-control" id="admin_submitOption" name="admin_submitOption" data-ng-model="admin.submitOption" required>
                                        <option value="">{{submitSelectOptionLbl}}</option>
-                                       <option ng-repeat="obj in lstSubmitOption" value="{{obj.id}}">{{obj.name}}</option>
+                                       <option data-ng-repeat="obj in lstSubmitOption" value="{{obj.id}}">{{obj.name}}</option>
                                        
                                 </select>  
                                                       
                     </div> 
-                      <div  ng-show="admin.submitOption==2">
-                    	<div common-submit-print></div>
+                      <div  data-ng-show="admin.submitOption==2">
+                    	<div data-common-submit-print></div>
                     </div>
-                    <div  ng-show="admin.submitOption==0">
-						<div common-submit-online></div>
+                    <div  data-ng-show="admin.submitOption==0">
+						<div data-common-submit-online></div>
 		  		    </div>
 
                    <div class="row">
