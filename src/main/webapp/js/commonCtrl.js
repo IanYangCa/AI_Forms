@@ -3,7 +3,7 @@ angular.module('commonCtrl', ['monospaced.elastic']);
 //This method is for Firefox and Chrome
 angular.module('commonCtrl').directive('clickDefaultDocumentSection', [
 
-	function() { 
+	function() {
     return {
    	 retrict:'A',
       link: function($scope, $ele,$attr) {
@@ -276,7 +276,7 @@ return {
 			$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
 			$scope.submitTitleInsertVal="How to Submit the Transport Form - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
+			$scope.uploadSideBtnMsg="Transport Form for Submitting Additional Documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing or Editing a Saved Transport Form";
 			$scope.howToSaveFormHeader="Saving the Transport Form";
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
@@ -810,12 +810,12 @@ return {
 			$scope.uploadSideBtnMsg="Incident Report for Industry";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
-			$scope.saveViewMainTitle1="How to save your Incident Report for Industry - Section 11";
-			$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Industry - Section 12";
+			$scope.saveViewMainTitle1="How to save your Form - Section 6";
+			$scope.saveViewMainTitle2="How to view/edit your previous Form - Section 7";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Industry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
-			$scope.formIdentifierVal="HPP-PPD-0001.01";
+			$scope.formIdentifierVal="HPP-PPD-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Common Documents - Section 2";
@@ -827,28 +827,27 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide."
-
-			
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 10";
+			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 5";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="Rapport d'incident pour l'industrie";
+			$scope.uploadSideBtnMsg="";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour l'industrie";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 11';
-			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 12';
+			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 6';
+			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 7';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
-			$scope.formIdentifierVal="CPS-SPC-0004.08";
+			$scope.formIdentifierVal="HPP-PPD-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
-			$scope.DocumentsTitle="Documents et images - Section 8";
-			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			$scope.DocumentsTitle="Documents communs - Section 2";
+			$scope.DocumentsSubText="Consultez le guide. Une autorisation de paiement est requise. Inclure tous les documents supplémentaires qui s'appliquent à toutes les demandes dans cette soumission.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -857,6 +856,8 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
+		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
 		}
 	}
 }
@@ -919,6 +920,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainFood',function()
 			return{templateUrl:'formTemplates/DocumentsMainFood.html'};
 		});
 
+angular.module('commonCtrl').directive('commonDocumentsMainHazard',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMainHazard.html'};
+		});
 angular.module('commonCtrl').directive('commonDocumentsMainClaim',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainClaim.html'};
@@ -991,24 +996,26 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 		//Change the language switching link to add prefix for the french version of the site 
 		//Only pages those pages with a language switching link pointing to a french form will have the prefix added.
 		var hrefVar =$("a[lang]").attr("href");
-		var indexOfDot = hrefVar.indexOf(".");
-		var formIdentifierValue=hrefVar.substring(0,indexOfDot);
-		var indexDash=formIdentifierValue.lastIndexOf("-");
-		var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-		
-		if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
-		{	
-			var href=$('li').find('a').attr('href'); 
-			var prefix=radar_french_url;
-			var hrefVarNew=prefix+hrefVar; 
-			$("a[lang]").attr("href",hrefVarNew) 
-		}
-		else
-		{
-			var href=$('li').find('a').attr('href'); 
-			var prefix=radar_english_url;
-			var hrefVarNew=prefix+hrefVar; 
-			$("a[lang]").attr("href",hrefVarNew) 
+		if( hrefVar != undefined ){
+			var indexOfDot = hrefVar.indexOf(".");
+			var formIdentifierValue=hrefVar.substring(0,indexOfDot);
+			var indexDash=formIdentifierValue.lastIndexOf("-");
+			var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
+			
+			if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
+			{	
+				var href=$('li').find('a').attr('href'); 
+				var prefix=radar_french_url;
+				var hrefVarNew=prefix+hrefVar; 
+				$("a[lang]").attr("href",hrefVarNew) 
+			}
+			else
+			{
+				var href=$('li').find('a').attr('href'); 
+				var prefix=radar_english_url;
+				var hrefVarNew=prefix+hrefVar; 
+				$("a[lang]").attr("href",hrefVarNew) 
+			}
 		}
 
 		//A style color of green identifies the environment to be Training
@@ -2126,43 +2133,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
 
-		     	//****************************************************************************
-//		     	var currentUrl = window.location;
-//		     	var protocol = window.location.protocol;
-//		     	var host = window.location.host;
-//		     	var caseNo = "2018-001364";
-//		     	var submissionNo = "2018-10-17-000005";
-//		     	
-//		  
-//		     	
-//                var paramTemp = window.location.search;
-//                if(paramTemp == '?t=report_a')
-//                	paramTemp = "a";
-//                else
-//                	paramTemp = "b";
-//               
-//                var pathName = window.location.pathname;
-//                
-//		     	var indexOfDot = pathName.indexOf(".");
-//		     	var formIdentifierValue=pathName.substring(0,indexOfDot);
-//		     	var indexDash=formIdentifierValue.lastIndexOf("-");
-//		     	var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
-//		     		
-//		     	if(formIdNew == "0001" || formIdNew == "0002") {
-//		     		if(paramTemp == "a"){
-//		     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
-//		     		else {
-//		     			urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-//		     		}
-//		     		
-//		     		var myNewTab = window.open();
-//		     		myNewTab.location.href = urlTemp;
-//			     	//window.open(urlTemp);
-//		     	}
-//		     	else {
-//		     		alert("");
-//		     	}		     	
 		     	//*********************************************************************************************
 				var formData = {};
 				var arrayLength;
@@ -2283,6 +2253,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					var dataBlock = document.fileDataUrl;
 					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
 				}
+				//Process Hazard form claim documents
+				if(scope.form.formIdentifier.startsWith('HPP-PPD')){
+					for(var i = 0; i < scope.claims.claim.length; i++)
+					for(var j = 0; j < scope.claims.claim[i].documents.document.length; j++) {
+						var document = scope.claims.claim[i].documents.document[j];
+						formData += boundary + '\r\n';
+						formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
+						formData += 'Content-Type: application/octet-stream\r\n';
+						formData += 'Content-Transfer-Encoding: base64\r\n';
+						formData += '\r\n';
+						var dataBlock = document.fileDataUrl;
+						formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
+					}
+				}
 				formData += boundary + '--\r\n';
 				formData += '\r\n';
 
@@ -2307,8 +2291,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 					localScope.isSubmitProcessing=false;
 					if (successful) {
-						var formIdentifier1=scope.form.formIdentifier;	
-						var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						var formIdentifier1=scope.form.formIdentifier;
+						var form = {};
+						if(formIdentifier1.indexOf("HPP-PPD-0001")> -1 || formIdentifier1.indexOf("HPP-PPD-0002")> -1){
+							form = {'submissionNo': submissionNo};
+							if ( scope.claims.claim.length < 2){
+									scope.claims.claim[0].assignCaseNo = caseNo;
+							} else {
+								var numbers = caseNo.split(',');
+								for(var i = 0 ; i < numbers.length; i++){
+									scope.claims.claim[i].assignCaseNo = numbers[i];
+								}
+							}
+						} else {
+							form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+						}
 						scope.form = form;
 						
 						//Rules applies only to medical forms
@@ -2347,7 +2344,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							
 							var myNewTab = window.open();
 							myNewTab.location.href = urlTemp;
-//				     	//window.open(urlTemp);
 						}
 						else {
 							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
@@ -2367,11 +2363,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			}, 
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
+				scope.downloadFileName=scope.pageTitle + "-" + new Date() + ".hcxs";
 				
 				var today = new Date();
-				var monthString = ( today.getMonth() > 8 ) ? today.getMonth() : "0" + (today.getMonth() + 1 );
-				var dayString = (today.getDate()>9)? today.getDate(): "0" + today.getDate();
-				var todayString = today.getFullYear() + "-" + monthString + "-" + dayString;
+				var todayString = today.toISOString().substring(0,10);
 				scope.downloadFileName=scope.formTitle + " " + todayString + ".hcxs";
 				var arrayLength;
 				if (!!sections) {
@@ -2602,14 +2597,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1))
 	               			     {
 
-	                   				  if(value==0 || value=="0")
-	                   				  	    				  {
-	                   				  	    					  value=null;
-	                   				  	    				  }
-	                   				  	    				  else
-	                   				  	    				  {
-	               			       	value=value.toString();
-	               			     }
+	                   				  if(value==0 || value=="0") {
+			  	    					  value=null;
+			  	    				  } else {
+			  	    					  value=value.toString();
+			  	    				  }
 	               			     }
 	                                //Prevent a form not matching the current loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
@@ -2652,33 +2644,31 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							//Rules applies only to medical forms
 							if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
 							{
-								 if(caseNoFound)
-		                            {
-									 //Voluntary form does not have update functionality
-									 	if(scope.formIdentifierVal!="MD-IM-0005.08" && scope.formIdentifierVal!="MD-IM-0006.08")
-		                            	{
-									 		scope.populateCaseNumber("52387");
-		                            	}
-									 	 scope.report.lkpReportTypeId="52387";
-		                            }								
+								 if(caseNoFound) {
+								 //Voluntary form does not have update functionality
+								 	if(scope.formIdentifierVal!="MD-IM-0005.08" && scope.formIdentifierVal!="MD-IM-0006.08")
+	                            	{
+								 		scope.populateCaseNumber("52387");
+	                            	}
+								 	 scope.report.lkpReportTypeId="52387";
+		                         }								
 							}
-							 
-						})
+						});
 
-						thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-                        //This message is only used for update of medical forms to inform the user of the reportType id changing to update.
-                        //Not used with voluntary forms
-                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
-    					{
-                        	alert(alertMsg6);
-    					}else
-    					{
-    						alert(alertMsg1);
-    					}
-						
-							}catch(e){
-									alert(alertMsg2); //error in the above string(in this case,yes)!								
-							}
+							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+	                        //This message is only used for update of medical forms to inform the user of the reportType id changing to update.
+	                        //Not used with voluntary forms
+	                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
+	    					{
+	                        	alert(alertMsg6);
+	    					}else
+	    					{
+	    						alert(alertMsg1);
+	    					}
+					
+						}catch(e){
+								alert(alertMsg2); //error in the above string(in this case,yes)!								
+						}
 					}
 
 					reader.onerror = function() {
