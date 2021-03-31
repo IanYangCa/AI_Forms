@@ -140,19 +140,45 @@
 								<option ng-repeat="obj in lstPrograms" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
+					</div>
+					<div class="col-md-6 pull-right" ng-if="submission.prgrmId!=null">
+						<div class="form-group">
 
+							<label for="submission_lkpProgrammeId" class="required"><span
+								class="field-name"> My inquiry is considered as a </span> <strong
+								class="required">(required)</strong></label>
+							<div ng-show="submission.prgrmId == 2">
+								<select class="form-control" id="submission_lkpProgrammeId"
+									name="submission_lkpProgrammeId"
+									ng-model="submission.lkpProgrammeId">
+									<option value="">Select Programme</option>
+									<option ng-repeat="obj in lstProgrammeIdFood"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+							<div ng-show="submission.prgrmId != 2">
+								<select class="form-control" id="submission_lkpProgrammeId"
+									name="submission_lkpProgrammeId"
+									ng-model="submission.lkpProgrammeId"
+									ng-if="submission.prgrmId != 2">
+									<option value="">Select Programme</option>
+									<option ng-repeat="obj in lstProgrammeIdOther"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+						</div>
 					</div>
 				</div>
 
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_lkpPreviousQuestionId" class="required"><span
+							<label for="submission_lkpPreviousQuestionId" class="required"><span
 								class="field-name"> Is this question a follow up to a
 									previous case? </span> <strong class="required">(required)</strong></label> <select
-								class="form-control" id="submitter_lkpPreviousQuestionId"
-								name="submitter_lkpPreviousQuestionId"
-								ng-model="submitter.lkpPreviousQuestionId">
+								class="form-control" id="submission_lkpPreviousQuestionId"
+								name="submission_lkpPreviousQuestionId"
+								ng-model="submission.lkpPreviousQuestionId">
 								<option value="">Select Yes or No</option>
 								<option ng-repeat="obj in lstPrevQues" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
@@ -444,15 +470,15 @@
 				</div>
 			</div>
 
-			<div class="submitter">
+			<div class="product">
 				<h2>Your Question- Section 3</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_Subject"><span class="field-name">Subject</span></label>
-							<input class="form-control" type="text" id="submitter_Subject"
-								name="submitter_Subject" ng-model="submitter.Subject"
-								placeholder="Subject" maxlength="50"
+							<label for="product_productBrandName"><span class="field-name">Subject</span></label>
+							<input class="form-control" type="text" id="product_productBrandName"
+								name="product_productBrandName" ng-model="product.productBrandName"
+								placeholder="Subject" maxlength="100"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -461,16 +487,16 @@
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-group">
-							<label for="submitter_question" class="required"><span
+							<label for="product_productDescription" class="required"><span
 								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_question" name="submitter_question"
-								ng-model="submitter.question" required placeholder="Question"
-								rows="10" cols="90" maxlength="1900">
+								id="product_productDescription" name="product_productDescription"
+								ng-model="product.productDescription" required placeholder="Question"
+								rows="10" cols="50" maxlength="1500">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
-									<p id="submitter_question_txt" class="visible-print">{{submitter.question}}</p>
+									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
 								</div>
 							</div>
 						</div>
