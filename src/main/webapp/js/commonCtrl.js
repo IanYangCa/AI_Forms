@@ -276,7 +276,7 @@ return {
 			$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
 			$scope.submitTitleInsertVal="How to Submit the Transport Form - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
+			$scope.uploadSideBtnMsg="Transport Form for Submitting Additional Documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing or Editing a Saved Transport Form";
 			$scope.howToSaveFormHeader="Saving the Transport Form";
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
