@@ -2581,7 +2581,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
 	                                	value=convertedDate;	                                	
 	                                }
-                        //If atleast one assignCaseNo field contains a value for each device or product
+                        // If atleast one assignCaseNo field contains a value
+						// for each device or product
 	                                else if(key.indexOf("assignCaseNo")!= -1)
 	                                {
 	                                	if(value!=null && value!="")
@@ -2603,7 +2604,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			  	    					  value=value.toString();
 			  	    				  }
 	               			     }
-	                                //Prevent a form not matching the current loaded formId from being imported
+	                                // Prevent a form not matching the current
+									// loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
 	                                {
 
@@ -2618,7 +2620,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                           
                         scope.$apply(function () {
                         	
-                            //Set repeat blocks
+                            // Set repeat blocks
                             for (var name in scope.repeatSections) {
                                 var sectionNames = scope.repeatSections[name];
                                 var repeater = getArbitraryProperty(scope, sectionNames);
@@ -2629,23 +2631,34 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                     repeater.push(newData[item]);
                                 }
                             }
-                        })
+                        });
 
                         scope.$digest(); 
 
                         scope.$apply(function () {
-
-                            //Load data
+                        	//processing load data from file cause problem
+                        	if(jsonDoc.claims != undefined && jsonDoc.claims != null){
+                        		jsonDoc.claims.claim.forEach(
+                        				function(item){
+                        					if(item.subjectClaimExemptions != null && item.subjectClaimExemptions.lkpCaseCategoryId != null){
+                        						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
+                        					}
+                        				}
+                        				);
+                        	}
+                        	
+                            // Load data
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
                                 }
                             }
-							//Rules applies only to medical forms
+							// Rules applies only to medical forms
 							if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
 							{
 								 if(caseNoFound) {
-								 //Voluntary form does not have update functionality
+								 // Voluntary form does not have update
+									// functionality
 								 	if(scope.formIdentifierVal!="MD-IM-0005.08" && scope.formIdentifierVal!="MD-IM-0006.08")
 	                            	{
 								 		scope.populateCaseNumber("52387");
@@ -2656,8 +2669,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-	                        //This message is only used for update of medical forms to inform the user of the reportType id changing to update.
-	                        //Not used with voluntary forms
+	                        // This message is only used for update of medical
+							// forms to inform the user of the reportType id
+							// changing to update.
+	                        // Not used with voluntary forms
 	                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
 	    					{
 	                        	alert(alertMsg6);
@@ -2667,7 +2682,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
-								alert(alertMsg2); //error in the above string(in this case,yes)!								
+								alert(alertMsg2); // error in the above
+													// string(in this case,yes)!
 						}
 					}
 
