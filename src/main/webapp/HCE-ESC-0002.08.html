@@ -149,7 +149,20 @@
 							</select>
 						</div>
 					</div>
-
+					<div class="col-md-6 pull-right" id="hidden_div2"
+						style="display: none;">
+						<div class="form-group">
+							<label for="submitter_lkpProgrammeId" class="required"><span
+								class="field-name"> L'enquête est considéré comme une </span> <strong
+								class="required">(obligatoire)</strong></label> <select
+								class="form-control" id="submitter_lkpProgrammeId"
+								name="submitter_lkpProgrammeId"
+								ng-model="submitter.lkpProgrammeId">
+								<option value="">Sélectionez Programme</option>
+								<option ng-repeat="obj in lstProgrammeIdF" value="{{obj.id}}">{{obj.name}}</option>
+							</select>
+						</div>
+					</div>
 				</div>
 
 				<div class="row">
