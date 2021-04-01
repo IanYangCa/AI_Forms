@@ -807,7 +807,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="Incident Report for Industry";
+			$scope.uploadSideBtnMsg="";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
 			$scope.saveViewMainTitle1="How to save your Form - Section 6";
