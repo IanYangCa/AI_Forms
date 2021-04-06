@@ -293,7 +293,7 @@ return {
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide for the document title naming conventions.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop-up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
@@ -920,12 +920,12 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.formIdentifierLbl=commonCtrlLabels.formIdentifierLbl_en;
 					$scope.formIdentifierVal=commonCtrlLabels.formIdentifierVal_en;
 					$scope.documentSizeTitle='Document size:';
-					$scope.documentSizeTitleBullet1='The size of the individual documents attached to the online form will be tallied and cannot exceed a total size of 70 Mb.';
+					$scope.documentSizeTitleBullet1='The size of the individual documents attached to the form will be tallied and cannot exceed a total size of 70 Mb.';
 					$scope.documentSizeTitleBullet2='';
 					$scope.documentNotAccepted='Documents that are not accepted:';
-					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the online form.';
+					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the form.';
 					$scope.documentRemove='Removing a document:';
-					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
+					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
 					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
@@ -2560,7 +2560,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
-		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the online form.',		
+		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the form.',		
 		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
@@ -2572,11 +2572,11 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
-	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
+	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
-	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the online form and size limit of 70 Mb will be verified automatically.',
+	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the form and size limit of 70 Mb will be verified automatically.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
