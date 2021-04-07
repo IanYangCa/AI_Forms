@@ -581,7 +581,7 @@
 												<input type="checkbox"
 													name="claim_exemptionSubjectId_lkpProductCategoryId" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}"
-													data-ng-model="exemptionSubject.isSelected"
+													data-ng-model="exemptionSubject[$parent.$index].isSelected"
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
@@ -709,7 +709,7 @@
 													data-ng-if="$index<functionProducts.length/2">
 													<input type="checkbox"
 														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="functionProduct.isSelected"
+														data-ng-model="functionProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
 														 required data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"/> 
@@ -725,7 +725,7 @@
 													data-ng-if="$index>=functionProducts.length/2">
 													<input type="checkbox"
 														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="functionProduct.isSelected"
+														data-ng-model="functionProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
 														data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"
  														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
@@ -748,7 +748,7 @@
 													data-ng-if="$index<formProducts.length/2">
 													<input type="checkbox"
 														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="formProduct.isSelected"
+														data-ng-model="formProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
@@ -765,7 +765,7 @@
 													data-ng-if="$index>=formProducts.length/2">
 													<input type="checkbox"
 														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="formProduct.isSelected"
+														data-ng-model="formProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
