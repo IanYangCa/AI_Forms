@@ -887,9 +887,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 				$scope.updateSubmissionValues();
 			};
-				$scope.checkPoint = function (item, pparentIdx, parentIdx, index){
-					console.log("item: " + item + "Parent Idx: " + parentIdx + "  index: " + index);
-				}
 				$scope.updateSubmissionValues = function(){
 					$scope.submission.totalClaims = $scope.claims.claim.length;
 					$scope.submission.totalOriginal = 0;

@@ -383,14 +383,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1502", "name": "Non"}
 		];
 
-	$scope.lstProgrammeId= [
-		{"id": "1", "name": "General consumer product safety"},                
-		{"id": "2", "name": "General food directorate"},
-		{"id": "3", "name": "General health products"},                
-		{"id": "6", "name": "General WHMB"},
-		{"id": "20", "name": "Pre-market food submission inquiry"}
+	$scope.lstProgrammeIdFood= [
+		{"id": "604150", "name": "General food directorate"},
+		{"id": "604151", "name": "Pre-Market Food Submission Enquiry"}
 		];
-
+	
+	$scope.lstProgrammeIdOther= [
+		{"id": "629904", "name": "Classification"},   
+		{"id": "629905", "name": "Customs Decision Follow-up"},                
+		{"id": "629906", "name": "Incident"},
+		{"id": "629907", "name": "Information"},
+		{"id": "629908", "name": "Laboratory Test Methods"},
+		{"id": "629909", "name": "Other"},
+		{"id": "629910", "name": "Recalls"},
+		{"id": "629911", "name": "Regulatory Requirements/Standards"},
+		{"id": "629912", "name": "Request for Booth"},
+		{"id": "629913", "name": "Request for Presentation"},
+		{"id": "629914", "name": "Request for Publications"}
+		];
+	
 	$scope.lstProgrammeIdF= [
 		{"id": "2", "name": "Direction des aliments générale"},                
 		{"id": "3", "name": "Produits de santé générale"},

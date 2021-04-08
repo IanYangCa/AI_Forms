@@ -261,6 +261,68 @@ return {
 	}
 }
 });
+angular.module('commonCtrl').directive('setTextConsumProd', function (commonCtrlMessages) {
+	return {
+		restrict: 'A',
+		controller: function($scope) 
+		{
+			var language = $("html").attr("lang");
+			if(language=="en")
+			{
+				$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
+				$scope.sectionNumber="- Section 9";
+				$scope.uploadSideBtnMsg="Incident Report for Consumer";
+				$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
+				$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
+				//$scope.saveViewMainTitle1='How to save your Incident Report for Consumer or edit a previously saved Incident Report for Consumer - Section 10';
+				$scope.saveViewMainTitle1="Save a copy of your report";
+				$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
+				
+				$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
+				$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
+				$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+				$scope.formIdentifierVal="CPS-SPC-0003.08.B";
+				$scope.lstSubmitOption=$scope.lstSubmitOptions;
+				$scope.lstDocumentTypes=$scope.lstDocumentTypes;
+				$scope.DocumentsTitle="Upload documents and photos";
+				$scope.DocumentsSubText="More information, like photos of the incident or the product’s packaging, can help us identify the product and process your report."; //PRODigy
+			    //$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
+				$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+				$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+				$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
+			    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+			    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
+			    $scope.title="Title";
+			}
+			else if(language=="fr")
+			{
+				$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
+				$scope.sectionNumber="- Section 9";
+				$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
+				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
+				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
+				$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
+				$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
+				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
+				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
+				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
+				$scope.formIdentifierVal="CPS-SPC-0004.08.B";
+				$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
+				$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
+				$scope.DocumentsTitle="Documents et images - Section 7";
+				$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+			//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Nº de cas et le Nº de soumission. Renommez votre fichier pour y inclure le Nº de cas et le Nº de soumission.";
+				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
+				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+				$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+			  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Nº de formulaire "+  $scope.formIdentifierVal+ ".";
+			    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+			     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+			    $scope.title="Titre";
+			}
+		}
+	}
+	});
 
 //This directive is used to replace text in the document, import/export and submit sections
 //for those that are not common and are specific to a form
@@ -276,7 +338,7 @@ return {
 			$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
 			$scope.submitTitleInsertVal="How to Submit the Transport Form - Section 4";
 			$scope.sectionNumber="- Section 4";
-			$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
+			$scope.uploadSideBtnMsg="Transport Form for Submitting Additional Documents to Health Canada";
 			$scope.howToViewFormHeader="Viewing or Editing a Saved Transport Form";
 			$scope.howToSaveFormHeader="Saving the Transport Form";
 			//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
@@ -297,7 +359,7 @@ return {
 			$scope.DocumentsSubText="Add required documents. At least one document is required. Consult the guide for the document title naming conventions.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop-up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
+			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the form on your computer once the Case Number and Submission Number are provided. See Section 5 on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not a " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
@@ -807,7 +869,7 @@ return {
 		{
 			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
 			$scope.sectionNumber="- Section 11";
-			$scope.uploadSideBtnMsg="Incident Report for Industry";
+			$scope.uploadSideBtnMsg="";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
 			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
 			$scope.saveViewMainTitle1="How to save your Form - Section 6";
@@ -1105,12 +1167,12 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.formIdentifierLbl=commonCtrlLabels.formIdentifierLbl_en;
 					$scope.formIdentifierVal=commonCtrlLabels.formIdentifierVal_en;
 					$scope.documentSizeTitle='Document size:';
-					$scope.documentSizeTitleBullet1='The size of the individual documents attached to the online form will be tallied and cannot exceed a total size of 70 Mb.';
+					$scope.documentSizeTitleBullet1='The size of the individual documents attached to the form will be tallied and cannot exceed a total size of 70 Mb.';
 					$scope.documentSizeTitleBullet2='';
 					$scope.documentNotAccepted='Documents that are not accepted:';
-					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the online form.';
+					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the form.';
 					$scope.documentRemove='Removing a document:';
-					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the online form.';
+					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
 					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
@@ -2581,7 +2643,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
 	                                	value=convertedDate;	                                	
 	                                }
-                        //If atleast one assignCaseNo field contains a value for each device or product
+                        // If atleast one assignCaseNo field contains a value
+						// for each device or product
 	                                else if(key.indexOf("assignCaseNo")!= -1)
 	                                {
 	                                	if(value!=null && value!="")
@@ -2603,12 +2666,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			  	    					  value=value.toString();
 			  	    				  }
 	               			     }
-	                                //Prevent a form not matching the current loaded formId from being imported
+	                                // Prevent a form not matching the current
+									// loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
 	                                {
-	                                	if(value!=null && value!="" && scope.formIdentifierVal!=value)
+
+	                                	if(value!=null && value!="" && !isFormCompatible(scope.formIdentifierVal,value))
 	                                	{
-	                                		
 	                                		throw "not correct";
 	                                	}
 	                                }	
@@ -2618,7 +2682,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                           
                         scope.$apply(function () {
                         	
-                            //Set repeat blocks
+                            // Set repeat blocks
                             for (var name in scope.repeatSections) {
                                 var sectionNames = scope.repeatSections[name];
                                 var repeater = getArbitraryProperty(scope, sectionNames);
@@ -2629,23 +2693,34 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                                     repeater.push(newData[item]);
                                 }
                             }
-                        })
+                        });
 
                         scope.$digest(); 
 
                         scope.$apply(function () {
-
-                            //Load data
+                        	//processing load data from file cause problem
+                        	if(jsonDoc.claims != undefined && jsonDoc.claims != null){
+                        		jsonDoc.claims.claim.forEach(
+                        				function(item){
+                        					if(item.subjectClaimExemptions != null && item.subjectClaimExemptions.lkpCaseCategoryId != null){
+                        						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
+                        					}
+                        				}
+                        				);
+                        	}
+                        	
+                            // Load data
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
                                 }
                             }
-							//Rules applies only to medical forms
+							// Rules applies only to medical forms
 							if(scope.formIdentifierVal.indexOf("MD-IM")!= -1)
 							{
 								 if(caseNoFound) {
-								 //Voluntary form does not have update functionality
+								 // Voluntary form does not have update
+									// functionality
 								 	if(scope.formIdentifierVal!="MD-IM-0005.08" && scope.formIdentifierVal!="MD-IM-0006.08")
 	                            	{
 								 		scope.populateCaseNumber("52387");
@@ -2656,8 +2731,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-	                        //This message is only used for update of medical forms to inform the user of the reportType id changing to update.
-	                        //Not used with voluntary forms
+	                        // This message is only used for update of medical
+							// forms to inform the user of the reportType id
+							// changing to update.
+	                        // Not used with voluntary forms
 	                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
 	    					{
 	                        	alert(alertMsg6);
@@ -2667,7 +2744,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
-								alert(alertMsg2); //error in the above string(in this case,yes)!								
+								alert(alertMsg2); // error in the above
+													// string(in this case,yes)!
 						}
 					}
 
@@ -2728,7 +2806,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
-		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the online form.',		
+		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the form.',		
 		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 	
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
@@ -2740,11 +2818,11 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
 	
-	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form online.',	
+	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Nº de cas et le Nº de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
 
 	howToSubmitSectionBulletMsg1_en:'Click the "Proceed to Submit" button below.',
-	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the online form and size limit of 70 Mb will be verified automatically.',
+	howToSubmitSectionBulletMsg2_en:'The mandatory fields identified on the form and size limit of 70 Mb will be verified automatically.',
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
