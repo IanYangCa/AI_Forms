@@ -853,14 +853,14 @@
 																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration inférieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_lower"
 																		type="text"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration inférieure %" required size="30"
+																		placeholder="Concentration inférieure %" size="30"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -871,13 +871,13 @@
 																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration nominale% (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_lower required_upper"
 																		type="text"
 																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration nominale%" required
+																		placeholder="Concentration nominale%"
 																		size="30" onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -888,14 +888,14 @@
 																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration supérieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_upper"
 																		type="text"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration supérieure %" required size="30"
+																		placeholder="Concentration supérieure %" size="30"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -1150,6 +1150,10 @@
 						function(event) {
 							validateGroup('required_group',
 									'An email or telephone number is required.');
+							validateGroup('required_lower',
+							'fr_Nominal or lower concentration is required');
+							validateGroup('required_upper',
+							'fr_Nominal or Upper concentration is required');
 
 							validateCaseNumber('report_caseNo',
 									'Wrong format for this field. Use this format: ex. 2014-000001.');
