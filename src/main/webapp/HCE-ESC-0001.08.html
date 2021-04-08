@@ -475,9 +475,11 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="product_productBrandName"><span class="field-name">Subject</span></label>
-							<input class="form-control" type="text" id="product_productBrandName"
-								name="product_productBrandName" ng-model="product.productBrandName"
+							<label for="product_productBrandName" class="required"><span
+								class="field-name"> Subject </span><strong class="required">(required)</strong></label>
+							<input class="form-control" type="text"
+								id="product_productBrandName" name="product_productBrandName"
+								ng-model="product.productBrandName" required
 								placeholder="Subject" maxlength="100"
 								onkeypress="return noEnter(event)" />
 						</div>
@@ -490,9 +492,10 @@
 							<label for="product_productDescription" class="required"><span
 								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="product_productDescription" name="product_productDescription"
-								ng-model="product.productDescription" required placeholder="Question"
-								rows="10" cols="50" maxlength="1500">
+								id="product_productDescription"
+								name="product_productDescription"
+								ng-model="product.productDescription" required
+								placeholder="Question" rows="10" cols="50" maxlength="1500">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">

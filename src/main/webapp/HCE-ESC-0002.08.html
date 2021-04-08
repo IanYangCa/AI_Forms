@@ -149,32 +149,49 @@
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right" id="hidden_div2"
-						style="display: none;">
+
+
+					<div class="col-md-6 pull-right" ng-if="submission.prgrmId!=null">
 						<div class="form-group">
-							<label for="submitter_lkpProgrammeId" class="required"><span
+
+							<label for="submission_lkpProgrammeId" class="required"><span
 								class="field-name"> L'enquête est considéré comme une </span> <strong
-								class="required">(obligatoire)</strong></label> <select
-								class="form-control" id="submitter_lkpProgrammeId"
-								name="submitter_lkpProgrammeId"
-								ng-model="submitter.lkpProgrammeId">
-								<option value="">Sélectionez Programme</option>
-								<option ng-repeat="obj in lstProgrammeIdF" value="{{obj.id}}">{{obj.name}}</option>
-							</select>
+								class="required">(obligatoire)</strong></label>
+							<div ng-show="submission.prgrmId == 2">
+								<select class="form-control" id="submission_lkpProgrammeId"
+									name="submission_lkpProgrammeId"
+									ng-model="submission.lkpProgrammeId">
+									<option value="">Sélectionez Programme</option>
+									<option ng-repeat="obj in lstProgrammeIdFoodF"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+							<div ng-show="submission.prgrmId != 2">
+								<select class="form-control" id="submission_lkpProgrammeId"
+									name="submission_lkpProgrammeId"
+									ng-model="submission.lkpProgrammeId"
+									ng-if="submission.prgrmId != 2">
+									<option value="">Sélectionez Programme</option>
+									<option ng-repeat="obj in lstProgrammeIdOtherF"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
 						</div>
 					</div>
+
+
 				</div>
 
 				<div class="row">
 					<div class="col-md-6 pull-left">
 
 						<div class="form-group">
-							<label for="submitter_lkpPreviousQuestionId" class="required"><span
+							<label for="submission_lkpPreviousQuestionId" class="required"><span
 								class="field-name"> S'agit-il d'un suivi d'une enquête
 									préexistante?</span> <strong class="required">(obligatoire)</strong></label> <select
-								class="form-control" id="submitter_lkpPreviousQuestionId"
-								name="submitter_lkpPreviousQuestionId"
-								ng-model="submitter.lkpPreviousQuestionId">
+								class="form-control" id="submission_lkpPreviousQuestionId"
+								name="submission_lkpPreviousQuestionId"
+								ng-model="submission.lkpPreviousQuestionId">
 								<option value="">Sélectionnez oui ou non</option>
 								<option ng-repeat="obj in lstPrevQuesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
@@ -473,43 +490,42 @@
 			</div>
 
 
-			<div class="submitter">
+			<div class="product">
 				<h2>Votre Question- Section 3</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_Subject"><span class="field-name">Sujet</span></label>
-							<input class="form-control" type="text" id="submitter_Subject"
-								name="submitter_Subject" ng-model="submitter.Subject"
-								placeholder="Subject" maxlength="50"
-								onkeypress="return noEnter(event)" />
+							<label for="product_productBrandName" class="required"><span
+								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" type="text"
+								id="product_productBrandName" name="product_productBrandName"
+								ng-model="product.productBrandName" required placeholder="Sujet"
+								maxlength="100" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
 
-
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-group">
-							<label for="submitter_question" class="required"><span
+							<label for="product_productDescription" class="required"><span
 								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="submitter_question" name="submitter_question"
-								ng-model="submitter.question" required placeholder="Question"
-								rows="10" cols="90" maxlength="1900">
+								id="product_productDescription"
+								name="product_productDescription"
+								ng-model="product.productDescription" required
+								placeholder="Question" rows="10" cols="50" maxlength="1500">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
-									<p id="submitter_question_txt" class="visible-print">{{submitter.question}}</p>
+									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
 								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+
 			</div>
-
-
-
 
 
 

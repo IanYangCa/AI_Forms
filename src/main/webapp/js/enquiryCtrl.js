@@ -402,12 +402,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "629914", "name": "Request for Publications"}
 		];
 	
-	$scope.lstProgrammeIdF= [
-		{"id": "2", "name": "Direction des aliments générale"},                
-		{"id": "3", "name": "Produits de santé générale"},
-		{"id": "1", "name": "Sécurité des produits de consommation générale"},                
-		{"id": "6", "name": "HMIRA générale"},
-		{"id": "20", "name": "Demande de soumission de produits alimentaires avant la mise en marché"}
+	$scope.lstProgrammeIdFoodF= [
+		{"id": "604150", "name": "Enquête générale sur les aliments"},
+		{"id": "604151", "name": "Demande de soumission d'aliments avant la mise en marché"}
+		];
+	
+	$scope.lstProgrammeIdOtherF= [
+		{"id": "629904", "name": "Classification"},   
+		{"id": "629905", "name": "Suivi de douanes"},                
+		{"id": "629906", "name": "Incident"},
+		{"id": "629907", "name": "Information"},
+		{"id": "629908", "name": "Méthodes d'essai en laboratoire"},
+		{"id": "629909", "name": "Autre"},
+		{"id": "629910", "name": "Rappels"},
+		{"id": "629911", "name": "Exigences réglementaires / normes"},
+		{"id": "629912", "name": "Demande de kiosque"},
+		{"id": "629913", "name": "Demande de présentation"},
+		{"id": "629914", "name": "Demande de publications"}
 		];
 
 	$scope.lstDocumentTypesProductSafety= [                     
@@ -507,7 +518,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.exportSections = ['form',
 		'report',
 		'submission',
-		'submitter',                                   
+		'submitter',   
+		'product',
 		'documents'];
 
 	$scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
@@ -658,7 +670,7 @@ function validateCaseNumber(caseNoId, errorMessage) {
 
 
 //function to show case number only when yes is selected
-document.getElementById('submitter_lkpPreviousQuestionId').addEventListener('change', function () {
+document.getElementById('submission_lkpPreviousQuestionId').addEventListener('change', function () {
 	var style = this.value == 1501 ? 'block' : 'none';
 	document.getElementById('hidden_div').style.display = style;
 });
