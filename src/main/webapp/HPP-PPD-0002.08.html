@@ -278,7 +278,7 @@
 							<label for="submitter_telephoneNumber" class="required"><span
 								class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong
 								class="required">(obligatoire)</strong></label> 
-							<input class="form-control  required_group" type="tel"
+							<input class="form-control required_group" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -551,6 +551,7 @@
 												<input type="checkbox"
 													name="claim_exemptionSubjectId_lkpProductCategoryId" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
+													data-ng-model="exemptionSubject[$parent.$index].isSelected"
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
@@ -666,7 +667,7 @@
 													data-ng-if="$index < functionProductsF.length/2">
 													<input type="checkbox"
 														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="functionProduct.isSelected"
+														data-ng-model="functionProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
 														 required data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"/> 
@@ -682,7 +683,7 @@
 													data-ng-if="$index >= functionProductsF.length/2">
 													<input type="checkbox"
 														name="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="functionProduct.isSelected"
+														data-ng-model="functionProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
 														data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"
  														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
@@ -705,7 +706,7 @@
 													data-ng-if="$index < formProductsF.length/2">
 													<input type="checkbox"
 														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="formProduct.isSelected"
+														data-ng-model="formProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
@@ -722,7 +723,7 @@
 													data-ng-if="$index >= formProductsF.length/2">
 													<input type="checkbox"
 														name="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}"
-														data-ng-model="formProduct.isSelected"
+														data-ng-model="formProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
@@ -852,14 +853,14 @@
 																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration inférieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_lower"
 																		type="text"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration inférieure %" required size="30"
+																		placeholder="Concentration inférieure %" size="30"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -870,13 +871,13 @@
 																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration nominale% (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_lower required_upper"
 																		type="text"
 																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration nominale%" required
+																		placeholder="Concentration nominale%"
 																		size="30" onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -887,14 +888,14 @@
 																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required">
 																		<span class="field-name">Concentration supérieure % (number between 0 and 100, format: 99 or 99.999999)</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<input class="form-control ingredLimit_validation"
+																	<input class="form-control ingredLimit_validation required_upper"
 																		type="text"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration supérieure %" required size="30"
+																		placeholder="Concentration supérieure %" size="30"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -1149,6 +1150,10 @@
 						function(event) {
 							validateGroup('required_group',
 									'An email or telephone number is required.');
+							validateGroup('required_lower',
+							'fr_Nominal or lower concentration is required');
+							validateGroup('required_upper',
+							'fr_Nominal or Upper concentration is required');
 
 							validateCaseNumber('report_caseNo',
 									'Wrong format for this field. Use this format: ex. 2014-000001.');
