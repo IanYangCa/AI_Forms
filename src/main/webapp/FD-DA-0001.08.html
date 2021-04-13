@@ -69,13 +69,13 @@
      </div>
 </div>
 <main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Application for the Approval of Certain Food Products, Prior to Market Entry</h1>
+  <h1 property="name" id="wb-cont">Application Form for Pre-Market Submissions to the Food Directorate</h1>
   <div class="wb-frmvld" common-message-display set-text-food>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
     <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
     <div class="report">
-            <h2>Type of Food Product</h2>            
+            <h2>Type of Food Product - Section 1</h2>            
             <p>Choose a Food Type first, then a Food Sub-Type. If you do not know the food sub-type, please choose to the best of your knowledge.</p>
             <div class="row">
                 <div class="col-md-6 pull-left">
@@ -118,14 +118,14 @@
     </div>
     
     <div class="submitter">
-         <h2>Primary Contact</h2>  
+         <h2>Contact - Section 2</h2>  
            <p>All correspondence will be sent to the primary contact.</p>               
            <div class="row">
                 <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
+                     <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required)</strong></label>
                           <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" ng-model="submitter.lkpContactContextId"
                                   check-reporter-type required>
-                                  <option value="">Select who you are</option>
+                                  <option value="">Select Contact Type</option>
                                   <option ng-repeat="obj in lstWhoAreYouFd" value="{{obj.id}}">{{obj.name}}</option>                                     
                           </select>                         
                       </div>
@@ -133,7 +133,7 @@
            </div>         
            <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
+                    <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_organizationName" name="submitter_organizationName" 
                                 ng-model="submitter.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"
                                 ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
@@ -267,9 +267,9 @@
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
+                    <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Position</span></label>
                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" 
-                               ng-model="submitter.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"
+                               ng-model="submitter.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"
                                ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
                          </textarea>
                          <div class="panel panel-default visible-print">
@@ -316,7 +316,7 @@
          <p>As the primary contact is not the petitioner, enter the petitioner information.</p>          
            <div class="row">
                 <div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="petitioner_organizationName" class="required"><span class="field-name">Business Name (full legal name - no abbreviations)</span> <strong class="required">(required)</strong></label>
+                    <div class="form-group"><label for="petitioner_organizationName" class="required"><span class="field-name">Business Name (full legal name)</span> <strong class="required">(required)</strong></label>
                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_organizationName" name="petitioner_organizationName" 
                                 ng-model="petitioner.organizationName"  required placeholder="Business Name" rows="1" cols="60" maxlength="60"
                                 ng-change="copyText(petitioner.organizationName, 'petitioner_organizationName')">
@@ -451,9 +451,9 @@
                      </div>
                 </div>
                 <div class="col-md-6 pull-right">
-                    <div class="form-group"><label for="petitioner_titleWithinOrganization"><span class="field-name">Title</span></label>
+                    <div class="form-group"><label for="petitioner_titleWithinOrganization"><span class="field-name">Position</span></label>
                          <textarea class="form-control word-wrap hidden-print" msd-elastic id="petitioner_titleWithinOrganization" name="petitioner_titleWithinOrganization" 
-                               ng-model="petitioner.titleWithinOrganization" placeholder="Title" rows="1" cols="60" maxlength="50"
+                               ng-model="petitioner.titleWithinOrganization" placeholder="Position" rows="1" cols="60" maxlength="50"
                                ng-change="copyText(petitioner.titleWithinOrganization, 'petitioner_titleWithinOrganization')">
                          </textarea>
                          <div class="panel panel-default visible-print">
@@ -496,7 +496,7 @@
         </div>      
     </div>
     <div class="contact">
-            <h2>Contact (if different from primary contact or petitioner)</h2>
+            <h2>Additional Contacts</h2>
             <div>
                 <p>Use one sub-form per contact. If same as primary contact or petitioner, please leave blank. Click on the "Add Contact" button to add each additional contact. Click on the "Remove Contact" button to remove a contact. One sub-form
                     is already provided.</p>
@@ -506,18 +506,18 @@
                 <div class="panel-body">
                     <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span> <strong class="required">(required if some fields in this section are filled)</strong></label>
+                            <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Contact Type</span> <strong class="required">(required if some fields in this section are filled)</strong></label>
                                  <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
                                          ng-model="contact.lkpContactContextId"
                                          ng-options="obj.id as obj.name for obj in lstWhoAreYouFd">
-                                         <option value="">Select who you are</option>
+                                         <option value="">Select Contact Type</option>
                                  </select>
                             </div>
                         </div>
                    </div>
                   <div class="row">
                         <div class="col-md-6 pull-left">
-                            <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
+                            <div class="form-group"><label for="contact_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name)</span></label>
                                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_organizationName_{{$index}}" name="contact_organizationName_{{$index}}"                                 
                                         ng-model="contact.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60"
                                         ng-change="copyText(contact.organizationName, 'contact_organizationName_{{$index}}')">
@@ -655,9 +655,9 @@
                              </div>
                         </div>
                         <div class="col-md-6 pull-right">
-                            <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
+                            <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Position</span></label>
                                  <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" 
-                                        name="contact_titleWithinOrganization_{{$index}}" ng-model="contact.titleWithinOrganization" placeholder="Title" 
+                                        name="contact_titleWithinOrganization_{{$index}}" ng-model="contact.titleWithinOrganization" placeholder="Position" 
                                         rows="1" cols="60" maxlength="50" ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization_{{$index}}')">
                                  </textarea>
                                  <div class="panel panel-default visible-print">
@@ -708,7 +708,7 @@
     </div>
     
     <div id="product" >
-        <h2>Substance or Product</h2>
+        <h2>Substance or Product - Section 3</h2>
         <div class="row">	     	
 		    <div class="col-sm-10"> 	
                 <div class="form-group">
@@ -818,3 +818,4 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 <![endif]-->
 </body>
 </html>
+
