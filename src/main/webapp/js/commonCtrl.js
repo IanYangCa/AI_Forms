@@ -872,7 +872,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
 
 				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
-				$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_en;
 				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
 				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
 
@@ -972,8 +971,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
 
 
-				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;
-				$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_fr;				
+				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;				
 				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_fr;
 				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_fr;
 
@@ -1923,10 +1921,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				},	
 				//Data Export Functions
 				submitFormData: function(sections, exclusions, nameSpace, scope, http) {
-					
-					var localScope = scope;
-					localScope.isSubmitProcessing = true;
-
 					var language = $("html").attr("lang");
 					var alertMsg1, alertMsg2, alertMsg3;
 					if (language == "en") { 
@@ -2051,8 +2045,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 											});
 								}
 							}
+
 						}
-						
 					}
 					//working remove excluded tags
 					if (!!exclusions) {
@@ -2127,7 +2121,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var message = data.message;
 						var statusCode = data.statusCode;
 
-						localScope.isSubmitProcessing=false;
 						if (successful) {
 							var formIdentifier1=scope.form.formIdentifier;	
 							var form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
@@ -2177,7 +2170,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 //								//window.open(urlTemp);
 							}
 							else {
-								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
+								alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");                   
+								console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 							}
 						} else {
 							if (statusCode == 7) {
@@ -2188,7 +2182,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}
 					}).error(function (data, status, headers, config, scope) {
 						alert(alertMsg3);
-						localScope.isSubmitProcessing=false;
 						//console.log(alertMsg3 + status + ".");
 					});
 				}, 
@@ -2679,12 +2672,10 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 
 		submitProceedBtn_en:'Proceed to Submit',
-		submitWaitBtn_en:'Please wait',
 		caseNumberTextBox_en:'Case Number',
 		submissionNumberTextBox_en:'Submission Number',
 
 		submitProceedBtn_fr:'Procéder à la soumission',
-		submitWaitBtn_fr:'Veuillez attendre',
 		caseNumberTextBox_fr:'Nº de cas',
 		submissionNumberTextBox_fr:'Nº de soumission',
 
