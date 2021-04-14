@@ -341,7 +341,6 @@ angular.module('commonCtrl').directive('setTextTrans', function (commonCtrlMessa
 			}
 		}
 	}
-}
 });
 
 //This directive is used to replace text in the document, import/export and submit sections
