@@ -1183,6 +1183,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
 					$scope.requiredMsg="required";
+					$scope.documentChooseFile="Choose a file (Click me)"
 		
 				
 				}
@@ -1290,7 +1291,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
 				$scope.requiredMsg="obligatoire";
-					
+				$scope.documentChooseFile="fr_Choose a file (Click me)"
 				}
 	   		}
 		};
