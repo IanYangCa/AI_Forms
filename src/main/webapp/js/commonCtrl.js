@@ -340,6 +340,7 @@ return {
 			$scope.documentAttachBullet4Trans='Donnez au document un titre qui décrit de façon approprié son contenu.';
 		}
 	}
+}
 });
 
 //This directive is used to replace text in the document, import/export and submit sections
