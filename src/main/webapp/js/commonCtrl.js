@@ -376,6 +376,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafety;
 				$scope.lstDocumentTypesF=$scope.lstDocumentTypesFood;
 				$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProducts;
+				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 				$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 				$scope.DocumentsTitle="Documents and pictures - Section 4";
 				$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
@@ -409,6 +410,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesP=$scope.lstDocumentTypesProductSafetyF;
 				$scope.lstDocumentTypesF=$scope.lstDocumentTypesFoodF;
 				$scope.lstDocumentTypesHP=$scope.lstDocumentTypesHealthProductsF;
+				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 				$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 				$scope.DocumentsTitle="Documents et images - Section 4";
 				$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente. Au moins un document est exigé.";
