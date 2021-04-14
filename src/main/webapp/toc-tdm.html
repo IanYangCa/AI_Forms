@@ -16,11 +16,14 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <link href="./GCWeb/assets/favicon.ico" rel="shortcut icon" />
+
 <link rel="stylesheet" href="./GCWeb/css/ie8-theme.min.css" />
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script src="./wet-boew/js/ie8-wet-boew.min.js"></script>
 <![endif]-->
 <!--[if lte IE 9]>
+
+
 <![endif]-->
 
 <script src="js/environment.js"></script>
@@ -66,26 +69,6 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <td>Fra</td>
     <td>CPS-SPC-0002.08</td>
    </tr>
-	<tr>
-		<td><a href="CPS-SPC-0003.08.B.html">Consumer Product Incident Report - Form for Industry</a></td>
-		<td>Eng</td>
-		<td>CPS-SPC-0003.08.B</td>
-	</tr>
-	<tr>
-		<td><a href="CPS-SPC-0004.08.B.html">Rapport d'incident concernant un produit de consommation - Formulaire à l'intention de l'industrie</a></td>
-		<td>Fra</td>
-		<td>CPS-SPC-0004.08.B</td>
-	</tr>
-	<tr>
-		<td><a href="HPP-PPD-0001.08.html">Claim for Exemption under the Hazardous Materials Information Review Act - Application Form</a></td>
-		<td>Eng</td>
-		<td>HPP-PPD-0001.08</td>
-	</tr>
-	<tr>
-		<td><a href="HPP-PPD-0002.08.html">Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande</a></td>
-		<td>Eng</td>
-		<td>HPP-PPD-0002.08</td>
-	</tr>
     <tr>
     <td><a href="CPS-SPC-0003.08.html">Consumer Product Incident Report - Form for Industry</a></td>
     <td>Eng</td>
@@ -117,7 +100,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <td>FD-DA-0002.08</td>
    </tr>
     <tr>
-    <td><a href="HCT-TSC-0001.08.html">Transport Form for Submitting Additional Documents to Health Canada</a></td>
+    <td><a href="HCT-TSC-0001.08.html">Form for Submitting Additional Documents to Health Canada</a></td>
     <td>Eng</td>
     <td>HCT-TSC-0001.08</td>
    </tr>
@@ -126,16 +109,6 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
     <td>Fra</td>
     <td>HCT-TSC-0002.08</td>
    </tr>
-	<tr>
-		<td><a href="HCE-ESC-0001.08.html">Enquiry Form</a></td>
-		<td>Eng</td>
-		<td>HCE-ESC-0001.08</td>
-	</tr>
-	<tr>
-		<td><a href="HCE-ESC-0002.08.html">Formulaire d'enquête</a></td>
-		<td>Fra</td>
-		<td>HCE-ESC-0002.08</td>
-	</tr>
     <tr>
     <td><a href="MD-IM-0001.08.html">Medical Device Incident Report Form</a></td>
     <td>Eng</td>
@@ -176,6 +149,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 <!--<![endif]-->
 <!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+
 <![endif]-->
 <script src="./GCWeb/js/theme.min.js"></script>
 <script>
@@ -185,7 +159,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
   switch(radar_environment_name) {
     case 'DEV':
         theClass= theClass + 'warning'; //yellow
-        theLabel = "Development/Développement - v8.3.0";
+        theLabel = "Development/Développement";
         addPrefixForEnglishAndFrenchSites();
         break;
     case 'TEST':
@@ -217,6 +191,7 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 	  	$("tbody").find(allTDHrefElements)  
 	  	.each(function( index ) { 
 	  	  var href=$( this ).attr("href");
+	  	  //alert(href);
 	  	  var indexOfDot = href.indexOf(".");
 		  var formIdentifierValue=href.substring(0,indexOfDot);
 		  var indexDash=formIdentifierValue.lastIndexOf("-");
@@ -232,9 +207,9 @@ wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licenc
 		  else
 		  {
 			  var prefix=radar_english_url;
-			  var hrefPrefix=prefix+href; 
+			  var hrefPrefix=prefix+href;
 			  hrefPrefix = hrefPrefix.replace('null', '');
-			  $( this ).attr("href",hrefPrefix); 
+		  		$( this ).attr("href",hrefPrefix); 
 		  }
 	  	});
 	

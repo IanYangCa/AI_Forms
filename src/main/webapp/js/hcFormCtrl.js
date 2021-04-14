@@ -73,9 +73,6 @@ controller: function($scope, commonCtrlLabels,commonCtrlMessages,commonCtrlArray
 	};
 });
 formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',function ($scope,$upload,commonCtrlMethods) {
-	
-	$scope.isSubmitProcessing = false;
-	
 	$scope.storeDocument = function (files) {	
 	if (files && files.length) 
 	{ 		      	    
@@ -314,7 +311,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',functi
     ];
     
     $scope.lstIncidentType= [
-    	 {"id": "52457", "name": "Incident, No Injury"},
          {"id": "51619", "name": "Death"},                
          {"id": "51620", "name": "Serious Injury"},
          {"id": "51621", "name": "Injury"},
@@ -322,6 +318,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',functi
          {"id": "51623", "name": "Incorrect/Insufficient Information"},
          {"id": "51624", "name": "Recall"},
          {"id": "51625", "name": "Property Damage"},
+         {"id": "52457", "name": "Incident, No Injury"},
          {"id": "51626", "name": "Other"}
     ];
 

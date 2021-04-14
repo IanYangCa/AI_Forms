@@ -1,0 +1,8 @@
+Manifest-Version: 1.0
+hc-radar-version: 8.0.0-SNAPSHOT
+hc-radar-build: 20
+hc-radar-date: 18/11/14 12:31
+hc-radar-branch: origin/v8.2
+hc-radar-name: hc.radar.forms:forms
+hc-radar-commit: a5cecfe251fbef2c7bbfd68198d61ea432e6c953
+

@@ -1,2 +1,0 @@
-#Redirect root to new location
-Redirect 301 / https://www.canada.ca/home.html
