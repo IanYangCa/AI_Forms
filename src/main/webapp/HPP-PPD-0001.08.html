@@ -92,7 +92,7 @@
 					Health Canada. Treasury Board Secretariat Government Security
 					Policy.</small>
 			</p>
-			<h3>Privacy Notice</h3>
+			<h2>Privacy Notice</h2>
 			<p>
 				<small>Under the Hazardous Material Information Review Act
 					(HMIRA), suppliers of and employers using a hazardous product are
@@ -114,7 +114,7 @@
 					access and/or to correct your personal information.
 				</small>
 			</p>
-			<h3>Declaration</h3>
+			<h2>Declaration</h2>
 			<p>
 				<small>Submission of a claim is a declaration that <Br>
 					(1) The submitter has authority to act on the claimant's behalf <Br>
@@ -623,7 +623,7 @@
 										</div>
 									</div>
 
-									<h3>Other Product Identifiers</h3>
+									<h4>Other Product Identifiers</h4>
 									<div>
 										<p>If the Product Identifier is the subject of this claim,
 											provide the alternative identifier. Provide any alternate
@@ -973,12 +973,12 @@
 												<b>Concentration Total:</b>
 											</div>
 											<div class="col-md-6">
-												<label for="lowerConcentrationLabel_{{$index}}"><span class="field-name">Lower Concentration (%):</span></label>
+												<label for="lowerConcentration_{{$index}}"><span class="field-name">Lower Concentration (%):</span></label>
 												<div class="errorMessageClr" id="claim_product_lowerConcentration_errorMessage_{{$index}}"></div>
 												<input type="text" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly></br>
 											</div>
 											<div class="col-md-6">
-												<label for="upperConcentrationLabel_{{$index}}"><span class="field-name">Upper Concentration (%):</span></label> 
+												<label for="upperConcentration_{{$index}}"><span class="field-name">Upper Concentration (%):</span></label> 
 												<div class="errorMessageClr" id="claim_product_upperConcentration_errorMessage_{{$index}}"></div>
 												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
 												
@@ -1116,19 +1116,19 @@
 								<td colspan="6">
 									<div class="form-group">
 									<div class="col-md-4">
-									<label ><span class="field-name">Number of Claims in this submission</span>: </label>
+									<label for="submission_totalClaims"><span class="field-name">Number of Claims in this submission</span>: </label>
 									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
 									</div>
 									<div class="col-md-4">
-									<label ><span class="field-name">Original</span>: </label>
+									<label for="submission_totalOriginal"><span class="field-name">Original</span>: </label>
 									<input type="text" class="form-control text-right" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
 									</div>
 									<div class="col-md-4">
-									<label ><span class="field-name">Refile</span>:</label> 
+									<label for="submission_totalRefile"><span class="field-name">Refile</span>:</label> 
 									<input type="text" class="form-control text-right" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
 									</div>
 									<div class="col-md-4" >
-									<label><span class="field-name">Small Business Pricing</span>:</label>
+									<label for="submission_isSmallBusiness_total"><span class="field-name">Small Business Pricing</span>:</label>
 										<select id="submission_isSmallBusiness_total" class="form-control"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
@@ -1139,7 +1139,7 @@
 
 									</div>
 									<div class="col-md-4">
-									<label ><span class="field-name">Total Fees Estimate</span>: </label>
+									<label for="submission_totalFee"><span class="field-name">Total Fees Estimate</span>: </label>
 <!-- 									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
  -->									<pre class="col-md-7 text-right">{{this.submission.totalFee | number:2}}</pre>
 									</div>
