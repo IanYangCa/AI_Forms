@@ -1,8 +1,5 @@
-<label for="document_size_temp_{{$index}}"></label><br>
-<label for="document_fileName_claim_{{$index}}" class="required"><span class="field-name">{{fileNameMsgLbl}}</span><strong class="required"> ({{requiredMsg}})</strong></label> 
- <input type="text" class="required_document requiredDocumentCss" id="document_size_temp_{{$index}}" name="document_size_temp" 
- 	value="{{totalFileSize.size/1000}}"/><br>        
-<input type="file" class="clearFileName" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
+<label for="document_fileName_claim_{{$index}}" class="form-group required"><span class="field-name">{{fileNameMsgLbl}}</span><strong class="required"> ({{requiredMsg}})</strong></label> 
+<input type="file" class="clearFileName inputfile" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
 	name="document_fileName_claim" data-ng-model="document.fileName" 
 	data-ng-file-select="storeClaimDocument($files, $index)" 
 	data-ng-file-change="storeClaimDocument($files, $index)" multiple/><br>
