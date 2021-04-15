@@ -726,10 +726,3 @@ function validateCaseNumber(caseNoId, errorMessage) {
 		});
 	});
 }
-
-
-//function to show case number only when yes is selected
-document.getElementById('submission_lkpPreviousQuestionId').addEventListener('change', function () {
-	var style = this.value == 1501 ? 'block' : 'none';
-	document.getElementById('hidden_div').style.display = style;
-});

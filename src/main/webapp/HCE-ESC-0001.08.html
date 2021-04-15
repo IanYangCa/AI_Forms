@@ -141,26 +141,31 @@
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right" ng-if="submission.prgrmId!=null">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
-
 							<label for="submission_lkpProgrammeId" class="required"><span
 								class="field-name"> My inquiry is considered as a </span> <strong
 								class="required">(required)</strong></label>
-							<div ng-show="submission.prgrmId == 2">
+							<div ng-show="submission.prgrmId==NULL">
 								<select class="form-control" id="submission_lkpProgrammeId"
 									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId">
+									ng-model="submission.lkpProgrammeId" required>
+									<option value="">Select Programme</option>
+								</select>
+							</div>
+							<div ng-show="submission.prgrmId==2">
+								<select class="form-control" id="submission_lkpProgrammeId"
+									name="submission_lkpProgrammeId"
+									ng-model="submission.lkpProgrammeId" required>
 									<option value="">Select Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdFood"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div ng-show="submission.prgrmId != 2">
+							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==3 || submission.prgrmId==6)">
 								<select class="form-control" id="submission_lkpProgrammeId"
 									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId"
-									ng-if="submission.prgrmId != 2">
+									ng-model="submission.lkpProgrammeId" required>
 									<option value="">Select Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdOther"
 										value="{{obj.id}}">{{obj.name}}</option>
@@ -184,8 +189,8 @@
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right" id="hidden_div"
-						style="display: none;">
+					<div class="col-md-6 pull-right"
+						ng-show="submission.lkpPreviousQuestionId == 1501">
 						<div class="form-group">
 							<label for="report_caseNo"><span class="field-name">Case
 									Number</span> </label> <input class="form-control" id="report_caseNo"
@@ -195,10 +200,7 @@
 						</div>
 					</div>
 				</div>
-
-
 			</div>
-
 
 			<div class="submitter">
 				<h2>Who is submitting - Section 2</h2>
