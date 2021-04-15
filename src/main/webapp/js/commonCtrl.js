@@ -986,6 +986,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainHazard',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainHazard.html'};
 		});
+angular.module('commonCtrl').directive('commonDocumentsMainBrowseButtonHazard',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMain_BrowseButtonHazard.html'};
+		});
 angular.module('commonCtrl').directive('commonDocumentsMainClaim',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainClaim.html'};
