@@ -165,109 +165,75 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstSex = [
 		{"id": "52392", "name": "Female"},
 		{"id": "52393", "name": "Male"},
-		{"id": "616902", "name": "Other"}
+		{"id": "545672", "name": "Not Report"},
+		{"id": "616902", "name": "Other"},
+		{"id": "545671", "name": "Unknown"}
 		];
 
 	$scope.lstSexF = [
 		{"id": "52392", "name": "Femme"},
 		{"id": "52393", "name": "Homme"},
-		{"id": "616902", "name": "Autre"}
+		{"id": "545672", "name": "Non déclaré"},
+		{"id": "616902", "name": "Autre"},
+		{"id": "545671", "name": "Inconnu"}
 		];
 
 	$scope.lstIncidentType = [
-		{"id": "52128", "name": "No Injury"},
-		{"id": "52122", "name": "Serious Injury"},
-		{"id": "52123", "name": "Injury"},
 		{"id": "52121", "name": "Death"},
-		{"id": "52124", "name": "Product Defect"},
+		{"id": "52128", "name": "Incident, No Injury"},
 		{"id": "52125", "name": "Incorrect/Insufficient Information"},
-		{"id": "52126", "name": "Recalled product(s)"},
+		{"id": "52123", "name": "Injury"},
+		{"id": "52124", "name": "Product Defect"},
 		{"id": "52127", "name": "Property Damage"},
-		{"id": "52129", "name": "Other"}
+		{"id": "52126", "name": "Recall"}
 		];
 
 	$scope.lstIncidentTypeF = [
 		{"id": "52121", "name": "Mort"},
-		{"id": "52122", "name": "Blessure grave"},
+		{"id": "52128", "name": "Incident sans dommage"},
+		{"id": "52125", "name": "Information inexacte ou insuffisante"},
 		{"id": "52123", "name": "Blessure"},
 		{"id": "52124", "name": "Défectuosité du produit"},
-		{"id": "52125", "name": "Information inexacte ou insuffisante"},
-		{"id": "52126", "name": "Rappel"},
 		{"id": "52127", "name": "Dommages matériaux"},
-		{"id": "52128", "name": "Incident sans dommage"},
-		{"id": "52129", "name": "Autre"}
+		{"id": "52126", "name": "Rappel"}
 		];
 
 	$scope.lstInjury = [
-//		{"id": "52135", "name": "No Injury"},
-//		{"id": "52136", "name": "Amputation"},
-		{"id": "52138", "name": "Bruise"},
-		{"id": "52139", "name": "Burn"},
-//		{"id": "52151", "name": "Choking"},
-//		{"id": "52140", "name": "Concussion"},
-		{"id": "52141", "name": "Cut"},
-//		{"id": "52144", "name": "Dislocation"},
-//		{"id": "52145", "name": "Drowning"},
-//		{"id": "52146", "name": "Electric Shock"},
-//		{"id": "52137", "name": "Fracture"},
-		{"id": "511050", "name": "Irritation or Allergic reaction"},
-//		{"id": "52152", "name": "Ingested Object"},
-//		{"id": "52148", "name": "Internal Organ Injury"},
-//		{"id": "52147", "name": "Piercing/puncturing/penetration"},
-		{"id": "52153", "name": "Poisoning"},
-//		{"id": "52157", "name": "Strain / Sprain"},
-//		{"id": "52149", "name": "Strangulation"},
-//		{"id": "511051", "name": "Suffocation"},
-		{"id": "52158", "name": "Other"},
-		{"id": "640901", "name": "Unknown"}
+		{"id":"52138", "name":"Bruise"},
+		{"id":"52139", "name":"Burn"},
+		{"id":"52141", "name":"Cut"},
+		{"id":"511050", "name":"Irritation or allergic reaction"},
+		{"id":"52158", "name":"Other"},
+		{"id":"52153", "name":"Poisoning"},
+		{"id":"640901", "name":"Unknown"}
 		];
 
 	$scope.lstInjuryF = [
-//		{"id": "52135", "name": "Aucune blessure"},
-//		{"id": "52136", "name": "Amputation"},
-		{"id": "52139", "name": "Brûlure"},
-//		{"id": "52146", "name": "Choc électrique"},
-//		{"id": "52140", "name": "Commotion"},
-		{"id": "52141", "name": "Coupure"},
-		{"id": "52138", "name": "Ecchymose"},
-		{"id": "52153", "name": "Empoisonnement"},
-//		{"id": "52151", "name": "Étouffement"},
-//		{"id": "52149", "name": "Étranglement"},
-//		{"id": "52157", "name": "Foulure, entorse"},
-//		{"id": "52137", "name": "Fracture"},
-		{"id": "511050", "name": "Réaction allergique ou irritation"},
-//		{"id": "52148", "name": "Lésion d'organe interne"},
-//		{"id": "52144", "name": "Luxation"},
-//		{"id": "52145", "name": "Noyade"},
-//		{"id": "52152", "name": "Objet ingéré"},
-//		{"id": "52147", "name": "Perçage, perforation, pénétration"},
-//		{"id": "511051", "name": "Suffocation"},
-		{"id": "52158", "name": "Autre"},
-		{"id": "640901", "name": "Inconnu"}
+		{"id":"52138", "name":"Ecchymose"},
+		{"id":"52139", "name":"Brûlure"},
+		{"id":"52141", "name":"Coupe"},
+		{"id":"511050", "name":"Irritation ou réaction allergique"},
+		{"id":"52158", "name":"Autre  ou  non spécifié"},
+		{"id":"52153", "name":"Empoisonnement"},
+		{"id":"640901", "name":"Inconnue"}
 		];
 
 	$scope.lstTreatment = [
-		{"id": "52299", "name": "None"},
-		{"id": "52305", "name": "Hospital-Other"},
-		{"id": "52304", "name": "Hospital-Emergency Room"},
 		{"id": "52303", "name": "Family Doctor"},
-		{"id": "52300", "name": "First Aid"},
-		{"id": "52301", "name": "Provincial Health Care Info Service"},
-		{"id": "52302", "name": "Poison Control Centre"},
-		{"id": "52306", "name": "Other Medical Professional"},
+		{"id": "52300", "name": "First aid or over the counter drugs"},
+		{"id": "52304", "name": "Emergency Department"},
+		{"id": "52305", "name": "Hospital Admission"},
+		{"id": "52299", "name": "None"},
 		{"id": "52307", "name": "Other"},
 		{"id": "52308", "name": "Unknown"}
 		];
 
 	$scope.lstTreatmentF = [
-		{"id": "52299", "name": "Aucun"},
-		{"id": "52305", "name": "Autre service d'un hôpital"},
-		{"id": "52306", "name": "Autre professionnel de la santé"},
-		{"id": "52302", "name": "Centre anti-poison"},
 		{"id": "52303", "name": "Médecin de famille"},
-		{"id": "52300", "name": "Premiers soins"},
-		{"id": "52301", "name": "Service infosanté provincial"},
-		{"id": "52304", "name": "Urgence d'un hôpital"},
+		{"id": "52300", "name": "Premiers soins ou médicaments en vente libre"},
+		{"id": "52304", "name": "Département d'urgence"},
+		{"id": "52305", "name": "Admission à l'hôpital"},
+		{"id": "52299", "name": "Aucun"},
 		{"id": "52307", "name": "Autre"},
 		{"id": "52308", "name": "Inconnu"}
 		];
@@ -280,67 +246,55 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "51582", "name": "All parts of the body"},
 		{"id": "51597", "name": "Unknown"}
 	];
-	
 	$scope.lstBodyCategoryF = [
 		{"id": "640902", "name": "Haut du corps"},
 		{"id": "640903", "name": "Bas du corps"},
 		{"id": "51592", "name": "Interne"},
 		{"id": "51581", "name": "Multiples parties du corps"},
-		{"id": "51582", "name": "Toutes les parties du corps"},
-		{"id": "51597", "name": "Inconnu"}
+		{"id": "51582", "name": "Toutes les parties du corps"},
+		{"id": "51597", "name": "Pas enregistré"}
 	];
-	
 	$scope.lstBodyPart = [
-		{"id": "51592", "name": "Internal (use with aspiration and ingestion)", "part": "640902"},
-		{"id": "51588", "name": "Face (including eyelid, eye area and nose)", "part": "640902"},
-		{"id": "51587", "name": "Eyeball", "part": "640902"},
-		{"id": "51585", "name": "Ear", "part": "640902"},
-		{"id": "51595", "name": "Mouth", "part": "640902"},
-		{"id": "51596", "name": "Neck", "part": "640902"},
-		{"id": "51601", "name": "Trunk", "part": "640902"},
-		{"id": "51599", "name": "Shoulder (including clavicle, collarbone)", "part": "640902"},
-		{"id": "51584", "name": "Arm", "part": "640902"},
-		{"id": "51586", "name": "Elbow", "part": "640902"},
-		{"id": "51602", "name": "Wrist", "part": "640902"},
-		{"id": "51591", "name": "Hand", "part": "640902"},
-		{"id": "51589", "name": "Finger", "part": "640902"},
-		{"id": "640904", "name": "Head", "part": "640902"},
+		{"id": "51583", "name": "Ankle", "part": "lowerBody"},
+		{"id": "51584", "name": "Arm", "part": "upperBody"},
+		{"id": "51585", "name": "Ear", "part": "upperBody"},
+		{"id": "51586", "name": "Elbow", "part": "upperBody"},
+		{"id": "51587", "name": "Eyeball", "part": "upperBody"},
+		{"id": "51588", "name": "Face", "part": "upperBody"},
+		{"id": "51589", "name": "Finger", "part": "upperBody"},
+		{"id": "51590", "name": "Foot", "part": "lowerBody"},
+		{"id": "51591", "name": "Hand", "part": "upperBody"},
+		{"id": "51593", "name": "Knee", "part": "lowerBody"},
+		{"id": "51594", "name": "Leg", "part": "lowerBody"},
+		{"id": "51595", "name": "Mouth", "part": "upperBody"},
+		{"id": "51596", "name": "Neck", "part": "upperBody"},
+		{"id": "51598", "name": "Pubic Region", "part": "lowerBody"},
+		{"id": "51599", "name": "Shoulder", "part": "upperBody"},
+		{"id": "51600", "name": "Toe", "part": "lowerBody"},
+		{"id": "51601", "name": "Trunk", "part": "upperBody"},
+		{"id": "51602", "name": "Wrist", "part": "upperBody"}
 
-		{"id": "51594", "name": "Leg", "part": "640903"},
-		{"id": "51598", "name": "Pubic Region", "part": "640903"},
-		{"id": "51593", "name": "Knee", "part": "640903"},
-//		{"id": "51581", "name": "25-50% of body"},
-//		{"id": "51582", "name": "All parts of the body"},
-		{"id": "51583", "name": "Ankle", "part": "640903"},
-		{"id": "51590", "name": "Foot", "part": "640903"},
-		{"id": "51600", "name": "Toe", "part": "640903"},
-//		{"id": "51597", "name": "Not Recorded"}
 		];
 
 	$scope.lstBodyPartF = [
-//		{"id": "51581", "name": "25-50% Du corps"},
-//		{"id": "51582", "name": "Toutes les parties du corps"},
-		{"id": "51595", "name": "Bouche", "part": "640902"},
-		{"id": "51584", "name": "Bras", "part": "640902"},        
-		{"id": "51583", "name": "Cheville", "part": "640903"},
-		{"id": "51596", "name": "Cou", "part": "640902"},
-		{"id": "51586", "name": "Coude", "part": "640902"},
-		{"id": "51589", "name": "Doigt", "part": "640902"},
-		{"id": "51599", "name": "Épaule (y compris la clavicule)", "part": "640902"},
-		{"id": "51593", "name": "Genou", "part": "640903"},
-		{"id": "51587", "name": "Globe oculaire", "part": "640902"},
-		{"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)", "part": "640902"},
-		{"id": "51594", "name": "Jambe", "part": "640903"},
-		{"id": "51591", "name": "Main", "part": "640902"},
-		{"id": "51585", "name": "Oreille", "part": "640902"},
-		{"id": "51600", "name": "Orteil", "part": "640903"},
-		{"id": "51590", "name": "Pied", "part": "640903"},
-		{"id": "51602", "name": "Poignet", "part": "640902"},
-		{"id": "51598", "name": "Région pubienne", "part": "640903"},
-		{"id": "51601", "name": "Tronc", "part": "640902"},
-		{"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupières et le nez)", "part": "640902"},
-		{"id": "640902", "name": "Tête", "part": "640902"}
-//		{"id": "51597", "name": "Pas enregistré"}
+		{"id": "51583", "name": "Cheville", "part": "lowerBody"},
+		{"id": "51584", "name": "Bras", "part": "upperBody"},        
+		{"id": "51585", "name": "Oreille", "part": "upperBody"},
+		{"id": "51586", "name": "Coude", "part": "upperBody"},
+		{"id": "51587", "name": "Globe oculaire", "part": "upperBody"},
+		{"id": "51588", "name": "Visage", "part": "upperBody"},
+		{"id": "51589", "name": "Doigt", "part": "upperBody"},
+		{"id": "51590", "name": "Pied", "part": "lowerBody"},
+		{"id": "51591", "name": "Main", "part": "lowerBody"},
+		{"id": "51593", "name": "Genou", "part": "lowerBody"},
+		{"id": "51594", "name": "Jambe", "part": "lowerBody"},
+		{"id": "51595", "name": "Bouche", "part": "upperBody"},
+		{"id": "51596", "name": "Cou", "part": "upperBody"},
+		{"id": "51598", "name": "Région pubienne", "part": "lowerBody"},
+		{"id": "51599", "name": "Épaule", "part": "upperBody"},
+		{"id": "51600", "name": "Orteil", "part": "lowerBody"},
+		{"id": "51601", "name": "Tronc", "part": "upperBody"},
+		{"id": "51602", "name": "Poignet", "part": "upperBody"}
 		];
 
 	$scope.lstDocumentTypes = [        
@@ -402,83 +356,86 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	// Consumer
 
 	$scope.lstRelationshipTypes = [
-		{"id": "546553", "name": "Self"},
 		{"id": "545696", "name": "My Child"},
-		{"id": "545698", "name": "My Parent"},
-		{"id": "545695", "name": "My Spouse"},
-		{"id": "546551", "name": "Other Relative"},
-		{"id": "545697", "name": "My Friend/Neighbour/Co-worker"},
-		{"id": "546552", "name": "Professional Relationship (client, student, patient)"},
-		{"id": "545699", "name": "No Relationship"}
+		{"id": "545699", "name": "No Relationship"},
+		{"id": "546551", "name": "Other"},
+		{"id": "546552", "name": "My parent, spouse or other relative"},
+		{"id": "546553", "name": "Myself"}
 		];
 
 	$scope.lstRelationshipTypesF = [
-		{"id": "546553", "name": "Personne elle-même"},
-		{"id": "545697", "name": "Mon ami ou voisin ou collègue"},
-		{"id": "545695", "name": "Mon conjoint"},
 		{"id": "545696", "name": "Mon enfant"},
-		{"id": "545698", "name": "Mes parents"},
-		{"id": "546551", "name": "Autre personne apparentée"},
-		{"id": "546552", "name": "Relations professionnelles (client, étudiants, patients)"},
-		{"id": "545699", "name": "Aucune relation"}
+		{"id": "545699", "name": "Aucune relation"},
+		{"id": "546551", "name": "Autre"},
+		{"id": "546552", "name": "Mon parent, conjoint, ou autre personne apparentée"},
+		{"id": "546554", "name": "Déposant"}
 		];
 
 	$scope.lstPrdctFrmWhmConsumer = [
-		{"id": "52400", "name": "Received as gift or promotional item"},
-		{"id": "640905", "name": "Online"},
-		{"id": "640906", "name": "In-person"},
-		{"id": "52402", "name": "Other"},
-		{"id": "640907", "name": "Purchased used"},
-		{"id": "52397", "name": "Purchased new"}
-		];
+		{"id":"52402", "name":"Other"},
+		{"id":"52400", "name":"Promotional Item"},
+		{"id":"52397", "name":"Purchased New"},
+		{"id":"640905", "name":"Online"},
+		{"id":"640906", "name":"In-person"},
+		{"id":"640907", "name":"Purchased used"}		];
 
 	$scope.lstPrdctFrmWhmConsumerF = [
-		{"id": "52397", "name": "Achat neuf"},
-		{"id": "640905", "name": "En ligne"},
-		{"id": "640907", "name": "Achat usagé"},
-		{"id": "52400", "name": "Reçu en cadeau ou à titre d’article promotionnel"},
-		{"id": "640906", "name": "En personne"},
-		{"id": "52402", "name": "Autre"}
+		{"id":"52402", "name":"Autre"},
+		{"id":"52400", "name":"Article promotionnel"},
+		{"id":"52397", "name":"Achat neuf"},
+		{"id":"640905", "name":"En ligne"},
+		{"id":"640906", "name":"En personne"},
+		{"id":"640907", "name":"Acheté utilise"}
 		];
 
 	$scope.lstAwarePrograms = [
+		{"id": "941", "name": "CHECK Other"},
 		{"id": "937", "name": "Health Canada Website"},
-		{"id": "938", "name": "Other Web Search"},
 		{"id": "939", "name": "Health Care Professional"},
-		{"id": "940", "name": "Public Promotion e.g. Teddybear Picnic"},
-		{"id": "941", "name": "Other"}
+		{"id": "938", "name": "Other Web Search"},
+		{"id": "940", "name": "Public Promotion e.g. Teddybear Picnic"}
 		];
 
 	$scope.lstAwareProgramsF = [
-		{"id": "940", "name": "Activité de promotion publique"},
+		{"id": "941", "name": "Autre"},
+		{"id": "937", "name": "Site Web de Santé Canada"},
 		{"id": "939", "name": "Professionnel de la santé"},
 		{"id": "938", "name": "Recherche sur un autre site Web"},
-		{"id": "937", "name": "Site Web de Santé Canada"},
-		{"id": "941", "name": "Autre"}
+		{"id": "940", "name": "Activité de promotion publique"}
 		];
 
 	$scope.lstIncidentReportedTo = [
 		{"id": "52427", "name": "No"},
-		{"id": "52428", "name": "Yes - Manufacturer"},
-		{"id": "52429", "name": "Yes - Retailer"}
+		{"id": "52428", "name": "Manufacturer"},
+		{"id": "52429", "name": "Retailer"},
+		{"id": "640908", "name": "Yes"}
 		];
 
 	$scope.lstIncidentReportedToF = [
 		{"id": "52427", "name": "Non"},
-		{"id": "52428", "name": "Oui - fabricant"},
-		{"id": "52429", "name": "Oui - détaillant"}
+		{"id": "52428", "name": "Fabricant"},
+		{"id": "52429", "name": "Détaillant"},
+		{"id": "640908", "name": "Oui"}
 		];
 	$scope.lstDocumentTypesFd= [
 	    {"id": "531067", "name": "Response to Deficiency"},                
 	    {"id": "531068", "name": "Submission Package"}
 	];
 	$scope.lstProdNewUsed= [
-	    {"id": "purchasedNew", "name": "Purchased new"},                
-	    {"id": "purchasedUsed", "name": "Purchased used"}
+	    {"id": "52397", "name": "Purchased new"},                
+	    {"id": "640907", "name": "Purchased used"}
+	];
+	$scope.lstProdNewUsedF= [
+	    {"id": "52397", "name": "Achat neuf"},                
+	    {"id": "640907", "name": "Acheté utilise"}
 	];
 	$scope.lstPreferredMethods= [
 	    {"id": "email", "name": "Email"},                
 	    {"id": "phone", "name": "Telephone"}
+	];
+	$scope.lstPreferredMethodsF= [
+	    {"id": "email", "name": "Courriel"},                
+	    {"id": "phone", "name": "Nº de téléphone"}
 	];
 	
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
@@ -625,6 +582,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.form={};
 			$scope.submitter={}; 
 			$scope.productLabel={};
+			$scope.whereGotPrdct={};
 			//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 
 			//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -739,6 +697,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				var language = $( "html" ).attr("lang");
 
 				$scope.saveHiddenFieldValues();
+				for(var i = 0 ; i < $scope.incident.affectedPersons.affectedPerson.length; i++){
+					if($scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
+							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
+							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
+						$scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
+					}
+				}
 				commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
 						$scope.exportExclusions,
 						$scope.nameSpace, $scope)

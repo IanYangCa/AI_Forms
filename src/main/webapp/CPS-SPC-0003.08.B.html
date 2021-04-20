@@ -19,7 +19,8 @@
 
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Consumer Product Incident Report - Form for Industry</title>
+<title>Cosmetic or Consumer Product Incident Report - Form for
+	Consumer</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
@@ -80,8 +81,8 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Consumer Product Incident Report - Form for Industry</h1>
-	<div class="wb-frmvld" data-common-message-display data-set-text-consum>
+	<h1 property="name" id="wb-cont">Consumer incident reporting form</h1>
+	<div class="wb-frmvld" data-common-message-display data-set-text-consum-prod>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
@@ -90,15 +91,14 @@
 					us monitor and improve the safety of products in Canada.</small>
 			</p>
 			
-			<p>
-				<button class="btn btn-primary" type="button" data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false" aria-controls="collapsePrivacyNotice">
+			<div>
+				<h2>
 				    Privacy Notice Statement
-			  	</button>
-			</p>
-			<div class="collapse" id="collapsePrivacyNotice">
+			  	</h2>
+			</div>
+			<div>
 			  <div class="card card-body">
     			<div>
-					<h3>Privacy notice</h3>
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span
 							class="field-name">I authorize Health Canada to release my
@@ -124,10 +124,14 @@
 						</div>
 					</fieldset>
 				</div>
-				<div class="form-group">
+				<div>
+					<p data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false">
+						<mark><u>Privacy Notice</u></mark>
+					</p>
+				</div>
+				<div class="form-group collapse" aria-expanded="false" id="collapsePrivacyNotice">
 					<p>
-						<small>Under the <abbr
-							title="Canada Consumer Product Safety Act ">CCPSA</abbr>
+						<small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr>
 							manufacturers, importers and sellers of a consumer product for
 							commercial purposes are required to provide information regarding
 							any incident related to the product. The information is being
@@ -203,7 +207,7 @@
 				</div>
 
 				<div class="panel panel-primary"
-					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index; incidentPersonIdx=$index; incidentAffectedPerson = affectedPerson;"
+					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index; incidentPersonIdx=$index;"
 					data-on-finish-render-affected-persons>
 					<div class="panel-heading">
 						<h3 class="panel-title">Person {{$index + 1}}</h3>
@@ -223,10 +227,10 @@
 									<textarea class="form-control word-wrap hidden-print"
 										data-msd-elastic id="incident_incidentDescription"
 										name="incident_incidentDescription"
-										data-ng-model="incident.incidentDescription" data-ng-trim="false"
+										data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
 										required
 										aria-multiline="true" rows="5" cols="150" maxlength="2000"
-										data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
+										data-ng-change="copyText(affectedPerson.incidentDescription, 'incident_incidentDescription')">
                                                              </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -357,21 +361,19 @@
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
 											data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
-											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: '640903': true">{{item.name}}</option>
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
 										</select> 
 										<select class="form-control"
 											id="affectedPerson_lkpBodyPartId_{{$index}}"
 											name="affectedPerson_lkpBodyPartId_{{$index}}"
 											data-ng-model="affectedPerson.lkpBodyPartId"
 											data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
-											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: '640902': true">{{item.name}}</option>
+											 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
 										</select>
 									</div>
 								</div>
 							</div>
 						</div>
-						
-						<!--  
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
@@ -393,19 +395,17 @@
 								</fieldset>
 							</div>
 						</div>
-						-->
-						
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="affectedPerson_ageRange_{{$index}}"><span
-										class="field-name">Age (0-130)</span></label> <input
-										class="form-control" type="number"
+										class="field-name">Age (0-130)</span>x{{affectedPerson.ageRange}}x</label> 
+									<input class="form-control" type="number"
 										id="affectedPerson_ageRange_{{$index}}"
 										name="affectedPerson_ageRange_{{$index}}"
 										data-ng-model="affectedPerson.ageRange"
 										data-ng-change="resetAgeInMonthsAndYears($index)" placeholder=""
-										min=0 max=130 onkeypress="return noEnter(event)" />
+										min="0" max="130" onkeypress="return noEnter(event)" />
 								</div>
 								<div class="form-group" data-ng-if="affectedPerson.ageRange < 4">
 									<label for="affectedPerson_ageMths_temp_{{$index}}">
@@ -421,7 +421,7 @@
 							</div>
 						</div>
 						<div
-							data-ng-if="incident.totalAffectedPersons.size > 1">
+							data-ng-if="$index > 0">
 							<button type="button" data-ng-disabled="isAutoFill"
 								class="btn btn-lg btn-danger pull-right"
 								confirm-click="deleteAffectedPerson($index)"
@@ -589,7 +589,7 @@
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="product_certification"
 									name="product_certification" data-ng-model="product.certification"
-									maxlength="50"
+									maxlength="50" rows="1" cols="60"
 									data-ng-change="copyText(product.certification, 'product_certification')">
                          		</textarea>
 								<div class="panel panel-default visible-print">
@@ -763,17 +763,17 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="whereGotPrdct_website"><span
+								<label for="productLabel_website"><span
 									class="field-name">Website</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="whereGotPrdct_website"
-									name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
+									data-msd-elastic id="productLabel_website"
+									name="productLabel_website" data-ng-model="productLabel.website"
 									rows="1" cols="60" maxlength="50"
-									data-ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
+									data-ng-change="copyText(productLabel.website, 'productLabel_website')">
 	                             </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
-										<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
+										<p id="productLabel_website_txt" class="visible-print">{{productLabel.website}}</p>
 									</div>
 								</div>
 							</div>
@@ -844,13 +844,13 @@
 									name="whereGotPrdct_lkpContactContextId"
 									data-ng-model="whereGotPrdct.lkpContactContextId" required>
 									<option value=""></option>
-									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 					</div>
 
 							<div class="form-group"
-								data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
+								data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
 								<fieldset class="chkbxrdio-grp">
 									<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
 									<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
@@ -1095,7 +1095,7 @@
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" rows="1" cols="60"
-								maxlength="50"
+								maxlength="50" placeholder="First name and last name"
 								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
                       		</textarea>
 							<div class="panel panel-default visible-print">
@@ -1397,7 +1397,7 @@
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
-	<script src="js/commonCtrlProd.js"></script>
+	<script src="js/commonCtrl.js"></script>
 	<script src="js/consumerCtrlProd.js"></script>
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
@@ -1415,12 +1415,9 @@
 
 							//validateWhereGotPrdctContactContext("This field is required when this section is completed.");
 							var language = $("html").attr("lang");
-							validateNumberYearCPS('age_validation_year_CPS',
-									language);
-							validateNumberMonth('age_validation_month_CPS',
-									language);
-							validateNumberAffectedPersons(
-									'numAffectedPers_validation_CPS', language);
+//							validateNumberYearCPS('age_validation_year_CPS', language);
+							validateNumberMonth('age_validation_month_CPS', language);
+//							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
 						});
 	</script>
