@@ -19,14 +19,11 @@
 
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Formulaire pour soumettre des documents additionnels à
-	Santé Canada</title>
+<title>Formulaire d'enquête</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="dcterms.title"
-	content="Formulaire pour soumettre des documents additionnels à Santé Canada" />
-<meta name="dcterms.description"
-	content="Formulaire pour soumettre des documents additionnels à Santé Canada">
+<meta name="dcterms.title" content="Formulaire d'enquête" />
+<meta name="dcterms.description" content="Formulaire d'enquête">
 <meta name="dcterms.subject"
 	content="Des soumissions additionnelles à la Direction des aliments peuvent inclure la documentation pour les Aliments nouveaux, les Préparations pour nourrissons et les Additifs alimentaires. Le programme Produits de santé comprend des médicaments pour usage humain et vétérinaire, des produits biologiques et des thérapies génétiques, des produits radiopharmaceutiques, des matériels médicaux et des produits de santé naturels. Le programme de la sécurité des produits de consommation comprend les cosmétiques et les produits de consommation tels que les jouets, les vêtements, les articles pour la maison (comme les appareils ménagers et les meubles), les articles de sport ou de loisirs, etc." />
 <meta name="dcterms.creator"
@@ -151,26 +148,31 @@
 					</div>
 
 
-					<div class="col-md-6 pull-right" ng-if="submission.prgrmId!=null">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
-
-							<label for="submission_lkpProgrammeId" class="required"><span
+							<label for="submission_lkpCaseSubtypeId" class="required"><span
 								class="field-name"> L'enquête est considéré comme une </span> <strong
 								class="required">(obligatoire)</strong></label>
-							<div ng-show="submission.prgrmId == 2">
-								<select class="form-control" id="submission_lkpProgrammeId"
-									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId">
+							<div ng-show="submission.prgrmId==NULL">
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
+									<option value="">Sélectionez Programme</option>
+								</select>
+							</div>
+							<div ng-show="submission.prgrmId==2">
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Sélectionez Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdFoodF"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div ng-show="submission.prgrmId != 2">
-								<select class="form-control" id="submission_lkpProgrammeId"
-									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId"
-									ng-if="submission.prgrmId != 2">
+							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==3 || submission.prgrmId==6)">
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Sélectionez Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdOtherF"
 										value="{{obj.id}}">{{obj.name}}</option>
@@ -199,8 +201,8 @@
 
 					</div>
 
-					<div class="col-md-6 pull-right" id="hidden_div"
-						style="display: none;">
+					<div class="col-md-6 pull-right"
+						ng-show="submission.lkpPreviousQuestionId == 1501">
 						<div class="form-group">
 							<label for="report_caseNo"><span class="field-name">Nº
 									de cas</span> </label> <input class="form-control" id="report_caseNo"

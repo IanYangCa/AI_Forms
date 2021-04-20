@@ -19,13 +19,13 @@
 
 <meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Form for Submitting Additional Documents to Health Canada</title>
+<title>Enquiry Form</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
-	content="Form for submitting additional documents to Health Canada" />
+	content="Enquiry Form" />
 <meta name="dcterms.description"
-	content="Form for submitting additional documents to Health Canada" />
+	content="Enquiry Form" />
 <meta name="dcterms.subject"
 	content="Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives. The Health Products Programme includes human and veterinary drugs, biologic and genetic therapies, radio-pharmaceuticals, medical devices, and natural health products." />
 <meta name="dcterms.creator"
@@ -143,29 +143,29 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
-							<label for="submission_lkpProgrammeId" class="required"><span
+							<label for="submission_lkpCaseSubtypeId" class="required"><span
 								class="field-name"> My inquiry is considered as a </span> <strong
 								class="required">(required)</strong></label>
 							<div ng-show="submission.prgrmId==NULL">
-								<select class="form-control" id="submission_lkpProgrammeId"
-									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId" required>
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Select Programme</option>
 								</select>
 							</div>
 							<div ng-show="submission.prgrmId==2">
-								<select class="form-control" id="submission_lkpProgrammeId"
-									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId" required>
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Select Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdFood"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==3 || submission.prgrmId==6)">
-								<select class="form-control" id="submission_lkpProgrammeId"
-									name="submission_lkpProgrammeId"
-									ng-model="submission.lkpProgrammeId" required>
+								<select class="form-control" id="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId"
+									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Select Programme</option>
 									<option ng-repeat="obj in lstProgrammeIdOther"
 										value="{{obj.id}}">{{obj.name}}</option>

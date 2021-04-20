@@ -420,10 +420,10 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 
 			if(language=="en")
 			{
-				$scope.formTitle="Form for Submitting Additional Documents to Health Canada";
+				$scope.formTitle="Enquiry Form";
 				$scope.submitTitleInsertVal="How to submit your Additional Documents - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Form for Submitting Additional Documents to Health Canada";
+				$scope.uploadSideBtnMsg="Enquiry Form";
 				$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
 				$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
 				//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
@@ -455,10 +455,10 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			}
 			else if(language=="fr")
 			{
-				$scope.formTitle="Formulaire pour soumettre des documents additionnels à Santé Canada";
+				$scope.formTitle="Formulaire d'enquête";
 				$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Formulaire pour soumettre des documents additionnels à Santé Canada";
+				$scope.uploadSideBtnMsg="Formulaire d'enquête";
 				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
 				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 6";
