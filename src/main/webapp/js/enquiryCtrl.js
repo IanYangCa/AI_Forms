@@ -304,7 +304,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//START OF SUBMISSION AND FORM
 	$scope.submission={};
 	$scope.form={};
-	$scope.report={};
 	$scope.submitter={};
 	//END OF SUBMISSION AND FORM
 
@@ -332,6 +331,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	//----------------------------START TRANSPORT LIST---------------------------------------------------------------------------
 
+	$scope.lstReportTypes = [
+		{"id": "52386", "name": "No"},
+		{"id": "52387", "name": "Yes"}
+		];
+
+	$scope.lstReportTypesF = [
+		{"id": "52386", "name": "Non"},
+		{"id": "52387", "name": "Oui"}
+		];
+
 	$scope.documentTypeMessagesArray = [                           
 		{"id": "1", "name": "The Programme value was changed. This has reset the document type selection previously made. Please select a Document Type.", "title":"WARNING"},
 		{"id": "2", "name": "Please select a Programme.", "title":"WARNING"}]; 
@@ -342,15 +351,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstPrograms= [
 		{"id": "1", "name": "Consumer Product Safety"},      
 		{"id": "2", "name": "Food Directorate"},
-		{"id": "3", "name": "Health Products"},
-		{"id": "6", "name": "WHMB"}
+		{"id": "6", "name": "Workplace Hazardous Products"}
 		];
 
 	$scope.lstProgramsF= [
 		{"id": "2", "name": "Direction des aliments"},
-		{"id": "3", "name": "Produits de santé"},
 		{"id": "1", "name": "Sécurité des produits de consommation"},
-		{"id": "6", "name": "HMIRA"}
+		{"id": "6", "name": "Produits dangereux en milieu de travail"}
 		];
 
 	$scope.lstReleaseInfo= [
@@ -373,15 +380,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1502", "name": "Non"}
 		]; 
 
-	$scope.lstPrevQues= [
-		{"id": "1501", "name": "Yes"},                
-		{"id": "1502", "name": "No"}
-		];
-
-	$scope.lstPrevQuesF= [
-		{"id": "1501", "name": "Oui"},
-		{"id": "1502", "name": "Non"}
-		];
 
 	$scope.lstProgrammeIdFood= [
 		{"id": "604150", "name": "General food directorate"},
@@ -573,6 +571,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	//----------------------------END OF LIST----------------------------------------------------------------------------------------
 
+	//----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+
+	$scope.report = {};
+
+	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
+	// when the report type is "Yes".
+	// Reset it when the report type is "No".
+	$scope.populateCaseNumber = function (value) {
+		if ((value != null) && (value == 52387)) {
+			// Report type: "Yes".
+			$scope.report.caseNo = $scope.form.assignCaseNo;
+		} else {
+			// Report type: "No".
+			$scope.report.caseNo = "";
+		}
+	};
+
+	// Set the default value to the report type.
+	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
+	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
+
 	//----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 	$scope.exportSections = ['form',
 		'report',
@@ -644,8 +663,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.submission.lkpCaseTypeId=629903;
 		$scope.submission.subjectDefId=1;
 		$scope.submission.lkpSubmissionTypeId=1534;
-		$scope.report.lkpPurposeId=545628;
-		$scope.report.lkpReportTypeId=52387;
 		$scope.submitter.lkpContactContextId=51752;
 	}
 

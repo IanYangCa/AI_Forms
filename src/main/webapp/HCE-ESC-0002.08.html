@@ -169,7 +169,8 @@
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==3 || submission.prgrmId==6)">
+							<div
+								ng-show="(submission.prgrmId==1 || submission.prgrmId==6)">
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
@@ -188,24 +189,24 @@
 					<div class="col-md-6 pull-left">
 
 						<div class="form-group">
-							<label for="submission_lkpPreviousQuestionId" class="required"><span
+							<label for="report_lkpReportTypeId" class="required"><span
 								class="field-name"> S'agit-il d'un suivi d'une enquête
-									préexistante?</span> <strong class="required">(obligatoire)</strong></label> <select
-								class="form-control" id="submission_lkpPreviousQuestionId"
-								name="submission_lkpPreviousQuestionId"
-								ng-model="submission.lkpPreviousQuestionId">
+									préexistante? </span> <strong class="required">(obligatoire)</strong></label>
+							<select class="form-control" id="report_lkpReportTypeId"
+								name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId"
+								ng-options="reportType.id as reportType.name for reportType in lstReportTypesF"
+								ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
 								<option value="">Sélectionnez oui ou non</option>
-								<option ng-repeat="obj in lstPrevQuesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 
 					</div>
 
-					<div class="col-md-6 pull-right"
-						ng-show="submission.lkpPreviousQuestionId == 1501">
-						<div class="form-group">
-							<label for="report_caseNo"><span class="field-name">Nº
-									de cas</span> </label> <input class="form-control" id="report_caseNo"
+					<div class="col-md-6 pull-right">
+						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
+							<label for="report_caseNo" class="required"><span
+								class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" id="report_caseNo"
 								name="report_caseNo" ng-model="report.caseNo" type="text"
 								placeholder="ex.2014-000001" maxlength="11"
 								onkeypress="return noEnter(event)" />

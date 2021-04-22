@@ -22,10 +22,8 @@
 <title>Enquiry Form</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="dcterms.title"
-	content="Enquiry Form" />
-<meta name="dcterms.description"
-	content="Enquiry Form" />
+<meta name="dcterms.title" content="Enquiry Form" />
+<meta name="dcterms.description" content="Enquiry Form" />
 <meta name="dcterms.subject"
 	content="Consumer Product Safety Progamme includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.Additional submissions to the Food Directorate may include documentation for novel foods, infant formula, or food additives. The Health Products Programme includes human and veterinary drugs, biologic and genetic therapies, radio-pharmaceuticals, medical devices, and natural health products." />
 <meta name="dcterms.creator"
@@ -162,7 +160,8 @@
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==3 || submission.prgrmId==6)">
+							<div
+								ng-show="(submission.prgrmId==1 || submission.prgrmId==6)">
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
@@ -178,22 +177,22 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submission_lkpPreviousQuestionId" class="required"><span
+							<label for="report_lkpReportTypeId" class="required"><span
 								class="field-name"> Is this question a follow up to a
 									previous case? </span> <strong class="required">(required)</strong></label> <select
-								class="form-control" id="submission_lkpPreviousQuestionId"
-								name="submission_lkpPreviousQuestionId"
-								ng-model="submission.lkpPreviousQuestionId">
+								class="form-control" id="report_lkpReportTypeId"
+								name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId"
+								ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
+								ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
 								<option value="">Select Yes or No</option>
-								<option ng-repeat="obj in lstPrevQues" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right"
-						ng-show="submission.lkpPreviousQuestionId == 1501">
-						<div class="form-group">
-							<label for="report_caseNo"><span class="field-name">Case
-									Number</span> </label> <input class="form-control" id="report_caseNo"
+					<div class="col-md-6 pull-right">
+						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
+							<label for="report_caseNo" class="required"><span
+								class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
+							<input class="form-control" id="report_caseNo"
 								name="report_caseNo" ng-model="report.caseNo" type="text"
 								placeholder="ex.2014-000001" maxlength="11"
 								onkeypress="return noEnter(event)" />
