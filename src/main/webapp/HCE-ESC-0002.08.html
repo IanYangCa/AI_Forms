@@ -169,8 +169,7 @@
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div
-								ng-show="(submission.prgrmId==1 || submission.prgrmId==6)">
+							<div ng-show="(submission.prgrmId==1 || submission.prgrmId==6)">
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
@@ -208,8 +207,7 @@
 								class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
 							<input class="form-control" id="report_caseNo"
 								name="report_caseNo" ng-model="report.caseNo" type="text"
-								placeholder="ex.2014-000001" maxlength="11"
-								onkeypress="return noEnter(event)" />
+								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 
@@ -228,8 +226,7 @@
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_organizationName"
 								name="submitter_organizationName"
-								ng-model="submitter.organizationName"
-								placeholder="Nom de l'entreprise" rows="1" cols="60"
+								ng-model="submitter.organizationName" rows="1" cols="60"
 								maxlength="60"
 								ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
 	    			</textarea>
@@ -246,8 +243,7 @@
 									(numéro et rue)</span></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_address" name="submitter_address"
-								ng-model="submitter.address" placeholder="Adresse" rows="1"
-								cols="60" maxlength="100"
+								ng-model="submitter.address" rows="1" cols="60" maxlength="100"
 								ng-change="copyText(submitter.address, 'submitter_address')">
 	    				</textarea>
 							<div class="panel panel-default visible-print">
@@ -264,8 +260,7 @@
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_city" name="submitter_city"
-								ng-model="submitter.city" placeholder="Ville" rows="1" cols="60"
-								maxlength="50"
+								ng-model="submitter.city" rows="1" cols="60" maxlength="50"
 								ng-change="copyText(submitter.city, 'submitter_city')">
 	    			</textarea>
 							<div class="panel panel-default visible-print">
@@ -281,8 +276,7 @@
 								class="field-name">Code postal</span></label> <input
 								class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" ng-model="submitter.postalCode"
-								placeholder="Code postal" maxlength="10"
-								onkeypress="return noEnter(event)" />
+								maxlength="10" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
@@ -330,7 +324,7 @@
 									name="submitter_otherCountry" ng-model="submitter.otherCountry"
 									ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');"
-									placeholder="Pays" rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50">
                                 </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
@@ -351,7 +345,7 @@
 									ng-model="submitter.region"
 									ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
-									placeholder="Région" rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50">
                             </textarea>
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
@@ -370,8 +364,8 @@
 								class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_personName" name="submitter_personName"
-								ng-model="submitter.personName" required placeholder="Nom"
-								rows="1" cols="60" maxlength="50"
+								ng-model="submitter.personName" required rows="1" cols="60"
+								maxlength="50"
 								ng-change="copyText(submitter.personName, 'submitter_personName')">
 	    			</textarea>
 							<div class="panel panel-default visible-print">
@@ -388,8 +382,7 @@
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								msd-elastic id="submitter_email" name="submitter_email"
-								ng-model="submitter.email" placeholder="courriel@exemple.com"
-								rows="1" cols="60" maxlength="50"
+								ng-model="submitter.email" rows="1" cols="60" maxlength="50"
 								ng-change="copyText(submitter.email, 'submitter_email')">
                      </textarea>
 							<div class="panel panel-default visible-print">
@@ -407,8 +400,7 @@
 								class="field-name">Nº de téléphone (inclure l'indicatif
 									régional)</span><br> </label> <input class="form-control" type="tel"
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
-								ng-model="submitter.telephoneNumber"
-								placeholder="Nº de téléphone" maxlength="50" size="70"
+								ng-model="submitter.telephoneNumber" maxlength="50" size="70"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -418,8 +410,7 @@
 									de télécopieur (inclure l'indicatif régional)</span> </label> <input
 								class="form-control" type="tel" id="submitter_faxNumber"
 								name="submitter_faxNumber" ng-model="submitter.faxNumber"
-								placeholder="Nº de télécopieur" maxlength="50" size="70"
-								onkeypress="return noEnter(event)" />
+								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
@@ -502,8 +493,8 @@
 								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
 							<input class="form-control" type="text"
 								id="product_productBrandName" name="product_productBrandName"
-								ng-model="product.productBrandName" required placeholder="Sujet"
-								maxlength="100" onkeypress="return noEnter(event)" />
+								ng-model="product.productBrandName" required maxlength="100"
+								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
@@ -516,8 +507,8 @@
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="product_productDescription"
 								name="product_productDescription"
-								ng-model="product.productDescription" required
-								placeholder="Question" rows="10" cols="50" maxlength="1500">
+								ng-model="product.productDescription" required rows="10"
+								cols="50" maxlength="1500">
 	    			 </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
