@@ -382,8 +382,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 
 	$scope.lstProgrammeIdFood= [
-		{"id": "604150", "name": "General food directorate"},
-		{"id": "604151", "name": "Pre-Market Food Submission Enquiry"}
+		{"id": "644951", "name": "General Food Enquiry"},
+		{"id": "644950", "name": "Pre-Market Food Submission Enquiry"}
 		];
 
 	$scope.lstProgrammeIdOther= [
@@ -401,8 +401,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstProgrammeIdFoodF= [
-		{"id": "604150", "name": "Enquête générale sur les aliments"},
-		{"id": "604151", "name": "Demande de soumission d'aliments avant la mise en marché"}
+		{"id": "644951", "name": "Enquête sur des aliments"},
+		{"id": "644950", "name": "Enquête sur la préparation des demandes à soumettre à la Direction des aliments"}
 		];
 
 	$scope.lstProgrammeIdOtherF= [
