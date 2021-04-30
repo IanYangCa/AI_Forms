@@ -64,9 +64,9 @@
 			cdnEnv : "prod",
 			lngLinks : [ {
 				lang : "fr",
-				href : "HPP-PPD-0001.02.html",
+				href : "HPP-PPD-0002.08.html",
 				text : "Français"
-			} ],
+			} ]
 		//	breadcrumbs: [{
 		//		title: "Home",
 		//		href: "http://www.canada.ca/en/index.html"
@@ -94,38 +94,50 @@
 			</p>
 			<h2>Privacy Notice</h2>
 			<p>
-				<small>Under the Hazardous Material Information Review Act
+				
+				<p><small>Under the Hazardous Material Information Review Act
 					(HMIRA), suppliers of and employers using a hazardous product are
 					required to provide information to substantiate a claim for
 					exemption from disclosing confidential business information. The
 					information is being collected for the purpose of assessing and
 					mitigating risks to human health or safety from hazardous products.
 					Non-compliance with the provisions of the HMIRA may result in
-					enforcement action. <Br> Some of the information required may
+					enforcement action.</small>
+				</p>
+				<p> <small>Some of the information required may
 					be personal information as that term is defined under the Privacy
 					Act. The personal information requested in this submission is
 					collected under the authority of the Department of Health Act for
 					the purpose of informing a broad range of Health Canada's
 					activities in relation to promotion and preservation of health,
-					including monitoring trends. <Br> Personal information that
+					including monitoring trends.</small>
+				</p>
+				<p><small>Personal information that
 					you provide is protected under the provisions of the Privacy Act
 					which also authorizes the disclosure of personal information in
 					certain circumstances. The Privacy Act gives you the right to
-					access and/or to correct your personal information.
-				</small>
+					access and/or to correct your personal information.</small>
+				</p>
+				
 			</p>
 			<h2>Declaration</h2>
 			<p>
-				<small>Submission of a claim is a declaration that <Br>
-					(1) The submitter has authority to act on the claimant's behalf <Br>
-					(2) The claimant information in respect of which the exemption is
-					sought is confidential business information that meets the criteria
-					prescribed under paragraph 3(1) of the Hazardous Materials
-					Information Review Act (HMIRA). <Br> (3) Information
-					substantiating this claim is available to the claimant and will be
-					provided upon request.
-				</small>
+				<small>Submission of a claim is a declaration that </small>
 			</p>
+					<ol>
+						<li>The submitter has authority to act on the claimant's behalf
+						</li>
+						<li>The claimant information in respect of which the exemption is
+							sought is confidential business information that meets the criteria
+							prescribed under paragraph 3(1) of the Hazardous Materials
+							Information Review Act (HMIRA).
+						</li>
+						<li>Information
+							substantiating this claim is available to the claimant and will be
+							provided upon request.
+						</li>
+					</ol>
+				
 
 			<!-- 
 				*********************
@@ -140,7 +152,7 @@
 						<div class="form-group">
 							<label for="submitterType" class="required"><span
 								class="field-name">Claimant Type</span><strong class="required">(required)</strong></label>
-							<select class="form-control" id="submitterType" data-ng-change="alert(submitterType)"
+							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
 								<option hidden value="">Select Claimant Type</option>
 								<option data-ng-repeat="obj in lstSubmitterType" value="{{obj.id}}">{{obj.name}}</option>
@@ -168,7 +180,7 @@
 							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
-								placeholder="Business Number" rows="1" cols="60" maxlength="50"/>
+								placeholder="Business Number" maxlength="50"/>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -206,7 +218,7 @@
 						<div class="form-group">
 							<label for="submitter_lstCountry"><span
 								class="field-name">Country</span></label> <select class="form-control"
-								id="submitter_lstCountry" name="submitter_lstCountry"
+								id="submitter_lstCountry" name="submitter_lstCountry" size="1"
 								data-ng-model="submitter.lstCountry"
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
@@ -233,7 +245,7 @@
 						<div data-ng-if="submitter.lstCountry=='Canada'">
 							<label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 							<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince"
-								data-ng-model="submitter.lstProvince"
+								data-ng-model="submitter.lstProvince" size="1"
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">Select Province or Territory</option>
 								<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
@@ -241,7 +253,7 @@
 						</div>
 						<div data-ng-if="submitter.lstCountry=='United States'">
 							<label for="submitter_lstState"><span class="field-name">State</span></label>
-							<select class="form-control" id="submitter_lstState"
+							<select class="form-control" id="submitter_lstState" size="1"
 								name="submitter_lstState" data-ng-model="submitter.lstState"
 								data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 								<option value="">Select State</option>
@@ -283,7 +295,7 @@
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
 								class="field-name">Email</span> <strong class="required">(required)</strong></label>
-							<input type="text" class="form-control emailValidation required_group" 
+							<input type="text" class="form-control emailValidation" 
 								id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email" placeholder="email@example.com"
 								size="60" maxlength="50">
@@ -294,7 +306,7 @@
 							<label for="submitter_telephoneNumber" class="required"><span
 								class="field-name">Telephone (including area code)</span> <strong
 								class="required">(required)</strong></label> 
-							<input class="form-control  required_group" type="text" required
+							<input class="form-control phoneValidation" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" placeholder="Telephone"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -302,7 +314,7 @@
 					</div>
 				</div>
 				<div class="row alert alert-info">
-						<p><strong>Small Business:</strong></p> 
+						<h3>Small Business:</h3> 
 						<p>The fee required
 							to accompany a claim for exemption is one half of the normal fee
 							provided the small business:</p>
@@ -311,17 +323,17 @@
 								million dollars in the claimant’s fiscal year immediately
 								preceding the fiscal year in which the claim is filed; and</li>
 								<li>Employs not more than 100 employees.</li>
-							</ul></small>
+							</ul>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submission_isSmallBusiness" class="required"><span
-								class="field-name">Is the submitter a small business <strong
-								class="required">(required)</strong> ?</span></label> 
+							<label for="submission_isSmallBusiness" class="required">
+								<span class="field-name">Is the submitter a small business ?</span>
+								<strong class="required">(required)</strong></label>
 							<select
 								class="form-control" id="submission_isSmallBusiness"
-								name="submission_isSmallBusiness" required
+								name="submission_isSmallBusiness" required size="1"
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
 								<option hidden value="">Select</option>
 								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
@@ -334,11 +346,11 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submission_isThirdParty" class="required"><span
-								class="field-name">Will the claim be managed by a third
-									party agent authorised to act on the submitter’s behalf <strong
-								class="required">(required)</strong>?</span></label> 
-							<select class="form-control" id="submission_isThirdParty" required
+							<label for="submission_isThirdParty" class="required">
+							<span class="field-name">Will the claim be managed by a third
+									party agent authorised to act on the submitter’s behalf ?</span>
+									<strong class="required">(required)</strong></label>
+							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
 								<option hidden value="">Select</option>
 								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
@@ -352,7 +364,7 @@
 				* Section 1: Agent Information
 				*********************
 			 -->
-				<div data-ng-if="submission.isThirdParty=='1501'">
+				<div data-ng-show="submission.isThirdParty=='1501'">
 					<h3>Provide the agent contact information.</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
@@ -404,7 +416,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_lstCountry"><span class="field-name">Country</span></label>
-								<select class="form-control" id="agent_lstCountry"
+								<select class="form-control" id="agent_lstCountry" size="1"
 									name="agent_lstCountry" data-ng-model="agent.lstCountry"
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
@@ -431,7 +443,7 @@
 						<div class="col-md-6 pull-left">
 							<div data-ng-if="agent.lstCountry=='Canada'">
 								<label for="agent_lstProvince"><span class="field-name">Province</span></label>
-								<select class="form-control" id="agent_lstProvince"
+								<select class="form-control" id="agent_lstProvince" size="1"
 									name="agent_lstProvince" data-ng-model="agent.lstProvince"
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">Select Province or Territory</option>
@@ -440,7 +452,7 @@
 							</div>
 							<div data-ng-if="agent.lstCountry=='United States'">
 								<label for="agent_lstState"><span class="field-name">State</span></label>
-								<select class="form-control" id="agent_lstState"
+								<select class="form-control" id="agent_lstState" size="1"
 									name="agent_lstState" data-ng-model="agent.lstState"
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">Select State</option>
@@ -476,8 +488,8 @@
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
 									class="field-name">Email</span> <strong class="required">(required)</strong></label>
-								<input class="form-control word-wrap emailValidation required_group"
-									id="agent_email" name="agent_emailPhone" required
+								<input class="form-control word-wrap emailValidation"
+									id="agent_email" name="agent_email" required
 									data-ng-model="agent.email" placeholder="email@example.com"
 									size="60" maxlength="50">
 							</div>
@@ -487,8 +499,8 @@
 									<label for="agent_telephoneNumber" class="required"><span
 										class="field-name">Telephone (including area code)</span> 
 										<strong class="required">(required)</strong></label>
-									<input class="form-control required_group" type="tel" required
-										id="agent_telephoneNumber" name="agent_emailPhone"
+									<input class="form-control phoneValidation" type="tel" required
+										id="agent_telephoneNumber" name="agent_phone"
 										data-ng-model="agent.telephoneNumber" placeholder="Telephone"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
@@ -535,7 +547,7 @@
 								<div class="form-group">
 									<label for="claim_Type_{{$index}}" class="required"><span
 										class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
-									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}"
+									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
 										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()">
 										<option hidden value="" selected>Select Claim Type</option>
 										<option value="594896">New</option>
@@ -634,7 +646,7 @@
 											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
 											data-on-finish-render-other-product-names>
 											<div class="panel-heading">
-												<h4 class="panel-title">Other Product Identifier {{$index + 1}}</h4>
+												<h5 class="panel-title">Other Product Identifier {{$index + 1}}</h5>
 											</div>
 											<div class="panel-body">
 												<div class="row">
@@ -666,7 +678,7 @@
 												<button type="button" data-ng-disabled="isAutoFill"
 													id="otherProduct_addAnotherName_{{$index}}"
 													class="btn btn-lg btn-primary pull-left"
-													data-ng-click="addOtherProduct($index)">Add Identifier</button>
+													data-ng-click="addOtherProduct($index)">Add Another Identifier</button>
 											</div>
 										</div>
 										<br>
@@ -699,12 +711,13 @@
 									</div>
 
 									<div class="row">
-										<div class="col-md-6">
+										<div class="col-md-12">
 											<fieldset class="checkboxFieldset">
 												<legend class="required">
 													<span class="field-name">Function of Product</span> <strong
 														class="required">(required)</strong>
 												</legend>
+												<div class="col-md-6">
 												<div data-ng-repeat="functionProduct in functionProducts"
 													data-ng-if="$index<functionProducts.length/2">
 													<input type="checkbox"
@@ -716,11 +729,8 @@
 													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{functionProduct.text}}</label>
 												</div>
-											</fieldset>
-										</div>
-										<div class="col-lg-4 col-md-6">
-											<fieldset class="checkboxFieldset">
-												<legend>&nbsp;</legend>
+												</div>
+												<div class="col-md-6">
 												<div data-ng-repeat="functionProduct in functionProducts"
 													data-ng-if="$index>=functionProducts.length/2">
 													<input type="checkbox"
@@ -733,17 +743,19 @@
 													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{functionProduct.text}}</label>
 												</div>
+												</div>
 											</fieldset>
 										</div>
 									</div>
 									<br>
 									<div class="row">
-										<div class="col-md-6">
+										<div class="col-md-12">
 											<fieldset class="checkboxFieldset">
 												<legend class="required">
 													<span class="field-name">Form of Product </span> <strong
 														class="required">(required)</strong>
 												</legend>
+												<div class="col-md-6">
 												<div data-ng-repeat="formProduct in formProducts"
 													data-ng-if="$index<formProducts.length/2">
 													<input type="checkbox"
@@ -756,11 +768,8 @@
 													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{formProduct.text}}</label>
 												</div>
-											</fieldset>
-										</div>
-										<div class="col-md-6">
-											<fieldset class="checkboxFieldset">
-												<legend>&nbsp;</legend>
+												</div>
+												<div class="col-md-6">
 												<div data-ng-repeat="formProduct in formProducts"
 													data-ng-if="$index>=formProducts.length/2">
 													<input type="checkbox"
@@ -772,6 +781,7 @@
 														required />
 													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{formProduct.text}}</label>
+												</div>
 												</div>
 											</fieldset>
 										</div>
@@ -793,7 +803,7 @@
 													data-ng-repeat="ingredient in claim.product.ingredients.ingredient track by $index"
 													data-on-finish-render-ingredients>
 													<div class="panel-heading">
-														<h3 class="panel-title">Ingredient {{$index + 1}}</h3>
+														<h4 class="panel-title">Ingredient {{$index + 1}}</h4>
 													</div>
 													<div class="panel-body">
 														<div class="row">
@@ -894,17 +904,21 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
-																		<strong class="required">(required)</strong></label>
-																	<input class="form-control ingredLimit_validation required_lower"
-																		type="text"
+																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"  data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
+																		<span class="field-name">Lower Concentration % (number between 0 and 100)</span> 
+																		</label>
+																	<label for="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"  class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
+																		<span class="field-name">Lower Concentration % (number between 0 and 100)</span> 
+																		<strong class="required">(required)</strong>
+																		</label>
+																	<input class="form-control ingredLimit_validation required_lower validateDecimal"
+																		type="number" min="0" max="100" step="any"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Lower Concentration %" size="30"
+																		placeholder="Lower Concentration %"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -912,34 +926,42 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Nominal Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
-																		<strong class="required">(required)</strong></label>
-																	<input class="form-control ingredLimit_validation required_lower required_upper"
-																		type="text"
+																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('nominal', $parent.$index, $index)">
+																		<span class="field-name">Nominal Concentration % (number between 0 and 100)</span> 
+																	</label>
+																	<label for="ingredient_nominallimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('nominal', $parent.$index, $index)">
+																		<span class="field-name">Nominal Concentration % (number between 0 and 100)</span> 
+																		<strong class="required">(required)</strong>
+																	</label>
+																	<input class="form-control ingredLimit_validation required_lower required_upper validateDecimal"
+																		type="number" min="0" max="100" step="any"
 																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Nominal Concentration %"
-																		size="30" onkeypress="return noEnter(event)" />
+																		placeholder="Nominal Concentration %" 
+																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
 														</div>
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required">
-																		<span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> 
-																		<strong class="required">(required)</strong></label>
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('upper', $parent.$index, $index)">
+																		<span class="field-name">Upper Concentration % (number between 0 and 100)</span> 
+																	</label>
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('upper', $parent.$index, $index)">
+																		<span class="field-name">Upper Concentration % (number between 0 and 100)</span> 
+																		<strong class="required">(required)</strong>
+																	</label>
 																	<input class="form-control ingredLimit_validation required_upper"
-																		type="text"
+																		type="number" min="0" max="100" step="any"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Upper Concentration %" size="30"
+																		placeholder="Upper Concentration %"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -973,13 +995,13 @@
 												<b>Concentration Total:</b>
 											</div>
 											<div class="col-md-6">
-												<label for="lowerConcentration_{{$index}}"><span class="field-name">Lower Concentration (%):</span></label>
-												<div class="errorMessageClr" id="claim_product_lowerConcentration_errorMessage_{{$index}}"></div>
+												<label for="lowerConcentration_{{$index}}"><span class="field-name">Lower Concentration (%):</span>
+												<strong id="claim_product_lowerConcentration_errorMessage_{{$index}}"></strong></label>
 												<input type="text" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly></br>
 											</div>
 											<div class="col-md-6">
-												<label for="upperConcentration_{{$index}}"><span class="field-name">Upper Concentration (%):</span></label> 
-												<div class="errorMessageClr" id="claim_product_upperConcentration_errorMessage_{{$index}}"></div>
+												<label for="upperConcentration_{{$index}}"><span class="field-name">Upper Concentration (%):</span>
+												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong></label> 
 												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
 												
 											</div>
@@ -1026,39 +1048,39 @@
 					Fees Act (SFA). The fees below are valid for claims received until
 					March 31, 2019.</p>
 				<div class="row">
-					<h2>Summary of the Annual Adjusted Fees:</h2>
+					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
 						<thead>
 							<tr class="bg-primary">
-								<td class="text-center" rowspan="2"><strong>Claim
-										Type</strong></td>
-								<td class="text-center" rowspan="2"><strong>Number
-										of Claims (Filed at one time)</strong></td>
-								<td class="text-center" rowspan="2"><strong>2019-2020
+								<th class="text-center" rowspan="2"><strong>Claim
+										Type</strong></th>
+								<th class="text-center" rowspan="2"><strong>Number
+										of Claims (Filed at one time)</strong></th>
+								<th class="text-center" rowspan="2"><strong>2019-2020
 										Fee Amount <br> (per claim)
-								</strong></td>
-								<td class="text-center" rowspan="2"><strong>2020-2021
-										Adjusted Fee Amount <sup id="fn1.1-rf"><a class="fn-lnk" href="#fn1.1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1.1-rf"><a
-											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>Fee
+								</strong></th>
+								<th class="text-center" rowspan="2"><strong>2020-2021
+										Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
-								</strong></td>
-								<td colspan="2" class="text-center"><strong>Small
-										Business<sup id="fn1.2-rf"><a class="fn-lnk" href="#fn1.2"><span
+								</strong></th>
+								<th colspan="2" class="text-center"><strong>Small
+										Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
 												class="wb-inv"></span>*</a></sup>
-								</strong></td>
+								</strong></th>
 							</tr>
 							<tr class="bg-primary">
-								<td class="text-center"><p>
+								<th class="text-center"><p>
 										<strong>2019-2020 Fee Amount <br> (per claim)
 										</strong>
-									</p></td>
-								<td class="text-center"><strong>2020-2021 Adjusted
-										Fee Amount <sup id="fn1.1-rf"><a class="fn-lnk" href="#fn1.1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1.1-rf"><a
-											class="fn-lnk" href="#fn1.1"><span class="wb-inv"></span>**</a></sup>Fee
+									</p></th>
+								<th class="text-center"><strong>2020-2021 Adjusted
+										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
-								</strong></td>
+								</strong></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -1083,7 +1105,7 @@
 									<div class="wb-fnote" role="note">
 										<dl>
 											<dt>note 1</dt>
-											<dd id="fn1.2">
+											<dd id="fn2">
 												<p>
 													<strong>Small Business: </strong>The fee required to
 													accompany a claim for exemption is one half of the fee
@@ -1096,14 +1118,14 @@
 													<li>Employs not more than 100 employees.&nbsp;</li>
 												</ol>
 												<p class="fn-rtn">
-													<a href="#fn1.2-rf">*<span class="wb-invisible"> Return to referrer</span></a>
+													<a href="#fn2-rf">*<span class="wb-invisible"> Return to referrer</span></a>
 												</p>
 											</dd>
 											<dt>note 2</dt>
-											<dd id="fn1.1">
+											<dd id="fn1">
 												<p>Fee adjustment based on the CPI, 2.2%.</p>
 												<p class="fn-rtn">
-													<a href="#fn1.1-rf"><span class="wb-invisible">Return
+													<a href="#fn1-1-rf"><span class="wb-invisible">Return
 															to footnote </span>**<span class="wb-invisible"> referrer</span></a>
 												</p>
 											</dd>
@@ -1128,7 +1150,7 @@
 									</div>
 									<div class="col-md-4" >
 									<label for="submission_isSmallBusiness_total"><span class="field-name">Small Business Pricing</span>:</label>
-										<select id="submission_isSmallBusiness_total" class="form-control"
+										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
 											<option hidden value=""></option>
@@ -1138,7 +1160,7 @@
 
 									</div>
 									<div class="col-md-4">
-									<label for="submission_totalFee"><span class="field-name">Total Fees Estimate</span>: </label>
+									<strong><span class="field-name">Total Fees Estimate</span>: </strong>
 <!-- 									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
  -->									<pre class="col-md-7 text-right">{{this.submission.totalFee | number:2}}</pre>
 									</div>
@@ -1191,10 +1213,8 @@
 			cdnEnv : "prod"
 		}));
 	</script>
-	<script
-		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
-	<script
-		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
@@ -1225,7 +1245,19 @@
 							validateNumberAffectedPersons(
 									'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
+							validatePhone('phoneValidation', language);
+							
+							(function resolveNullPrefix(){
+								var nodes = $('a[href^="null"]').each(function(index, node){
+									var temp = $(node).attr('href');
+									temp = temp.replace('null', '');
+									$(node).attr('href', temp);
+								});
+							})();
 						});
+		function focusOnElement(id){
+			setTimeout(function(){$('#'+id).focus();}, 2000);
+		}
 	</script>
 	<!--<![endif]-->
 	<!--[if lt IE 9]>

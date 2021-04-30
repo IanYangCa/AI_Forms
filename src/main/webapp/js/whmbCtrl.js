@@ -195,8 +195,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
-			$scope.documents.document,commonCtrlMethods,$scope);};
-			
+			$scope.documents.document,commonCtrlMethods,$scope);
+	};
+	$scope.checkDocumentFiles = function (){
+		if( $scope.documents.document.length < 1){
+			return true;
+		}
+		return false;
+	}		
 	$scope.storeClaimDocument = function (files, index) {
 		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
@@ -204,6 +210,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
 		$scope.$apply();
 	};
+	$scope.checkClaimDocumentFiles = function (index){
+		if( $scope.claims.claim[index].documents.document.length < 1){
+			return true;
+		}
+		return false;
+	}		
+	
 			
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
@@ -234,7 +247,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 	'form_formIdentifierDisplay');
 	};
-
+	$scope.showHideLabel = function(concentration, parentId, id) {
+		var tempLow = $scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit; 
+		var temp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit; 
+		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
+		if(concentration == 'lower' || concentration == 'upper'){
+		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		        return false;
+		    }
+	        return true; 
+		} else {
+			if ( !isNaN(tempLow) && angular.isNumber(tempLow) && !isNaN(tempUp) && angular.isNumber(tempUp)){
+				return false;
+			}
+			return true;
+		}
+	};
 	$scope.$on('ngRepeatFinishedDocuments', function() {
 
 				// Set focus on the first element of the newly added document block.
@@ -870,7 +898,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							}
 						);
 			};
-
+			$scope.claimantTypeChange = function() {
+				if($scope.submitter.lkpContactContextId == '574751'){
+					var tempId = null;
+					var idx = null;
+					$scope.claims.claim.forEach(function(claim, index){
+						tempId = claim.subjectClaimExemptions.lkpCaseCategoryId;
+						if( tempId != undefined && tempId != null && Array.isArray(tempId)){
+							$scope.lstExemptionSubject.forEach(function(subject, index){
+								if ( subject.contactType != 0){
+									idx = tempId.indexOf(subject.id);
+									if ( idx > -1){
+										tempId.splice(idx, 1);
+									}
+								}
+							});
+						}
+					});
+				}
+			};
 			$scope.deleteClaim = function (index) {
 				$scope.claims.claim.splice(index, 1);
 
@@ -929,12 +975,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		      		var list = $scope.claims.claim[index];
 		      		var vars = names.split('.');
 		      		if ( vars.length > 0){
-		      			vars.forEach( function(item) {
-		      				list = list[item];
+		      			vars.forEach( function(child, index) {
+		      				if(list[child] == null || typeof(list) == 'undefined' || ( index == vars.length -1 && ! Array.isArray(list[child]))){
+		      					list[child] = [];
+		      				}
+		      				list = list[child];
 		      			});
-		      			if ( typeof(list) == 'undefined' || ! Array.isArray(list)){
-		      				list = [];
-		      			}
 		      			var idx = list.indexOf(item.id);
 		      			if (idx > -1) {
 				            list.splice(idx, 1);
@@ -958,25 +1004,29 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        			$scope.claims.claim[pIdx].product.upperConcentration = $scope.claims.claim[pIdx].product.upperConcentration * 1 + $scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit * 1;
 		        		}
 		        	}
-		        	if($scope.claims.claim[pIdx].product.lowerConcentration >= 100){
+		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"Erreur : Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%."
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%.</span>"
 		        				:
-	        					"Error: Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%."
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%.</span>"
 		        		;
+		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = '';
+		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', '');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"Erreur : Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%."
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%.</span>"
 		        				:
-		        				"Error: Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.</span>";
+		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = '';
+		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', '');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        };
@@ -1084,8 +1134,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
-				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-				angular.element(document.getElementById('submitterType')).focus();
+				var result = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				console.log(result);
+				if(result != 0){
+					focusOnElement('loadfile');
+				} else {
+					focusOnElement('submitterType');
+				}
 			};
 
 			$scope.exportModel = function () {

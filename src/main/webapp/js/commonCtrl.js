@@ -871,7 +871,7 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 10";
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="";
 			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
@@ -1209,7 +1209,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
 					$scope.requiredMsg="required";
-					$scope.documentChooseFile="Choose a file (Click me)"
+					$scope.documentChooseFile="Select previously saved .hcxs file"
 		
 				
 				}
@@ -1317,7 +1317,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
 				$scope.requiredMsg="obligatoire";
-				$scope.documentChooseFile="fr_Choose a file (Click me)"
+				$scope.documentChooseFile="choisissez la version déjà sauvegardée du fichier"
 				}
 	   		}
 		};
@@ -2647,7 +2647,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			},
 			formDataImport: function(scope, checkBoxArrays) {
 				var language = $("html").attr("lang");
-		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	var alertMsg1, alertMsg2, alertMsg3, returnValue = 0;
 		  	 	alertMsg1=scope.alertMsg1;
 		  	 	alertMsg2=scope.alertMsg2 + getCompatibleFormNames(scope.formIdentifierVal) + ".";
 		  	 	alertMsg3=scope.alertMsg3;
@@ -2790,7 +2790,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				} else {
 					alert(alertMsg3);
+					returnValue = 3;
 				}
+				return returnValue;
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
@@ -3281,8 +3283,8 @@ function validateCaseNumber(caseNoId, errorMessage) {
 //added for validating email address
 function validateEmail(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var msgEnEmail="Please enter a valid email address."
-	var msgFrEmail="Veuillez fournir une adresse électronique valide."
+	var msgEnEmail="Please enter a valid email address (yourname@domain.com)."
+	var msgFrEmail="Veuillez fournir une adresse électronique valide (yourname@domain.com)."
 	var msgEmail="";
 	
 	if(language=="en")
@@ -3320,6 +3322,49 @@ function validateEmail(groupClassName, language) {
 
 }
 //end of added for validating email address
+
+//added for validating telephone
+function validatePhone(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var msgEn="Please enter a valid phone number."
+	var msgFr="fr_Please enter a valid phone number.";
+	var msg="";
+	
+	if(language=="en")
+	{
+		msg=msgEn;
+	}
+	else if(language=="fr")
+	{
+		msg=msgFr;
+	}
+	
+	$.validator.addMethod("phoneFormat", function(value, element, regexpr) {	
+	    return this.optional(element) || regexpr.test(value);
+	}, msg);	
+	
+	if(groupClassName=="phoneValidation")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:false,					
+					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})[-. ]?([0-9]*)$/
+				});
+			});		
+	}
+
+	if(groupClassName=="phoneValidationRequired")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:true,					
+					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/
+				});
+			});		
+	}
+
+}
+//end of validate phone
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
@@ -3962,3 +4007,45 @@ function canUseMsSaveOrOpenBlobMthd()
 function noEnter(event) {
     return !(event && event.keyCode == 13);
 }
+
+function validateDecimal(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var msgEn="Please enter a valid decimal."
+	var msgFr="fr_Please enter a valid decimal."
+	var msg="";
+	
+	if(language=="en")
+	{
+		msg=msgEn;
+	}
+	else if(language=="fr")
+	{		msg=msgFr;
+
+	}
+	
+	$.validator.addMethod("decimalFormat", function(value, element, regexpr) {	
+	    return this.optional(element) || regexpr.test(value);
+	}, msg);	
+	
+	if(groupClassName=="decimalValidation")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:false,					
+					format:/^[1-9]\d*(\.\d+){0,6}$/
+				});
+			});		
+	}
+
+	if(groupClassName=="decimalValidationRequired")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:true,					
+					format:/^[1-9]\d*(\.\d+){0,6}$/
+				});
+			});		
+	}
+
+}
+
