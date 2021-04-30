@@ -1,4 +1,154 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+angular.module('commonCtrl').directive('ngConfirmBox', [                                                       
+	function() {                   	
+		return {
+			link: function(scope, element, attr) {                                    	 
+				element.bind('click',function() {    	 
+					var messageTextBeginning;
+					var messageTextRemoveAll;
+					var msg = "";
+					var textForUnder = "";
+					var textForAnd = "";
+					var messageTextNote;
+					var numberText;
+					//This is the value retrieved from the attribute ng-confirm-box in the button tag for remove all and remove single objects
+					//(e.g. document,{{$index+1}}
+					var confirmClicktxt = attr.ngConfirmBox;													
+					//Retrieve attribute value and then split the string to store specified message text values.
+					//Text value at array position 0 is the type of object (e.g. document, affectedPerson)
+					//Text value at array position 1 is the index value of object (e.g 1,2,3)
+					//Note: scope.$eval() function is used to convert $index into the number value of the index
+					var parentArray = confirmClicktxt.split(",");
+															 
+					var language = $( "html" ).attr("lang");	
+					if(language=='en')
+					{
+						messageTextBeginning="Are you sure you want to remove ";
+						messageTextRemoveAll="All";
+						textForUnder="under";
+						messageTextNotePart1="Note the";
+						messageTextNotePart2="information associated to the";
+						messageTextNotePart3=" selected will also be removed.";
+						textForAnd="and";
+						numberText="# ";
+						 
+					}
+					else if(language=='fr')
+					{
+						messageTextBeginning="Êtes-vous certain de vouloir enlever les renseignements pour";
+						messageTextRemoveAll="tous les";
+						textForUnder="apparaissant sous";
+						messageTextNotePart1=" Notez que les renseignements de(s) ";
+						messageTextNotePart2="qui sont associés avec";
+						messageTextNotePart3=" seront aussi enlevées.";
+						textForAnd="et";
+						numberText=" # ";
+					}	
+					
+					//Section has a sub section and that sub section has a sub section
+					if(parentArray.length>1)
+					{
+						msg = messageTextBeginning;
+						var childArray={};
+						for(var j=0; j<parentArray.length; j++)
+						{
+							var childArray = parentArray[j].split(":");
+							if(j<parentArray.length-1)
+							{
+								textForUnder=textForUnder;
+							}
+							else
+							{
+								textForUnder="";
+							}
+							msg=msg + " " + childArray[0] + numberText + scope.$eval(childArray[1]) + " " + textForUnder + " ";
+						}
+						msg = msg + "?";
+					}
+					else
+					{
+						//If the input has the structure {{deleteDeviceMsg}}:{{$parent.$index+1}} or {{deleteImporterMsg}}:{{$index + 1}}
+						//Section only has one sub section
+						var childArray= parentArray[0].split(":");											
+						if(childArray.length>1)
+						{ 
+							var grandchildrenArray = childArray[0].split(";");
+							//This if statement is used to accomodate an additional message.  If a parent section is removed then all subsections contained
+							//within will be removed as well.  
+							if(grandchildrenArray.length>1)
+							{
+								var textForAndTemp = textForAnd;
+								msg = messageTextBeginning+ " " + grandchildrenArray[0] +numberText+ childArray[1]+ "?";
+								//This for loop will accomodate a message structure like device;organization:index+1
+								//where device is the parent section, organization is a subsection and index is the parent index
+								msg = msg + "<br>"+messageTextNotePart1; 
+								for(var k=1; k<grandchildrenArray.length; k++)
+								{	
+									if(k<grandchildrenArray.length-1 && k!=grandchildrenArray.length-2)
+									{									
+										textForAndTemp=",";
+									}
+									else if(k==grandchildrenArray.length-1)
+									{
+										textForAndTemp="";
+									}
+									else
+									{
+										textForAndTemp=textForAnd;
+									}
+									msg = msg + " " + grandchildrenArray[k].replace("l'", "") + " " + textForAndTemp;
+								}
+								msg = msg + " " + messageTextNotePart2 + " " + grandchildrenArray[0] + messageTextNotePart3 ;
+							}
+							else
+							{
+								msg = messageTextBeginning+ " " + childArray[0]+numberText+ scope.$eval(childArray[1])+ "?";
+							}
+						}
+						//If the input has the structure documents
+						//Message for remove all of the specified objects (e.g. remove all documents)
+						else
+						{
+							msg = messageTextBeginning+ " " + messageTextRemoveAll+" "+ parentArray[0]+ "?";
+						}
+					}
+					var clickAction = attr.confirmClick;
+					//Format window.confirm pop up box
+//					window.confirm(msg);
+					//Check if the yes button from the dialog box has been clicked
+					//If clicked set buttonClicked status to true
+					$("#yesBtn").click(function()
+					{
+						scope.$eval(clickAction);
+						scope.$apply();
+						return false;
+					});
+	        	    $("#noBtn").click(function()
+	        	    {
+	        		    element.focus();
+	                    return false;
+	        	    });
+					//Set focus on yes button when tab or shift tab keys are clicked. 
+					$("#noBtn").keydown(function(e) {
+						var code = e.keyCode || e.which;
+						if (code == '9') {
+							$('#yesBtn').focus();
+							return false;
+						}
+					});
+					//Set focus on no button  when tab or shift tab keys are clicked. 
+					$("#yesBtn").keydown(function(e) {
+						var code = e.keyCode || e.which;
+						if (code == '9') {
+							$('#noBtn').focus();
+							return false;
+						}
+					});
+				});
+			}//link
+		};
+	}
+	]);
 
 formApp.directive('onFinishRenderOtherProductNames', function ($timeout) {
 	return {
@@ -195,8 +345,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
-			$scope.documents.document,commonCtrlMethods,$scope);};
-			
+			$scope.documents.document,commonCtrlMethods,$scope);
+	};
+	$scope.checkDocumentFiles = function (){
+		if( $scope.documents.document.length < 1){
+			return true;
+		}
+		return false;
+	}		
 	$scope.storeClaimDocument = function (files, index) {
 		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
@@ -204,6 +360,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
 		$scope.$apply();
 	};
+	$scope.checkClaimDocumentFiles = function (index){
+		if( $scope.claims.claim[index].documents.document.length < 1){
+			return true;
+		}
+		return false;
+	}		
+	
 			
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
@@ -234,7 +397,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 	'form_formIdentifierDisplay');
 	};
-
+	$scope.showHideLabel = function(concentration, parentId, id) {
+		var tempLow = $scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit; 
+		var temp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit; 
+		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
+		if(concentration == 'lower' || concentration == 'upper'){
+		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		        return false;
+		    }
+	        return true; 
+		} else {
+			if ( !isNaN(tempLow) && angular.isNumber(tempLow) && !isNaN(tempUp) && angular.isNumber(tempUp)){
+				return false;
+			}
+			return true;
+		}
+	};
 	$scope.$on('ngRepeatFinishedDocuments', function() {
 
 				// Set focus on the first element of the newly added document block.
@@ -870,7 +1048,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							}
 						);
 			};
-
+			$scope.claimantTypeChange = function() {
+				if($scope.submitter.lkpContactContextId == '574751'){
+					var tempId = null;
+					var idx = null;
+					$scope.claims.claim.forEach(function(claim, index){
+						tempId = claim.subjectClaimExemptions.lkpCaseCategoryId;
+						if( tempId != undefined && tempId != null && Array.isArray(tempId)){
+							$scope.lstExemptionSubject.forEach(function(subject, index){
+								if ( subject.contactType != 0){
+									idx = tempId.indexOf(subject.id);
+									if ( idx > -1){
+										tempId.splice(idx, 1);
+									}
+								}
+							});
+						}
+					});
+				}
+			};
 			$scope.deleteClaim = function (index) {
 				$scope.claims.claim.splice(index, 1);
 
@@ -929,12 +1125,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		      		var list = $scope.claims.claim[index];
 		      		var vars = names.split('.');
 		      		if ( vars.length > 0){
-		      			vars.forEach( function(item) {
-		      				list = list[item];
+		      			vars.forEach( function(child, index) {
+		      				if(list[child] == null || typeof(list) == 'undefined' || ( index == vars.length -1 && ! Array.isArray(list[child]))){
+		      					list[child] = [];
+		      				}
+		      				list = list[child];
 		      			});
-		      			if ( typeof(list) == 'undefined' || ! Array.isArray(list)){
-		      				list = [];
-		      			}
 		      			var idx = list.indexOf(item.id);
 		      			if (idx > -1) {
 				            list.splice(idx, 1);
@@ -958,25 +1154,29 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        			$scope.claims.claim[pIdx].product.upperConcentration = $scope.claims.claim[pIdx].product.upperConcentration * 1 + $scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit * 1;
 		        		}
 		        	}
-		        	if($scope.claims.claim[pIdx].product.lowerConcentration >= 100){
+		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"Erreur : Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%."
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%.</span>"
 		        				:
-	        					"Error: Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%."
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%.</span>"
 		        		;
+		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = '';
+		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', '');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"Erreur : Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%."
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%.</span>"
 		        				:
-		        				"Error: Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.</span>";
+		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = '';
+		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', '');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        };
@@ -1084,8 +1284,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
-				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-				angular.element(document.getElementById('submitterType')).focus();
+				var result = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				console.log(result);
+				if(result != 0){
+					focusOnElement('loadfile');
+				} else {
+					focusOnElement('submitterType');
+				}
 			};
 
 			$scope.exportModel = function () {
