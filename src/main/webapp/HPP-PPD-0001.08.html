@@ -624,7 +624,7 @@
 												<label for="product_productBrandName_{{$index}}" class="required"><span
 													class="field-name">Product Identifier</span> <strong
 													class="required">(required)</strong></label>
-												<textarea class="form-control word-wrap hidden-print required-group msd-elastic" 
+												<textarea class="form-control word-wrap hidden-print required-group" 
 													id="product_productBrandName_{{$index}}"
 													name="product_productBrandName_{{$index}}"
 													data-ng-model="claim.product.industryProductIdentifier" required
@@ -655,7 +655,7 @@
 															<label
 																for="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"><span
 																class="field-name">Name</span></label>
-															<textarea class="form-control word-wrap hidden-print msd-elastic"
+															<textarea class="form-control word-wrap hidden-print"
 																id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
 																data-ng-model="otherProduct.name" placeholder="Other Name"
@@ -691,7 +691,7 @@
 														colour, packaging, warnings on the label)</span> <strong
 													class="required">(required)</strong></label><br>
 												<div id="characterRemaining">
-													<small>Characters remaining: <span>{{1500-product.productDescription.length}}</span></small>
+													<small>Characters remaining: <span>{{1500-claim.product.productDescription.length}}</span></small>
 												</div>
 												<textarea class="form-control word-wrap hidden-print msd-elastic" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
