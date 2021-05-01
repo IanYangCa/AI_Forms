@@ -1317,7 +1317,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
 				$scope.requiredMsg="obligatoire";
-				$scope.documentChooseFile="choisissez la version déjà sauvegardée du fichier"
+				$scope.documentChooseFile="Choisissez la version déjà sauvegardée du fichier"
 				}
 	   		}
 		};
