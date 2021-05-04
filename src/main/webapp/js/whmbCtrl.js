@@ -285,7 +285,40 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.addOtherProduct = function (index) {
 				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
-
+			$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
+			$scope.deleteClaimMsg = $scope.language == 'fr' ? "Demande" : "Claim"
+			$scope.component = '';
+			$scope.componentIdx = '';
+			$scope.componentPIdx = '';
+			$scope.deleteComponentTitle = '';
+			$scope.deleteComponentMsg = '';
+			$scope.deleteComponent = function(component, index, pIndex){
+				$scope.component = component;
+				$scope.componentIdx = index;
+				$scope.componentPIdx = pIndex;
+				//console.log("delete:" + component + " index:" + index + " parent index:" + pIndex);
+				if('otherProduct' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteOtherProductMsgF : $scope.deleteOtherProductMsg ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('ingredient' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteIngredientMsgF : $scope.deleteIngredientMsg ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('claim' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteClaimMsg : $scope.deleteClaimMsg ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				}
+				$('#mid-screen').trigger('open.wb-overlay');
+			}
+			$scope.confirmDelComponent = function(){
+				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
+				if('otherProduct' == $scope.component ){
+					$scope.deleteOtherProduct($scope.componentIdx, $scope.componentPIdx);
+				} else if ('ingredient' == $scope.component){
+					$scope.deleteIngredient($scope.componentIdx, $scope.componentPIdx);
+				} else if ('claim' == $scope.component){
+					$scope.deleteClaim($scope.componentIdx);
+				}
+			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
 				$scope.claims.claim[parentIndex].product.otherProducts.otherProduct.splice(index, 1);
 
