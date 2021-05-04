@@ -10,5 +10,5 @@
 <div common-save-report></div>
 	
 
-	<h2>{{saveViewMainTitle2}}</h2>
-<div common-view-report></div>
+	<h2 data-ng-if="report.lkpReportTypeId==52387">{{saveViewMainTitle2}}</h2>
+<div common-view-report-prod data-ng-if="report.lkpReportTypeId==52387"></div>

@@ -1150,6 +1150,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_en;
 					
 					$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_en;
+					$scope.submitProceedBtn03B=commonCtrlLabels.submitProceedBtn03B_en;
 					$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_en;
 					$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_en;
 					$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_en;
@@ -1251,7 +1252,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToSubmitSectionBulletMsg2=commonCtrlMessages.howToSubmitSectionBulletMsg2_fr;
 					
 			
-				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;	
+				$scope.submitProceedBtn=commonCtrlLabels.submitProceedBtn_fr;
+				$scope.submitProceedBtn03B=commonCtrlLabels.submitProceedBtn03B_fr;
 				$scope.submitWaitBtn=commonCtrlLabels.submitWaitBtn_fr;
 				$scope.caseNumberTextBox=commonCtrlLabels.caseNumberTextBox_fr;
 				$scope.submissionNumberTextBox=commonCtrlLabels.submissionNumberTextBox_fr;
@@ -2780,6 +2782,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}catch(e){
 								alert(alertMsg2); // error in the above
 													// string(in this case,yes)!
+								returnValue = 2;
 						}
 					}
 
@@ -2961,11 +2964,13 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 			
 			submitProceedBtn_en:'Proceed to Submit',
+			submitProceedBtn03B_en:'Submit form',
 			submitWaitBtn_en:'Please wait',
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
 			submitProceedBtn_fr:'Procéder à la soumission',
+			submitProceedBtn03B_fr:'Soumettre le formulaire',
 			submitWaitBtn_fr:'Veuillez attendre',
 			caseNumberTextBox_fr:'Nº de cas',
 			submissionNumberTextBox_fr:'Nº de soumission',

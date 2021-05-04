@@ -24,7 +24,7 @@
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
-	content="Cosmetic or Consumer Product Incident Report - Form for Consumer" />
+	content="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs" />
 <meta name="dcterms.description"
 	content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic, pest management and recreational products" />
 <meta name="dcterms.subject"
@@ -39,7 +39,7 @@
 <script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-fr.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -84,7 +84,7 @@
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont">Formulaire de rapport d’incident
 		concernant un produit de consommation</h1>
-	<div class="wb-frmvld" data-common-message-display data-set-text-consum>
+	<div class="wb-frmvld" data-common-message-display data-set-text-consum-prod>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
@@ -94,82 +94,6 @@
 					des produits au Canada.</small>
 			</p>
 
-			<div>
-				<h2>Déclaration de confidentialité</h2>
-			</div>
-			<div>
-				<div class="card card-body">
-						<fieldset class="chkbxrdio-grp">
-							<legend class="required">
-								<span class="field-name">J'autorise Santé Canada à
-									communiquer mes renseignements personnels à toute personne ou
-									administration exerçant des fonctions relatives à la protection
-									de la santé ou de la sécurité humaines ou au fournisseur du
-									produit afin qu'ils puissent évaluer cet incident.</span> <strong
-									class="required">(obligatoire)</strong>
-							</legend>
-							<div class="radio" data-ng-repeat="item in lstReleaseInfoF">
-								<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}"
-									data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
-									<input type="radio" required="required"
-									data-ng-model="submitter.lkpPersonalInfoReleaseId"
-									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-									id="submitter_lkpPersonalInfoReleaseId_{{$index}}"
-									name="submitter_lkpPersonalInfoReleaseId" value="{{item.id}}"
-									checked> {{item.name}}
-								</label> <label for="submitter_lkpPersonalInfoReleaseId_{{$index}}"
-									data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
-									<input type="radio" required="required"
-									data-ng-model="submitter.lkpPersonalInfoReleaseId"
-									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-									id="submitter_lkpPersonalInfoReleaseId_{{$index}}"
-									name="submitter_lkpPersonalInfoReleaseId" value="{{item.id}}">
-									{{item.name}}
-								</label>
-							</div>
-						</fieldset>
-				<div>
-					<p data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false">
-						<mark><u>Énoncé de confidentialité</u></mark>
-					</p>
-				</div>
-				<div class="form-group collapse" aria-expanded="false" id="collapsePrivacyNotice">
-					<div class="form-group">
-						<p>
-							<small>La LCSPC oblige les fabricants, les importateurs
-								et les vendeurs de produits de consommation à des fins
-								commerciales à fournir les renseignements concernant tout
-								incident lié à ces produits. L'information ainsi recueillie doit
-								servir au travail d'évaluation et de réduction des risques pour
-								la santé ou la sécurité humaine associés aux produits de
-								consommation. Le non-respect des dispositions de la LCSPC peut
-								entraîner des poursuites. </small>
-						</p>
-						<p>
-							<small>Une partie de l'information à fournir peut
-								constituer des renseignements personnels au sens de la Loi sur
-								la protection des renseignements personnels. Les renseignements
-								personnels demandés dans le cadre de cette soumission sont
-								recueillis en vertu de la Loi sur le ministère de la Santé aux
-								fins de l'exécution de diverses activités de Santé Canada en
-								matière de promotion et préservation de santé, notamment du
-								suivi des tendances à cet égard. </small>
-						</p>
-						<p>
-							<small>Les renseignements personnels que vous présentez
-								sont protégés en vertu de la Loi sur la protection des
-								renseignements personnels qui autorise la communication de tels
-								renseignements dans certaines circonstances. Cette loi prévoit
-								également que vous pouvez avoir accès à vos renseignements
-								personnels et les modifier. Vous trouverez de l'information sur
-								les renseignements personnels et leur utilisation dans la
-								section du Système de déclaration des incidents de la Direction
-								générale (PPU 088) du Fichier de renseignements personnels
-								d'InfoSource. </small>
-						</p>
-					</div>
-				</div>
-			</div>
 
 			<div class="row">
 				<div class="col-md-6 pull-left">
@@ -235,22 +159,15 @@
 											Ces renseignements nous aideront à traiter votre dossier.</span> <strong
 										class="required">(obligatoire)</strong></label><br>
 									<div id="characterRemaining">
-										<small>Caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small>
+										<small>Caractères restants: <span>{{2000-affectedPerson.incidentDescription.length}}</span></small>
 									</div>
 									<textarea class="form-control word-wrap hidden-print"
 										data-msd-elastic id="incident_incidentDescription"
 										name="incident_incidentDescription"
 										data-ng-model="affectedPerson.incidentDescription"
 										data-ng-trim="false" required aria-multiline="true" rows="5"
-										cols="150" maxlength="2000"
-										data-ng-change="copyText(affectedPerson.incidentDescription, 'incident_incidentDescription')">
-                                                             </textarea>
-									<div class="panel panel-default visible-print">
-										<div class="panel-body">
-											<p id="incident_incidentDescription_txt"
-												class="visible-print">{{incident.incidentDescription}}</p>
-										</div>
-									</div>
+										cols="150" maxlength="2000" >
+                                     </textarea>
 								</div>
 							</div>
 						</div>
@@ -305,7 +222,7 @@
 							</div>
 						</div>
 						<div class="row"
-							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
+							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52123">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
 									<legend class="required">
@@ -338,7 +255,7 @@
 							</div>
 						</div>
 						<div class="row"
-							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
+							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52123">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
 									<legend class="required">
@@ -371,7 +288,7 @@
 							</div>
 						</div>
 						<div class="row"
-							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != 52128">
+							data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52121 || affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId == 52123">
 							<div class="col-md-6 pull-left">
 								<fieldset class="chkbxrdio-grp">
 									<legend>
@@ -432,39 +349,39 @@
 								</div>
 							</div>
 						</div>
-						<div class="row">
-							<div class="col-md-6 pull-left">
-								<fieldset class="chkbxrdio-grp">
-									<legend>
-										<span class="field-name">Genre</span>
-									</legend>
-									<div class="radio" data-ng-repeat="obj in lstSexF">
-										<label
-											for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
-											data-ng-if="affectedPerson.lkpGenderId == obj.id"> <input
-											type="radio" data-ng-model="affectedPerson.lkpGenderId"
-											name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}"
-											id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
-											onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")'
-											value="{{obj.id}}" checked>{{obj.name}}
-										</label> <label
-											for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
-											data-ng-if="affectedPerson.lkpGenderId != obj.id"> <input
-											type="radio" data-ng-model="affectedPerson.lkpGenderId"
-											name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}"
-											id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}"
-											onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")'
-											value="{{obj.id}}">{{obj.name}}
-										</label>
-									</div>
-								</fieldset>
-							</div>
-						</div>
+<!-- 						<div class="row"> -->
+<!-- 							<div class="col-md-6 pull-left"> -->
+<!-- 								<fieldset class="chkbxrdio-grp"> -->
+<!-- 									<legend> -->
+<!-- 										<span class="field-name">Genre</span> -->
+<!-- 									</legend> -->
+<!-- 									<div class="radio" data-ng-repeat="obj in lstSexF"> -->
+<!-- 										<label -->
+<!-- 											for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" -->
+<!-- 											data-ng-if="affectedPerson.lkpGenderId == obj.id"> <input -->
+<!-- 											type="radio" data-ng-model="affectedPerson.lkpGenderId" -->
+<!-- 											name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}" -->
+<!-- 											id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" -->
+<!-- 											onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")' -->
+<!-- 											value="{{obj.id}}" checked>{{obj.name}} -->
+<!-- 										</label> <label -->
+<!-- 											for="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" -->
+<!-- 											data-ng-if="affectedPerson.lkpGenderId != obj.id"> <input -->
+<!-- 											type="radio" data-ng-model="affectedPerson.lkpGenderId" -->
+<!-- 											name="affectedPerson_lkpGenderId_{{incidentPersonIdx}}" -->
+<!-- 											id="affectedPerson_lkpGenderId_{{incidentPersonIdx}}_{{$index}}" -->
+<!-- 											onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpGenderId")' -->
+<!-- 											value="{{obj.id}}">{{obj.name}} -->
+<!-- 										</label> -->
+<!-- 									</div> -->
+<!-- 								</fieldset> -->
+<!-- 							</div> -->
+<!-- 						</div> -->
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="affectedPerson_ageRange_{{$index}}"><span
-										class="field-name">Âge (0-130)</span></label> <input
+										class="field-name">Âge en années</span></label> <input
 										class="form-control" type="number"
 										id="affectedPerson_ageRange_{{$index}}"
 										name="affectedPerson_ageRange_{{$index}}"
@@ -651,7 +568,7 @@
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="product_certification"
 									name="product_certification"
-									data-ng-model="product.certification" maxlength="50"
+									data-ng-model="product.certification" maxlength="50" rows="1" cols="60"
 									data-ng-change="copyText(product.certification, 'product_certification')">
                          		</textarea>
 								<div class="panel panel-default visible-print">
@@ -833,20 +750,14 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="whereGotPrdct_website"><span
+							<label for="productLabel_website"><span
 								class="field-name">Site Web</span></label>
 							<textarea class="form-control word-wrap hidden-print"
-								data-msd-elastic id="whereGotPrdct_website"
-								name="whereGotPrdct_website"
-								data-ng-model="whereGotPrdct.website" rows="1" cols="60"
-								maxlength="50"
-								data-ng-change="copyText(whereGotPrdct.website, 'whereGotPrdct_website')">
-	                             </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
-								</div>
-							</div>
+								data-msd-elastic id="productLabel_website"
+								name="productLabel_website"
+								data-ng-model="productLabel.website" rows="1" cols="60"
+								maxlength="50">
+                             </textarea>
 						</div>
 					</div>
 				</div>
@@ -858,14 +769,8 @@
 								class="form-control word-wrap hidden-print emailValidation"
 								data-msd-elastic id="productLabel_email"
 								name="productLabel_email" data-ng-model="productLabel.email"
-								rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(productLabel.email, 'productLabel_email')">
+								rows="1" cols="60" maxlength="50">
 			                    </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="productLabel_email_txt" class="visible-print">{{productLabel.email}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -922,12 +827,13 @@
 									<option value=""></option>
 									<option data-ng-repeat="obj in lstPrdctFrmWhmConsumerF"
 										value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
+										value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
 
 						<div class="form-group"
-							data-ng-if="whereGotPrdct.lkpContactContextId== 52397 || whereGotPrdct.lkpContactContextId== 52399">
+							data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
 							<fieldset class="chkbxrdio-grp">
 								<legend class="required">
 									<span class="field-name">Veuillez préciser</span> <strong
@@ -1181,14 +1087,8 @@
 							<textarea class="form-control word-wrap hidden-print"
 								data-msd-elastic id="submitter_personName"
 								name="submitter_personName" data-ng-model="submitter.personName"
-								rows="1" cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.personName, 'submitter_personName')">
+								rows="1" cols="60" maxlength="50" placeholder="prénom et nom">
                       		</textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -1273,15 +1173,9 @@
 								name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" maxlength="50"
 								size="70"
-								data-ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
 								onkeypress="return noEnter(event)"
 								data-ng-required="submitter.preferredMethod == 'phone'" />
 
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber2}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 					<div class="col-md-12 pull-left">
@@ -1291,14 +1185,8 @@
 								class="form-control" type="text" id="submitter_email"
 								name="submitter_email" data-ng-model="submitter.email"
 								maxlength="50" size="70"
-								data-ng-change="copyText(submitter.email, 'submitter_email')"
 								onkeypress="return noEnter(event)" />
 
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt" class="visible-print">{{submitter.email2}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -1457,11 +1345,93 @@
 				</div>
 			</div>
 
-
-
-			<div id="submitForm">
-				<div data-common-submit-online-only-incident-report></div>
+			<div>
+				<h2>Déclaration de confidentialité</h2>
 			</div>
+			<div>
+				<div class="card card-body">
+						<fieldset class="chkbxrdio-grp">
+							<legend class="required">
+								<span class="field-name">J'autorise Santé Canada à
+									communiquer mes renseignements personnels à toute personne ou
+									administration exerçant des fonctions relatives à la protection
+									de la santé ou de la sécurité humaines ou au fournisseur du
+									produit afin qu'ils puissent évaluer cet incident.</span> <strong
+									class="required">(obligatoire)</strong>
+							</legend>
+							<div class="radio" data-ng-repeat="item in lstReleaseInfoF">
+								<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}"
+									data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+									<input type="radio" required="required"
+									data-ng-model="submitter.lkpPersonalInfoReleaseId"
+									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+									id="submitter_lkpPersonalInfoReleaseId_{{$index}}"
+									name="submitter_lkpPersonalInfoReleaseId" value="{{item.id}}"
+									checked> {{item.name}}
+								</label> <label for="submitter_lkpPersonalInfoReleaseId_{{$index}}"
+									data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+									<input type="radio" required="required"
+									data-ng-model="submitter.lkpPersonalInfoReleaseId"
+									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+									id="submitter_lkpPersonalInfoReleaseId_{{$index}}"
+									name="submitter_lkpPersonalInfoReleaseId" value="{{item.id}}">
+									{{item.name}}
+								</label>
+							</div>
+						</fieldset>
+				<div class="row alert alert-info small">
+					<h3 data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false">
+						Énoncé de confidentialité<sup>?</sup>
+					</h3>
+				<div class="form-group collapse" aria-expanded="false" id="collapsePrivacyNotice">
+					<div class="form-group">
+						<p>
+							<small>La LCSPC oblige les fabricants, les importateurs
+								et les vendeurs de produits de consommation à des fins
+								commerciales à fournir les renseignements concernant tout
+								incident lié à ces produits. L'information ainsi recueillie doit
+								servir au travail d'évaluation et de réduction des risques pour
+								la santé ou la sécurité humaine associés aux produits de
+								consommation. Le non-respect des dispositions de la LCSPC peut
+								entraîner des poursuites. </small>
+						</p>
+						<p>
+							<small>Une partie de l'information à fournir peut
+								constituer des renseignements personnels au sens de la Loi sur
+								la protection des renseignements personnels. Les renseignements
+								personnels demandés dans le cadre de cette soumission sont
+								recueillis en vertu de la Loi sur le ministère de la Santé aux
+								fins de l'exécution de diverses activités de Santé Canada en
+								matière de promotion et préservation de santé, notamment du
+								suivi des tendances à cet égard. </small>
+						</p>
+						<p>
+							<small>Les renseignements personnels que vous présentez
+								sont protégés en vertu de la Loi sur la protection des
+								renseignements personnels qui autorise la communication de tels
+								renseignements dans certaines circonstances. Cette loi prévoit
+								également que vous pouvez avoir accès à vos renseignements
+								personnels et les modifier. Vous trouverez de l'information sur
+								les renseignements personnels et leur utilisation dans la
+								section du Système de déclaration des incidents de la Direction
+								générale (PPU 088) du Fichier de renseignements personnels
+								d'InfoSource. </small>
+						</p>
+					</div>
+				</div>
+				</div>
+			</div>
+
+<div class="row">
+	    <div id="submit" class="col-md-6 pull-left">
+	        <input id="submitButton" type="submit" data-ng-disabled="isAutoFill" data-ng-if="!isSubmitProcessing" value="{{submitProceedBtn03B}}" class="btn btn-primary" style="height:auto;"/>
+	        <input id="submitButton" type="submit" data-ng-disabled="true" data-ng-if="isSubmitProcessing" value="{{submitWaitBtn}}" class="btn btn-primary" style="height:auto;"/>
+	    </div>
+</div>
+
+<!-- 			<div id="submitForm"> -->
+<!-- 				<div data-common-submit-online-only-incident-report></div> -->
+<!-- 			</div> -->
 
 
 
@@ -1508,7 +1478,7 @@
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
 	<script src="js/environment.js"></script>
-	<script src="js/commonCtrlProd.js"></script>
+	<script src="js/commonCtrl.js"></script>
 	<script src="js/consumerCtrlProd.js"></script>
 	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
