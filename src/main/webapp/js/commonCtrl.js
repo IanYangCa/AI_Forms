@@ -3366,6 +3366,29 @@ function validatePhone(groupClassName, language) {
 }
 //end of validate phone
 
+//added for validating number
+function validateNumber(groupClassName, language) {
+	var language = $( "html" ).attr("lang");
+	var msgEn="Please enter a valid number."
+	var msgFr="fr_Please enter a valid number.";
+	
+	var msg = language == 'fr' ? msgFr : msgEn;
+
+	$.validator.addMethod("refNumber", function(value, element, regexpr) {	
+	    return this.optional(element) || regexpr.test(value);
+	}, msg);	
+	
+	if(groupClassName=="numberValidation")
+	{
+			$("." + groupClassName).each(function () {
+				$(this).rules('add', {
+					required:true,					
+					refNumber:/^[0-9]{8}$/
+				});
+			});		
+	}
+}
+//end of validate number
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var numDecMsgEnNAP="Please enter a positive number with no decimal."
