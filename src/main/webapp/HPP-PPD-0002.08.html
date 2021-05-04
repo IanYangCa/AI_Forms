@@ -522,10 +522,18 @@
 								<div class="form-group">
 									<label for="report_PRN_{{$index}}" class="required"><span
 										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)</span> 
-										<strong class="required">(obligatoire)</strong></label>
+										<strong class="required">(obligatoire)</strong>
+										<span data-ng-if="hcform.report_PRN_{{$index}}.$error.pattern"><br>
+										<strong id="report_PRN_{{$index}}-error" class="error">
+										<span class="label label-danger">
+										<span class="prefix">Erreur: </span>fr_Please enter valid number
+										</span>
+										</strong>
+										</span>
+									</label>
 									<input class="form-control" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547"
-										minlength="8" maxlength="8" onkeypress="return noEnter(event)" />
+										data-ng-pattern="/^[0-9]{8}$/" required />
 								</div>
 							</div>
 						</div>
@@ -623,11 +631,12 @@
 													</div>
 												</div>
 												<div class="col-md-12" data-ng-if="$index > 0">
-													<button type="button" data-ng-disabled="isAutoFill"
-														class="btn btn-lg btn-danger pull-right"
-														confirm-click="deleteOtherProduct($index,$parent.$parent.$index)"
-														data-ng-confirm-box="{{deleteOtherProductMsg}}:{{$index + 1}}">
-														Enlever nom # {{$index + 1}}</button>
+														<button data-ng-click="deleteComponent('otherProduct', $index, $parent.$parent.$index);"
+															onclick="return false;" 
+															data-ng-disabled="isAutoFill"
+															aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
+																Enlever nom # {{$index + 1}}
+														</button>
 												</div>
 											</div>
 										</div>
@@ -916,10 +925,12 @@
 														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
-															<button type="button" data-ng-disabled="isAutoFill"
-																class="btn btn-lg btn-danger pull-right"
-																confirm-click="deleteIngredient($index,$parent.$parent.$index)"
-																data-ng-confirm-box="{{deleteIngredientMsgE}}:{{$index + 1}}">Enlever ingredient # {{$index + 1}}</button>
+															<button data-ng-click="deleteComponent('ingredient', $index, $parent.$parent.$index);"
+																onclick="return false;" 
+																data-ng-disabled="isAutoFill"
+																aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
+																	Enlever ingredient # {{$index + 1}}
+															</button>
 														</div>
 														<!-- Current Framelet End -->
 													</div>
@@ -958,11 +969,12 @@
 							</div>
 						</div>
 						<div data-ng-if="$index > 0">
-							<button type="button" data-ng-disabled="isAutoFill"
-								class="btn btn-danger pull-right"
-								confirm-click="deleteClaim($parent.$index)"
-								data-ng-confirm-box="{{deleteClaimMsg}}:{{$index + 1}}">
-								Enlever demande # {{$index + 1}}</button>
+							<button data-ng-click="deleteComponent('claim', $index, -1);"
+								onclick="return false;" 
+								data-ng-disabled="isAutoFill"
+								aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
+									Enlever demande # {{$index + 1}}
+							</button>
 						</div>
 					</div>
 						</details>
@@ -1130,7 +1142,27 @@
 			cdnEnv : "prod",
 			dateModified : "2021-08-31"
 		});
-	</script> </main>
+	</script> 
+
+<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
+<header class="modal-header">
+<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+</header>
+<div class="modal-body">
+	<p>{{deleteComponentMsg}}</p>
+</div>
+<div class="modal-footer" style="border: 0px;">
+	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Non" style="background:#335075">Non
+	<span class="wb-inv">Non</span></button>&nbsp;&nbsp;
+	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Oui" data-ng-click="confirmDelComponent()" style="background:#335075">Oui
+	<span class="wb-inv">Oui</span></button>
+</div>
+<button type="button" class="mfp-close overlay-close" title="Fermer: Superposition de l'écran central (touche d'échappement)">×
+	<span class="wb-inv"> Fermer: la fenêtre</span>
+</button>
+</section>
+
+	</main>
 
 	<div id="def-footer"></div>
 	<!-- Write closure template -->
