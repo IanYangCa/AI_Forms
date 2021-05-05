@@ -389,7 +389,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstAwarePrograms = [
-		{"id": "941", "name": "CHECK Other"},
+		{"id": "941", "name": "Other"},
 		{"id": "937", "name": "Health Canada Website"},
 		{"id": "939", "name": "Health Care Professional"},
 		{"id": "938", "name": "Other Web Search"},
@@ -435,7 +435,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	];
 	$scope.lstPreferredMethodsF= [
 	    {"id": "email", "name": "Courriel"},                
-	    {"id": "phone", "name": "Nº de téléphone"}
+	    {"id": "phone", "name": "Nº de téléphone (inclure l'indicatif régional)"}
 	];
 	
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------

@@ -123,7 +123,7 @@
 
 					<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 						<label for="report_caseNo" class="required"><span
-							class="field-name">Case number</span> <strong class="required">(required)</strong></label>
+							class="field-name">Nº de cas</span> <strong class="required">(required)</strong></label>
 						<input class="form-control" id="report_caseNo"
 							name="report_caseNo" data-ng-model="report.caseNo" type="text"
 							placeholder="ex.2014-000001" maxlength="11"
@@ -1131,51 +1131,38 @@
 							</strong></label> <input class="form-control" type="text" id="submitter_email"
 								name="submitter_email" data-ng-model="submitter.email"
 								maxlength="50" size="70"
-								data-ng-change="copyText(submitter.email, 'submitter_email')"
 								onkeypress="return noEnter(event)"
 								data-ng-required="submitter.preferredMethod == 'email'" />
-
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
-							<label for="submitter_telephoneNumber"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)
-(Un Nº de téléphone OU un courriel est obligatoire), de préférence les deux</span></label> <input
-								class="form-control" type="tel" id="submitter_telephoneNumber"
+							<label for="submitter_telephoneNumber">
+								<span class="field-name">Nº de téléphone (inclure l'indicatif régional)
+								</span>
+							</label> 
+							<input class="form-control" type="tel" id="submitter_telephoneNumber"
 								name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" maxlength="50"
 								size="70"
-								data-ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
 								onkeypress="return noEnter(event)" />
-
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
 				<div class="row" data-ng-if="submitter.preferredMethod == 'phone'">
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
-							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)
-(Un Nº de téléphone OU un courriel est obligatoire), de préférence les deux</span> <strong
-								class="required">(obligatoire)</strong></label> <input class="form-control"
+							<label for="submitter_telephoneNumber" class="required">
+								<span class="field-name">Nº de téléphone (inclure l'indicatif régional) </span>
+								 <strong class="required">(obligatoire)</strong>
+							</label> 
+							<input class="form-control"
 								type="tel" id="submitter_telephoneNumber"
 								name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" maxlength="50"
 								size="70"
 								onkeypress="return noEnter(event)"
 								data-ng-required="submitter.preferredMethod == 'phone'" />
-
 						</div>
 					</div>
 					<div class="col-md-12 pull-left">
@@ -1282,7 +1269,7 @@
 								name="submitter_lkpReltnshpAffctdPrsnId"
 								data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
 								<option value="">Sélectionnez un lien avec la personnne blessée ou impliquée</option>
-								<option data-ng-repeat="obj in lstRelationshipTypes"
+								<option data-ng-repeat="obj in lstRelationshipTypesF"
 									value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>

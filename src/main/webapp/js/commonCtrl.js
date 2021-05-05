@@ -294,6 +294,7 @@ return {
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+		    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot to upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 		}
 		else if(language=="fr")
 		{
@@ -321,6 +322,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+		    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 		}
 	}
 }
@@ -2964,13 +2966,13 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		docTypeReminderMsg_fr:'Rappel',
 			
 			submitProceedBtn_en:'Proceed to Submit',
-			submitProceedBtn03B_en:'Submit form',
+			submitProceedBtn03B_en:'Submit',
 			submitWaitBtn_en:'Please wait',
 			caseNumberTextBox_en:'Case Number',
 			submissionNumberTextBox_en:'Submission Number',
 			
 			submitProceedBtn_fr:'Procéder à la soumission',
-			submitProceedBtn03B_fr:'Soumettre le formulaire',
+			submitProceedBtn03B_fr:'Soumettre',
 			submitWaitBtn_fr:'Veuillez attendre',
 			caseNumberTextBox_fr:'Nº de cas',
 			submissionNumberTextBox_fr:'Nº de soumission',
