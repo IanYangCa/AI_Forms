@@ -560,7 +560,7 @@
 									<label for="report_PRN_{{$index}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
 											eight-digit number)</span> <strong class="required">(required)</strong>
-										<span data-ng-if="hcform.report_PRN_{{$index}}.$error.pattern"><br>
+										<span data-ng-if="hcform.report_PRN_0.$error.pattern"><br>
 										<strong id="report_PRN_{{$index}}-error" class="error">
 										<span class="label label-danger">
 										<span class="prefix">Error&nbsp;: </span>Please enter valid number
@@ -568,9 +568,9 @@
 										</strong>
 										</span>
 									</label>
-									<input class="form-control numberValidation" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
+									<input class="form-control" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547" required
-										data-ng-pattern="/^[0-9]{8}$/"/>
+										maxlength="8" pattern="^[0-9]+$" data-ng-blur="formatRegNum($index, claim.regulatoryIdentifier)"/>
 								</div>
 							</div>
 						</div>

@@ -1063,6 +1063,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        };
+		        $scope.formatRegNum = function (index, value){
+		        	var temp = 100000000 + value;
+		        	$scope.claims.claim[index].regulatoryIdentifier = ("" + temp).substring(temp.length - 8);
+		        }
 
 //			----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 			$scope.exportSections = [
