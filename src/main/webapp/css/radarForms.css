@@ -163,5 +163,7 @@ textarea.form-control{min-height: 34px; width: 97%;  }
      }
      
 }
-
+.myq-info>:first-child:before {
+    content: "\e085" !important;
+}
 
