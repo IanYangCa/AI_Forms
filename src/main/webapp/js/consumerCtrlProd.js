@@ -180,7 +180,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstIncidentType = [
 		{"id": "52121", "name": "Death"},
-		{"id": "52128", "name": "Incident, No Injury"},
+		{"id": "52128", "name": "No Injury"},
 		{"id": "52125", "name": "Incorrect/Insufficient Information"},
 		{"id": "52123", "name": "Injury"},
 		{"id": "52124", "name": "Product Defect"},
