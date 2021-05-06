@@ -873,11 +873,11 @@ return {
 		var language = $("html").attr("lang");
 		if(language=="en")
 		{
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Industry - Section 5";
+			$scope.submitTitleInsertVal="How to submit your Claim for Exemption - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="";
-			$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Industry";
-			$scope.howToSaveFormHeader="Saving your Incident Report for Industry information";
+			$scope.howToViewFormHeader="Viewing or editing a previously saved Claim for Exemption";
+			$scope.howToSaveFormHeader="Saving your Claim for Exemption";
 			$scope.saveViewMainTitle1="How to save your Form - Section 6";
 			$scope.saveViewMainTitle2="How to view/edit your previous Form - Section 7";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
@@ -901,11 +901,11 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour l'industrie - Section 5";
+			$scope.submitTitleInsertVal="Comment soumettre votre Demande de dérogation - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="";
-			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour l'industrie préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour l'industrie";
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Demande de dérogation préalablement sauvegardé";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande de dérogation";
 			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 6';
 			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 7';
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
@@ -1212,9 +1212,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
 					$scope.requiredMsg="required";
-					$scope.documentChooseFile="Select previously saved .hcxs file"
-		
-				
+					$scope.documentChooseFile="Select previously saved .hcxs file";
+					$scope.howToSubmitSectionBulletNote = " Read the below section about saving the form for later use, before submitting this form."; 
+					$scope.howToSubmitSectionBulletNotePre = "Note:";
 				}
 				else if (language=='fr')
 				{
@@ -1321,7 +1321,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
 				$scope.requiredMsg="obligatoire";
-				$scope.documentChooseFile="Choisissez la version déjà sauvegardée du fichier"
+				$scope.documentChooseFile="Choisissez la version déjà sauvegardée du fichier";
+				$scope.howToSubmitSectionBulletNote = " Lisez la section ci-dessous sur l'enregistrement du formulaire, avant de soumettre ce formulaire.";
+				$scope.howToSubmitSectionBulletNotePre = "SVP Notez:";
 				}
 	   		}
 		};

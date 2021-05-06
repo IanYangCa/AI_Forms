@@ -816,8 +816,9 @@
 													</div>
 													<div class="panel-body">
 														<div class="row">
-															<fieldset class="checkboxFieldset">
-																<div class="col-md-9" data-ng-repeat="ic in lstIngConditionE">
+															<fieldset class="col-md-12 checkboxFieldset">
+																<legend>Ingredient Details</legend>
+																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionE">
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
@@ -828,6 +829,7 @@
 																</div>
 															</fieldset>
 														</div>
+														<div class="row"><br></div>
 														<div class="row" data-ng-show="claim.product.ingredients.ingredient[$index]['nameOfToxicologicalStudy']">
 															<div class="col-md-9">
 																<div class="form-group">
