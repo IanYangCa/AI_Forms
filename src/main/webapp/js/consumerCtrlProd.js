@@ -372,20 +372,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstPrdctFrmWhmConsumer = [
-		{"id":"52402", "name":"Other"},
-		{"id":"52400", "name":"Promotional Item"},
-		{"id":"52397", "name":"Purchased New"},
 		{"id":"640905", "name":"Online"},
 		{"id":"640906", "name":"In-person"},
-		{"id":"640907", "name":"Purchased used"}		];
+		{"id":"52400", "name":"Received as a gift or promotional item"},
+		{"id":"52402", "name":"Other"}
+		];
 
 	$scope.lstPrdctFrmWhmConsumerF = [
-		{"id":"52402", "name":"Autre"},
-		{"id":"52400", "name":"Article promotionnel"},
-		{"id":"52397", "name":"Achat neuf"},
 		{"id":"640905", "name":"En ligne"},
 		{"id":"640906", "name":"En personne"},
-		{"id":"640907", "name":"Acheté utilise"}
+		{"id":"52400", "name":"Reçu comme cadeau ou article promotionnel"},
+		{"id":"52402", "name":"Autre"},
 		];
 
 	$scope.lstAwarePrograms = [
