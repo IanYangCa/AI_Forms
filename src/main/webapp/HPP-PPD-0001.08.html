@@ -1060,56 +1060,60 @@
 					subject to an annual fee adjustment in accordance with the Service
 					Fees Act (SFA). The fees below are valid for claims received until
 					March 31, 2020.</p>
-				<div class="row">
+				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
 						<thead>
 							<tr class="bg-primary">
-								<th class="text-center" rowspan="2"><strong>Claim
-										Type</strong></th>
-								<th class="text-center" rowspan="2"><strong>Number
-										of Claims (Filed at one time)</strong></th>
-								<th class="text-center" rowspan="2"><strong>2019-2020
-										Fee Amount <br> (per claim)
-								</strong></th>
-								<th class="text-center" rowspan="2"><strong>2020-2021
-										Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>Fee
+								<th class="text-center" rowspan="2">Claim Type</th>
+								<th class="text-center" rowspan="2">
+									Number of Claims (Filed at one time)
+								</th>
+								<th class="text-center" rowspan="2">
+									2019-2020 Fee Amount <br> (per claim)
+								</th>
+								<th class="text-center" rowspan="2">
+									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
-								</strong></th>
-								<th colspan="2" class="text-center"><strong>Small
-										Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
-												class="wb-inv"></span>*</a></sup>
-								</strong></th>
+								</th>
+								<th colspan="2" class="text-center">
+										Small Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
+												class="wb-inv"></span>1</a></sup>
+								</th>
 							</tr>
 							<tr class="bg-primary">
-								<th class="text-center"><p>
-										<strong>2019-2020 Fee Amount <br> (per claim)
-										</strong>
-									</p></th>
-								<th class="text-center"><strong>2020-2021 Adjusted
+								<th class="text-center">
+										2019-2020 Fee Amount <br> (per claim)
+								</th>
+								<th class="text-center">
+									2020-2021 Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>**</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>Fee
+												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
-								</strong></th>
+								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td rowspan="3" class="text-center" >Original</td>
-								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item : '$'+( item | number: 2)}}</td>
+								<th rowspan="3" class="text-center" >Original</th>
+								<th class="text-center" >{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<th class="text-center">{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
-								<td rowspan="3" class="text-center" >Refile</td>
-								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<th rowspan="3" class="text-center" >Refile</th>
+								<th class="text-center" >{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+								<th class="text-center">{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
 						<tfoot>
@@ -1119,27 +1123,27 @@
 										<dl>
 											<dt>note 1</dt>
 											<dd id="fn2">
-												<p>
+												<p style="margin-left: 4.875em !important;">
 													<strong>Small Business: </strong>The fee required to
 													accompany a claim for exemption is one half of the fee
 													listed above provided the small business:
 												</p>
-												<ol type="a">
+												<ol type="a" style="margin-left: 4.875em !important;">
 													<li>Had a gross annual revenue of not more than three
 														million dollars in the claimant’s fiscal year immediately
 														preceding the fiscal year in which the claim is filed; and</li>
 													<li>Employs not more than 100 employees.&nbsp;</li>
 												</ol>
-												<p class="fn-rtn">
-													<a href="#fn2-rf">*<span class="wb-invisible"> Return to referrer</span></a>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn2-rf">Note 1<span class="wb-invisible"> Return to referrer</span></a>
 												</p>
 											</dd>
 											<dt>note 2</dt>
 											<dd id="fn1">
-												<p>Fee adjustment based on the CPI, 2.2%.</p>
-												<p class="fn-rtn">
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 2.2%.</p>
+												<p class="fn-rtn" style="width:5.5em !important;">
 													<a href="#fn1-1-rf"><span class="wb-invisible">Return
-															to footnote </span>**<span class="wb-invisible"> referrer</span></a>
+															to footnote </span>Note 2<span class="wb-invisible"> referrer</span></a>
 												</p>
 											</dd>
 										</dl>
@@ -1183,6 +1187,168 @@
 						</tfoot>
 					</table>
 				</div>
+<!-- for mobile table -->
+				<div class="row" data-ng-if="isMobile">
+					<h3>Summary of the Annual Adjusted Fees:</h3>
+					<!-- Parts 1 -->
+					<table class="table table-bordered">
+						<thead>
+							<tr class="bg-primary">
+								<th class="text-center">Claim Type</th>
+								<th class="text-center">
+									Number of Claims (Filed at one time)
+								</th>
+								<th class="text-center">
+									2019-2020 Fee Amount <br> (per claim)
+								</th>
+								<th class="text-center">
+									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+										adjustment based on the CPI, 2.0%.
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th rowspan="3" class="text-center" >Original</th>
+								<th >{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+							<tr>
+								<th rowspan="3" class="text-center" >Refile</th>
+								<th >{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<th>{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="6">
+									<div class="wb-fnote" role="note">
+										<dl>
+											<dt>note 1</dt>
+											<dd id="fn2">
+												<p style="margin-left: 4.875em !important;">
+													<strong>Small Business: </strong>The fee required to
+													accompany a claim for exemption is one half of the fee
+													listed above provided the small business:
+												</p>
+												<ol type="a" style="margin-left: 4.875em !important;">
+													<li>Had a gross annual revenue of not more than three
+														million dollars in the claimant’s fiscal year immediately
+														preceding the fiscal year in which the claim is filed; and</li>
+													<li>Employs not more than 100 employees.&nbsp;</li>
+												</ol>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn2-rf">Note 1<span class="wb-invisible"> Return to referrer</span></a>
+												</p>
+											</dd>
+											<dt>note 2</dt>
+											<dd id="fn1">
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 2.2%.</p>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn1-1-rf"><span class="wb-invisible">Return
+															to footnote </span>Note 2<span class="wb-invisible"> referrer</span></a>
+												</p>
+											</dd>
+										</dl>
+									</div>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+					<!-- Parts 2 -->
+					<table class="table table-bordered">
+						<thead>
+							<tr class="bg-primary">
+								<th class="text-center" rowspan="2">Claim Type</th>
+								<th class="text-center" rowspan="2">
+									Number of Claims (Filed at one time)
+								</th>
+								<th colspan="2" class="text-center">
+										Small Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
+												class="wb-inv"></span>1</a></sup>
+								</th>
+							</tr>
+							<tr class="bg-primary">
+								<th class="text-center">
+										2019-2020 Fee Amount <br> (per claim)
+								</th>
+								<th class="text-center">
+									2020-2021 Adjusted
+										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+										adjustment based on the CPI, 2.0%.
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th rowspan="3" class="text-center" >Original</th>
+								<th>{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<th>{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+							<tr>
+								<th rowspan="3" class="text-center" >Refile</th>
+								<th>{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<th>{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="6">
+									<div class="form-group">
+									<div class="col-md-4">
+									<label for="submission_totalClaims"><span class="field-name">Number of Claims in this submission</span>: </label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalOriginal"><span class="field-name">Original</span>: </label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalRefile"><span class="field-name">Refile</span>:</label> 
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
+									</div>
+									<div class="col-md-4" >
+									<label for="submission_isSmallBusiness_total"><span class="field-name">Small Business Pricing</span>:</label>
+										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
+											name="submission_isSmallBusiness"
+											data-ng-model="submission.isSmallBusiness" disabled>
+											<option hidden value=""></option>
+											<option value="1501">Yes</option>
+											<option value="1502">No</option>
+										</select>
+
+									</div>
+									<div class="col-md-4">
+									<strong><span class="field-name">Total Fees Estimate</span>: </strong>
+										<pre class="col-md-7 text-right">{{this.submission.totalFee | number:2}}</pre>
+									</div>
+									</div>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+
 			</div>
 
 			<!-- Change the Section Number of "How to Submit your form" from 10 to 5  -->
@@ -1280,6 +1446,7 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							console.log('width: ' + $(window).width() + '   height: ' + $(window).height());
 						});
 		function focusOnElement(id){
 			setTimeout(function(){$('#'+id).focus();}, 3000);

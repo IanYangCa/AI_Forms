@@ -1011,48 +1011,52 @@
 				<p>Les droits associés aux demandes de dérogation en vertu de cette loi sont assujettis à un rajustement annuel en 
 				vertu de la Loi sur les frais de service. Les droits ci-dessous sont valables pour les demandes de dérogation reçues 
 				jusqu'au 31 mars 2019.</p>
-				<div class="row">
+				<div class="row" data-ng-if="! isMobile">
 					<h3>Résumé des frais rajustés:</h3>
 					<table class="table table-bordered">
 						<thead>
 							<tr class="bg-primary">
-								<th class="text-center" rowspan="2"><strong>Type de demande</strong></th>
-								<th class="text-center" rowspan="2"><strong>Nombre de demandes (déposées en une fois)</strong></th>
-								<th class="text-center" rowspan="2"><strong>Frais en 2019-2020<br/>(par demande)</strong></th>
-								<th class="text-center" rowspan="2"><strong>Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>**</a></sup> <br> pour 2020-2021<br/>(par demande)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>
+								<th class="text-center" rowspan="2">Type de demande</th>
+								<th class="text-center" rowspan="2">Nombre de demandes (déposées en une fois)</th>
+								<th class="text-center" rowspan="2">Frais en 2019-2020<br/>(par demande)</th>
+								<th class="text-center" rowspan="2">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br> pour 2020-2021<br/>(par demande)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>
 										en fonction de l’IPC, 2,0 %
-								</strong></th>
-								<th colspan="2" class="text-center"><strong>Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv"></span>*</a></sup>
-								</strong></th>
+								</th>
+								<th colspan="2" class="text-center">Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv"></span>1</a></sup>
+								</th>
 							</tr>
 							<tr class="bg-primary">
-								<th class="text-center"><p>
-										<strong>Frais en 2019-2020<br/>(par demande)
-										</strong>
-									</p></th>
-								<th class="text-center"><strong>Frais en 2019-2020 (par demande)<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>**</a></sup> <br>pour 2020-2021 (par demande)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>**</a></sup>
+								<th class="text-center">
+										Frais en 2019-2020<br/>(par demande)
+										
+									</th>
+								<th class="text-center">Frais en 2019-2020 (par demande)<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br>pour 2020-2021 (par demande)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>
 											en fonction de l’IPC, 2,0 % 
-								</strong></th>
+								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<td rowspan="3" class="text-center" >Originale</td>
-								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+								<th rowspan="3" class="text-center" >Originale</th>
+								<th >{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr>
-								<td rowspan="3" class="text-center" >Renouvelée</td>
-								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th rowspan="3" class="text-center" >Renouvelée</th>
+								<th >{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
 							</tr>
 						</tbody>
 						<tfoot>
@@ -1062,22 +1066,22 @@
 										<dl>
 											<dt>Remarque 1</dt>
 											<dd id="fn2">
-												<p>
+												<p style="margin-left: 4.875em !important;">
 													<strong>Petite entreprise: </strong>Les frais associés à une demande de dérogation correspondent à la moitié des frais ci-dessus, sous réserve des conditions suivantes : 
 												</p>
-												<ol type="a">
+												<ol type="a" style="margin-left: 4.875em !important;">
 													<li>le revenu annuel brut de l’entreprise ne dépasse pas trois millions de dollars au cours de l’exercice précédant immédiatement l’exercice pour lequel la demande est présentée;</li>
 													<li>l’entreprise compte 100 employés et moins.</li>
 												</ol>
-												<p class="fn-rtn">
-													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>*<span class="wb-invisible"> Référant</span></a>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>Noter 1<span class="wb-invisible"> Référant</span></a>
 												</p>
 											</dd>
 											<dt>Remarque 2</dt>
 											<dd id="fn1">
-												<p>en fonction de l’IPC, 2,0 %</p>
-												<p class="fn-rtn">
-													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>**<span class="wb-invisible"> Référant</span></a>
+												<p style="margin-left: 4.875em !important;">en fonction de l’IPC, 2,0 %</p>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>Noter 2<span class="wb-invisible"> Référant</span></a>
 												</p>
 											</dd>
 										</dl>
@@ -1114,6 +1118,151 @@
 									<strong>Estimation du total des frais($):</strong>
 <!-- 									<input type="text" class="form-control" data-ng-model="submission.totalFee" id="submission_totalFee" readonly/>
  -->									<pre class="col-md-7 text-right pull-right">{{this.submission.totalFee | number:2}}</pre>
+									</div>
+									</div>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+				</div>
+<!-- For Mobile -->
+				<div class="row" data-ng-if="isMobile">
+					<h3>Résumé des frais rajustés:</h3>
+					<!-- Parts 1 -->
+					<table class="table table-bordered">
+						<thead>
+							<tr class="bg-primary">
+								<th class="text-center">Type de demande</th>
+								<th class="text-center">Nombre de demandes (déposées en une fois)</th>
+								<th class="text-center">Frais en 2019-2020<br/>(par demande)</th>
+								<th class="text-center">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br> pour 2020-2021<br/>(par demande)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>
+										en fonction de l’IPC, 2,0 %
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th rowspan="3" class="text-center" >Originale</th>
+								<th >{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr>
+								<th rowspan="3" class="text-center" >Renouvelée</th>
+								<th >{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="6">
+									<div class="wb-fnote" role="note">
+										<dl>
+											<dt>Remarque 1</dt>
+											<dd id="fn2">
+												<p style="margin-left: 4.875em !important;">
+													<strong>Petite entreprise: </strong>Les frais associés à une demande de dérogation correspondent à la moitié des frais ci-dessus, sous réserve des conditions suivantes : 
+												</p>
+												<ol type="a" style="margin-left: 4.875em !important;">
+													<li>le revenu annuel brut de l’entreprise ne dépasse pas trois millions de dollars au cours de l’exercice précédant immédiatement l’exercice pour lequel la demande est présentée;</li>
+													<li>l’entreprise compte 100 employés et moins.</li>
+												</ol>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>Noter 1<span class="wb-invisible"> Référant</span></a>
+												</p>
+											</dd>
+											<dt>Remarque 2</dt>
+											<dd id="fn1">
+												<p style="margin-left: 4.875em !important;">en fonction de l’IPC, 2,0 %</p>
+												<p class="fn-rtn" style="width:5.5em !important;">
+													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>Noter 2<span class="wb-invisible"> Référant</span></a>
+												</p>
+											</dd>
+										</dl>
+									</div>
+								</td>
+							</tr>
+						</tfoot>
+					</table>
+					<!-- Parts 2 -->
+					<table class="table table-bordered">
+						<thead>
+							<tr class="bg-primary">
+								<th class="text-center" rowspan="2">Type de demande</th>
+								<th class="text-center" rowspan="2">Nombre de demandes (déposées en une fois)</th>
+								<th colspan="2" class="text-center">Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv"></span>1</a></sup>
+								</th>
+							</tr>
+							<tr class="bg-primary">
+								<th class="text-center">
+										Frais en 2019-2020<br/>(par demande)
+									</th>
+								<th class="text-center">Frais en 2019-2020 (par demande)<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv"></span>2</a></sup> <br>pour 2020-2021 (par demande)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>
+											en fonction de l’IPC, 2,0 % 
+								</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th rowspan="3" class="text-center" >Originale</th>
+								<th >{{feeTable[0].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item : ( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr>
+								<th rowspan="3" class="text-center" >Renouvelée</th>
+								<th >{{feeTable[1].value[0][0]}}</th>
+								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
+								<th >{{values[0]}}</th>
+								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :( item | number: 2)+ ' $'}}</td>
+							</tr>
+						</tbody>
+						<tfoot>
+							<tr>
+								<td colspan="6">
+									<div class="form-group">
+									<div class="col-md-4">
+									<label for="submission_totalClaims">Nombre de demandes dans cette soumission:</label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalClaims" id="submission_totalClaims" readonly/> 
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalOriginal">Originale: </label>
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalOriginal" id="submission_totalOriginal" readonly/>
+									</div>
+									<div class="col-md-4">
+									<label for="submission_totalRefile">Renouvelée:</label> 
+									<input type="text" class="form-control text-right" data-ng-model="submission.totalRefile" id="submission_totalRefile" readonly/>
+									</div>
+									<div class="col-md-4" >
+									<label for="submission_isSmallBusiness_total">Petite entreprise:</label>
+										<select id="submission_isSmallBusiness_total" class="form-control col=md-7 text-right"
+											name="submission_isSmallBusiness" size="1"
+											data-ng-model="submission.isSmallBusiness" disabled>
+											<option hidden value=""></option>
+											<option value="1501">Oui</option>
+											<option value="1502">Non</option>
+										</select>
+
+									</div>
+									<div class="col-md-4">
+									<strong>Estimation du total des frais($):</strong>
+									<pre class="col-md-7 text-right pull-right">{{this.submission.totalFee | number:2}}</pre>
 									</div>
 									</div>
 								</td>

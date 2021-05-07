@@ -605,6 +605,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.deleteOtherProductMsgF="l'autre nom du produit";
 			$scope.deleteContactMsgF="la personne-ressource";
 			$scope.deleteIngredientMsgF="l'ingrédient";	
+			$scope.isMobile = $(window).width() > 440 ? false : true;
 			//END OF CONFIRM BOX MESSAGES
 			
 			$scope.fileNameMsgLbl_cmn = $scope.language == 'fr' ? "Joindre un ou plusieurs documents courants":"Attach one or many common documents";
