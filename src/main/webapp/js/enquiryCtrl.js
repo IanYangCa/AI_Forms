@@ -342,11 +342,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.documentTypeMessagesArray = [                           
-		{"id": "1", "name": "The Programme value was changed. This has reset the document type selection previously made. Please select a Document Type.", "title":"WARNING"},
-		{"id": "2", "name": "Please select a Programme.", "title":"WARNING"}]; 
+		{"id": "1", "name": "The Program value was changed. This has reset the document type selection previously made. Please select a Document Type.", "title":"WARNING"},
+		{"id": "2", "name": "Please select a Program.", "title":"WARNING"}]; 
 	$scope.documentTypeMessagesArrayF = [                           
 		{"id": "1", "name": "La valeur du Programme a changé, donc la valeur du champ type de document a été réinitialisée. Veuillez sélectionner un type de document.", "title":"AVERTISSEMENT"},
-		{"id": "2", "name": "Veuillez sélectionner un programme.", "title":"WARNING"}]; 
+		{"id": "2", "name": "Veuillez sélectionner un programme.", "title":"AVERTISSEMENT"}]; 
 
 	$scope.lstPrograms= [
 		{"id": "1", "name": "Consumer Product Safety"},      

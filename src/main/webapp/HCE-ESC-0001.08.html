@@ -103,17 +103,17 @@
 				<h2>Submission - Section 1</h2>
 				<p>
 					<small>To use this form you must identify for which Health
-						Canada Programme this submission is intended.<br> You must
+						Canada Program this submission is intended.<br> You must
 						also have a Case Number assigned by Health Canada.
 					</small>
 				</p>
 				<p>
-					<small> - Consumer Product Safety Progamme includes
+					<small> - Consumer Product Safety Program includes
 						cosmetics and consumer products such as toys and clothes,
 						household appliances and furniture, sporting goods, etc.<br>
 						- Additional submissions to the Food Directorate may include
 						documentation for novel foods, infant formula, or food additives.<br>
-						- The Health Products Programme includes human and veterinary
+						- The Health Products Program includes human and veterinary
 						drugs, biologic and genetic therapies, radio-pharmaceuticals,
 						medical devices, and natural health products.<br> - WHMB
 						includes hazard classification, cautionary labelling of
@@ -126,7 +126,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submission_prgrmId" class="required"><span
-								class="field-name">Programme</span> <strong class="required">(required)</strong></label>
+								class="field-name">Program</span> <strong class="required">(required)</strong></label>
 							<section class="alert alert-info detailsProg">
 								<h5>{{showDocumentTypeMessageTitle}}</h5>
 								<p>{{showDocumentTypeMessageMessage}}</p>
@@ -134,7 +134,7 @@
 							<select class="form-control" id="submission_prgrmId"
 								name="submission_prgrmId" ng-model="submission.prgrmId" required
 								check-program>
-								<option value="">Select Programme</option>
+								<option value="">Select Program</option>
 								<option ng-repeat="obj in lstPrograms" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -148,14 +148,14 @@
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Select Programme</option>
+									<option value="">Select Program</option>
 								</select>
 							</div>
 							<div ng-show="submission.prgrmId==2">
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Select Programme</option>
+									<option value="">Select Program</option>
 									<option ng-repeat="obj in lstProgrammeIdFood"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
@@ -164,7 +164,7 @@
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
 									name="submission_lkpCaseSubtypeId"
 									ng-model="submission.lkpCaseSubtypeId" required>
-									<option value="">Select Programme</option>
+									<option value="">Select Program</option>
 									<option ng-repeat="obj in lstProgrammeIdOther"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
