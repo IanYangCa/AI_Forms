@@ -523,18 +523,11 @@
 							</div>
 							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
-									<label for="report_PRN_{{$index}}" class="required"><span
+									<label for="{{claimRegistryId}}" class="required"><span
 										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)</span> 
 										<strong class="required">(obligatoire)</strong>
-										<span data-ng-if="hcform.report_PRN_{{$index}}.$error.pattern"><br>
-										<strong id="report_PRN_{{$index}}-error" class="error">
-										<span class="label label-danger">
-										<span class="prefix">Erreur: </span>fr_Please enter valid number
-										</span>
-										</strong>
-										</span>
 									</label>
-									<input class="form-control validate-registry-number" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
+									<input class="form-control validate-registry-number" id="{{claimRegistryId}}" name="{{claimRegistryId}}"
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547"
 										required maxlength="8"
 										onkeypress="return noEnter(event)" data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"/>
@@ -964,8 +957,8 @@
 												<input type="text" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly></br>
 											</div>
 											<div class="col-md-6">
-												<label for="upperConcentration_{{$index}}"><span class="field-name">Concentration inférieure (%):</span></label> 
-												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong>
+												<label for="upperConcentration_{{$index}}"><span class="field-name">Concentration supérieure (%):</span>
+												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong></label> 
 												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
 												
 											</div>
