@@ -653,7 +653,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{ 
 			languageId = 512051;
 			formIdentifier="HCE-ESC-0001.08";
-			instructions = "To View this form please visit  https://healthycanadians.gc.ca/apps/radar/HCE-ESC-0001.08.html and go to the final section to load the form.";
+			instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/HCE-ESC-0001.08.html and go to the final section to load the form.";
 		} 
 		else
 		{  

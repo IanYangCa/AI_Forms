@@ -1033,7 +1033,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
        	                 {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'sameAsNotifier'},
        	                 {'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
        	                 {'section': 'ingredients.ingredient', 'fields': [{'name':'lkpIngredientValidationIdStr'},{'name':'range'},{'name':'errorMessage'}]}, 
-       	                 {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+       	                 {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
        	                 {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
        	                    
     
@@ -1116,19 +1116,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      }
     $scope.saveHiddenFieldValues = function()
     {
-    var formIdentifier="";   	
+    var formIdentifier="";  
+    var instructions="";
    	var language = $("html").attr("lang");
     var languageId;     	 	
      	if (language == "en")
      	{ 
      		languageId = 512051;
      		formIdentifier="CPS-SPC-0007.08";
+     		instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/CPS-SPC-0007.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  
      		languageId = 512052;
      		formIdentifier="CPS-SPC-0008.08";
+     		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0008.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
+     $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
