@@ -586,7 +586,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
      	{ 
      		languageId = 512051;
      		formIdentifier="HCT-TSC-0001.08";
-     		instructions = "To View this form please visit  https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html and go to the final section to load the form.";
+     		instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  

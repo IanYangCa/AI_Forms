@@ -682,7 +682,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
 				{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 				{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
-				{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 				{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
@@ -727,18 +727,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.saveHiddenFieldValues = function()
 			{
 				var formIdentifier="";
+				var instructions="";
 				var language = $("html").attr("lang");
 				var languageId;     	 	
 				if (language == "en")
 				{ 
 					languageId = 512051;
 					formIdentifier="CPS-SPC-0003.08.B";
+					instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/CPS-SPC-0003.08.B.html and go to the final section to load the form.";
 				} 
 				else
 				{  
 					languageId = 512052;
 					formIdentifier="CPS-SPC-0004.08.B";
+					instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0004.08.B.html et allez à la dernière section pour charger le formulaire.";
 				}
+				$scope.form.instructions=instructions;
 				$scope.form.formIdentifier=formIdentifier;
 				$scope.form.formLang=languageId;
 				$scope.submission.prgrmId=1;
