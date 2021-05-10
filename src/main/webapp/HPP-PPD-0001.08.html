@@ -557,13 +557,15 @@
 							</div>
 							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
-									<label for="report_PRN_{{$index}}" class="required"><span
+									<label for="{{claimRegistryId}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
 											eight-digit number)</span> <strong class="required">(required)</strong>
 									</label>
-									<input class="form-control validate-registry-number" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}" validateRegistryNumber
+									<input class="form-control validate-registry-number" id="{{claimRegistryId}}" name="{{claimRegistryId}}"
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547" required
-										maxlength="8" onkeypress="return noEnter(event)" data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"/>
+										maxlength="8" onkeypress="return noEnter(event)"
+										data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"
+										>
 								</div>
 							</div>
 						</div>
@@ -1442,7 +1444,6 @@
 // 							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
 							validatePhone('phoneValidation', language);
-							validateRegNum('validate-registry-number', "Invalid Format(ex.00026547)");
 							
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){

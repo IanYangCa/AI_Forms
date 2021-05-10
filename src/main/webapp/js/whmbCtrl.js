@@ -142,6 +142,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
 
+	//initial claimRegistryId
+	$scope.claimRegistryId = 'claimRegistry_' + $scope.$id++;
 
 	$scope.isAutoFill=false;
 	var tempMap =commonCtrlMethods.retrieveUuid();
@@ -192,7 +194,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if (!answer) {
 			event.preventDefault();
 		}
-	});    
+	});
+	$scope.initialValidate = function(event, className){
+		validateRegNum(className, 'Invalid Format(ex.00026547)');
+	}
 
 	//update the upper and lower limit range values based on  selected value from the range code drop down menu
 	$scope.rangeChange = function(ingredient,range)
@@ -936,6 +941,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 										}];
 
 			$scope.addClaim = function () {
+				$scope.claimRegistryId = 'claimRegistry_' + $scope.$id++;
+
 				$scope.claims.claim.push(
 						{'lkpReportTypeId':'', 
 							'subjectClaimExemptions':{
@@ -1024,6 +1031,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						level = 2;
 					}
 					$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * $scope.submission.totalRefile;
+					regErrorMsg = $scope.language == 'fr' ? 'Format non valide (ex, 00026547)' : 'Invalid Format(ex.00026547)';
+					validateRegNum('validate-registry-number', regErrorMsg);
+
 				}
 
 		      	$scope.toggleCheckboxes = function (item, index, names) {
