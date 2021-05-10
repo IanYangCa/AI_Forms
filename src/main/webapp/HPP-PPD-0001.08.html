@@ -329,7 +329,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submission_isSmallBusiness" class="required">
-								<span class="field-name">Is the submitter a small business ?</span>
+								<span class="field-name">Is the claimant a small business ?</span>
 								<strong class="required">(required)</strong></label>
 							<select
 								class="form-control" id="submission_isSmallBusiness"
@@ -555,22 +555,15 @@
 									</select>
 								</div>
 							</div>
-							<div class="col-md-6 pull-right" data-ng-if="claim.lkpReportTypeId == '594897'">
+							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
 									<label for="report_PRN_{{$index}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
 											eight-digit number)</span> <strong class="required">(required)</strong>
-										<span data-ng-if="hcform.report_PRN_0.$error.pattern"><br>
-										<strong id="report_PRN_{{$index}}-error" class="error">
-										<span class="label label-danger">
-										<span class="prefix">Error&nbsp;: </span>Please enter valid number
-										</span>
-										</strong>
-										</span>
 									</label>
-									<input class="form-control" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}"
+									<input class="form-control validate-registry-number" id="report_PRN_{{$index}}" name="report_PRN_{{$index}}" validateRegistryNumber
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547" required
-										maxlength="8" pattern="^[0-9]+$" data-ng-blur="formatRegNum($index, claim.regulatoryIdentifier)"/>
+										maxlength="8" onkeypress="return noEnter(event)" data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"/>
 								</div>
 							</div>
 						</div>
@@ -1014,7 +1007,7 @@
 											<div class="col-md-6">
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Upper Concentration (%):</span>
 												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong></label> 
-												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
+												<input type="number" min="100" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
 												
 											</div>
 										</div>
@@ -1063,56 +1056,61 @@
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
+						<col>
+						<col>
+						<col>
+						<col>
+						<colgroup span="2"></colgroup>
 						<thead>
 							<tr class="bg-primary">
-								<th class="text-center" rowspan="2">Claim Type</th>
-								<th class="text-center" rowspan="2">
+								<th class="text-center" rowspan="2" scope="rowgroup">Claim Type</th>
+								<th class="text-center" rowspan="2" scope="rowgroup">
 									Number of Claims (Filed at one time)
 								</th>
-								<th class="text-center" rowspan="2">
+								<th class="text-center" rowspan="2" scope="rowgroup">
 									2019-2020 Fee Amount <br> (per claim)
 								</th>
-								<th class="text-center" rowspan="2">
+								<th class="text-center" rowspan="2" scope="rowgroup">
 									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
 								</th>
-								<th colspan="2" class="text-center">
+								<th colspan="2" class="text-center" scope="colgroup">
 										Small Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
-												class="wb-inv"></span>1</a></sup>
+												class="wb-inv">Note</span>1</a></sup>
 								</th>
 							</tr>
 							<tr class="bg-primary">
-								<th class="text-center">
+								<th class="text-center" scope="col">
 										2019-2020 Fee Amount <br> (per claim)
 								</th>
-								<th class="text-center">
+								<th class="text-center" scope="col">
 									2020-2021 Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<th rowspan="3" class="text-center" >Original</th>
-								<th class="text-center" >{{feeTable[0].value[0][0]}}</th>
+								<th rowspan="3" class="text-center" scope="rowgroup">Original</th>
+								<th class="text-center" scope="row">{{feeTable[0].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
-								<th class="text-center">{{values[0]}}</th>
+								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
-								<th rowspan="3" class="text-center" >Refile</th>
-								<th class="text-center" >{{feeTable[1].value[0][0]}}</th>
+								<th rowspan="3" class="text-center" scope="rowgroup">Refile</th>
+								<th class="text-center"  scope="row">{{feeTable[1].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<th class="text-center">{{values[0]}}</th>
+								<th class="text-center" scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
@@ -1192,27 +1190,31 @@
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<!-- Parts 1 -->
 					<table class="table table-bordered">
+						<col>
+						<col>
+						<col>
+						<col>
 						<thead>
 							<tr class="bg-primary">
-								<th class="text-center">Claim Type</th>
-								<th class="text-center">
+								<th class="text-center" scope="col">Claim Type</th>
+								<th class="text-center" scope="col">
 									Number of Claims (Filed at one time)
 								</th>
-								<th class="text-center">
+								<th class="text-center" scope="col">
 									2019-2020 Fee Amount <br> (per claim)
 								</th>
-								<th class="text-center">
+								<th class="text-center" scope="col">
 									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<th rowspan="3" class="text-center" >Original</th>
-								<th >{{feeTable[0].value[0][0]}}</th>
+								<th rowspan="3" class="text-center" scope="rowgroup">Original</th>
+								<th scope="row">{{feeTable[0].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
@@ -1220,12 +1222,12 @@
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
-								<th rowspan="3" class="text-center" >Refile</th>
-								<th >{{feeTable[1].value[0][0]}}</th>
+								<th rowspan="3" class="text-center"  scope="rowgroup">Refile</th>
+								<th  scope="row">{{feeTable[1].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<th>{{values[0]}}</th>
+								<th scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 0 && $index < 3">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
@@ -1268,46 +1270,49 @@
 					<!-- Parts 2 -->
 					<table class="table table-bordered">
 						<thead>
+							<col>
+							<col>
+							<colgroup span="2"></colgroup>
 							<tr class="bg-primary">
 								<th class="text-center" rowspan="2">Claim Type</th>
 								<th class="text-center" rowspan="2">
 									Number of Claims (Filed at one time)
 								</th>
-								<th colspan="2" class="text-center">
+								<th colspan="2" class="text-center" scope="colgroup">
 										Small Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
-												class="wb-inv"></span>1</a></sup>
+												class="wb-inv">Note</span>1</a></sup>
 								</th>
 							</tr>
 							<tr class="bg-primary">
-								<th class="text-center">
+								<th class="text-center" scope="col">
 										2019-2020 Fee Amount <br> (per claim)
 								</th>
-								<th class="text-center">
+								<th class="text-center" scope="col">
 									2020-2021 Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv"></span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv"></span>2</a></sup>Fee
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
+											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
 										adjustment based on the CPI, 2.0%.
 								</th>
 							</tr>
 						</thead>
 						<tbody>
 							<tr>
-								<th rowspan="3" class="text-center" >Original</th>
-								<th>{{feeTable[0].value[0][0]}}</th>
+								<th rowspan="3" class="text-center" scope="rowgroup">Original</th>
+								<th scope="row">{{feeTable[0].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[0].value[0] " data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item : '$'+( item | number: 2)}}</th>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[0].value.slice(1, 3)">
-								<th>{{values[0]}}</th>
+								<th scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr>
-								<th rowspan="3" class="text-center" >Refile</th>
-								<th>{{feeTable[1].value[0][0]}}</th>
+								<th rowspan="3" class="text-center" scope="rowgroup">Refile</th>
+								<th scope="row">{{feeTable[1].value[0][0]}}</th>
 								<td data-ng-repeat="item in feeTable[1].value[0]"  data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 							<tr data-ng-repeat="values in feeTable[1].value.slice(1, 3)">
-								<th>{{values[0]}}</th>
+								<th scope="row">{{values[0]}}</th>
 								<td data-ng-repeat="item in values" data-ng-class="{'h5': $index == 2 || $index==4, 'text-right': $index != 0}" data-ng-if="$index > 2">{{$index == 0 ? item :'$'+( item | number: 2)}}</td>
 							</tr>
 						</tbody>
@@ -1437,7 +1442,7 @@
 // 							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
 							validatePhone('phoneValidation', language);
-							validateNumber('numberValidation', language);
+							validateRegNum('validate-registry-number', "Invalid Format(ex.00026547)");
 							
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
@@ -1446,7 +1451,6 @@
 									$(node).attr('href', temp);
 								});
 							})();
-							console.log('width: ' + $(window).width() + '   height: ' + $(window).height());
 						});
 		function focusOnElement(id){
 			setTimeout(function(){$('#'+id).focus();}, 3000);
