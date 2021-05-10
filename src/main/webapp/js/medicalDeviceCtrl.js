@@ -1105,13 +1105,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      $scope.lstGender = [
         {"id": "52392", "name": "Female"},                
         {"id": "52393", "name": "Male"},
-        {"id": "545671", "name": "Unknown"}
+        {"id": "545671", "name": "Unknown"},
+        {"id": "616902", "name": "Other"}         
      ];
     
      $scope.lstGenderF= [
         {"id": "52392", "name": "Femme"},                
         {"id": "52393", "name": "Homme"},
-        {"id": "545671", "name": "Inconnu"}
+        {"id": "545671", "name": "Inconnu"},
+		{"id": "616902", "name": "Autre"}
      ];
     
      $scope.lstLevelHarmHCP= [
