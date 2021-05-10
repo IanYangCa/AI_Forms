@@ -104,6 +104,24 @@ formApp.directive('upperLimit', function() {
 	}
 });
 
+formApp.directive('validateRegistryNumber', function() {
+	var RegNum_REGEXP = /^[0-9]{1,8}$/;
+
+	return {
+		require : '?ngModel',
+		link : function(scope, elm, attrs, ctrl) {
+			if (ctrl && ctrl.$validators.pattern) {
+
+				// this will overwrite the default AngularJS email validator
+				ctrl.$validators.pattern = function(modelValue) {
+					return ctrl.$isEmpty(modelValue)
+							|| RegNum_REGEXP.test(modelValue);
+				};
+			}
+		}
+	};
+});
+
 formApp.filter('getIngredientRangeById', function() {
 	return function(input, id) {
 		var len=input.length;
@@ -1067,9 +1085,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html('');
 		        	}
 		        };
-		        $scope.formatRegNum = function (index, value){
-		        	var temp = 100000000 + value;
-		        	$scope.claims.claim[index].regulatoryIdentifier = ("" + temp).substring(temp.length - 8);
+		        $scope.formatRegNum = function (event, index, value){
+		        	if(!isNaN(value)){
+			        	var temp = 100000000 + value;
+			        	$scope.claims.claim[index].regulatoryIdentifier = ("" + temp).substring(temp.length - 8);
+		        	}
 		        }
 
 //			----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
