@@ -534,7 +534,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
                               'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                               {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
     $scope.nameSpace="http://www.hc-sc.gc.ca/schema/HCT-TSC-0001.08";
@@ -578,19 +578,23 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
      }
     $scope.saveHiddenFieldValues = function()
     {
-    var formIdentifier="";   	
+    var formIdentifier=""; 
+    var instructions="";
    	var language = $("html").attr("lang");
      	var languageId;     	 	
      	if (language == "en")
      	{ 
      		languageId = 512051;
      		formIdentifier="HCT-TSC-0001.08";
+     		instructions = "To View this form please visit  https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  
      		languageId = 512052;     		
      		formIdentifier="HCT-TSC-0002.08";
+     		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/HCT-TSC-0002.08.html et allez à la dernière section pour charger le formulaire.";
   	 	} 
+     $scope.form.instructions=instructions;
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.lkpCaseTypeId=535062;
