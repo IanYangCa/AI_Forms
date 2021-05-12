@@ -443,7 +443,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
     	                       {'section': 'petitioner', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
     	                       {'section': 'contacts.contact', 'fields': [{'name':'lstCountry'}, {'name':'otherCountry'}, {'name':'lstProvince'}, {'name':'lstState'}, {'name':'region'}]},
-                               {'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+                               {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
                                {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
@@ -476,20 +476,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      }
     $scope.saveHiddenFieldValues = function()
     {
-    	var formIdentifier="";	   	
+    	var formIdentifier="";	
+    	var instructions="";
     	var language = $("html").attr("lang");
      	var languageId;
      	var purposeId=545629;
      	if (language == "en")
      	{ 
      		languageId = 512051;
-     		formIdentifier="FD-DA-0001.08";     		
+     		formIdentifier="FD-DA-0001.08";  
+     		instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/FD-DA-0001.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  
      		languageId = 512052;
      		formIdentifier="FD-DA-0002.08";
-  	 	}     	
+     		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/FD-DA-0002.08.html et allez à la dernière section pour charger le formulaire.";
+  	 	}     
+     	$scope.form.instructions=instructions;
      	$scope.form.formIdentifier=formIdentifier;
      	$scope.form.formLang=languageId;
      	$scope.submission.prgrmId=2;
