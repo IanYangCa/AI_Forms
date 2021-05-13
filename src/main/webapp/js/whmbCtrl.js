@@ -911,14 +911,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   //594896:new, 594897:refile
 		   $scope.feeTable = [
 			   {'type':'594896','value':[
-				   ['Claims 1 to 15',1839.60, 1876.39, 919.80,938.20],
-				   ['Claims 16 to 25',408.80, 416.98,204.40,208.49],
-				   ['Claims 26 and above',204.40, 208.49,102.20, 104.25]
+				   ['Claims 1 to 15',1876.39, 1872.64, 938.20,936.32],
+				   ['Claims 16 to 25',416.98, 416.15,208.49,208.07],
+				   ['Claims 26 and above',208.49, 208.07,104.25, 104.04]
 			   ]},
 			   {'type':'594897','value':[
-				   ['Claims 1 to 15',1471.68, 1501.11,735.84, 750.56],
-				   ['Claims 16 to 25',327.04,333.58,163.52, 166.79],
-				   ['Claims 26 and above',163.52, 166.79,81.76, 83.40]
+				   ['Claims 1 to 15',1501.11, 1498.11,750.56, 749.06],
+				   ['Claims 16 to 25',333.58,332.91,166.79, 166.46],
+				   ['Claims 26 and above',166.79, 166.46,83.40, 83.23]
 			   ]}
 		   ];
 
@@ -1205,9 +1205,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
-				var result = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-				console.log(result);
-				if(result != 0){
+				$scope.skipTo = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+			};
+
+			$scope.clickAlertOk = function(){
+				if($scope.skipTo != 0){
 					focusOnElement('loadfile');
 				} else {
 					focusOnElement('submitterType');

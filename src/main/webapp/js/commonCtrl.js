@@ -1390,7 +1390,6 @@ function() {
 					messageTextNotePart3=" selected will also be removed.";
 					textForAnd="and";
 					numberText="# ";
-					 
 				}
 				else if(language=='fr')
 				{
@@ -2441,18 +2440,39 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							myNewTab.location.href = urlTemp;
 						}
 						else {
-							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+    							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    						} else {
+    							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    						}
+							
 							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
 						}
 					} else {
 						if (statusCode == 7) {
-							alert(alertMsg5 + message + ".");
+    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+    							alert(alertMsg5 + message + ".");
+    						} else {
+    							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    						}
 						} else {
-							alert(alertMsg4 + ": " + message);
+    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+    							alert(alertMsg4 + ": " + message);
+    						} else {
+    							scope.alertMsgs = [(alertMsg4 + ": " + message)];
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    						}
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
-					alert(alertMsg3);
+					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+						alert(alertMsg3);
+					} else {
+						scope.alertMsgs = [alertMsg3];
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+					}
 					localScope.isSubmitProcessing=false;
 				});
 			}, 
@@ -2658,6 +2678,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 	alertMsg2=scope.alertMsg2 + getCompatibleFormNames(scope.formIdentifierVal) + ".";
 		  	 	alertMsg3=scope.alertMsg3;
 		  	 	alertMsg6=scope.alertMsg6;
+				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
+				scope.alertCloseBtnDesc =  'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  'fr' ? 'Informations' : 'Information';
 
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
@@ -2778,26 +2801,49 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                        if(scope.formIdentifierVal.indexOf("MD-IM")!= -1 && scope.report.lkpReportTypeId=="52387")
 	    					{
 	                        	alert(alertMsg6);
+//								scope.alertMsgs = alertMsg6.split("<br><br>");
+//								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#commonAlertPopup", type: "inline", callbacks: {close: function() { focusOnElement(ids[0])}} } ], true ]);
 	    					}else
 	    					{
-	    						alert(alertMsg1);
+	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+		    						alert(alertMsg1);
+	    						} else {
+									scope.alertMsgs = alertMsg1.split("<br><br>");
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+	    						}
 	    					}
 					
 						}catch(e){
+    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 								alert(alertMsg2); // error in the above
-													// string(in this case,yes)!
+								// string(in this case,yes)!
+    						} else {
 								returnValue = 2;
+								scope.alertMsgs = alertMsg2.split("<br><br>");
+								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    						}
 						}
 					}
 
 					reader.onerror = function() {
-						alert(alertMsg2);
+						returnValue = 2;
+						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+							alert(alertMsg2);
+						} else {
+							scope.alertMsgs = alertMsg2.split("<br><br>");
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+						}
 					}
 					reader.readAsText(file);
 					
 				} else {
-					alert(alertMsg3);
 					returnValue = 3;
+					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+						alert(alertMsg3);
+					} else {
+						scope.alertMsgs = alertMsg3.split("<br><br>");
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+					}
 				}
 				return returnValue;
 			},
@@ -4072,4 +4118,3 @@ function validateDecimal(groupClassName, language) {
 	}
 
 }
-

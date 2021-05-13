@@ -36,6 +36,9 @@
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js"
+> </script>
+<script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
@@ -122,10 +125,10 @@
 			</p>
 			<h2>Declaration</h2>
 			<p>
-				<small>Submission of a claim is a declaration that </small>
+				<small>Submission of a claim is a declaration that: </small>
 			</p>
 					<ol>
-						<li>The submitter has authority to act on the claimant's behalf
+						<li>The submitter has authority to act on the claimant's behalf.
 						</li>
 						<li>The claimant information in respect of which the exemption is
 							sought is confidential business information that meets the criteria
@@ -308,7 +311,7 @@
 								class="required">(required)</strong></label> 
 							<input class="form-control phoneValidation" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
-								data-ng-model="submitter.telephoneNumber" placeholder="Telephone"
+								data-ng-model="submitter.telephoneNumber" placeholder="999-999-9999"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -501,7 +504,7 @@
 										<strong class="required">(required)</strong></label>
 									<input class="form-control phoneValidation" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
-										data-ng-model="agent.telephoneNumber" placeholder="Telephone"
+										data-ng-model="agent.telephoneNumber" placeholder="999-999-9999"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
@@ -1070,13 +1073,11 @@
 									Number of Claims (Filed at one time)
 								</th>
 								<th class="text-center" rowspan="2" scope="rowgroup">
-									2019-2020 Fee Amount <br> (per claim)
+									2020-2021 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" rowspan="2" scope="rowgroup">
-									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
-										adjustment based on the CPI, 2.0%.
+									2021-2022 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">
 										Small Business<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span
@@ -1085,14 +1086,12 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										2019-2020 Fee Amount <br> (per claim)
+										2020-2021 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2020-2021 Adjusted
+									2021-2022 Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
-										adjustment based on the CPI, 2.0%.
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
 						</thead>
@@ -1203,13 +1202,11 @@
 									Number of Claims (Filed at one time)
 								</th>
 								<th class="text-center" scope="col">
-									2019-2020 Fee Amount <br> (per claim)
+									2020-2021 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2020-2021 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
-										adjustment based on the CPI, 2.0%.
+									2021-2022 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
 						</thead>
@@ -1287,14 +1284,11 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										2019-2020 Fee Amount <br> (per claim)
+										2020-2021 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2020-2021 Adjusted
-										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Note</span>2</a></sup> <br> (per claim)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Note</span>2</a></sup>Fee
-										adjustment based on the CPI, 2.0%.
+									2021-2022 Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
+									<span class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
 						</thead>
@@ -1368,7 +1362,6 @@
 
 				<div data-common-save-view-report-main></div>
 			</div>
-			<br>
 		</form>
 	</div>
 	<div id="def-preFooter">
@@ -1402,7 +1395,8 @@
 </button>
 </section>
 
-</main>
+
+	</main>
 
 	<div id="def-footer"></div>
 	<!-- Write closure template -->
@@ -1420,6 +1414,7 @@
 	</script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/i18n/en.min.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
@@ -1436,12 +1431,6 @@
 							validateGroup('required_lower', 'Nominal or lower concentration is required');
 							validateGroup('required_upper', 'Nominal or Upper concentration is required');
 
-// 							validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
-
-//							validateWhereGotPrdctContactContext("This field is required when this section is completed.");
-// 							validateNumberYearCPS('age_validation_year_CPS', language);
-// 							validateNumberMonth('age_validation_month_CPS', language);
-// 							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
 							validatePhone('phoneValidation', language);
 							
@@ -1454,7 +1443,8 @@
 							})();
 						});
 		function focusOnElement(id){
-			setTimeout(function(){$('#'+id).focus();}, 3000);
+			console.log("id: " + id);
+			setTimeout(function(){$('#'+id).focus();}, 300);
 		}
 	</script>
 	<!--<![endif]-->

@@ -36,6 +36,9 @@
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js"
+> </script>
+<script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-fr.js"></script>
@@ -112,10 +115,10 @@
 			</p>
 			<h2>Déclaration</h2>
 			<p>
-				<small>La soumission d’une réclamation est une déclaration selon laquelle </small>
+				<small>La soumission d’une réclamation est une déclaration selon laquelle: </small>
 			</p>
 			<ol>
-				<li>L'auteur de la communication est habilité à agir pour le compte du demandeur
+				<li>L'auteur de la communication est habilité à agir pour le compte du demandeur.
 				</li>
 				<li>Les renseignements faisant l'objet de la demande de dérogation sont des renseignements commerciaux 
 					confidentiels qui répondent aux critères énoncés à l'alinéa 3(1) de la Loi sur le contrôle des renseignements 
@@ -288,7 +291,7 @@
 								class="required">(obligatoire)</strong></label> 
 							<input class="form-control phoneValidation" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
-								data-ng-model="submitter.telephoneNumber" placeholder="Nº de téléphone"
+								data-ng-model="submitter.telephoneNumber" placeholder="999-999-9999"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -469,7 +472,7 @@
 										<strong class="required">(obligatoire)</strong></label>
 									<input class="form-control phoneValidation" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
-										data-ng-model="agent.telephoneNumber" placeholder="Nº de téléphone"
+										data-ng-model="agent.telephoneNumber" placeholder="999-999-9999"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
@@ -1016,24 +1019,19 @@
 							<tr class="bg-primary">
 								<th class="text-center" rowspan="2" scope="rowgroup">Type de demande</th>
 								<th class="text-center" rowspan="2" scope="rowgroup">Nombre de demandes (déposées en une fois)</th>
-								<th class="text-center" rowspan="2" scope="rowgroup">Frais en 2019-2020<br/>(par demande)</th>
+								<th class="text-center" rowspan="2" scope="rowgroup">Frais en 2020-2021<br/>(par demande)</th>
 								<th class="text-center" rowspan="2" scope="rowgroup">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Noter</span>2</a></sup> <br> pour 2020-2021<br/>(par demande)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Noter</span>2</a></sup>
-										en fonction de l’IPC, 2,0 %
+												class="wb-inv">Noter</span>2</a></sup><br>pour 2021-2022<br/>(par demande)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv">Noter</span>1</a></sup>
 								</th>
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										Frais en 2019-2020<br/>(par demande)
-										
+										Frais en 2020-2021<br/>(par demande)
 									</th>
-								<th class="text-center" scope="col">Frais en 2019-2020 (par demande)<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Noter</span>2</a></sup> <br>pour 2020-2021 (par demande)<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Noter</span>2</a></sup>
-											en fonction de l’IPC, 2,0 % 
+								<th class="text-center" scope="col">Rajustement<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv">Noter</span>2</a></sup><br>pour 2021-2022<br/>(par demande)
 								</th>
 							</tr>
 						</thead>
@@ -1136,11 +1134,9 @@
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">Type de demande</th>
 								<th class="text-center" scope="col">Nombre de demandes ( déposées en une fois )</th>
-								<th class="text-center" scope="col">Frais en 2019-2020<br/>( par demande)</th>
-								<th class="text-center" scope="col">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Noter</span>2</a></sup> <br> pour 2020-2021<br/>( par demande)<br> <sup id="fn1-2-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Noter</span>2</a></sup>
-										en fonction de l’IPC, 2,0 %
+								<th class="text-center" scope="col">Frais en 2020-2021(par demande)</th>
+								<th class="text-center" scope="col">Rajustement<sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1">
+									<span class="wb-inv">Noter</span>2</a></sup> <br> pour 2021-2022(par demande)
 								</th>
 							</tr>
 						</thead>
@@ -1204,17 +1200,16 @@
 							<tr class="bg-primary">
 								<th class="text-center" rowspan="2" scope="rowgroup">Type de demande</th>
 								<th class="text-center" rowspan="2" scope="rowgroup">Nombre de demandes ( déposées en une fois )</th>
-								<th colspan="2" class="text-center" scope="rowgroup">Petite entreprise<sup id="fn2-rf"><a class="fn-lnk" href="#fn2"><span class="wb-inv">Noter</span>1</a></sup>
+								<th colspan="2" class="text-center" scope="rowgroup">Petite entreprise<sup id="fn2-rf">
+									<a class="fn-lnk" href="#fn2"><span class="wb-inv">Noter</span>1</a></sup>
 								</th>
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										Frais en 2019-2020<br/>( par demande)
+										Frais en 2020-2021<br/>(par demande)
 									</th>
-								<th class="text-center" scope="col">Frais en 2019-2020 ( par demande)<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
-												class="wb-inv">Noter</span>2</a></sup> <br>pour 2020-2021 ( par demande )<br> <sup id="fn1-4-rf"><a
-											class="fn-lnk" href="#fn1"><span class="wb-inv">Noter</span>2</a></sup>
-											en fonction de l’IPC, 2,0 % 
+								<th class="text-center" scope="col">Rajustement<sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
+												class="wb-inv">Noter</span>2</a></sup><br>pour 2021-2022<br/>(par demande)
 								</th>
 							</tr>
 						</thead>
@@ -1287,7 +1282,6 @@
 
 				<div data-common-save-view-report-main></div>
 			</div>
-			<br>
 		</form>
 	</div>
 
@@ -1342,6 +1336,7 @@
 		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script
 		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/i18n/fr.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-i18n/1.3.11/angular-locale_fr-fr.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
@@ -1364,14 +1359,10 @@
 							validateCaseNumber('report_caseNo',
 									'Wrong format for this field. Use this format: ex. 2014-000001.');
 
-							//							validateWhereGotPrdctContactContext("This field is required when this section is completed.");
 							var language = $("html").attr("lang");
-							validateNumberYearCPS('age_validation_year_CPS',
-									language);
-							validateNumberMonth('age_validation_month_CPS',
-									language);
-							validateNumberAffectedPersons(
-									'numAffectedPers_validation_CPS', language);
+							validateNumberYearCPS('age_validation_year_CPS', language);
+							validateNumberMonth('age_validation_month_CPS', language);
+							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidation', language);
 
 							(function resolveNullPrefix(){
@@ -1383,7 +1374,7 @@
 							})();
 						});
 		function focusOnElement(id){
-			setTimeout(function(){$('#'+id).focus();}, 3000);
+			setTimeout(function(){$('#'+id).focus();}, 300);
 		}
 	</script>
 	<!--<![endif]-->
