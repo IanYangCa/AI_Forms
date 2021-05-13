@@ -307,9 +307,9 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submission_isSmallBusiness" class="required"><span
-								class="field-name">Le demandeur est-il une petite entreprise?<strong
-								class="required">(obligatoire)</strong> ?</span></label> 
+							<label for="submission_isSmallBusiness" class="required">
+								<span class="field-name">Le demandeur est-il une petite entreprise ?</span>
+								<strong class="required">(obligatoire)</strong></label>
 							<select
 								class="form-control" id="submission_isSmallBusiness" size="1"
 								name="submission_isSmallBusiness" required
@@ -326,8 +326,8 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submission_isThirdParty" class="required"><span
-								class="field-name">La demande sera-t-elle gérée par un tiers agent autorisé à agir pour le compte du demandeur <strong
-								class="required">(obligatoire)</strong>?</span></label> 
+								class="field-name">La demande sera-t-elle gérée par un tiers agent autorisé à agir pour le compte du demandeur ?</span><strong
+								class="required">(obligatoire)</strong></label> 
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
 								<option hidden value="">sélectionner</option>
@@ -1349,15 +1349,9 @@
 				.on(
 						"wb-ready.wb-frmvld",
 						function(event) {
-							validateGroup('required_group',
-									'An email or telephone number is required.');
-							validateGroup('required_lower',
-							'fr_Nominal or lower concentration is required');
-							validateGroup('required_upper',
-							'fr_Nominal or Upper concentration is required');
-
-							validateCaseNumber('report_caseNo',
-									'Wrong format for this field. Use this format: ex. 2014-000001.');
+							validateGroup('required_group', 'An email or telephone number is required.');
+							validateGroup('required_lower', 'Ce champ est obligatoire.');
+							validateGroup('required_upper', 'Ce champ est obligatoire.');
 
 							var language = $("html").attr("lang");
 							validateNumberYearCPS('age_validation_year_CPS', language);
