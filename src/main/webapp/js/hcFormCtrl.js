@@ -305,12 +305,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','commonCtrlMethods',functi
       
     $scope.lstSex= [
          {"id": "52392", "name": "Female"},                
-         {"id": "52393", "name": "Male"}
+         {"id": "52393", "name": "Male"},
+		 {"id": "616902", "name": "Other"}
     ];
     
     $scope.lstSexF= [
         {"id": "52392", "name": "Femme"},                
-        {"id": "52393", "name": "Homme"}
+        {"id": "52393", "name": "Homme"},
+		{"id": "616902", "name": "Autre"}
     ];
     
     $scope.lstIncidentType= [
