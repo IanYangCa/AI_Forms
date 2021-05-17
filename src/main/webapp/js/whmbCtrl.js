@@ -121,6 +121,17 @@ formApp.directive('validateRegistryNumber', function() {
 		}
 	};
 });
+formApp.directive('customAutofocus', function($timeout) {
+	  return {
+		    restrict: 'A',
+		    link: function(scope, element, attrs) {
+		        $timeout(function() {
+		            element[0].focus();
+		         }, 0);
+		      }
+		    };
+
+});
 
 formApp.filter('getIngredientRangeById', function() {
 	return function(input, id) {
@@ -971,6 +982,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							'documents':{'document':[]}
 							}
 						);
+//				focusOnElement('claim_type_' + ($scope.claims.claim.length -1));
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){

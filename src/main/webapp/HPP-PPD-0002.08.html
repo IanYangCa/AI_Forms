@@ -158,7 +158,7 @@
 							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
-								placeholder="Nom de l'entreprise" rows="1" cols="60" maxlength="512" >
+								rows="1" cols="60" maxlength="512" >
 							</textarea>
 						</div>
 					</div>
@@ -169,7 +169,7 @@
 							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
-								placeholder="Numéro d’entreprise" size="60" maxlength="50"
+								size="60" maxlength="50"
 								>
 						</div>
 					</div>
@@ -180,7 +180,7 @@
 							<label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>
 							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_address" name="submitter_address"
-								data-ng-model="submitter.address" placeholder="Adresse" rows="1"
+								data-ng-model="submitter.address" rows="1"
 								cols="60" maxlength="100">
                       		</textarea>
 						</div>
@@ -190,7 +190,7 @@
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
 							<input type="text" class="form-control"
 								id="submitter_city" name="submitter_city"
-								data-ng-model="submitter.city" placeholder="Ville" size="60"
+								data-ng-model="submitter.city" size="60"
 								maxlength="50" >
 						</div>
 					</div>
@@ -200,7 +200,7 @@
 								class="field-name">Code postal</span></label> 
 							<input class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
-								placeholder="Code postal" maxlength="10"
+								maxlength="10"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -224,7 +224,7 @@
 							<input type="text" class="form-control" id="submitter_otherCountry"
 								name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 								data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
-								placeholder="Autre pays" size="60" maxlength="50">
+								size="60" maxlength="50">
 						</div>
 					</div>
 					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Canada'">
@@ -256,7 +256,7 @@
 								id="submitter_region" name="submitter_region"
 								data-ng-model="submitter.region"
 								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
-								placeholder="Région" size="60" maxlength="50">
+								size="60" maxlength="50">
 						</div>
 					</div>
 				</div>
@@ -354,7 +354,7 @@
 								<input type="text" class="form-control word-wrap hidden-print required_group
 									msd-elastic" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
-									placeholder="Nom de l'entreprise" size="60" maxlength="50"
+									size="60" maxlength="50"
 									>
 							</div>
 						</div>
@@ -362,7 +362,7 @@
 							<div class="form-group">
 								<label for="agent_address"><span class="field-name">Adresse (numéro et rue)</span></label>
 								<input type="text" class="form-control" id="agent_address" name="agent_address"
-									data-ng-model="agent.address" placeholder="Adresse"
+									data-ng-model="agent.address"
 									size="60" maxlength="100" >
 							</div>
 						</div>
@@ -373,7 +373,7 @@
 								<label for="agent_city"><span class="field-name">Ville</span></label>
 								<input type="text" class="form-control word-wrap hidden-print
 									msd-elastic" id="agent_city" name="agent_city"
-									data-ng-model="agent.city" placeholder="Ville" size="60"
+									data-ng-model="agent.city" size="60"
 									maxlength="50">
 							</div>
 						</div>
@@ -382,7 +382,7 @@
 								<label for="agent_postalCode"><span class="field-name">Code postal</span></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode" placeholder="Code postal"
+									data-ng-model="agent.postalCode"
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -407,7 +407,7 @@
 									<input type="text" class="form-control" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
-										placeholder="Autre pays" size="60" maxlength="50">
+										size="60" maxlength="50">
 								</div>
 							</div>
 						</div>
@@ -437,7 +437,7 @@
 								<input type="text" class="form-control"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
-									placeholder="Région" size="60" maxlength="50">
+									size="60" maxlength="50">
 							</div>
 						</div>
 					</div>
@@ -449,7 +449,7 @@
 								<input type="text"
 									class="form-control word-wrap hidden-print required_group
 									msd-elastic" id="agent_personName" name="agent_personName"
-									data-ng-model="agent.personName" placeholder="Nom"
+									data-ng-model="agent.personName"
 									size="60" maxlength="50" required>
 							</div>
 						</div>
@@ -598,7 +598,7 @@
 													id="product_productBrandName_{{$index}}"
 													name="product_productBrandName_{{$index}}"
 													data-ng-model="claim.product.industryProductIdentifier" required
-													placeholder="Identificateur de produit" size="60" maxlength="100">
+													size="60" maxlength="100">
 											</div>
 										</div>
 									</div>
@@ -791,7 +791,7 @@
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
-																		placeholder="Titre de l'étude" rows="1" cols="150"
+																		rows="1" cols="150"
 																		maxlength="512">
 					    											</textarea>
 																</div>
@@ -808,7 +808,7 @@
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.ingredientName" required
-																		placeholder="Identité chimique spécifique" rows="1" cols="150"
+																		rows="1" cols="150"
 																		maxlength="2000">
 					    											</textarea>
 																</div>
@@ -837,7 +837,6 @@
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
-																		placeholder="Dénomination chimique générique anglais" 
 																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
@@ -854,8 +853,7 @@
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
-																		placeholder="Dénomination chimique générique français" rows="1"
-																		cols="150" maxlength="4000">
+																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
 															</div>
@@ -877,7 +875,7 @@
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration inférieure %"
+																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -898,7 +896,7 @@
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration nominale%"
+																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -920,7 +918,7 @@
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Concentration supérieure %"
+																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -963,7 +961,6 @@
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Concentration supérieure (%):</span>
 												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong></label> 
 												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
-												
 											</div>
 										</div>
 									</div>
@@ -995,10 +992,6 @@
 					</div>
 					</div>
 				</div>
-
-
-
-
 			</div>
 
 			<!-- Section 4 Start -->
@@ -1368,7 +1361,8 @@
 							})();
 						});
 		function focusOnElement(id){
-			setTimeout(function(){$('#'+id).focus();}, 300);
+			console.log("id: " + id);
+			setTimeout(function(){$('#'+id).focus();}, 500);
 		}
 	</script>
 	<!--<![endif]-->

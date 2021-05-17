@@ -172,7 +172,7 @@
 							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
-								placeholder="Business Name" rows="1" cols="60" maxlength="512">
+								rows="1" cols="60" maxlength="512">
 							</textarea>
 						</div>
 					</div>
@@ -183,7 +183,7 @@
 							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
-								placeholder="Business Number" maxlength="50"/>
+								maxlength="50"/>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -192,7 +192,7 @@
 									(number and street)</span></label>
 							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_address" name="submitter_address"
-								data-ng-model="submitter.address" placeholder="Address" rows="1"
+								data-ng-model="submitter.address" rows="1"
 								cols="60" maxlength="100">
                       		</textarea>
 						</div>
@@ -202,7 +202,7 @@
 							<label for="submitter_city"><span class="field-name">City</span></label>
 							<textarea class="form-control word-wrap msd-elastic"
 								id="submitter_city" name="submitter_city"
-								data-ng-model="submitter.city" placeholder="City" rows="1" cols="60"
+								data-ng-model="submitter.city" rows="1" cols="60"
 								maxlength="50">
                      		</textarea>
 						</div>
@@ -213,7 +213,7 @@
 								class="field-name">Postal Code</span></label> <input
 								class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
-								placeholder="Postal Code" maxlength="10"
+								maxlength="10"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -239,7 +239,7 @@
 								<textarea class="form-control word-wrap msd-elastic" id="submitter_otherCountry"
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
-									placeholder="Country" rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50">
 		                        </textarea>
 							</div>
 						</div>
@@ -270,7 +270,7 @@
 								data-ng-model="submitter.region"
 								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
 	                                                copyText(submitter.region, 'submitter_region');"
-								placeholder="Region" rows="1" cols="60" maxlength="50">
+								rows="1" cols="60" maxlength="50">
 	                        </textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -288,7 +288,7 @@
 							</label>
 							<input type="text" class="form-control msd-elastic"
 								id="submitter_personName" name="submitter_personName"
-								data-ng-model="submitter.personName" required placeholder="Name"
+								data-ng-model="submitter.personName" required
 								size="60" maxlength="50">
 						</div>
 					</div>
@@ -379,7 +379,7 @@
 								<textarea class="form-control word-wrap required_group
 									msd-elastic" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
-									placeholder="Business Name" rows="1" cols="60" maxlength="512">
+									rows="1" cols="60" maxlength="512">
                       			</textarea>
 							</div>
 						</div>
@@ -388,7 +388,7 @@
 								<label for="agent_address"><span class="field-name">Address
 										(number and street)</span></label>
 								<textarea class="form-control word-wrap msd-elastic" id="agent_address" name="agent_address"
-									data-ng-model="agent.address" placeholder="Address" rows="1"
+									data-ng-model="agent.address" rows="1"
 									cols="60" maxlength="100">
                       			</textarea>
 							</div>
@@ -400,7 +400,7 @@
 								<label for="agent_city"><span class="field-name">City</span></label>
 								<textarea class="form-control word-wrap hidden-print
 									msd-elastic" id="agent_city" name="agent_city"
-									data-ng-model="agent.city" placeholder="City" rows="1" cols="60"
+									data-ng-model="agent.city" rows="1" cols="60"
 									maxlength="50">
                      			</textarea>
 							</div>
@@ -410,7 +410,7 @@
 								<label for="agent_postalCode"><span class="field-name">Postal Code</span></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode" placeholder="Postal Code"
+									data-ng-model="agent.postalCode"
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -436,7 +436,7 @@
 										msd-elastic" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
-										placeholder="Country" rows="1" cols="60" maxlength="50">
+										rows="1" cols="60" maxlength="50">
 		                           </textarea>
 								</div>
 							</div>
@@ -467,7 +467,7 @@
 								<textarea class="form-control word-wrap msd-elastic"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
-									placeholder="Region" rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50">
 		                        </textarea>
 							</div>
 						</div>
@@ -551,7 +551,7 @@
 									<label for="claim_Type_{{$index}}" class="required"><span
 										class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
-										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()">
+										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
 										<option hidden value="" selected>Select Claim Type</option>
 										<option value="594896">New</option>
 										<option value="594897">Refile</option>
@@ -634,7 +634,7 @@
 													id="product_productBrandName_{{$index}}"
 													name="product_productBrandName_{{$index}}"
 													data-ng-model="claim.product.industryProductIdentifier" required
-													placeholder="Product Identifier" rows="1" cols="60"
+													rows="1" cols="60"
 													maxlength="100">
                          						</textarea>
 											</div>
@@ -665,7 +665,7 @@
 																id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
 																data-ng-model="otherProduct.name" placeholder="Other Name"
-																rows="1" cols="100" maxlength="100">
+																rows="1" cols="100" maxlength="100" data-custom-autofocus>
 			    			        						</textarea>
 														</div>
 													</div>
@@ -703,16 +703,9 @@
 												<textarea class="form-control word-wrap hidden-print msd-elastic" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required placeholder="Product description" rows="5"
-													cols="150" maxlength="1500"
-													data-ng-change="copyText(claim.product.productDescription, 'product_productDescription_{{$index}}')">
+													required rows="5"
+													cols="150" maxlength="1500" >
                            						</textarea>
-												<div class="panel panel-default visible-print">
-													<div class="panel-body">
-														<p id="product_productDescription_txt_{{$index}}"
-															class="visible-print">{{claim.product.productDescription}}</p>
-													</div>
-												</div>
 											</div>
 										</div>
 									</div>
@@ -839,8 +832,7 @@
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
-																		placeholder="Title" rows="1" cols="150"
-																		maxlength="512">
+																		rows="1" cols="150" maxlength="512">
 					    											</textarea>
 																</div>
 															</div>
@@ -855,9 +847,8 @@
 																	<textarea class="form-control word-wrap hidden-print msd-elastic"
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.ingredientName" required
-																		placeholder="Ingredient Name" rows="1" cols="150"
-																		maxlength="2000">
+																		data-ng-model="ingredient.ingredientName" required data-custom-autofocus
+																		rows="1" cols="150" maxlength="2000">
 					    											</textarea>
 																</div>
 															</div>
@@ -887,7 +878,6 @@
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
-																		placeholder="Ingredient Name" 
 																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
@@ -904,8 +894,7 @@
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
-																		placeholder="Ingredient Name" rows="1"
-																		cols="150" maxlength="4000">
+																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
 															</div>
@@ -927,7 +916,7 @@
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Lower Concentration %"
+																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -948,7 +937,7 @@
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Nominal Concentration %" 
+																		placeholder="%" 
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -970,7 +959,7 @@
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="Upper Concentration %"
+																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -1441,10 +1430,18 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$('#submitterType').focus();
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);
-			setTimeout(function(){$('#'+id).focus();}, 300);
+			if($('#'+id).length == 0 ){
+				setTimeout(waitingElementAvailable(id), 300);
+			} else {
+				setTimeout(function(){$('#'+id).focus();}, 20);
+			}
+		}
+		function waitingElementAvailable(id){
+			setTimeout(focusOnElement(id), 200);
 		}
 	</script>
 	<!--<![endif]-->
