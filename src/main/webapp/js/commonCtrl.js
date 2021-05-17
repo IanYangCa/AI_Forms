@@ -2313,7 +2313,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					 	sectionsArr[0]="";						
 					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
 					}
-				}				
+				}
+				var formIdentifier = scope.form.formIdentifier;
 				var x2js = new X2JS();
 				var formDataCopy = angular.copy(formData);
 				reverseArrays(formDataCopy);
@@ -2467,7 +2468,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}
 					}
 				}).error(function (data, status, headers, config, scope) {
-					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
+					if(formIdentifier.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
 						scope.alertMsgs = [alertMsg3];
