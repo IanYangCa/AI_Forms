@@ -292,7 +292,7 @@
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
 								class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
-							<input type="text" class="form-control emailValidation" 
+							<input type="text" class="form-control emailValidationRequired" 
 								id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email"
 								size="60" maxlength="50">
@@ -303,7 +303,7 @@
 							<label for="submitter_telephoneNumber" class="required"><span
 								class="field-name">Telephone (including area code)</span>(ex. 999-999-9999) <strong
 								class="required">(required)</strong></label> 
-							<input class="form-control phoneValidation" type="tel" required
+							<input class="form-control phoneValidationRequired" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -484,7 +484,7 @@
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
 									class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
-								<input class="form-control word-wrap emailValidation"
+								<input class="form-control word-wrap emailValidationRequired"
 									id="agent_email" name="agent_email" required
 									data-ng-model="agent.email"
 									size="60" maxlength="50">
@@ -495,7 +495,7 @@
 									<label for="agent_telephoneNumber" class="required"><span
 										class="field-name">Telephone (including area code)</span> (ex. 999-999-9999) 
 										<strong class="required">(required)</strong></label>
-									<input class="form-control phoneValidation" type="tel" required
+									<input class="form-control phoneValidationRequired" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
 										data-ng-model="agent.telephoneNumber"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -1412,8 +1412,8 @@
 							validateGroup('required_lower', 'This field is required');
 							validateGroup('required_upper', 'This field is required');
 
-							validateEmail('emailValidation', language);
-							validatePhone('phoneValidation', language);
+							validateEmail('emailValidationRequired', language);
+							validatePhone('phoneValidationRequired', language);
 							
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){

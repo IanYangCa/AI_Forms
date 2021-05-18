@@ -278,8 +278,8 @@
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
 								class="field-name">Courriel</span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
-							<input type="text" class="form-control emailValidation" 
-								id="submitter_email" name="submitter_email"
+							<input type="text" class="form-control emailValidationRequired" 
+								id="submitter_email" name="submitter_email" required
 								data-ng-model="submitter.email"
 								size="60" maxlength="50">
 						</div>
@@ -456,7 +456,7 @@
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
 									class="field-name">Courriel</span> (ex. email@example.com)<strong class="required">(obligatoire)</strong></label>
-								<input class="form-control word-wrap emailValidation"
+								<input class="form-control word-wrap emailValidationRequired"
 									id="agent_email" name="agent_email" required
 									data-ng-model="agent.email"
 									size="60" maxlength="50">
@@ -1347,7 +1347,7 @@
 							validateNumberYearCPS('age_validation_year_CPS', language);
 							validateNumberMonth('age_validation_month_CPS', language);
 							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
-							validateEmail('emailValidation', language);
+							validateEmail('emailValidationRequired', language);
 
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
