@@ -169,7 +169,7 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Business Name (full legal name)</span> <strong
 								class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap msd-elastic"
+							<textarea class="form-control word-wrap"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512">
@@ -190,7 +190,7 @@
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Address
 									(number and street)</span></label>
-							<textarea class="form-control word-wrap msd-elastic"
+							<textarea class="form-control word-wrap"
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" rows="1"
 								cols="60" maxlength="100">
@@ -200,7 +200,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">City</span></label>
-							<textarea class="form-control word-wrap msd-elastic"
+							<textarea class="form-control word-wrap"
 								id="submitter_city" name="submitter_city"
 								data-ng-model="submitter.city" rows="1" cols="60"
 								maxlength="50">
@@ -236,7 +236,7 @@
 							<div data-ng-if="submitter.lstCountry=='Other'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Other Country</span></label>
-								<textarea class="form-control word-wrap msd-elastic" id="submitter_otherCountry"
+								<textarea class="form-control word-wrap" id="submitter_otherCountry"
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
 									rows="1" cols="60" maxlength="50">
@@ -265,18 +265,12 @@
 						</div>
 						<div data-ng-if="submitter.lstCountry=='Other'">
 							<label for="submitter_region"><span class="field-name">Region</span></label>
-							<textarea class="form-control word-wrap hidden-print msd-elastic"
+							<textarea class="form-control word-wrap"
 								id="submitter_region" name="submitter_region"
 								data-ng-model="submitter.region"
-								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-	                                                copyText(submitter.region, 'submitter_region');"
+								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
 								rows="1" cols="60" maxlength="50">
 	                        </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>
@@ -286,7 +280,7 @@
 							<label for="submitter_personName" class="required"> 
 								<span class="field-name">Contact Person (first name and last name)</span> <strong class="required">(required)</strong>
 							</label>
-							<input type="text" class="form-control msd-elastic"
+							<input type="text" class="form-control"
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" required
 								size="60" maxlength="50">
@@ -297,36 +291,38 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Email</span> <strong class="required">(required)</strong></label>
+								class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
 							<input type="text" class="form-control emailValidation" 
 								id="submitter_email" name="submitter_email"
-								data-ng-model="submitter.email" placeholder="email@example.com"
+								data-ng-model="submitter.email"
 								size="60" maxlength="50">
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Telephone (including area code)</span> <strong
+								class="field-name">Telephone (including area code)</span>(ex. 999-999-9999) <strong
 								class="required">(required)</strong></label> 
 							<input class="form-control phoneValidation" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
-								data-ng-model="submitter.telephoneNumber" placeholder="999-999-9999"
+								data-ng-model="submitter.telephoneNumber"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
 				<div class="row alert alert-info">
 						<h3>Small Business:</h3> 
+						<div class="col-md-12">
 						<p>The fee required
 							to accompany a claim for exemption is one half of the normal fee
 							provided the small business:</p>
-							<ul class="lst-lwr-alph">
+							<ul class="lst-lwr-alph col-md-12">
 								<li>Had a gross annual revenue of not more than three
 								million dollars in the claimant’s fiscal year immediately
 								preceding the fiscal year in which the claim is filed; and</li>
 								<li>Employs not more than 100 employees.</li>
 							</ul>
+						</div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
@@ -376,8 +372,8 @@
 								<label for="agent_organizationName" class="required"><span
 									class="field-name">Business Name (full legal name)</span> <strong
 									class="required">(required)</strong></label>
-								<textarea class="form-control word-wrap required_group
-									msd-elastic" id="agent_organizationName" name="agent_organizationName"
+								<textarea class="form-control word-wrap required_group" 
+									id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
 									rows="1" cols="60" maxlength="512">
                       			</textarea>
@@ -387,7 +383,7 @@
 							<div class="form-group">
 								<label for="agent_address"><span class="field-name">Address
 										(number and street)</span></label>
-								<textarea class="form-control word-wrap msd-elastic" id="agent_address" name="agent_address"
+								<textarea class="form-control word-wrap" id="agent_address" name="agent_address"
 									data-ng-model="agent.address" rows="1"
 									cols="60" maxlength="100">
                       			</textarea>
@@ -398,8 +394,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_city"><span class="field-name">City</span></label>
-								<textarea class="form-control word-wrap hidden-print
-									msd-elastic" id="agent_city" name="agent_city"
+								<textarea class="form-control word-wrap" id="agent_city" name="agent_city"
 									data-ng-model="agent.city" rows="1" cols="60"
 									maxlength="50">
                      			</textarea>
@@ -432,8 +427,7 @@
 							<div class="form-group">
 								<div data-ng-if="agent.lstCountry=='Other'">
 									<label for="agent_otherCountry"><span class="field-name">Other Country</span></label>
-									<textarea class="form-control word-wrap hidden-print
-										msd-elastic" id="agent_otherCountry" name="agent_otherCountry"
+									<textarea class="form-control word-wrap" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
 										rows="1" cols="60" maxlength="50">
@@ -464,7 +458,7 @@
 							</div>
 							<div data-ng-if="agent.lstCountry=='Other'">
 								<label for="agent_region"><span class="field-name">Region</span></label>
-								<textarea class="form-control word-wrap msd-elastic"
+								<textarea class="form-control word-wrap"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
 									rows="1" cols="60" maxlength="50">
@@ -479,8 +473,7 @@
 									class="field-name">Contact Person (first name and last
 										name)</span> <strong class="required">(required)</strong></label>
 								<input type="text"
-									class="form-control word-wrap required_group
-									msd-elastic" id="agent_personName" name="agent_personName"
+									class="form-control word-wrap required_group" id="agent_personName" name="agent_personName"
 									data-ng-model="agent.personName" placeholder="agent Person"
 									size="60" maxlength="50" required>
 							</div>
@@ -490,21 +483,21 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
-									class="field-name">Email</span> <strong class="required">(required)</strong></label>
+									class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
 								<input class="form-control word-wrap emailValidation"
 									id="agent_email" name="agent_email" required
-									data-ng-model="agent.email" placeholder="email@example.com"
+									data-ng-model="agent.email"
 									size="60" maxlength="50">
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Telephone (including area code)</span> 
+										class="field-name">Telephone (including area code)</span> (ex. 999-999-9999) 
 										<strong class="required">(required)</strong></label>
 									<input class="form-control phoneValidation" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
-										data-ng-model="agent.telephoneNumber" placeholder="999-999-9999"
+										data-ng-model="agent.telephoneNumber"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
@@ -560,11 +553,11 @@
 							</div>
 							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
-									<label for="{{claimRegistryId}}" class="required"><span
+									<label for="claimRegistryId_{{$index}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
 											eight-digit number)</span> <strong class="required">(required)</strong>
 									</label>
-									<input class="form-control validate-registry-number" id="{{claimRegistryId}}" name="{{claimRegistryId}}"
+									<input class="form-control validate-registry-number" id="claimRegistryId_{{$index}}" name="{{claimRegistryId}}"
 										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547" required
 										maxlength="8" onkeypress="return noEnter(event)"
 										data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"
@@ -576,7 +569,7 @@
 							<div class="row">
 								<div class="col-md-6">
 									<div class="form-group">
-										<label for="form_assignCaseNo"><span
+										<label for="form_assignCaseNo_{{$index}}"><span
 											class="field-name ng-binding">Case Number</span></label> 
 										<input class="form-control"
 											type="text" id="form_assignCaseNo_{{$index}}"
@@ -611,11 +604,10 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="panel-body">
-								<div id="document_claim">
-									<div data-common-documents-main-claim></div>
+								<div id="document_claim_{{$index}}">
+								<div data-common-documents-main-claim>
 								</div>
-							</div>
+								</div>
 
 
 							<!-- section 4 start for products section in section 3 -->
@@ -647,7 +639,7 @@
 											provide the alternative identifier. Provide any alternate
 											language translations.</p>
 									</div>
-									<div id="otherProductName">
+									<div id="otherProductName_{{$index}}">
 										<div class="panel panel-primary"
 											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
 											data-on-finish-render-other-product-names>
@@ -659,11 +651,11 @@
 													<div class="col-sm-10">
 														<div class="form-group">
 															<label
-																for="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"><span
+																for="otherProduct_name_{{$parent.$index}}_{{$index}}"><span
 																class="field-name">Identifier</span></label>
 															<textarea class="form-control word-wrap hidden-print"
-																id="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
-																name="otherProduct_name_{{$parent.$parent.$index}}_{{$index}}"
+																id="otherProduct_name_{{$parent.$index}}_{{$index}}"
+																name="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																data-ng-model="otherProduct.name" placeholder="Other Name"
 																rows="1" cols="100" maxlength="100" data-custom-autofocus>
 			    			        						</textarea>
@@ -697,10 +689,10 @@
 													class="field-name">Product Description (for example:
 														colour, packaging, warnings on the label)</span> <strong
 													class="required">(required)</strong></label><br>
-												<div id="characterRemaining">
+												<div id="characterRemaining_{{$index}}">
 													<small>Characters remaining: <span>{{1500-claim.product.productDescription.length}}</span></small>
 												</div>
-												<textarea class="form-control word-wrap hidden-print msd-elastic" id="product_productDescription_{{$index}}"
+												<textarea class="form-control word-wrap" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
 													required rows="5"
@@ -828,7 +820,7 @@
 																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Study Title</span>
 																		<strong class="required">(required)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																	<textarea class="form-control word-wrap"
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
@@ -844,7 +836,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Chemical
 																			Name</span> <strong class="required">(required)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																	<textarea class="form-control word-wrap"
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.ingredientName" required data-custom-autofocus
@@ -859,7 +851,7 @@
 																	<label
 																		for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">CAS Registry Number</span> </label>
-																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																	<textarea class="form-control word-wrap"
 																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.casRegistryNumber"
@@ -874,7 +866,7 @@
 																	<label
 																		for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Generic chemical name English</span></label>
-																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																	<textarea class="form-control word-wrap"
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
@@ -890,7 +882,7 @@
 																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Generic chemical name French</span></label>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
-																	<textarea class="form-control word-wrap hidden-print msd-elastic"
+																	<textarea class="form-control word-wrap"
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
