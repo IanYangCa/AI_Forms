@@ -1142,7 +1142,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'agent', 'fields': [{'name':'lstCountry'},
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-				{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
@@ -1201,23 +1201,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}
 			$scope.saveHiddenFieldValues = function()
 			{
-				var formIdentifier="";   	
+				var formIdentifier=""; 
+				var instructions="";
 				var languageId;     	 	
 				if ($scope.language == "en")
 				{ 
 					languageId = 512051;
 					formIdentifier="HPP-PPD-0001.08";
+					instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/HPP-PPD-0001.08.html and go to the final section to load the form.";
 				} 
 				else
 				{  
 					languageId = 512052;
 					formIdentifier="HPP-PPD-0002.08";
+					instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/HPP-PPD-0002.08.html et allez à la dernière section pour charger le formulaire.";
 				} 
 				if($scope.submission.isThirdParty == '1501'){
 					$scope.agent.lkpContactContextId= '51764';
 				} else {
 					$scope.agent.lkpContactContextId= '';
 				}
+				$scope.form.instructions=instructions;
 				$scope.form.formIdentifier=formIdentifier;
 				$scope.form.formLang=languageId;
 				$scope.submission.prgrmId=6;
