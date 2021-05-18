@@ -8,11 +8,11 @@
 							<li>
 								{{howToSaveFormMsg1}} 			               
 			                    <a data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
-			                    <a data-ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink2"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
+			                    <a data-ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink2"  href="" data-prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
 			              	</li>
 							<li>{{howToSaveFormMsg2}}
 							 	<a data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">{{howToSaveFormLinkMsg}}</a>
-			                    <a data-ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink4"  href="" prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
+			                    <a data-ng-show="{{canUseMSSaveorOpenBlobMthd}}" id="formDataLink4"  href="" data-prevent-right-click-default-save-report>{{howToSaveFormLinkMsg}}</a>
 							</li>
 							<li>{{howToSaveFormMsg3}}</li>
 							<li>{{howToSaveFormMsg4}}</li>							

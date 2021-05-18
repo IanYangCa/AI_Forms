@@ -1012,7 +1012,11 @@ angular.module('commonCtrl').directive('commonDocumentsMainBrowseButtonHazard',f
 		});
 angular.module('commonCtrl').directive('commonDocumentsMainClaim',function()
 		{
-			return{templateUrl:'formTemplates/DocumentsMainClaim.html'};
+			return{
+			      restrict:'AE',
+			      scope: true,
+				templateUrl:'formTemplates/DocumentsMainClaim.html'
+			};
 		});
 
 angular.module('commonCtrl').directive('commonDocumentsMainRecall',function()
@@ -1325,6 +1329,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSubmitSectionBulletNote = " Lisez la section ci-dessous sur l'enregistrement du formulaire, avant de soumettre ce formulaire.";
 				$scope.howToSubmitSectionBulletNotePre = "SVP Notez:";
 				}
+				$scope.deleteComponentTitle = "Fixed emty title";
+				$scope.informationBoxTitle = "Fixed emty title";
+				$scope.alertCloseBtn = "Fixed emty title";
 	   		}
 		};
 	});
