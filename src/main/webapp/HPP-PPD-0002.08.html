@@ -277,21 +277,21 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
+								class="field-name">Courriel</span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
 							<input type="text" class="form-control emailValidation" 
 								id="submitter_email" name="submitter_email"
-								data-ng-model="submitter.email" placeholder="email@example.com"
+								data-ng-model="submitter.email"
 								size="60" maxlength="50">
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> <strong
+								class="field-name">Nº de téléphone (inclure l'indicatif régional)(ex. 999-999-9999)</span> <strong
 								class="required">(obligatoire)</strong></label> 
 							<input class="form-control phoneValidation" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
-								data-ng-model="submitter.telephoneNumber" placeholder="999-999-9999"
+								data-ng-model="submitter.telephoneNumber"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -455,21 +455,21 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
-									class="field-name">Courriel</span> <strong class="required">(obligatoire)</strong></label>
+									class="field-name">Courriel</span> (ex. email@example.com)<strong class="required">(obligatoire)</strong></label>
 								<input class="form-control word-wrap emailValidation"
 									id="agent_email" name="agent_email" required
-									data-ng-model="agent.email" placeholder="email@example.com"
+									data-ng-model="agent.email"
 									size="60" maxlength="50">
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> 
+										class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> (ex. 999-999-9999)
 										<strong class="required">(obligatoire)</strong></label>
 									<input class="form-control phoneValidation" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
-										data-ng-model="agent.telephoneNumber" placeholder="999-999-9999"
+										data-ng-model="agent.telephoneNumber"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
