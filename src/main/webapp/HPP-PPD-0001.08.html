@@ -657,7 +657,7 @@
 																id="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																data-ng-model="otherProduct.name"
-																rows="1" cols="100" maxlength="100" data-custom-autofocus>
+																rows="1" cols="100" maxlength="100" data-custom-autofocus data-is-new-claim="{{isNewClaim}}">
 			    			        						</textarea>
 														</div>
 													</div>
@@ -806,7 +806,13 @@
 																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
-																		/>
+																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
+																		data-ng-if="$index === 0"/>
+																	<input type="checkbox"
+																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="alignCheckboxLabel">{{ic.text}}</label>
 																</div>
@@ -839,7 +845,7 @@
 																	<textarea class="form-control word-wrap"
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.ingredientName" required data-custom-autofocus
+																		data-ng-model="ingredient.ingredientName" required 
 																		rows="1" cols="150" maxlength="2000">
 					    											</textarea>
 																</div>

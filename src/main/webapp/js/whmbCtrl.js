@@ -125,9 +125,11 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		        $timeout(function() {
-		            element[0].focus();
-		         }, 0);
+		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
+			        $timeout(function() {
+			            element[0].focus();
+			         }, 0);
+		    	}
 		      }
 		    };
 
@@ -152,6 +154,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
+	$scope.isNewClaim = false;
 
 	//initial claimRegistryId
 	$scope.claimRegistryId = 'claimRegistry_' + $scope.$id++;
@@ -317,6 +320,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.product.otherProducts.otherProduct = [{}];			
 
 			$scope.addOtherProduct = function (index) {
+				$scope.isNewClaim = false;
 				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
 			$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
@@ -423,6 +427,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
 
 			$scope.addIngredient = function (index) {
+				$scope.isNewClaim = false;
 				$scope.claims.claim[index].product.ingredients.ingredient.push({});
 			};
 
@@ -982,7 +987,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							'documents':{'document':[]}
 							}
 						);
-//				focusOnElement('claim_type_' + ($scope.claims.claim.length -1));
+				$scope.isNewClaim = true;
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){

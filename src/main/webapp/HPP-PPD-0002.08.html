@@ -514,7 +514,7 @@
 									<label for="claim_Type_{{$index}}" class="required"><span
 										class="field-name">Type de demande</span> <strong class="required">(obligatoire)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
-										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()">
+										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
 										<option hidden value="" selected>sélectionner</option>
 										<option value="594896">Nouveau</option>
 										<option value="594897">Refaire</option>
@@ -621,7 +621,7 @@
 															<textarea class="form-control word-wrap"
 																id="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$index}}_{{$index}}"
-																data-ng-model="otherProduct.name"
+																data-ng-model="otherProduct.name" data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
 																rows="1" cols="100" maxlength="100">
 			    			        						</textarea>
 														</div>
@@ -770,7 +770,13 @@
 																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
-																		/>
+																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
+																		data-ng-if="$index === 0"/>
+																	<input type="checkbox"
+																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="alignCheckboxLabel">{{ic.text}}</label>
 																</div>
