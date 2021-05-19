@@ -268,7 +268,7 @@
 							</label>
 							<input type="text" class="form-control"
 								id="submitter_personName" name="submitter_personName"
-								data-ng-model="submitter.personName" required placeholder="Nom"
+								data-ng-model="submitter.personName" required 
 								size="60" maxlength="50">
 						</div>
 					</div>
@@ -524,11 +524,11 @@
 							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
 									<label for="claimRegistryId_{{$index}}" class="required"><span
-										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)</span> 
+										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)(ex.00026547)</span> 
 										<strong class="required">(obligatoire)</strong>
 									</label>
 									<input class="form-control validate-registry-number" id="claimRegistryId_{{$index}}" name="claimRegistryId_{{$index}}"
-										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547"
+										data-ng-model="claim.regulatoryIdentifier" type="text"
 										required maxlength="8"
 										onkeypress="return noEnter(event)" data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"/>
 								</div>
@@ -659,8 +659,7 @@
 												<textarea class="form-control word-wrap" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required placeholder="Caractères restants" rows="5"
-													cols="150" maxlength="1500">
+													required rows="5" cols="150" maxlength="1500">
                            						</textarea>
 											</div>
 										</div>

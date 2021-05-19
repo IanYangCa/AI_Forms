@@ -474,7 +474,7 @@
 										name)</span> <strong class="required">(required)</strong></label>
 								<input type="text"
 									class="form-control word-wrap required_group" id="agent_personName" name="agent_personName"
-									data-ng-model="agent.personName" placeholder="agent Person"
+									data-ng-model="agent.personName"
 									size="60" maxlength="50" required>
 							</div>
 						</div>
@@ -555,10 +555,10 @@
 								<div class="form-group">
 									<label for="claimRegistryId_{{$index}}" class="required"><span
 										class="field-name">Previous Registry Number (one to
-											eight-digit number)</span> <strong class="required">(required)</strong>
+											eight-digit number)</span> (ex.00026547)<strong class="required">(required)</strong>
 									</label>
 									<input class="form-control validate-registry-number" id="claimRegistryId_{{$index}}" name="{{claimRegistryId}}"
-										data-ng-model="claim.regulatoryIdentifier" type="text" placeholder="ex.00026547" required
+										data-ng-model="claim.regulatoryIdentifier" type="text" required
 										maxlength="8" onkeypress="return noEnter(event)"
 										data-ng-blur="formatRegNum($event, $index, claim.regulatoryIdentifier)"
 										>
