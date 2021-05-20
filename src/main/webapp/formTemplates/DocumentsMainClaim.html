@@ -1,7 +1,7 @@
 <p>{{ClaimDocumentsSubText}}</p>
 
 <div class="panel panel-primary">
-    <div class="panel-heading"><h3 class="panel-title">{{DocumentMainPanelTitle}}</h3></div>
+    <div class="panel-heading"><h3 class="panel-title">{{ClaimDocumentMainPanelTitle}}</h3></div>
     <div class="panel-body">
 		<div id="DocumentInstructions_claim_{{$index}}" class="col-md-12">
 			<div class="row">
@@ -33,7 +33,7 @@
 	          <div data-common-documents-main-browse-button-claim></div>             
 	    </div>
 	    <div class="panel panel-primary" data-ng-repeat="document in claim.documents.document" data-ng-show="{{claim.documents.document.length > 0}}" data-on-finish-render-documents>
-	        <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{claim.documents.document.length}}-{{$index+1}}</h4></div>
+	        <div class="panel-heading"><h4 class="panel-title">{{ClaimDocumentSubSectionsPanelTitle}} {{$parent.$index+1}} - {{$index+1}}</h4></div>
 	        <div class="panel-body">
 	        	<div data-common-documents-main-Body-panel-claim></div>
 			</div>

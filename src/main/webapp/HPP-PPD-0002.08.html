@@ -155,12 +155,17 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
 								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap"
+							<textarea class="form-control word-wrap hidden-print"
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512" >
 							</textarea>
 						</div>
+		               	 <div class="panel panel-default visible-print">
+	                        <div class="panel-body">
+	                             <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>                              
+	                        </div>
+	                    </div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
@@ -188,10 +193,11 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
-							<input type="text" class="form-control"
+							<textarea type="text" class="form-control"
 								id="submitter_city" name="submitter_city"
-								data-ng-model="submitter.city" size="60"
-								maxlength="50" >
+								data-ng-model="submitter.city" rows="1" cols="60"
+								maxlength="50">
+                     		</textarea>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -351,11 +357,16 @@
 								<label for="agent_organizationName" class="required"><span
 									class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
 									class="required">(obligatoire)</strong></label>
-								<input type="text" class="form-control word-wrap" id="agent_organizationName" name="agent_organizationName"
+								<textarea type="text" class="form-control word-wrap hidden-print" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
-									size="60" maxlength="50"
-									>
+									rows="1" cols="60" maxlength="512">
+								</textarea>
 							</div>
+		                	 <div class="panel panel-default visible-print">
+		                         <div class="panel-body">
+		                              <p id="agent_organizationName_txt" class="visible-print">{{agent.organizationName}}</p>                              
+		                         </div>
+		                     </div>
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
@@ -656,12 +667,17 @@
 												<div id="characterRemaining_{{$index}}">
 													<small>Caractères restants: <span>{{1500-claim.product.productDescription.length}}</span></small>
 												</div>
-												<textarea class="form-control word-wrap" id="product_productDescription_{{$index}}"
+												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
 													required rows="5" cols="150" maxlength="1500">
                            						</textarea>
 											</div>
+						                	 <div class="panel panel-default visible-print">
+						                         <div class="panel-body">
+						                              <p id="product_productDescription_txt_{{$index}}" class="visible-print">{{claim.product.productDescription}}</p>                              
+						                         </div>
+						                     </div>
 										</div>
 									</div>
 
@@ -789,14 +805,18 @@
 																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Titre de l'étude</span>
 																		<strong class="required">(obligatoire)</strong></label>
-																	<textarea class="form-control word-wrap"
+																	<textarea class="form-control word-wrap hidden-print"
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
-																		rows="1" cols="150"
-																		maxlength="512">
+																		rows="1" cols="150" maxlength="512">
 					    											</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_title_txt_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.title}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
 														</div>
 														<div class="row">
@@ -806,7 +826,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Identité chimique spécifique</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<textarea class="form-control word-wrap"
+																	<textarea class="form-control word-wrap hidden-print"
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.ingredientName" required
@@ -814,6 +834,11 @@
 																		maxlength="2000">
 					    											</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_ingredientName_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.ingredientName}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
 														</div>
 														<div class="row">
@@ -822,12 +847,18 @@
 																	<label
 																		for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Numéro de registre CAS</span> </label>
-																	<input type="text" class="form-control"
+																	<textarea type="text" class="form-control hidden-print"
 																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.casRegistryNumber"
-																		size="150" maxlength="12">
+																		rows="1" cols="150" maxlength="12">
+																	</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
 														</div>
 														<div class="row">
@@ -835,13 +866,18 @@
 																<div class="form-group">
 																	<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Dénomination chimique générique anglais</span></label>
-																	<textarea class="form-control word-wrap"
+																	<textarea class="form-control word-wrap hidden-print"
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
 																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
 														</div>
 														<div class="row">
@@ -851,13 +887,18 @@
 																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Dénomination chimique générique français</span></label>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
-																	<textarea class="form-control word-wrap"
+																	<textarea class="form-control word-wrap hidden-print"
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
 																		rows="1" cols="150" maxlength="4000">
 					    											</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
 														</div>
 														<div class="row">
@@ -1065,14 +1106,14 @@
 													<li>l’entreprise compte 100 employés et moins.</li>
 												</ol>
 												<p class="fn-rtn" style="width:5.5em !important;">
-													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>Noter 1<span class="wb-invisible"> Référant</span></a>
+													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la </span>Noter 1</a>
 												</p>
 											</dd>
 											<dt>Remarque 2</dt>
 											<dd id="fn1">
 												<p style="margin-left: 4.875em !important;">en fonction de l’IPC, 2,0 %</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
-													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>Noter 2<span class="wb-invisible"> Référant</span></a>
+													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la </span>Noter 2</a>
 												</p>
 											</dd>
 										</dl>
@@ -1170,14 +1211,14 @@
 													<li>l’entreprise compte 100 employés et moins.</li>
 												</ol>
 												<p class="fn-rtn" style="width:5.5em !important;">
-													<a href="#fn2-rf"><span class="wb-invisible">RRetour à la note de bas de page </span>Noter 1<span class="wb-invisible"> Référant</span></a>
+													<a href="#fn2-rf"><span class="wb-invisible">Retour à la </span>Noter 1</a>
 												</p>
 											</dd>
 											<dt>Remarque 2</dt>
 											<dd id="fn1">
 												<p style="margin-left: 4.875em !important;">en fonction de l’IPC, 2,0 %</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
-													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la note de bas de page </span>Noter 2<span class="wb-invisible"> Référant</span></a>
+													<a href="#fn1-1-rf"><span class="wb-invisible">Retour à la </span>Noter 2</a>
 												</p>
 											</dd>
 										</dl>

@@ -344,6 +344,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('claim' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteClaimMsg : $scope.deleteClaimMsg ; 
 					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('claimDocument' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? '' : 'Claim Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				}
 				$('#mid-screen').trigger('open.wb-overlay');
 			}
@@ -355,6 +358,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.deleteIngredient($scope.componentIdx, $scope.componentPIdx);
 				} else if ('claim' == $scope.component){
 					$scope.deleteClaim($scope.componentIdx);
+				} else if ('claimDocument' == $scope.component){
+					$scope.deleteClaimDocument($scope.componentIdx,$scope.componentPIdx, 0);
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {

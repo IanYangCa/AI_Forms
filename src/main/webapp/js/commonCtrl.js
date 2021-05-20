@@ -892,7 +892,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not right one. Please ensure the file selected is for online form with Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
@@ -920,7 +920,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -1211,7 +1211,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
+					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
+					$scope.ClaimDocumentSubSectionsPanelTitle="Claim Document";
 					$scope.removeSingleDocument="Remove Document";
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
@@ -1320,7 +1322,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.DocumentSubSectionsPanelTitle="Document";
+				$scope.ClaimDocumentMainPanelTitle="Demandes Documents";
+				$scope.DocumentSubSectionsPanelTitle="Documents";
+				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes Documents";
 				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
@@ -1329,9 +1333,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSubmitSectionBulletNote = " Lisez la section ci-dessous sur l'enregistrement du formulaire, avant de soumettre ce formulaire.";
 				$scope.howToSubmitSectionBulletNotePre = "SVP Notez:";
 				}
-				$scope.deleteComponentTitle = "Fixed emty title";
-				$scope.informationBoxTitle = "Fixed emty title";
-				$scope.alertCloseBtn = "Fixed emty title";
+				$scope.deleteComponentTitle = "deleteComponentTitle";
+				$scope.informationBoxTitle = "informationBoxTitle";
+				$scope.alertCloseBtn = "alertCloseBtn";
+				$scope.alertCloseBtnDesc = "alertCloseBtnDesc";
 	   		}
 		};
 	});
@@ -2233,6 +2238,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
 		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
+				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
+				scope.alertCloseBtnDesc =  'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  'fr' ? 'Informations' : 'Information';
 
 		     	//*********************************************************************************************
 				var formData = {};
@@ -2451,6 +2459,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
+    							scope.alertMsgs = alertMsg2.split("<br>");
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2462,6 +2472,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2469,6 +2480,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg4 + ": " + message);
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
     							scope.alertMsgs = [(alertMsg4 + ": " + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2478,6 +2490,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
+						scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 					}
@@ -2816,6 +2829,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 		    						alert(alertMsg1);
 	    						} else {
+	    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 	    						}
@@ -2827,7 +2841,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								// string(in this case,yes)!
     						} else {
 								returnValue = 2;
-								scope.alertMsgs = alertMsg2.split("<br><br>");
+								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+								scope.alertMsgs = alertMsg2.split("<br>");
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
 						}
@@ -2838,7 +2853,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 							alert(alertMsg2);
 						} else {
-							scope.alertMsgs = alertMsg2.split("<br><br>");
+							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 						}
 					}
@@ -2849,6 +2865,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
+						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 					}
@@ -3421,7 +3438,7 @@ function validatePhone(groupClassName, language) {
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {
 					required:true,					
-					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/
+					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})[-. ]?([0-9]*)$/
 				});
 			});		
 	}
