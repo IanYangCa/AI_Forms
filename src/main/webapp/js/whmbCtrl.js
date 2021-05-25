@@ -155,6 +155,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
 	$scope.isNewClaim = false;
+	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
+	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 
 	//initial claimRegistryId
 	$scope.claimRegistryId = 'claimRegistry_' + $scope.$id++;
@@ -229,7 +231,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
-	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.storeDocument = function (files) {
+		$scope.skipTo ='';
+		$scope.claimIndex = -1;
+		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.documents.document,commonCtrlMethods,$scope);
@@ -241,9 +246,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		return false;
 	}		
 	$scope.storeClaimDocument = function (files, index) {
+		$scope.skipTo = '';
+		$scope.claimIndex = index;
 		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
+			$scope.fileCheckingError,$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.claimFileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
 		$scope.$apply();
 	};
@@ -252,8 +259,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			return true;
 		}
 		return false;
-	}		
-	
+	}
+	$scope.documentLoadOk = function () {
+		if($scope.skipTo != ''){
+			$timeout(function(){$('#'+$scope.skipTo).focus()}, 200 );
+		}
+		console.log('document is ok');
+	}
 			
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
@@ -275,7 +287,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
 	'form_formIdentifierDisplay');
 	};
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+	$scope.deleteAllDocuments = function(){
+		commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 	'form_formIdentifierDisplay');
 	};
@@ -1105,9 +1118,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        	}
 		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%.</span>"
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
 		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%.</span>"
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The total lower concentration for all the entered ingredients must be <=100%.</span>"
 		        		;
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
@@ -1118,9 +1131,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        	}
 		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%.</span>"
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
 		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.</span>";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The total upper concentration for all the entered ingredients must be >=100%.</span>";
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
