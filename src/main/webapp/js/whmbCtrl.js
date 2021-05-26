@@ -248,8 +248,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.storeClaimDocument = function (files, index) {
 		$scope.skipTo = '';
 		$scope.claimIndex = index;
-		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-			$scope.fileCheckingError,$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+		commonCtrlMethods.storeDocument(files,$scope.claimFilesRejected[index],$scope.claimFileSuccessMessage[index],
+			$scope.claimFileCheckingError[index],$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.claimFileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
 		$scope.$apply();
@@ -272,6 +272,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.fileSuccessMessage={'successMessage':''};
 	$scope.totalFileSize={'size':0};
 	$scope.filesRejected=[{'filename':''}];
+	
+	$scope.claimFileCheckingError=[[{'errorMessage':''}]];
+	$scope.claimFileSuccessMessage=[{'successMessage':''}];
+	$scope.claimFilesRejected=[[{'filename':''}]];
+
 	$scope.documents={};
 	$scope.documents.document=[];
 	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
@@ -1006,6 +1011,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							}
 						);
 				$scope.isNewClaim = true;
+				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
+				$scope.claimFileSuccessMessage.push({'successMessage':''});
+				$scope.claimFilesRejected.push([{'filename':''}]);
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){
