@@ -503,13 +503,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
 			$scope.incident = {};
 			$scope.incident.affectedPersons = {};
-			$scope.incident.affectedPersons.affectedPerson = [{}];
+			$scope.incident.affectedPersons.affectedPerson = [{"lkpBodyCategory":"", "lkpIncidentTypeId": "", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""}];
 			$scope.incident.totalAffectedPersons = {};
 			$scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.affectedPerson.length;
 
 			$scope.addAffectedPerson = function () {
 				var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-				$scope.incident.affectedPersons.affectedPerson.push({});
+				$scope.incident.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
 //				$scope.incident.totalAffectedPersons.size = currentIndex + 1;
 			};
 
@@ -582,8 +582,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 
 			//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-			$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, index) {
+			$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, attrName) {
+				var names = attrName.split('_');
+				$scope.incidentPersonIdx = Number(names[names.length -1]);
 				$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
+				if(valueFrom != "52121" && valueFrom != "52123"){
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
+				}
 				if ($scope.incidentPersonIdx == 0) {
 					var caseSubTypeValue="";
 					//Death
@@ -772,6 +779,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				};
 			};
 			//----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+
+$scope.checkValue = function(x,y,z){
+	console.log(x);
+}
+
 }]);
 
 function validateWhereGotPrdctContactContext(errorMessage) {
