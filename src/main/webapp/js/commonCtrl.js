@@ -1035,6 +1035,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainTransport',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainTransport.html'};
 		});
+angular.module('commonCtrl').directive('commonDocumentsMainEnquiry',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMainEnquiry.html'};
+		});
 
 angular.module('commonCtrl').directive('commonDocumentsMainBodyPanel',function()
 {
