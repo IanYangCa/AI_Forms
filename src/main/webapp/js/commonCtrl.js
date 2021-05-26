@@ -892,12 +892,18 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
-		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with following Form Titles ";
+		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not right one. Please ensure the file selected is for online form with Form Titles ";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
-		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide."
+		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
+
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please selected document type and enter title.';
+
+		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
+		    $scope.claimMimeTypeNotAcceptMsg = 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.';
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
 		}
 		else if(language=="fr")
 		{
@@ -920,7 +926,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
+		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -1211,7 +1217,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
+					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
+					$scope.ClaimDocumentSubSectionsPanelTitle="Claim";
 					$scope.removeSingleDocument="Remove Document";
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
@@ -1219,6 +1227,11 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentChooseFile="Select previously saved .hcxs file";
 					$scope.howToSubmitSectionBulletNote = " Read the below section about saving the form for later use, before submitting this form."; 
 					$scope.howToSubmitSectionBulletNotePre = "Note:";
+					$scope.deleteComponentTitle = "Delete";
+					$scope.informationBoxTitle = "informationBoxTitle";
+					$scope.alertCloseBtn = "OK";
+					$scope.alertCloseBtnDesc = "Close window";
+
 				}
 				else if (language=='fr')
 				{
@@ -1320,7 +1333,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.DocumentSubSectionsPanelTitle="Document";
+				$scope.ClaimDocumentMainPanelTitle="Demandes";
+				$scope.DocumentSubSectionsPanelTitle="Documents";
+				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes ";
 				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
@@ -1328,10 +1343,12 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentChooseFile="Choisissez la version déjà sauvegardée du fichier";
 				$scope.howToSubmitSectionBulletNote = " Lisez la section ci-dessous sur l'enregistrement du formulaire, avant de soumettre ce formulaire.";
 				$scope.howToSubmitSectionBulletNotePre = "SVP Notez:";
+				$scope.deleteComponentTitle = "fr_Delete";
+				$scope.informationBoxTitle = "informationBoxTitle";
+				$scope.alertCloseBtn = "fr_OK";
+				$scope.alertCloseBtnDesc = "fr_Close window";
 				}
-				$scope.deleteComponentTitle = "Fixed emty title";
-				$scope.informationBoxTitle = "Fixed emty title";
-				$scope.alertCloseBtn = "Fixed emty title";
+				$scope.claimIndex = -1;
 	   		}
 		};
 	});
@@ -1826,8 +1843,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var isMatch=false;		
 							var errorMessage="";
 							var fileUnit=scope.fileUnit;
-						
-						var isMatchReject=false;
+							var isMatchReject=false;
+
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
 							errorMessage=fileNameLengthExceedMsg;
@@ -1838,6 +1855,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
+									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
 							};						
 							
 							//Check for duplicate files
@@ -1849,6 +1871,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
+									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1859,6 +1886,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
+									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
@@ -1868,6 +1900,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg+ " ("+filename+")\n"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
+									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
 							}
 							else if(isSizeMaxExceed==2)
 							{
@@ -1875,30 +1912,39 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg + " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
+									scope.alertMsgs = scope.language == 'fr' ? "" : [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
 								
 							}
 							if(isMatchReject)
 							{
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
 							}
-						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size);
+							isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 					
 
-						//end of added							
+							//end of added							
 							//Process file and store as dataURL into documents array
 							if(!isFileRejected)
 							{	
 								//Use fileReader to load the file and store into documents array
+								var preDocumentsNumber = documents.length;
 								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
 	
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
-						}
-						
-						//endof added
+								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Success";
+									scope.alertMsgs = [fileUploadSuccessMsg];
+									scope.skipTo = scope.claimIndex == -1 ? "document_documentType_" + preDocumentsNumber : "document_documentType_" + scope.claimIndex + "_" + preDocumentsNumber;
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+								}
+							}
+							//endof added
 							reader=null;
-							
-						
 					});
 				    if(isFileRejected)
 		        	{	
@@ -1907,65 +1953,69 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		fileSuccessMessage.successMessage="";
 					}
 					files=null;
-				} 
+				}
 			},
 			processFile : function(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal)
 			{    	
-			var isFileRejected=false;
-			    	//Use fileReader to load the file and store into documents array
-			        reader.onload = function(e)
-			        {fileSuccessMessage.successMessage="";
-			        	//Check for duplicate files based on data url.  This will compare file content
-					        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
-					        	var errorMessage =scope.duplicationContentMsg; 
-					        	if(isMatch)
-								{
-									fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
-									fileSuccessMessage.successMessage="";							
-									totalFileSizeVal=totalFileSizeVal-size;
-									if(!isMatchReject)
-									{
-										filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
-									}
-								} 
-						        	
-									isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
-								if(!isFileRejected)
-						      	{
-									var lkpInfoResourceTypeId="";
-									totalFileSize.size=totalFileSize.size+ size;
-									if(scope.noDocumentType!=null && scope.noDocumentType=="1")
-									{
-										lkpInfoResourceTypeId=scope.lstDocumentTypesFd[1].id;
-									}
-					        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
-									scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
-									});
-									
-						      	}
-								 if(isFileRejected)
-						        	{	
-						        		//Stores a list of rejected files
-						        		scope.$apply(function () {filesRejected;});		
-						        		fileSuccessMessage.successMessage="";
-									}
-						return isFileRejected;
-				    }    	
+				var isFileRejected=false;
+		    	//Use fileReader to load the file and store into documents array
+		        reader.onload = function(e)
+		        {
+		        	if(! fileSuccessMessage){
+		        		fileSuccessMessage = {};
+		        	}
+		        	fileSuccessMessage.successMessage="";
+		        	//Check for duplicate files based on data url.  This will compare file content
+		        	var isMatch =commonCtrlMethods.checkDuplicateFilesDataURL(e,documents,filename);
+		        	var errorMessage =scope.duplicationContentMsg; 
+		        	if(isMatch)
+					{
+						fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});					
+						fileSuccessMessage.successMessage="";							
+						totalFileSizeVal=totalFileSizeVal-size;
+						if(!isMatchReject)
+						{
+							filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit +')'});
+						}
+					} 
+			        	
+					isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
+					if(!isFileRejected)
+			      	{
+						var lkpInfoResourceTypeId="";
+						totalFileSize.size=totalFileSize.size+ size;
+						if(scope.noDocumentType!=null && scope.noDocumentType=="1")
+						{
+							lkpInfoResourceTypeId=scope.lstDocumentTypesFd[1].id;
+						}
+		        		fileSuccessMessage.successMessage=fileUploadSuccessMsg;
+						scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
+						});
+						
+			      	}
+					if(isFileRejected)
+			        {	
+		        		//Stores a list of rejected files
+		        		scope.$apply(function () {filesRejected;});		
+		        		fileSuccessMessage.successMessage="";
+					}
+					return isFileRejected;
+			    }    	
 			},
 			//Store list of rejected filenames
 			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)
 			{
 				var isFileRejectedBool=false;
-			//angular array for rejected files
-						angular.forEach(filesRejected, function(value, key) 
-						{
-							if(value.filename==filename+ ' (' +size/1000000+ ' '+ fileUnit +')')
-							{
-								return isFileRejectedBool=true;
-							}
-						 });	
-						return isFileRejectedBool;
-						//end 
+				//angular array for rejected files
+				angular.forEach(filesRejected, function(value, key) 
+				{
+					if(value.filename==filename+ ' (' +size/1000000+ ' '+ fileUnit +')')
+					{
+						return isFileRejectedBool=true;
+					}
+				 });	
+				return isFileRejectedBool;
+				//end 
 			},
 			//Delete document from document array
 			deleteDocument : function (index,scope,timeout,
@@ -2233,6 +2283,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
 		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Nº de cas n'existe(nt) pas : ";
 		  	 	}
+				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
+				scope.alertCloseBtnDesc =  language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  language == 'fr' ? 'Informations' : 'Information';
 
 		     	//*********************************************************************************************
 				var formData = {};
@@ -2451,6 +2504,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
+    							scope.alertMsgs = alertMsg2.split("<br>");
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2462,6 +2517,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2469,6 +2525,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg4 + ": " + message);
     						} else {
+    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
     							scope.alertMsgs = [(alertMsg4 + ": " + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2478,6 +2535,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
+						scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 					}
@@ -2687,8 +2745,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		  	 	alertMsg3=scope.alertMsg3;
 		  	 	alertMsg6=scope.alertMsg6;
 				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
-				scope.alertCloseBtnDesc =  'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
-				scope.informationBoxTitle =  'fr' ? 'Informations' : 'Information';
+				scope.alertCloseBtnDesc =  language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  language == 'fr' ? 'Informations' : 'Information';
 
 				var fileControl = document.getElementById("loadfile");
 				var file = fileControl.files[0];
@@ -2816,6 +2874,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 		    						alert(alertMsg1);
 	    						} else {
+	    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 	    						}
@@ -2827,7 +2886,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								// string(in this case,yes)!
     						} else {
 								returnValue = 2;
-								scope.alertMsgs = alertMsg2.split("<br><br>");
+								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+								scope.alertMsgs = alertMsg2.split("<br>");
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
 						}
@@ -2838,7 +2898,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 							alert(alertMsg2);
 						} else {
-							scope.alertMsgs = alertMsg2.split("<br><br>");
+							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 						}
 					}
@@ -2849,6 +2910,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
+						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 					}
@@ -3421,7 +3483,7 @@ function validatePhone(groupClassName, language) {
 			$("." + groupClassName).each(function () {
 				$(this).rules('add', {
 					required:true,					
-					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})$/
+					phoneFormat:/^\(?([0-9]{3})\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})[-. ]?([0-9]*)$/
 				});
 			});		
 	}

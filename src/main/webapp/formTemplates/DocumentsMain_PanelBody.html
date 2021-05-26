@@ -1,5 +1,5 @@
 
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
+                            <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
                                  <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
                                        <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
@@ -9,7 +9,7 @@
                             </div>                            
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
 	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required
-										 data-ng-options="obj.id as obj.name for obj in lstDocumentTypes">
+										 data-ng-options="obj.id as obj.name for obj in lstDocumentTypes" size="1">
 	                                        <option value="">{{selectDocumentType}}</option>
 	                                 </select>
                             </div>

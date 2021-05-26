@@ -403,16 +403,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstIncidentReportedTo = [
 		{"id": "52427", "name": "No"},
-		{"id": "52428", "name": "Manufacturer"},
-		{"id": "52429", "name": "Retailer"},
-		{"id": "640908", "name": "Yes"}
+		{"id": "52428", "name": "Yes - Manufacturer"},
+		{"id": "52429", "name": "Yes - Retail store"}
 		];
 
 	$scope.lstIncidentReportedToF = [
 		{"id": "52427", "name": "Non"},
-		{"id": "52428", "name": "Fabricant"},
-		{"id": "52429", "name": "Détaillant"},
-		{"id": "640908", "name": "Oui"}
+		{"id": "52428", "name": "Oui - Fabricant"},
+		{"id": "52429", "name": "Oui - Détaillant"}
 		];
 	$scope.lstDocumentTypesFd= [
 	    {"id": "531067", "name": "Response to Deficiency"},                
@@ -505,21 +503,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
 			$scope.incident = {};
 			$scope.incident.affectedPersons = {};
-			$scope.incident.affectedPersons.affectedPerson = [{}];
-			$scope.incident.totalAffectedPersons = {size: 1};
+			$scope.incident.affectedPersons.affectedPerson = [{"lkpBodyCategory":"", "lkpIncidentTypeId": "", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""}];
+			$scope.incident.totalAffectedPersons = {};
+			$scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.affectedPerson.length;
 
 			$scope.addAffectedPerson = function () {
 				var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-				$scope.incident.affectedPersons.affectedPerson.push({});
-				$scope.incident.totalAffectedPersons.size = currentIndex + 1;
+				$scope.incident.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
+//				$scope.incident.totalAffectedPersons.size = currentIndex + 1;
 			};
 
 			$scope.deleteAffectedPerson = function (index) {
 				$scope.incident.affectedPersons.affectedPerson.splice(index, 1);
 				var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
-				$scope.incident.totalAffectedPersons.size = currentSize;
+//				$scope.incident.totalAffectedPersons.size = currentSize;
 
-				$scope.incident.totalAffectedPersons.size = currentSize;
+//				$scope.incident.totalAffectedPersons.size = currentSize;
 
 				// Set focus to the first element of the next affected person block.
 				// If there is no next block, set focus on the "Add a Person" button.
@@ -583,8 +582,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//END OF SUBMISSIONSUBMISSION,FORM,SUBMITTER AND PRODUCTLABEL
 
 			//----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-			$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, index) {
+			$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, attrName) {
+				var names = attrName.split('_');
+				$scope.incidentPersonIdx = Number(names[names.length -1]);
 				$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
+				if(valueFrom != "52121" && valueFrom != "52123"){
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
+					$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
+				}
 				if ($scope.incidentPersonIdx == 0) {
 					var caseSubTypeValue="";
 					//Death
@@ -773,6 +779,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				};
 			};
 			//----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+
+$scope.checkValue = function(x,y,z){
+	console.log(x);
+}
+
 }]);
 
 function validateWhereGotPrdctContactContext(errorMessage) {

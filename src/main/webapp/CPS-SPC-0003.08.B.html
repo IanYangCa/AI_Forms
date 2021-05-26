@@ -134,7 +134,7 @@
 				</div>
 
 				<div class="panel panel-primary"
-					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson track by $index; incidentPersonIdx=$index;"
+					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson"
 					data-on-finish-render-affected-persons>
 					<div class="panel-heading">
 						<h3 class="panel-title">Person {{$index + 1}}</h3>
@@ -143,7 +143,7 @@
 						<div class="row">
 							<div class="col-sm-10">
 								<div class="form-group">
-									<label for="incident_incidentDescription" class="required"><span
+									<label for="incident_incidentDescription_{{$index}}" class="required"><span
 										class="field-name">What happened? Describe the incident
 											in detail, including any injury involved and how the
 											product(s) was used. This information will help us process
@@ -152,20 +152,19 @@
 										<small>Characters remaining: <span>{{2000-affectedPerson.incidentDescription.length}}</span></small>
 									</div>
 									<textarea class="form-control word-wrap hidden-print"
-										data-msd-elastic id="incident_incidentDescription"
-										name="incident_incidentDescription"
+										data-msd-elastic id="incident_incidentDescription_{{$index}}"
+										name="incident_incidentDescription_{{$index}}"
 										data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
 										required
-										aria-multiline="true" rows="5" cols="150" maxlength="2000"
-										data-ng-change="copyText(affectedPerson.incidentDescription, 'incident_incidentDescription')">
-                                                             </textarea>
+										aria-multiline="true" rows="5" cols="150" maxlength="2000">
+                                    </textarea>
+								</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="incident_incidentDescription_txt"
-												class="visible-print">{{incident.incidentDescription}}</p>
+												class="visible-print">{{affectedPerson.incidentDescription}}</p>
 										</div>
 									</div>
-								</div>
 							</div>
 						</div>
 						<div class="row">
@@ -190,20 +189,20 @@
 								<fieldset class="chkbxrdio-grp">
 									<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 									<div class="radio" data-ng-repeat="obj in lstIncidentType">
-										<label for="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id">
+										<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
-												id="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" 
-												name="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}"
+												id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+												name="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}"
 												data-ng-required="!affectedPerson.lkpIncidentTypeId"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId")'
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
 												value="{{obj.id}}" checked>{{obj.name}}</label>
-										<label for="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
+										<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
-												id="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}_{{$index}}" 
-												name="affectedPerson_lkpIncidentTypeId_{{incidentPersonIdx}}"
+												id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+												name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
 												data-ng-required="!affectedPerson.lkpIncidentTypeId"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId")'
-												value="{{obj.id}}">{{obj.name}}</label>
+												onchange='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+												data-ng-value="obj.id">{{obj.name}}</label>
 									</div>
 								</fieldset>
 							</div>
@@ -214,17 +213,17 @@
 									<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
 										<strong class="required">(required)</strong></legend>
 									<div class="radio" data-ng-repeat="obj in lstInjury">
-										<label for="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id">
+										<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
-												name="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+												name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
 												value="{{obj.id}}" checked>{{obj.name}}
 										</label>
-										<label for="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId != obj.id">
+										<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId != obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
-												name="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpInjuryTypeId_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
-												value="{{obj.id}}" data-ng-required="!affectedPerson.lkpInjuryTypeId">{{obj.name}}
+												name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+												data-ng-value="obj.id" data-ng-required="!affectedPerson.lkpInjuryTypeId">{{obj.name}}
 										</label>
 									</div>
 								</fieldset>
@@ -236,16 +235,16 @@
 									<legend class="required"><span class="field-name">What treatment did the person receive?</span>
 										<strong class="required">(required)</strong></legend>
 									<div class="radio" data-ng-repeat="obj in lstTreatment">
-										<label for="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id">
+										<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
-												name="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+												name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
 												value="{{obj.id}}" checked>{{obj.name}}
 										</label>
-										<label for="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId != obj.id">
+										<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId != obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
-												name="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}" id="affectedPerson_lkpTreatmentTypeId_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+												name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
 												value="{{obj.id}}" data-ng-required="!affectedPerson.lkpTreatmentTypeId">{{obj.name}}
 										</label>
 									</div>
@@ -257,16 +256,16 @@
 						 		<fieldset class="chkbxrdio-grp">
 									<legend><span class="field-name">What part of the body was injured?</span> </legend>
 									<div class="radio" data-ng-repeat="obj in lstBodyCategory">
-										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
+										<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
-												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+												name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
 												value="{{obj.id}}" checked>{{obj.name}}
 										</label>
-										<label for="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
+										<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
 											<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
-												name="affectedPerson_bodyCategory_{{incidentPersonIdx}}" id="affectedPerson_bodyCategory_{{incidentPersonIdx}}_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+												name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
 												value="{{obj.id}}">{{obj.name}}
 										</label>
 									</div>

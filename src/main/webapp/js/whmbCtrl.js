@@ -125,9 +125,11 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		        $timeout(function() {
-		            element[0].focus();
-		         }, 0);
+		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
+			        $timeout(function() {
+			            element[0].focus();
+			         }, 0);
+		    	}
 		      }
 		    };
 
@@ -152,6 +154,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
+	$scope.isNewClaim = false;
+	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
+	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 
 	//initial claimRegistryId
 	$scope.claimRegistryId = 'claimRegistry_' + $scope.$id++;
@@ -226,7 +231,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------START OF DOCUMENTS---------------------------------------------------------------------------
 	//Note: the scope messages were passed in as parameters and not just commonCtrlMessages from commonCtrl.js because currently,
 	//the messages are properly set based on language.  
-	$scope.storeDocument = function (files) {commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+	$scope.storeDocument = function (files) {
+		$scope.skipTo ='';
+		$scope.claimIndex = -1;
+		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
 			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.documents.document,commonCtrlMethods,$scope);
@@ -238,9 +246,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		return false;
 	}		
 	$scope.storeClaimDocument = function (files, index) {
-		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
-			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
+		$scope.skipTo = '';
+		$scope.claimIndex = index;
+		commonCtrlMethods.storeDocument(files,$scope.claimFilesRejected[index],$scope.claimFileSuccessMessage[index],
+			$scope.claimFileCheckingError[index],$scope.claimDuplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.claimFileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,
 			$scope.claims.claim[index].documents.document,commonCtrlMethods,$scope);
 		$scope.$apply();
 	};
@@ -249,14 +259,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			return true;
 		}
 		return false;
-	}		
-	
+	}
+	$scope.documentLoadOk = function () {
+		if($scope.skipTo != ''){
+			$timeout(function(){$('#'+$scope.skipTo).focus()}, 200 );
+		}
+		console.log('document is ok');
+	}
 			
 	// Start: handle adding/removing documents  
 	$scope.fileCheckingError=[{'errorMessage':''}];
 	$scope.fileSuccessMessage={'successMessage':''};
 	$scope.totalFileSize={'size':0};
 	$scope.filesRejected=[{'filename':''}];
+	
+	$scope.claimFileCheckingError=[[{'errorMessage':''}]];
+	$scope.claimFileSuccessMessage=[{'successMessage':''}];
+	$scope.claimFilesRejected=[[{'filename':''}]];
+
 	$scope.documents={};
 	$scope.documents.document=[];
 	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
@@ -272,7 +292,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
 	'form_formIdentifierDisplay');
 	};
-	$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+	$scope.deleteAllDocuments = function(){
+		commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 	'form_formIdentifierDisplay');
 	};
@@ -317,6 +338,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.product.otherProducts.otherProduct = [{}];			
 
 			$scope.addOtherProduct = function (index) {
+				$scope.isNewClaim = false;
 				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
 			$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
@@ -340,6 +362,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('claim' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteClaimMsg : $scope.deleteClaimMsg ; 
 					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('claimDocument' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? '' : 'Claim Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				}
 				$('#mid-screen').trigger('open.wb-overlay');
 			}
@@ -351,6 +376,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.deleteIngredient($scope.componentIdx, $scope.componentPIdx);
 				} else if ('claim' == $scope.component){
 					$scope.deleteClaim($scope.componentIdx);
+				} else if ('claimDocument' == $scope.component){
+					$scope.deleteClaimDocument($scope.componentIdx,$scope.componentPIdx, 0);
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -423,6 +450,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
 
 			$scope.addIngredient = function (index) {
+				$scope.isNewClaim = false;
 				$scope.claims.claim[index].product.ingredients.ingredient.push({});
 			};
 
@@ -982,7 +1010,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							'documents':{'document':[]}
 							}
 						);
-//				focusOnElement('claim_type_' + ($scope.claims.claim.length -1));
+				$scope.isNewClaim = true;
+				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
+				$scope.claimFileSuccessMessage.push({'successMessage':''});
+				$scope.claimFilesRejected.push([{'filename':''}]);
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){
@@ -1095,9 +1126,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        	}
 		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme doit être <=100%.</span>"
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
 		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The sum must be <=100%.</span>"
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The total lower concentration for all the entered ingredients must be <=100%.</span>"
 		        		;
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
@@ -1108,9 +1139,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        	}
 		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieur est vide. La somme doit être >=100%.</span>"
+		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
 		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The sum must be >=100%.</span>";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The total upper concentration for all the entered ingredients must be >=100%.</span>";
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
@@ -1142,7 +1173,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'agent', 'fields': [{'name':'lstCountry'},
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
-				{'section': 'form', 'fields': [{'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
@@ -1201,23 +1232,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}
 			$scope.saveHiddenFieldValues = function()
 			{
-				var formIdentifier="";   	
+				var formIdentifier=""; 
+				var instructions="";
 				var languageId;     	 	
 				if ($scope.language == "en")
 				{ 
 					languageId = 512051;
 					formIdentifier="HPP-PPD-0001.08";
+					instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/HPP-PPD-0001.08.html and go to the final section to load the form.";
 				} 
 				else
 				{  
 					languageId = 512052;
 					formIdentifier="HPP-PPD-0002.08";
+					instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/HPP-PPD-0002.08.html et allez à la dernière section pour charger le formulaire.";
 				} 
 				if($scope.submission.isThirdParty == '1501'){
 					$scope.agent.lkpContactContextId= '51764';
 				} else {
 					$scope.agent.lkpContactContextId= '';
 				}
+				$scope.form.instructions=instructions;
 				$scope.form.formIdentifier=formIdentifier;
 				$scope.form.formLang=languageId;
 				$scope.submission.prgrmId=6;
