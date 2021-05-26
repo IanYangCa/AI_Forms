@@ -1221,7 +1221,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
-					$scope.ClaimDocumentSubSectionsPanelTitle="Claim Document";
+					$scope.ClaimDocumentSubSectionsPanelTitle="Claim";
 					$scope.removeSingleDocument="Remove Document";
 					$scope.removeAll="Remove All Documents";
 					$scope.fileUnit="Mb";
@@ -1337,7 +1337,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.ClaimDocumentMainPanelTitle="Demandes Documents";
 				$scope.DocumentSubSectionsPanelTitle="Documents";
-				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes Documents";
+				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes ";
 				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
