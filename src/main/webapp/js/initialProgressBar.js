@@ -27,7 +27,7 @@ function initialProgressBar() {
 			},
 			duration: 500
 		});
-		setProgressBar(++current);
+//		setProgressBar(++current);
 	});
 
 	$(".previous-step").click(function () {
@@ -52,13 +52,13 @@ function initialProgressBar() {
 			},
 			duration: 500
 		});
-		setProgressBar(--current);
+//		setProgressBar(--current);
 	});
 
 	function setProgressBar(currentStep) {
 		var percent = parseFloat(100 / steps) * current;
 		percent = percent.toFixed();
-		$("#progressbar>ul>li")
+		$("#progressbar>li")
 			.css("width", percent + "%")
 	}
 
