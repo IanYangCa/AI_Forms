@@ -68,41 +68,41 @@ formApp.directive('formatTxtToHtmlFunctionProduct', function () {
 	}
 });
 
-formApp.directive('lowerLimit', function() {
-	return {
-		require: 'ngModel',
-		link: function(scope, ele, attrs, c) {
-			scope.$watch(attrs.ngModel, function() {
-				var thisElementVal = ele.val();
-				if(scope.ingredient.lowerlimit != undefined)
-				{
-					ele.trigger("focus"); 	        	
-					var idStr = ele.attr("id");
-					var upperLimit = idStr.replace("lowerlimit","upperlimit");
-					var range = idStr.replace("lowerlimit","range");
-				}
-			});
-		}
-	}
-});
+//formApp.directive('lowerLimit', function() {
+//	return {
+//		require: 'ngModel',
+//		link: function(scope, ele, attrs, c) {
+//			scope.$watch(attrs.ngModel, function() {
+//				var thisElementVal = ele.val();
+//				if(scope.ingredient.lowerlimit != undefined)
+//				{
+//					ele.trigger("focus"); 	        	
+//					var idStr = ele.attr("id");
+//					var upperLimit = idStr.replace("lowerlimit","upperlimit");
+//					var range = idStr.replace("lowerlimit","range");
+//				}
+//			});
+//		}
+//	}
+//});
 
-formApp.directive('upperLimit', function() {
-	return {
-		require: 'ngModel',
-		link: function(scope, ele, attrs, c) {
-			scope.$watch(attrs.ngModel, function() {
-				var thisElementVal = ele.val();
-				if(scope.ingredient.upperlimit != undefined)
-				{
-					ele.trigger("focus");
-					var idStr = ele.attr("id");
-					var lowerLimit = idStr.replace("upperlimit","lowerlimit");
-					var range = idStr.replace("upperlimit","range");
-				}
-			});
-		}
-	}
-});
+//formApp.directive('upperLimit', function() {
+//	return {
+//		require: 'ngModel',
+//		link: function(scope, ele, attrs, c) {
+//			scope.$watch(attrs.ngModel, function() {
+//				var thisElementVal = ele.val();
+//				if(scope.ingredient.upperlimit != undefined)
+//				{
+//					ele.trigger("focus");
+//					var idStr = ele.attr("id");
+//					var lowerLimit = idStr.replace("upperlimit","lowerlimit");
+//					var range = idStr.replace("upperlimit","range");
+//				}
+//			});
+//		}
+//	}
+//});
 
 formApp.directive('validateRegistryNumber', function() {
 	var RegNum_REGEXP = /^[0-9]{1,8}$/;
@@ -1130,24 +1130,24 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        				:
 	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The total lower concentration for all the entered ingredients must be <=100%.</span>"
 		        		;
-		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', 'error');
-		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
+		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', 'error');
+		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = '';
-		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).attr('class', '');
-		        		jQuery('#claim_product_lowerConcentration_errorMessage_'+pIdx).html('');
+		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', '');
+		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html('');
 		        	}
 		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
 		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
 		        				:
 		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The total upper concentration for all the entered ingredients must be >=100%.</span>";
-		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', 'error');
-		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
+		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', 'error');
+		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = '';
-		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).attr('class', '');
-		        		jQuery('#claim_product_upperConcentration_errorMessage_'+pIdx).html('');
+		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', '');
+		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html('');
 		        	}
 		        };
 		        $scope.formatRegNum = function (event, index, value){

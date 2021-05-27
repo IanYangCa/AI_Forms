@@ -905,7 +905,6 @@ return {
 		    $scope.claimMimeTypeNotAcceptMsg = 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
 		}
-		
 		else if(language=="fr")
 		{
 			$scope.submitTitleInsertVal="Comment soumettre votre Demande de dérogation - Section 5";
@@ -933,7 +932,6 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-
 		}
 	}
 }
@@ -1335,7 +1333,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.ClaimDocumentMainPanelTitle="Demandes Documents";
+				$scope.ClaimDocumentMainPanelTitle="Demandes";
 				$scope.DocumentSubSectionsPanelTitle="Documents";
 				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes ";
 				$scope.removeAll="Enlever tous les documents";
@@ -1345,10 +1343,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentChooseFile="Choisissez la version déjà sauvegardée du fichier";
 				$scope.howToSubmitSectionBulletNote = " Lisez la section ci-dessous sur l'enregistrement du formulaire, avant de soumettre ce formulaire.";
 				$scope.howToSubmitSectionBulletNotePre = "SVP Notez:";
-				$scope.deleteComponentTitle = "fr_Delete";
+				$scope.deleteComponentTitle = "Supprimer";
 				$scope.informationBoxTitle = "informationBoxTitle";
-				$scope.alertCloseBtn = "fr_OK";
-				$scope.alertCloseBtnDesc = "fr_Close window";
+				$scope.alertCloseBtn = "D'accord";
+				$scope.alertCloseBtnDesc = "Fermer la fenêtre";
 				}
 				$scope.claimIndex = -1;
 	   		}
@@ -3410,8 +3408,8 @@ function validateCaseNumber(caseNoId, errorMessage) {
 //added for validating email address
 function validateEmail(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
-	var msgEnEmail="Please enter a valid email address (yourname@domain.com)."
-	var msgFrEmail="Veuillez fournir une adresse électronique valide (yourname@domain.com)."
+	var msgEnEmail="Please enter a valid email (email@example.com)."
+	var msgFrEmail="Veuillez fournir une courriel valide (email@example.com)."
 	var msgEmail="";
 	
 	if(language=="en")
@@ -3454,7 +3452,7 @@ function validateEmail(groupClassName, language) {
 function validatePhone(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var msgEn="Please enter a valid phone number."
-	var msgFr="fr_Please enter a valid phone number.";
+	var msgFr="S'il vous plaît entrer un numéro de téléphone valide.";
 	var msg="";
 	
 	if(language=="en")
@@ -4153,7 +4151,7 @@ function noEnter(event) {
 function validateDecimal(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var msgEn="Please enter a valid decimal."
-	var msgFr="fr_Please enter a valid decimal."
+	var msgFr="Veuillez saisir une décimale valide."
 	var msg="";
 	
 	if(language=="en")
