@@ -153,7 +153,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_businessName" class="required"><span
-								class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
+								class="field-name">Nom de l'entreprise</span> (dénomination sociale officielle – pas d'abréviations) <strong
 								class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap hidden-print"
 								id="submitter_businessName" name="submitter_businessName"
@@ -270,7 +270,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_personName" class="required"> 
-								<span class="field-name">Nom (prénom et nom) </span> <strong class="required">(obligatoire)</strong>
+								<span class="field-name">Nom</span> (prénom et nom)  <strong class="required">(obligatoire)</strong>
 							</label>
 							<input type="text" class="form-control"
 								id="submitter_personName" name="submitter_personName"
@@ -293,9 +293,9 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone (inclure l'indicatif régional)(ex. 999-999-9999)</span> <strong
+								class="field-name">Nº de téléphone</span> (inclure l'indicatif régional)(ex. 999-999-9999) <strong
 								class="required">(obligatoire)</strong></label> 
-							<input class="form-control phoneValidation" type="tel" required
+							<input class="form-control phoneValidationRequired" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber"
 								maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -349,18 +349,15 @@
 				*********************
 			 -->
 				<div data-ng-show="submission.isThirdParty=='1501'">
-					<h3>Provide the agent contact information.</h3>
+					<h3>Fournir les coordonnées de l'agent</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="agent_organizationName" class="required"><span
-									class="field-name">Nom de l'entreprise (dénomination sociale officielle – pas d'abréviations)</span> <strong
+									class="field-name">Nom de l'entreprise</span> (dénomination sociale officielle – pas d'abréviations) <strong
 									class="required">(obligatoire)</strong></label>
-==== BASE ====
-								<input type="text" class="form-control word-wrap hidden-print required_group
-									msd-elastic" id="agent_organizationName" name="agent_organizationName"
-==== BASE ====
+								<textarea type="text" class="form-control word-wrap hidden-print" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
 									rows="1" cols="60" maxlength="512">
 								</textarea>
@@ -457,7 +454,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_personName" class="required"><span
-									class="field-name">Nom (prénom et nom) </span> <strong class="required">(obligatoire)</strong></label>
+									class="field-name">Nom</span> (prénom et nom) <strong class="required">(obligatoire)</strong></label>
 								<input type="text"
 									class="form-control word-wrap hidden-print required_group" id="agent_personName" name="agent_personName"
 									data-ng-model="agent.personName"
@@ -479,9 +476,9 @@
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Nº de téléphone (inclure l'indicatif régional)</span> (ex. 999-999-9999)
+										class="field-name">Nº de téléphone</span> (inclure l'indicatif régional) (ex. 999-999-9999)
 										<strong class="required">(obligatoire)</strong></label>
-									<input class="form-control phoneValidation" type="tel" required
+									<input class="form-control phoneValidationRequired" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
 										data-ng-model="agent.telephoneNumber"
 										maxlength="50" size="70" onkeypress="return noEnter(event)" />
@@ -665,7 +662,7 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}" class="required"><span
-													class="field-name">Description du produit (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette)</span> 
+													class="field-name">Description du produit</span> (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) 
 													<strong class="required">(obligatoire)</strong></label><br>
 												<div id="characterRemaining_{{$index}}">
 													<small>Il vous reste <span>{{1500-claim.product.productDescription.length}}</span>caractères sur 1500</small>
@@ -908,10 +905,10 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
-																		<span class="field-name">Concentration inférieure % (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration inférieure</span> % (nombre entre 0 et 100)
 																	</label>
 																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
-																		<span class="field-name">Concentration inférieure % (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration inférieure</span> % (nombre entre 0 et 100) 
 																		<strong class="required">(obligatoire)</strong>
 																	</label>
 																	<input class="form-control ingredLimit_validation required_lower"
@@ -930,10 +927,10 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('nominal', $parent.$index, $index)">
-																		<span class="field-name">Concentration nominale% (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration nominale</span> % (nombre entre 0 et 100)
 																	</label>
 																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('nominal', $parent.$index, $index)">
-																		<span class="field-name">Concentration nominale% (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration nominale</span> % (nombre entre 0 et 100)
 																		<strong class="required">(obligatoire)</strong>
 																	</label>
 																	<input class="form-control ingredLimit_validation required_lower required_upper"
@@ -951,10 +948,10 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('upper', $parent.$index, $index)">
-																		<span class="field-name">Concentration supérieure % (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration supérieure</span> % (nombre entre 0 et 100)
 																	</label>
 																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('upper', $parent.$index, $index)">
-																		<span class="field-name">Concentration supérieure % (nombre entre 0 et 100)</span> 
+																		<span class="field-name">Concentration supérieure</span> % (nombre entre 0 et 100)
 																		<strong class="required">(obligatoire)</strong>
 																	</label>
 																	<input class="form-control ingredLimit_validation required_upper"
@@ -1000,13 +997,13 @@
 											</div>
 											<div class="col-md-6">
 												<label for="lowerConcentration_{{$index}}"><span class="field-name">Concentration inférieure (%):</span>
-												<strong id="claim_product_lowerConcentration_errorMessage_{{$index}}"></strong></label>
-												<input type="text" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly></br>
+												<strong id="claim_product_lowerConcentration_{{$index}}-error"></strong></label>
+												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
 											</div>
 											<div class="col-md-6">
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Concentration supérieure (%):</span>
-												<strong id="claim_product_upperConcentration_errorMessage_{{$index}}"></strong></label> 
-												<input type="text" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly>
+												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></label> 
+												<input type="number" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
 											</div>
 										</div>
 									</div>
@@ -1388,15 +1385,13 @@
 				.on(
 						"wb-ready.wb-frmvld",
 						function(event) {
-							validateGroup('required_group', 'An email or telephone number is required.');
+							validateGroup('required_group', 'An courriel or téléphone est obligatoire.');
 							validateGroup('required_lower', 'Ce champ est obligatoire.');
 							validateGroup('required_upper', 'Ce champ est obligatoire.');
 
 							var language = $("html").attr("lang");
-							validateNumberYearCPS('age_validation_year_CPS', language);
-							validateNumberMonth('age_validation_month_CPS', language);
-							validateNumberAffectedPersons( 'numAffectedPers_validation_CPS', language);
 							validateEmail('emailValidationRequired', language);
+							validatePhone('phoneValidationRequired', language);
 
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
@@ -1405,10 +1400,19 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$('#submitterType').focus();
+							focusOnElement('submitterType');
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);
-			setTimeout(function(){$('#'+id).focus();}, 500);
+			if($('#'+id).length == 0 ){
+				setTimeout(waitingElementAvailable(id), 300);
+			} else {
+				setTimeout(function(){$('#'+id).focus();}, 20);
+			}
+		}
+		function waitingElementAvailable(id){
+			setTimeout(focusOnElement(id), 200);
 		}
 	</script>
 	<!--<![endif]-->
