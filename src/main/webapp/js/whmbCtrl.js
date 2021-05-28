@@ -660,11 +660,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 
 			// CONFIRM BOX MESSAGES
-			$scope.deleteOtherProductMsg="Other Product Name";
+			$scope.deleteOtherProductMsg="Other Product Indentifier";
 			$scope.deleteContactMsg="Contact";
 			$scope.deleteIngredientMsg="Ingredient";
 
-			$scope.deleteOtherProductMsgF="l'autre nom du produit";
+			$scope.deleteOtherProductMsgF="Autres identifiants de produit";
 			$scope.deleteContactMsgF="la personne-ressource";
 			$scope.deleteIngredientMsgF="l'ingrédient";	
 			$scope.isMobile = $(window).width() > 440 ? false : true;
