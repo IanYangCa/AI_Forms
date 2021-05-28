@@ -2,7 +2,7 @@ function initialProgressBar() {
 	var currentGfgStep, nextGfgStep, previousGfgStep;
 	var opacity;
 	var current = 1;
-	var steps = $("fieldset").length;
+	var steps = $(".steps").length;
 	var stepsWidth = parseFloat(100 / steps);
 	$("#progressbar>li").each(function(index, element){
 		$(element).css("width", stepsWidth + "%");
@@ -16,7 +16,7 @@ function initialProgressBar() {
 		currentGfgStep = $(this).parent();
 		nextGfgStep = $(this).parent().next();
 
-		$("#progressbar li").eq($("fieldset")
+		$("#progressbar li").eq($(".steps")
 			.index(nextGfgStep)).addClass("active");
 
 		nextGfgStep.show();
@@ -40,7 +40,7 @@ function initialProgressBar() {
 		currentGfgStep = $(this).parent();
 		previousGfgStep = $(this).parent().prev();
 
-		$("#progressbar li").eq($("fieldset")
+		$("#progressbar li").eq($(".steps")
 			.index(currentGfgStep)).removeClass("active");
 
 		previousGfgStep.show();
