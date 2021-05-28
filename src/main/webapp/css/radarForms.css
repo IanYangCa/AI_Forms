@@ -192,7 +192,8 @@ html {
 	width: 100%;
 	margin: 0;
 	padding-bottom: 20px;
-	position: relative
+	position: relative;
+	text-align: left;
 }
 
 .finish {
@@ -203,24 +204,38 @@ html {
 	display: none
 }
 
-#pdgform .previous-step, .next-step {
-	width: 100px;
+#pdgform .previous-step {
+	width: auto;
+	font-size: 80%;
 	font-weight: bold;
 	color: white;
 	border: 0 none;
-	border-radius: 0px;
+	border-radius: 30px;
 	cursor: pointer;
-	padding: 10px 5px;
-	margin: 10px 5px 10px 0px;
+	padding: 0px 15px 0px 15px;
+	min-width: 80px;
+	float: left
+}
+
+#pdgform .next-step {
+	width: auto;
+	font-weight: bold;
+	font-size: 80%;
+	color: white;
+	border: 0 none;
+	border-radius: 30px;
+	cursor: pointer;
+	padding: 0px 15px 0px 15px;
+	min-width: 80px;
 	float: right
 }
 
 .pdgform, .previous-step {
-	background: #616161;
+	background: #26374a;
 }
 
 .pdgform, .next-step {
-	background: #2F8D46;
+	background: #26374a;
 }
 
 #pdgform .previous-step:hover,
@@ -230,7 +245,7 @@ html {
 
 #pdgform .next-step:hover,
 #pdgform .next-step:focus {
-	background-color: #2F8D46
+	background-color: #000000
 }
 
 .text {
@@ -245,7 +260,7 @@ html {
 }
 
 #progressbar .active {
-	color: #2F8D46
+	color: #000000
 }
 
 #progressbar li {
@@ -272,7 +287,8 @@ html {
 	content: "4"
 }
 #progressbar #step5:before {
-	content: "5"
+	content: "\e013";
+	font-family:"Glyphicons Halflings";
 }
 
 #progressbar li:before {
@@ -301,7 +317,7 @@ html {
 
 #progressbar li.active:before,
 #progressbar li.active:after {
-	background: #2F8D46
+	background: #2572b4
 }
 
 .progress {
@@ -309,6 +325,6 @@ html {
 }
 
 .progress-bar {
-	background-color: #2F8D46
+	background-color: lightgray
 }
 

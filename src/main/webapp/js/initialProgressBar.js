@@ -3,8 +3,13 @@ function initialProgressBar() {
 	var opacity;
 	var current = 1;
 	var steps = $("fieldset").length;
+	var stepsWidth = parseFloat(100 / steps);
+	$("#progressbar>li").each(function(index, element){
+		$(element).css("width", stepsWidth + "%");
+	});
 
-	setProgressBar(current);
+
+//	setProgressBar(current);
 
 	$(".next-step").click(function () {
 
@@ -58,8 +63,7 @@ function initialProgressBar() {
 	function setProgressBar(currentStep) {
 		var percent = parseFloat(100 / steps) * current;
 		percent = percent.toFixed();
-		$("#progressbar>li")
-			.css("width", percent + "%")
+		$(".progress-bar") .css("width", percent + "%");
 	}
 
 	$(".submit").click(function () {
