@@ -929,8 +929,8 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-		    $scope.claimDuplicationMsg = 'fr_Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimFileUploadSuccessMsg = 'fr_Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
+		    $scope.claimDuplicationMsg = "Attention: le document que vous avez tenté de joindre est un duplicata d'un document déjà joint à la demande. Le document sélectionné n'a pas été joint.';
+		    $scope.claimFileUploadSuccessMsg = "Confirmation: le document sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
 		}
 	}
 }
