@@ -899,10 +899,7 @@ return {
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
-		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please selected document type and enter title.';
-
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimMimeTypeNotAcceptMsg = 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
 		}
 		else if(language=="fr")
@@ -932,6 +929,8 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
+		    $scope.claimDuplicationMsg = 'fr_Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
+		    $scope.claimFileUploadSuccessMsg = 'fr_Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
 		}
 	}
 }
@@ -1338,8 +1337,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.ClaimDocumentMainPanelTitle="Demandes";
-				$scope.DocumentSubSectionsPanelTitle="Documents";
-				$scope.ClaimDocumentSubSectionsPanelTitle="Demandes ";
+				$scope.DocumentSubSectionsPanelTitle="Document";
+				$scope.ClaimDocumentSubSectionsPanelTitle="Demande ";
 				$scope.removeAll="Enlever tous les documents";
 				$scope.removeSingleDocument="Enlever document";
 				$scope.fileUnit="Mo";
