@@ -2510,7 +2510,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
-    							scope.alertMsgs = alertMsg2.split("<br>");
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
     						}
@@ -2917,7 +2916,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
-						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
 					}
 				}
 				return returnValue;
