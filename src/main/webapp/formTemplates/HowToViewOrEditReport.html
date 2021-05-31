@@ -27,7 +27,7 @@
     	</div>
 <div class="mfp-content" aria-labelledby="lbx-title" role="document" data-pgtitle="Lightbox">
 		<section id="importAlertPopup"
-			class="mfp-hide modal-dialog modal-content overlay-def">
+			class="modal-dialog modal-content overlay-def mfp-hide ">
 			<header class="modal-header">
 				<h2 class="modal-title" id="lbx-title">{{informationBoxTitle}}</h2>
 			</header>
@@ -35,11 +35,11 @@
 			<div class="modal-footer">
 				<button type="button"
 					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="clickAlertOk()"
-					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}<span class="wb-inv">{{alertCloseBtnDesc}}</span>
+					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
+					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
 				</button>
 			</div>
 			</div>
-			<button title="{{alertCloseBtnDesc}}" type="button" class="mfp-close">×<span class="wb-inv"> {{alertCloseBtnDesc}}</span></button>
 		</section>
 </div>
     	
