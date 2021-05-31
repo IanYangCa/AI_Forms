@@ -123,13 +123,13 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submission_prgrmId" class="required"><span
+							<label for="submission_prgrmId" class="required" aria-required="true"><span
 								class="field-name">Program</span> <strong class="required">(required)</strong></label>
 							<section class="alert alert-info detailsProg">
 								<h5>{{showDocumentTypeMessageTitle}}</h5>
 								<p>{{showDocumentTypeMessageMessage}}</p>
 							</section>
-							<select class="form-control" id="submission_prgrmId"
+							<select class="form-control" id="submission_prgrmId" aria-required="true"
 								name="submission_prgrmId" ng-model="submission.prgrmId" required
 								check-program>
 								<option value="">Select Program</option>
@@ -139,12 +139,12 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
-							<label for="submission_lkpCaseSubtypeId" class="required"><span
+							<label for="submission_lkpCaseSubtypeId" class="required" aria-required="true"><span
 								class="field-name"> My inquiry is considered as a </span> <strong
 								class="required">(required)</strong></label>
 							<div ng-show="submission.prgrmId==NULL">
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
-									name="submission_lkpCaseSubtypeId"
+									name="submission_lkpCaseSubtypeId" aria-required="true"
 									ng-model="submission.lkpCaseSubtypeId" required>
 									<option value="">Select Program</option>
 								</select>
@@ -174,10 +174,10 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_lkpReportTypeId" class="required"><span
+							<label for="report_lkpReportTypeId" class="required" aria-required="true"><span
 								class="field-name"> Is this question a follow up to a
 									previous case? </span> <strong class="required">(required)</strong></label> <select
-								class="form-control" id="report_lkpReportTypeId"
+								class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" ng-model="report.lkpReportTypeId"
 								ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
 								ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
@@ -187,9 +187,9 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group" ng-show="report.lkpReportTypeId==52387">
-							<label for="report_caseNo" class="required"><span
+							<label for="report_caseNo" class="required" aria-required="true"><span
 								class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
-							<input class="form-control" id="report_caseNo"
+							<input class="form-control" id="report_caseNo" aria-required="true"
 								name="report_caseNo" ng-model="report.caseNo" type="text"
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
@@ -340,13 +340,13 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="submitter_personName" class="required"><span
+							<label for="submitter_personName" class="required" aria-required="true"><span
 								class="field-name">Name (first name and last name)</span> <strong
 								class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								ng-model="submitter.personName" required rows="1" cols="60"
-								maxlength="50"
+								maxlength="50" aria-required="true"
 								ng-change="copyText(submitter.personName, 'submitter_personName')">
 	    			</textarea>
 							<div class="panel panel-default visible-print">
@@ -358,14 +358,14 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
-							<label for="submitter_email" class="required"><span
-								class="field-name">Email </span><strong class="required">(required)</strong></label>
+							<label for="submitter_email" class="required" aria-required="true"><span
+								class="field-name">Email </span> (ex. email@example.com) <strong class="required">(required)</strong></label>
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								msd-elastic id="submitter_email" name="submitter_email"
 								ng-model="submitter.email" rows="1" cols="60" maxlength="50"
-								ng-change="copyText(submitter.email, 'submitter_email')">
-                     </textarea>
+								ng-change="copyText(submitter.email, 'submitter_email')" aria-required="true">
+                    		</textarea>
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
@@ -379,7 +379,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber"><span
-								class="field-name">Telephone (including area code)</span> </label> <input
+								class="field-name">Telephone</span> (including area code. ex. 999-999-9999) </label> <input
 								class="form-control" type="tel" id="submitter_telephoneNumber"
 								name="submitter_telephoneNumber"
 								ng-model="submitter.telephoneNumber" maxlength="50" size="70"
@@ -389,7 +389,8 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_faxNumber"><span class="field-name">Fax
-									(including area code)</span> </label> <input class="form-control" type="tel"
+									</span>(including area code. ex. 999-999-9999) </label> 
+							<input class="form-control" type="tel"
 								id="submitter_faxNumber" name="submitter_faxNumber"
 								ng-model="submitter.faxNumber" maxlength="50" size="70"
 								onkeypress="return noEnter(event)" />
@@ -468,9 +469,9 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="product_productBrandName" class="required"><span
+							<label for="product_productBrandName" class="required" aria-required="true"><span
 								class="field-name"> Subject </span><strong class="required">(required)</strong></label>
-							<input class="form-control" type="text"
+							<input class="form-control" type="text" aria-required="true"
 								id="product_productBrandName" name="product_productBrandName"
 								ng-model="product.productBrandName" required maxlength="100"
 								onkeypress="return noEnter(event)" />
@@ -481,10 +482,10 @@
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-group">
-							<label for="product_productDescription" class="required"><span
+							<label for="product_productDescription" class="required" aria-required="true"><span
 								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" msd-elastic
-								id="product_productDescription"
+								id="product_productDescription" aria-required="true"
 								name="product_productDescription"
 								ng-model="product.productDescription" required rows="10"
 								cols="50" maxlength="1500">
