@@ -917,7 +917,7 @@
 																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
-																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		data-ng-change="updateLowertration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -938,7 +938,7 @@
 																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
-																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		data-ng-change="updateLowertration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -960,7 +960,7 @@
 																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
-																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
+																		data-ng-change="updateLowertration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -996,14 +996,14 @@
 												<b>Concentration totale:</b>
 											</div>
 											<div class="col-md-6">
-												<label for="lowerConcentration_{{$index}}"><span class="field-name">Concentration inférieure (%):</span>
+												<label for="lowerConcentration_{{$index}}"><span class="field-name">Concentration totale inférieure (%):</span>
 												<strong id="claim_product_lowerConcentration_{{$index}}-error"></strong></label>
 												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
 											</div>
 											<div class="col-md-6">
-												<label for="upperConcentration_{{$index}}"><span class="field-name">Concentration supérieure (%):</span>
-												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></label> 
-												<input type="number" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
+												<label for="tration_{{$index}}"><span class="field-name">Concentration totale supérieure (%):</span>
+												<strong id="claim_product_tration_{{$index}}-error"></strong></label> 
+												<input type="number" class="form-control" id="tration_{{$index}}" name="tration_{{$index}}" data-ng-model="claim.product.tration" readonly required>
 											</div>
 										</div>
 									</div>
