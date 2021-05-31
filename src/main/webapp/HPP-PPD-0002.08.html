@@ -782,15 +782,15 @@
 																<legend>À propos de l'ingrédient</legend>
 																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionF">
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="alignCheckboxLabel">{{ic.text}}</label>

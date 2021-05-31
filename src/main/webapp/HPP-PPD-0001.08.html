@@ -35,13 +35,13 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2021-08-31" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
+<!-- <script type="text/javascript" -->
+<!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js" -->
+<!-- > </script> -->
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js"
-> </script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -818,18 +818,18 @@
 																<legend>Ingredient Details</legend>
 																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionE">
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
-																		class="alignCheckboxLabel">{{ic.text}}</label>
+																		class="alignCheckboxLabel">{{ic.text}} {{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}</label>
 																</div>
 															</fieldset>
 														</div>
