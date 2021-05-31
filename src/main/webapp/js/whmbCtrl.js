@@ -1128,7 +1128,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
 		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
 		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The total lower concentration for all the entered ingredients must be <=100%.</span>"
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The lower concentration for all the entered ingredients must be <=100%.</span>"
 		        		;
 		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
@@ -1141,7 +1141,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
 		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
 		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The total upper concentration for all the entered ingredients must be >=100%.</span>";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The upper concentration for all the entered ingredients must be >=100%.</span>";
 		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {
