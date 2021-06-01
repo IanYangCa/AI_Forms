@@ -2892,7 +2892,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								returnValue = 2;
 								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
-								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+								scope.$apply();
+								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
+								return returnValue;
     						}
 						}
 					}
