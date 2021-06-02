@@ -355,18 +355,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				//console.log("delete:" + component + " index:" + index + " parent index:" + pIndex);
 				if('otherProduct' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteOtherProductMsgF : $scope.deleteOtherProductMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('ingredient' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteIngredientMsgF : $scope.deleteIngredientMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('claim' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteClaimMsg : $scope.deleteClaimMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('claimDocument' == component){
-					$scope.deleteComponentTitle = $scope.language == 'fr' ? '' : 'Claim Document' ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? 'Demande Document ' : 'Claim Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('allClaimDocuments' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? 'Demande Documents ' : 'Claim Documents' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+				} else if ('document' == component){
+					$scope.deleteComponentTitle = 'Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('allDocuments' == component){
+					$scope.deleteComponentTitle = 'Documents' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
 				}
-				$('#mid-screen').trigger('open.wb-overlay');
+//				$('#mid-screen').trigger('open.wb-overlay');
+				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ] ]);
 			}
 			$scope.confirmDelComponent = function(){
 				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
@@ -378,6 +388,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.deleteClaim($scope.componentIdx);
 				} else if ('claimDocument' == $scope.component){
 					$scope.deleteClaimDocument($scope.componentIdx,$scope.componentPIdx, 0);
+				} else if ('document' == $scope.component){
+					$scope.deleteDocument($scope.componentIdx, 0);
+				} else if ('allClaimDocuments' == $scope.component){
+					$scope.deleteAllClaimDocuments($scope.componentIdx);
+				} else if ('allDocuments' == $scope.component){
+					$scope.deleteAllDocuments();
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -660,7 +676,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 
 			// CONFIRM BOX MESSAGES
-			$scope.deleteOtherProductMsg="Other Product Indentifier";
+			$scope.deleteOtherProductMsg="Other Product Identifier";
 			$scope.deleteContactMsg="Contact";
 			$scope.deleteIngredientMsg="Ingredient";
 

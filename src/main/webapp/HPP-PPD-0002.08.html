@@ -35,13 +35,13 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2021-03-31" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
+<!-- <script type="text/javascript" -->
+<!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js" -->
+<!-- > </script> -->
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js"
-> </script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-fr.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -293,7 +293,7 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Nº de téléphone</span> (inclure l'indicatif régional)(ex. 999-999-9999) <strong
+								class="field-name">Numéro de téléphone</span> (inclure l'indicatif régional)(ex. 999-999-9999) <strong
 								class="required">(obligatoire)</strong></label> 
 							<input class="form-control phoneValidationRequired" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
@@ -476,7 +476,7 @@
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Nº de téléphone</span> (inclure l'indicatif régional) (ex. 999-999-9999)
+										class="field-name">Numéro de téléphone</span> (inclure l'indicatif régional) (ex. 999-999-9999)
 										<strong class="required">(obligatoire)</strong></label>
 									<input class="form-control phoneValidationRequired" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
@@ -535,7 +535,7 @@
 							<div class="col-md-6 pull-right" data-ng-show="claim.lkpReportTypeId == '594897'">
 								<div class="form-group">
 									<label for="claimRegistryId_{{$index}}" class="required"><span
-										class="field-name">Nº d’enregistrement  précédent (nombre d'un à huit chiffres)(ex.00026547)</span> 
+										class="field-name">Numéro d’enregistrement  précédent (nombre d'un à huit chiffres)(ex.00026547)</span> 
 										<strong class="required">(obligatoire)</strong>
 									</label>
 									<input class="form-control validate-registry-number" id="claimRegistryId_{{$index}}" name="claimRegistryId_{{$index}}"
@@ -550,7 +550,7 @@
 								<div class="col-md-6">
 									<div class="form-group">
 										<label for="form_assignCaseNo_{{$index}}"><span
-											class="field-name ng-binding">Nº de cas</span></label> 
+											class="field-name ng-binding">Numéro de cas</span></label> 
 										<input class="form-control"
 											type="text" id="form_assignCaseNo_{{$index}}"
 											name="form_assignCaseNo" data-ng-model="claim.assignCaseNo"
@@ -662,16 +662,19 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}" class="required"><span
-													class="field-name">Description du produit</span> (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) 
+													class="field-name">Description du produit (fr_Maximum 1500 characters)</span> (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) 
 													<strong class="required">(obligatoire)</strong></label><br>
-												<div id="characterRemaining_{{$index}}">
-													<small>Il vous reste <span>{{1500-claim.product.productDescription.length}}</span>caractères sur 1500</small>
-												</div>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
 													required rows="5" cols="150" maxlength="1500">
                            						</textarea>
+												<div id="characterRemaining_{{$index}}">
+													<small>Il vous reste <span>{{1500-claim.product.productDescription.length}}</span> caractères sur 1500</small>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 10">Il vous reste {{1500-claim.product.productDescription.length}} caractères sur 1500</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 5">Il vous reste {{1500-claim.product.productDescription.length}} caractères sur 1500</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length < 3">Il vous reste {{1500-claim.product.productDescription.length}} caractères sur 1500</div>
+												</div>
 											</div>
 						                	 <div class="panel panel-default visible-print">
 						                         <div class="panel-body">
@@ -914,7 +917,6 @@
 																	<input class="form-control ingredLimit_validation required_lower"
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
-																		data-lower-limit
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowertration($parent.$index)"
@@ -957,7 +959,6 @@
 																	<input class="form-control ingredLimit_validation required_upper"
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
-																		data-upper-limit
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowertration($parent.$index)"
@@ -1329,26 +1330,34 @@
 			cdnEnv : "prod",
 			dateModified : "2021-08-31"
 		});
-	</script> 
+	</script>
 
-<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
-<header class="modal-header">
-<h2 class="modal-title">{{deleteComponentTitle}}</h2>
-</header>
-<div class="modal-body">
-	<p>{{deleteComponentMsg}}</p>
-</div>
-<div class="modal-footer" style="border: 0px;">
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Non" style="background:#335075">Non
-	<span class="wb-inv">Non</span></button>&nbsp;&nbsp;
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Oui" data-ng-click="confirmDelComponent()" style="background:#335075">Oui
-	<span class="wb-inv">Oui</span></button>
-</div>
-<button type="button" class="mfp-close overlay-close" title="Fermer: Superposition de l'écran central (touche d'échappement)">×
-	<span class="wb-inv"> Fermer: la fenêtre</span>
-</button>
-</section>
-
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+			style="height: 260px; width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="Non" style="background: #335075">
+					Non <span class="wb-inv">Non</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="Oui" data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Oui <span class="wb-inv">Oui</span>
+				</button>
+			</div>
+		</section>
+	</div>
 	</main>
 
 	<div id="def-footer"></div>

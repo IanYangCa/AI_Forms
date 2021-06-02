@@ -924,7 +924,7 @@ return {
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Nº de cas et le Nº de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Nº de cas et le Nº de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
-		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
+		  	$scope.alertMsg2 = "Attention : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
@@ -1059,6 +1059,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelFood',functi
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBodyFood.html'};						
 });
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelHazard',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyHazard.html'};
+		});
 
 angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelClaim',function()
 		{
@@ -1863,7 +1867,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ] ]);
 								}
 							};						
 							
@@ -1879,7 +1883,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ] ]);
 								}
 							};
 							//Check for mimetype 
@@ -1894,7 +1898,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ] ]);
 								}
 							}
 							//Check for single file size and total file size of alll uploaded files
@@ -1908,7 +1912,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ]]);
 								}
 							}
 							else if(isSizeMaxExceed==2)
@@ -1920,7 +1924,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
 									scope.alertMsgs = scope.language == 'fr' ? "" : [errorMessage+ " ("+filename+")"];
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ] ]);
 								}
 								
 							}
@@ -1945,7 +1949,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = [fileUploadSuccessMsg];
 									scope.skipTo = scope.claimIndex == -1 ? "document_documentType_" + preDocumentsNumber : "document_documentType_" + scope.claimIndex + "_" + preDocumentsNumber;
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ] ]);
 								}
 							}
 							//endof added
@@ -2511,7 +2515,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
-    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ]]);
     						}
 							
 							console.log(alertMsg1 + caseNo + alertMsg2 + submissionNo + ".");
@@ -2523,7 +2527,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
-    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
@@ -2531,7 +2535,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
     							scope.alertMsgs = [(alertMsg4 + ": " + message)];
-    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
 						}
 					}
@@ -2541,7 +2545,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
 						scope.alertMsgs = [alertMsg3];
-						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
 					}
 					localScope.isSubmitProcessing=false;
 				});
@@ -2830,6 +2834,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         					if(item.subjectClaimExemptions != null && item.subjectClaimExemptions.lkpCaseCategoryId != null){
                         						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
                         					}
+                        					item.product.ingredients.ingredient.forEach(function(ingredient){
+                        						ingredient.lowerlimit = Number(ingredient.lowerlimit);
+                        						ingredient.nominallimit = Number(ingredient.nominallimit);
+                        						ingredient.upperlimit = Number(ingredient.upperlimit);
+                        					});
                         				}
                         				);
                         	}
@@ -2893,7 +2902,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
-								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
+								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ]]);
 								return returnValue;
     						}
 						}

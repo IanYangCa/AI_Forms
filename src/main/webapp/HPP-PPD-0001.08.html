@@ -697,17 +697,20 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}" class="required"><span
-													class="field-name">Product Description</span> (for example:
+													class="field-name">Product Description (Maximum 1500 characters)</span> (for example:
 														colour, packaging, warnings on the label) <strong
 													class="required">(required)</strong></label><br>
-												<div id="characterRemaining_{{$index}}">
-													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
-												</div>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
 													required rows="5" cols="150" maxlength="1500" >
                            						</textarea>
+												<div id="characterRemaining_{{$index}}">
+													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 10">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 5">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length < 3">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+												</div>
 											</div>
 						                	 <div class="panel panel-default visible-print">
 						                         <div class="panel-body">
@@ -1392,23 +1395,33 @@
 		});
 	</script> 
 
-<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
-<header class="modal-header">
-<h2 class="modal-title">{{deleteComponentTitle}}</h2>
-</header>
-<div class="modal-body">
-	<p>{{deleteComponentMsg}}</p>
-</div>
-<div class="modal-footer" style="border: 0px;">
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="No" style="background:#335075">No
-	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
-	<span class="wb-inv">Yes</span></button>
-</div>
-<button type="button" class="mfp-close overlay-close" title="Close: Middle screen overlay (escape key)">×
-	<span class="wb-inv"> Close: window</span>
-</button>
-</section>
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+			style="height: 360px; width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+					title="No" style="background: #335075">
+					No <span class="wb-inv">No</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+					title="Yes" data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Yes <span class="wb-inv">Yes</span>
+				</button>
+			</div>
+		</section>
+		<div class="mfp-preloader">loading...</div>
+	</div>
 
 
 	</main>
