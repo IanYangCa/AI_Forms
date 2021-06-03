@@ -919,7 +919,7 @@
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
-																		data-ng-change="updateLowertration($parent.$index)"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -940,7 +940,7 @@
 																		id="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
-																		data-ng-change="updateLowertration($parent.$index)"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -961,7 +961,7 @@
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
-																		data-ng-change="updateLowertration($parent.$index)"
+																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%"
 																		onkeypress="return noEnter(event)" />
 																</div>
@@ -1000,7 +1000,7 @@
 											</div>
 											<div class="col-md-6">
 												<label for="tration_{{$index}}"><span class="field-name">Concentration totale supérieure (%):</span>
-												<strong id="claim_product_tration_{{$index}}-error"></strong></label> 
+												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></strong></label> 
 												<input type="number" class="form-control" id="tration_{{$index}}" name="tration_{{$index}}" data-ng-model="claim.product.tration" readonly required>
 											</div>
 										</div>
