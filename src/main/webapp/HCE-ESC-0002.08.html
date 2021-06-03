@@ -222,6 +222,18 @@
 					</div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
+							<label for="submitter_businessNumber"><span
+								class="field-name">Numéro d’entreprise</span></label>
+							<input type="text" class="form-control"
+								id="submitter_businessNumber" name="submitter_businessNumber"
+								data-ng-model="submitter.organizationIdentifier"
+								size="60" maxlength="50">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Adresse
 									(numéro et rue)</span></label>
 							<textarea class="form-control word-wrap hidden-print" 
@@ -236,9 +248,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
 							<textarea class="form-control word-wrap hidden-print" 
@@ -253,7 +263,9 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_postalCode"><span
 								class="field-name">Code postal</span></label> <input
@@ -262,9 +274,7 @@
 								maxlength="10" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_lstCountry"><span
 								class="field-name">Pays</span></label> <select class="form-control"
@@ -277,7 +287,9 @@
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Canada'">
 								<label for="submitter_lstProvince"><span
@@ -317,9 +329,7 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Autre'">
 								<label for="submitter_region"><span class="field-name">Région</span></label>
