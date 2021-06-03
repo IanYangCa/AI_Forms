@@ -1866,7 +1866,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
 								}
@@ -1882,7 +1882,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Échec" : "Failure";
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
@@ -1897,7 +1897,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
@@ -1911,8 +1911,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
-									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1923,8 +1923,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Failure";
-									scope.alertMsgs = scope.language == 'fr' ? "" : [errorMessage+ " ("+filename+")"];
+									scope.documentBoxTitle = scope.language == 'fr' ? "totalFileSizeMaxExceedMsg" : "Warning";
+									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
 								}
 								
@@ -1947,7 +1947,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
-									scope.documentBoxTitle = scope.language == 'fr' ? "Succès" : "Success";
+									scope.documentBoxTitle = "Confirmation";
 									scope.alertMsgs = [fileUploadSuccessMsg];
 									scope.skipTo = scope.claimIndex == -1 ? "document_documentType_" + preDocumentsNumber : "document_documentType_" + scope.claimIndex + "_" + preDocumentsNumber;
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
