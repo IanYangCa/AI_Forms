@@ -376,7 +376,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
 				}
 //				$('#mid-screen').trigger('open.wb-overlay');
-				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ] ]);
+				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
 			}
 			$scope.confirmDelComponent = function(){
 				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);

@@ -871,6 +871,7 @@ return {
 	controller: function($scope) 
 	{
 		var language = $("html").attr("lang");
+		$scope.documentBoxTitle = 'Document';
 		if(language=="en")
 		{
 			$scope.submitTitleInsertVal="How to submit your Claim for Exemption - Section 5";
