@@ -902,7 +902,7 @@ return {
 
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
-		    $scope.fileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please selected document type and enter title.';
+		    $scope.fileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please select a document type and enter a title.';
 		}
 		else if(language=="fr")
 		{
@@ -2526,7 +2526,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
+    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
@@ -2888,7 +2888,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 		    						alert(alertMsg1);
 	    						} else {
-	    							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
+	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
 	    						}
