@@ -125,7 +125,7 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
+		    	if( scope.addNewElement != '' && attrs['id'].startsWith(scope.addNewElement)){
 			        $timeout(function() {
 			            element[0].focus();
 			         }, 0);
@@ -154,7 +154,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
-	$scope.isNewClaim = false;
+	$scope.addNewElement = '';
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 
@@ -338,7 +338,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.product.otherProducts.otherProduct = [{}];			
 
 			$scope.addOtherProduct = function (index) {
-				$scope.isNewClaim = false;
+				$scope.addNewElement = 'otherProduct_name_';
 				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
 			$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
@@ -466,7 +466,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
 
 			$scope.addIngredient = function (index) {
-				$scope.isNewClaim = false;
+				$scope.addNewElement = "ingredients_ingredient_";
 				$scope.claims.claim[index].product.ingredients.ingredient.push({});
 			};
 
@@ -1026,7 +1026,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							'documents':{'document':[]}
 							}
 						);
-				$scope.isNewClaim = true;
+				$scope.addNewElement = "claim_Type_";
 				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
 				$scope.claimFileSuccessMessage.push({'successMessage':''});
 				$scope.claimFilesRejected.push([{'filename':''}]);
