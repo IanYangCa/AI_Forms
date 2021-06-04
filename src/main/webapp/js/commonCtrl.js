@@ -1946,7 +1946,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	
 								//Use fileReader to read as a dataURL
 								reader.readAsDataURL(this); 
-								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
+								if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
 									scope.documentBoxTitle = "Confirmation";
 									scope.alertMsgs = [fileUploadSuccessMsg];
 									scope.skipTo = scope.claimIndex == -1 ? "document_documentType_" + preDocumentsNumber : "document_documentType_" + scope.claimIndex + "_" + preDocumentsNumber;
