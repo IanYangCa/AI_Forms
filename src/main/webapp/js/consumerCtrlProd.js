@@ -29,11 +29,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var newDate;
 			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 				if(key.indexOf("Date") != -1 && value!=null) {
-					newDate = new Date(value);
-					var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+//					newDate = new Date(value);
+					var convertedDate = new Date(value.year, value.month, value.day);
 					value=convertedDate;
 				}
-				else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
+				else if(value!=null && key.indexOf("lkp")!=-1)
 				{
 
 					if(value==0 || value=="0")
@@ -543,6 +543,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
 				} else if (type == 'month') {
 					$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
+					$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = value;
 				}
 			};
 
@@ -684,7 +685,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-				{'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+				{'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
 				{'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
 				{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 				{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
