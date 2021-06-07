@@ -445,7 +445,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 				$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 				$scope.DocumentsTitle="Documents and pictures - Section 4";
-				$scope.DocumentsSubText="Add any information in your control that supplement your previous submission. At least one document is required.";
+				$scope.DocumentsSubText="Add any information in your control that supplement your previous submission.";
 				//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 				$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 				$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -479,7 +479,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 				$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 				$scope.DocumentsTitle="Documents et images - Section 4";
-				$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente. Au moins un document est exigé.";
+				$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente.";
 				//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
