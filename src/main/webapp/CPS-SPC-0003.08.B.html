@@ -100,13 +100,13 @@
 						<div class="radio" data-ng-repeat="item in lstReportTypes">
 							<label for="report_lkpReportTypeId_{{$index}}" data-ng-if="report.lkpReportTypeId == item.id">
 							<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
 								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
 								value="{{item.id}}" checked>{{item.name}}
 							</label> 
 							<label for="report_lkpReportTypeId_{{$index}}" data-ng-if="report.lkpReportTypeId != item.id">
 							<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "report.lkpReportTypeId")'
 								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
 								value="{{item.id}}">{{item.name}}
 							</label> 
@@ -549,13 +549,13 @@
 				<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
 					<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
 						name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
-						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+						onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
 						value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 				</label>
 				<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 != obj.id">
 					<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
 						name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
-						onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+						onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
 						value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo2">&nbsp;{{obj.name}}
 				</label>
 				</div>
@@ -638,7 +638,7 @@
 							<label for="productLabel_country_{{$index}}">
 								<input type="radio" data-ng-model="productLabel.country" 
 									name="productLabel_country" id="productLabel_country_{{$index}}"
-									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "productLabel.country")'
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "productLabel.country")'
 									value="{{obj.id}}">&nbsp;{{obj.name}}
 							</label>
 							</div>
@@ -735,13 +735,13 @@
 					<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
 						<input type="radio" data-ng-model="product.haveMoreProdInfo3" 
 							name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
-							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+							onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
 							value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 					</label>
 					<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 != obj.id">
 						<input type="radio" data-ng-model="product.haveMoreProdInfo3" 
 							name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
-							onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+							onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
 							value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo3">&nbsp;{{obj.name}}
 					</label>
 					</div>
@@ -771,13 +771,13 @@
 										<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
 											<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
 												name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
 												value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 										</label>
 										<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd != obj.id">
 											<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
 												name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
 												value="{{obj.id}}" data-ng-required="product.haveMoreProdInfo3">&nbsp;{{obj.name}}
 										</label>
 									</div>
@@ -879,13 +879,13 @@
 										<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country == obj.id">
 											<input type="radio" data-ng-model="whereGotPrdct.country" 
 												name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
 												value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 										</label>
 										<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country != obj.id">
 											<input type="radio" data-ng-model="whereGotPrdct.country" 
 												name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
-												onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
 												value="{{obj.id}}">&nbsp;{{obj.name}}
 										</label>
 									</div>
@@ -1024,13 +1024,13 @@
 							<label for="submitter_preferredMethod_{{$index}}" data-ng-if="submitter.preferredMethod == obj.id">
 								<input type="radio" data-ng-model="submitter.preferredMethod" 
 									name="submitter_preferredMethod" id="submitter_preferredMethod_{{$index}}"
-									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
 									value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 							</label>
 							<label for="submitter_preferredMethod_{{$index}}" data-ng-if="submitter.preferredMethod != obj.id">
 								<input type="radio" data-ng-model="submitter.preferredMethod" 
 									name="submitter_preferredMethod" id="submitter_preferredMethod_{{$index}}"
-									onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.preferredMethod")'
 									value="{{obj.id}}" data-ng-required="!submitter.preferredMethod">&nbsp;{{obj.name}}
 							</label>
 							</div>
@@ -1128,13 +1128,13 @@
 						<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
 							<input type="radio" data-ng-model="submitter.country" 
 								name="submitter_country" id="submitter_country_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 						</label>
 						<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
 							<input type="radio" data-ng-model="submitter.country" 
 								name="submitter_country" id="submitter_country_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 								value="{{obj.id}}">&nbsp;{{obj.name}}
 						</label>
 						</div>
@@ -1217,13 +1217,13 @@
 						<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
 							<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 								name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
 								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 						</label>
 						<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
 							<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 								name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
 								value="{{obj.id}}">&nbsp;{{obj.name}}
 						</label>
 						</div>
@@ -1238,13 +1238,13 @@
 						<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
 							<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
 								name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
 								value="{{obj.id}}" checked>&nbsp;{{obj.name}}
 						</label>
 						<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId != obj.id">
 							<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
 								name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
 								value="{{obj.id}}">&nbsp;{{obj.name}}
 						</label>
 						</div>
@@ -1272,14 +1272,14 @@
 						<div class="radio" data-ng-repeat="item in lstReleaseInfo">
 							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
 								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
 								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
 								value="{{item.id}}" checked>
 								{{item.name}}
 							</label> 
 							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
 								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-								onclick='angular.element(document.getElementById("incident_incidentDescription")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
 								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
 								value="{{item.id}}">
 								{{item.name}}

@@ -35,13 +35,13 @@
 <meta name="dcterms.modified" title="W3CDTF" content="2021-08-31" />
 <!-- Meta data-->
 <!-- Load closure template scripts -->
+<!-- <script type="text/javascript" -->
+<!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js" -->
+<!-- > </script> -->
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js"
-> </script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
-<script type="text/javascript"
-	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
@@ -668,7 +668,7 @@
 																id="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																data-ng-model="otherProduct.name"
-																rows="1" cols="100" maxlength="100" data-custom-autofocus data-is-new-claim="{{isNewClaim}}">
+																rows="1" cols="100" maxlength="100" data-custom-autofocus>
 			    			        						</textarea>
 														</div>
 													</div>
@@ -697,17 +697,20 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}" class="required"><span
-													class="field-name">Product Description</span> (for example:
+													class="field-name">Product Description (Maximum 1500 characters)</span> (for example:
 														colour, packaging, warnings on the label) <strong
 													class="required">(required)</strong></label><br>
-												<div id="characterRemaining_{{$index}}">
-													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
-												</div>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" >
+													required rows="5" cols="150" maxlength="1500" ” aria-describedby=”characterRemaining_{{$index}}”>
                            						</textarea>
+												<div id="characterRemaining_{{$index}}">
+													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 10">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length == 5">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+													<div role="alert" id="alert" class="sr-only" data-ng-if="1500-claim.product.productDescription.length < 3">you have {{1500-claim.product.productDescription.length}} characters of 1500 left</div>
+												</div>
 											</div>
 						                	 <div class="panel panel-default visible-print">
 						                         <div class="panel-body">
@@ -818,15 +821,15 @@
 																<legend>Ingredient Details</legend>
 																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionE">
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
-																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
+																		data-custom-autofocus"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
-																		name="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
+																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
-																		id="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}" 
+																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="alignCheckboxLabel">{{ic.text}}</label>
@@ -1021,16 +1024,13 @@
 								<div class="row">
 									<div class="col-md-12">
 										<div class="form-group">
-											<div class="col-md-12">
-												<b>Concentration Total:</b>
-											</div>
 											<div class="col-md-6">
-												<label for="lowerConcentration_{{$index}}"><span class="field-name">Lower Concentration (%):</span>
+												<label for="lowerConcentration_{{$index}}"><span class="field-name">Total Lower Concentration (%):</span>
 												<strong id="claim_product_lowerConcentration_{{$index}}-error"></strong></label>
 												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
 											</div>
 											<div class="col-md-6">
-												<label for="upperConcentration_{{$index}}"><span class="field-name">Upper Concentration (%):</span>
+												<label for="upperConcentration_{{$index}}"><span class="field-name">Total Upper Concentration (%):</span>
 												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></label> 
 												<input type="number" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
 												
@@ -1395,23 +1395,33 @@
 		});
 	</script> 
 
-<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
-<header class="modal-header">
-<h2 class="modal-title">{{deleteComponentTitle}}</h2>
-</header>
-<div class="modal-body">
-	<p>{{deleteComponentMsg}}</p>
-</div>
-<div class="modal-footer" style="border: 0px;">
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="No" style="background:#335075">No
-	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
-	<span class="wb-inv">Yes</span></button>
-</div>
-<button type="button" class="mfp-close overlay-close" title="Close: Middle screen overlay (escape key)">×
-	<span class="wb-inv"> Close: window</span>
-</button>
-</section>
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide"
+			style="min-height: 360px; min-width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+					title="No" style="background: #335075">
+					No <span class="wb-inv">No</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+					title="Yes" data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Yes <span class="wb-inv">Yes</span>
+				</button>
+			</div>
+		</section>
+		<div class="mfp-preloader">loading...</div>
+	</div>
 
 
 	</main>
@@ -1459,7 +1469,6 @@
 									$(node).attr('href', temp);
 								});
 							})();
-							$('#submitterType').focus();
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);

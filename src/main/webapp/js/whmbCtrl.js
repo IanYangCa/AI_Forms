@@ -125,7 +125,7 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
+		    	if( scope.addNewElement != '' && attrs['id'].startsWith(scope.addNewElement)){
 			        $timeout(function() {
 			            element[0].focus();
 			         }, 0);
@@ -154,7 +154,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.caseNoTemp=mapLstNo["caseNo"];
 	$scope.formIdTemp=mapLstNo["formId"];
 	$scope.language = $( "html" ).attr("lang");
-	$scope.isNewClaim = false;
+	$scope.addNewElement = '';
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 
@@ -338,7 +338,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.product.otherProducts.otherProduct = [{}];			
 
 			$scope.addOtherProduct = function (index) {
-				$scope.isNewClaim = false;
+				$scope.addNewElement = 'otherProduct_name_';
 				$scope.claims.claim[index].product.otherProducts.otherProduct.push({});
 			};
 			$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
@@ -355,18 +355,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				//console.log("delete:" + component + " index:" + index + " parent index:" + pIndex);
 				if('otherProduct' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteOtherProductMsgF : $scope.deleteOtherProductMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('ingredient' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteIngredientMsgF : $scope.deleteIngredientMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('claim' == component){
 					$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteClaimMsg : $scope.deleteClaimMsg ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 				} else if ('claimDocument' == component){
-					$scope.deleteComponentTitle = $scope.language == 'fr' ? '' : 'Claim Document' ; 
-					$scope.deleteComponentMsg = $scope.messageTextBeginning + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? 'Demande Document ' : 'Claim Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('allClaimDocuments' == component){
+					$scope.deleteComponentTitle = $scope.language == 'fr' ? 'Demande Documents ' : 'Claim Documents' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+				} else if ('document' == component){
+					$scope.deleteComponentTitle = 'Document' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+				} else if ('allDocuments' == component){
+					$scope.deleteComponentTitle = 'Documents' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
 				}
-				$('#mid-screen').trigger('open.wb-overlay');
+//				$('#mid-screen').trigger('open.wb-overlay');
+				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
 			}
 			$scope.confirmDelComponent = function(){
 				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
@@ -378,6 +388,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope.deleteClaim($scope.componentIdx);
 				} else if ('claimDocument' == $scope.component){
 					$scope.deleteClaimDocument($scope.componentIdx,$scope.componentPIdx, 0);
+				} else if ('document' == $scope.component){
+					$scope.deleteDocument($scope.componentIdx, 0);
+				} else if ('allClaimDocuments' == $scope.component){
+					$scope.deleteAllClaimDocuments($scope.componentIdx);
+				} else if ('allDocuments' == $scope.component){
+					$scope.deleteAllDocuments();
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -450,7 +466,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//$scope.ingredients.ingredient = [{'lkpIngredientValidationId':'520068', 'mayContain': '0'}];
 
 			$scope.addIngredient = function (index) {
-				$scope.isNewClaim = false;
+				$scope.addNewElement = "ingredients_ingredient_";
 				$scope.claims.claim[index].product.ingredients.ingredient.push({});
 			};
 
@@ -660,7 +676,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------END OF INGREDIENT---------------------------------------------------------------------------
 
 			// CONFIRM BOX MESSAGES
-			$scope.deleteOtherProductMsg="Other Product Indentifier";
+			$scope.deleteOtherProductMsg="Other Product Identifier";
 			$scope.deleteContactMsg="Contact";
 			$scope.deleteIngredientMsg="Ingredient";
 
@@ -1010,7 +1026,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							'documents':{'document':[]}
 							}
 						);
-				$scope.isNewClaim = true;
+				$scope.addNewElement = "claim_Type_";
 				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
 				$scope.claimFileSuccessMessage.push({'successMessage':''});
 				$scope.claimFilesRejected.push([{'filename':''}]);
@@ -1128,7 +1144,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
 		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
 		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> The total lower concentration for all the entered ingredients must be <=100%.</span>"
+	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%.</span>"
 		        		;
 		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', 'error');
 		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
@@ -1141,7 +1157,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
 		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
 		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> The total upper concentration for all the entered ingredients must be >=100%.</span>";
+		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%.</span>";
 		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', 'error');
 		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
 		        	} else {

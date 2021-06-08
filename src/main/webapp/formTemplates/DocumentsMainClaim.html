@@ -40,8 +40,11 @@
 	    </div>
 	    <div data-ng-show="claim.documents.document.length > 0">
 	    	<button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents_{{$index}}" 
-	    	class="btn btn-md btn-danger pull-right" data-confirm-click="deleteAllClaimDocuments($index)" 
-	    	data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button>
+	    	class="btn btn-md btn-danger pull-right" 
+			data-ng-click="deleteComponent('allClaimDocuments', $index, -1);" >
+<!-- 	    	data-confirm-click="deleteAllClaimDocuments($index)"  -->
+<!-- 	    	data-ng-confirm-box="{{deleteAllDocumentsMsg}}"> -->
+	    	{{removeAll}}</button>
 	    </div>
 	</div>
 </div>        

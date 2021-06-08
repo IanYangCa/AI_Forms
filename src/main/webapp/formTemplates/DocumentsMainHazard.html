@@ -37,23 +37,24 @@
       <div class="panel panel-primary" data-ng-repeat="document in documents.document track by $index" data-ng-show="{{documents.document.length > 0}}" data-on-finish-render-documents>
           <div class="panel-heading"><h4 class="panel-title">{{DocumentSubSectionsPanelTitle}} {{$index+1}}</h4></div>
           <div class="panel-body">
-          	<div data-common-documents-main-Body-panel></div>
+          	<div data-common-documents-main-Body-panel-Hazard></div>
             </div>
       </div>
       <div data-ng-show="documents.document.length > 0">
       	<button type="button" data-ng-disabled="isAutoFill" id="remove_all_documents" 
       	class="btn btn-md btn-danger pull-right" 
-      	data-confirm-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}">
+ 		data-ng-click="deleteComponent('allDocuments', -1, -1);" >
+<!--       	data-confirm-click="deleteAllDocuments()" data-ng-confirm-box="{{deleteAllDocumentsMsg}}"> -->
       		{{removeAll}}
       	</button>
       </div>
   </div>
 </div>
-<div class="mfp-content" aria-labelledby="lbx-title" role="document" data-pgtitle="Lightbox">
+<div class="mfp-content">
 		<section id="documentPopup"
-			class="mfp-hide modal-dialog modal-content overlay-def">
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
 			<header class="modal-header">
-				<h2 class="modal-title" id="lbx-title">{{documentBoxTitle}}</h2>
+				<h2 class="modal-title" id="documentPopupHeader">{{documentBoxTitle}}</h2>
 			</header>
 			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs">{{alertMsg}}</p>
 			<div class="modal-footer">
@@ -63,6 +64,5 @@
 				</button>
 			</div>
 			</div>
-			<button title="{{alertCloseBtnDesc}}" type="button"  data-ng-click="documentLoadOk()" class="mfp-close">×<span class="wb-inv"> {{alertCloseBtnDesc}}</span></button>
 		</section>
 </div>
