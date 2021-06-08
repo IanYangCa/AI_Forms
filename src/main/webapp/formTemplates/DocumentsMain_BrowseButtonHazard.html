@@ -3,7 +3,7 @@
 </label> 
 <input type="file" class="clearFileName" data-ng-disabled="isAutoFill || noDocs" id="document_fileName" name="document_fileName" 
 	data-ng-model="document.fileName" data-ng-required="checkDocumentFiles()"
-	data-ng-file-select="storeDocument($files)" 
+	data-ng-file-select="storeDocument($files)" tabindex="-1"
 	data-ng-file-change="storeDocument($files)" multiple/>
 
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{documents.document.length}}</span><br>
