@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp">
+<!--<![endif]-->
+<head>
+<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
+<script async
+	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'UA-127043734-1');
+</script>
+<!-- Fin des scripts Google Analytics -->
+
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Cosmetic or Consumer Product Incident Report - Form for
+	Consumer</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<!-- Meta data -->
+<meta name="dcterms.title"
+	content="Cosmetic or Consumer Product Incident Report - Form for Consumer" />
+<meta name="dcterms.description"
+	content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic, pest management and recreational products" />
+<meta name="dcterms.subject"
+	content="Product safety; Consumer products; Consumer protection; Dangerous products; Complaints; Cosmetics; Adverse effects" />
+<meta name="dcterms.creator"
+	content="Government of Canada, Health Canada, Healthy Environments and Consumer Safety Branch, Consumer Product Safety Directorate" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />
+<meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
+<!-- Meta data-->
+<!-- Load closure template scripts -->
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+
+<link rel="stylesheet" href="css/radarForms.css">
+<noscript>
+	<!-- Write closure fall-back static file -->
+	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
+	<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
+</noscript>
+<!-- Write closure template -->
+<script type="text/javascript">
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod"
+	}));
+</script>
+</head>
+
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
+	data-ng-controller="hcFormCtrl">
+	<div id="def-top"></div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "fr",
+				href : "CPS-SPC-0004.08.B.html",
+				text : "Français"
+			} ]
+		});
+	</script>
+
+	<!-- Main page content -->
+	<div id="version">
+		<div class="row">
+			<div class="pull-right">
+				<input type="text" id="form_environnement"
+					value="{{formEnvironment}}" size="10" data-ng-readonly="true" style=""><br>
+			</div>
+		</div>
+	</div>
+	<main role="main" property="mainContentOfPage" class="container">
+	<h1 property="name" id="wb-cont">Consumer incident reporting form</h1>
+	<p class="small">We encourage consumers to complete this form to help us monitor and improve the sagety of products in Canada</p>
+	<div class="wb-frmvld" data-common-message-display data-set-text-consum-prod>
+		<form role="form" name="hcform" action="#" method="post" id="hcform"
+		enctype="multipart/form-data" accept-charset="UTF-8"
+		autocomplete="off" novalidate data-ng-submit="submitForm($event)">
+
+		<div id="step0" data-ng-controller="" >
+		</div>
+	
+	
+		<div id="pdgform">
+                <ul id="progressbar">
+                     <li class="active" id="step1"> <strong>What happened?</strong> </li>
+                     <li id="step2"><strong>Product description</strong></li>
+                     <li id="step3"><strong>Purchase</strong></li>
+                     <li id="step4"><strong>Contact</strong></li>
+                     <li id="step5"><strong>Submit</strong></li>
+                 </ul>
+<!--                         <div class="progress"> -->
+<!--                             <div class="progress-bar"></div> -->
+<!--                         </div> <br> -->
+              <fieldset class="steps" data-ng-app="hcformStep1" data-ng-controller="prodigyStep1Ctrl">
+               	<legend class="pull-left small">1 of 5 <strong>What happened?</strong><br><hr></legend>
+				<h2>Tell us what happened</h2>
+				<div id="person">
+					<p>If more than one individual was involved in the incident,
+						enter the information of the person affected the most first. You
+						can report up to 10 affected persons by clicking on the “Add a
+						Person” button.</p>
+				</div>
+	
+				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
+					accept-charset="UTF-8" novalidate>
+				<div class="panel panel-primary"
+					data-ng-repeat="affectedPerson in incident.affectedPersons.affectedPerson"
+					data-on-finish-render-affected-persons>
+					<div class="panel-heading">
+						<h3 class="panel-title">Person {{$index + 1}}</h3>
+					</div>
+					<div class="panel-body">
+							<div class="row">
+								<div class="col-sm-12">
+									<div class="form-group">
+										<label for="incident_incidentDescription_{{$index}}" class="required"><span
+											<span class="field-name">What happened (Maximum: 2000 characters)</span>? 
+											Describe the incident
+												in detail, including any injury involved and how the
+												product(s) was used. This information will help us process
+												your case. <strong class="required">(required)</strong></label><br>
+										<textarea class="form-control word-wrap hidden-print"
+											data-msd-elastic id="incident_incidentDescription_{{$index}}"
+											name="incident_incidentDescription_{{$index}}"
+											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
+											required data-custom-autofocus
+											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby=”characterRemaining_{{$index}}”>
+	                                    </textarea>
+										<div id="characterRemaining_{{$index}}">
+											<small>You have <span>{{2000-affectedPerson.incidentDescription.length}}</span> characters of 2000 left</small>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 10">you have {{2000-affectedPerson.incidentDescription.length}} characters of 2000 left</div>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 5">you have {{2000-affectedPerson.incidentDescription.length}} characters of 2000 left</div>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length < 3">you have {{2000-affectedPerson.incidentDescription.length}} characters of 2000 left</div>
+										</div>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="incident_incidentDescription_txt"
+												class="visible-print">{{affectedPerson.incidentDescription}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
+											<span class="field-name">When did the incident happen?</span>
+											<span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+											<strong class="required">(required)</strong>
+										</label> 
+										<input class="form-control"
+											id="affectedPerson_incidentExperiencedDate_{{$index}}"
+											name="affectedPerson_incidentExperiencedDate_{{$index}}"
+											data-ng-model="affectedPerson.incidentExperiencedDate"
+											data-rule-dateISO="true" type="date"
+											required onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group">
+										<label for="affectedPerson_ageRange_{{$index}}"><span
+											class="field-name">Age in Years</span></label> 
+										<input class="form-control" type="number"
+											id="affectedPerson_ageRange_{{$index}}"
+											name="affectedPerson_ageRange_{{$index}}"
+											data-ng-model="affectedPerson.ageRange"
+											data-ng-change="resetAgeInMonthsAndYears($index)" placeholder=""
+											min="0" max="130" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="form-group" data-ng-if="affectedPerson.ageRange < 4">
+										<label for="affectedPerson_ageMths_temp_{{$index}}">
+											<span class="field-name">Please specify the child's age in
+												months (0-36)</span></label> 
+											<input class="form-control age_validation_month_CPS" type="number"
+												id="affectedPerson_ageMths_temp_{{$index}}"
+												name="affectedPerson_ageMths_temp_{{$index}}"
+												data-ng-model="affectedPerson.ageMths_temp"
+												data-ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
+												placeholder="" min=0 max=36 onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6">
+									<div class="form-group">
+										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
+											<span class="field-name">Who was injured/involved in the incident</span>?
+										</label>
+										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
+											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
+											data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
+											<option value="">Select</option>
+											<option data-ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6">
+									<fieldset class="chkbxrdio-grp">
+										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
+										<div class="radio" data-ng-repeat="obj in lstIncidentType">
+											<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}"
+													data-ng-required="!affectedPerson.lkpIncidentTypeId"
+													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}" checked>{{obj.name}}</label>
+											<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
+													data-ng-required="!affectedPerson.lkpIncidentTypeId"
+													onchange='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													data-ng-value="obj.id">{{obj.name}}</label>
+										</div>
+									</fieldset>
+								</div>
+								<div data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '' && affectedPerson.lkpIncidentTypeId != 52128">
+									<div class="col-md-6">
+		 								<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
+												<strong class="required">(required)</strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstInjury">
+												<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
+														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+														value="{{obj.id}}" checked>{{obj.name}}
+												</label>
+												<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId != obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
+														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+														data-ng-value="obj.id" data-ng-required="!affectedPerson.lkpInjuryTypeId">{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
+									<div class="col-md-6">
+		 								<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name">What treatment did the person receive?</span>
+												<strong class="required">(required)</strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstTreatment">
+												<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
+														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+														value="{{obj.id}}" checked>{{obj.name}}
+												</label>
+												<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId != obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
+														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+														value="{{obj.id}}" data-ng-required="!affectedPerson.lkpTreatmentTypeId">{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
+									<div class="col-md-6">
+								 		<fieldset class="chkbxrdio-grp">
+											<legend><span class="field-name">What part of the body was injured?</span> </legend>
+											<div class="radio" data-ng-repeat="obj in lstBodyCategory">
+												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
+														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+														value="{{obj.id}}" checked>{{obj.name}}
+												</label>
+												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
+														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+														value="{{obj.id}}">{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
+									<div class="col-md-6">
+											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
+												<label for="affectedPerson_lkpGenderId2_{{$index}}">
+													<span class="field-name">Please select the body part most affected:</span></label>
+													<select class="form-control"
+														id="affectedPerson_lkpBodyPartId_{{$index}}"
+														name="affectedPerson_lkpBodyPartId_{{$index}}"
+														data-ng-model="affectedPerson.lkpBodyPartId"
+														data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
+													</select>
+												<select class="form-control"
+													id="affectedPerson_lkpBodyPartId_{{$index}}"
+													name="affectedPerson_lkpBodyPartId_{{$index}}"
+													data-ng-model="affectedPerson.lkpBodyPartId"
+													data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+												</select> 
+												<select class="form-control"
+													id="affectedPerson_lkpBodyPartId_{{$index}}"
+													name="affectedPerson_lkpBodyPartId_{{$index}}"
+													data-ng-model="affectedPerson.lkpBodyPartId"
+													data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+												</select>
+											</div>
+									</div>
+								</div>
+								</div>
+								<div class="row" data-ng-if="$index > 0">
+									<button type="button" data-ng-disabled="isAutoFill"
+										class="btn btn-lg btn-danger pull-right"
+										confirm-click="deleteAffectedPerson($index)"
+										data-ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove
+										Person # {{$index + 1}}</button>
+								</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12 form-group">
+						<div data-ng-show="incident.totalAffectedPersons.size < 10">
+							<button type="button" data-ng-disabled="isAutoFill"
+								id="affectedPerson_addPerson"
+								class="btn btn-lg btn-primary pull-left"
+								data-ng-click="addAffectedPerson()">Add a Person</button>
+						</div>
+					</div>
+				</div>
+				<input type="button" name="next-step" class="next-step" value="NEXT" data-ng-click="submitFormStep1()"/>
+				</form>
+			</fieldset>
+              <fieldset class="steps">
+                  <h2>Welcome To GFG Step 2</h2>
+                  <input type="button" name="next-step" 
+                      class="next-step" value="NEXT" />
+                  <input type="button" name="previous-step" 
+                      class="previous-step" 
+                      value="BACK" />
+              </fieldset class="steps">
+              <fieldset class="steps">
+                  <h2>Welcome To GFG Step 3</h2>
+                  <input type="button" name="next-step" 
+                      class="next-step" value="Final Step" />
+                  <input type="button" name="previous-step" 
+                      class="previous-step" 
+                      value="Previous Step" />
+              </fieldset>
+              <fieldset class="steps">
+                  <h2>Welcome To GFG Step 4</h2>
+                  <input type="button" name="next-step" 
+                      class="next-step" value="Final Step" />
+                  <input type="button" name="previous-step" 
+                      class="previous-step" 
+                      value="Previous Step" />
+              </fieldset>
+              <fieldset class="steps">
+                  <div class="finish">
+                      <h2 class="text text-center">
+                          <strong>FINISHED</strong>
+                      </h2>
+                  </div>
+                  <input type="button" name="previous-step" 
+                      class="previous-step" 
+                      value="Previous Step" />
+              </fieldset>
+		</div>
+
+		</form>
+
+	</div>
+
+	<div id="def-preFooter">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
+		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+	</div>
+	<!-- Write closure template --> <script type="text/javascript">
+		var defPreFooter = document.getElementById("def-preFooter");
+		defPreFooter.outerHTML = wet.builder.preFooter({
+			cdnEnv : "prod",
+			dateModified : "2022-12-08"
+		});
+	</script> 
+	
+<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
+<header class="modal-header">
+<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+</header>
+<div class="modal-body">
+	<p>{{deleteComponentMsg}}</p>
+</div>
+<div class="modal-footer" style="border: 0px;">
+	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="No" style="background:#335075">No
+	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
+	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
+	<span class="wb-inv">Yes</span></button>
+</div>
+<button type="button" class="mfp-close overlay-close" title="Close: Middle screen overlay (escape key)">×
+	<span class="wb-inv"> Close: window</span>
+</button>
+</section>
+	
+</main>
+
+	<div id="def-footer"></div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
+	<script
+		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+	<script
+		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/environment.js"></script>
+	<script src="js/commonCtrl.js"></script>
+	<script src="js/prodigyCtrl.js"></script>
+<!-- 	<script src="js/prodigyStep1Ctrl.js"></script> -->
+	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+	<script src="js/fileUpload/angular-file-upload.min.js"></script>
+	<script src="js/elastic/elastic.js"></script>
+	<script src="js/initialProgressBar.js"></script>
+	<script>
+		$(".wb-frmvld")
+				.on(
+						"wb-ready.wb-frmvld",
+						function(event) {
+
+							initialProgressBar();
+						});
+		function focusOnElement(id){
+			console.log("id: " + id);
+			if($('#'+id).length == 0 ){
+				setTimeout(waitingElementAvailable(id), 300);
+			} else {
+				setTimeout(function(){$('#'+id).focus();}, 20);
+			}
+		}
+		function waitingElementAvailable(id){
+			setTimeout(focusOnElement(id), 200);
+		}
+	</script>
+	<!--<![endif]-->
+	<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+<![endif]-->
+</body>
+</html>
+			
