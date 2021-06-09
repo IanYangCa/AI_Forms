@@ -2526,15 +2526,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
-    							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
+    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.alertMsgs = [(alertMsg5 + message + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg4 + ": " + message);
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
+    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + ": " + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
@@ -2544,7 +2544,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
+						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
 					}
