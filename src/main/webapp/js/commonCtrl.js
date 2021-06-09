@@ -3173,8 +3173,14 @@ function findCompatibleFormList(formIdentificationId){
 
 	var formCompatibilityList = formList;
 
-	var formFound = formCompatibilityList.find(x => x['formIdentifier'] == formIdentificationId);
+	var formFound = null; 
 
+	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
+		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
+			return formCompatibilityList[i];
+		}
+	}
+	
 	return formFound;
 
 }
@@ -3183,8 +3189,6 @@ function findCompatibleFormList(formIdentificationId){
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
 	var formFound = findCompatibleFormList(currentFormIdentifierId);
-	
-	if(null != formFound){}
 	
 	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
 		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
