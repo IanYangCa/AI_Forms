@@ -786,13 +786,13 @@
 																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionF">
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
-																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-custom-autofocus data-is-new-claim="{{isNewClaim}}"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
-																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
@@ -1376,10 +1376,9 @@
 			cdnEnv : "prod"
 		}));
 	</script>
-	<script
-		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
-	<script
-		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-sanitize.min.js"></script>
 	<script src="js/i18n/fr.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-i18n/1.3.11/angular-locale_fr-fr.js"></script>
 	<script src="js/environment.js"></script>

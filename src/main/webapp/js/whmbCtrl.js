@@ -146,6 +146,12 @@ formApp.filter('getIngredientRangeById', function() {
 		return null;
 	}
 });
+formApp.filter('unsafe', function($sce){
+	return function(val){
+		console.log('val:' + val);
+		return $sce.trustAsHtml(val);
+	}
+});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
 	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
@@ -1280,7 +1286,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
-				$scope.skipTo = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 			};
 
 			$scope.clickAlertOk = function(){

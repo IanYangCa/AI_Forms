@@ -2899,30 +2899,28 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								alert(alertMsg2); // error in the above
 								// string(in this case,yes)!
     						} else {
-								returnValue = 2;
 								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ]]);
-								return returnValue;
+								scope.skipTo = 2;
     						}
 						}
 					}
 
 					reader.onerror = function() {
-						returnValue = 2;
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 							alert(alertMsg2);
 						} else {
 							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+							scope.skipTo = 2;
 						}
 					}
 					reader.readAsText(file);
 					
 				} else {
-					returnValue = 3;
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
@@ -2930,8 +2928,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
 					}
+					scope.skipTo = 3;
 				}
-				return returnValue;
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
