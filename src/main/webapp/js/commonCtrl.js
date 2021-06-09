@@ -3205,7 +3205,7 @@ function getCompatibleFormNames(currentFormIdentifierId){
 	
 	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
 		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lnag='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
+		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
 	}
 	
 	return formName;
