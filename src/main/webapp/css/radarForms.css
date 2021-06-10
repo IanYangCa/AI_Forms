@@ -217,7 +217,7 @@ html {
 	float: left
 }
 
-#pdgform .next-step {
+.next-step {
 	width: auto;
 	font-weight: bold;
 	font-size: 80%;
