@@ -1286,7 +1286,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
-				$scope.skipTo = commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
 			};
 
 			$scope.clickAlertOk = function(){

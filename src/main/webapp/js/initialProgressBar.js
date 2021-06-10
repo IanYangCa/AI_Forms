@@ -11,8 +11,7 @@ function initialProgressBar() {
 
 //	setProgressBar(current);
 
-	$(".next-step").click(gotoNext());
-	function gotoNext() {
+	$(".next-step").click(function () {
 
 		currentGfgStep = $(this).parent();
 		nextGfgStep = $(this).parent().next();
@@ -34,7 +33,7 @@ function initialProgressBar() {
 			duration: 500
 		});
 //		setProgressBar(++current);
-	};
+	});
 	$(".previous-step").click(function () {
 
 		currentGfgStep = $(this).parent();
