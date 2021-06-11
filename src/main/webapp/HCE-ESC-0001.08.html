@@ -162,9 +162,9 @@
 									previous case? </span> <strong class="required">(required)</strong></label> <select
 								class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-								data-ng-options="reportType.id as reportType.name for reportType in lstReportTypes"
 								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
 								<option value="">Select Yes or No</option>
+								<option data-ng-repeat="obj in lstReportTypes" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
