@@ -69,3 +69,27 @@ function initialProgressBar() {
 		return false;
 	})
 };
+function gotoNext() {
+	activeLi = $("#progressbar li.active");
+	$($("#progressbar li")[activeLi.length]).addClass("active");
+	currentGfgStep = $($(".steps")[activeLi.length - 1]);
+	nextGfgStep = $($(".steps")[activeLi.length]);
+
+//	$("#progressbar li").eq($(".steps")
+//		.index(nextGfgStep)).addClass("active");
+
+	nextGfgStep.show();
+	currentGfgStep.animate({ opacity: 0 }, {
+		step: function (now) {
+			opacity = 1 - now;
+
+			currentGfgStep.css({
+				'display': 'none',
+				'position': 'relative'
+			});
+			nextGfgStep.css({ 'opacity': opacity });
+		},
+		duration: 500
+	});
+}
+
