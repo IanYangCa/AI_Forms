@@ -25,18 +25,18 @@
 				</div>                  
 		    </div>
     	</div>
-<div class="mfp-content" aria-labelledby="import-message">
-		<section id="importAlertPopup" id="import-message"
+<div class="mfp-content notification" aria-labelledby="importAlertPopup">
+		<section id="importAlertPopup"
 			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
 			<header class="modal-header">
-				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
+				<h2 class="modal-title" role="alert" aria-live="polite" aria-busy="true" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
-			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
+			<div class="modal-body" id="import-message"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
 			</div>
 			<div class="modal-footer">
 				<button type="button"
-					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="clickAlertOk()"
-					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
+					title="{{alertCloseBtnDesc}}" aria-labelledby="import-message">{{alertCloseBtn}}
 					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
 				</button>
 			</div>
