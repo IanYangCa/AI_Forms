@@ -1,52 +1,35 @@
 
-                            <div class="form-group"><label for="document_fileDataUrl_{{$index}}"><span class="field-name">{{fileNameMsg}}</span></label>
-                                 <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
-                                       <a id="document_fileDataUrl_{{$index}}" click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
-                                 </div>
-                                 <div ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
-                            <a id="document_fileDataUrl_{{$index}}" prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
-                            </div>                                
+                            <div class="form-group"><label id="document_fileDataUrl_{{$index}}_label"><span class="field-name">{{fileNameMsg}}</span></label>
+                                 <a id="document_fileDataUrl_{{$index}}" aria-labelledby="document_fileDataUrl_{{$index}}_label" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                             </div>
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
                                   <section class="alert alert-info detailsDocType{{$index}}">
 									<h5>{{docTypeReminderMsg}}</h5>
 										<p></p>
 									</section>                                 
-                                 <div ng-show="submission.prgrmId==NULL">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)">
+                                 <div>
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required data-ng-change="processDocumentType($index)">
 	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
-                                 </div>
-                                 <div ng-show="submission.prgrmId==1">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)" 
-											 ng-options="obj.id as obj.name for obj in lstDocumentTypesP">
-	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
-                                 </div>
-                                  <div ng-show="submission.prgrmId==2">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
-											 ng-options="obj.id as obj.name for obj in lstDocumentTypesF">
-	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
-                                 </div>
-                                  <div ng-show="submission.prgrmId==3">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
-											 ng-options="obj.id as obj.name for obj in lstDocumentTypesHP">
-	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
-                                 </div>
-                                 <div ng-show="submission.prgrmId==6">
-	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" ng-model="document.lkpInfoResourceTypeId" required ng-change="processDocumentType($index)"
-											 ng-options="obj.id as obj.name for obj in lstDocumentTypesWHMP">
-	                                        <option value="">{{selectDocumentType}}</option>
-	                                 </select>
+											<option data-ng-repeat="obj in lstDocumentTypesP"
+												data-ng-show="submission.prgrmId==1"
+												value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstDocumentTypesF"
+												data-ng-show="submission.prgrmId==2"
+												value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstDocumentTypesHP"
+												data-ng-show="submission.prgrmId==3"
+												value="{{obj.id}}">{{obj.name}}</option>	
+											<option data-ng-repeat="obj in lstDocumentTypesWHMP"
+												data-ng-show="submission.prgrmId==6"
+												value="{{obj.id}}">{{obj.name}}</option>
+	                                 </select>	
                                  </div>
                             </div>
                             <div class="row">
              	                <div class="col-sm-10"> 
                             		<div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">({{requiredMsg}})</strong></label>
-                                 		<textarea class="form-control word-wrap hidden-print" msd-elastic id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" ng-model="document.infoResourceTitle" 
-                                 		      placeholder="{{title}}" rows="1" cols="150" maxlength="255" required ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')">
+                                 		<textarea class="form-control word-wrap hidden-print" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" data-ng-model="document.infoResourceTitle" 
+                                 		      placeholder="{{title}}" rows="1" cols="150" maxlength="255" required data-ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')">
                                  		</textarea>
                                  		<div class="panel panel-default visible-print">
                                             <div class="panel-body">
@@ -56,6 +39,6 @@
                            			</div>
                            		</div>
                             </div>
-                            <div ng-show="{{documents.document.length > 0}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" confirm-click="deleteDocument($index,document.fileSize)" ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
+                            <div data-ng-show="{{documents.document.length > 0}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" data-confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">{{removeSingleDocument}} {{$index +1}}</button></div>
                             
                           

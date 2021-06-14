@@ -901,7 +901,7 @@ return {
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please select a document type and enter a title.';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please select a document type and enter a title.';
 		}
 		else if(language=="fr")
@@ -1949,7 +1949,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
 									scope.documentBoxTitle = "Confirmation";
 									scope.alertMsgs = [fileUploadSuccessMsg];
-									scope.skipTo = scope.claimIndex == -1 ? "document_documentType_" + preDocumentsNumber : "document_documentType_" + scope.claimIndex + "_" + preDocumentsNumber;
+									scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -2526,15 +2526,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
-    							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
+    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.alertMsgs = [(alertMsg5 + message + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
     							alert(alertMsg4 + ": " + message);
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
+    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + ": " + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
@@ -2544,7 +2544,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Échec" : "Failure";
+						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
 					}
@@ -2801,7 +2801,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 									// loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
 	                                {
-	                                	if(value!=null && value!="" && !isFormCompatible(scope.formIdentifierVal,value))
+	                                	if(value!=null && value!="" && (scope.formIdentifierVal!=value && !isFormCompatible(scope.formIdentifierVal,value)))
 	                                	{
 	                                		throw "not correct";
 	                                	}
@@ -2899,30 +2899,28 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								alert(alertMsg2); // error in the above
 								// string(in this case,yes)!
     						} else {
-								returnValue = 2;
 								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ]]);
-								return returnValue;
+								scope.skipTo = 2;
     						}
 						}
 					}
 
 					reader.onerror = function() {
-						returnValue = 2;
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 							alert(alertMsg2);
 						} else {
 							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+							scope.skipTo = 2;
 						}
 					}
 					reader.readAsText(file);
 					
 				} else {
-					returnValue = 3;
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
 						alert(alertMsg3);
 					} else {
@@ -2930,8 +2928,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
 					}
+					scope.skipTo = 3;
 				}
-				return returnValue;
 			},
 			exportAngularModel: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
@@ -3146,90 +3144,70 @@ function X2JS(v){var q="1.1.5";v=v||{};h();r();function h(){if(v.escapeMode===un
 function findCompatibleFormList(formIdentificationId){
 	
 	var formList = [
-		[{'formIdentifier':'CPS-SPC-0001.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-		    {'formIdentifier':'CPS-SPC-0002.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'CPS-SPC-0003.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-		    {'formIdentifier':'CPS-SPC-0004.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-		    {'formIdentifier':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'CPS-SPC-0007.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-		    {'formIdentifier':'CPS-SPC-0008.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}], 
-		    
-		[{'formIdentifier':'FD-DA-0001.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-		    {'formIdentifier':'FD-DA-0002.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}], 
-
-		[{'formIdentifier':'HCT-TSC-0001.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-		    {'formIdentifier':'HCT-TSC-0002.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}], 
-		
-		[{'formIdentifier':'HCE-ESC-0001.08', 'formName':'Enquiry Form', 'lang':'en'}, 
-		    {'formIdentifier':'HCE-ESC-0002.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}], 
-		    
-		[{'formIdentifier':'HPP-PPD-0001.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-		    {'formIdentifier':'HPP-PPD-0002.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'MD-IM-0001.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-		    {'formIdentifier':'MD-IM-0002.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'MD-IM-0003.08', 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-		    {'formIdentifier':'MD-IM-0004.08', 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'}],
-		    
-		[{'formIdentifier':'MD-IM-0005.08', 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-		    {'formIdentifier':'MD-IM-0006.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}]
+		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
+		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
 	    
 	 ]
-	
-	
-	var formCompatibilityList = formList;
-	
-	for (var i = 0 ; i < formCompatibilityList.length ; i ++ ){
-		var formGroup = formCompatibilityList[i];
-		var formExists = false;
-		for(var j = 0 ; j < formGroup.length ; j ++ ){
-			if(formGroup[j]['formIdentifier'] == formIdentificationId ){
-				formExists = true;
-			}
-		}
 
-		if (formExists){
-			return formGroup;
+	var formCompatibilityList = formList;
+
+	var formFound = null; 
+
+	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
+		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
+			return formCompatibilityList[i];
 		}
 	}
+	
+	return formFound;
+
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
-	var formCompatibilityMapList = findCompatibleFormList(currentFormIdentifierId);
+	var formFound = findCompatibleFormList(currentFormIdentifierId);
 	
-	for (var i = 0 ; formCompatibilityMapList.length ; i++){
-		if(formCompatibilityMapList[i]['formIdentifier'] == loadedFormIdentifierId){
+	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
+		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
 			return true;
 		}
 	}
-	
+	return false;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
-	
-	var formCompatibilityMapList = findCompatibleFormList(currentFormIdentifierId);
-	
+
 	var formName = "";
 	
-	// put current form name first
-	for (var i = 0 ; i < formCompatibilityMapList.length ; i++){
-		if(formCompatibilityMapList[i]['formIdentifier'] == currentFormIdentifierId){
-			formName = "'" + formCompatibilityMapList[i]['formName'] + "'";
-		}
-	}
-	// put the rest of the forms after current form.
-	for (var i = 0 ; i < formCompatibilityMapList.length ; i++){
-		if(formCompatibilityMapList[i]['formIdentifier'] != currentFormIdentifierId){
-			formName = formName + ", '<span lnag='" + formCompatibilityMapList[i]['lang'] + "'>'" + formCompatibilityMapList[i]['formName']+ "'</span>";
-		}
+	var currentForm = findCompatibleFormList(currentFormIdentifierId);
+
+	formName = "'" + currentForm['formName'] + "'";
+	
+	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
+		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
+		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
 	}
 	
 	return formName;
