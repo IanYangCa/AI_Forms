@@ -1,5 +1,5 @@
-   <div class="panel panel-primary notification" data-ng-hide="isAutoFill" aria-labelledby="import-message">
-        <div class="panel-heading" id="import-message"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
+   <div class="panel panel-primary notification" data-ng-hide="isAutoFill">
+        <div class="panel-heading"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
         	<div class="panel-body">
 		    	<div>
 					<p>
@@ -25,10 +25,10 @@
 				</div>                  
 		    </div>
     	</div>
-<div class="mfp-content">
-		<section id="importAlertPopup"
+<div class="mfp-content" aria-labelledby="import-message">
+		<section id="importAlertPopup" id="import-message"
 			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
-			<header class="modal-header">
+			<header class="modal-header" id="import-message">
 				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
 			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
