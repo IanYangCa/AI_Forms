@@ -31,12 +31,12 @@
 			<header class="modal-header">
 				<h2 class="modal-title" role="alert" aria-live="polite" aria-busy="true" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
-			<div class="modal-body" id="import-message"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
+			<div class="modal-body" id="loading-message"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
 			</div>
 			<div class="modal-footer">
 				<button type="button"
 					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
-					title="{{alertCloseBtnDesc}}" aria-labelledby="import-message">{{alertCloseBtn}}
+					title="{{alertCloseBtnDesc}}" aria-labelledby="loading-message">{{alertCloseBtn}}
 					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
 				</button>
 			</div>
