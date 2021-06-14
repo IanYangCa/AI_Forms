@@ -901,7 +901,7 @@ return {
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please selected document type and enter title.';
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please select a document type and enter a title.';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please select a document type and enter a title.';
 		}
 		else if(language=="fr")
