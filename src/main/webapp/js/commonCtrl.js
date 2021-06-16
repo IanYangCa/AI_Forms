@@ -2532,10 +2532,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						}
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1){
-    							alert(alertMsg4 + ": " + message);
+    							alert(alertMsg4 + message);
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
-    							scope.alertMsgs = [(alertMsg4 + ": " + message)];
+    							scope.alertMsgs = [(alertMsg4 + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
     						}
 						}
