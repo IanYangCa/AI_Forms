@@ -537,7 +537,7 @@
 				<ul class="list-unstyled">
 					<li data-ng-repeat="claim in claims.claim track by $index">
 						<details open="open">
-						<summary>Claim {{$index + 1}}</summary>
+						<summary id="claim_{{$index+1}}">Claim {{$index + 1}}</summary>
 					<div class="panel panel-body">
 						<div class="row">
 							<div class="alert alert-info">
@@ -822,13 +822,13 @@
 																<div class="col-md-12" data-ng-repeat="ic in lstIngConditionE">
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
-																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-custom-autofocus"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
-																		data-ng-model="claim.product.ingredients.ingredient[$parent.$index][ic.name]"
+																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
 																		data-ng-if="$index > 0"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"

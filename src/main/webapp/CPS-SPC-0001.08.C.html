@@ -378,11 +378,10 @@
 									<label for="product_productBrandName" class="required"><span
 										class="field-name">What is the brand and name of the
 											product?</span> <strong class="required">(required)</strong></label>
-									<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+									<textarea class="form-control word-wrap hidden-print"
 										id="product_productBrandName" name="product_productBrandName"
 										data-ng-model="product.productBrandName" required rows="1" cols="60"
-										maxlength="100"
-										data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
+										maxlength="100">
 		                         </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -392,11 +391,163 @@
 								</div>
 							</div>
 						</div>
+						<div class="row">
+							<div class="col-sm-10">
+								<div class="form-group">
+									<label for="product_productDescription" class="required"><span
+										class="field-name">Describe the product in detail (for
+											example: colour, packaging, warnings on the label).</span> <strong
+										class="required">(required)</strong></label><br>
+		
+									<p>
+										<small>Please note that you will be able to upload
+											photos of the product in the next section.</small>
+									</p>
+									<textarea class="form-control word-wrap hidden-print"
+										id="product_productDescription"
+										name="product_productDescription"
+										data-ng-model="product.productDescription" data-ng-trim="false" required
+										rows="5" cols="150" maxlength="2000">
+		                           </textarea>
+									<div id="characterRemaining1">
+										<small>You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-6 pull-left">
+								<div class="form-group">
+									<label for="product_modelNumber"><span class="field-name">Model
+											number</span></label>
+									<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+										id="product_modelNumber" name="product_modelNumber"
+										data-ng-model="product.modelNumber" rows="1" cols="60" maxlength="50"
+										data-ng-change="copyText(product.modelNumber, 'product_modelNumber')">
+		                          </textarea>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="product_modelNumber_txt" class="visible-print">{{product.modelNumber}}</p>
+										</div>
+									</div>
+								</div>
+		
+							</div>
+						</div>
+
+						<fieldset class="chkbxrdio-grp">
+							<legend class="required"><span class="field-name required">Do you have more
+								information on the product or packaging (such as bar code,
+								serial number, certification)?<strong class="required">(required)</strong></legend>
+							<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
+							<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
+								<input type="radio" 
+									name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+									onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+									value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+							</label>
+							<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
+								<input type="radio" 
+									name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+									onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+									value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo1">&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+
+						<div data-ng-if="product.haveMoreProdInfo1 == '1501'">
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="product_serialNumber"><span
+											class="field-name">Serial numbers</span></label> <input
+											class="form-control" type="text" id="product_serialNumber"
+											name="product_serialNumber" data-ng-model="product.serialNumber"
+											maxlength="45" size="70" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="product_dateCode"><span class="field-name">Date
+												codes</span></label>
+										<textarea class="form-control word-wrap hidden-print"
+											data-msd-elastic id="product_dateCode" name="product_dateCode"
+											data-ng-model="product.dateCode" rows="1" cols="60" maxlength="50"
+											ng-change="copyText(product.dateCode, 'product_dateCode')">
+		                          		</textarea>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="product_dateCode_txt" class="visible-print">{{product.dateCode}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="product_upc"><span class="field-name">Universal
+												product code or bar code</span></label> 
+										<input class="form-control"
+											type="text" id="product_upc" name="product_upc"
+											data-ng-model="product.upc" maxlength="20" size="50"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="product_certification"><span
+											class="field-name">Certification / Standards (e.g. CSA,
+												ULC stickers)</span></label>
+										<textarea class="form-control word-wrap hidden-print"
+											data-msd-elastic id="product_certification"
+											name="product_certification" data-ng-model="product.certification"
+											maxlength="50" rows="1" cols="60"
+											data-ng-change="copyText(product.certification, 'product_certification')">
+		                         		</textarea>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="product_certification_txt" class="visible-print">{{product.certification}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="product_batchNumber"><span
+											class="field-name">Batch number</span></label> 
+										<input class="form-control" type="text" id="product_batchNumber"
+											name="product_batchNumber" data-ng-model="product.batchNumber"
+											rows="1" cols="60" maxlength="45" size="70"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+						</div>
+				<div class="row">
+					<div class="col-md-12">
                   <input type="submit" name="next-step" 
                       class="btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep2()"/>
                   <input type="button" name="previous-step" 
                       class="btn btn-primary" 
                       value="BACK" />
+					</div>
+				</div>
 
 					</form>
 				</div>
