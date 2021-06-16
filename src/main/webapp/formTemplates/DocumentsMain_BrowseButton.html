@@ -1,9 +1,11 @@
 <label for="document_fileName"><span class="field-name">{{fileNameMsgLbl}}</span></label> <br>  
-                         <input type="file" class="" data-ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" data-ng-model="document.fileName" data-ng-file-select="storeDocument($files)" data-ng-file-change="storeDocument($files)" multiple/><br>
+                         <input type="file" style="display: none;" data-ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" data-ng-model="document.fileName" data-ng-file-select="storeDocument($files)" data-ng-file-change="storeDocument($files)" multiple/><br>
+                         <input type="button" class="clearFileName" value="{{fileUploadButtonText}}" onclick="document.getElementById('document_fileName').click();" /> <br>
                          <span class="field-name"><strong>{{numFileUploadMsg}}</strong> {{documents.document.length}}</span><br>
                          <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
                          <div data-ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
                          <span data-ng-show="filesRejected.length>1" class="field-name">{{rejectedFilesMsg}} {{filesRejected.length-1}}</span><br>
                          <div data-ng-show="filesRejected.length>1 && file.filename!=''" data-ng-repeat="file in filesRejected">{{$index}}: {{file.filename}}</div>
-                         <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>                       
+                         <span class="field-name">{{fileSuccessMessage.successMessage}}</span><br>     
+                                  
                           

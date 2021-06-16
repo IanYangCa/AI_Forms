@@ -1,5 +1,9 @@
 .clearFileName{
-    color: white!important;
+  color: black!important;
+}
+
+.clearFileName:focus {
+  		outline-color: #719ECE;
 }
 
 fieldset.checkboxFieldset legend {
