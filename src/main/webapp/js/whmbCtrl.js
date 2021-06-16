@@ -388,18 +388,50 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
 				if('otherProduct' == $scope.component ){
 					$scope.deleteOtherProduct($scope.componentIdx, $scope.componentPIdx);
+					if($scope.componentIdx === $scope.claims.claim[$scope.componentPIdx].product.otherProducts.otherProduct.length){
+						$scope.skipTo = 'otherProduct_addAnotherName_' + $scope.componentPIdx;
+					} else {
+						$scope.skipTo = 'otherProduct_name_' + $scope.componentPIdx + '_' + $scope.componentIdx;
+					}
+					focusOnElement($scope.skipTo);
 				} else if ('ingredient' == $scope.component){
 					$scope.deleteIngredient($scope.componentIdx, $scope.componentPIdx);
+					if($scope.componentIdx === $scope.claims.claim[$scope.componentPIdx].product.ingredients.ingredient.length){
+						$scope.skipTo = 'ingredient_addIngredient_' + $scope.componentPIdx;
+					} else {
+						$scope.skipTo = 'ingredients_ingredient_' + $scope.componentPIdx + '_' + $scope.componentIdx + '_0';
+					}
+					focusOnElement($scope.skipTo);
 				} else if ('claim' == $scope.component){
 					$scope.deleteClaim($scope.componentIdx);
+					if($scope.componentIdx === $scope.claims.claim.length){
+						$scope.skipTo = 'claim_addClaim';
+					} else {
+						$scope.skipTo = 'claim_Type_' + $scope.componentPIdx;
+					}
+					focusOnElement($scope.skipTo);
 				} else if ('claimDocument' == $scope.component){
 					$scope.deleteClaimDocument($scope.componentIdx,$scope.componentPIdx, 0);
+					if($scope.componentIdx === $scope.claims.claim[$scope.componentPIdx].documents.document.length){
+						$scope.skipTo = 'product_productBrandName_' + $scope.componentPIdx;
+					} else {
+						$scope.skipTo = 'document_documentType_' + $scope.componentPIdx + '_' + $scope.componentIdx;
+					}
+					focusOnElement($scope.skipTo);
 				} else if ('document' == $scope.component){
 					$scope.deleteDocument($scope.componentIdx, 0);
+					if($scope.componentIdx === $scope.documents.document.length){
+						$scope.skipTo = 'claim_1';
+					} else {
+						$scope.skipTo = 'document_documentType_' + $scope.componentPIdx;
+					}
+					focusOnElement($scope.skipTo);
 				} else if ('allClaimDocuments' == $scope.component){
 					$scope.deleteAllClaimDocuments($scope.componentIdx);
+					focusOnElement('product_productBrandName_' + $scope.componentPIdx);
 				} else if ('allDocuments' == $scope.component){
 					$scope.deleteAllDocuments();
+					focusOnElement('claim_1');
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
