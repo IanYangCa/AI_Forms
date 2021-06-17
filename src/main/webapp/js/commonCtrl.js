@@ -1241,6 +1241,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.informationBoxTitle = "informationBoxTitle";
 					$scope.alertCloseBtn = "OK";
 					$scope.alertCloseBtnDesc = "Close window";
+					$scope.fileUploadButtonText = "Browse...";
+					$scope.selectProgramText= "Select Program";
 
 				}
 				else if (language=='fr')
@@ -1357,6 +1359,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.informationBoxTitle = "informationBoxTitle";
 				$scope.alertCloseBtn = "D'accord";
 				$scope.alertCloseBtnDesc = "Fermer la fenêtre";
+				$scope.fileUploadButtonText = "Naviguer...";
+				$scope.selectProgramText= "Sélectionez Programme";
 				}
 				$scope.claimIndex = -1;
 	   		}
