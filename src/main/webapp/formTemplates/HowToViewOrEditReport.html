@@ -15,7 +15,7 @@
 				 	<div id="loadData">
 				 		<label for="loadfile">{{documentChooseFile}}</label>
 	                    <input type="file" id="loadfile" style="display: none;" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
-	                    <input type="button" class="clearFileName" value='{{fileUploadButtonText}}' onclick="document.getElementById('loadfile').click();" />
+	                    <input type="button" class="btn btn-primary" value='{{fileUploadButtonText}}' onclick="document.getElementById('loadfile').click();" />
 	                    <div style="display:inline;" id="fileText"></div><br><br>
 	                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 	                      {{howToViewformButton}}
