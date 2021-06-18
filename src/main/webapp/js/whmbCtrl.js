@@ -285,17 +285,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.documents={};
 	$scope.documents.document=[];
-	$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+	$scope.deleteDocument = function(index,selectedfileSize){
+		commonCtrlMethods.deleteDocument(index,$scope,$timeout,
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.totalFileSize,$scope.documents.document,
-			selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			$scope.documents.document[index].fileSize,$scope.totalFileSizeMaxExceedMsg,
 	'form_formIdentifierDisplay');
 	};
 	$scope.deleteClaimDocument = function(index,pIdx, selectedfileSize){
 		commonCtrlMethods.deleteDocument(index,$scope,$timeout,
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.totalFileSize,$scope.claims.claim[pIdx].documents.document,
-			selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+			$scope.claims.claim[pIdx].documents.document[index].fileSize,$scope.totalFileSizeMaxExceedMsg,
 	'form_formIdentifierDisplay');
 	};
 	$scope.deleteAllDocuments = function(){
