@@ -1871,7 +1871,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+//									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
+									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+												}).join('') + '</ul>'
+												];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
 								}
 							};						
@@ -1887,7 +1892,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+												}).join('') + '</ul>'
+												];
+//									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							};
@@ -1902,7 +1912,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+//									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+												}).join('') + '</ul>'
+												];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1916,7 +1931,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
+//									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
+									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+												}).join('') + '</ul>'
+												];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1928,7 +1948,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								isMatchReject=true;
 								if(scope.formIdentifierVal && scope.formIdentifierVal.indexOf('HPP-PPD') > -1){
 									scope.documentBoxTitle = scope.language == 'fr' ? "totalFileSizeMaxExceedMsg" : "Warning";
-									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
+//									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
+									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+												}).join('') + '</ul>'
+												];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
 								}
 								
