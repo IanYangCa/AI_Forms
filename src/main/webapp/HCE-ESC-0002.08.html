@@ -399,7 +399,42 @@
 						</div>
 					</div>
 				</div>
+			</div>
 
+			<div class="product">
+				<h2>Votre Question- Section 3</h2>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="product_productBrandName" class="required" ><span
+								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" type="text" aria-required="true"
+								id="product_productBrandName" name="product_productBrandName"
+								data-ng-model="product.productBrandName" required maxlength="100"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label for="product_productDescription" class="required" ><span
+								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
+							<textarea class="form-control word-wrap hidden-print" 
+								id="product_productDescription" aria-required="true"
+								name="product_productDescription"
+								data-ng-model="product.productDescription" required rows="10"
+								cols="50" maxlength="1500">
+	    			 </textarea>
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
 				<div>
 					<h3>Demande de confidentialité et énoncé de confidentialité</h3>
@@ -467,46 +502,6 @@
 					</p>
 				</div>
 			</div>
-
-
-			<div class="product">
-				<h2>Votre Question- Section 3</h2>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="product_productBrandName" class="required" ><span
-								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
-							<input class="form-control" type="text" aria-required="true"
-								id="product_productBrandName" name="product_productBrandName"
-								data-ng-model="product.productBrandName" required maxlength="100"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
-							<label for="product_productDescription" class="required" ><span
-								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
-								id="product_productDescription" aria-required="true"
-								name="product_productDescription"
-								data-ng-model="product.productDescription" required rows="10"
-								cols="50" maxlength="1500">
-	    			 </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-
-
 
 			<div id="document">
 				<div data-common-documents-main-enquiry></div>
