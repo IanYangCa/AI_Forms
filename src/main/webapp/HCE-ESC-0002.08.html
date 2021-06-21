@@ -525,7 +525,34 @@
 			</div>
 		</form>
 	</div>
-
+	
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+			style="min-height: 260px; min-width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="Non" style="background: #335075">
+					Non <span class="wb-inv">Non</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="Oui" data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Oui <span class="wb-inv">Oui</span>
+				</button>
+			</div>
+		</section>
+	</div>
+	
 	<div id="def-preFooter">
 		<!-- Write closure fall-back static file -->
 		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/preFooter-en.html -->

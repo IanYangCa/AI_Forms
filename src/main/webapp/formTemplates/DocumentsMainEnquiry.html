@@ -25,7 +25,7 @@
 						<div data-common-documents-not-accepted></div>
 					</div>
 				</div>
-				<div class="col-md-6 pull-right">
+				<div class="col-md-6 pull-left">
 					<div class="form-group">
 						<div data-common-remove-document></div>
 					</div>
@@ -44,20 +44,20 @@
 					{{$index+1}}</h4>
 			</div>
 			<div class="panel-body">
-				<div data-common-documents-main-body-panel-transport></div>
+				<div data-common-documents-main-body-panel-enquiry></div>
 			</div>
 		</div>
-		<div data-ng-show="totalFileSize.size > 0">
+		<div data-ng-show="documents.document.length > 0">
 			<button type="button" data-ng-disabled="isAutoFill"
 				id="remove_all_documents" class="btn btn-md btn-danger pull-right"
-				data-confirm-click="deleteAllDocuments()"
-				data-ng-confirm-box="{{deleteAllDocumentsMsg}}">{{removeAll}}</button>
+				data-ng-click="deleteComponent('allDocuments', -1, -1, 0);" >
+				{{removeAll}}</button>
 		</div>
 	</div>
 </div>
 <div class="mfp-content">
 		<section id="documentPopup"
-			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
+			class="mfp-hide modal-dialog modal-content overlay-def">
 			<header class="modal-header">
 				<h2 class="modal-title" id="documentPopupHeader">{{documentBoxTitle}}</h2>
 			</header>
