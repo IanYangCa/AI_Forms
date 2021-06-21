@@ -425,14 +425,14 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			if(language=="en")
 			{
 				$scope.formTitle="Enquiry Form";
-				$scope.submitTitleInsertVal="How to submit your Additional Documents - Section 5";
+				$scope.submitTitleInsertVal="How to submit your Enquiry - Section 5";
 				$scope.sectionNumber="- Section 5";
 				$scope.uploadSideBtnMsg="Enquiry Form";
 				$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
 				$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
 				//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
-				$scope.saveViewMainTitle1="How to save your Form for Submitting Additional Documents - Section 6";
-				$scope.saveViewMainTitle2="How to view/edit your previous Form for Submitting Additional Documents - Section 7";
+				$scope.saveViewMainTitle1="How to save your Enquiry Form - Section 6";
+				$scope.saveViewMainTitle2="How to view/edit your previous Enquiry Form - Section 7";
 				$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 				$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Form for Submitting Additional Documents) BEFORE you upload your information file.';
 				$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Form for Submitting Additional Documents, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -460,13 +460,13 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			else if(language=="fr")
 			{
 				$scope.formTitle="Formulaire d'enquête";
-				$scope.submitTitleInsertVal="Comment soumettre vos documents additionnels - Section 5";
+				$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
 				$scope.uploadSideBtnMsg="Formulaire d'enquête";
 				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
-				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire pour soumettre des documents additionnels - Section 6";
-				$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire pour soumettre des documents additionnels préalablement sauvegardé - Section 7";
+				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire de demande d'information - Section 6";
+				$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire de demande d'information - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
