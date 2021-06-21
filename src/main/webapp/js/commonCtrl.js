@@ -459,10 +459,10 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			}
 			else if(language=="fr")
 			{
-				$scope.formTitle="Formulaire d'enquête";
+				$scope.formTitle="Formulaire de demande d'information";
 				$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Formulaire d'enquête";
+				$scope.uploadSideBtnMsg="Formulaire de demande d'information";
 				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
 				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire de demande d'information - Section 6";
