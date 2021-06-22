@@ -456,6 +456,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet1Trans='Select a Programme first.';
 				$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 				$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
+				$scope.documentBoxTitle = 'Document';
 			}
 			else if(language=="fr")
 			{
@@ -491,6 +492,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet1Trans='Sélectionnez d\'abord un programme.';
 				$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
+				$scope.documentBoxTitle = 'Document';
 			}
 		}
 	}
@@ -902,7 +904,7 @@ return {
 
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please select a document type and enter a title.';
-		    $scope.fileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the form. Please select a document type and enter a title.';
+		    $scope.fileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the form. Please select a document type and enter a title.';
 		}
 		else if(language=="fr")
 		{
@@ -1192,6 +1194,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_en;
 					$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_en;
 					$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_en;
+					$scope.howToSaveFormMsg=commonCtrlMessages.howToSaveFormMsg_en;
 					$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_en;
 					//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_en;
 					$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_en;
@@ -1305,6 +1308,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_fr;
 				$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_fr;
 				$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_fr;
+				$scope.howToSaveFormMsg=commonCtrlMessages.howToSaveFormMsg_fr;
 				$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_fr;
 				//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_fr;
 				$scope.howToSaveFormMsg2=commonCtrlMessages.howToSaveFormMsg2_fr;
@@ -3000,8 +3004,8 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
-		fileUploadSuccessMsg_en:'Confirmation: The document selected was attached successfully to the form.',		
-		duplicationContentMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
+		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',		
+		duplicationContentMsg_fr : 'Avertissement : Le document(s) que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 	
 		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
@@ -3042,6 +3046,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsgMain_en:'Before you save, please note:',
 	howToSaveFormMsgMain1_en:'You must save a copy of your form. You will need this copy in order to submit an update, amendment or final report.',
 	howToSaveFormMsgMain2_en:'Because you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
+	howToSaveFormMsg_en: 'Please use following link to save the form data',
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
 	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
 	howToSaveFormMsg2_en:'For Mac users: hold down the CMD or CTRL key and click on ',
@@ -3049,11 +3054,12 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again.',
 	//howToSaveFormMsg4_en:'When choosing a location on your computer, pick a folder you can easily find again. ',
 //	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
-	howToSaveFormLinkMsg_en:'Save My Form.',
+	howToSaveFormLinkMsg_en:'Save My Form',
 
 	howToSaveFormMsgMain_fr:'Avant de sauvegarder, veuillez noter ce qui suit :',
 	howToSaveFormMsgMain1_fr:'Vous devez sauvegarder une copie de votre formulaire. Vous aurez besoin de cette copie pour faire une mise à jour, une modification ou un rapport final.',
 	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
+	howToSaveFormMsg_fr: '[Please use following link to save the form data] [FR]',
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
 	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',
 	howToSaveFormMsg2_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l\'icône',
@@ -3061,7 +3067,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsg4_fr:'En choisissant l\'emplacement sur votre ordinateur, choisissez un dossier que vous retrouverez facilement. ',
 	//howToSaveFormMsg4_fr:'Vous pouvez sauvegarder l\'information entrée dans le formulaire en ligne sur votre ordinateur en tout temps et y revenir plus tard pour terminer la soumission.',
 //	howToSaveFormMsg6_fr:'Pour retrouver votre fichier plus facilement vous pouvez aussi utiliser le nom du produit dans le nom du fichier.',
-	howToSaveFormLinkMsg_fr:'Sauvegarder mon formulaire.',
+	howToSaveFormLinkMsg_fr:'Sauvegarder mon formulaire',
 	reportTextMsg_en:'Report',
 	reportTextMsg_fr:'Rapport',
 	informationTextMsg_en:'Information',

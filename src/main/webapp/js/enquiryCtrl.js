@@ -307,7 +307,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.component = '';
 		$scope.componentIdx = '';
 		$scope.componentPIdx = '';
-		$scope.deleteComponentTitle = '';
+		$scope.deleteComponentTitle = "Document";
 		$scope.deleteComponentMsg = '';
 		
 		$scope.isAutoFillForDocumentType=false;
