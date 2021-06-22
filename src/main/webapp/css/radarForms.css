@@ -223,7 +223,7 @@ html {
 	font-size: 80%;
 	color: white;
 	border: 0 none;
-	border-radius: 30px;
+	border-radius: 30px !important;
 	cursor: pointer;
 	padding: 0px 15px 0px 15px;
 	min-width: 80px;
@@ -328,3 +328,6 @@ html {
 	background-color: lightgray
 }
 
+.border-bottom-radar {
+	border-bottom: 1px solid;
+}
