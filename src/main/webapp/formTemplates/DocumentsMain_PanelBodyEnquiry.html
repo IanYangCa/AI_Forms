@@ -1,10 +1,10 @@
 
                             <div class="form-group"><span class="field-name">{{fileNameMsg}}</span></label>
-                                 <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
-                                       <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+                                       <a id="document_fileDataUrl_{{$index}}_link1)" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
                                  <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
-                                     <a id="document_fileDataUrl_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                     <a id="document_fileDataUrl_{{$index}}_link1" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>                                
   
                             </div>

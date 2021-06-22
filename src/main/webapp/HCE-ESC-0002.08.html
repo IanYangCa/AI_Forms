@@ -19,11 +19,11 @@
 <!-- Fin des scripts Google Analytics -->
 
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Formulaire d'enquête</title>
+<title>Formulaire de demande d'information</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="dcterms.title" content="Formulaire d'enquête" />
-<meta name="dcterms.description" content="Formulaire d'enquête">
+<meta name="dcterms.title" content="Formulaire de demande d'information" />
+<meta name="dcterms.description" content="Formulaire de demande d'information">
 <meta name="dcterms.subject"
 	content="Des soumissions additionnelles à la Direction des aliments peuvent inclure la documentation pour les Aliments nouveaux, les Préparations pour nourrissons et les Additifs alimentaires. Le programme Produits de santé comprend des médicaments pour usage humain et vétérinaire, des produits biologiques et des thérapies génétiques, des produits radiopharmaceutiques, des matériels médicaux et des produits de santé naturels. Le programme de la sécurité des produits de consommation comprend les cosmétiques et les produits de consommation tels que les jouets, les vêtements, les articles pour la maison (comme les appareils ménagers et les meubles), les articles de sport ou de loisirs, etc." />
 <meta name="dcterms.creator"
@@ -90,7 +90,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Formulaire d'enquête</h1>
+	<h1 property="name" id="wb-cont">Formulaire de demande d'information</h1>
 	<div class="wb-frmvld" data-common-message-display data-set-text-enq>
 
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
@@ -142,7 +142,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submission_lkpCaseSubtypeId" class="required" ><span
-								class="field-name"> L'enquête est considéré comme une </span> <strong
+								class="field-name"> Cette demande d'information est considérée comme une </span> <strong
 								class="required">(obligatoire)</strong></label>
 							<div>
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
@@ -165,11 +165,10 @@
 
 				<div class="row">
 					<div class="col-md-6 pull-left">
-
 						<div class="form-group">
 							<label for="report_lkpReportTypeId" class="required" ><span
-								class="field-name"> S'agit-il d'un suivi d'une enquête
-									préexistante? </span> <strong class="required">(obligatoire)</strong></label>
+								class="field-name"> S'agit-il d'un suivi d'une demande d'information préexistante? </span> 
+								<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
@@ -177,9 +176,7 @@
 								<option data-ng-repeat="obj in lstReportTypesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
-
 					</div>
-
 					<div class="col-md-6 pull-right">
 						<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
 							<label for="report_caseNo" class="required" ><span
@@ -189,7 +186,6 @@
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
-
 				</div>
 			</div>
 
@@ -403,7 +399,42 @@
 						</div>
 					</div>
 				</div>
+			</div>
 
+			<div class="product">
+				<h2>Votre Question- Section 3</h2>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="product_productBrandName" class="required" ><span
+								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" type="text" aria-required="true"
+								id="product_productBrandName" name="product_productBrandName"
+								data-ng-model="product.productBrandName" required maxlength="100"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label for="product_productDescription" class="required" ><span
+								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
+							<textarea class="form-control word-wrap hidden-print" 
+								id="product_productDescription" aria-required="true"
+								name="product_productDescription"
+								data-ng-model="product.productDescription" required rows="10"
+								cols="50" maxlength="1500">
+	    			 </textarea>
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
 				<div>
 					<h3>Demande de confidentialité et énoncé de confidentialité</h3>
@@ -471,46 +502,6 @@
 					</p>
 				</div>
 			</div>
-
-
-			<div class="product">
-				<h2>Votre Question- Section 3</h2>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="product_productBrandName" class="required" ><span
-								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
-							<input class="form-control" type="text" aria-required="true"
-								id="product_productBrandName" name="product_productBrandName"
-								data-ng-model="product.productBrandName" required maxlength="100"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
-							<label for="product_productDescription" class="required" ><span
-								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
-								id="product_productDescription" aria-required="true"
-								name="product_productDescription"
-								data-ng-model="product.productDescription" required rows="10"
-								cols="50" maxlength="1500">
-	    			 </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-
-
 
 			<div id="document">
 				<div data-common-documents-main-enquiry></div>
