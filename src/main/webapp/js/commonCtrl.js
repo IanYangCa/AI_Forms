@@ -3142,7 +3142,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	printOptionAddress4_fr:'269 Avenue Laurier Ouest',
 	printOptionAddress5_fr:'Ottawa (Ontario), Canada',
 	printOptionAddress6_fr:'K1A 0K9',
-	printOptionAddress7_fr:'Indice de l\'adresse : 4909A',
+	printOptionAddress7_fr:'Indice de l\'adresse : 4909A'
 	
 	
 	
@@ -3189,7 +3189,7 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 			
 			submitSelectOptionLbl_fr:'Sélectionnez une option pour soumettre',
 	submitOptionsLbl_fr:'Options pour soumettre', 
-	formIdentifierLbl_fr:'Numéro de formulaire',
+	formIdentifierLbl_fr:'Numéro de formulaire'
 	
 
 	};
