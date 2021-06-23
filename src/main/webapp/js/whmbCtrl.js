@@ -1118,7 +1118,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 							$scope.submission.totalRefile++
 						}
 					}
-					var scale = 0;
+					var scale = 1;
 					var level = 0;
 					if($scope.submission.totalOriginal > 0 && $scope.submission.totalOriginal < 16){
 						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
