@@ -2959,7 +2959,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						} else {
 	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ] ]);
 	    						}
 	    					}
 					
@@ -2985,7 +2985,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						} else {
 							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 							scope.alertMsgs = alertMsg2.split("<br>");
-							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline", closeBtnInside:true } ], true ]);
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ] ]);
 							scope.skipTo = 2;
 						}
 					}
@@ -2998,7 +2998,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
-						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ], true ]);
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ] ]);
 					}
 					scope.skipTo = 3;
 				}
