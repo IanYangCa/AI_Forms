@@ -111,6 +111,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.showDocumentTypeMessageTitle="";
 	$scope.showDocumentTypeMessageMessage="";
 	$scope.isAutoFillForDocumentType=false;
+	$scope.language = $( "html" ).attr("lang");
+	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
+	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 	$scope.processDocumentType=function(index)
 	{
 		var language = $("html").attr("lang");
