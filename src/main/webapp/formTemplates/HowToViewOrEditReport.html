@@ -1,4 +1,4 @@
-   <div class="panel panel-primary" data-ng-hide="isAutoFill">
+   <div class="panel panel-primary notification" data-ng-hide="isAutoFill">
         <div class="panel-heading"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
         	<div class="panel-body">
 		    	<div>
@@ -14,7 +14,9 @@
 					
 				 	<div id="loadData">
 				 		<label for="loadfile">{{documentChooseFile}}</label>
-	                    <input type="file" id="loadfile"/><br>
+	                    <input type="file" id="loadfile" style="display: none;" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
+	                    <input type="button" class="btn btn-primary" value='{{fileUploadButtonText}}' onclick="document.getElementById('loadfile').click();" />
+	                    <div style="display:inline;" id="fileText"></div><br><br>
 	                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 	                      {{howToViewformButton}}
 	                    </button>
@@ -27,19 +29,28 @@
     	</div>
 <div class="mfp-content">
 		<section id="importAlertPopup"
-			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
+			class="mfp-hide modal-dialog modal-content overlay-def">
 			<header class="modal-header">
 				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
-			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe"></p>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
 			</div>
 			<div class="modal-footer">
 				<button type="button"
-					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="clickAlertOk()"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
 					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
 					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
 				</button>
 			</div>
 		</section>
 </div>
+
+<script>
+
+function setFileName(fullFilename){
+    var filenamelist = fullFilename.split("\\");
+    document.getElementById("fileText").innerHTML = filenamelist.reverse()[0]; 
+}
+
+</script>
     	

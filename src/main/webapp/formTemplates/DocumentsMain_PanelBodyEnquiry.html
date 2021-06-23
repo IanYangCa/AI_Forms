@@ -1,0 +1,52 @@
+
+                            <div class="form-group"><span class="field-name">{{fileNameMsg}}</span></label>
+                                 <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+                                       <a id="document_fileDataUrl_{{$index}}_link1)" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 </div>
+                                 <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+                                     <a id="document_fileDataUrl_{{$index}}_link1" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 </div>                                
+  
+                            </div>
+                            <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>                           
+                                 <div>
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required data-ng-change="processDocumentType($index)">
+	                                        <option data-ng-show="submission.prgrmId ==null" value="">{{selectProgramText}}</option>
+											<option data-ng-repeat="obj in lstDocumentTypesP"
+												data-ng-show="submission.prgrmId==1"
+												value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstDocumentTypesF"
+												data-ng-show="submission.prgrmId==2"
+												value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstDocumentTypesHP"
+												data-ng-show="submission.prgrmId==3"
+												value="{{obj.id}}">{{obj.name}}</option>	
+											<option data-ng-repeat="obj in lstDocumentTypesWHMP"
+												data-ng-show="submission.prgrmId==6"
+												value="{{obj.id}}">{{obj.name}}</option>
+	                                 </select>	
+                                 </div>
+                            </div>
+                            <div class="row">
+             	                <div class="col-sm-10"> 
+                            		<div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">({{requiredMsg}})</strong></label>
+                                 		<textarea class="form-control word-wrap hidden-print" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" data-ng-model="document.infoResourceTitle" 
+                                 		      placeholder="{{title}}" rows="1" cols="150" maxlength="255" required data-ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')">
+                                 		</textarea>
+                                 		<div class="panel panel-default visible-print">
+                                            <div class="panel-body">
+                                                <p id="document_documentTitle_{{$index}}_txt" class="visible-print">{{document.infoResourceTitle}}</p>                                      
+                                            </div>
+                                        </div>	
+                           			</div>
+                           		</div>
+                            </div>
+                            <div data-ng-show="{{documents.document.length > 0}}">
+                            <button type="button" data-ng-disabled="isAutoFill" 
+                            		class="btn btn-md btn-danger pull-right"
+                            		data-ng-click="deleteComponent('document', $index, -1, document.fileSize);" > 
+                            <!-- data-confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}">-->
+                            {{removeSingleDocument}} {{$index +1}} 
+                            </button></div>
+                            
+                          

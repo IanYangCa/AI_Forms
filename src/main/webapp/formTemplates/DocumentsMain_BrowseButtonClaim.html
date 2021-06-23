@@ -1,8 +1,14 @@
-<label for="document_fileName_claim_{{$index}}" class="form-group required"><span class="field-name">{{fileNameMsgLbl_claim}}</span><strong class="required"> ({{requiredMsg}})</strong></label> 
-<input type="file" class="clearFileName" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
+<label for="document_fileName_claim_{{$index}}" class="form-group required">
+	<span class="field-name">{{fileNameMsgLbl_claim}}</span>
+	<strong class="required"> ({{requiredMsg}})</strong>
+</label> <br>
+<input type="file" class="hide" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
 	name="document_fileName_claim" data-ng-model="document.fileName" data-ng-required="checkClaimDocumentFiles($index)"
-	data-ng-file-select="storeClaimDocument($files, $index)" tabindex="-1"
+	data-ng-file-select="storeClaimDocument($files, $index)"
 	data-ng-file-change="storeClaimDocument($files, $index)" multiple/>
+<input type="button" id='document_uploadButton_{{$index}}' class="btn btn-primary" value="{{fileUploadButtonText}}" 
+onclick="console.log($(this).parent(),$(this).parent().children('input.hide'));$(this).parent().children('input.hide').trigger('click');" /> <br>
+
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{claim.documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in claimFileCheckingError[$index]">{{message.errorMessage}}</div>

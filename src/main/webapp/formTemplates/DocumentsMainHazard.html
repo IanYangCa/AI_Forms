@@ -52,11 +52,11 @@
 </div>
 <div class="mfp-content">
 		<section id="documentPopup"
-			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
+			class=" mfp-hide modal-dialog modal-content overlay-def">
 			<header class="modal-header">
 				<h2 class="modal-title" id="documentPopupHeader">{{documentBoxTitle}}</h2>
 			</header>
-			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs">{{alertMsg}}</p>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe">{{alertMsg}}</p>
 			<div class="modal-footer">
 				<button type="button"
 					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="documentLoadOk()"
