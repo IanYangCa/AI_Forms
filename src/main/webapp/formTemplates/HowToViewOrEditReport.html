@@ -28,12 +28,12 @@
 		    </div>
     	</div>
 <div class="mfp-content">
-		<section id="inline-content"
-			class="modal-dialog modal-content overlay-def mfp-hide">
+		<section id="importAlertPopup"
+			class="mfp-hide modal-dialog modal-content overlay-def">
 			<header class="modal-header">
-				<h2 class="modal-title" aria-live="polite" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
+				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
-			<div class="modal-body" id="loading-message"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
 			</div>
 			<div class="modal-footer">
 				<button type="button"
