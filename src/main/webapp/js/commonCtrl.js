@@ -4269,3 +4269,9 @@ function validateDecimal(groupClassName, language) {
 	}
 
 }
+angular.module('commonCtrl').filter('unsafe', function($sce){
+	return function(val){
+		return $sce.trustAsHtml(val);
+	}
+});
+
