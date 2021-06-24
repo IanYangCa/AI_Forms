@@ -65,7 +65,7 @@
 			cdnEnv : "prod",
 			lngLinks : [ {
 				lang : "fr",
-				href : "CPS-SPC-0004.08.B.html",
+				href : "CPS-SPC-0001.08.C.html",
 				text : "Français"
 			} ]
 		});
@@ -356,7 +356,12 @@
 					</div>
 					<div class="row">
 						<div class="col-md-12">
+                		    <div class="col-md-6 ">
+                		    <a class="btn btn-primary pull-right" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save .hcxs file</a>
+                		    </div>
+                		    <div class="col-md-6 ">
 							<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
+							</div>
 						</div>
 					</div>		
 				</form>
@@ -1017,34 +1022,34 @@
 									</div>
 								</div>
 							</div>
-							<div class="row">
-			 					<div class="col-md-6">
-			 					<fieldset class="chkbxrdio-grp">
-									<legend>
-										<span class="field-name">Have you reported this incident to the manufacturer or retail store?</span>
-									</legend>
-									<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo">
-										<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
-											<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
-												name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
-												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
-												value="{{obj.id}}" checked>&nbsp;{{obj.name}}
-										</label>
-										<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
-											<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
-												name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
-												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
-												value="{{obj.id}}">&nbsp;{{obj.name}}
-										</label>
-									</div>
-								</fieldset>
+						</div>
+						<div class="row">
+		 					<div class="col-md-6">
+		 					<fieldset class="chkbxrdio-grp">
+								<legend>
+									<span class="field-name">Have you reported this incident to the manufacturer or retail store?</span>
+								</legend>
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo">
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+									</label>
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}">&nbsp;{{obj.name}}
+									</label>
 								</div>
+							</fieldset>
 							</div>
-							<div class="row">
-								<div class="col-md-12">
-				                  <input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="Next" data-ng-click="submitFormStep3()"/>
-				                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK"  data-ng-click="gotoPrevious3()"/>
-								</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+			                  <input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep3()"/>
+			                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK" data-ng-click="gotoPrevious3()"/>
 							</div>
 						</div>
 
@@ -1085,12 +1090,6 @@
 										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
 										size="70" data-ng-change="copyText(submitter.email, 'submitter_email')"
 										onkeypress="return noEnter(event)" data-ng-required="submitter.preferredMethod == 'email'"/>
-		
-									<div class="panel panel-default visible-print">
-										<div class="panel-body">
-											<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
-										</div>
-									</div>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1100,14 +1099,7 @@
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
-										data-ng-change="copyText(submitter.telephoneNumber, 'submitter_telephoneNumber')"
 										onkeypress="return noEnter(event)" />
-		
-									<div class="panel panel-default visible-print">
-										<div class="panel-body">
-											<p id="submitter_telephoneNumber_txt" class="visible-print">{{submitter.telephoneNumber}}</p>
-										</div>
-									</div>
 								</div>
 							</div>
 						</div>
@@ -1131,15 +1123,14 @@
 							</fieldset>
 						</div>
 						<div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-6">
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Other'">
 										<label for="submitter_region"><span class="field-name">Please specify</span></label>
 										<textarea class="form-control word-wrap hidden-print"
-											data-msd-elastic id="submitter_region" name="submitter_region"
+											id="submitter_region" name="submitter_region"
 											data-ng-model="submitter.region"
-											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-		                                                copyText(submitter.region, 'submitter_region');"
+											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
 											rows="1" cols="60" maxlength="50">
 		                            	</textarea>
 										<div class="panel panel-default visible-print">
@@ -1153,7 +1144,7 @@
 						</div>
 		
 						<div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-6">
 								<div class="form-group">
 		
 									<div data-ng-show="submitter.country=='Canada'">
@@ -1178,7 +1169,7 @@
 								</div>
 							</div>
 						</div>
-	 					<div class="col-md-6 pull-left">
+	 					<div class="col-md-6">
 	 					<fieldset class="chkbxrdio-grp">
 							<legend><span class="field-name">How did you become aware of Consumer
 										Product Incident Reports?</span></legend>
@@ -1198,83 +1189,83 @@
 							</div>
 						</fieldset>
 						</div>
-			<div class="row col-md-12">
-				<h2> Privacy Notice Statement </h2>
-			</div>
-			<div>
-			  <div class="card card-body">
-    			<div>
-					<fieldset class="chkbxrdio-grp">
-						<legend class="required">
-							<span class="field-name">I authorize Health Canada to release my
-								personal information to a person or a government that carries out
-								functions relating to the protection of human health or safety
-								and/or to the supplier of the product so that they may evaluate
-								this incident.</span> 
-								<strong class="required">(required)</strong>
-						</legend>
-						<div class="radio" data-ng-repeat="item in lstReleaseInfo">
-							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
-								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
-								value="{{item.id}}" checked>
-								{{item.name}}
-							</label> 
-							<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
-								<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
-								onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
-								id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
-								value="{{item.id}}">
-								{{item.name}}
-							</label> 
+						<div class="row col-md-12">
+							<h2> Privacy Notice Statement </h2>
 						</div>
-					</fieldset>
-				</div>
-				<div class="row alert alert-info myq-info small">
-					<h3 data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false">
-						Privacy Notice
-					</h3>
-				<div class="form-group collapse bg-info" aria-expanded="false" id="collapsePrivacyNotice">
-					<p>
-						<small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr>
-							manufacturers, importers and sellers of a consumer product for
-							commercial purposes are required to provide information regarding
-							any incident related to the product. The information is being
-							collected for the purpose of assessing and mitigating risks to
-							human health or safety from consumer products. Non-compliance with
-							the provisions of the CCPSA may result in prosecution.
-						</small>
-					</p>
-					<p>
-						<small>Some of the information required may be personal
-							information as that term is defined under the <em>Privacy Act</em>.
-							The personal information requested in this submission is collected
-							under the authority of the <em>Department of Health Act</em> for
-							the purpose of informing a broad range of Health Canada's
-							activities in relation to promotion and preservation of health,
-							including monitoring trends.
-						</small>
-					</p>
-					<p>
-						<small>Personal information that you provide is protected
-							under the provisions of the <em>Privacy Act</em> which also
-							authorizes the disclosure of personal information in certain
-							circumstances. The <em>Privacy Act</em> gives you the right to
-							access and/or to correct your personal information. The personal
-							information and its use is described in Info Source under the
-							Standard Personal Information Bank "Branch Incident Reporting
-							System" (HC PPU 088).
-						</small>
-					</p>
-				</div>
-				</div>
-			  </div>
-			</div>
+						<div class="row col-md-12">
+						  <div class="card card-body">
+			    			<div>
+								<fieldset class="chkbxrdio-grp">
+									<legend class="required">
+										<span class="field-name">I authorize Health Canada to release my
+											personal information to a person or a government that carries out
+											functions relating to the protection of human health or safety
+											and/or to the supplier of the product so that they may evaluate
+											this incident.</span> 
+											<strong class="required">(required)</strong>
+									</legend>
+									<div class="radio" data-ng-repeat="item in lstReleaseInfo">
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}" checked>
+											{{item.name}}
+										</label> 
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}">
+											{{item.name}}
+										</label> 
+									</div>
+								</fieldset>
+							</div>
+							<div class="row alert alert-info myq-info small">
+								<h3 data-toggle="collapse" data-target="#collapsePrivacyNotice" aria-expanded="false">
+									Privacy Notice
+								</h3>
+							<div class="form-group collapse bg-info" aria-expanded="false" id="collapsePrivacyNotice">
+								<p>
+									<small>Under the <abbr title="Canada Consumer Product Safety Act ">CCPSA</abbr>
+										manufacturers, importers and sellers of a consumer product for
+										commercial purposes are required to provide information regarding
+										any incident related to the product. The information is being
+										collected for the purpose of assessing and mitigating risks to
+										human health or safety from consumer products. Non-compliance with
+										the provisions of the CCPSA may result in prosecution.
+									</small>
+								</p>
+								<p>
+									<small>Some of the information required may be personal
+										information as that term is defined under the <em>Privacy Act</em>.
+										The personal information requested in this submission is collected
+										under the authority of the <em>Department of Health Act</em> for
+										the purpose of informing a broad range of Health Canada's
+										activities in relation to promotion and preservation of health,
+										including monitoring trends.
+									</small>
+								</p>
+								<p>
+									<small>Personal information that you provide is protected
+										under the provisions of the <em>Privacy Act</em> which also
+										authorizes the disclosure of personal information in certain
+										circumstances. The <em>Privacy Act</em> gives you the right to
+										access and/or to correct your personal information. The personal
+										information and its use is described in Info Source under the
+										Standard Personal Information Bank "Branch Incident Reporting
+										System" (HC PPU 088).
+									</small>
+								</p>
+							</div>
+							</div>
+						  </div>
+						</div>
 						<div class="row">
 							<div class="col-md-12">
 			                  <input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()"/>
-			                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK" />
+			                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK" data-ng-click="gotoPrevious4()" />
 							</div>
 						</div>
 					</form>
@@ -1288,9 +1279,19 @@
                 </div>
                 <div class="row">
                 	<div class="col-md-12">
-                		<div class="strong">Date Submitted: 	  <span>{{form.date | date:'yyyy-MM-dd'}}</span></div> 
-                		<div class="strong">Case Number:		  <span>{{form.assignCaseNo}}</span></div>
-                		<div class="strong">Submission Number:    <span>{{form.submissionNo}}</span></div>
+                		<div><b>Date Submitted: 	  </b><span>{{form.date | date:'yyyy-MM-dd'}}</span></div> 
+                		<div><b>Case Number:		  </b><span>{{form.assignCaseNo}}</span></div>
+                		<div><b>Submission Number:    </b><span>{{form.submissionNo}}</span></div>
+                	</div>
+                </div>
+                <div class="row">
+                	<div class="col-md-12"><br/></div>
+                	<div class="col-md-12">
+	                	<div class="form-group"><strong>Download a copy of your report</strong></div>
+                		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">.hcxs file</a>
+                		<p class="small">Download the .hcxs of your report if you want to update your report in the future</p>
+                		<br/>
+                		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">.pdf file</a>
                 	</div>
                 </div>
               </fieldset>
