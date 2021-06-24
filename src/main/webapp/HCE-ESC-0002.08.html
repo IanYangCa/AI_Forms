@@ -19,11 +19,11 @@
 <!-- Fin des scripts Google Analytics -->
 
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Formulaire d'enquête</title>
+<title>Formulaire de demande d'information</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
-<meta name="dcterms.title" content="Formulaire d'enquête" />
-<meta name="dcterms.description" content="Formulaire d'enquête">
+<meta name="dcterms.title" content="Formulaire de demande d'information" />
+<meta name="dcterms.description" content="Formulaire de demande d'information">
 <meta name="dcterms.subject"
 	content="Des soumissions additionnelles à la Direction des aliments peuvent inclure la documentation pour les Aliments nouveaux, les Préparations pour nourrissons et les Additifs alimentaires. Le programme Produits de santé comprend des médicaments pour usage humain et vétérinaire, des produits biologiques et des thérapies génétiques, des produits radiopharmaceutiques, des matériels médicaux et des produits de santé naturels. Le programme de la sécurité des produits de consommation comprend les cosmétiques et les produits de consommation tels que les jouets, les vêtements, les articles pour la maison (comme les appareils ménagers et les meubles), les articles de sport ou de loisirs, etc." />
 <meta name="dcterms.creator"
@@ -90,7 +90,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Formulaire d'enquête</h1>
+	<h1 property="name" id="wb-cont">Formulaire de demande d'information</h1>
 	<div class="wb-frmvld" data-common-message-display data-set-text-enq>
 
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
@@ -103,22 +103,20 @@
 			<div class="report">
 				<h2>Soumission - Section 1</h2>
 				<p>
-					<small>Pour utiliser ce formulaire, vous devez identifier
-						le programme de Santé Canada auquel ce document est destiné.<br>
-						Vous devez également avoir un Nº de cas attribué par Santé Canada.
+					<small>Pour utiliser ce formulaire, vous devez indiquer à quel programme de Santé Canada cette demande est destinée et le type de demande :
 					</small>
 				</p>
 				<ul>
-					<li><small>Des soumissions additionnelles à la Direction des
-						aliments peuvent inclure la documentation pour les Aliments
-						nouveaux, les Préparations pour nourrissons et les Additifs
-						alimentaires.</small></li>
-					<li><small>Le programme de la sécurité des produits de consommation
-						comprend les cosmétiques et les produits de consommation tels
+					Direction des aliments
+					<li><small>Demande de renseignements sur les soumissions préalables à la mise en marché des aliments - Pour les questions relatives aux soumissions à la Direction des aliments (p. ex. additifs alimentaires, préparations pour nourrissons, fortifiants du lait maternel, nouveaux aliments, aliments complémentaires, boissons énergisantes à base de caféine et aliments diététiques spéciaux). Les questions seront envoyées à l'Unité de la gestion de l’Information (UGDI).</small></li>
+					<li><small>Renseignements généraux sur les aliments - Pour les questions ou préoccupations d'ordre général concernant les aliments actuellement vendus au Canada.</small></li>
+					Sécurité des produits de consommation
+					<li><small>Comprend les cosmétiques et les produits de consommation tels
 						que les jouets, les vêtements, les articles pour la maison
 						(comme les appareils ménagers et les meubles), les articles de
 						sport ou de loisirs, etc.</small></li>
-					<li><small>HIMRA la classification des dangers, de mises en garde
+					Produits dangereux en milieu de travail
+					<li><small>Comprend la classification des dangers, de mises en garde
 						sur les étiquettes des contenants, de fiches
 						signalétiques/fiches de données de sécurité (FS/FDS), programmes
 						d'éducation et de formation pour les travailleurs.</small></li>
@@ -142,7 +140,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submission_lkpCaseSubtypeId" class="required" ><span
-								class="field-name"> L'enquête est considéré comme une </span> <strong
+								class="field-name"> Cette demande d'information est considérée comme une </span> <strong
 								class="required">(obligatoire)</strong></label>
 							<div>
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
@@ -165,11 +163,10 @@
 
 				<div class="row">
 					<div class="col-md-6 pull-left">
-
 						<div class="form-group">
 							<label for="report_lkpReportTypeId" class="required" ><span
-								class="field-name"> S'agit-il d'un suivi d'une enquête
-									préexistante? </span> <strong class="required">(obligatoire)</strong></label>
+								class="field-name"> S'agit-il d'un suivi d'une demande d'information préexistante? </span> 
+								<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
@@ -177,10 +174,8 @@
 								<option data-ng-repeat="obj in lstReportTypesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
-
 					</div>
-
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-left">
 						<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
 							<label for="report_caseNo" class="required" ><span
 								class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
@@ -189,7 +184,6 @@
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
-
 				</div>
 			</div>
 
@@ -244,7 +238,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
 							<textarea class="form-control word-wrap hidden-print" 
@@ -325,7 +319,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Autre'">
 								<label for="submitter_region"><span class="field-name">Région</span></label>
@@ -364,7 +358,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required" ><span
 								class="field-name">Courriel </span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
@@ -403,7 +397,42 @@
 						</div>
 					</div>
 				</div>
+			</div>
 
+			<div class="product">
+				<h2>Votre Question- Section 3</h2>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="product_productBrandName" class="required" ><span
+								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
+							<input class="form-control" type="text" aria-required="true"
+								id="product_productBrandName" name="product_productBrandName"
+								data-ng-model="product.productBrandName" required maxlength="100"
+								onkeypress="return noEnter(event)" />
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+							<label for="product_productDescription" class="required" ><span
+								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
+							<textarea class="form-control word-wrap hidden-print" 
+								id="product_productDescription" aria-required="true"
+								name="product_productDescription"
+								data-ng-model="product.productDescription" required rows="10"
+								cols="50" maxlength="1500">
+	    			 </textarea>
+							<div class="panel panel-default visible-print">
+								<div class="panel-body">
+									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
 				<div>
 					<h3>Demande de confidentialité et énoncé de confidentialité</h3>
@@ -471,46 +500,6 @@
 					</p>
 				</div>
 			</div>
-
-
-			<div class="product">
-				<h2>Votre Question- Section 3</h2>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="product_productBrandName" class="required" ><span
-								class="field-name"> Sujet </span><strong class="required">(obligatoire)</strong></label>
-							<input class="form-control" type="text" aria-required="true"
-								id="product_productBrandName" name="product_productBrandName"
-								data-ng-model="product.productBrandName" required maxlength="100"
-								onkeypress="return noEnter(event)" />
-						</div>
-					</div>
-				</div>
-
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
-							<label for="product_productDescription" class="required" ><span
-								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
-								id="product_productDescription" aria-required="true"
-								name="product_productDescription"
-								data-ng-model="product.productDescription" required rows="10"
-								cols="50" maxlength="1500">
-	    			 </textarea>
-							<div class="panel panel-default visible-print">
-								<div class="panel-body">
-									<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
-			</div>
-
-
 
 			<div id="document">
 				<div data-common-documents-main-enquiry></div>

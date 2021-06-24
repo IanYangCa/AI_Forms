@@ -70,14 +70,26 @@
 				href : "HPP-PPD-0001.08.html",
 				text : "English"
 			} ],
-		//	breadcrumbs: [{
-		//		title: "Home",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}, {
-		//		title: "PEP",
-		//		acronym: "Public Engagement Portal",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}]
+			breadcrumbs: [{
+				title: "Home",
+				href: "http://www.canada.ca/fr.html"
+			}, {
+				title: "Ministères et organismes",
+				acronym: "Ministères et organismes",
+				href: "http://www.canada.ca/fr/gouvernement/min.html"
+			}, {
+				title: "Santé Canada",
+				acronym: "Santé Canada",
+				href: "http://www.canada.ca/fr/sante-canada.html"
+			}, {
+				title: "Santé de l'environnement et du milieu du travail",
+				acronym: "Santé de l'environnement et du milieu du travail",
+				href: "http://www.canada.ca/fr/sante-canada/services/sante-environnement-milieu-travail.html"
+			}, {
+				title: "Santé et sécurité au travail",
+				acronym: "Santé et sécurité au travail",
+				href: "http://www.canada.ca/fr/sante-canada/services/sante-environnement-milieu-travail/sante-securite-travail.html"
+			}]
 		});
 	</script>
 
@@ -667,7 +679,7 @@
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" aria-describedby=”characterRemaining_{{$index}}”>
+													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
 												<div id="characterRemaining_{{$index}}">
 													<small>Il vous reste <span>{{1500-claim.product.productDescription.length}}</span> caractères sur 1500</small>
@@ -1378,8 +1390,6 @@
 	</script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-sanitize.min.js"></script>
-	<script src="js/i18n/fr.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/angular-i18n/1.3.11/angular-locale_fr-fr.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>

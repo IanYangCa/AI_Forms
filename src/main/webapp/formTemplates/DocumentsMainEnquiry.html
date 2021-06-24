@@ -13,7 +13,7 @@
 						<div data-common-attach-document-transport></div>
 					</div>
 				</div>
-				<div class="col-md-6 pull-right">
+				<div class="col-md-6 pull-left">
 					<div class="form-group">
 						<div data-common-document-size></div>
 					</div>
@@ -57,11 +57,11 @@
 </div>
 <div class="mfp-content">
 		<section id="documentPopup"
-			class="mfp-hide modal-dialog modal-content overlay-def">
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in">
 			<header class="modal-header">
 				<h2 class="modal-title" id="documentPopupHeader">{{documentBoxTitle}}</h2>
 			</header>
-			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs">{{alertMsg}}</p>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" ng-bind-html="alertMsg | unsafe">{{alertMsg}}</p>
 			<div class="modal-footer">
 				<button type="button"
 					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="documentLoadOk()"

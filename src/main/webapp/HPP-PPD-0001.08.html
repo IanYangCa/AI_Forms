@@ -69,15 +69,27 @@
 				lang : "fr",
 				href : "HPP-PPD-0002.08.html",
 				text : "Français"
-			} ]
-		//	breadcrumbs: [{
-		//		title: "Home",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}, {
-		//		title: "PEP",
-		//		acronym: "Public Engagement Portal",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}]
+			} ],
+			breadcrumbs: [{
+				title: "Home",
+				href: "http://www.canada.ca/en/index.html"
+			}, {
+				title: "Departments and agencies",
+				acronym: "Departments and agencies",
+				href: "http://www.canada.ca/en/government/depot.html"
+			}, {
+				title: "Health Canada",
+				acronym: "Health Canada",
+				href: "http://www.canada.ca/en/health-canada.html"
+			}, {
+				title: "Environmental and Workplace Health",
+				acronym: "Environmental and Workplace Health",
+				href: "http://www.canada.ca/en/health-canada/services/environmental-workplace-health.html"
+			}, {
+				title: "Occupational Health and Safety",
+				acronym: "Occupational Health and Safety",
+				href: "http://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety.html"
+			}]
 		});
 	</script>
 
@@ -703,7 +715,7 @@
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}"
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" ” aria-describedby=”characterRemaining_{{$index}}”>
+													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
 												<div id="characterRemaining_{{$index}}">
 													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
@@ -1442,8 +1454,6 @@
 	</script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-sanitize.min.js"></script>
-	<script src="js/i18n/en.min.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
