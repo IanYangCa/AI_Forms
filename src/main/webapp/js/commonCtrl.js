@@ -923,8 +923,8 @@ return {
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
-		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please select a document type and enter a title.';
+		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	See warning for details.';
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the claim. Please select document type(s) and enter a title(s).';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the form. Please select a document type and enter a title.';
 		}
 		else if(language=="fr")
@@ -955,9 +955,9 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-		    $scope.claimDuplicationMsg = "Attention: le document que vous avez tenté de joindre est un duplicata d'un document déjà joint à la demande. Le document sélectionné n'a pas été joint.";
-		    $scope.claimFileUploadSuccessMsg = "Confirmation: le document sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
-		    $scope.fileUploadSuccessMsg = "Confirmation : le document sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
+		    $scope.claimDuplicationMsg = "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
+		    $scope.claimFileUploadSuccessMsg = "Confirmation: le document(s) sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
+		    $scope.fileUploadSuccessMsg = "Confirmation : le document(s) sélectionné a été joint avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		}
 	}
 }
@@ -1903,7 +1903,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+									scope.alertMsgs =[ '<p>' + errorMessage + '</p><ul>' + fileCheckingError.map(  
 											function(value){
 												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
 												}).join('') + '</ul>'
@@ -1924,11 +1924,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage ];
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
@@ -1946,11 +1942,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1966,11 +1958,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1984,11 +1972,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "totalFileSizeMaxExceedMsg" : "Warning";
 //									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
 								}
 								
@@ -3060,20 +3044,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
-		duplicationContentMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same. The document was not attached.',
-		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document was not attached.',
-		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. The document was not attached.',
+		duplicationContentMsg_en : 'At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
+		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
+		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. See warning for details.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
-		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
-		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
+		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. See warning for details.',
+		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. See warning for details.',
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',		
 	
-    duplicationContentMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
-		duplicationMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Le document n\'a pas été ajouté.',
+    duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
+		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
+		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Voir l’avertissement sur la demande pour les détails.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le document n\'a pas été ajouté.',
-		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Voir l’avertissement sur la demande pour les détails.',
+		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Voir l’avertissement sur la demande pour les détails.',
 		fileUploadSuccessMsg_fr:'Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
