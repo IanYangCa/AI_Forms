@@ -196,7 +196,7 @@
 								class="field-name">Nom de l'entreprise<br>
 									(dénomination sociale officielle – pas d'abréviations)
 							</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_organizationName"
 								name="submitter_organizationName"
 								data-ng-model="submitter.organizationName" rows="1" cols="60"
@@ -226,7 +226,7 @@
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Adresse
 									(numéro et rue)</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" rows="1" cols="60" maxlength="100"
 								data-ng-change="copyText(submitter.address, 'submitter_address')">
@@ -241,7 +241,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_city" name="submitter_city"
 								data-ng-model="submitter.city" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(submitter.city, 'submitter_city')">
@@ -304,7 +304,7 @@
 							<div data-ng-show="submitter.lstCountry=='Autre'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Autre pays</span></label>
-								<textarea class="form-control word-wrap hidden-print"
+								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 									 id="submitter_otherCountry"
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
@@ -323,7 +323,7 @@
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Autre'">
 								<label for="submitter_region"><span class="field-name">Région</span></label>
-								<textarea class="form-control word-wrap hidden-print"
+								<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 									 id="submitter_region" name="submitter_region"
 									data-ng-model="submitter.region"
 									data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
@@ -345,7 +345,7 @@
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Nom (prénom et nom)</span> <strong
 								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" required rows="1" cols="60"
 								maxlength="50" aria-required="true"
@@ -364,7 +364,7 @@
 								class="field-name">Courriel </span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
-								 id="submitter_email" name="submitter_email"
+								 id="submitter_email" name="submitter_email" data-msd-elastic
 								data-ng-model="submitter.email" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(submitter.email, 'submitter_email')" aria-required="true">
                      </textarea>
@@ -419,7 +419,7 @@
 						<div class="form-group">
 							<label for="product_productDescription" class="required" ><span
 								class="field-name"> Question </span> <strong class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="product_productDescription" aria-required="true"
 								name="product_productDescription"
 								data-ng-model="product.productDescription" required rows="10"

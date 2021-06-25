@@ -184,7 +184,7 @@
 							<label for="submitter_organizationName"><span
 								class="field-name">Business Name (full legal name - no
 									abbreviations)</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_organizationName"
 								name="submitter_organizationName"
 								data-ng-model="submitter.organizationName" rows="1" cols="60"
@@ -214,7 +214,7 @@
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Address
 									(number and street)</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" rows="1" cols="60" maxlength="100"
 								data-ng-change="copyText(submitter.address, 'submitter_address')">
@@ -229,7 +229,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_city"><span class="field-name">City</span></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_city" name="submitter_city"
 								data-ng-model="submitter.city" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(submitter.city, 'submitter_city')">
@@ -292,7 +292,7 @@
 								<label for="submitter_otherCountry"><span
 									class="field-name">Other Country</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									 id="submitter_otherCountry"
+									 id="submitter_otherCountry" data-msd-elastic
 									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');"
@@ -312,7 +312,7 @@
 								<label for="submitter_region"><span class="field-name">Region</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									 id="submitter_region" name="submitter_region"
-									data-ng-model="submitter.region"
+									data-ng-model="submitter.region" data-msd-elastic
 									data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
 									rows="1" cols="60" maxlength="50">
@@ -332,7 +332,7 @@
 							<label for="submitter_personName" class="required" ><span
 								class="field-name">Name (first name and last name)</span> <strong
 								class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap hidden-print" 
+							<textarea class="form-control word-wrap hidden-print"  data-msd-elastic
 								id="submitter_personName" name="submitter_personName"
 								data-ng-model="submitter.personName" required rows="1" cols="60"
 								maxlength="50" aria-required="true"
@@ -351,7 +351,7 @@
 								class="field-name">Email </span> (ex. email@example.com) <strong class="required">(required)</strong></label>
 							<textarea
 								class="form-control word-wrap hidden-print emailValidation required_group"
-								 id="submitter_email" name="submitter_email"
+								 id="submitter_email" name="submitter_email" data-msd-elastic
 								data-ng-model="submitter.email" rows="1" cols="60" maxlength="50"
 								data-ng-change="copyText(submitter.email, 'submitter_email')" aria-required="true">
                     		</textarea>
@@ -410,7 +410,7 @@
 								class="field-name"> Question </span> <strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" 
 								id="product_productDescription" aria-required="true"
-								name="product_productDescription"
+								name="product_productDescription" data-msd-elastic
 								data-ng-model="product.productDescription" required rows="10"
 								cols="50" maxlength="1500">
 	    			 </textarea>
