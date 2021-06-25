@@ -925,7 +925,7 @@ return {
 
 		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the claim. Please select document type(s) and enter a title(s).';
-		    $scope.fileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the form. Please select a document type and enter a title.';
+		    $scope.fileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the form.';
 		}
 		else if(language=="fr")
 		{
@@ -957,7 +957,7 @@ return {
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
 		    $scope.claimDuplicationMsg = "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
 		    $scope.claimFileUploadSuccessMsg = "Confirmation: le document(s) sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
-		    $scope.fileUploadSuccessMsg = "Confirmation : le document(s) sélectionné a été joint avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
+		    $scope.fileUploadSuccessMsg = "Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.";
 		}
 	}
 }
