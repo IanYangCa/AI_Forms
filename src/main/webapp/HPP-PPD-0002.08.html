@@ -167,7 +167,7 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Nom de l'entreprise</span> (dénomination sociale officielle – pas d'abréviations) <strong
 								class="required">(obligatoire)</strong></label>
-							<textarea class="form-control word-wrap hidden-print"
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512" >
@@ -195,7 +195,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Adresse (numéro et rue)</span></label>
-							<textarea class="form-control word-wrap"
+							<textarea class="form-control word-wrap" data-msd-elastic
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" rows="1"
 								cols="60" maxlength="100">
@@ -370,7 +370,7 @@
 									class="field-name">Nom de l'entreprise</span> (dénomination sociale officielle – pas d'abréviations) <strong
 									class="required">(obligatoire)</strong></label>
 								<textarea class="form-control word-wrap hidden-print" id="agent_organizationName" name="agent_organizationName"
-									data-ng-model="agent.organizationName" required
+									data-ng-model="agent.organizationName" required data-msd-elastic
 									rows="1" cols="60" maxlength="512">
 								</textarea>
 							</div>
@@ -677,7 +677,7 @@
 													class="field-name">Description du produit (1500 caractères maximum)</span> (à savoir couleur, emballage, avertissement ou mises en garde sur l'étiquette) 
 													<strong class="required">(obligatoire)</strong></label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
-													name="product_productDescription_{{$index}}"
+													name="product_productDescription_{{$index}}" data-msd-elastic
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
 													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
@@ -820,7 +820,7 @@
 																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Titre de l'étude</span>
 																		<strong class="required">(obligatoire)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
@@ -841,7 +841,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Identité chimique spécifique</span> 
 																		<strong class="required">(obligatoire)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.ingredientName" required
@@ -862,7 +862,7 @@
 																	<label
 																		for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Numéro de registre CAS</span> </label>
-																	<textarea class="form-control hidden-print"
+																	<textarea class="form-control hidden-print" data-msd-elastic
 																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.casRegistryNumber"
@@ -881,7 +881,7 @@
 																<div class="form-group">
 																	<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Dénomination chimique générique anglais</span></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
@@ -902,7 +902,7 @@
 																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Dénomination chimique générique français</span></label>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
