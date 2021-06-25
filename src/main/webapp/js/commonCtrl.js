@@ -2006,17 +2006,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{	
 								//Use fileReader to load the file and store into documents array
 								var preDocumentsNumber = documents.length;
-								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-
-								//Use fileReader to read as a dataURL
+								isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
 								reader.readAsDataURL(this); 
-								if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
-									scope.documentBoxTitle = "Confirmation";
-									scope.alertMsgs = [fileUploadSuccessMsg];
-									scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-								}
+
 							}
+
 							//endof added
 							reader=null;
 					});
@@ -2033,6 +2027,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			{    	
 				var isFileRejected=false;
 		    	//Use fileReader to load the file and store into documents array
+
 		        reader.onload = function(e)
 		        {
 		        	if(! fileSuccessMessage){
@@ -2066,15 +2061,36 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
 						});
 						
+						//Use fileReader to read as a dataURL
+						if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
+							scope.documentBoxTitle = "Confirmation";
+							scope.alertMsgs = [fileUploadSuccessMsg];
+							scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+						}
+						
 			      	}
 					if(isFileRejected)
 			        {	
 		        		//Stores a list of rejected files
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
+						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+							scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+									function(value){
+										return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+										}).join('') + '</ul>'
+										];
+							scope.$apply(function () {alertMsgs;});	
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+						}
+
 					}
 					return isFileRejected;
-			    }    	
+			    }
+		        
 			},
 			//Store list of rejected filenames
 			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)
