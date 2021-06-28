@@ -923,7 +923,7 @@ return {
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
-		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document was not attached.';
+		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		}
@@ -955,7 +955,7 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.";
+		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
 		    $scope.claimFileUploadSuccessMsg = "Avertissement:  Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		    $scope.fileUploadSuccessMsg = "Avertissement: Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		}
