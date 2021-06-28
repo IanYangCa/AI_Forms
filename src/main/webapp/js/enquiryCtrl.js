@@ -641,8 +641,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	};
 
-	// Set the default value to the report type.
-	$scope.report.lkpReportTypeId = $scope.lstReportTypes[0].id;
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 
 	//----------------------------START OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
