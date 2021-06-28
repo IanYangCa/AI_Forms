@@ -14,15 +14,15 @@
 	                                        <option data-ng-show="submission.prgrmId ==null" value="">{{selectProgramText}}</option>
 											<option data-ng-repeat="obj in lstDocumentTypesP"
 												data-ng-show="submission.prgrmId==1"
+												data-ng-selected="document.lkpInfoResourceTypeId == obj.id"
 												value="{{obj.id}}">{{obj.name}}</option>
 											<option data-ng-repeat="obj in lstDocumentTypesF"
 												data-ng-show="submission.prgrmId==2"
+												data-ng-selected="document.lkpInfoResourceTypeId == obj.id"
 												value="{{obj.id}}">{{obj.name}}</option>
-											<option data-ng-repeat="obj in lstDocumentTypesHP"
-												data-ng-show="submission.prgrmId==3"
-												value="{{obj.id}}">{{obj.name}}</option>	
 											<option data-ng-repeat="obj in lstDocumentTypesWHMP"
 												data-ng-show="submission.prgrmId==6"
+												data-ng-selected="document.lkpInfoResourceTypeId == obj.id"
 												value="{{obj.id}}">{{obj.name}}</option>
 	                                 </select>	
                                  </div>
