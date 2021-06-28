@@ -453,7 +453,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProducts;
 				$scope.documentTypeAssistText="To display the Document Type list ensure a Programme is selected first.";
 				$scope.DocumentsTitle="Documents and pictures - Section 4";
-				$scope.DocumentsSubText="Add any information in your control that supplement your previous submission.";
+				$scope.DocumentsSubText="You may upload any additional supporting documentation or images related to your enquiry below, if applicable.";
 				//	$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 				$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 				$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -489,7 +489,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.lstDocumentTypesWHMP=$scope.lstDocumentTypesHazardousProductsF;
 				$scope.documentTypeAssistText="Pour afficher la liste Type de document assurez-vous d'avoir sélectionné un Programme.";
 				$scope.DocumentsTitle="Documents et images - Section 4";
-				$scope.DocumentsSubText="Ajoutez toute information sous votre contrôle qui complète votre soumission précédente.";
+				$scope.DocumentsSubText="Vous pouvez télécharger ci-dessous toute documentation ou image supplémentaire liée à votre demande, le cas échéant.";
 				//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -923,9 +923,9 @@ return {
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
-		    $scope.claimDuplicationMsg = 'Warning: The document you attempted to attach is a duplicate of a document already attached to the claim.	The document selected was not attached.';
-		    $scope.claimFileUploadSuccessMsg = 'Confirmation: The document selected was attached successfully to the claim. Please select a document type and enter a title.';
-		    $scope.fileUploadSuccessMsg = 'Confirmation: The document(s) selected was(were) attached successfully to the form. Please select a document type and enter a title.';
+		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document was not attached.';
+		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
+		    $scope.fileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		}
 		else if(language=="fr")
 		{
@@ -955,9 +955,9 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-		    $scope.claimDuplicationMsg = "Attention: le document que vous avez tenté de joindre est un duplicata d'un document déjà joint à la demande. Le document sélectionné n'a pas été joint.";
-		    $scope.claimFileUploadSuccessMsg = "Confirmation: le document sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
-		    $scope.fileUploadSuccessMsg = "Confirmation : le document sélectionné a été joint avec succès à la demande. Veuillez sélectionner le type de document et saisir le titre.";
+		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.";
+		    $scope.claimFileUploadSuccessMsg = "Avertissement:  Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
+		    $scope.fileUploadSuccessMsg = "Avertissement: Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		}
 	}
 }
@@ -1903,7 +1903,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+									scope.alertMsgs =[ '<p>' + errorMessage + '</p><ul>' + fileCheckingError.map(  
 											function(value){
 												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
 												}).join('') + '</ul>'
@@ -1924,11 +1924,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage ];
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
@@ -1946,11 +1942,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1966,11 +1958,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 								}
 							}
@@ -1984,11 +1972,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
 									scope.documentBoxTitle = scope.language == 'fr' ? "totalFileSizeMaxExceedMsg" : "Warning";
 //									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
-									scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
-											function(value){
-												return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
-												}).join('') + '</ul>'
-												];
+									scope.alertMsgs =[ errorMessage];
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
 								}
 								
@@ -2006,17 +1990,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							{	
 								//Use fileReader to load the file and store into documents array
 								var preDocumentsNumber = documents.length;
-								commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-	
-								//Use fileReader to read as a dataURL
+								isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
 								reader.readAsDataURL(this); 
-								if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
-									scope.documentBoxTitle = "Confirmation";
-									scope.alertMsgs = [fileUploadSuccessMsg];
-									scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
-									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-								}
+
 							}
+
 							//endof added
 							reader=null;
 					});
@@ -2033,6 +2011,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			{    	
 				var isFileRejected=false;
 		    	//Use fileReader to load the file and store into documents array
+
 		        reader.onload = function(e)
 		        {
 		        	if(! fileSuccessMessage){
@@ -2066,15 +2045,36 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						scope.$apply(function () {documents.push({'fileName':filename,'fileDataUrl':e.target.result,'lkpInfoResourceTypeId': lkpInfoResourceTypeId,'infoResourceTitle':'','fileSize':size }); 	
 						});
 						
+						//Use fileReader to read as a dataURL
+						if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
+							scope.documentBoxTitle = "Confirmation";
+							scope.alertMsgs = [fileUploadSuccessMsg];
+							scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+						}
+						
 			      	}
 					if(isFileRejected)
 			        {	
 		        		//Stores a list of rejected files
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
+						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+							scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
+									function(value){
+										return value.errorMessage === '' ? '' : '<li>' + value.errorMessage + '</li>'
+										}).join('') + '</ul>'
+										];
+							scope.$apply(function () {alertMsgs;});	
+							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+						}
+
 					}
 					return isFileRejected;
-			    }    	
+			    }
+		        
 			},
 			//Store list of rejected filenames
 			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)
@@ -3044,24 +3044,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
-		duplicationContentMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same.	The document was not attached.',
-
-		duplicationMsg_en : 'Warning: The document you attempted to attach is a duplicate of a document already attached to your online form.	The document was not attached.',
-		mimeTypeNotAcceptMsg_en : 'Warning: The document you attempted to attach has a format that we do not accept. \n	The document was not attached.',
+		duplicationContentMsg_en : 'At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
+		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
+		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. See warning for details.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
-		singleFileSizeMaxExceedMsg_en :'Warning: The document you attempted to attach has a file size greater than 70 Mb. The document was not attached.',
-		fileNameLengthExceedMsg_en : 'Warning: The document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document was not attached.',
+		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. See warning for details.',
+		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. See warning for details.',
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',		
-		duplicationContentMsg_fr : 'Avertissement : Le document(s) que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le document n\'a pas été ajouté.',
 	
-		duplicationMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.',
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter n\'a pas un format qui est accepté. Le document n\'a pas été ajouté.',
+    duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
+		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
+		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Voir l’avertissement sur la demande pour les détails.',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
-
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Le document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le document n\'a pas été ajouté.',
-		fileNameLengthExceedMsg_fr : 'Avertissement : Le document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le document n\'a pas été ajouté.',
-
-		fileUploadSuccessMsg_fr:'Confirmation: Le document sélectionné a été ajouté avec succès au formulaire en ligne.',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Voir l’avertissement sur la demande pour les détails.',
+		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Voir l’avertissement sur la demande pour les détails.',
+		fileUploadSuccessMsg_fr:'Confirmation: Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
 	caseAndSbmssnNoMsgIncidentForms_fr:'Le Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne.',	
@@ -3093,7 +3090,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsgMain_en:'Before you save, please note:',
 	howToSaveFormMsgMain1_en:'You must save a copy of your form. You will need this copy in order to submit an update, amendment or final report.',
 	howToSaveFormMsgMain2_en:'Because you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
-	howToSaveFormMsg_en: 'Please use following link to save the form data',
+	howToSaveFormMsg_en: 'Please use following button to save the form data',
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
 	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
 	howToSaveFormMsg2_en:'For Mac users: hold down the CMD or CTRL key and click on ',
@@ -3106,7 +3103,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsgMain_fr:'Avant de sauvegarder, veuillez noter ce qui suit :',
 	howToSaveFormMsgMain1_fr:'Vous devez sauvegarder une copie de votre formulaire. Vous aurez besoin de cette copie pour faire une mise à jour, une modification ou un rapport final.',
 	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
-	howToSaveFormMsg_fr: '[Please use following link to save the form data] [FR]',
+	howToSaveFormMsg_fr: 'Veuillez utiliser le bouton suivant pour enregistrer les données du formulaire.',
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
 	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',
 	howToSaveFormMsg2_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l\'icône',
@@ -3227,108 +3224,76 @@ function waitingElementAvailable(id){
 }
 
 // find the list of compatible forms
-var formList = {
-	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08.C', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08.C', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-	'CPS-SPC-0004.08.B':{ 'compatibleForm':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-	'CPS-SPC-0007.08':{ 'compatibleForm':'CPS-SPC-0008.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-	'CPS-SPC-0008.08':{ 'compatibleForm':'CPS-SPC-0007.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
-	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-	'HPP-PPD-0001.08':{ 'compatibleForm':'HPP-PPD-0002.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-	'HPP-PPD-0002.08':{ 'compatibleForm':'HPP-PPD-0001.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-	'MD-IM-0001.08':{ 'compatibleForm':'MD-IM-0002.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-	'MD-IM-0002.08':{ 'compatibleForm':'MD-IM-0001.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-	'MD-IM-0003.08':{ 'compatibleForm':'MD-IM-0004.08', 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-	'MD-IM-0004.08':{ 'compatibleForm':'MD-IM-0003.08', 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-	'MD-IM-0005.08':{ 'compatibleForm':'MD-IM-0006.08', 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-	'MD-IM-0006.08':{ 'compatibleForm':'MD-IM-0005.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-};
-
 function findCompatibleFormList(formIdentificationId){
 	
-//	var formList = [
-//		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-//		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-//		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-//		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-//		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-//		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
-//		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-//		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-//		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-//	    
-//	 ]
+	var formList = [
+		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
+		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+	    
+	 ]
 
-//	var formCompatibilityList = formList;
-//
-//	var formFound = null; 
+	var formCompatibilityList = formList;
 
-//	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
-//		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
-//			return formCompatibilityList[i];
-//		}
-//	}
+	var formFound = null; 
+
+	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
+		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
+			return formCompatibilityList[i];
+		}
+	}
 	
-//	return formFound;
-	return formList[formIdentificationId];
+	return formFound;
+
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
-//	var formFound = findCompatibleFormList(currentFormIdentifierId);
-//	
-//	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
-//		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
-//			return true;
-//		}
-//	}
-//	return false;
-	return currentFormIdentifierId === loadedFormIdentifierId || formList[currentFormIdentifierId]['compatibleForm'] === loadedFormIdentifierId;
+	var formFound = findCompatibleFormList(currentFormIdentifierId);
+	
+	for (var i = 0 ; i < formFound['compatibleForm'].length ; i++){
+		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
+			return true;
+		}
+	}
+	return false;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
 
-//	var formName = "";
-//	
-//	var currentForm = findCompatibleFormList(currentFormIdentifierId);
-//
-//	formName = "'" + currentForm['formName'] + "'";
-//	
-//	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
-//		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-//		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
-//	}
-//	
-//	return formName;
+	var formName = "";
+	
+	var currentForm = findCompatibleFormList(currentFormIdentifierId);
 
-	var currentForm = formList[currentFormIdentifierId];
-	var compatibleForm = formList[currentForm['compatibleForm']];
-	return currentForm['formName'] + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
+	formName = "'" + currentForm['formName'] + "'";
+	
+	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
+		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
+		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
+	}
+	
+	return formName;
 	
 }
 

@@ -69,15 +69,27 @@
 				lang : "fr",
 				href : "HPP-PPD-0002.08.html",
 				text : "Français"
-			} ]
-		//	breadcrumbs: [{
-		//		title: "Home",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}, {
-		//		title: "PEP",
-		//		acronym: "Public Engagement Portal",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}]
+			} ],
+			breadcrumbs: [{
+				title: "Home",
+				href: "http://www.canada.ca/en/index.html"
+			}, {
+				title: "Departments and agencies",
+				acronym: "Departments and agencies",
+				href: "http://www.canada.ca/en/government/depot.html"
+			}, {
+				title: "Health Canada",
+				acronym: "Health Canada",
+				href: "http://www.canada.ca/en/health-canada.html"
+			}, {
+				title: "Environmental and Workplace Health",
+				acronym: "Environmental and Workplace Health",
+				href: "http://www.canada.ca/en/health-canada/services/environmental-workplace-health.html"
+			}, {
+				title: "Occupational Health and Safety",
+				acronym: "Occupational Health and Safety",
+				href: "http://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety.html"
+			}]
 		});
 	</script>
 
@@ -169,7 +181,7 @@
 							<label for="submitter_businessName" class="required"><span
 								class="field-name">Business Name</span> (full legal name) <strong
 								class="required">(required)</strong></label>
-							<textarea class="form-control word-wrap hidden-print"
+							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
 								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512">
@@ -195,7 +207,7 @@
 						<div class="form-group">
 							<label for="submitter_address"><span class="field-name">Address
 									(number and street)</span></label>
-							<textarea class="form-control word-wrap"
+							<textarea class="form-control word-wrap" data-msd-elastic
 								id="submitter_address" name="submitter_address"
 								data-ng-model="submitter.address" rows="1"
 								cols="60" maxlength="100">
@@ -379,7 +391,7 @@
 								<label for="agent_organizationName" class="required"><span
 									class="field-name">Business Name</span> (full legal name) <strong
 									class="required">(required)</strong></label>
-								<textarea class="form-control word-wrap required_group hidden-print" 
+								<textarea class="form-control word-wrap required_group hidden-print" data-msd-elastic
 									id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" required
 									rows="1" cols="60" maxlength="512">
@@ -396,7 +408,7 @@
 								<label for="agent_address"><span class="field-name">Address
 										(number and street)</span></label>
 								<textarea class="form-control word-wrap" id="agent_address" name="agent_address"
-									data-ng-model="agent.address" rows="1"
+									data-ng-model="agent.address" rows="1" data-msd-elastic
 									cols="60" maxlength="100">
                       			</textarea>
 							</div>
@@ -635,7 +647,7 @@
 													class="field-name">Product Identifier</span> <strong
 													class="required">(required)</strong></label>
 												<textarea class="form-control word-wrap hidden-print required-group" 
-													id="product_productBrandName_{{$index}}"
+													id="product_productBrandName_{{$index}}" data-msd-elastic
 													name="product_productBrandName_{{$index}}"
 													data-ng-model="claim.product.industryProductIdentifier" required
 													rows="1" cols="60" maxlength="100">
@@ -701,9 +713,9 @@
 														colour, packaging, warnings on the label) <strong
 													class="required">(required)</strong></label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
-													name="product_productDescription_{{$index}}"
+													name="product_productDescription_{{$index}}" data-msd-elastic
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" ” aria-describedby=”characterRemaining_{{$index}}”>
+													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
 												<div id="characterRemaining_{{$index}}">
 													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
@@ -844,7 +856,7 @@
 																		for="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Study Title</span>
 																		<strong class="required">(required)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_title_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.title" required
@@ -865,7 +877,7 @@
 																		for="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		class="required"><span class="field-name">Chemical
 																			Name</span> <strong class="required">(required)</strong></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.ingredientName" required 
@@ -900,7 +912,7 @@
 																	<label
 																		for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Generic chemical name English</span></label>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameEn"
@@ -921,7 +933,7 @@
 																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
 																		class="field-name">Generic chemical name French</span></label>
 																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
-																	<textarea class="form-control word-wrap hidden-print"
+																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.genericChemicalNameFr"
@@ -1442,8 +1454,6 @@
 	</script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-sanitize.min.js"></script>
-	<script src="js/i18n/en.min.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
