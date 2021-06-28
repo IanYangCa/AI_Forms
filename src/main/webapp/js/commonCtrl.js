@@ -3271,7 +3271,7 @@ function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
 	var formFound = findCompatibleFormList(currentFormIdentifierId);
 	
-	for (var i = 0 ; i < formFound['compatibleForm'].length ; i++){
+	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
 		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
 			return true;
 		}
