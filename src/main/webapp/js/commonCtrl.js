@@ -2959,6 +2959,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						} else {
 	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
+									scope.$apply();
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 	    						}
 	    					}
