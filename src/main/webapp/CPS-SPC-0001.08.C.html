@@ -93,12 +93,26 @@
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
 						<div class="radio" data-ng-repeat="obj in lstStartFor">
-							<label for="report_reportType_{{$index}}">
-								<input type="radio" data-ng-model="report.start"
+							<label for="report_reportType_{{$index}}" >
+								<input type="radio" data-ng-model="report.start" 
 									id="report_reportType_{{$index}}" 
 									name="report_reportType" required
 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
-									data-ng-value="obj.id" >{{obj.name}}</label>
+									data-ng-value="obj.id">{{obj.name}}</label>
+
+<!-- 							<label for="report_reportType_{{$index}}" data-ng-if="report.start == obj.id"> -->
+<!-- 								<input type="radio" data-ng-model="report.start"  -->
+<!-- 									id="report_reportType_{{$index}}"  -->
+<!-- 									name="report_reportType" required -->
+<!-- 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")' -->
+<!-- 									data-ng-value="obj.id" checked>{{obj.name}} {{report.start}}</label> -->
+
+<!-- 							<label for="report_reportType_{{$index}}" data-ng-if="report.start != obj.id"> -->
+<!-- 								<input type="radio" data-ng-model="report.start" -->
+<!-- 									id="report_reportType_{{$index}}"  -->
+<!-- 									name="report_reportType" required -->
+<!-- 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")' -->
+<!-- 									data-ng-value="obj.id">{{obj.name}} {{report.start}}</label> -->
 						</div>
 					</fieldset>
 				</div>
@@ -126,7 +140,7 @@
                  </ul>
 
               <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
-               	<legend class="pull-left small border-bottom-radar">1 of 5 <strong>What happened?</strong></legend>
+               	<legend class="pull-left small border-bottom-radar">1 of 4 <strong>What happened?</strong></legend>
 				<h2>Tell us what happened</h2>
 				<div id="person">
 					<p>If more than one individual was involved in the incident,
@@ -148,11 +162,11 @@
 								<div class="col-sm-12">
 									<div class="form-group">
 										<label for="incident_incidentDescription_{{$index}}" class="required">
-											<span class="field-name">What happened (Maximum: 2000 characters)</span>? 
+											<span class="field-name">What happened</span>? 
 											Describe the incident
 												in detail, including any injury involved and how the
 												product(s) was used. This information will help us process
-												your case. <strong class="required">(required)</strong></label><br>
+												your case (Maximum: 2000 characters). <strong class="required">(required)</strong></label><br>
 										<textarea class="form-control word-wrap hidden-print"
 											id="incident_incidentDescription_{{$index}}"
 											name="incident_incidentDescription_{{$index}}"
@@ -249,12 +263,12 @@
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
 													data-ng-required="!affectedPerson.lkpIncidentTypeId"
-													onchange='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
-													data-ng-value="obj.id">{{obj.name}}</label>
+													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">{{obj.name}}</label>
 										</div>
 									</fieldset>
 								</div>
-								<div data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '' && affectedPerson.lkpIncidentTypeId != 52128">
+								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
 									<div class="col-md-6">
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
@@ -342,7 +356,20 @@
 											</div>
 									</div>
 								</div>
+								
+								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
+										<fieldset class="col-md-12 chkbxrdio-grp">
+											<legend><strong>Please specify</strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstNoInjury">
+												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
+													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId"
+														id="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}" 
+														name="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}"
+														value="{{obj.id}}" data-ng-checked="affectedPerson.lkpNoInjuryId == obj.id">{{obj.name}}</label>
+											</div>
+										</fieldset>
 								</div>
+							</div>
 							<div class="row" data-ng-if="$index > 0">
 								<button type="button" data-ng-disabled="isAutoFill"
 									class="btn btn-lg btn-danger pull-right"
@@ -378,7 +405,7 @@
 			</fieldset>
 			
               <fieldset class="steps" data-ng-controller="prodigyStep2Ctrl">
-               	<legend class="pull-left small border-bottom-radar">2 of 5 <strong>Product description</strong></legend>
+               	<legend class="pull-left small border-bottom-radar">2 of 4 <strong>Product description</strong></legend>
 				<div id="product" class="wb-frmvld">
 					<h2>Tell us about the product</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
@@ -461,20 +488,13 @@
 									information on the product or packaging (such as bar code,
 									serial number, certification)? <strong class="required">(required)</strong></legend>
 								<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
-								<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
-									<input type="radio" 
-										name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
-										data-ng-model="product.haveMoreProdInfo1"
-										onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-										value="{{obj.id}}" checked>&nbsp;{{obj.name}}
-								</label>
-								<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
-									<input type="radio" 
-										name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
-										data-ng-model="product.haveMoreProdInfo1"
-										onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-										value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo1">&nbsp;{{obj.name}}
-								</label>
+									<label for="product_haveMoreProdInfo1_{{$index}}">
+										<input type="radio" 
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+											value="{{obj.id}}" data-ng-checked="obj.id == product.haveMoreProdInfo1">&nbsp;{{obj.name}}
+									</label>
 								</div>
 							</fieldset>
 						</div>
@@ -582,7 +602,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
-               	<legend class="pull-left small border-bottom-radar">3 of 5 <strong>Purchase details</strong></legend>
+               	<legend class="pull-left small border-bottom-radar">3 of 4 <strong>Purchase details</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
 					<h2>Tell us where you got the product</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
@@ -611,7 +631,7 @@
 						</div>
 						<div data-ng-if="product.haveMoreProdInfo3 == 1501">
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-6">
 									<div class="form-group">
 										<label for="whereGotPrdct_lkpContactContextId" class="required"><span
 											class="field-name">Where was the product purchased?</span>
@@ -624,26 +644,27 @@
 										</select>
 									</div>
 								</div>
-		
-								<div class="form-group"
-									data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
-									<fieldset class="chkbxrdio-grp">
-										<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
-										<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
-											<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
-												<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
-													name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
-													onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
-													value="{{obj.id}}" checked>&nbsp;{{obj.name}}
-											</label>
-											<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd != obj.id">
-												<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
-													name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
-													onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
-													value="{{obj.id}}" data-ng-required="product.haveMoreProdInfo3">&nbsp;{{obj.name}}
-											</label>
-										</div>
-									</fieldset>
+								<div class="col-md-6">
+									<div class="col-md-6"
+										data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
+										<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
+												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
+													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
+														name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+														value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+												</label>
+												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd != obj.id">
+													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
+														name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+														value="{{obj.id}}" data-ng-required="product.haveMoreProdInfo3">&nbsp;{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
 								</div>
 							</div>
 							<div class="row">
@@ -726,7 +747,7 @@
 											class="form-control" type="text" id="whereGotPrdct_postalCode"
 											name="whereGotPrdct_postalCode"
 											data-ng-model="whereGotPrdct.postalCode" maxlength="10"
-											onkeypress="return noEnter(event)" />
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince()"/>
 									</div>
 								</div>
 							</div>
@@ -931,7 +952,7 @@
 										<input class="form-control" type="text" id="productLabel_postalCode"
 											name="productLabel_postalCode"
 											data-ng-model="productLabel.postalCode" maxlength="10"
-											onkeypress="return noEnter(event)" />
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince()"/>
 									</div>
 								</div>
 							</div>
@@ -1063,8 +1084,18 @@
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-			                  <input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep3()"/>
-			                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK" data-ng-click="gotoPrevious3()"/>
+								<div class="col-md-4 ">
+				                  <input type="button" name="previous-step" 
+				                      class="previous-step btn btn-primary" 
+				                      value="BACK" data-ng-click="gotoPrevious3()"/>
+								</div>
+								<div class="col-md-4 text-center">
+                		    		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    	</div>
+                		    	<div class="col-md-4 ">
+				                  <input type="submit" name="next-step" 
+				                      class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep3()"/>
+				                </div>
 							</div>
 						</div>
 
@@ -1072,7 +1103,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep4Ctrl">
-               	<legend class="pull-left small border-bottom-radar">4 of 5 <strong>Contact</strong></legend>
+               	<legend class="pull-left small border-bottom-radar">4 of 4 <strong>Contact</strong></legend>
 				<div id="Contact" class="wb-frmvld">
 					<h2>Tell us how we can reach you</h2>
 					<p>Please tell us about yourself. We may need to contact you for
@@ -1090,7 +1121,7 @@
 									<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 										id="submitter_personName" name="submitter_personName"
 										data-ng-model="submitter.personName" rows="1" cols="60"
-										maxlength="50" placeholder="First name and last name">
+										maxlength="50">
 		                      		</textarea>
 								</div>
 							</div>
@@ -1098,13 +1129,11 @@
 						<div class="row">
 							<div class="col-md-12 pull-left">
 								<div class="form-group">
-									<label for="submitter_email" class="required">
-										<span class="field-name">Email </span><strong class="required">(required)
-									</strong></label> 
+									<label for="submitter_email">
+										<span class="field-name">Email </span></label> 
 									<input class="form-control" type="text" id="submitter_email"
 										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
-										size="70" data-ng-change="copyText(submitter.email, 'submitter_email')"
-										onkeypress="return noEnter(event)" data-ng-required="submitter.preferredMethod == 'email'"/>
+										size="70" onkeypress="return noEnter(event)"/>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1184,7 +1213,7 @@
 								</div>
 							</div>
 						</div>
-	 					<div class="col-md-6">
+	 					<div class="row col-md-6">
 	 					<fieldset class="chkbxrdio-grp">
 							<legend><span class="field-name">How did you become aware of Consumer
 										Product Incident Reports?</span></legend>
@@ -1279,8 +1308,18 @@
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-			                  <input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()"/>
-			                  <input type="button" name="previous-step" class="previous-step btn btn-primary" value="BACK" data-ng-click="gotoPrevious4()" />
+								<div class="col-md-4 ">
+				                  <input type="button" name="previous-step" 
+				                      class="previous-step btn btn-primary" 
+				                      value="BACK" data-ng-click="gotoPrevious4()"/>
+								</div>
+								<div class="col-md-4 text-center">
+                		    		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    	</div>
+                		    	<div class="col-md-4 ">
+				                  <input type="submit" name="next-step" 
+				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()"/>
+				                </div>
 							</div>
 						</div>
 					</form>
@@ -1288,10 +1327,7 @@
 				
               </fieldset>
               <fieldset class="steps">
-               	<legend class="pull-left small border-bottom-radar">5 of 5 <strong>Submit</strong></legend>
-                <div class="finish">
-                    <h2> Thank you, your report was successfully submitted. </h2>
-                </div>
+               	<legend class=""><h2> Thank you, your report was successfully submitted. </h2></legend>
                 <div class="row">
                 	<div class="col-md-12">
                 		<div><b>Date Submitted: 	  </b><span>{{form.date | date:'yyyy-MM-dd'}}</span></div> 
@@ -1316,11 +1352,9 @@
 	</div>
 
 	<div id="def-preFooter">
-		<!-- Write closure fall-back static file -->
-		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
-		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
 	</div>
-	<!-- Write closure template --> <script type="text/javascript">
+	<!-- Write closure template --> 
+	<script type="text/javascript">
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
@@ -1341,9 +1375,6 @@
 	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
 	<span class="wb-inv">Yes</span></button>
 </div>
-<button type="button" class="mfp-close overlay-close" title="Close: Middle screen overlay (escape key)">×
-	<span class="wb-inv"> Close: window</span>
-</button>
 </section>
 	
 </main>
