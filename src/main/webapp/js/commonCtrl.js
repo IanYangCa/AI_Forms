@@ -435,9 +435,9 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.formTitle="Enquiry Form";
 				$scope.submitTitleInsertVal="How to submit your Enquiry - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Enquiry Form";
-				$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
-				$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
+				//$scope.uploadSideBtnMsg="Enquiry Form";
+				$scope.howToViewFormHeader="Viewing or editing a previously saved Enquiry Form";
+				$scope.howToSaveFormHeader="Saving your Enquiry Form";
 				//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
 				$scope.saveViewMainTitle1="How to save your Enquiry Form - Section 6";
 				$scope.saveViewMainTitle2="How to view/edit your previous Enquiry Form - Section 7";
@@ -472,9 +472,9 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.formTitle="Formulaire de demande d'information";
 				$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Formulaire de demande d'information";
-				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
-				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
+				//$scope.uploadSideBtnMsg="Formulaire de demande d'information";
+				$scope.howToViewFormHeader="Consulter ou modifier un Formulaire de demande d'information";
+				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
 				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire de demande d'information - Section 6";
 				$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire de demande d'information - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';

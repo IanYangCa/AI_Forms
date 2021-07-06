@@ -112,7 +112,7 @@
 						</ul> 
 						Food Directorate
 						<ul>
-						<li><small>Pre-Market Food Submission Enquiry - For questions related to submissions to the Food Directorate (e.g. food additives, infant formulas, human milk fortifiers, novel foods, supplemented foods, caffeinated energy drinks, and foods for special dietary use). Questions will be send to the Submission Management Information Unit (SMIU)</small></li>
+						<li><small>Pre-Market Food Submission Enquiry - For questions related to submissions to the Food Directorate (e.g. food additives, infant formulas, human milk fortifiers, novel foods, supplemented foods, caffeinated energy drinks, foods for special dietary use, etc.). Questions will be send to the Submission Management and Information Unit (SMIU).</small></li>
 						<li><small>General Food Enquiry - For general questions or concerns related to foods that are currently sold in Canada</small></li>
 						</ul>					
 						Workplace Hazardous Products
@@ -158,8 +158,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="report_lkpReportTypeId" class="required"><span
-								class="field-name"> Is this question a follow up to a
-									previous case? </span> <strong class="required">(required)</strong></label> <select
+								class="field-name"> Is this question a follow up to a previous case or enquiry? </span> <strong class="required">(required)</strong></label> <select
 								class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
@@ -431,27 +430,27 @@
 					<h3>Claim of Confidentiality and Privacy Notice</h3>
 				</div>
 				<div class="form-group">
-					<label for="submitter_lkpPrivacyNoticeCbiId"><span
+					<label for="submitter_lkpPrivacyNoticeCbiId" class="required"><span
 						class="field-name">Claim of Confidential Business
 							Information. The person submitting this report claims that this
 							report and all attachments are confidential business information.
-					</span></label> <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId"
-						name="submitter_lkpPrivacyNoticeCbiId"
-						data-ng-model="submitter.lkpPrivacyNoticeCbiId">
+					</span><strong class="required">(required)</strong></label> <select class="form-control" id="submitter_lkpPrivacyNoticeCbiId"
+						aria-required="true" name="submitter_lkpPrivacyNoticeCbiId"
+						data-ng-model="submitter.lkpPrivacyNoticeCbiId" required>
 						<option value="">Select Yes or No</option>
 						<option data-ng-repeat="obj in lstcbiClaim" value="{{obj.id}}">{{obj.name}}</option>
 					</select>
 				</div>
 
 				<div class="form-group">
-					<label for="submitter_lkpPersonalInfoReleaseId"><span
+					<label for="submitter_lkpPersonalInfoReleaseId" class="required"><span
 						class="field-name">I authorize Health Canada to release the
 							contents of this report and refer my incident and product details
 							to another organization outside Health Canada to facilitate
-							verification of compliance, if necessary </span></label> <select
+							verification of compliance, if necessary </span><strong class="required">(required)</strong></label> <select
 						class="form-control" id="submitter_lkpPersonalInfoReleaseId"
-						name="submitter_lkpPersonalInfoReleaseId"
-						data-ng-model="submitter.lkpPersonalInfoReleaseId">
+						aria-required="true" name="submitter_lkpPersonalInfoReleaseId"
+						data-ng-model="submitter.lkpPersonalInfoReleaseId" required>
 						<option value="">Select Yes or No</option>
 						<option data-ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
 					</select>
