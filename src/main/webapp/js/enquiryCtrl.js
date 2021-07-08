@@ -454,8 +454,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstProgrammeIdFoodF= [
-		{"id": "644951", "name": "Enquête sur des aliments"},
-		{"id": "644950", "name": "Enquête sur la préparation des demandes à soumettre à la Direction des aliments"}
+		{"id": "644951", "name": "Demande de renseignements généraux sur les aliments"},
+		{"id": "644950", "name": "Demande de renseignements sur les soumissions préalables à la mise en marché des aliments"}
 		];
 
 	$scope.lstProgrammeIdOtherF= [
@@ -463,13 +463,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "629905", "name": "Suivi de douanes"},                
 		{"id": "629906", "name": "Incident"},
 		{"id": "629907", "name": "Information"},
-		{"id": "629908", "name": "Méthodes d'essai en laboratoire"},
+		{"id": "629908", "name": "Méthode d'essai en laboratoire"},
 		{"id": "629909", "name": "Autre"},
-		{"id": "629910", "name": "Rappels"},
-		{"id": "629911", "name": "Exigences réglementaires / normes"},
+		{"id": "629910", "name": "Rappel"},
+		{"id": "629911", "name": "Exigence réglementaire / norme"},
 		{"id": "629912", "name": "Demande de kiosque"},
 		{"id": "629913", "name": "Demande de présentation"},
-		{"id": "629914", "name": "Demande de publications"}
+		{"id": "629914", "name": "Demande de publication"}
 		];
 
 	$scope.lstDocumentTypesProductSafety= [                     

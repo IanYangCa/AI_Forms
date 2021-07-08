@@ -106,17 +106,17 @@
 					<small>Pour utiliser ce formulaire, vous devez indiquer à quel programme de Santé Canada cette demande est destinée et le type de demande :
 					</small>
 				</p>
-					Direction des aliments
-					<ul>
-					<li><small>Demande de renseignements sur les soumissions préalables à la mise en marché des aliments - Pour les questions relatives aux soumissions à la Direction des aliments (p. ex. additifs alimentaires, préparations pour nourrissons, fortifiants du lait maternel, nouveaux aliments, aliments complémentaires, boissons énergisantes à base de caféine et aliments diététiques spéciaux). Les questions seront envoyées à l'Unité de la gestion de l’Information (UGDI).</small></li>
-					<li><small>Renseignements généraux sur les aliments - Pour les questions ou préoccupations d'ordre général concernant les aliments actuellement vendus au Canada.</small></li>
-					</ul>
 					Sécurité des produits de consommation
 					<ul>
 					<li><small>Comprend les cosmétiques et les produits de consommation tels
 						que les jouets, les vêtements, les articles pour la maison
 						(comme les appareils ménagers et les meubles), les articles de
 						sport ou de loisirs, etc.</small></li>
+					</ul>
+					Direction des aliments
+					<ul>
+					<li><small>Renseignements généraux sur les aliments - Pour les questions ou préoccupations d'ordre général concernant les aliments actuellement vendus au Canada.</small></li>
+					<li><small>Demande de renseignements sur les soumissions préalables à la mise en marché des aliments - Pour les questions relatives aux soumissions à la Direction des aliments (p. ex. additifs alimentaires, préparations pour nourrissons, fortifiants du lait maternel, nouveaux aliments, aliments complémentaires, boissons énergisantes à base de caféine et aliments diététiques spéciaux). Les questions seront envoyées à l'Unité de la gestion de l’Information (UGDI).</small></li>
 					</ul>
 					Produits dangereux en milieu de travail
 					<ul>
@@ -127,7 +127,7 @@
 					</ul>
 				<div class="row">
 					<div class="col-md-6 pull-left">
-						<div class="form-group">
+						<div class="form-group"><br>
 							<label for="submission_prgrmId" class="required" ><span
 								class="field-name">Programme</span> <strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submission_prgrmId" aria-required="true"
@@ -143,7 +143,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submission_lkpCaseSubtypeId" class="required" ><span
-								class="field-name"> Cette demande d'information est considérée comme une </span> <strong
+								class="field-name">Cette demande d'information est considérée comme un(e)</span> <strong
 								class="required">(obligatoire)</strong></label>
 							<div>
 								<select class="form-control" id="submission_lkpCaseSubtypeId"
@@ -168,7 +168,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="report_lkpReportTypeId" class="required" ><span
-								class="field-name"> S'agit-il d'un suivi d'une demande d'information préexistante? </span> 
+								class="field-name"> S'agit-il d'un suivi d’un cas ou d'une demande d'information préexistante? </span> 
 								<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="report_lkpReportTypeId" aria-required="true"
 								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
@@ -213,10 +213,10 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_businessNumber"><span
-								class="field-name">Numéro d’entreprise</span></label>
+								class="field-name"><br>Numéro d’entreprise</span></label>
 							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
@@ -403,7 +403,7 @@
 			</div>
 
 			<div class="product">
-				<h2>Votre Question- Section 3</h2>
+				<h2>Votre question- Section 3</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">

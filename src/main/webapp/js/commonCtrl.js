@@ -470,16 +470,16 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			else if(language=="fr")
 			{
 				$scope.formTitle="Formulaire de demande d'information";
-				$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de demande d'information - Section 5";
+				$scope.submitTitleInsertVal="Comment soumettre votre formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
 				//$scope.uploadSideBtnMsg="Formulaire de demande d'information";
-				$scope.howToViewFormHeader="Consulter ou modifier un Formulaire de demande d'information";
+				$scope.howToViewFormHeader="Consulter ou modifier un formulaire de demande d'information";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
-				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire de demande d'information - Section 6";
-				$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire de demande d'information - Section 7";
+				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire de demande d'information - Section 6";
+				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire de demande d'information - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
-				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
-				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
+				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
+				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 				$scope.formIdentifierVal="HCE-ESC-0002.08";
 				$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 				$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
@@ -491,8 +491,8 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.DocumentsTitle="Documents et images - Section 4";
 				$scope.DocumentsSubText="Vous pouvez télécharger ci-dessous toute documentation ou image supplémentaire liée à votre demande, le cas échéant.";
 				//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
-				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
-				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le numéro de cas et le numéro de soumission.";
+				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le numéro de cas et le numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 				$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 			  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br> <ul><li>Le fichier est peut être endommagé </li><li> Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 			    $scope.alertMsg2_post = "</li></ul>";
@@ -1630,7 +1630,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Connecticut", "name": "Connecticut"},
 	      {"id": "Delaware", "name": "Delaware"},
 	      {"id": "District of Columbia", "name": "District of Columbia"},
-	      {"id": "Federated States of Micronesia", "name": "Federated States of Micronesia"},
 	      {"id": "Florida", "name": "Florida"},
 	      {"id": "Georgia", "name": "Georgia"},
 	      {"id": "Guam", "name": "Guam"},
@@ -1643,7 +1642,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Kentucky", "name": "Kentucky"},
 	      {"id": "Louisiana", "name": "Louisiana"},
 	      {"id": "Maine", "name": "Maine"},
-	      {"id": "Marshall Islands", "name": "Marshall Islands"},
 	      {"id": "Maryland", "name": "Maryland"},
 	      {"id": "Massachusetts", "name": "Massachusetts"},
 	      {"id": "Michigan", "name": "Michigan"},
@@ -1694,14 +1692,12 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Dakota du Sud", "name": "Dakota du Sud"},
        {"id": "Delaware", "name": "Delaware"},
        {"id": "District de Colombie", "name": "District de Colombie"},
-       {"id": "États fédérés de Micronésie", "name": "États fédérés de Micronésie"},
        {"id": "Floride", "name": "Floride"},           
        {"id": "Géorgie", "name": "Géorgie"},
        {"id": "Guam", "name": "Guam"},
        {"id": "Hawaï", "name": "Hawaï"},
        {"id": "Idaho", "name": "Idaho"},
        {"id": "Îles Mariannes du Nord", "name": "Îles Mariannes du Nord"},
-       {"id": "Îles Marshall", "name": "Îles Marshall"},
        {"id": "Îles Vierges", "name": "Îles Vierges"},
        {"id": "Illinois", "name": "Illinois"},
        {"id": "Indiana", "name": "Indiana"},
