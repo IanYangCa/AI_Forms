@@ -409,8 +409,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstProgramsF= [
 		{"id": "2", "name": "Direction des aliments"},
-		{"id": "1", "name": "Sécurité des produits de consommation"},
-		{"id": "6", "name": "Produits dangereux en milieu de travail"}
+		{"id": "6", "name": "Produits dangereux en milieu de travail"},
+		{"id": "1", "name": "Sécurité des produits de consommation"}
 		];
 
 	$scope.lstReleaseInfo= [
