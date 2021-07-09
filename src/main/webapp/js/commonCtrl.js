@@ -2266,6 +2266,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 		        // Set the value in the last level.
 		        runner[arr[arr.length-1]] = value;
+		        obj.$apply();
 			},
 			// Handles populating the scope variable by the passing value.
 		    // Note: value is a primitive value, fieldToPath is the path string used to search the scope, and 
@@ -3224,76 +3225,108 @@ function waitingElementAvailable(id){
 }
 
 // find the list of compatible forms
+var formList = {
+	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+	'CPS-SPC-0004.08.B':{ 'compatibleForm':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+	'CPS-SPC-0007.08':{ 'compatibleForm':'CPS-SPC-0008.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+	'CPS-SPC-0008.08':{ 'compatibleForm':'CPS-SPC-0007.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
+	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+	'HPP-PPD-0001.08':{ 'compatibleForm':'HPP-PPD-0002.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+	'HPP-PPD-0002.08':{ 'compatibleForm':'HPP-PPD-0001.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+	'MD-IM-0001.08':{ 'compatibleForm':'MD-IM-0002.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+	'MD-IM-0002.08':{ 'compatibleForm':'MD-IM-0001.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+	'MD-IM-0003.08':{ 'compatibleForm':'MD-IM-0004.08', 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+	'MD-IM-0004.08':{ 'compatibleForm':'MD-IM-0003.08', 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+	'MD-IM-0005.08':{ 'compatibleForm':'MD-IM-0006.08', 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+	'MD-IM-0006.08':{ 'compatibleForm':'MD-IM-0005.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+};
+
 function findCompatibleFormList(formIdentificationId){
 	
-	var formList = [
-		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
-		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-	    
-	 ]
+//	var formList = [
+//		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+//		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+//		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+//		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+//		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+//		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
+//		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+//		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+//		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+//	    
+//	 ]
 
-	var formCompatibilityList = formList;
+//	var formCompatibilityList = formList;
+//
+//	var formFound = null; 
 
-	var formFound = null; 
-
-	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
-		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
-			return formCompatibilityList[i];
-		}
-	}
+//	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
+//		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
+//			return formCompatibilityList[i];
+//		}
+//	}
 	
-	return formFound;
-
+//	return formFound;
+	return formList[formIdentificationId];
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
-	var formFound = findCompatibleFormList(currentFormIdentifierId);
-	
-	for (var i = 0 ; i < formFound['compatibleForm'].length ; i++){
-		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
-			return true;
-		}
-	}
-	return false;
+//	var formFound = findCompatibleFormList(currentFormIdentifierId);
+//	
+//	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
+//		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
+//			return true;
+//		}
+//	}
+//	return false;
+	return currentFormIdentifierId === loadedFormIdentifierId || formList[currentFormIdentifierId]['compatibleForm'] === loadedFormIdentifierId;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
 
-	var formName = "";
-	
-	var currentForm = findCompatibleFormList(currentFormIdentifierId);
+//	var formName = "";
+//	
+//	var currentForm = findCompatibleFormList(currentFormIdentifierId);
+//
+//	formName = "'" + currentForm['formName'] + "'";
+//	
+//	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
+//		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
+//		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
+//	}
+//	
+//	return formName;
 
-	formName = "'" + currentForm['formName'] + "'";
-	
-	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
-		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
-	}
-	
-	return formName;
+	var currentForm = formList[currentFormIdentifierId];
+	var compatibleForm = formList[currentForm['compatibleForm']];
+	return currentForm['formName'] + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
 	
 }
 

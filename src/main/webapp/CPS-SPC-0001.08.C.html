@@ -93,34 +93,34 @@
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
 						<div class="radio" data-ng-repeat="obj in lstStartFor">
-							<label for="report_reportType_{{$index}}" >
-								<input type="radio" data-ng-model="report.start" 
-									id="report_reportType_{{$index}}" 
-									name="report_reportType" required
-									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
-									data-ng-value="obj.id">{{obj.name}}</label>
-
-<!-- 							<label for="report_reportType_{{$index}}" data-ng-if="report.start == obj.id"> -->
+<!-- 							<label for="report_reportType_{{$index}}" > -->
 <!-- 								<input type="radio" data-ng-model="report.start"  -->
 <!-- 									id="report_reportType_{{$index}}"  -->
 <!-- 									name="report_reportType" required -->
 <!-- 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")' -->
-<!-- 									data-ng-value="obj.id" checked>{{obj.name}} {{report.start}}</label> -->
+<!-- 									data-ng-value="obj.id">{{obj.name}}</label> -->
 
-<!-- 							<label for="report_reportType_{{$index}}" data-ng-if="report.start != obj.id"> -->
-<!-- 								<input type="radio" data-ng-model="report.start" -->
-<!-- 									id="report_reportType_{{$index}}"  -->
-<!-- 									name="report_reportType" required -->
-<!-- 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")' -->
-<!-- 									data-ng-value="obj.id">{{obj.name}} {{report.start}}</label> -->
+							<label for="report_reportType_{{$index}}" data-ng-if="report.start == obj.id">
+								<input type="radio" data-ng-model="report.start" 
+									id="report_reportType_{{$index}}" 
+									name="report_reportType" required
+									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
+									data-ng-value="obj.id" checked>{{obj.name}}</label>
+
+							<label for="report_reportType_{{$index}}" data-ng-if="report.start != obj.id">
+								<input type="radio" data-ng-model="report.start"
+									id="report_reportType_{{$index}}" 
+									name="report_reportType" required
+									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
+									data-ng-value="obj.id">{{obj.name}}</label>
 						</div>
 					</fieldset>
 				</div>
 				<div class="col-md-12" data-ng-if="report.start == 'UPDATE' || report.start == 'VIEW' ">
 					<div class="form-group" data-ng-if="report.start == 'UPDATE'">
-						<label for="report_caseNo" class="required"><span class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
+						<label for="report_caseNo" class="required"><span class="field-name">Case Number (ex.2021-000001)</span> <strong class="required">(required)</strong></label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
-                                   placeholder="ex.2014-000001" maxlength="11" onkeypress="return noEnter(event)"/>
+                         maxlength="11" onkeypress="return noEnter(event)"/>
                     </div>
 					<div data-common-view-report></div>
 				</div>
@@ -255,14 +255,14 @@
 												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
-													data-ng-required="!affectedPerson.lkpIncidentTypeId"
+													required
 													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
 													value="{{obj.id}}" checked>{{obj.name}}</label>
 											<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
 												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
-													data-ng-required="!affectedPerson.lkpIncidentTypeId"
+													required
 													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
 													value="{{obj.id}}">{{obj.name}}</label>
 										</div>
@@ -488,12 +488,19 @@
 									information on the product or packaging (such as bar code,
 									serial number, certification)? <strong class="required">(required)</strong></legend>
 								<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
-									<label for="product_haveMoreProdInfo1_{{$index}}">
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="obj.id == product.haveMoreProdInfo1">
 										<input type="radio" 
 											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
 											data-ng-model="product.haveMoreProdInfo1"
 											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-											value="{{obj.id}}" data-ng-checked="obj.id == product.haveMoreProdInfo1">&nbsp;{{obj.name}}
+											value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+									</label>
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="obj.id != product.haveMoreProdInfo1">
+										<input type="radio" 
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+											value="{{obj.id}}">&nbsp;{{obj.name}}
 									</label>
 								</div>
 							</fieldset>
@@ -747,7 +754,7 @@
 											class="form-control" type="text" id="whereGotPrdct_postalCode"
 											name="whereGotPrdct_postalCode"
 											data-ng-model="whereGotPrdct.postalCode" maxlength="10"
-											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince()"/>
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('whereGotPrdct')"/>
 									</div>
 								</div>
 							</div>
@@ -952,7 +959,7 @@
 										<input class="form-control" type="text" id="productLabel_postalCode"
 											name="productLabel_postalCode"
 											data-ng-model="productLabel.postalCode" maxlength="10"
-											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince()"/>
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('productLabel')"/>
 									</div>
 								</div>
 							</div>
