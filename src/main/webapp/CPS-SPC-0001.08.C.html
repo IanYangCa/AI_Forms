@@ -93,34 +93,26 @@
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
 						<div class="radio" data-ng-repeat="obj in lstStartFor">
-<!-- 							<label for="report_reportType_{{$index}}" > -->
-<!-- 								<input type="radio" data-ng-model="report.start"  -->
-<!-- 									id="report_reportType_{{$index}}"  -->
-<!-- 									name="report_reportType" required -->
-<!-- 									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")' -->
-<!-- 									data-ng-value="obj.id">{{obj.name}}</label> -->
-
-							<label for="report_reportType_{{$index}}" data-ng-if="report.start == obj.id">
-								<input type="radio" data-ng-model="report.start" 
-									id="report_reportType_{{$index}}" 
-									name="report_reportType" required
-									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
+							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
+								<input type="radio" data-ng-model="start" 
+									id="report_start_{{$index}}" 
+									name="report_start" required
+									onclick='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id" checked>{{obj.name}}</label>
-
-							<label for="report_reportType_{{$index}}" data-ng-if="report.start != obj.id">
-								<input type="radio" data-ng-model="report.start"
-									id="report_reportType_{{$index}}" 
-									name="report_reportType" required
-									onclick='angular.element(document.getElementById("report_reportType_0")).scope().populateRadioBtn($(this).val(),"report.start")'
+							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
+								<input type="radio" data-ng-model="start"
+									id="report_start_{{$index}}" 
+									name="report_start" required
+									onclick='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id">{{obj.name}}</label>
 						</div>
 					</fieldset>
 				</div>
-				<div class="col-md-12" data-ng-if="report.start == 'UPDATE' || report.start == 'VIEW' ">
-					<div class="form-group" data-ng-if="report.start == 'UPDATE'">
+				<div class="col-md-12" data-ng-if="start == 'UPDATE' || start == 'VIEW' ">
+					<div class="form-group" data-ng-if="start == 'UPDATE'">
 						<label for="report_caseNo" class="required"><span class="field-name">Case Number (ex.2021-000001)</span> <strong class="required">(required)</strong></label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
-                         maxlength="11" onkeypress="return noEnter(event)"/>
+                         maxlength="11" onkeypress="return noEnter(event)" required/>
                     </div>
 					<div data-common-view-report></div>
 				</div>
@@ -392,7 +384,7 @@
 					<div class="row">
 						<div class="col-md-12">
                 		    <div class="col-md-6 ">
-                		    <a class="btn btn-primary pull-right" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    <a class="btn btn-primary pull-right" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    </div>
                 		    <div class="col-md-6 ">
 							<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
@@ -596,7 +588,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious2()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1097,7 +1089,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious3()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1321,7 +1313,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious4()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1346,10 +1338,12 @@
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<div class="form-group"><strong>Download a copy of your report</strong></div>
-                		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
+                		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		<p class="small">Download the .hcxs of your report if you want to update your report in the future</p>
                 		<br/>
-                		<a class="btn btn-primary" data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .pdf file</a>
+                	</div>
+                	<div class="col-md-12">
+                		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .pdf file</a>
                 	</div>
                 </div>
               </fieldset>
