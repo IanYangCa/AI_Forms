@@ -2647,7 +2647,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						href1=scope.exportLink;
 						filename=scope.downloadFileName;
 						 var exportList=this.saveAndOrShowDocumentFireFoxChrome(scope.exportLink);
-				scope.exportLink = exportList;
+						 scope.exportLink = exportList;
 					}
 			},
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
