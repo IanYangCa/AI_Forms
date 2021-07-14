@@ -1262,7 +1262,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.product.prdctForms.lkpProductCategoryId=[];
 				$scope.product.prdctFunctions.lkpProductCategoryId=[];
 
-				$scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
 				$scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
 				$scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
 				$scope.saveHiddenFieldValues();
