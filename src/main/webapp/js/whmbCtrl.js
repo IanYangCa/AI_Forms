@@ -1258,7 +1258,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				//Check ingredient categories for any checked checkboxes
 
 				//Empty previous values from array in order to store the new values.
-				$scope.product.areas.lkpProductCategoryId=[];
 				$scope.product.prdctForms.lkpProductCategoryId=[];
 				$scope.product.prdctFunctions.lkpProductCategoryId=[];
 
