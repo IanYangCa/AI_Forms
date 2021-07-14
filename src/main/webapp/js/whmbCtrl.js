@@ -1257,18 +1257,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 				//Check ingredient categories for any checked checkboxes
 
-				//Empty previous values from array in order to store the new values.
-				if($scope.product.prdctForms == undefined){
-					$scope.product.prdctForms = {};
-				}
-				$scope.product.prdctForms.lkpProductCategoryId=[];
-				if($scope.product.prdctFunctions == undefined){
-					$scope.product.prdctFunctions = {};
-				}
-				$scope.product.prdctFunctions.lkpProductCategoryId=[];
-
-				$scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
-				$scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
 				$scope.saveHiddenFieldValues();
 				commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
 						$scope.exportExclusions,
@@ -1341,7 +1329,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   	 		$scope.exportModel();
 		   	 	};
 		    };
-//			----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
 
 window.onbeforeunload = function (event) {
