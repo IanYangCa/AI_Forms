@@ -169,7 +169,7 @@
 								class="field-name">Claimant Type</span><strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">Select Claimant Type</option>
+								<option value="">Select Claimant Type</option>
 								<option data-ng-repeat="obj in lstSubmitterType" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -245,7 +245,7 @@
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<!-- <option value="">Canada</option> -->
-								<option hidden value="" selected>Select</option>
+								<option value="" selected>Select</option>
 								<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -442,7 +442,7 @@
 									name="agent_lstCountry" data-ng-model="agent.lstCountry"
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
-									<option hidden value="" selected>Select</option>
+									<option value="" selected>Select</option>
 									<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -569,7 +569,7 @@
 										class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
 										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
-										<option hidden value="" selected>Select Claim Type</option>
+										<option value="" selected>Select Claim Type</option>
 										<option value="594896">New</option>
 										<option value="594897">Refile</option>
 									</select>
@@ -1200,7 +1200,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Yes</option>
 											<option value="1502">No</option>
 										</select>
@@ -1363,7 +1363,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Yes</option>
 											<option value="1502">No</option>
 										</select>
