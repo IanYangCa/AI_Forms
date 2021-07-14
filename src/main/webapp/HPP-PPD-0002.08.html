@@ -332,7 +332,7 @@
 								class="form-control" id="submission_isSmallBusiness" size="1"
 								name="submission_isSmallBusiness" required
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
-								<option hidden value="">sélectionner</option>
+								<option value="">sélectionner</option>
 								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -348,7 +348,7 @@
 								class="required">(obligatoire)</strong></label> 
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
-								<option hidden value="">sélectionner</option>
+								<option value="">sélectionner</option>
 								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
