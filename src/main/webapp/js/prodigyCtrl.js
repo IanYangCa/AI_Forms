@@ -1,0 +1,690 @@
+var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
+formApp.directive('customAutofocus', function($timeout) {
+	  return {
+		    restrict: 'A',
+		    link: function(scope, element, attrs) {
+		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
+			        $timeout(function() {
+			            element[0].focus();
+			         }, 0);
+		    	}
+		      }
+		    };
+
+});
+formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
+		return {
+			restrict: 'A',
+			controller: function($scope) 
+			{
+				var language = $("html").attr("lang");
+				if(language=="en")
+				{
+					$scope.formTitle="PRODigy Form Phase I English";
+					$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
+					$scope.sectionNumber="- Section 9";
+					$scope.uploadSideBtnMsg="Incident Report for Consumer";
+					$scope.howToViewFormHeader="Viewing or editing a previously saved Incident Report for Consumer";
+					$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
+					$scope.saveViewMainTitle1="Save a copy of your report";
+					$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
+					$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
+					$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer) BEFORE you upload your information file.';
+					$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Consumer, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
+					$scope.formIdentifierVal="CPS-SPC-0001.08.C";
+					$scope.lstSubmitOption=$scope.lstSubmitOptions;
+					$scope.lstDocumentTypes=$scope.lstDocumentTypes;
+					$scope.DocumentsTitle="Upload documents and photos";
+					$scope.DocumentsSubText="More information, like photos of the incident or the product’s packaging, can help us identify the product and process your report."; //PRODigy
+					$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+					$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+					$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
+				    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
+				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
+				    $scope.title="Title";
+				    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot to upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
+				}
+				else if(language=="fr")
+				{
+					$scope.formTitle="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs";
+					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
+					$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
+					$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d\'incident pour consommateur préalablement sauvegardé";
+					$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
+					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
+					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
+					$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
+					$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
+					$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
+					$scope.formIdentifierVal="CPS-SPC-0002.08.C";
+					$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
+					$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
+					$scope.DocumentsTitle="Documents et images - Section 7";
+					$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
+					$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
+					$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+					$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
+				  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Numéro de formulaire "+  $scope.formIdentifierVal+ ".";
+				    $scope.alertMsg2_post = "";
+				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
+				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
+				    $scope.title="Titre";
+				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
+				}
+			}
+		}
+		});
+
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+	$scope.isSubmitProcessing = false;
+	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
+	$scope.caseNoTemp=mapLstNo["caseNo"];
+	$scope.formIdTemp=mapLstNo["formId"];
+	$scope.language = $( "html" ).attr("lang");
+	$scope.isNotStart = true;
+	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
+	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+
+	$scope.report = {};
+	$scope.submission={};
+	$scope.form={};
+	//TODO test only
+	$scope.form.date = (new Date()).toISOString().substring(0,10);
+	$scope.form.assignCaseNo = '2021-000001';
+	$scope.form.submissionNo = '2021-06-17-000001';
+	//TODO end
+	$scope.start = '';
+	$scope.submitter={}; 
+	$scope.product={};
+	$scope.productLabel={};
+	$scope.whereGotPrdct={};
+
+	$scope.incident = {};
+	$scope.incident.affectedPersons = {};
+	$scope.incident.affectedPersons.affectedPerson = [{"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""}];
+	$scope.incident.totalAffectedPersons = {};
+	$scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.affectedPerson.length;
+
+	$scope.exportSections = ['form',
+		'report',
+		'submission',
+		'submitter',
+		'incident',
+		'product',
+		'productLabel',
+		'whereGotPrdct',
+		'documents',
+		'admin'
+		];
+	$scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+		{'section': 'report', 'fields': [{'name': 'start'}]}, 
+		{'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+		{'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
+		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+
+	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08.C";
+
+	$scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
+
+	$scope.lstRelationshipTypes = [
+		{"id": "545696", "name": "My Child"},
+		{"id": "545699", "name": "No Relationship"},
+		{"id": "546551", "name": "Other"},
+		{"id": "546552", "name": "My parent, spouse or other relative"},
+		{"id": "546553", "name": "Myself"}
+		];
+
+	$scope.lstRelationshipTypesF = [
+		{"id": "545696", "name": "Mon enfant"},
+		{"id": "545699", "name": "Aucune relation"},
+		{"id": "546551", "name": "Autre"},
+		{"id": "546552", "name": "Mon parent, conjoint, ou autre personne apparentée"},
+		{"id": "546554", "name": "Déposant"}
+		];
+
+	$scope.lstIncidentType = [
+		{"id": "52121", "name": "Death"},
+		{"id": "52123", "name": "Injury"},
+		{"id": "52128", "name": "No Injury"}
+		];
+
+	$scope.lstIncidentTypeF = [
+		{"id": "52121", "name": "Mort"},
+		{"id": "52123", "name": "Blessure"},
+		{"id": "52128", "name": "Incident sans dommage"}
+		];
+
+	$scope.lstInjury = [
+		{"id":"52138", "name":"Bruise"},
+		{"id":"52139", "name":"Burn"},
+		{"id":"52141", "name":"Cut"},
+		{"id":"511050", "name":"Irritation or allergic reaction"},
+		{"id":"52158", "name":"Other"},
+		{"id":"52153", "name":"Poisoning"},
+		{"id":"640901", "name":"Unknown"}
+		];
+
+	$scope.lstInjuryF = [
+		{"id":"52138", "name":"Ecchymose"},
+		{"id":"52139", "name":"Brûlure"},
+		{"id":"52141", "name":"Coupe"},
+		{"id":"511050", "name":"Irritation ou réaction allergique"},
+		{"id":"52158", "name":"Autre  ou  non spécifié"},
+		{"id":"52153", "name":"Empoisonnement"},
+		{"id":"640901", "name":"Inconnue"}
+		];
+
+	$scope.lstTreatment = [
+		{"id": "52303", "name": "Family Doctor"},
+		{"id": "52300", "name": "First aid or over the counter drugs"},
+		{"id": "52304", "name": "Emergency Department"},
+		{"id": "52305", "name": "Hospital Admission"},
+		{"id": "52299", "name": "None"},
+		{"id": "52307", "name": "Other"},
+		{"id": "52308", "name": "Unknown"}
+		];
+
+	$scope.lstTreatmentF = [
+		{"id": "52303", "name": "Médecin de famille"},
+		{"id": "52300", "name": "Premiers soins ou médicaments en vente libre"},
+		{"id": "52304", "name": "Département d'urgence"},
+		{"id": "52305", "name": "Admission à l'hôpital"},
+		{"id": "52299", "name": "Aucun"},
+		{"id": "52307", "name": "Autre"},
+		{"id": "52308", "name": "Inconnu"}
+		];
+
+	$scope.lstBodyCategory = [
+		{"id": "640902", "name": "Upper body"},
+		{"id": "640903", "name": "Lower body"},
+		{"id": "51592", "name": "Internal"},
+		{"id": "51581", "name": "Multiple parts of the body"},
+		{"id": "51582", "name": "All parts of the body"},
+		{"id": "51597", "name": "Unknown"}
+	];
+	$scope.lstBodyCategoryF = [
+		{"id": "640902", "name": "Haut du corps"},
+		{"id": "640903", "name": "Bas du corps"},
+		{"id": "51592", "name": "Interne"},
+		{"id": "51581", "name": "Multiples parties du corps"},
+		{"id": "51582", "name": "Toutes les parties du corps"},
+		{"id": "51597", "name": "Pas enregistré"}
+	];
+
+	$scope.lstBodyPart = [
+		{"id": "51583", "name": "Ankle", "part": "lowerBody"},
+		{"id": "51584", "name": "Arm", "part": "upperBody"},
+		{"id": "51585", "name": "Ear", "part": "upperBody"},
+		{"id": "51586", "name": "Elbow", "part": "upperBody"},
+		{"id": "51587", "name": "Eyeball", "part": "upperBody"},
+		{"id": "51588", "name": "Face", "part": "upperBody"},
+		{"id": "51589", "name": "Finger", "part": "upperBody"},
+		{"id": "51590", "name": "Foot", "part": "lowerBody"},
+		{"id": "51591", "name": "Hand", "part": "upperBody"},
+		{"id": "51593", "name": "Knee", "part": "lowerBody"},
+		{"id": "51594", "name": "Leg", "part": "lowerBody"},
+		{"id": "51595", "name": "Mouth", "part": "upperBody"},
+		{"id": "51596", "name": "Neck", "part": "upperBody"},
+		{"id": "51598", "name": "Pubic Region", "part": "lowerBody"},
+		{"id": "51599", "name": "Shoulder", "part": "upperBody"},
+		{"id": "51600", "name": "Toe", "part": "lowerBody"},
+		{"id": "51601", "name": "Trunk", "part": "upperBody"},
+		{"id": "51602", "name": "Wrist", "part": "upperBody"}
+
+		];
+
+	$scope.lstBodyPartF = [
+		{"id": "51583", "name": "Cheville", "part": "lowerBody"},
+		{"id": "51584", "name": "Bras", "part": "upperBody"},        
+		{"id": "51585", "name": "Oreille", "part": "upperBody"},
+		{"id": "51586", "name": "Coude", "part": "upperBody"},
+		{"id": "51587", "name": "Globe oculaire", "part": "upperBody"},
+		{"id": "51588", "name": "Visage", "part": "upperBody"},
+		{"id": "51589", "name": "Doigt", "part": "upperBody"},
+		{"id": "51590", "name": "Pied", "part": "lowerBody"},
+		{"id": "51591", "name": "Main", "part": "lowerBody"},
+		{"id": "51593", "name": "Genou", "part": "lowerBody"},
+		{"id": "51594", "name": "Jambe", "part": "lowerBody"},
+		{"id": "51595", "name": "Bouche", "part": "upperBody"},
+		{"id": "51596", "name": "Cou", "part": "upperBody"},
+		{"id": "51598", "name": "Région pubienne", "part": "lowerBody"},
+		{"id": "51599", "name": "Épaule", "part": "upperBody"},
+		{"id": "51600", "name": "Orteil", "part": "lowerBody"},
+		{"id": "51601", "name": "Tronc", "part": "upperBody"},
+		{"id": "51602", "name": "Poignet", "part": "upperBody"}
+		];
+	
+	$scope.lstNoInjury = [
+		{"id": "52124", "name": "Product Defect"},
+		{"id": "52127", "name": "Property Damage"},
+		{"id": "52125", "name": "Incorrect/Insufficient Information"}
+	];
+	$scope.lstNoInjuryF = [
+		{"id": "52124", "name": "Défectuosité du produit"},
+		{"id": "52127", "name": "Dommages matériaux"},
+		{"id": "52125", "name": "Information inexacte ou insuffisante"}
+	];
+	
+	$scope.lstReleaseInfo = [
+		{"id": "1501", "name": "Yes"},
+		{"id": "1502", "name": "No"}
+		];
+
+	$scope.lstReleaseInfoF = [
+		{"id": "1501", "name": "Oui"},
+		{"id": "1502", "name": "Non"}
+		];
+
+	$scope.lstStartFor = [
+		{"id": "NEW", "name": "Submit a new report"},
+		{"id": "UPDATE", "name": "Update a case"},
+		{"id": "VIEW", "name": "View a saved report"}
+	];
+	$scope.lstStartForFr = [
+		{"id": "NEW", "name": "fr_Submit a new report"},
+		{"id": "UPDATE", "name": "fr_Update a case"},
+		{"id": "VIEW", "name": "fr_View a saved report"}
+	]
+
+	$scope.lstIncidentReportedTo = [
+		{"id": "52428", "name": "Manufacturer"},
+		{"id": "52429", "name": "Retail store"},
+		{"id": "52427", "name": "Did not report"}
+		];
+
+	$scope.lstIncidentReportedToF = [
+		{"id": "52428", "name": "Fabricant"},
+		{"id": "52429", "name": "Détaillant"},
+		{"id": "52427", "name": "fr_Did not report"}
+		];
+
+	$scope.lstAwarePrograms = [
+		{"id": "941", "name": "Other"},
+		{"id": "937", "name": "Health Canada Website"},
+		{"id": "939", "name": "Health Care Professional"},
+		{"id": "938", "name": "Other Web Search"},
+		{"id": "940", "name": "Public Promotion e.g. Teddybear Picnic"}
+		];
+
+	$scope.lstAwareProgramsF = [
+		{"id": "941", "name": "Autre"},
+		{"id": "937", "name": "Site Web de Santé Canada"},
+		{"id": "939", "name": "Professionnel de la santé"},
+		{"id": "938", "name": "Recherche sur un autre site Web"},
+		{"id": "940", "name": "Activité de promotion publique"}
+		];
+
+	$scope.lstPrdctFrmWhmConsumer = [
+		{"id":"640905", "name":"Online"},
+		{"id":"640906", "name":"In-person"},
+		{"id":"52400", "name":"Received as a gift or promotional item"},
+		{"id":"52402", "name":"Other"}
+		];
+
+	$scope.lstPrdctFrmWhmConsumerF = [
+		{"id":"640905", "name":"En ligne"},
+		{"id":"640906", "name":"En personne"},
+		{"id":"52400", "name":"Reçu comme cadeau ou article promotionnel"},
+		{"id":"52402", "name":"Autre"},
+		];
+
+	$scope.lstProdNewUsed= [
+	    {"id": "52397", "name": "Purchased new"},                
+	    {"id": "640907", "name": "Purchased used"}
+	];
+	$scope.lstProdNewUsedF= [
+	    {"id": "52397", "name": "Achat neuf"},                
+	    {"id": "640907", "name": "Acheté utilise"}
+	];
+	$scope.lstDocumentTypesFd= [
+	    {"id": "531067", "name": "Response to Deficiency"},                
+	    {"id": "531068", "name": "Submission Package"}
+	];
+
+	$scope.canadaProvinces = {
+			'A':{'en':'Newfoundland and Labrador','fr':'Terre-Neuve-et-Labrador'},
+			'B':{'en':'Nova Scotia','fr':'Nouvelle-Écosse'},
+			'C':{'en':'Prince Edward Island','fr':'Île-du-Prince-Édouard'},
+			'E':{'en':'New Brunswick','fr':'Nouveau-Brunswick'},
+			'G':{'en':'Quebec','fr':'Québec'}, 'H':{'en':'Quebec','fr':'Québec'}, 'J':{'en':'Quebec','fr':'Québec'},
+			'K':{'en':'Ontario','fr':'Ontario'},'L':{'en':'Ontario','fr':'Ontario'},'M':{'en':'Ontario','fr':'Ontario'},'N':{'en':'Ontario','fr':'Ontario'}, 'P':{'en':'Ontario','fr':'Ontario'},
+			'R':{'en':'Manitoba','fr':'Manitoba'},
+			'S':{'en':'Saskatchewan','fr':'Saskatchewan'},
+			'T':{'en':'Alberta','fr':'Alberta'},
+			'V':{'en':'British Columbia','fr':'Colombie-Britannique'},
+			'X':{'en':'Nunavut','fr':'Nunavut'},
+			'Y':{'en':'Yukon','fr':'Yukon'}
+			};
+	$scope.usaStates = [
+				{'from':35004, 'to':36925, 'en':'Alabama','fr':'Alabama'},
+				{'from':99501, 'to':99950, 'en':'Alaska','fr':'Alaska'},
+				{'from':85001, 'to':86556, 'en':'Arizona','fr':'Arizona'},
+				{'from':71601, 'to':72959, 'en':'Arkansas','fr':'Arkansas'},
+				{'from':90189, 'to':90189, 'en':'California','fr':'Californie'},
+				{'from':90001, 'to':90103, 'en':'California','fr':'Californie'},
+				{'from':90201, 'to':90202, 'en':'California','fr':'Californie'},
+				{'from':90209, 'to':90213, 'en':'California','fr':'Californie'},
+				{'from':90220, 'to':96162, 'en':'California','fr':'Californie'},
+				{'from':80001, 'to':81658, 'en':'Colorado','fr':'Colorado'},
+				{'from':06001, 'to':06928, 'en':'Conneticut','fr':'Conneticut'},
+				{'from':19701, 'to':19980, 'en':'Deleware','fr':'Deleware'},
+				{'from':96941, 'to':96944, 'en':'Federated States of Micronesia','fr':'États fédérés de Micronésie'},
+				{'from':32003, 'to':34997, 'en':'Florida','fr':'Floride'},
+				{'from':30002, 'to':31999, 'en':'Georgia','fr':'Géorgie'},
+				{'from':39813, 'to':39901, 'en':'Georgia','fr':'Géorgie'},
+				{'from':96910, 'to':96910, 'en':'Guam','fr':'Guam'},
+				{'from':96931, 'to':96931, 'en':'Guam','fr':'Guam'},
+				{'from':96701, 'to':96898, 'en':'Hawaii','fr':'Hawaï'},
+				{'from':83201, 'to':83887, 'en':'Idaho','fr':'Idaho'},
+				{'from':60001, 'to':62999, 'en':'Illinois','fr':''},
+				{'from':46001, 'to':47997, 'en':'Indiana','fr':''},
+				{'from':50001, 'to':52809, 'en':'Iowa','fr':''},
+				{'from':66002, 'to':67954, 'en':'Kansas','fr':''},
+				{'from':40003, 'to':42788, 'en':'Kentucky','fr':''},
+				{'from':70001, 'to':71497, 'en':'Lousiana','fr':'Louisiane'},
+				{'from':03901, 'to':04992, 'en':'Maine','fr':'Maine'},
+				{'from':96950, 'to':96950, 'en':'Northern Mariana Islands','fr':'Îles Mariannes du Nord'},
+				{'from':96960, 'to':96960, 'en':'Marshall Islands','fr':'Îles Marshall'},
+				{'from':96970, 'to':96970, 'en':'Marshall Islands','fr':'Îles Marshall'},
+				{'from':00801, 'to':00804, 'en':'Virgin Islands','fr':'Îles Vierges'},
+				{'from':20588, 'to':21930, 'en':'Maryland','fr':'Maryland'},
+				{'from':01001, 'to':02791, 'en':'Massachusetts','fr':'Massachusetts'},
+				{'from':05501, 'to':05501, 'en':'Massachusetts','fr':'Massachusetts'},
+				{'from':05544, 'to':05544, 'en':'Massachusetts','fr':'Massachusetts'},
+				{'from':48001, 'to':49971, 'en':'Michigan','fr':'Michigan'},
+				{'from':55001, 'to':56763, 'en':'Minnesota','fr':'Minnesota'},
+				{'from':38601, 'to':39776, 'en':'Mississippi','fr':'Mississippi'},
+				{'from':63001, 'to':65899, 'en':'Missouri','fr':'Missouri'},
+				{'from':59001, 'to':59937, 'en':'Montana','fr':'Montana'},
+				{'from':68001, 'to':69367, 'en':'Nebraska','fr':'Nebraska'},
+				{'from':88901, 'to':89883, 'en':'Nevada','fr':'Nevada'},
+				{'from':03031, 'to':03897, 'en':'New Hampshire','fr':'New Hampshire'},
+				{'from':07001, 'to':08989, 'en':'New Jersey','fr':'New Jersey'},
+				{'from':87001, 'to':88439, 'en':'New Mexico','fr':'Nouveau-Mexique'},
+				{'from':00501, 'to':00544, 'en':'New York','fr':'New York'},
+				{'from':06390, 'to':06390, 'en':'New York','fr':'New York'},
+				{'from':10001, 'to':14925, 'en':'New York','fr':'New York'},
+				{'from':27006, 'to':28909, 'en':'North Carolina','fr':'Caroline du Nord'},
+				{'from':58001, 'to':58856, 'en':'North Dakota','fr':'Dakota du Nord'},
+				{'from':43001, 'to':45999, 'en':'Ohio','fr':'Ohio'},
+				{'from':73001, 'to':74966, 'en':'Oklahoma','fr':'Oklahoma'},
+				{'from':97001, 'to':97920, 'en':'Oregon','fr':'Oregon'},
+				{'from':15001, 'to':19640, 'en':'Pennsylvania','fr':'Pennsylvanie'},
+				{'from':00601, 'to':00988, 'en':'Puerto Rico','fr':'Puerto Rico'},
+				{'from':02801, 'to':02940, 'en':'Rhode Island','fr':'Rhode Island'},
+				{'from':29001, 'to':29945, 'en':'South Carolina','fr':'Caroline du Sud'},
+				{'from':57001, 'to':57799, 'en':'South Dakota','fr':'Dakota du Sud'},
+				{'from':37010, 'to':38589, 'en':'Tennessee','fr':'Tennessee'},
+				{'from':73301, 'to':79999, 'en':'Texas','fr':'Texas'},
+				{'from':88510, 'to':88595, 'en':'Texas','fr':'Texas'},
+				{'from':84001, 'to':84791, 'en':'Utah','fr':'Utah'},
+				{'from':05001, 'to':05907, 'en':'Vermont','fr':'Vermont'},
+				{'from':20101, 'to':24658, 'en':'Virginia','fr':'Virginie'},
+				{'from':98001, 'to':99403, 'en':'Washington','fr':'Washington'},
+				{'from':20001, 'to':20599, 'en':'District of Columbia','fr':'District de Colombie'},
+				{'from':56901, 'to':56999, 'en':'District of Columbia','fr':'District de Colombie'},
+				{'from':24701, 'to':26886, 'en':'West Virginia','fr':'Virginie-Occidentale'},
+				{'from':53001, 'to':54990, 'en':'Wisconsin','fr':'Wisconsin'},
+				{'from':82001, 'to':83414, 'en':'Wyoming ','fr':'Wyoming'}
+	];
+	$scope.checkPoint = function(){
+		console.log("check me");
+	}
+	$scope.checkValueEq = function(v1, v2){
+		return v1 == v2;
+	}
+	$scope.submitStart = function(){
+   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+   			$('#startReport').addClass('hide');
+   			initialProgressBar();
+   			$scope.isNotStart = false;
+   			$scope.$apply();
+   	 	};
+	}
+	$scope.populateRadioBtn = function(value, fieldToPath){
+		commonCtrlMethods.populateObjectPropertyByValue(value, fieldToPath, $scope);
+		$scope.$apply();
+	}
+	$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, attrName) {
+		var names = attrName.split('_');
+		$scope.incidentPersonIdx = Number(names[names.length -1]);
+		$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
+		if(valueFrom != "52121" && valueFrom != "52123"){
+			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
+			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
+			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
+		}
+		commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
+		$scope.$apply();
+	};
+	$scope.populatePersonOtherTypeByRadioBtn = function (value, valueTo) {
+		$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx][valueTo] = value;
+		$scope.$apply();
+	};
+	
+	$scope.addAffectedPerson = function () {
+		var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
+		$scope.incident.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
+	};
+	$scope.deleteAffectedPerson = function (index) {
+		$scope.incident.affectedPersons.affectedPerson.splice(index, 1);
+		var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
+		var myEl = document.getElementById('incident_incidentDescription_'+(index-1));
+		var angularEl = angular.element(myEl);
+		angularEl.focus();
+	};
+	
+	$scope.exportModel = function () {
+		$scope.saveHiddenFieldValues();
+		var xmlDoc = commonCtrlMethods.submitFormData(
+				$scope.exportSections,
+				$scope.exportExclusions,
+				$scope.nameSpace, $scope, $http);
+	};
+
+    $scope.submitForm = function() {
+   	 	$("#hcform").data("validator").settings.submitHandler = function () {
+   	 		$scope.exportModel();
+   	 	};
+    };
+	$scope.saveHiddenFieldValues = function()
+	{
+		var formIdentifier="";
+		var instructions="";
+		var language = $("html").attr("lang");
+		var languageId;     	 	
+		if (language == "en")
+		{ 
+			languageId = 512051;
+			formIdentifier="CPS-SPC-0001.08.C";
+			instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/CPS-SPC-0001.08.C.html and go to the final section to load the form.";
+		} 
+		else
+		{  
+			languageId = 512052;
+			formIdentifier="CPS-SPC-0002.08.C";
+			instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0002.08.C.html et allez à la dernière section pour charger le formulaire.";
+		}
+		$scope.form.instructions=instructions;
+		$scope.form.formIdentifier=formIdentifier;
+		$scope.form.formLang=languageId;
+		$scope.submission.prgrmId=1;
+		$scope.submission.lkpCaseTypeId=51605;
+		$scope.submission.subjectDefId=1; 
+		$scope.submission.lkpSubmissionTypeId=1531;
+		$scope.report.lkpPurposeId=545629;
+		$scope.submitter.lkpContactContextId=51746;
+		$scope.productLabel.lkpContactContextId=51765;
+	}
+	$scope.populatePropertyByValue= function (value, valueTo) {
+		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
+	};
+
+	$scope.storeDocument = function (files) {
+		$scope.noDocumentType="1";
+
+		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
+			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+
+			// Start: handle adding/removing documents  
+			$scope.fileCheckingError=[{'errorMessage':''}];
+			$scope.fileSuccessMessage={'successMessage':''};
+			$scope.totalFileSize={'size':0};
+			$scope.filesRejected=[{'filename':''}];
+			$scope.documents={};
+			$scope.documents.document=[];
+			$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+					$scope.totalFileSize,$scope.documents.document,
+					selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
+					'admin_lkpHowAwareIncdtId');}
+
+			$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
+					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+					'admin_lkpHowAwareIncdtId');}
+
+			// End: handle adding/removing documents.
+
+			//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+			$scope.formDataChange = function() {
+				if($scope.start == 'VIEW') return;
+				var language = $( "html" ).attr("lang");
+
+				$scope.saveHiddenFieldValues();
+				for(var i = 0 ; i < $scope.incident.affectedPersons.affectedPerson.length; i++){
+					if($scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
+							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
+							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
+						$scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
+					}
+				}
+				commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
+						$scope.exportExclusions,
+						$scope.nameSpace, $scope);
+				
+			};
+			$scope.importFormData = function() {
+				commonCtrlMethods.formDataImport($scope);
+			};
+
+			$scope.saveAndOrShowDoc=function(href,filename)
+			{
+				return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
+			};
+			$scope.updateCountryProvince = function(part){
+				var tempCode = angular.uppercase($scope[part]['postalCode']);
+				if(validatePostalCode(tempCode) == 'CA'){
+//					$scope.whereGotPrdct.country = 'Canada';
+					commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
+//					$scope.whereGotPrdct.lstProvince = $scope.canadaProvinces[tempCode.substr(0,1)][$scope.language];
+					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
+					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.provinceRegion', $scope);
+					return ;
+				}
+				if(validateZipCode(tempCode) == 'USA'){
+//					$scope.whereGotPrdct.country = 'United States';
+					commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+					var zipcode = tempCode.substr(0,5);
+					for(var i = 0; i < $scope.usaStates.length; i++){
+						if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
+							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.lstState', $scope);
+							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.provinceRegion', $scope);
+							return;
+						}
+					}
+				}
+				$scope.whereGotPrdct.country = 'Other';
+				
+			}
+
+}]);
+
+
+formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $http, $timeout, commonCtrlMethods) {
+    $scope.submitFormStep1 = function() {
+//    	if( this.hcformStep1.$invalid){
+//    		return false;
+//    	}
+   	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
+   	 		gotoNext();
+   	 	};
+   	 	
+    	return false;
+    };
+
+}]);
+
+formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $http, $timeout, commonCtrlMethods) {
+    $scope.submitFormStep2 = function() {
+   	 	$("#hcformStep2").data("validator").settings.submitHandler = function () {
+   	 		gotoNext();
+   	 	};
+    	return true;
+    };
+    $scope.gotoPrevious2 = function() {
+    	gotoPrevious();
+    };
+}]);
+
+formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $http, $timeout, commonCtrlMethods) {
+    $scope.submitFormStep3 = function() {
+   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
+   	 		gotoNext();
+   	 	};
+    	return true;
+    };
+    $scope.gotoPrevious3 = function() {
+    	gotoPrevious();
+    };
+
+}]);
+
+formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $http, $timeout, commonCtrlMethods) {
+    $scope.submitFormStep4 = function() {
+   	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
+   	 		gotoNext();
+   	 		$("#progressbar").hide();
+   	 	};
+    	return true;
+    };
+    $scope.gotoPrevious4 = function() {
+    	gotoPrevious();
+    };
+}]);
+
+//Postal code validation
+function validatePostalCode(code){
+	if( /^(?!.*[DFIOQU])[A-VXY][0-9][A-Z] ?[0-9][A-Z][0-9]$/.test(code)){
+		return 'CA';
+	}
+	return 'OTHER';
+}
+
+//ZIP code validation
+function validateZipCode(code){
+	if( /(^\d{5}$)|(^\d{5}-\d{4}$)/.test(code)){
+		return 'USA';
+	}
+	return 'OTHER';
+}
+
+window.onbeforeunload = function (event) {
+	var message = 'Sure you want to leave?';
+	if (typeof event == 'undefined') {
+		event = window.event;
+	}
+	if (event) {
+		event.returnValue = message;
+	}
+	return message;
+};
