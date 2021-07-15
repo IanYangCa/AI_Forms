@@ -435,7 +435,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.formTitle="Enquiry Form";
 				$scope.submitTitleInsertVal="How to submit your Enquiry - Section 5";
 				$scope.sectionNumber="- Section 5";
-				//$scope.uploadSideBtnMsg="Enquiry Form";
+				$scope.uploadSideBtnMsg="Enquiry Form";
 				$scope.howToViewFormHeader="Viewing or editing a previously saved Enquiry Form";
 				$scope.howToSaveFormHeader="Saving your Enquiry Form";
 				//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
@@ -472,7 +472,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.formTitle="Formulaire de demande d'information";
 				$scope.submitTitleInsertVal="Comment soumettre votre formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
-				//$scope.uploadSideBtnMsg="Formulaire de demande d'information";
+				$scope.uploadSideBtnMsg="Formulaire de demande d'information";
 				$scope.howToViewFormHeader="Consulter ou modifier un formulaire de demande d'information";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
 				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire de demande d'information - Section 6";
@@ -2588,7 +2588,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg5 + message + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     						}
@@ -2597,7 +2597,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
     							alert(alertMsg4 + message);
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     						}
@@ -2608,7 +2608,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
 					}
@@ -2966,7 +2966,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								alert(alertMsg2); // error in the above
 								// string(in this case,yes)!
     						} else {
-								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
@@ -2980,7 +2980,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
 							alert(alertMsg2);
 						} else {
-							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
 							scope.skipTo = 2;
@@ -2993,7 +2993,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true  ]);
 					}
