@@ -106,19 +106,10 @@
 					<small>To use this form you must identify for which Health Canada Program this enquiry is intended for and the type of enquiry:
 					</small>
 				</p>
-						Consumer Product Safety
-						<ul>
-						<li><small>Includes cosmetics and consumer products such as toys and clothes, household appliances and furniture, sporting goods, etc.</small></li>
-						</ul> 
 						Food Directorate
 						<ul>
-						<li><small>General Food Enquiry - For general questions or concerns related to foods that are currently sold in Canada</small></li>
-						<li><small>Pre-Market Food Submission Enquiry - For questions related to submissions to the Food Directorate (e.g. food additives, infant formulas, human milk fortifiers, novel foods, supplemented foods, caffeinated energy drinks, foods for special dietary use, etc.). Questions will be send to the Submission Management and Information Unit (SMIU).</small></li>
+						<li><small>Pre-market Food Submission Enquiry - For questions related to submissions to the Food Directorate (e.g. food additives, infant formulas, human milk fortifiers, novel foods, supplemented foods, caffeinated energy drinks, foods for special dietary use, etc.). Questions will be send to the Submission Management and Information Unit (SMIU).</small></li>
 						</ul>					
-						Workplace Hazardous Products
-						<ul>
-						<li><small>Includes hazard classification, cautionary labelling of containers, the provision of (material) safety data sheets ((M)SDSs) and worker education and training programs.</small></li>
-						</ul>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -144,9 +135,6 @@
 									<option value="">Select Program</option>
 									<option data-ng-repeat="obj in lstProgrammeIdFood"
 										data-ng-show="submission.prgrmId==2"
-										value="{{obj.id}}">{{obj.name}}</option>
-									<option data-ng-repeat="obj in lstProgrammeIdOther"
-										data-ng-show="(submission.prgrmId==1 || submission.prgrmId==6)"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>

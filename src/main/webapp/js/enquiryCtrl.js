@@ -401,16 +401,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1", "name": "La valeur du Programme a changé, donc la valeur du champ type de document a été réinitialisée. Veuillez sélectionner un type de document.", "title":"AVERTISSEMENT"},
 		{"id": "2", "name": "Veuillez sélectionner un programme.", "title":"AVERTISSEMENT"}]; 
 
-	$scope.lstPrograms= [
-		{"id": "1", "name": "Consumer Product Safety"},      
-		{"id": "2", "name": "Food Directorate"},
-		{"id": "6", "name": "Workplace Hazardous Products"}
+	$scope.lstPrograms= [  
+		{"id": "2", "name": "Food Directorate"}
 		];
 
 	$scope.lstProgramsF= [
-		{"id": "2", "name": "Direction des aliments"},
-		{"id": "6", "name": "Produits dangereux en milieu de travail"},
-		{"id": "1", "name": "Sécurité des produits de consommation"}
+		{"id": "2", "name": "Direction des aliments"}
 		];
 
 	$scope.lstReleaseInfo= [
@@ -435,92 +431,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 
 	$scope.lstProgrammeIdFood= [
-		{"id": "644951", "name": "General Food Enquiry"},
-		{"id": "644950", "name": "Pre-Market Food Submission Enquiry"}
+		{"id": "644950", "name": "Pre-market Food Submission Enquiry"}
 		];
 
-	$scope.lstProgrammeIdOther= [
-		{"id": "629904", "name": "Classification"},   
-		{"id": "629905", "name": "Customs Decision Follow-up"},                
-		{"id": "629906", "name": "Incident"},
-		{"id": "629907", "name": "Information"},
-		{"id": "629908", "name": "Laboratory Test Methods"},
-		{"id": "629909", "name": "Other"},
-		{"id": "629910", "name": "Recalls"},
-		{"id": "629911", "name": "Regulatory Requirements/Standards"},
-		{"id": "629912", "name": "Request for Booth"},
-		{"id": "629913", "name": "Request for Presentation"},
-		{"id": "629914", "name": "Request for Publications"}
-		];
 
 	$scope.lstProgrammeIdFoodF= [
-		{"id": "644951", "name": "Demande de renseignements généraux sur les aliments"},
 		{"id": "644950", "name": "Demande de renseignements sur les soumissions préalables à la mise en marché des aliments"}
 		];
 
-	$scope.lstProgrammeIdOtherF= [
-		{"id": "629904", "name": "Classification"},   
-		{"id": "629905", "name": "Suivi de douanes"},                
-		{"id": "629906", "name": "Incident"},
-		{"id": "629907", "name": "Information"},
-		{"id": "629908", "name": "Méthode d'essai en laboratoire"},
-		{"id": "629909", "name": "Autre"},
-		{"id": "629910", "name": "Rappel"},
-		{"id": "629911", "name": "Exigence réglementaire / norme"},
-		{"id": "629912", "name": "Demande de kiosque"},
-		{"id": "629913", "name": "Demande de présentation"},
-		{"id": "629914", "name": "Demande de publication"}
-		];
-
-	$scope.lstDocumentTypesProductSafety= [                     
-		{"id": "52023", "name": "Correspondence"},
-		{"id": "520067", "name": "Cosmetic Notification"},
-		{"id": "52027", "name": "Distribution Records (S13)"},
-		{"id": "52030", "name": "Evidence of Safety"},
-		{"id": "52052", "name": "Image - Incident"},
-		{"id": "52053", "name": "Image - Location"},
-		{"id": "52054", "name": "Image - Product"},
-		{"id": "52055", "name": "Import Information"},
-		{"id": "52056", "name": "Incident Report - Consumer"},
-		{"id": "52057", "name": "Incident Report - Industry"},
-		{"id": "52060", "name": "Label - Marketplace"},                
-		{"id": "52061", "name": "Label - Text"},
-		{"id": "52020", "name": "Product Advertisement"},    
-		{"id": "52069", "name": "Product Specifications"},
-		{"id": "52070", "name": "Proof of Accreditation"},
-		{"id": "52071", "name": "Proof of Certification"},
-		{"id": "52072", "name": "Proof of Standards Compliance"},
-		{"id": "52074", "name": "Recall - Foreign"},
-		{"id": "52086", "name": "Storage Information"},
-		{"id": "52087", "name": "Test data"},
-		{"id": "52088", "name": "Transport Information"},
-		{"id": "52089", "name": "Other Documents"}
-		];
-
-	$scope.lstDocumentTypesProductSafetyF= [  	     
-		{"id": "52023", "name": "Correspondance"},
-		{"id": "520067", "name": "Déclaration de cosmétique"},
-		{"id": "52087", "name": "Données d'essai"},
-		{"id": "52027", "name": "Dossiers de distribution (S13)"},
-		{"id": "52060", "name": "Étiquette - Marché"},                
-		{"id": "52061", "name": "Étiquette - Texte"},       
-		{"id": "52086", "name": "Information sur le stockage"},
-		{"id": "52088", "name": "Information sur le transport"},
-		{"id": "52055", "name": "Information sur l'importation"},
-		{"id": "52052", "name": "Image - Incident"},
-		{"id": "52053", "name": "Image - Localisation"},
-		{"id": "52054", "name": "Image - Produit"},
-		{"id": "52070", "name": "Preuve d'accréditation"},
-		{"id": "52030", "name": "Preuve d'innocuité"},
-		{"id": "52071", "name": "Preuve de certification"},
-		{"id": "52072", "name": "Preuve de conformité aux normes"},
-		{"id": "52020", "name": "Publicité sur le produit"},
-		{"id": "52074", "name": "Rappel - Affaires Étrangères"},
-		{"id": "52056", "name": "Rapport d'incident - Consommateur"},
-		{"id": "52057", "name": "Rapport d'incident - Industrie"},      
-		{"id": "52069", "name": "Spécifications du produit"}, 
-		{"id": "52089", "name": "Autres documents"}
-		]; 
 
 	$scope.lstDocumentTypesFood= [
 		{"id": "52023", "name": "Correspondence"},                
@@ -530,97 +448,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstDocumentTypesFoodF= [
 		{"id": "52023", "name": "Correspondance"},                
 		{"id": "52089", "name": "Autres documents"}
-		];
-
-	$scope.lstDocumentTypesHealthProducts= [
-		{"id": "545688", "name": "Consolidated Recall Report"},
-		{"id": "52023", "name": "Correspondence"},
-		{"id": "538291", "name": "Image"},
-		{"id": "542564", "name": "Image - Product Label"},
-		{"id": "548669", "name": "Lab Analysis"},         
-		{"id": "538292", "name": "Letter"},
-		{"id": "52020", "name": "Product Advertisement"},   
-		{"id": "545598", "name": "Recall Communication"},
-		{"id": "545689", "name": "Recall Distribution Information"},
-		{"id": "545599", "name": "Recall Risk Evaluation Report"},
-		{"id": "545690", "name": "Recall Strategy"},
-		{"id": "52087", "name": "Test Data"},
-		{"id": "52089", "name": "Other Documents"}
-		];
-
-	$scope.lstDocumentTypesHealthProductsF= [
-		{"id": "548669", "name": "Analyse de laboratoire"},
-		{"id": "545598", "name": "Communication de rappel"},
-		{"id": "52023", "name": "Correspondance"},
-		{"id": "52087", "name": "Données d'essai"},         
-		{"id": "538291", "name": "Image"},
-		{"id": "542564", "name": "Image - Étiquette du produit"},
-		{"id": "545689", "name": "Information sur distribution du rappel"},
-		{"id": "538292", "name": "Lettre"},
-		{"id": "52020", "name": "Publicité sur le produit"},
-		{"id": "545688", "name": "Rapport consolidé du rappel"},
-		{"id": "545599", "name": "Rapport d'évaluation des risques liés au rappel"},
-		{"id": "545690", "name": "Stratégie du rappel"},
-		{"id": "52089", "name": "Autres documents"}
-		];   
-
-	$scope.lstDocumentTypesHazardousProducts= [
-		{"id": "618900", "name": "Authorization - Third Party"},
-		{"id": "636911", "name": "Cancellation Notice - Response"},
-		{"id": "616901", "name": "Complaint"},
-		{"id": "641901", "name": "Component Safety Data Sheet Bilingual"},         
-		{"id": "641902", "name": "Component Safety Data Sheet English"},
-		{"id": "641903", "name": "Component Safety Data Sheet French"},
-		{"id": "594902", "name": "Confidential business information substantiation"},
-		{"id": "636904", "name": "Consultation - Response"},
-		{"id": "52023", "name": "Correspondence"},
-		{"id": "618905", "name": "Cover Letter"},
-		{"id": "618910", "name": "Declaration"},
-		{"id": "52030", "name": "Evidence of Safety"},
-		{"id": "594906", "name": "Form - Payment Authorisation"},
-		{"id": "52060", "name": "Label - Marketplace"},
-		{"id": "52061", "name": "Label - Text"},
-		{"id": "641904", "name": "Order - Response"},
-		{"id": "52089", "name": "Other Documents"},         
-		{"id": "611852", "name": "Physical Chemistry"},
-		{"id": "618916", "name": "Product Safety Data Sheet Bilingual"},
-		{"id": "618917", "name": "Product Safety Data Sheet English"},
-		{"id": "618918", "name": "Product Safety Data Sheet French"},
-		{"id": "52069", "name": "Product Specifications"},
-		{"id": "636908", "name": "Reinstatement  Notice - Response"},
-		{"id": "636914", "name": "Suspension Notice - Response"},
-		{"id": "594911", "name": "Toxicological study"},
-		{"id": "636907", "name": "Withdrawal Request"}
-		];
-
-	$scope.lstDocumentTypesHazardousProductsF= [
-		{"id": "618900", "name": "Autorisation de tiers"},
-		{"id": "636911", "name": "L'avis d'annulation - Réponse"},
-		{"id": "616901", "name": "Plainte"},
-		{"id": "641901", "name": "Fiche de données de sécurité du composant bilingue"},         
-		{"id": "641902", "name": "Fiche de données de sécurité du composant anglais"},
-		{"id": "641903", "name": "Fiche de données de sécurité du composant français"},
-		{"id": "594902", "name": "Justification des informations commerciales confidentielles"},
-		{"id": "636904", "name": "Consultation - réponse"},
-		{"id": "52023", "name": "Correspondance"},
-		{"id": "618905", "name": "Lettre de motivation"},
-		{"id": "618910", "name": "Déclaration"},
-		{"id": "52030", "name": "Preuve d'innocuité"},
-		{"id": "594906", "name": "Formulaire - Autorisation de paiement"},
-		{"id": "52060", "name": "Étiquette - Marché"},
-		{"id": "52061", "name": "Étiquette - Texte"},
-		{"id": "641904", "name": "Ordre - Réponse"},
-		{"id": "52089", "name": "Autres documents"},         
-		{"id": "611852", "name": "Chimie physique"},
-		{"id": "618916", "name": "Fiche de données de sécurité du produit bilingue"},
-		{"id": "618917", "name": "Fiche de données de sécurité du produit anglais"},
-		{"id": "618918", "name": "Fiche de données de sécurité du produit français"},
-		{"id": "52069", "name": "Spécifications du produit"},
-		{"id": "636908", "name": "L'avis de rétablissement - Réponse"},
-		{"id": "636914", "name": "L'avis de suspension - Réponse"},
-		{"id": "594911", "name": "Étude toxicologique"},
-		{"id": "636907", "name": "Demande de retrait"}
-		];
+		];	
 
 	//----------------------------END OF LIST----------------------------------------------------------------------------------------
 
