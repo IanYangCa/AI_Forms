@@ -12,17 +12,9 @@
                                  <div>
 	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required data-ng-change="processDocumentType($index)">
 	                                        <option data-ng-show="submission.prgrmId ==null" value="">{{selectProgramText}}</option>
-											<option data-ng-repeat="obj in lstDocumentTypesP"
-												data-ng-show="submission.prgrmId==1"
-												value="{{obj.id}}">{{obj.name}}</option>
 											<option data-ng-repeat="obj in lstDocumentTypesF"
 												data-ng-show="submission.prgrmId==2"
-												value="{{obj.id}}">{{obj.name}}</option>
-											<option data-ng-repeat="obj in lstDocumentTypesHP"
-												data-ng-show="submission.prgrmId==3"
-												value="{{obj.id}}">{{obj.name}}</option>	
-											<option data-ng-repeat="obj in lstDocumentTypesWHMP"
-												data-ng-show="submission.prgrmId==6"
+												data-ng-selected="document.lkpInfoResourceTypeId == obj.id"
 												value="{{obj.id}}">{{obj.name}}</option>
 	                                 </select>	
                                  </div>

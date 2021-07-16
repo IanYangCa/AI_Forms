@@ -20,7 +20,6 @@
 	                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 	                      {{howToViewformButton}}
 	                    </button>
-	                    {{uploadSideBtnMsg}}
 			         </div>
 			         <br>
 			     <a href="{{htmlFormHelpLinkText}}" target="_blank">{{htmlFormHelpLink}}</a>
@@ -29,7 +28,7 @@
     	</div>
 <div class="mfp-content">
 		<section id="importAlertPopup"
-			class="mfp-hide modal-dialog modal-content overlay-def">
+			class="mfp-hide modal-dialog modal-content overlay-def" role="dialog" aria-describedby="lbx-title">
 			<header class="modal-header">
 				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>

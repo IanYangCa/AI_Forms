@@ -1,10 +1,10 @@
 
                             <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
-                                 <div ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
-                                       <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 <div data-ng-if="{{!canUseMSSaveorOpenBlobMthd}}">
+                                       <a id="document_fileDataUrl_a_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>
-                                 <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
-                                     <a id="document_fileDataUrl_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 <div data-ng-if="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+                                     <a id="document_fileDataUrl_b_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>                                
                             </div>                            
                             <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
