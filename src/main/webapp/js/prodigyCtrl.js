@@ -123,11 +123,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
 		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
-		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
-	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08.C";
+	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08.C";
 
 	$scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
 
@@ -458,8 +458,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
 			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
 			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
+		} else {
+			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpNoInjuryId"] = "";
+		} 
+		if($scope.incidentPersonIdx == 0){
+			if(valueFrom == '52121'){
+				$scope.submission.lkpCaseSubtypeId = '51627';
+			} else if(valueFrom == '52123'){
+				$scope.submission.lkpCaseSubtypeId = '51629';
+			} else {
+				$scope.submission.lkpCaseSubtypeId = '52458';
+			}
+			
 		}
-		commonCtrlMethods.populateObjectPropertyByValue(valueFrom, valueTo, $scope);
 		$scope.$apply();
 	};
 	$scope.populatePersonOtherTypeByRadioBtn = function (value, valueTo) {
@@ -520,6 +531,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.report.lkpPurposeId=545629;
 		$scope.submitter.lkpContactContextId=51746;
 		$scope.productLabel.lkpContactContextId=51765;
+		$scope.report.lkpReportTypeId = $scope.start == 'NEW' ? '52386' : '52387';
 	}
 	$scope.populatePropertyByValue= function (value, valueTo) {
 		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
@@ -652,6 +664,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep4 = function() {
    	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
+   	 		$scope.exportModel();
    	 		gotoNext();
    	 		$("#progressbar").hide();
    	 	};
