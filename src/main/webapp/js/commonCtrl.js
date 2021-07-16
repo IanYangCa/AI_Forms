@@ -1981,18 +1981,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 					
 
-							//end of added							
-							//Process file and store as dataURL into documents array
-//							if(!isFileRejected)
-//							{	
-//								//Use fileReader to load the file and store into documents array
-//								var preDocumentsNumber = documents.length;
-//								isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-//								reader.readAsDataURL(this); 
-//
-//							}
-
-							//endof added
+							//end of file check							
 							reader=null;
 					});
 				    if(isFileRejected)
