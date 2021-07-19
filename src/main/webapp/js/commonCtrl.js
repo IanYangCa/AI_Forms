@@ -436,8 +436,8 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.submitTitleInsertVal="How to submit your Enquiry - Section 5";
 				$scope.sectionNumber="- Section 5";
 				$scope.uploadSideBtnMsg="Enquiry Form";
-				$scope.howToViewFormHeader="Viewing or editing a previously saved Form for Submitting Additional Documents";
-				$scope.howToSaveFormHeader="Saving your Form for Submitting Additional Documents information";
+				$scope.howToViewFormHeader="Viewing or editing a previously saved Enquiry Form";
+				$scope.howToSaveFormHeader="Saving your Enquiry Form";
 				//$scope.saveViewMainTitle1='How to save your Form for Submitting Additional Documents or edit a previously saved Form for Submitting Additional Documents - Section 5';
 				$scope.saveViewMainTitle1="How to save your Enquiry Form - Section 6";
 				$scope.saveViewMainTitle2="How to view/edit your previous Enquiry Form - Section 7";
@@ -470,16 +470,16 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			else if(language=="fr")
 			{
 				$scope.formTitle="Formulaire de demande d'information";
-				$scope.submitTitleInsertVal="Comment soumettre votre Formulaire de demande d'information - Section 5";
+				$scope.submitTitleInsertVal="Comment soumettre votre formulaire de demande d'information - Section 5";
 				$scope.sectionNumber="- Section 5";
 				$scope.uploadSideBtnMsg="Formulaire de demande d'information";
-				$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Formulaire pour soumettre des documents additionnels préalablement sauvegardé";
-				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Formulaire pour soumettre des documents additionnels";
-				$scope.saveViewMainTitle1="Comment sauvegarder votre Formulaire de demande d'information - Section 6";
-				$scope.saveViewMainTitle2="Comment consulter ou modifier un Formulaire de demande d'information - Section 7";
+				$scope.howToViewFormHeader="Consulter ou modifier un formulaire de demande d'information";
+				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
+				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire de demande d'information - Section 6";
+				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire de demande d'information - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
-				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
-				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
+				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
+				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 				$scope.formIdentifierVal="HCE-ESC-0002.08";
 				$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 				$scope.lstDocumentTypes=$scope.lstDocumentTypesTransportF;
@@ -491,8 +491,8 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.DocumentsTitle="Documents et images - Section 4";
 				$scope.DocumentsSubText="Vous pouvez télécharger ci-dessous toute documentation ou image supplémentaire liée à votre demande, le cas échéant.";
 				//$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
-				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
-				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+				$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le numéro de cas et le numéro de soumission.";
+				$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le numéro de cas et le numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 				$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 			  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br> <ul><li>Le fichier est peut être endommagé </li><li> Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 			    $scope.alertMsg2_post = "</li></ul>";
@@ -923,7 +923,7 @@ return {
 		    
 		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
 
-		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document was not attached.';
+		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		}
@@ -955,7 +955,7 @@ return {
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
 		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité en français et en anglais et tout autre document requis. Consultez le guide."
-		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le document n\'a pas été ajouté.";
+		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
 		    $scope.claimFileUploadSuccessMsg = "Avertissement:  Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		    $scope.fileUploadSuccessMsg = "Avertissement: Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		}
@@ -1271,7 +1271,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.alertCloseBtn = "OK";
 					$scope.alertCloseBtnDesc = "Close window";
 					$scope.fileUploadButtonText = "Browse...";
-					$scope.selectProgramText= "Select Program";
+					$scope.selectProgramText= "Select Document Type";
 
 				}
 				else if (language=='fr')
@@ -1390,7 +1390,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.alertCloseBtn = "D'accord";
 				$scope.alertCloseBtnDesc = "Fermer la fenêtre";
 				$scope.fileUploadButtonText = "Naviguer...";
-				$scope.selectProgramText= "Sélectionez Programme";
+				$scope.selectProgramText= "Sélectionnez un type de document";
 				}
 				$scope.claimIndex = -1;
 	   		}
@@ -1630,7 +1630,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Connecticut", "name": "Connecticut"},
 	      {"id": "Delaware", "name": "Delaware"},
 	      {"id": "District of Columbia", "name": "District of Columbia"},
-	      {"id": "Federated States of Micronesia", "name": "Federated States of Micronesia"},
 	      {"id": "Florida", "name": "Florida"},
 	      {"id": "Georgia", "name": "Georgia"},
 	      {"id": "Guam", "name": "Guam"},
@@ -1643,7 +1642,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Kentucky", "name": "Kentucky"},
 	      {"id": "Louisiana", "name": "Louisiana"},
 	      {"id": "Maine", "name": "Maine"},
-	      {"id": "Marshall Islands", "name": "Marshall Islands"},
 	      {"id": "Maryland", "name": "Maryland"},
 	      {"id": "Massachusetts", "name": "Massachusetts"},
 	      {"id": "Michigan", "name": "Michigan"},
@@ -1694,14 +1692,12 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Dakota du Sud", "name": "Dakota du Sud"},
        {"id": "Delaware", "name": "Delaware"},
        {"id": "District de Colombie", "name": "District de Colombie"},
-       {"id": "États fédérés de Micronésie", "name": "États fédérés de Micronésie"},
        {"id": "Floride", "name": "Floride"},           
        {"id": "Géorgie", "name": "Géorgie"},
        {"id": "Guam", "name": "Guam"},
        {"id": "Hawaï", "name": "Hawaï"},
        {"id": "Idaho", "name": "Idaho"},
        {"id": "Îles Mariannes du Nord", "name": "Îles Mariannes du Nord"},
-       {"id": "Îles Marshall", "name": "Îles Marshall"},
        {"id": "Îles Vierges", "name": "Îles Vierges"},
        {"id": "Illinois", "name": "Illinois"},
        {"id": "Indiana", "name": "Indiana"},
@@ -1872,6 +1868,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					singleFileSizeMaxExceedMsg,totalFileSizeMaxExceedMsg,fileUploadSuccessMsg,fileNameLengthExceedMsg,documents,commonCtrlMethods,scope) {	
 				var totalFileSizeVal=totalFileSize.size;
 				var	isFileRejected=false;
+				var isMatchReject=false;
 				if (files && files.length) 
 				{ 		      	    
 					//store list of rejcted files
@@ -1887,7 +1884,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var isMatch=false;		
 							var errorMessage="";
 							var fileUnit=scope.fileUnit;
-							var isMatchReject=false;
+							
 
 							//Check for filename length
 							isMatch =commonCtrlMethods.checkFileNameLength(filename);
@@ -1984,18 +1981,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
 					
 
-							//end of added							
-							//Process file and store as dataURL into documents array
-							if(!isFileRejected)
-							{	
-								//Use fileReader to load the file and store into documents array
-								var preDocumentsNumber = documents.length;
-								isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-								reader.readAsDataURL(this); 
-
-							}
-
-							//endof added
+							//end of file check							
 							reader=null;
 					});
 				    if(isFileRejected)
@@ -2004,6 +1990,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 					}
+				    else{
+				    	$(files).each(function () {	 
+				    		var reader = new FileReader();
+				    		var filename=this.name;
+				    		var size = this.size;
+				    		var fileUnit=scope.fileUnit;
+							//Use fileReader to load the file and store into documents array
+							var preDocumentsNumber = documents.length;
+							isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
+							reader.readAsDataURL(this); 
+							reader=null;
+						});
+				    	
+				    }
 					files=null;
 				}
 			},
@@ -2578,7 +2578,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
-    							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    							if(! scope.formIdentifierVal.endsWith("08.C")){
+        							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
@@ -2593,7 +2595,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg5 + message + ". ")];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     						}
@@ -2602,7 +2604,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
     							alert(alertMsg4 + message);
     						} else {
-    							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+    							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + message)];
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     						}
@@ -2610,10 +2612,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 				}).error(function (data, status, headers, config, scope) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1
-							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+							&& formIdentifier.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
 					}
@@ -2960,6 +2962,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						} else {
 	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
 									scope.alertMsgs = alertMsg1.split("<br><br>");
+									scope.$apply();
 									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 	    						}
 	    					}
@@ -2970,7 +2973,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								alert(alertMsg2); // error in the above
 								// string(in this case,yes)!
     						} else {
-								scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
@@ -2984,7 +2987,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
 							alert(alertMsg2);
 						} else {
-							scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs = alertMsg2.split("<br>");
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
 							scope.skipTo = 2;
@@ -2997,7 +3000,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Attention" : "Warning";
+						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 						scope.alertMsgs = alertMsg3.split("<br><br>");
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true  ]);
 					}
@@ -3045,20 +3048,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	return{
-		duplicationContentMsg_en : 'At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
-		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.',
-		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. See warning for details.',
+		duplicationContentMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The filename is different but the content is the same. The document(s) was(were) not attached.',
+		duplicationMsg_en : 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. The document(s) was(were) not attached.',
+		mimeTypeNotAcceptMsg_en : 'Warning: At least one document you attempted to attach has a format that we do not accept. The document(s) was(were) not attached.',
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
-		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. See warning for details.',
-		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. See warning for details.',
+		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document(s) was(were) not attached.',
+		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',		
 	
-    duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
-		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d'ajouter est un double d'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.",
-		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Voir l’avertissement sur la demande pour les détails.',
+		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
+		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
+		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		totalFileSizeMaxExceedMsg_fr : 'Avertissement : Le cummulatif de la taille des fichiers ajoutés au formulaire en ligne dépasse les 70 Mo.',
-		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Voir l’avertissement sur la demande pour les détails.',
-		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Voir l’avertissement sur la demande pour les détails.',
+		singleFileSizeMaxExceedMsg_fr :'Avertissement : Au moins un document que vous avez tenté d\'ajouter a une taille plus de 70 Mo. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
+		fileNameLengthExceedMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un nom de fichier (nom et extension de fichier) qui dépasse 128 caractères. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
 		fileUploadSuccessMsg_fr:'Confirmation: Le(s) document(s) sélectionné(s) a(ont) été ajouté(s) avec succès au formulaire en ligne.',
 	
 	caseAndSbmssnNoMsgIncidentForms_en:'The Case Number and Submission Number are assigned by Health Canada when you submit the form.',	
