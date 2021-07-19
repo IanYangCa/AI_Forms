@@ -2609,7 +2609,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					}
 				}).error(function (data, status, headers, config, scope) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1
-							&& formIdentifierVal.indexOf("HCE-ESC") == -1){
+							&& formIdentifier.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
