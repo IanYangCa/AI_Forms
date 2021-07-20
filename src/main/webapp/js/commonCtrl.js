@@ -469,14 +469,14 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 			}
 			else if(language=="fr")
 			{
-				$scope.formTitle="Formulaire de demande d'information";
-				$scope.submitTitleInsertVal="Comment soumettre votre formulaire de demande d'information - Section 5";
+				$scope.formTitle="Formulaire d'enquête";
+				$scope.submitTitleInsertVal="Comment soumettre votre formulaire d'enquête - Section 5";
 				$scope.sectionNumber="- Section 5";
-				$scope.uploadSideBtnMsg="Formulaire de demande d'information";
-				$scope.howToViewFormHeader="Consulter ou modifier un formulaire de demande d'information";
+				$scope.uploadSideBtnMsg="Formulaire d'enquête";
+				$scope.howToViewFormHeader="Consulter ou modifier un formulaire d'enquête";
 				$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande d'information";
-				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire de demande d'information - Section 6";
-				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire de demande d'information - Section 7";
+				$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire d'enquête - Section 6";
+				$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire d'enquête - Section 7";
 				$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 				$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre formulaire pour soumettre des documents additionnels) AVANT de télécharger les renseignements.';
 				$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre formulaire pour soumettre des documents additionnels, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
