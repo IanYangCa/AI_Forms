@@ -2266,7 +2266,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 		        // Set the value in the last level.
 		        runner[arr[arr.length-1]] = value;
-		        obj.$apply();
 			},
 			// Handles populating the scope variable by the passing value.
 		    // Note: value is a primitive value, fieldToPath is the path string used to search the scope, and 

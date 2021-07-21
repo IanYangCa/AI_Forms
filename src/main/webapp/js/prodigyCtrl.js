@@ -535,6 +535,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	}
 	$scope.populatePropertyByValue= function (value, valueTo) {
 		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
+		var phase = this.$root.$$phase;
+		  if(phase == '$apply' || phase == '$digest') {
+		  } else {
+		    this.$apply();
+		  }
 	};
 
 	$scope.storeDocument = function (files) {
@@ -596,6 +601,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
 //					$scope.whereGotPrdct.lstProvince = $scope.canadaProvinces[tempCode.substr(0,1)][$scope.language];
 					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
+					commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
 					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.provinceRegion', $scope);
 					return ;
 				}
@@ -605,12 +611,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					var zipcode = tempCode.substr(0,5);
 					for(var i = 0; i < $scope.usaStates.length; i++){
 						if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
+							commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
 							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.lstState', $scope);
 							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.provinceRegion', $scope);
 							return;
 						}
 					}
 				}
+				commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
+				commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
+				commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
 				$scope.whereGotPrdct.country = 'Other';
 				
 			}
