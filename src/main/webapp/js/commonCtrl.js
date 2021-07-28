@@ -3069,7 +3069,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',
 		fileUploadFailed_en: 'Warning: The selected document(s) failed to attach to the form. See warning on form for details.',
 	
-		fileUploadFailed_fr: 'Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur la demande pour les détails.',
+		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur la demande pour les détails.",
 
 		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
