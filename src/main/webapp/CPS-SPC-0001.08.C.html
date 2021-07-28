@@ -151,7 +151,7 @@
 						</div>
 						<div class="panel-body">
 							<div class="row">
-								<div class="col-sm-12">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="incident_incidentDescription_{{$index}}" class="required">
 											<span class="field-name">What happened</span>? 
@@ -182,7 +182,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
 											<span class="field-name">When did the incident happen?</span>
@@ -197,7 +197,7 @@
 											required onkeypress="return noEnter(event)" />
 									</div>
 								</div>
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="affectedPerson_ageRange_{{$index}}"><span
 											class="field-name">Age in Years</span></label> 
@@ -209,11 +209,11 @@
 											min="0" max="130" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group" data-ng-if="affectedPerson.ageRange < 4">
 										<label for="affectedPerson_ageMths_temp_{{$index}}">
 											<span class="field-name">Please specify the child's age in
-												months (0-36)</span></label> 
+												months</span></label> 
 											<input class="form-control age_validation_month_CPS" type="number"
 												id="affectedPerson_ageMths_temp_{{$index}}"
 												name="affectedPerson_ageMths_temp_{{$index}}"
@@ -224,7 +224,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
 											<span class="field-name">Who was injured/involved in the incident</span>?
@@ -239,7 +239,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<fieldset class="chkbxrdio-grp">
 										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 										<div class="radio" data-ng-repeat="obj in lstIncidentType">
@@ -261,7 +261,7 @@
 									</fieldset>
 								</div>
 								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
-									<div class="col-md-6">
+									<div class="col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
 												<strong class="required">(required)</strong></legend>
@@ -281,7 +281,7 @@
 											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-6">
+									<div class="col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name">What treatment did the person receive?</span>
 												<strong class="required">(required)</strong></legend>
@@ -301,7 +301,7 @@
 											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-6">
+									<div class="col-md-12">
 								 		<fieldset class="chkbxrdio-grp">
 											<legend><span class="field-name">What part of the body was injured?</span> </legend>
 											<div class="radio" data-ng-repeat="obj in lstBodyCategory">
@@ -320,7 +320,7 @@
 											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-6">
+									<div class="col-md-12">
 											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
 												<label for="affectedPerson_lkpGenderId2_{{$index}}">
 													<span class="field-name">Please select the body part most affected:</span></label>
@@ -351,12 +351,12 @@
 								
 								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
 										<fieldset class="col-md-12 chkbxrdio-grp">
-											<legend><strong>Please specify</strong></legend>
+											<legend class="required"><span class="field-name">Please specify</span><strong class="required">(required)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstNoInjury">
 												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId"
 														id="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}" 
-														name="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}"
+														name="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}" required
 														value="{{obj.id}}" data-ng-checked="affectedPerson.lkpNoInjuryId == obj.id">{{obj.name}}</label>
 											</div>
 										</fieldset>
@@ -403,7 +403,7 @@
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
 					accept-charset="UTF-8" novalidate>
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label for="product_productBrandName" class="required">
 										<span class="field-name">What is the brand and name of the product?</span> 
@@ -422,7 +422,7 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="col-sm-10">
+							<div class="col-sm-12">
 								<div class="form-group">
 									<label for="product_productDescription" class="required">
 										<span class="field-name">Describe the product in detail (for
@@ -455,7 +455,7 @@
 						</div>
 
 						<div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label for="product_modelNumber">
 										<span class="field-name">Model number</span></label>
@@ -500,7 +500,7 @@
 
 						<div data-ng-if="product.haveMoreProdInfo1 == '1501'">
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_serialNumber">
 											<span class="field-name">Serial numbers</span>
@@ -512,7 +512,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_dateCode">
 											<span class="field-name">Date codes</span>
@@ -531,7 +531,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_upc">
 											<span class="field-name">Universal product code or bar code</span>
@@ -544,7 +544,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_certification">
 											<span class="field-name">Certification / Standards (e.g. CSA, ULC stickers)</span>
@@ -563,7 +563,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_batchNumber">
 											<span class="field-name">Batch number</span>
@@ -607,7 +607,7 @@
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
 					accept-charset="UTF-8" novalidate>
 						<div class="row">
-							<fieldset class="col-md-6 chkbxrdio-grp">
+							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
 									<span class="field-name required">Are you able to provide
 											information on where the product was purchased?</span>
@@ -630,7 +630,7 @@
 						</div>
 						<div data-ng-if="product.haveMoreProdInfo3 == 1501">
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="whereGotPrdct_lkpContactContextId" class="required"><span
 											class="field-name">Where was the product purchased?</span>
@@ -643,8 +643,8 @@
 										</select>
 									</div>
 								</div>
-								<div class="col-md-6">
-									<div class="col-md-6"
+								<div class="col-md-12">
+									<div class="col-md-12"
 										data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
 										<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
@@ -667,7 +667,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_acquiredProductDate"><span
 											class="field-name">When was the product acquired (may be approximate) ?</span><span class="datepicker-format">
@@ -683,7 +683,7 @@
 							</div>
 		
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_organizationName"><span
 											class="field-name">Retailer name</span></label>
@@ -703,7 +703,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_address"><span
 											class="field-name">Address (number and street)</span></label>
@@ -721,7 +721,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_city"><span
 											class="field-name">City</span></label>
@@ -739,7 +739,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_postalCode"><span
 											class="field-name">Postal code</span></label> <input
@@ -751,7 +751,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<fieldset class="chkbxrdio-grp">
 										<legend><span class="field-name">Country</span></legend>
 										<div class="radio" data-ng-repeat="obj in lstCountries">
@@ -772,7 +772,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Other'">
 											<label for="whereGotPrdct_region"><span class="field-name">Please specify</span></label>
@@ -813,7 +813,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_website"><span
 											class="field-name">Website</span></label>
@@ -831,7 +831,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_email"><span
 											class="field-name">Email</span></label>
@@ -850,7 +850,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_telephoneNumber"><span
 											class="field-name">Telephone (including area code)</span></label> 
@@ -887,7 +887,7 @@
 			
 						<div id="productLabel" data-ng-if="product.haveMoreProdInfo2 == 1501">
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_organizationName"><span
 											class="field-name">Manufacturer name</span></label>
@@ -908,7 +908,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_address"><span
 											class="field-name">Address (number and street)</span></label>
@@ -927,7 +927,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_city"><span class="field-name">City</span></label>
 										<textarea class="form-control word-wrap hidden-print"
@@ -944,7 +944,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_postalCode"><span
 											class="field-name">Postal code</span></label> 
@@ -956,7 +956,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<fieldset class="col-md-6 chkbxrdio-grp">
+								<fieldset class="col-md-12 chkbxrdio-grp">
 									<legend><span class="field-name required">Country</legend>
 									<div class="radio" data-ng-repeat="obj in lstCountries">
 									<label for="productLabel_country_{{$index}}">
@@ -970,7 +970,7 @@
 							</div>
 		
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="productLabel.country=='Other'">
 											<label for="productLabel_region">
@@ -1009,7 +1009,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="productLabel_website">
 											<span class="field-name">Website</span></label>
@@ -1027,7 +1027,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6">
+								<div class="col-md-12">
 									<div class="form-group">
 										<label for="productLabel_email"><span class="field-name">Email</span></label>
 										<textarea
@@ -1044,7 +1044,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-6 pull-left">
+								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_telephoneNumber">
 											<span class="field-name">Telephone (including area code)</span>
@@ -1059,7 +1059,7 @@
 							</div>
 						</div>
 						<div class="row">
-		 					<div class="col-md-6">
+		 					<div class="col-md-12">
 		 					<fieldset class="chkbxrdio-grp">
 								<legend>
 									<span class="field-name">Have you reported this incident to the manufacturer or retail store?</span>
@@ -1113,7 +1113,7 @@
 					<form role="form" name="hcformStep4" action="#" method="post" id="hcformStep4"
 					accept-charset="UTF-8" novalidate>
 						<div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-12 pull-left">
 								<div class="form-group">
 									<label for="submitter_personName"><span
 										class="field-name">Name</span></label>
@@ -1147,7 +1147,7 @@
 							</div>
 						</div>
 						<div class="row">
-							<fieldset class="col-md-6 chkbxrdio-grp">
+							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend><span class="field-name">Country</span></legend>
 								<div class="radio" data-ng-repeat="obj in lstCountries">
 								<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
@@ -1166,7 +1166,7 @@
 							</fieldset>
 						</div>
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Other'">
 										<label for="submitter_region"><span class="field-name">Please specify</span></label>
@@ -1187,7 +1187,7 @@
 						</div>
 		
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<div class="form-group">
 		
 									<div data-ng-show="submitter.country=='Canada'">
@@ -1212,7 +1212,7 @@
 								</div>
 							</div>
 						</div>
-	 					<div class="row col-md-6">
+	 					<div class="row col-md-12">
 	 					<fieldset class="chkbxrdio-grp">
 							<legend><span class="field-name">How did you become aware of Consumer
 										Product Incident Reports?</span></legend>
