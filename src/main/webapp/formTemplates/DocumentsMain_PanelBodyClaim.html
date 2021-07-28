@@ -1,9 +1,9 @@
 <div class="form-group">
 	<strong><span class="field-name">{{fileNameMsg}}</span></strong>
-    <div data-ng-if="{{!canUseMSSaveorOpenBlobMthd}}">
+    <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
            <a id="document_fileDataUrl_a_{{$parent.$index}}_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
     </div>
-    <div data-ng-if="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+    <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
         <a id="document_fileDataUrl_b_{{$parent.$index}}_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
     </div>                                
 </div>
