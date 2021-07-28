@@ -3,7 +3,7 @@
 	<strong class="required"> ({{requiredMsg}})</strong>
 </label> <br>
 <input type="file" class="hide" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
-	name="document_fileName_claim" data-ng-model="document.fileName" data-ng-required="checkClaimDocumentFiles($index)"
+	name="document_fileName_claim" data-ng-model="claim.document.fileName" data-ng-required="checkClaimDocumentFiles($index)"
 	data-ng-file-select="storeClaimDocument($files, $index)"
 	data-ng-file-change="storeClaimDocument($files, $index)" multiple/>
 <input type="button" id='document_uploadButton_{{$index}}' class="btn btn-primary" value="{{fileUploadButtonText}}" 
@@ -13,6 +13,6 @@ onclick="console.log($(this).parent(),$(this).parent().children('input.hide'));$
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in claimFileCheckingError[$index]">{{message.errorMessage}}</div>
 <span data-ng-show="claimFilesRejected[$index].length>1" class="field-name">{{rejectedFilesMsg}} {{claimFilesRejected[$index].length-1}}</span><br>
-<div data-ng-show="claimFilesRejected[$index].length>1 && file.filename!=''" data-ng-repeat="file in claimFilesRejected[$index]">{{$index}}: {{file.filename}}</div>
+<div  data-ng-repeat="claimfile in claimFilesRejected[$index]"><div data-ng-if="claimfile.filename != ''">{{$index}}: {{claimfile.filename}}</div></div>
 <span class="field-name">{{claimFileSuccessMessage[$index].successMessage}}</span><br>                   
                           
