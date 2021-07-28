@@ -1167,8 +1167,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
 					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_en;
 					
-					$scope.fileUploadFailed = commonCtrlMessages.fileUploadFailed_en;
-					
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_en;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_en;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_en;
@@ -1280,9 +1278,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_fr;
 					$scope.duplicationContentMsg=commonCtrlMessages.duplicationContentMsg_fr;
-
-					$scope.fileUploadFailed = commonCtrlMessages.fileUploadFailed_fr;
-
 					$scope.mimeTypeNotAcceptMsg=commonCtrlMessages.mimeTypeNotAcceptMsg_fr;
 					$scope.totalFileSizeMaxExceedMsg=commonCtrlMessages.totalFileSizeMaxExceedMsg_fr;
 					$scope.singleFileSizeMaxExceedMsg=commonCtrlMessages.singleFileSizeMaxExceedMsg_fr;
@@ -1901,17 +1896,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[ fileCheckingError.map(  
-//											function(value){
-//												return value.errorMessage === '' ? '' : value.errorMessage
-//												}).join('')
-//												];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
-//								}
+								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+//									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
+									scope.alertMsgs =[ fileCheckingError.map(  
+											function(value){
+												return value.errorMessage === '' ? '' : value.errorMessage
+												}).join('')
+												];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
+								}
 							};						
 							
 							//Check for duplicate files
@@ -1923,13 +1918,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-//									scope.alertMsgs =[ errorMessage ];
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
+								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+									scope.alertMsgs =[ errorMessage ];
+//									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+								}
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1940,13 +1935,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
+								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+//									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
+									scope.alertMsgs =[errorMessage];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+								}
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
@@ -1957,13 +1952,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								errorMessage = singleFileSizeMaxExceedMsg + " ("+filename+")";
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
+								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+//									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
+									scope.alertMsgs =[ errorMessage];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
+								}
 							}
 							else if(isSizeMaxExceed==2)
 							{
@@ -1972,13 +1967,13 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								errorMessage = totalFileSizeMaxExceedMsg;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
-//								}
+								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
+//									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
+									scope.alertMsgs =[ errorMessage];
+									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
+								}
 								
 							}
 							if(isMatchReject)
@@ -1996,14 +1991,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		//Stores a list of rejected files
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
-						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
-							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
-						} else {
-							alert(scope.fileUploadFailed);
-						}
 					}
 				    else{
 				    	$(files).each(function () {	 
@@ -3066,11 +3053,8 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		totalFileSizeMaxExceedMsg_en : 'Warning: The cumulative total size of the documents attached to the online submission is above 70Mb.',
 		singleFileSizeMaxExceedMsg_en :'Warning: At least one document you attempted to attach has a file size greater than 70 Mb. The document(s) was(were) not attached.',
 		fileNameLengthExceedMsg_en : 'Warning: At least one document you attempted to attach has a file name (File name and file extension) that is more than 128 characters. The document(s) was(were) not attached.',
-		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',
-		fileUploadFailed_en: 'Warning: The selected document(s) failed to attach to the form. See warning on form for details.',
+		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',		
 	
-		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur la demande pour les détails.",
-
 		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		mimeTypeNotAcceptMsg_fr : 'Avertissement : Au moins un document que vous avez tenté d\'ajouter a un format qui n\'est pas accepté. Le(s) document(s) n\'a(ont) pas été ajouté(s).',
