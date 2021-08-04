@@ -932,10 +932,10 @@ return {
 			$scope.submitTitleInsertVal="Comment soumettre votre Demande de dérogation - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="";
-			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Demande de dérogation préalablement sauvegardé";
-			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Demande de dérogation";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour l\'industrie - Section 6';
-			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour l\'industrie préalablement sauvegardé - Section 7';
+			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une demande de dérogation préalablement sauvegardée";
+			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande de dérogation";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire - Section 6";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire préalablement sauvegardé - Section 7";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
