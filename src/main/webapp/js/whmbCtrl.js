@@ -799,7 +799,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Matière première','id':'641915', 'isSelected':false},
 				{'text':'Engrais','id':'641916', 'isSelected':false},	 
 				{'text':'Carburant','id':'641917', 'isSelected':false},
-				{'text':'Diluant huile lourde','id':'641918', 'isSelected':false},
+				{'text':"Diluant d'huile lourde",'id':'641918', 'isSelected':false},
 				{'text':'Fluide hydrolique','id':'647903', 'isSelected':false},
 				{'text':'Isolation','id':'641919', 'isSelected':false},
 				{'text':'Lubrifiant','id':'641920', 'isSelected':false},
