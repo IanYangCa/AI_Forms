@@ -2,10 +2,14 @@ function initialProgressBar() {
 	var currentGfgStep, nextGfgStep, previousGfgStep;
 	var opacity;
 	var current = 1;
-	var steps = $(".steps").length;
+	var steps = $("fieldset.steps").length;
 	var stepsWidth = parseFloat(100 / steps);
-	$("#progressbar>li").each(function(index, element){
+	$("ul.prgs_steps>li").each(function(index, element){
 		$(element).css("width", stepsWidth + "%");
+	});
+	$("#pdgform>fieldset.steps").each(function(index,element){
+		if(index > 0)
+			$(element).css("display", "none");
 	});
 
 	function setProgressBar(currentStep) {
@@ -16,10 +20,13 @@ function initialProgressBar() {
 
 };
 function gotoNext() {
-	activeLi = $("#progressbar li.active");
-	$($("#progressbar li")[activeLi.length]).addClass("active");
-	currentGfgStep = $($(".steps")[activeLi.length - 1]);
-	nextGfgStep = $($(".steps")[activeLi.length]);
+	completeLi = $("ul.prgs_steps>li.complete");
+	activeLi = $("ul.prgs_steps>li.active");
+	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).removeClass("active");
+	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).addClass("complete");
+	$($("ul.prgs_steps>li")[completeLi.length+1]).addClass("active");
+	currentGfgStep = $($("fieldset.steps")[completeLi.length]);
+	nextGfgStep = $($("fieldset.steps")[completeLi.length+1]);
 
 	nextGfgStep.show();
 	currentGfgStep.animate({ opacity: 0 }, {

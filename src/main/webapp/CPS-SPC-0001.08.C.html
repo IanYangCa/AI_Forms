@@ -123,14 +123,25 @@
 		</div>
 
 		<div id="pdgform" data-ng-class="{'hide': isNotStart}">
-                <ul id="progressbar">
-                     <li id="step1" class="active"> <strong>What happened?</strong> </li>
-                     <li id="step2"><strong>Product description</strong></li>
-                     <li id="step3"><strong>Purchase</strong></li>
-                     <li id="step4"><strong>Contact</strong></li>
-                     <li id="step5"><strong>Submit</strong></li>
-                 </ul>
-
+<nav aria-label="progress" class="step-indicator">
+     <ul class="prgs_steps">
+          <li class="active" aria-current="true">
+            <a href="#">What happened?</a>
+          </li>
+          <li>
+            <a href="#">Product description<span class="sr-only">not completed</span></a>
+          </li>
+          <li>
+            <a href="#">Purchase</a><span class="sr-only">not completed</span>
+          </li>
+          <li>
+            <a href="#">Contact</a><span class="sr-only">not completed</span>
+          </li>
+          <li>
+            <a href="#">Submit</a><span class="sr-only">not completed</span>
+          </li>
+      </ul>
+ </nav>
               <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
                	<legend class="pull-left small border-bottom-radar">1 of 4 <strong>What happened?</strong></legend>
 				<h2>Tell us what happened</h2>
@@ -248,14 +259,14 @@
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
 													required
-													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
 													value="{{obj.id}}" checked>{{obj.name}}</label>
 											<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
 												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
 													required
-													onclick='angular.element(document.getElementById("step1")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
 													value="{{obj.id}}">{{obj.name}}</label>
 										</div>
 									</fieldset>
