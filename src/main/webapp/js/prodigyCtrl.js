@@ -304,11 +304,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstAwarePrograms = [
-		{"id": "941", "name": "Other"},
-		{"id": "937", "name": "Health Canada Website"},
-		{"id": "939", "name": "Health Care Professional"},
-		{"id": "938", "name": "Other Web Search"},
-		{"id": "940", "name": "Public Promotion e.g. Teddybear Picnic"}
+		{"id": "941", "name": "Other governments (provincial/territorial, municipal)"},
+		{"id": "937", "name": " Health Canada social media"},
+		{"id": "939", "name": "Professional organization (e.g. fire fighter, health care)"},
+		{"id": "938", "name": "Other news, social media and websites"},
+		{"id": "940", "name": "Public events"},
+		{"id": "949902", "name": "Health Canada or other federal websites or publications"},
+		{"id": "949903", "name": "Peers, friends or family"}
 		];
 
 	$scope.lstAwareProgramsF = [
