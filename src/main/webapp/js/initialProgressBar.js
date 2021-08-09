@@ -23,8 +23,18 @@ function gotoNext() {
 	completeLi = $("ul.prgs_steps>li.complete");
 	activeLi = $("ul.prgs_steps>li.active");
 	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).removeClass("active");
+	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).removeAttr("aria-current");
 	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).addClass("complete");
+	var temp = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a>span");
+	if(temp.length == 0){
+		var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+		tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+	} else {
+		temp.html('<span class="sr-only">completed</span>')
+	}
 	$($("ul.prgs_steps>li")[completeLi.length+1]).addClass("active");
+	$($("ul.prgs_steps>li")[completeLi.length+1]).attr("aria-current","true");
+	
 	currentGfgStep = $($("fieldset.steps")[completeLi.length]);
 	nextGfgStep = $($("fieldset.steps")[completeLi.length+1]);
 
@@ -62,6 +72,64 @@ function gotoPrevious(){
 		},
 		duration: 500
 	});
-
 }
 
+function validateForm(which){
+	var current = -1; 
+	$(".prgs_steps>li").each(function(index,element){
+		var temp = $(element).attr("aria-current");
+		if(temp !== undefined && temp !== false){
+			current = index;
+			return;
+		}
+	});
+	if(current != -1 && current !== which){
+		activeProgressIcon(current, which);
+		showHideStep(which,current);
+	}
+}
+
+function activeProgressIcon(current, next){
+ 	$("#hcformStep" + (current + 1)).data("validator").settings.submitHandler = function () {
+ 		$($("ul.prgs_steps>li")[current]).removeClass("active");
+ 		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
+ 		$($("ul.prgs_steps>li")[current]).addClass("complete");
+ 		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
+ 		if(temp.length == 0){
+ 			var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+ 			tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+ 		} else {
+ 			temp.html('<span class="sr-only">completed</span>')
+ 		}
+ 	} 
+ 		$($("ul.prgs_steps>li")[current]).removeClass("active");
+ 		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
+ 		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
+ 		if(temp.length == 0){
+ 			var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+ 			tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+ 		} else {
+ 			temp.html('<span class="sr-only">not completed</span>')
+ 		}
+ 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
+	$($("ul.prgs_steps>li")[next]).addClass("active");
+	$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
+}
+function showHideStep(show, hide){
+	currentGfgStep = $($("fieldset.steps")[hide]);
+	nextGfgStep = $($("fieldset.steps")[show]);
+	nextGfgStep.show();
+	currentGfgStep.animate({ opacity: 0 }, {
+		step: function (now) {
+			opacity = 1 - now;
+
+			currentGfgStep.css({
+				'display': 'none',
+				'position': 'relative'
+			});
+			nextGfgStep.css({ 'opacity': opacity });
+		},
+		duration: 500
+	});
+
+}
