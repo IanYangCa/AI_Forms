@@ -1172,6 +1172,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		} else if ($scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit){
 		        			$scope.claims.claim[pIdx].product.upperConcentration = $scope.claims.claim[pIdx].product.upperConcentration * 1 + $scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit * 1;
 		        		}
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].lowerlimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].lowerlimit = '';
+		        		}
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit = '';
+		        		}
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit = '';
+		        		}
 		        	}
 		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
 		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?

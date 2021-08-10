@@ -2922,9 +2922,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
                         					}
                         					item.product.ingredients.ingredient.forEach(function(ingredient){
-                        						ingredient.lowerlimit = Number(ingredient.lowerlimit);
-                        						ingredient.nominallimit = Number(ingredient.nominallimit);
-                        						ingredient.upperlimit = Number(ingredient.upperlimit);
+                        						ingredient.lowerlimit = !ingredient.lowerlimit ? '' : Number(ingredient.lowerlimit);
+                        						ingredient.nominallimit = !ingredient.nominallimit ? '' : Number(ingredient.nominallimit);
+                        						ingredient.upperlimit = !ingredient.upperlimit ? '' : Number(ingredient.upperlimit);
                         					});
                         				}
                         				);
