@@ -101,16 +101,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.whereGotPrdct={};
 
 	$scope.incident = {};
-	$scope.incident.affectedPersons = {};
-	$scope.incident.affectedPersons.affectedPerson = [{"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""}];
+	$scope.affectedPersons = {};
+	$scope.affectedPersons.affectedPerson = [{"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""}];
 	$scope.incident.totalAffectedPersons = {};
-	$scope.incident.totalAffectedPersons.size = $scope.incident.affectedPersons.affectedPerson.length;
+	$scope.incident.totalAffectedPersons.size = $scope.affectedPersons.affectedPerson.length;
 
 	$scope.exportSections = ['form',
 		'report',
 		'submission',
 		'submitter',
-		'incident',
+		'affectedPersons',
 		'product',
 		'productLabel',
 		'whereGotPrdct',
@@ -119,8 +119,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 	$scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'report', 'fields': [{'name': 'start'}]}, 
-		{'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
-		{'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+		{'section': 'affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
 		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
@@ -129,7 +128,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0001.08.C";
 
-	$scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
+	$scope.repeatSections = [['affectedPersons','affectedPerson']];
 
 	$scope.lstRelationshipTypes = [
 		{"id": "545696", "name": "My Child"},
@@ -144,7 +143,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "545699", "name": "Aucune relation"},
 		{"id": "546551", "name": "Autre"},
 		{"id": "546552", "name": "Mon parent, conjoint, ou autre personne apparentée"},
-		{"id": "546554", "name": "Déposant"}
+		{"id": "546553", "name": "Déposant"}
 		];
 
 	$scope.lstIncidentType = [
@@ -318,7 +317,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "937", "name": "Site Web de Santé Canada"},
 		{"id": "939", "name": "Professionnel de la santé"},
 		{"id": "938", "name": "Recherche sur un autre site Web"},
-		{"id": "940", "name": "Activité de promotion publique"}
+		{"id": "940", "name": "Activité de promotion publique"},
+		{"id": "949902", "name": "fr_Health Canada or other federal websites or publications"},
+		{"id": "949903", "name": "fr_Peers, friends or family"}
 		];
 
 	$scope.lstPrdctFrmWhmConsumer = [
@@ -455,13 +456,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, attrName) {
 		var names = attrName.split('_');
 		$scope.incidentPersonIdx = Number(names[names.length -1]);
-		$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
+		$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx].lkpIncidentTypeId = valueFrom;
 		if(valueFrom != "52121" && valueFrom != "52123"){
-			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
-			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
-			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
+			$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpBodyCategory"] = "";
+			$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpInjuryTypeId"] = "";
+			$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpTreatmentTypeId"] = "";
 		} else {
-			$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpNoInjuryId"] = "";
+			$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx]["lkpNoInjuryId"] = "";
 		} 
 		if($scope.incidentPersonIdx == 0){
 			if(valueFrom == '52121'){
@@ -476,17 +477,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.$apply();
 	};
 	$scope.populatePersonOtherTypeByRadioBtn = function (value, valueTo) {
-		$scope.incident.affectedPersons.affectedPerson[$scope.incidentPersonIdx][valueTo] = value;
+		$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx][valueTo] = value;
 		$scope.$apply();
 	};
 	
 	$scope.addAffectedPerson = function () {
-		var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-		$scope.incident.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
+		var currentIndex = $scope.affectedPersons.affectedPerson.length;
+		$scope.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
 	};
 	$scope.deleteAffectedPerson = function (index) {
-		$scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-		var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
+		$scope.affectedPersons.affectedPerson.splice(index, 1);
+		var currentSize = $scope.affectedPersons.affectedPerson.length;
 		var myEl = document.getElementById('incident_incidentDescription_'+(index-1));
 		var angularEl = angular.element(myEl);
 		angularEl.focus();
@@ -576,11 +577,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				var language = $( "html" ).attr("lang");
 
 				$scope.saveHiddenFieldValues();
-				for(var i = 0 ; i < $scope.incident.affectedPersons.affectedPerson.length; i++){
-					if($scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
-							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
-							|| $scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
-						$scope.incident.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.incident.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
+				for(var i = 0 ; i < $scope.affectedPersons.affectedPerson.length; i++){
+					if($scope.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
+							|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
+							|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
+						$scope.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
 					}
 				}
 				commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
