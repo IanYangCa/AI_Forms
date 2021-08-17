@@ -100,7 +100,7 @@
 	<div class="wb-frmvld" data-common-message-display data-set-text-whmb>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
-			autocomplete="off" novalidate data-ng-submit="submitForm()">
+			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
 			<p>
 				<small>Pursuant to section 5 of the Hazardous Materials
 					Information Review Act. Protected when completed and received by
@@ -1038,14 +1038,13 @@
 										<div class="form-group">
 											<div class="col-md-6">
 												<label for="lowerConcentration_{{$index}}"><span class="field-name">Total Lower Concentration (%):</span>
-												<strong id="claim_product_lowerConcentration_{{$index}}-error"></strong></label>
+												</label>
 												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
 											</div>
 											<div class="col-md-6">
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Total Upper Concentration (%):</span>
-												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></label> 
-												<input type="number" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
-												
+												</label> 
+												<input type="number" class="form-control" min="100" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
 											</div>
 										</div>
 									</div>
@@ -1454,6 +1453,7 @@
 	</script>
 	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-messages.min.js"></script>
 	<script src="js/environment.js"></script>
 	<script src="js/commonCtrl.js"></script>
 	<script src="js/whmbCtrl.js"></script>
@@ -1469,7 +1469,7 @@
 							validateGroup('required_group', 'An email or telephone number is required.');
 							validateGroup('required_lower', 'This field is required');
 							validateGroup('required_upper', 'This field is required');
-
+							
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
 							
@@ -1480,6 +1480,10 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$.extend($.validator.messages, {
+							    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
+							    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
+							});
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);
