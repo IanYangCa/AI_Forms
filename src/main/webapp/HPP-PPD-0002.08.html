@@ -1417,6 +1417,10 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$.extend($.validator.messages, {
+							    max: $.validator.format( "Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= {0}%." ),
+							    min: $.validator.format( "Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= {0}%." )
+							});
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);

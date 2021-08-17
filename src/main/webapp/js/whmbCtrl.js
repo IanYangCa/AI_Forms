@@ -134,7 +134,6 @@ formApp.directive('customAutofocus', function($timeout) {
 		    };
 
 });
-
 formApp.filter('getIngredientRangeById', function() {
 	return function(input, id) {
 		var len=input.length;
@@ -147,7 +146,7 @@ formApp.filter('getIngredientRangeById', function() {
 	}
 });
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods',
 	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isSubmitProcessing = false;
 	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
@@ -1182,31 +1181,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit = '';
 		        		}
 		        	}
-		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
-		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
-		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%.</span>"
-		        		;
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', 'error');
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
-		        	} else {
-		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = '';
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', '');
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html('');
-		        	}
-		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
-		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
-		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%.</span>";
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', 'error');
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
-		        	} else {
-		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = '';
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', '');
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html('');
-		        	}
 		        };
 		        $scope.formatRegNum = function (event, index, value){
 		        	if(!isNaN(value)){
@@ -1333,12 +1307,48 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						$scope.nameSpace, $scope, $http);
 			};
 
-		    $scope.submitForm = function() {
+		    $scope.submitForm = function($event) {
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};
 		    };
 }]);
+function validateMin100(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%.";
+	var minMsgFr="";
+	
+	var minMsg="";
+	
+	if(language=="en")
+	{	
+			minMsg=minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg=minMsgFr;
+	}		
+	$.validator.addMethod("minValue100", function(value, element) {	
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=100; 
+	}, minMsg);
+	if(groupClassName=="min_value_100")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				minValue100:true,					
+			});
+		});
+	}
+}
 
 window.onbeforeunload = function (event) {
 	var message = 'Sure you want to leave?';
