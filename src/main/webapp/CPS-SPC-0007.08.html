@@ -456,7 +456,11 @@
     			<p>Select the contact. List the manufacturer as it appears on the product label. Also list any additional manufacturers and Canadian distributors. One of the contacts must be located in Canada.</p>
     			<p>Click on the “Add Contact” button to add each additional contact. Click on the “Remove Contact” button to remove a contact.</p>
     		</div>
-    		
+           	<label for="canadaContactSize">
+           		<span class="field-name"></span> 
+           	</label>
+           	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
+				
     		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
@@ -524,11 +528,12 @@
 		       		</div>
         			<div class="row">
 			            <div class="col-md-6 pull-left">
-			                <div class="form-group"><label for="contact_lstCountry"><span class="field-name">Country</span></label>
+			                <div class="form-group"><label for="contact_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
 			                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 			                             ng-model="contact.lstCountry"
 			                             ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-			                                      resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+			                                      resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');
+			                                      countCanadaContact();"
 			                             ng-options="obj.id as obj.name for obj in lstCountries">
 			                             <option value="">Select Country</option>
 			                     </select>
@@ -810,6 +815,7 @@
 		</script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular-messages.min.js"></script>
 <script src="js/environment.js"></script>
 <script src="js/commonCtrl.js"></script>
 <script src="js/cosmeticCtrl.js"></script>
@@ -823,6 +829,9 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidationRequired', language);
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
+	$.extend($.validator.messages, {
+	    min: $.validator.format( "One of the contacts must be located in Canada." )
+	});
 });
 </script>
 <!--<![endif]-->

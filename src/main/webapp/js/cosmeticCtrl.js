@@ -455,6 +455,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------START CONTACTS---------------------------------------------------------------------------
     $scope.contacts = {};
     $scope.contacts.contact = [{}];
+    $scope.canadaContactSize=0;
     
     $scope.addContact = function () {
     	$scope.contacts.contact.push({});	
@@ -1150,7 +1151,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			  {'section': 'product.prdctFunctions', 'fields': {'name':'lkpProductCategoryId'},'scopeArrayE':'functionProducts','scopeArrayF':'functionProductsF'}];	
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+        
+        $scope.countCanadaContact();
+        
     };
+    
+    $scope.countCanadaContact = function(){
+    	
+	   	var contactObject=$scope.contacts;
+		 
+		var contactSize = contactObject.contact.length;
+		var canadaContactSize = 0;
+		
+	    for (var count=0; count<contactSize; count++) {
+	    	if (contactObject.contact[count].country == "Canada") {
+	    		canadaContactSize ++;
+	    	}
+	    }
+	    
+	    $scope.canadaContactSize = canadaContactSize;
+
+   };
     
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
