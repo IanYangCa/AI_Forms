@@ -90,7 +90,9 @@ function validateForm(which){
 }
 
 function activeProgressIcon(current, next){
- 	$("#hcformStep" + (current + 1)).data("validator").settings.submitHandler = function () {
+	completeLi = $("ul.prgs_steps>li.complete");
+	activeLi = $("ul.prgs_steps>li.active");
+	$("#hcformStep" + (current + 1)).data("validator").settings.submitHandler = function () {
  		$($("ul.prgs_steps>li")[current]).removeClass("active");
  		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
  		$($("ul.prgs_steps>li")[current]).addClass("complete");
