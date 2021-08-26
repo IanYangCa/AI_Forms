@@ -419,11 +419,10 @@
 									<label for="product_productBrandName" class="required">
 										<span class="field-name">What is the brand and name of the product?</span> 
 										<strong class="required">(required)</strong></label>
-									<textarea class="form-control word-wrap hidden-print" custom-autofocus
+									<input type="text" class="form-control word-wrap hidden-print" custom-autofocus
 										id="product_productBrandName" name="product_productBrandName"
-										data-ng-model="product.productBrandName" required rows="1" cols="60"
-										maxlength="100">
-		                         	</textarea>
+										data-ng-model="product.productBrandName" size="100" maxlength="100">
+		                         	</input>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>
@@ -470,10 +469,10 @@
 								<div class="form-group">
 									<label for="product_modelNumber">
 										<span class="field-name">Model number</span></label>
-									<textarea class="form-control word-wrap hidden-print"
+									<input type="text" class="form-control word-wrap hidden-print"
 										id="product_modelNumber" name="product_modelNumber"
-										data-ng-model="product.modelNumber" rows="1" cols="60" maxlength="50">
-		                            </textarea>
+										data-ng-model="product.modelNumber" size="50" maxlength="50">
+		                            </input>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
 											<p id="product_modelNumber_txt" class="visible-print">{{product.modelNumber}}</p>
@@ -528,11 +527,11 @@
 										<label for="product_dateCode">
 											<span class="field-name">Date codes</span>
 										</label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_dateCode" name="product_dateCode"
-											data-ng-model="product.dateCode" rows="1" cols="60" maxlength="50"
+											data-ng-model="product.dateCode" size="50" maxlength="50"
 											>
-		                          		</textarea>
+		                          		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="product_dateCode_txt" class="visible-print">{{product.dateCode}}</p>
@@ -560,11 +559,11 @@
 										<label for="product_certification">
 											<span class="field-name">Certification / Standards (e.g. CSA, ULC stickers)</span>
 										</label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_certification"
 											name="product_certification" data-ng-model="product.certification"
-											maxlength="50" rows="1" cols="60" >
-		                         		</textarea>
+											size="50" maxlength="50">
+		                         		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="product_certification_txt" class="visible-print">{{product.certification}}</p>
@@ -698,12 +697,12 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_organizationName"><span
 											class="field-name">Retailer name</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_organizationName"
 											name="whereGotPrdct_organizationName"
-											data-ng-model="whereGotPrdct.organizationName" rows="1" cols="60"
+											data-ng-model="whereGotPrdct.organizationName" size="60"
 											maxlength="60">
-			                            </textarea>
+			                            </input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="whereGotPrdct_organizationName_txt"
@@ -718,11 +717,11 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_address"><span
 											class="field-name">Address (number and street)</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_address"
 											name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
-											rows="1" cols="60" maxlength="100">
-			                            </textarea>
+											size="100" maxlength="100">
+			                            </input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="whereGotPrdct_address_txt" class="visible-print">{{whereGotPrdct.address}}</p>
@@ -736,11 +735,11 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_city"><span
 											class="field-name">City</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_city" name="whereGotPrdct_city"
-											data-ng-model="whereGotPrdct.city" rows="1" cols="60"
+											data-ng-model="whereGotPrdct.city" size="50"
 											maxlength="50">
-	                         		    </textarea>
+	                         		    </input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="whereGotPrdct_city_txt" class="visible-print">{{whereGotPrdct.city}}</p>
@@ -787,12 +786,12 @@
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Other'">
 											<label for="whereGotPrdct_region"><span class="field-name">Please specify</span></label>
-											<textarea class="form-control word-wrap hidden-print"
+											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="submitter_region"
 												data-ng-model="whereGotPrdct.region"
 												data-ng-change="populateObjectProperty('submitter.region', 'whereGotPrdct.provinceRegion');"
-												rows="1" cols="60" maxlength="50">
-	                            			</textarea>
+												size="50" maxlength="50">
+	                            			</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
 													<p id="whereGotPrdct_region_txt" class="visible-print">{{whereGotPrdct.region}}</p>
@@ -828,11 +827,11 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_website"><span
 											class="field-name">Website</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_website"
 											name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
-											rows="1" cols="60" maxlength="50">
-	                             		</textarea>
+											size="50" maxlength="50">
+	                             		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
@@ -846,12 +845,12 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_email"><span
 											class="field-name">Email</span></label>
-										<textarea
+										<input type="text"
 											class="form-control word-wrap hidden-print emailValidation"
 											id="whereGotPrdct_email"
 											name="whereGotPrdct_email" data-ng-model="whereGotPrdct.email"
-											rows="1" cols="60" maxlength="50">
-	                         			</textarea>
+											size="50" maxlength="50">
+	                         			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="whereGotPrdct_email_txt" class="visible-print">{{whereGotPrdct.email}}</p>
@@ -902,13 +901,13 @@
 									<div class="form-group">
 										<label for="productLabel_organizationName"><span
 											class="field-name">Manufacturer name</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_organizationName"
 											name="productLabel_organizationName"
-											data-ng-model="productLabel.organizationName" rows="1" cols="60"
+											data-ng-model="productLabel.organizationName" size="60"
 											maxlength="60"
 											data-ng-change="copyText(productLabel.organizationName, 'productLabel_organizationName')">
-		                      			</textarea>
+		                      			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="productLabel_organizationName_txt"
@@ -923,12 +922,12 @@
 									<div class="form-group">
 										<label for="productLabel_address"><span
 											class="field-name">Address (number and street)</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_address"
 											name="productLabel_address" data-ng-model="productLabel.address"
-											rows="1" cols="60" maxlength="100"
+											size="100" maxlength="100"
 											data-ng-change="copyText(productLabel.address, 'productLabel_address')">
-		                     			</textarea>
+		                     			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="productLabel_address_txt" class="visible-print">{{productLabel.address}}</p>
@@ -941,11 +940,11 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="productLabel_city"><span class="field-name">City</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_city" name="productLabel_city"
-											data-ng-model="productLabel.city" rows="1" cols="60" maxlength="50"
+											data-ng-model="productLabel.city" size="50" maxlength="50"
 											data-ng-change="copyText(productLabel.city, 'productLabel_city')">
-		                     			</textarea>
+		                     			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="productLabel_city_txt" class="visible-print">{{productLabel.city}}</p>
@@ -986,12 +985,12 @@
 										<div data-ng-show="productLabel.country=='Other'">
 											<label for="productLabel_region">
 												<span class="field-name">Please specify</span></label>
-											<textarea class="form-control word-wrap hidden-print"
+											<input type="text" class="form-control word-wrap hidden-print"
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region"
 												data-ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion');"
-												rows="1" cols="60" maxlength="50">
-		                            		</textarea>
+												size="50" maxlength="50">
+		                            		</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
 													<p id="productLabel_region_txt" class="visible-print">{{productLabel.region}}</p>
@@ -1024,11 +1023,11 @@
 									<div class="form-group">
 										<label for="productLabel_website">
 											<span class="field-name">Website</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="productLabel_website"
 											name="productLabel_website" data-ng-model="productLabel.website"
-											rows="1" cols="60" maxlength="50">
-			                             </textarea>
+											size="50" maxlength="50">
+			                             </input>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1041,11 +1040,11 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="productLabel_email"><span class="field-name">Email</span></label>
-										<textarea
+										<input type="text"
 											class="form-control word-wrap hidden-print emailValidation"
 											id="productLabel_email" name="productLabel_email"
-											data-ng-model="productLabel.email" rows="1" cols="60" maxlength="50">
-					                    </textarea>
+											data-ng-model="productLabel.email" size="50" maxlength="50">
+					                    </input>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1128,11 +1127,11 @@
 								<div class="form-group">
 									<label for="submitter_personName"><span
 										class="field-name">Name</span></label>
-									<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
 										id="submitter_personName" name="submitter_personName"
-										data-ng-model="submitter.personName" rows="1" cols="60"
+										data-ng-model="submitter.personName" size="50"
 										maxlength="50">
-		                      		</textarea>
+		                      		</input>
 								</div>
 							</div>
 						</div>
@@ -1181,12 +1180,12 @@
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Other'">
 										<label for="submitter_region"><span class="field-name">Please specify</span></label>
-										<textarea class="form-control word-wrap hidden-print"
+										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="submitter_region"
 											data-ng-model="submitter.region"
 											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
-											rows="1" cols="60" maxlength="50">
-		                            	</textarea>
+											size="50" maxlength="50">
+		                            	</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
