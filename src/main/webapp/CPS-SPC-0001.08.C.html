@@ -800,7 +800,7 @@
 										</div>
 										<div data-ng-show="whereGotPrdct.country == 'Canada'">
 											<label for="submitter_lstProvince">
-												<span class="field-name">Province</span></label>
+												<span class="field-name">Province/Territory</span></label>
 											<select class="form-control" id="submitter_lstProvince"
 												name="whereGotPrdct_lstProvince"
 												data-ng-model="whereGotPrdct.lstProvince"
@@ -999,7 +999,7 @@
 										</div>
 										<div data-ng-show="productLabel.country=='Canada'">
 											<label for="productLabel_lstProvince"><span
-												class="field-name">Province</span></label> 
+												class="field-name">Province/Territory</span></label> 
 												<select class="form-control" id="productLabel_lstProvince"
 													name="productLabel_lstProvince" data-ng-model="productLabel.lstProvince"
 													data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
@@ -1157,6 +1157,18 @@
 							</div>
 						</div>
 						<div class="row">
+							<div class="col-md-12 pull-left">
+								<div class="form-group">
+									<label for="submitter_postalCode"><span
+										class="field-name">Postal code</span></label> <input
+										class="form-control" type="text" id="submitter_postalCode"
+										name="submitter_postalCode"
+										data-ng-model="submitter.postalCode" maxlength="10"
+										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
+								</div>
+							</div>
+						</div>
+						<div class="row">
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend><span class="field-name">Country</span></legend>
 								<div class="radio" data-ng-repeat="obj in lstCountries">
@@ -1202,7 +1214,7 @@
 		
 									<div data-ng-show="submitter.country=='Canada'">
 										<label for="submitter_lstProvince"><span
-											class="field-name">Province</span></label> <select class="form-control"
+											class="field-name">Province/Territory</span></label> <select class="form-control"
 											id="submitter_lstProvince" name="submitter_lstProvince"
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
@@ -1353,7 +1365,7 @@
                 		<br/>
                 	</div>
                 	<div class="col-md-12">
-                		<a class="btn btn-primary" id="formDataLink6" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .pdf file</a>
+                		<a class="btn btn-primary" id="formDataLink6" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">Save as pdf</a>
                 	</div>
                 </div>
               </fieldset>
