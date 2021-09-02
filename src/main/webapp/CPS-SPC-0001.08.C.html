@@ -3,6 +3,7 @@
 <!--[if gt IE 8]><!-->
 <html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp">
 <!--<![endif]-->
+<meta charset="utf-8">
 <head>
 <!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
 <script async
@@ -17,7 +18,6 @@
 </script>
 <!-- Fin des scripts Google Analytics -->
 
-<meta charset="utf-8">
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
 <title>Cosmetic or Consumer Product Incident Report - Form for
 	Consumer</title>
@@ -174,7 +174,7 @@
 											id="incident_incidentDescription_{{$index}}"
 											name="incident_incidentDescription_{{$index}}"
 											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
-											required custom-autofocus
+											required data-custom-autofocus
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-labelledby=”characterRemaining_{{$index}}”>
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}">
@@ -419,7 +419,7 @@
 									<label for="product_productBrandName" class="required">
 										<span class="field-name">What is the brand and name of the product?</span> 
 										<strong class="required">(required)</strong></label>
-									<input type="text" class="form-control word-wrap hidden-print" custom-autofocus
+									<input type="text" class="form-control word-wrap hidden-print" data-custom-autofocus
 										id="product_productBrandName" name="product_productBrandName"
 										data-ng-model="product.productBrandName" size="100" maxlength="100">
 		                         	</input>
@@ -598,7 +598,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious2()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1099,7 +1099,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious3()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1323,7 +1323,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious4()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" 
@@ -1348,12 +1348,12 @@
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<div class="form-group"><strong>Download a copy of your report</strong></div>
-                		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
+                		<a class="btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		<p class="small">Download the .hcxs of your report if you want to update your report in the future</p>
                 		<br/>
                 	</div>
                 	<div class="col-md-12">
-                		<a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .pdf file</a>
+                		<a class="btn btn-primary" id="formDataLink6" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .pdf file</a>
                 	</div>
                 </div>
               </fieldset>
