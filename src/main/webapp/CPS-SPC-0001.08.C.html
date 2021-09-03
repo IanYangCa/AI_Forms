@@ -186,7 +186,7 @@
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
-											<p id="incident_incidentDescription_txt"
+											<p id="incident_incidentDescription_txt_{{$index}}"
 												class="visible-print">{{affectedPerson.incidentDescription}}</p>
 										</div>
 									</div>
@@ -376,7 +376,7 @@
 							<div class="row" data-ng-if="$index > 0">
 								<button type="button" data-ng-disabled="isAutoFill"
 									class="btn btn-lg btn-danger pull-right"
-									confirm-click="deleteAffectedPerson($index)"
+									data-ng-confirm-click="deleteAffectedPerson($index)"
 									data-ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove
 									Person # {{$index + 1}}</button>
 							</div>
@@ -580,7 +580,7 @@
 										</label>
 										<input class="form-control" type="text" id="product_batchNumber"
 											name="product_batchNumber" data-ng-model="product.batchNumber"
-											rows="1" cols="60" maxlength="45" size="70"
+											maxlength="45" size="70"
 											onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -648,7 +648,7 @@
 										<select class="form-control" id="whereGotPrdct_lkpContactContextId"
 											name="whereGotPrdct_lkpContactContextId"
 											data-ng-model="whereGotPrdct.lkpContactContextId" required>
-											<option value=""></option>
+											<option value="">Select an Option</option>
 											<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
@@ -1214,9 +1214,9 @@
 								<div class="form-group">
 		
 									<div data-ng-show="submitter.country=='Canada'">
-										<label for="submitter_lstProvince"><span
+										<label for="submitter_lstProvince2"><span
 											class="field-name">Province/Territory</span></label> <select class="form-control"
-											id="submitter_lstProvince" name="submitter_lstProvince"
+											id="submitter_lstProvince2" name="submitter_lstProvince2"
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 											<option value="">Select Province or Territory</option>
