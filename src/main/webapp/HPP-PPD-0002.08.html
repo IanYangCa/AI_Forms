@@ -155,7 +155,7 @@
 								class="field-name">Catégorie De Demandeur</span><strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">Sélectionnez le type de demandeur</option>
+								<option value="">Sélectionnez le type de demandeur</option>
 								<option data-ng-repeat="obj in lstSubmitterTypeF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -230,7 +230,7 @@
 								data-ng-model="submitter.lstCountry"
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-								<option hidden value="" selected>sélectionner</option>
+								<option value="" selected>sélectionner</option>
 								<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -332,7 +332,7 @@
 								class="form-control" id="submission_isSmallBusiness" size="1"
 								name="submission_isSmallBusiness" required
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
-								<option hidden value="">sélectionner</option>
+								<option value="">sélectionner</option>
 								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -348,7 +348,7 @@
 								class="required">(obligatoire)</strong></label> 
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
-								<option hidden value="">sélectionner</option>
+								<option value="">sélectionner</option>
 								<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -416,7 +416,7 @@
 									name="agent_lstCountry" data-ng-model="agent.lstCountry"
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
-									<option hidden value="" selected>sélectionner</option>
+									<option value="" selected>sélectionner</option>
 									<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -444,7 +444,7 @@
 									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
-							<div data-ng-if="agent.lstCountry=='United States'">
+							<div data-ng-if="agent.lstCountry=='États-Unis'">
 								<label for="agent_lstState"><span class="field-name">État</span></label>
 								<select class="form-control" id="agent_lstState" size="1"
 									name="agent_lstState" data-ng-model="agent.lstState"
@@ -538,7 +538,7 @@
 										class="field-name">Type de demande</span> <strong class="required">(obligatoire)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
 										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
-										<option hidden value="" selected>sélectionner</option>
+										<option value="" selected>sélectionner</option>
 										<option value="594896">Nouveau</option>
 										<option value="594897">Refaire</option>
 									</select>
@@ -625,7 +625,7 @@
 
 									<h4>Autres identifiants de produit</h4>
 									<div>
-										<p>Autres identifiants de produit Si l'identifiant de produit fait l'objet de cette demande, indiquez l'identifiant de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
+										<p>Si l'identifiant de produit fait l'objet de cette demande, indiquez l'identifiant de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
 									</div>
 									<div id="otherProductName_{{$index}}">
 										<div class="panel panel-primary"
@@ -1054,7 +1054,7 @@
 				<h2>Frais - Section 4</h2>
 				<p>Les droits associés aux demandes de dérogation en vertu de cette loi sont assujettis à un rajustement annuel en 
 				vertu de la Loi sur les frais de service. Les droits ci-dessous sont valables pour les demandes de dérogation reçues 
-				jusqu'au 31 mars 2019.</p>
+				jusqu'au 31 mars 2022.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Résumé des frais rajustés:</h3>
 					<table class="table table-bordered">
@@ -1152,7 +1152,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control col=md-7 text-right"
 											name="submission_isSmallBusiness" size="1"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Oui</option>
 											<option value="1502">Non</option>
 										</select>
@@ -1302,7 +1302,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control col=md-7 text-right"
 											name="submission_isSmallBusiness" size="1"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Oui</option>
 											<option value="1502">Non</option>
 										</select>
@@ -1342,7 +1342,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2021-08-31"
+			dateModified : "2021-07-19"
 		});
 	</script>
 
@@ -1417,6 +1417,10 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$.extend($.validator.messages, {
+							    max: $.validator.format( "Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= {0}%." ),
+							    min: $.validator.format( "Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= {0}%." )
+							});
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);

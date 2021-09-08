@@ -100,7 +100,7 @@
 	<div class="wb-frmvld" data-common-message-display data-set-text-whmb>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
-			autocomplete="off" novalidate data-ng-submit="submitForm()">
+			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
 			<p>
 				<small>Pursuant to section 5 of the Hazardous Materials
 					Information Review Act. Protected when completed and received by
@@ -169,7 +169,7 @@
 								class="field-name">Claimant Type</span><strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
-								<option hidden value="">Select Claimant Type</option>
+								<option value="">Select Claimant Type</option>
 								<option data-ng-repeat="obj in lstSubmitterType" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -245,7 +245,7 @@
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<!-- <option value="">Canada</option> -->
-								<option hidden value="" selected>Select</option>
+								<option value="" selected>Select</option>
 								<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -353,7 +353,7 @@
 								class="form-control" id="submission_isSmallBusiness"
 								name="submission_isSmallBusiness" required size="1"
 								data-ng-model="submission.isSmallBusiness" data-ng-change="updateSubmissionValues()">
-								<option hidden value="">Select</option>
+								<option value="">Select</option>
 								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -370,7 +370,7 @@
 									<strong class="required">(required)</strong></label>
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
-								<option hidden value="">Select</option>
+								<option value="">Select</option>
 								<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
@@ -442,7 +442,7 @@
 									name="agent_lstCountry" data-ng-model="agent.lstCountry"
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
-									<option hidden value="" selected>Select</option>
+									<option value="" selected>Select</option>
 									<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -569,7 +569,7 @@
 										class="field-name">Claim Type</span> <strong class="required">(required)</strong></label>
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
 										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
-										<option hidden value="" selected>Select Claim Type</option>
+										<option value="" selected>Select Claim Type</option>
 										<option value="594896">New</option>
 										<option value="594897">Refile</option>
 									</select>
@@ -1038,14 +1038,13 @@
 										<div class="form-group">
 											<div class="col-md-6">
 												<label for="lowerConcentration_{{$index}}"><span class="field-name">Total Lower Concentration (%):</span>
-												<strong id="claim_product_lowerConcentration_{{$index}}-error"></strong></label>
+												</label>
 												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
 											</div>
 											<div class="col-md-6">
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Total Upper Concentration (%):</span>
-												<strong id="claim_product_upperConcentration_{{$index}}-error"></strong></label> 
-												<input type="number" class="form-control" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
-												
+												</label> 
+												<input type="number" class="form-control" min="100" id="upperConcentration_{{$index}}" name="upperConcentration_{{$index}}" data-ng-model="claim.product.upperConcentration" readonly required>
 											</div>
 										</div>
 									</div>
@@ -1089,7 +1088,7 @@
 				<p>Fees associated with claims for exemption under the HMIRA are
 					subject to an annual fee adjustment in accordance with the Service
 					Fees Act (SFA). The fees below are valid for claims received until
-					March 31, 2020.</p>
+					March 31, 2022.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
@@ -1200,7 +1199,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Yes</option>
 											<option value="1502">No</option>
 										</select>
@@ -1363,7 +1362,7 @@
 										<select id="submission_isSmallBusiness_total" class="form-control" size="1"
 											name="submission_isSmallBusiness"
 											data-ng-model="submission.isSmallBusiness" disabled>
-											<option hidden value=""></option>
+											<option value=""></option>
 											<option value="1501">Yes</option>
 											<option value="1502">No</option>
 										</select>
@@ -1403,7 +1402,7 @@
 		var defPreFooter = document.getElementById("def-preFooter");
 		defPreFooter.outerHTML = wet.builder.preFooter({
 			cdnEnv : "prod",
-			dateModified : "2021-08-31"
+			dateModified : "2021-07-19"
 		});
 	</script> 
 
@@ -1469,7 +1468,7 @@
 							validateGroup('required_group', 'An email or telephone number is required.');
 							validateGroup('required_lower', 'This field is required');
 							validateGroup('required_upper', 'This field is required');
-
+							
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
 							
@@ -1480,6 +1479,10 @@
 									$(node).attr('href', temp);
 								});
 							})();
+							$.extend($.validator.messages, {
+							    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
+							    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
+							});
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);
