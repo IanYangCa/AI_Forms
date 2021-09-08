@@ -972,6 +972,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     {"id": "51751", "name": "Fabricant"},
     {"id": "51749", "name": "Importateur"}   
     ];
+    
+    $scope.lstContactTypes_cn= [
+        {"id": "51764", "name": "Agent"},
+        {"id": "51748", "name": "Distributor"},
+        {"id": "51749", "name": "Importer"},                
+        {"id": "51751", "name": "Manufacturer"}
+       ];
+     
+    $scope.lstContactTypesF_cn= [		
+        {"id": "51764", "name": "Agente"},                    
+        {"id": "51748", "name": "Distributeur"},                    
+	    {"id": "51751", "name": "Fabricant"},
+	    {"id": "51749", "name": "Importateur"}   
+    ];
  
     $scope.lstDocumentTypesCosme= [                     
      {"id": "52023", "name": "Correspondence"},
@@ -1158,10 +1172,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
     $scope.countCanadaContact = function(){
     	
+    	var submitter=$scope.submitter;
 	   	var contactObject=$scope.contacts;
 		 
 		var contactSize = contactObject.contact.length;
-		var canadaContactSize = 0;
+		var canadaContactSize = (submitter.country =="Canada")? 1:0;
 		
 	    for (var count=0; count<contactSize; count++) {
 	    	if (contactObject.contact[count].country == "Canada") {

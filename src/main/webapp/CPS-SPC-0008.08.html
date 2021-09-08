@@ -336,7 +336,8 @@
 	                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
 	                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
 	                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
+	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');
+                                                   countCanadaContact();">
 	                                    <option value="">Sélectionnez un pays</option>
 	                                    <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 	                                </select>
@@ -464,7 +465,7 @@
 	   	<div class="contact">    	
 	      	    <h2>Fabrication et distribution - Section 4</h2>
 	    		<div>
-	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tous les noms des fabricants additionnels et distributeurs canadiens. Une des personne-ressource doit être située au Canada.</p>
+	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tout autre fabricants, distributeur canadien et les agents authorisé d’agir au nom du notifiant. Une des personne-ressource de la section 3 ou 4 doit être située au Canada.</p>
 	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une autre personne-ressource. Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
 	           	<label for="canadaContactSize">
@@ -483,8 +484,9 @@
 								<div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"> <span class="field-name">Type de personne-ressource</span> <strong class="required">(obligatoire)</strong></label>
 					    			<select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}"
 					    					ng-model="contact.lkpContactContextId"
-					    					ng-options="obj.id as obj.name for obj in lstContactTypesF" required>
+					    					ng-options="obj.id as obj.name for obj in lstContactTypesF_cn" required>
 					  						<option value="">Sélectionnez un type de personne-ressource</option>
+					  						<option value="51764">Agente</option>
 									</select>
 								</div>
 						    </div>
@@ -848,7 +850,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	validateEmail('emailValidation', language);
 	validateNumberDecimalsIngredLimit('ingredLimit_validation',language);
 	$.extend($.validator.messages, {
-	    min: $.validator.format( "Une des personne-ressource doit être située au Canada." )
+	    min: $.validator.format( "Une des personne-ressource de la section 3 ou 4 doit être située au Canada." )
 	});
 });
 </script>
