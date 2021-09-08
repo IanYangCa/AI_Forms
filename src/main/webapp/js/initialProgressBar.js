@@ -53,25 +53,34 @@ function gotoNext() {
 	});
 }
 function gotoPrevious(){
-	activeLi = $("#progressbar li.active");
-	$($("#progressbar li")[activeLi.length - 1]).removeClass("active");
-	currentGfgStep = $($(".steps")[activeLi.length - 1]);
-	previousGfgStep = $($(".steps")[activeLi.length - 2]);
-
-	previousGfgStep.show();
-
-	currentGfgStep.animate({ opacity: 0 }, {
-		step: function (now) {
-			opacity = 1 - now;
-
-			currentGfgStep.css({
-				'display': 'none',
-				'position': 'relative'
-			});
-			previousGfgStep.css({ 'opacity': opacity });
-		},
-		duration: 500
+	var current = -1; 
+	$(".prgs_steps>li").each(function(index,element){
+		var temp = $(element).attr("aria-current");
+		if(temp !== undefined && temp !== false){
+			current = index;
+			return;
+		}
 	});
+	activeProgressIcon(current-1, current);
+//	activeLi = $("#progressbar li.active");
+//	$($("#progressbar li")[activeLi.length - 1]).removeClass("active");
+//	currentGfgStep = $($(".steps")[activeLi.length - 1]);
+//	previousGfgStep = $($(".steps")[activeLi.length - 2]);
+//
+//	previousGfgStep.show();
+//
+//	currentGfgStep.animate({ opacity: 0 }, {
+//		step: function (now) {
+//			opacity = 1 - now;
+//
+//			currentGfgStep.css({
+//				'display': 'none',
+//				'position': 'relative'
+//			});
+//			previousGfgStep.css({ 'opacity': opacity });
+//		},
+//		duration: 500
+//	});
 }
 
 function validateForm(which){
@@ -84,6 +93,17 @@ function validateForm(which){
 		}
 	});
 	if(current != -1 && current !== which){
+		//submit current form
+		switch(current){
+		case 0: angular.element(document.getElementById("person")).scope().submitFormStep1();
+				break;
+		case 1: angular.element(document.getElementById("product_productBrandName")).scope().submitFormStep2();
+		break;
+		case 2: angular.element(document.getElementById("person")).scope().submitFormStep3();
+		break;
+		case 3: angular.element(document.getElementById("person")).scope().submitFormStep4();
+		break;
+		}
 		activeProgressIcon(current, which);
 		showHideStep(which,current);
 	}
