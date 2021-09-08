@@ -75,8 +75,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 		}
 		});
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
-	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', '$document', 'commonCtrlMethods', 
+	function ($scope, $upload, $filter, $http, $timeout, $document, commonCtrlMethods) {
 	$scope.isSubmitProcessing = false;
 	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
 	$scope.caseNoTemp=mapLstNo["caseNo"];
@@ -123,6 +123,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
+		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
+		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
+	$scope.exportExclusionsPDF = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+		{'section': 'report', 'fields': [{'name': 'start'}]}, 
+		{'section': 'affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
+		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
+		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name':'formEnvironment'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
 
@@ -506,6 +514,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    	 		$scope.exportModel();
    	 	};
     };
+    $scope.saveAsPdf = function() {
+		$scope.saveHiddenFieldValues();
+		var xmlDoc = commonCtrlMethods.downloadPdf(
+				$scope.exportSections,
+				$scope.exportExclusionsPDF,
+				$scope.nameSpace, $scope, $http, $document);
+    };
 	$scope.saveHiddenFieldValues = function()
 	{
 		var formIdentifier="";
@@ -677,7 +692,9 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep4 = function() {
    	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
-   	 		$scope.exportModel();
+   	 		if($scope.start != "VIEW")
+   	 			$scope.exportModel();
+   	 		
    	 		gotoNext();
    	 		$("#progressbar").hide();
    	 	};
