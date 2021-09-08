@@ -2630,8 +2630,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							&& formIdentifier.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
-						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
-						scope.alertMsgs = [alertMsg3];
+						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
+						localScope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
 					}
 					localScope.isSubmitProcessing=false;
