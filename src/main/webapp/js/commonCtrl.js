@@ -2614,6 +2614,219 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							&& formIdentifier.indexOf("HCE-ESC") == -1){
 						alert(alertMsg3);
 					} else {
+						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
+						localScope.alertMsgs = [alertMsg3];
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
+					}
+					localScope.isSubmitProcessing=false;
+				});
+			}, 
+			//download pdf
+			downloadPdf: function(sections, exclusions, nameSpace, scope, http, document) {
+				
+				var localScope = scope;
+				localScope.isSubmitProcessing = true;
+
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") { 
+		     		alertMsg1 = "Confirmation: Online submission was successful. Assigned Case Number(s) is/are: ";
+		     		alertMsg2 = " and assigned Submission Number is: ";
+		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg4 = "Online submission failed: ";
+		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Confirmation : La soumission en ligne est un succès. Le(s) Numéro de cas attribué(s) est ou sont : ";
+		  	 		alertMsg2 = " et le Numéro de soumission attribué est : ";
+		  	 		alertMsg3 = "La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
+		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Numéro de cas n'existe(nt) pas : ";
+		  	 	}
+				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
+				scope.alertCloseBtnDesc =  language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  language == 'fr' ? 'Informations' : 'Information';
+
+		     	//*********************************************************************************************
+				var formData = {};
+				var arrayLength;
+				
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {		
+						formData[sections[i]] = angular.copy(scope[sections[i]]);
+						if(sections[i]=="incident")
+						{
+							if(sections[i].affectedPersons!=undefined && sections[i].affectedPersons!=null)
+							{
+								//Modify the weight field values that contain commas and/or spaces to properly formatted numbers				
+								  angular.forEach(formData[sections[i]].affectedPersons.affectedPerson, function(value1, key1) 
+								  {
+									  var weightTmp=value1.weightKgs;
+									   	if(weightTmp!="" && weightTmp!=null)
+									 	{ 
+									   		weightTmp=weightTmp.toString();
+									    	if(language=="en")
+											{
+									    		weightTmp=weightTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												weightTmp=weightTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.weightKgs=weightTmp;	
+								 });
+							}
+							
+						}
+						if(sections[i]=="ingredients")
+						{
+							if(sections[i]!=undefined && sections[i]!=null)
+							{
+								//Modify the ingredient lower and upper concentration field values that contain commas and/or spaces to properly formatted numbers				
+								  angular.forEach(formData[sections[i]].ingredient, function(value1, key1) 
+								  {
+									  var concentrationUpperTmp=value1.upperlimit;
+									  var concentrationLowerTmp=value1.lowerlimit;
+									   	if(concentrationUpperTmp!="" && concentrationUpperTmp!=null)
+									 	{ 
+									   		concentrationUpperTmp=concentrationUpperTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.upperlimit=concentrationUpperTmp;
+										if(concentrationLowerTmp!="" && concentrationLowerTmp!=null)
+									 	{ 
+											concentrationLowerTmp=concentrationLowerTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.lowerlimit=concentrationLowerTmp;
+								 });
+							}
+						}
+						
+					}
+				}
+				//working remove excluded tags
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var fields = exclusions[i].fields;
+						var sectionLst = exclusions[i].section;
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section= formData[sectionsArr[0]];
+					 	//Retrieve reference to last secton in section string
+					 	sectionsArr[0]="";						
+					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
+					}
+				}
+				var formIdentifier = scope.form.formIdentifier;
+				var x2js = new X2JS();
+				var formDataCopy = angular.copy(formData);
+				reverseArrays(formDataCopy);
+				stripBlanks(formDataCopy);
+				var xmlDoc = x2js.json2xml_str(formDataCopy);
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+
+                var serviceEndPoint = radar_pdfService_endpoint;
+
+				var boundary = '--13758877493679251113282846'
+
+				var formData = boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="formid"\r\n';
+				formData += '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
+
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += xmlDoc + '\r\n';
+				var documents = scope.documents.document;
+				for(var i = 0; i < documents.length; i++) {
+					var document = documents[i];
+					formData += boundary + '\r\n';
+
+					formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
+					formData += 'Content-Type: application/octet-stream\r\n';
+					formData += 'Content-Transfer-Encoding: base64\r\n';
+					formData += '\r\n';
+					var dataBlock = document.fileDataUrl;
+					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
+				}
+				//Process Hazard form claim documents
+				if(scope.form.formIdentifier.startsWith('HPP-PPD')){
+					for(var i = 0; i < scope.claims.claim.length; i++)
+					for(var j = 0; j < scope.claims.claim[i].documents.document.length; j++) {
+						var document = scope.claims.claim[i].documents.document[j];
+						formData += boundary + '\r\n';
+						formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
+						formData += 'Content-Type: application/octet-stream\r\n';
+						formData += 'Content-Transfer-Encoding: base64\r\n';
+						formData += '\r\n';
+						var dataBlock = document.fileDataUrl;
+						formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
+					}
+				}
+				formData += boundary + '--\r\n';
+				formData += '\r\n';
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+	                headers = headers();
+	                var contentType = headers['content-type'];
+	                var contentDisposition = headers['content-disposition'];
+
+	                try {
+	                    var octetStreamMime = 'application/pdf';
+	                    var success = false;
+
+	                    var file = new Blob([data], { type: "application/pdf" });
+
+	                    var fileUrl = `data:application/pdf;base64,${data}`;
+	                    var downloadLink = angular.element('<a>Download</a>');
+	                    downloadLink.css('display','none');
+	                    downloadLink.attr('href', fileUrl);
+	                    downloadLink.attr('download', "test.pdf");
+	                    angular.element(document.body).append(downloadLink);
+	                    downloadLink[0].click();
+	                    // cleanup
+	                    downloadLink.remove();
+	                    URL.revokeObjectURL(fileUrl);
+
+	                } catch (ex) {
+	                    console.log(ex);
+	                }
+
+				}).error(function (data, status, headers, config, scope) {
+					if(formIdentifier.indexOf("HPP-PPD") == -1
+							&& formIdentifier.indexOf("HCE-ESC") == -1){
+						alert(alertMsg3);
+					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
 						scope.alertMsgs = [alertMsg3];
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
@@ -2621,6 +2834,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					localScope.isSubmitProcessing=false;
 				});
 			}, 
+
 			updateFormSaveUrl: function(sections, exclusions, nameSpace, scope) {
 				var formData = {};
 				var today = new Date();
