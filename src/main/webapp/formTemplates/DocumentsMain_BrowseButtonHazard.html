@@ -2,7 +2,7 @@
 	<span class="field-name">{{fileNameMsgLbl_cmn}}</span><strong class="required"> ({{requiredMsg}})</strong>
 </label><br>
 <input type="file" id="document_fileName" name="document_fileName" 
-	data-ng-model="document.fileName" required style="opacity:0;"
+	data-ng-model="document.fileName" style="opacity:0;"
 	data-ng-file-select="storeDocument($files)" data-ng-required="checkDocumentFiles()"
 	data-ng-file-change="storeDocument($files)" multiple/>
 <input type="button" id='document_uploadButton' class="btn btn-primary" value="{{fileUploadButtonText}}" onclick="document.getElementById('document_fileName').click();" /> <br>
