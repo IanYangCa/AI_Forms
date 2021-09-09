@@ -1,12 +1,11 @@
 <label for="document_fileName" class="form-group required">
 	<span class="field-name">{{fileNameMsgLbl_cmn}}</span><strong class="required"> ({{requiredMsg}})</strong>
 </label><br>
-<input type="file" class="hide" id="document_fileName" name="document_fileName" 
-	data-ng-model="document.fileName" data-ng-required="checkDocumentFiles()"
-	data-ng-file-select="storeDocument($files)"
+<input type="file" id="document_fileName" name="document_fileName" 
+	data-ng-model="document.fileName" required style="opacity:0;"
+	data-ng-file-select="storeDocument($files)" data-ng-required="checkDocumentFiles()"
 	data-ng-file-change="storeDocument($files)" multiple/>
 <input type="button" id='document_uploadButton' class="btn btn-primary" value="{{fileUploadButtonText}}" onclick="document.getElementById('document_fileName').click();" /> <br>
-
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
