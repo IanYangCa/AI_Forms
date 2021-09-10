@@ -58,29 +58,28 @@ function gotoPrevious(){
 		var temp = $(element).attr("aria-current");
 		if(temp !== undefined && temp !== false){
 			current = index;
-			return;
 		}
 	});
-	activeProgressIcon(current-1, current);
+	activeProgressIcon(current, current-1);
 //	activeLi = $("#progressbar li.active");
 //	$($("#progressbar li")[activeLi.length - 1]).removeClass("active");
-//	currentGfgStep = $($(".steps")[activeLi.length - 1]);
-//	previousGfgStep = $($(".steps")[activeLi.length - 2]);
-//
-//	previousGfgStep.show();
-//
-//	currentGfgStep.animate({ opacity: 0 }, {
-//		step: function (now) {
-//			opacity = 1 - now;
-//
-//			currentGfgStep.css({
-//				'display': 'none',
-//				'position': 'relative'
-//			});
-//			previousGfgStep.css({ 'opacity': opacity });
-//		},
-//		duration: 500
-//	});
+	currentGfgStep = $($("fieldset.steps")[current]);;
+	previousGfgStep = $($("fieldset.steps")[current-1]);;
+
+	previousGfgStep.show();
+
+	currentGfgStep.animate({ opacity: 0 }, {
+		step: function (now) {
+			opacity = 1 - now;
+
+			currentGfgStep.css({
+				'display': 'none',
+				'position': 'relative'
+			});
+			previousGfgStep.css({ 'opacity': opacity });
+		},
+		duration: 500
+	});
 }
 
 function validateForm(which){
@@ -92,16 +91,20 @@ function validateForm(which){
 			return;
 		}
 	});
+	$('.wb-frmvld').trigger('wb-init.wb-frmvld');
+
 	if(current != -1 && current !== which){
 		//submit current form
 		switch(current){
-		case 0: angular.element(document.getElementById("person")).scope().submitFormStep1();
+		case 0:
+			$('#nextStep1').click();
 				break;
-		case 1: angular.element(document.getElementById("product_productBrandName")).scope().submitFormStep2();
+		case 1:
+			$('#nextStep2').click();
 		break;
-		case 2: angular.element(document.getElementById("person")).scope().submitFormStep3();
+		case 2: angular.element(document.getElementById("whereGotPrdct_lkpContactContextId")).scope().submitFormStep3();
 		break;
-		case 3: angular.element(document.getElementById("person")).scope().submitFormStep4();
+		case 3: angular.element(document.getElementById("submitter_personName")).scope().submitFormStep4();
 		break;
 		}
 		activeProgressIcon(current, which);

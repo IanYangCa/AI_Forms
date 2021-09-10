@@ -153,7 +153,7 @@
 				</div>
 				<div class="wb-frmvld">
 				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
-					accept-charset="UTF-8" novalidate>
+					accept-charset="UTF-8" >
 					<div class="panel panel-primary"
 						data-ng-repeat="affectedPerson in affectedPersons.affectedPerson"
 						data-on-finish-render-affected-persons>
@@ -398,7 +398,7 @@
                 		    <a class="btn btn-primary pull-right" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    </div>
                 		    <div class="col-md-6 ">
-							<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
+							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
 							</div>
 						</div>
 					</div>		
@@ -412,7 +412,7 @@
 				<div id="product" class="wb-frmvld">
 					<h2>Tell us about the product</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
-					accept-charset="UTF-8" novalidate>
+					accept-charset="UTF-8" >
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
@@ -601,7 +601,7 @@
                 		    		<a class="btn btn-primary" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step" 
+				                  <input type="submit" name="next-step"  id="nextStep2"
 				                      class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep2()"/>
 				                </div>
 							</div>
@@ -1103,7 +1103,7 @@
                 		    		<a class="btn btn-primary" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step" 
+				                  <input type="submit" name="next-step"  id="nextStep3"
 				                      class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep3()"/>
 				                </div>
 							</div>
@@ -1339,8 +1339,8 @@
                 		    		<a class="btn btn-primary" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-if="start != 'VIEW'">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step" 
-				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()"/>
+				                  <input type="submit" name="next-step" id="nextStep4"
+				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()" data-ng-disabled=" !step1 || !step2 || !step3"/>
 				                </div>
 							</div>
 						</div>

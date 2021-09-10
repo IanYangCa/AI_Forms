@@ -649,13 +649,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep1 = function() {
-//    	if( this.hcformStep1.$invalid){
-//    		return false;
-//    	}
    	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
+   	 		$scope.step1 = true;
    	 		gotoNext();
    	 	};
-   	 	
+ 		$scope.step1 = false;
     	return false;
     };
 
@@ -665,8 +663,10 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep2 = function() {
    	 	$("#hcformStep2").data("validator").settings.submitHandler = function () {
+   	 		$scope.step2 = true;
    	 		gotoNext();
    	 	};
+ 		$scope.step2 = false;
     	return true;
     };
     $scope.gotoPrevious2 = function() {
@@ -678,9 +678,11 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep3 = function() {
    	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
+   	 		$scope.step3 = true;
    	 		gotoNext();
    	 	};
-    	return true;
+ 		$scope.step3 = false;
+    	return false;
     };
     $scope.gotoPrevious3 = function() {
     	gotoPrevious();
@@ -692,13 +694,20 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	function ($scope, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep4 = function() {
    	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
-   	 		if($scope.start != "VIEW")
+   	 		if($scope.start != "VIEW"){
+   	 			if($scope.start === 'NEW'){
+   	 				
+   	 			} else {
+   	 				
+   	 			}
    	 			$scope.exportModel();
+   	 		}
    	 		
    	 		gotoNext();
    	 		$("#progressbar").hide();
    	 	};
-    	return true;
+ 		$scope.step4 = false;
+    	return false;
     };
     $scope.gotoPrevious4 = function() {
     	gotoPrevious();
