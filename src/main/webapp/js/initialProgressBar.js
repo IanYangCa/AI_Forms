@@ -101,11 +101,12 @@ function validateForm(which){
 				break;
 		case 1:
 			$('#nextStep2').click();
-		break;
-		case 2: angular.element(document.getElementById("whereGotPrdct_lkpContactContextId")).scope().submitFormStep3();
-		break;
-		case 3: angular.element(document.getElementById("submitter_personName")).scope().submitFormStep4();
-		break;
+			break;
+		case 2: 
+			$('#nextStep3').click();
+			break;
+		case 3: 
+			break;
 		}
 		activeProgressIcon(current, which);
 		showHideStep(which,current);
