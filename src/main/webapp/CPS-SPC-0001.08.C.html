@@ -186,7 +186,7 @@
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
-											<p id="incident_incidentDescription_txt"
+											<p id="incident_incidentDescription_txt_{{$index}}"
 												class="visible-print">{{affectedPerson.incidentDescription}}</p>
 										</div>
 									</div>
@@ -333,7 +333,7 @@
 									</div>
 									<div class="col-md-12">
 											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
-												<label for="affectedPerson_lkpGenderId2_{{$index}}">
+												<label for="affectedPerson_lkpBodyPartId_{{$index}}">
 													<span class="field-name">Please select the body part most affected:</span></label>
 													<select class="form-control"
 														id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -376,7 +376,7 @@
 							<div class="row" data-ng-if="$index > 0">
 								<button type="button" data-ng-disabled="isAutoFill"
 									class="btn btn-lg btn-danger pull-right"
-									confirm-click="deleteAffectedPerson($index)"
+									data-confirm-click="deleteAffectedPerson($index)"
 									data-ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove
 									Person # {{$index + 1}}</button>
 							</div>
