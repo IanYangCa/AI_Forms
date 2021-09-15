@@ -153,7 +153,7 @@
 				</div>
 				<div class="wb-frmvld">
 				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
-					accept-charset="UTF-8" >
+					accept-charset="UTF-8" data-ng-submit="submitForm1()">
 					<div class="panel panel-primary"
 						data-ng-repeat="affectedPerson in affectedPersons.affectedPerson"
 						data-on-finish-render-affected-persons>
@@ -412,7 +412,7 @@
 				<div id="product" class="wb-frmvld">
 					<h2>Tell us about the product</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
-					accept-charset="UTF-8" >
+					accept-charset="UTF-8"  data-ng-submit="submitForm2()">
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
@@ -444,7 +444,7 @@
 											photos of the product in the next section.</small>
 									</p>
 									<textarea class="form-control word-wrap hidden-print"
-										id="product_productDescription"
+										id="product_productDescription" data-msd-elastic
 										name="product_productDescription"
 										data-ng-model="product.productDescription" data-ng-trim="false" required
 										rows="5" cols="150" maxlength="2000" aria-labelledby="characterRemaining1">
@@ -580,7 +580,7 @@
 										</label>
 										<input class="form-control" type="text" id="product_batchNumber"
 											name="product_batchNumber" data-ng-model="product.batchNumber"
-											rows="1" cols="60" maxlength="45" size="70"
+											maxlength="45" size="70"
 											onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -615,7 +615,7 @@
 				<div id="whereGotPrdct" class="wb-frmvld">
 					<h2>Tell us where you got the product</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
-					accept-charset="UTF-8" novalidate>
+					accept-charset="UTF-8"  data-ng-submit="submitForm3()">
 						<div class="row">
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
@@ -718,7 +718,7 @@
 										<label for="whereGotPrdct_address"><span
 											class="field-name">Address (number and street)</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
-											id="whereGotPrdct_address"
+											id="whereGotPrdct_address" data-msd-elastic
 											name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
 											size="100" maxlength="100">
 			                            </input>
@@ -752,8 +752,8 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_postalCode"><span
-											class="field-name">Postal code</span></label> <input
-											class="form-control" type="text" id="whereGotPrdct_postalCode"
+											class="field-name">Postal code</span></label> 
+										<input class="form-control" type="text" id="whereGotPrdct_postalCode"
 											name="whereGotPrdct_postalCode"
 											data-ng-model="whereGotPrdct.postalCode" maxlength="10"
 											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('whereGotPrdct')"/>
@@ -1122,7 +1122,7 @@
 						you. If further information is needed, we may not be able to assess
 						your report further.</p>
 					<form role="form" name="hcformStep4" action="#" method="post" id="hcformStep4"
-					accept-charset="UTF-8" novalidate>
+					accept-charset="UTF-8"  data-ng-submit="submitForm4()">
 						<div class="row">
 							<div class="col-md-12 pull-left">
 								<div class="form-group">
@@ -1161,8 +1161,8 @@
 							<div class="col-md-12 pull-left">
 								<div class="form-group">
 									<label for="submitter_postalCode"><span
-										class="field-name">Postal code</span></label> <input
-										class="form-control" type="text" id="submitter_postalCode"
+										class="field-name">Postal code</span></label> 
+									<input class="form-control" type="text" id="submitter_postalCode"
 										name="submitter_postalCode"
 										data-ng-model="submitter.postalCode" maxlength="10"
 										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
@@ -1215,7 +1215,8 @@
 		
 									<div data-ng-show="submitter.country=='Canada'">
 										<label for="submitter_lstProvince"><span
-											class="field-name">Province/Territory</span></label> <select class="form-control"
+											class="field-name">Province/Territory</span></label> 
+										<select class="form-control"
 											id="submitter_lstProvince" name="submitter_lstProvince"
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
@@ -1340,7 +1341,7 @@
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" id="nextStep4"
-				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()" data-ng-disabled=" !step1 || !step2 || !step3"/>
+				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()" />
 				                </div>
 							</div>
 						</div>

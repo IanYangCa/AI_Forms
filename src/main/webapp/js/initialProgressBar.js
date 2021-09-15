@@ -60,9 +60,7 @@ function gotoPrevious(){
 			current = index;
 		}
 	});
-	activeProgressIcon(current, current-1);
-//	activeLi = $("#progressbar li.active");
-//	$($("#progressbar li")[activeLi.length - 1]).removeClass("active");
+	activeProgressIcon(current, current-1, getScope(current));
 	currentGfgStep = $($("fieldset.steps")[current]);;
 	previousGfgStep = $($("fieldset.steps")[current-1]);;
 
@@ -84,6 +82,7 @@ function gotoPrevious(){
 
 function validateForm(which){
 	var current = -1; 
+	var scope = null;
 	$(".prgs_steps>li").each(function(index,element){
 		var temp = $(element).attr("aria-current");
 		if(temp !== undefined && temp !== false){
@@ -95,34 +94,24 @@ function validateForm(which){
 
 	if(current != -1 && current !== which){
 		//submit current form
-		switch(current){
-		case 0:
-			$('#nextStep1').click();
-				break;
-		case 1:
-			$('#nextStep2').click();
-			break;
-		case 2: 
-			$('#nextStep3').click();
-			break;
-		case 3: 
-			break;
-		}
-		activeProgressIcon(current, which);
-		showHideStep(which,current);
+		scope = getScope(current);
+		setTimeout(function(){
+			activeProgressIcon(current, which, scope);
+			showHideStep(which,current);
+		}, 1000);
 	}
 }
 
-function activeProgressIcon(current, next){
-	completeLi = $("ul.prgs_steps>li.complete");
-	activeLi = $("ul.prgs_steps>li.active");
-	$("#hcformStep" + (current + 1)).data("validator").settings.submitHandler = function () {
+function activeProgressIcon(current, next, scope){
+	var step = scope['step' + (current + 1)];
+	console.log("step:" + (current+1) + " value: " + step);
+	if(step) {
  		$($("ul.prgs_steps>li")[current]).removeClass("active");
  		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
  		$($("ul.prgs_steps>li")[current]).addClass("complete");
  		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
  		if(temp.length == 0){
- 			var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+ 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
  			tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
  		} else {
  			temp.html('<span class="sr-only">completed</span>')
@@ -132,7 +121,7 @@ function activeProgressIcon(current, next){
  		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
  		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
  		if(temp.length == 0){
- 			var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+ 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
  			tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
  		} else {
  			temp.html('<span class="sr-only">not completed</span>')
