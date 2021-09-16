@@ -69,14 +69,30 @@
 				href : "HCE-ESC-0002.08.html",
 				text : "Français"
 			} ],
-		//	breadcrumbs: [{
-		//		title: "Home",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}, {
-		//		title: "PEP",
-		//		acronym: "Public Engagement Portal",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}]
+		breadcrumbs: [{
+			title: "Canada.ca",
+			href: "http://www.canada.ca/en.html"
+		}, {
+			title: "Departments and agencies",
+			acronym: "Departments and agencies",
+			href: "http://www.canada.ca/en/government/dept.html"
+		}, {
+			title: "Health Canada",
+			acronym: "Health Canada",
+			href: "http://www.canada.ca/en/health-canada.html"
+		}, {
+			title: "About Health Canada",
+			acronym: "About Health Canada",
+			href: "http://www.canada.ca/en/health-canada/corporate/about-health-canada.html"
+		}, {
+			title: "Health Canada’s organizational structure",
+			acronym: "Health Canada’s organizational structure",
+			href: "http://www.canada.ca/en/health-canada/corporate/about-health-canada/branches-agencies.html"
+		}, {
+			title: "Health Products and Food Branch",
+			acronym: "Health Products and Food Branch",
+			href: "http://www.canada.ca/en/health-canada/corporate/about-health-canada/branches-agencies/health-products-food-branch.html"
+		}]
 		});
 	</script>
 
@@ -145,22 +161,23 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_lkpReportTypeId" class="required"><span
+							<label for="report_hasRelatedCase" class="required"><span
 								class="field-name"> Is this question a follow up to a previous case or enquiry? </span> <strong class="required">(required)</strong></label> <select
-								class="form-control" id="report_lkpReportTypeId" aria-required="true"
-								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
+								class="form-control" id="report_hasRelatedCase" aria-required="true"
+								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase" 
+								required>
 								<option value="">Select Yes or No</option>
-								<option data-ng-repeat="obj in lstReportTypes" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstHasRelatedCase" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
+							<input class="hide" data-ng-model="report.lkpReportTypeId" />
 						</div>
 					</div>
 					<div class="col-md-6 pull-left">
-						<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
-							<label for="report_caseNo" class="required" ><span
+						<div class="form-group" data-ng-show="report.hasRelatedCase=='true'">
+							<label for="report_relatedCaseNo" class="required" ><span
 								class="field-name">Case Number</span> <strong class="required">(required)</strong></label>
-							<input class="form-control" id="report_caseNo" aria-required="true"
-								name="report_caseNo" data-ng-model="report.caseNo" type="text"
+							<input class="form-control" id="report_relatedCaseNo" aria-required="true"
+								name="report_relatedCaseNo" data-ng-model="report.relatedCaseNo" type="text"
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
 					</div>

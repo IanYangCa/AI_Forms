@@ -389,6 +389,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52387", "name": "Yes"}
 		];
 
+	$scope.lstHasRelatedCase = [
+		{"id": "false", "name": "No"},
+		{"id": "true", "name": "Yes"}
+		];
+
 	$scope.lstReportTypesF = [
 		{"id": "52386", "name": "Non"},
 		{"id": "52387", "name": "Oui"}
@@ -455,6 +460,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	//----------------------------START OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 
 	$scope.report = {};
+	$scope.report.lkpReportTypeId="52386"
 
 	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
 	// when the report type is "Yes".

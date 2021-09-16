@@ -69,14 +69,30 @@
 				href : "HCE-ESC-0001.08.html",
 				text : "English"
 			} ],
-		//	breadcrumbs: [{
-		//		title: "Home",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}, {
-		//		title: "PEP",
-		//		acronym: "Public Engagement Portal",
-		//		href: "http://www.canada.ca/en/index.html"
-		//	}]
+			breadcrumbs: [{
+				title: "Canada.ca",
+				href: "http://www.canada.ca/fr.html"
+			}, {
+				title: "Ministères et organismes",
+				acronym: "Ministères et organismes",
+				href: "http://www.canada.ca/fr/gouvernement/min.html"
+			}, {
+				title: "Santé Canada",
+				acronym: "Santé Canada",
+				href: "http://www.canada.ca/fr/sante-canada.html"
+			}, {
+				title: "À propos de Santé Canada",
+				acronym: "À propos de Santé Canada",
+				href: "http://www.canada.ca/fr/sante-canada/organisation/a-propos-sante-canada.html"
+			}, {
+				title: "Structure organisationnelle de Santé Canada",
+				acronym: "Structure organisationnelle de Santé Canada",
+				href: "http://www.canada.ca/fr/sante-canada/organisation/a-propos-sante-canada/directions-generales-agences.html"
+			}, {
+				title: "Direction générale des produits de santé et des aliments",
+				acronym: "Direction générale des produits de santé et des aliments",
+				href: "http://www.canada.ca/fr/sante-canada/organisation/a-propos-sante-canada/directions-generales-agences/direction-generale-produits-sante-aliments.html"
+			}]
 		});
 	</script>
 
@@ -149,23 +165,24 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="report_lkpReportTypeId" class="required" ><span
+							<label for="report_hasRelatedCase" class="required" ><span
 								class="field-name"> S'agit-il d'un suivi d’un cas ou d'une demande d'information préexistante? </span> 
 								<strong class="required">(obligatoire)</strong></label>
-							<select class="form-control" id="report_lkpReportTypeId" aria-required="true"
-								name="report_lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-								data-ng-change="populateCaseNumber(report.lkpReportTypeId)" required>
+							<select class="form-control" id="report_hasRelatedCase" aria-required="true"
+								name="report_hasRelatedCase" data-ng-model="report.hasRelatedCase"
+								required>
 								<option value="">Sélectionnez oui ou non</option>
-								<option data-ng-repeat="obj in lstReportTypesF" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstHasRelatedCase" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
+							<input class="hide" data-ng-model="report.lkpReportTypeId" />
 						</div>
 					</div>
 					<div class="col-md-6 pull-left">
-						<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
-							<label for="report_caseNo" class="required" ><span
+						<div class="form-group" data-ng-show="report.hasRelatedCase=='true'">
+							<label for="report_relatedCaseNo" class="required" ><span
 								class="field-name">Nº de cas</span> <strong class="required">(obligatoire)</strong></label>
-							<input class="form-control" id="report_caseNo" aria-required="true"
-								name="report_caseNo" data-ng-model="report.caseNo" type="text"
+							<input class="form-control" id="report_relatedCaseNo" aria-required="true"
+								name="report_relatedCaseNo" data-ng-model="report.relatedCaseNo" type="text"
 								maxlength="11" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
