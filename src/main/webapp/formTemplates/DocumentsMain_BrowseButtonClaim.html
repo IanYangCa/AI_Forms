@@ -4,7 +4,7 @@
 </label> <br>
 <input type="file" class="case_file" style="opacity:0;" data-ng-disabled="isAutoFill || noDocs" id="document_fileName_claim_{{$index}}" 
 	name="document_fileName_claim" data-ng-model="claim.document.fileName" data-ng-required="checkClaimDocumentFiles($index)"
-	data-ng-file-select="storeClaimDocument($files, $index)" onfocus="$(this).parent().children('input.btn').focus();")
+	data-ng-file-select="storeClaimDocument($files, $index)" onfocus="$(this).parent().children('input.btn').focus();"
 	data-ng-file-change="storeClaimDocument($files, $index)" multiple/>
 <input type="button" id='document_uploadButton_{{$index}}' class="btn btn-primary" value="{{fileUploadButtonText}}" 
 onclick="$(this).parent().children('input.case_file').trigger('click');" /> <br>

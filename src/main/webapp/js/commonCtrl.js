@@ -2140,7 +2140,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        
 				        	angular.element("#remove_all_documents").focus();
 			        	} else {
-			        		
+			        		$('#'+idOfFirstElementInNextSection).val('');
 			        		angular.element("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {
