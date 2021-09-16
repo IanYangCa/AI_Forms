@@ -656,22 +656,22 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep1 = function() {
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
        	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
-       	 		$scope.step1 = true;
+       	 	$scope.$parent.step1 = true;
        	 		console.log("step1:"+$scope.step1);
        	 		gotoNext();
        	 	};
     	}
- 		$scope.step1 = false;
+    	$scope.$parent.step1 = false;
     	return false;
     };
     $scope.submitForm1 = function() {
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
-	   	 		$scope.step1 = true;
+	   	 	$scope.$parent.step1 = true;
 	   	 		console.log("step1:"+$scope.step1);
 	   	 	};
     	}
- 		$scope.step1 = false;
+    	$scope.$parent.step1 = false;
     	return false;
     };
 
@@ -682,22 +682,22 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep2 = function() {
     	if($("#hcformStep2").data("validator").settings.submitHandler == undefined){
 	    	$("#hcformStep2").data("validator").settings.submitHandler = function () {
-	   	 		$scope.step2 = true;
+	    		$scope.$parent.step2 = true;
 	   	 		console.log("step2:"+$scope.step2);
 	   	 		gotoNext();
 	   	 	};
     	}
- 		$scope.step2 = false;
+    	$scope.$parent.step2 = false;
     	return true;
     };
     $scope.submitForm2 = function() {
     	if($("#hcformStep2").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep2").data("validator").settings.submitHandler = function () {
-	   	 		$scope.step2 = true;
+	   	 	$scope.$parent.step2 = true;
 	   	 		console.log("step2:"+$scope.step2);
 	   	 	};
     	}
- 		$scope.step2 = false;
+ 		$scope.$parent.step2 = false;
     	return true;
     };
     $scope.gotoPrevious2 = function() {
@@ -710,22 +710,22 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep3 = function() {
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
-	   	 		$scope.step3 = true;
+	   	 	$scope.$parent.step3 = true;
 	   	 		console.log("step3:"+$scope.step3);
 	   	 		gotoNext();
 	   	 	};
     	}
- 		$scope.step3 = false;
+    	$scope.$parent.step3 = false;
     	return false;
     };
     $scope.submitForm3 = function() {
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
-	   	 		$scope.step3 = true;
+	   	 	$scope.$parent.step3 = true;
 	   	 		console.log("step3:"+$scope.step3);
 	   	 	};
     	}
- 		$scope.step3 = false;
+    	$scope.$parent.step3 = false;
     	return false;
     };
     $scope.gotoPrevious3 = function() {
@@ -739,20 +739,17 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep4 = function() {
     	if($("#hcformStep4").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
-	   	 		if($scope.start != "VIEW"){
-	   	 			if($scope.start === 'NEW'){
-	   	 				
-	   	 			} else {
-	   	 				
+	   	 		if($scope.$parent.step1 && $scope.$parent.step2 && $scope.$parent.step3){
+	   	 			if($scope.$parent.start != 'VIEW'){
+		   	 			$scope.exportModel();
 	   	 			}
-	   	 			$scope.exportModel();
+		   	 		gotoNext();
+		   	 		$("#progressbar").hide();
 	   	 		}
 	   	 		
-	   	 		gotoNext();
-	   	 		$("#progressbar").hide();
 	   	 	};
     	}
- 		$scope.step4 = false;
+ 		$scope.$parent.step4 = false;
     	return false;
     };
     $scope.submitForm4 = function() {

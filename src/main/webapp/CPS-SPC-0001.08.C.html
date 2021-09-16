@@ -143,7 +143,7 @@
       </ul>
  </nav>
               <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
-               	<legend class="pull-left small border-bottom-radar">1 of 4 <strong>What happened?</strong></legend>
+               	<legend class="pull-left small border-bottom-radar" id="beginStep1">1 of 4 <strong>What happened?</strong></legend>
 				<h2>Tell us what happened</h2>
 				<div id="person">
 					<p>If more than one individual was involved in the incident,
@@ -408,7 +408,7 @@
 			</fieldset>
 			
               <fieldset class="steps" data-ng-controller="prodigyStep2Ctrl">
-               	<legend class="pull-left small border-bottom-radar">2 of 4 <strong>Product description</strong></legend>
+               	<legend class="pull-left small border-bottom-radar" id="beginStep2">2 of 4 <strong>Product description</strong></legend>
 				<div id="product" class="wb-frmvld">
 					<h2>Tell us about the product</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
@@ -611,7 +611,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
-               	<legend class="pull-left small border-bottom-radar">3 of 4 <strong>Purchase details</strong></legend>
+               	<legend class="pull-left small border-bottom-radar" id="beginStep3">3 of 4 <strong>Purchase details</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
 					<h2>Tell us where you got the product</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
@@ -877,7 +877,7 @@
 						<fieldset class="chkbxrdio-grp">
 							<legend class="required"><span class="field-name required">On the product label,
 									packaging or elsewhere, there is information on the manufacturer
-									of the product. Are you able to provide this information?
+									of the product. Are you able to provide this information?</span>
 									<strong class="required">(required)</strong></legend>
 							<div class="radio" data-ng-repeat="obj in lstReleaseInfo">
 							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
@@ -1113,7 +1113,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep4Ctrl">
-               	<legend class="pull-left small border-bottom-radar">4 of 4 <strong>Contact</strong></legend>
+               	<legend class="pull-left small border-bottom-radar" id="beginStep4">4 of 4 <strong>Contact</strong></legend>
 				<div id="Contact" class="wb-frmvld">
 					<h2>Tell us how we can reach you</h2>
 					<p>Please tell us about yourself. We may need to contact you for
