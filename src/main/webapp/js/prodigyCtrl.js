@@ -492,6 +492,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			$('#startReport').addClass('hide');
    			initialProgressBar();
    			$scope.isNotStart = false;
+   			if ( $scope.start == 'VIEW'){
+   	   			$scope.isAutoFill = true;
+   			}
    			$scope.$apply();
    	 	};
 	}
