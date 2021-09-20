@@ -400,6 +400,9 @@ html {
 .step-indicator .prgs_steps li:first-child:after {
 	content: none
 }
+.step-indicator .prgs_steps li:last-child:before {
+	content: "\2713"
+}
 
 .step-indicator .steps li.complete {
 	color: #0278a4
@@ -433,3 +436,4 @@ html {
 	white-space: nowrap;
 	border: 0;
 }
+

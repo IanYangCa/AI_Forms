@@ -94,6 +94,20 @@ function validateForm(which){
 
 	if(current != -1 && current !== which){
 		//submit current form
+		switch(current){
+		case 0:
+			$('#hcformStep1').submit();
+			break;
+		case 1:
+			$('#hcformStep2').submit();
+			scope = getScope('prodigyStep2Ctrl')
+			break;
+		case 2: 
+			$('#hcformStep3').submit();
+			break;
+		case 3: 
+			break;
+		}
 		scope = getScope(current);
 		setTimeout(function(){
 			activeProgressIcon(current, which, scope);

@@ -50,7 +50,8 @@
 <!-- Write closure template -->
 <script type="text/javascript">
 	document.write(wet.builder.refTop({
-		cdnEnv : "prod"
+		cdnEnv : "prod",
+		isApplication : true
 	}));
 </script>
 </head>
@@ -375,21 +376,23 @@
 							</div>
 							<div class="row" data-ng-if="$index > 0">
 								<button type="button" data-ng-disabled="isAutoFill"
-									class="btn btn-lg btn-danger pull-right"
-									data-confirm-click="deleteAffectedPerson($index)"
-									data-ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove
-									Person # {{$index + 1}}</button>
+										data-ng-click="deleteComponent('person', $index);"
+										onclick="return false;" 
+										data-ng-disabled="isAutoFill"
+										aria-controls="mid-screen" 
+										class="btn btn-sm btn-danger overlay-lnk" 
+										role="button">
+										Remove Person # {{$index + 1}}
+								</button>
 							</div>
 						</div>
 					</div>
 					<div class="row">
 						<div class="col-md-12 form-group">
-							<div data-ng-show="incident.totalAffectedPersons.size < 10">
-								<button type="button" data-ng-disabled="isAutoFill"
+								<button type="button" data-ng-disabled="isAutoFill || affectedPersons.affectedPerson.length > 9"
 									id="affectedPerson_addPerson"
 									class="btn btn-lg btn-primary pull-left"
 									data-ng-click="addAffectedPerson()">Add a Person</button>
-							</div>
 						</div>
 					</div>
 					<div class="row">
@@ -587,7 +590,7 @@
 							</div>
 						</div>
 						<div id="document">
-							<div data-common-documents-main-prod></div>
+							<div data-common-documents-main-prdgy></div>
 						</div>
 						
 						<div class="row">
@@ -1387,7 +1390,7 @@
 		});
 	</script> 
 	
-<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid wb-init wb-overlay-inited" aria-hidden="true" style="height:260px;width:300px;">
+<section id="mid-screen" class="wb-overlay modal-content overlay-def wb-popup-mid overlay-bg" aria-hidden="true" style="height:260px;width:300px;">
 <header class="modal-header">
 <h2 class="modal-title">{{deleteComponentTitle}}</h2>
 </header>
@@ -1395,9 +1398,9 @@
 	<p>{{deleteComponentMsg}}</p>
 </div>
 <div class="modal-footer" style="border: 0px;">
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="No" style="background:#335075">No
+	<button type="button" class="btn btn-sm btn-primary pull-left overlay-close popup-modal-dismiss" title="No" style="background:#335075">No
 	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
-	<button type="button" class="btn btn-sm btn-primary overlay-close pull-left" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
+	<button type="button" class="btn btn-sm btn-primary pull-left overlay-close popup-modal-dismiss" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
 	<span class="wb-inv">Yes</span></button>
 </div>
 </section>

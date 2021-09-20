@@ -43,6 +43,10 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 				    $scope.title="Title";
 				    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot to upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
+					$scope.deleteComponentTitle = "Delete";
+					$scope.alertCloseBtn = "OK";
+					$scope.alertCloseBtnDesc = "Close window";
+					$scope.deletePersonMsg = "Person";
 				}
 				else if(language=="fr")
 				{
@@ -70,9 +74,25 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 				    $scope.title="Titre";
 				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
+						$scope.deleteComponentTitle = "Supprimer";
+					$scope.alertCloseBtn = "D'accord";
+					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
+					$scope.fileUploadButtonText = "Naviguer...";
+					$scope.selectProgramText= "Sélectionnez un type de document";
+					$scope.fileUploadButtonText = "Browse...";
+					$scope.selectProgramText= "Select Document Type";
+
 				}
 			}
 		}
+		});
+formApp.directive('commonDocumentsMainPrdgy',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMainPrdgy.html'};
+		});
+formApp.directive('commonDocumentsMainPanelBodyPrdgy',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyPrdgy.html'};
 		});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', '$document', 'commonCtrlMethods', 
@@ -85,6 +105,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.isNotStart = true;
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+	$scope.delmsgTxtBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
 
 	$scope.report = {};
 	$scope.submission={};
@@ -496,6 +517,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 	$scope.addAffectedPerson = function () {
 		var currentIndex = $scope.affectedPersons.affectedPerson.length;
+		if(currentIndex > 9){
+			return;
+		}
 		$scope.affectedPersons.affectedPerson.push({"lkpBodyCategory":"", "lkpIncidentTypeId": "0", "lkpInjuryTypeId":"", "lkpTreamentTypeId":""});
 	};
 	$scope.deleteAffectedPerson = function (index) {
@@ -505,7 +529,53 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var angularEl = angular.element(myEl);
 		angularEl.focus();
 	};
-	
+
+	$scope.component = '';
+	$scope.componentIdx = '';
+	$scope.fileSize = '';
+	$scope.deleteComponentTitle = '';
+	$scope.deleteComponentMsg = '';
+	$scope.deleteComponent = function(component, index){
+		$scope.component = component;
+		$scope.componentIdx = index;
+		if('person' == component){
+			$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deletePersonMsgF : $scope.deletePersonMsg ; 
+			$scope.deleteComponentMsg = $scope.delmsgTxtBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+		} else if ('document' == component){
+			$scope.deleteComponentTitle = 'Document' ; 
+			$scope.deleteComponentMsg = $scope.delmsgTxtBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+		} else if ('allDocuments' == component){
+			$scope.deleteComponentTitle = 'Documents' ; 
+			$scope.deleteComponentMsg = $scope.delmsgTxtBeginning + " " + $scope.deleteComponentTitle + '?';
+		}
+		$('#mid-screen').trigger('open.wb-overlay');
+//		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
+	}
+	$scope.confirmDelComponent = function(){
+		console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
+		if('person' == $scope.component ){
+			$scope.deleteAffectedPerson($scope.componentIdx);
+			if($scope.componentIdx > 0){
+				$scope.skipTo = "incident_incidentDescription_" + ($scope.componentIdx - 1);
+			} else {
+				$scope.skipTo = "incident_incidentDescription_0";
+			}
+			focusOnElement($scope.skipTo);
+		} else if ('document' == $scope.component){
+			$scope.deleteDocument($scope.componentIdx, $scope.documents.document[$scope.componentIdx].fileSize);
+			if($scope.componentIdx === $scope.documents.document.length){
+				$scope.skipTo = 'f';
+			} else {
+				$scope.skipTo = 'document_documentType_' + $scope.componentPIdx;
+			}
+			focusOnElement($scope.skipTo);
+		} else if ('allDocuments' == $scope.component){
+			$scope.deleteAllDocuments();
+			focusOnElement('claim_1');
+		}
+		$('#mid-screen').trigger('open.wb-overlay');
+	}
+
 	$scope.exportModel = function () {
 		$scope.saveHiddenFieldValues();
 		var xmlDoc = commonCtrlMethods.submitFormData(
@@ -653,6 +723,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
 	function ($scope, $http, $timeout, commonCtrlMethods) {
+	$scope.deleteComponentTitle = $scope.$parent.deleteComponentTitle;
     $scope.submitFormStep1 = function() {
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
        	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
