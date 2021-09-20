@@ -127,6 +127,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.incident.totalAffectedPersons = {};
 	$scope.incident.totalAffectedPersons.size = $scope.affectedPersons.affectedPerson.length;
 
+	$scope.fileCheckingError=[{'errorMessage':''}];
+	$scope.fileSuccessMessage={'successMessage':''};
+	$scope.totalFileSize={'size':0};
+	$scope.filesRejected=[{'filename':''}];
+	
+	$scope.claimFileCheckingError=[[{'errorMessage':''}]];
+	$scope.claimFileSuccessMessage=[{'successMessage':''}];
+	$scope.claimFilesRejected=[[{'filename':''}]];
+
+	$scope.documents={};
+	$scope.documents.document=[];
+
 	$scope.step1 = false;
 	$scope.step2 = false;
 	$scope.step3 = false;
@@ -548,8 +560,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.deleteComponentTitle = 'Documents' ; 
 			$scope.deleteComponentMsg = $scope.delmsgTxtBeginning + " " + $scope.deleteComponentTitle + '?';
 		}
-		$('#mid-screen').trigger('open.wb-overlay');
-//		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
+//		$('#mid-screen').trigger('open.wb-overlay');
+		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
 	}
 	$scope.confirmDelComponent = function(){
 		console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx);
@@ -571,10 +583,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			focusOnElement($scope.skipTo);
 		} else if ('allDocuments' == $scope.component){
 			$scope.deleteAllDocuments();
-			focusOnElement('claim_1');
+			focusOnElement('document_uploadButton');
 		}
-		$('#mid-screen').trigger('open.wb-overlay');
+//		$('#mid-screen').trigger('open.wb-overlay');
+		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline" } ],true ]);
 	}
+	$scope.deleteDocument = function(index,selectedfileSize){
+		commonCtrlMethods.deleteDocument(index,$scope,$timeout,
+			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+			$scope.totalFileSize,$scope.documents.document,
+			$scope.documents.document[index].fileSize,$scope.totalFileSizeMaxExceedMsg,
+	'document_uploadButton');
+	};
+	$scope.deleteAllDocuments = function(){
+		commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
+			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
+	'document_uploadButton');
+	};
 
 	$scope.exportModel = function () {
 		$scope.saveHiddenFieldValues();
@@ -640,48 +665,37 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 		commonCtrlMethods.storeDocument(files,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.fileCheckingError,$scope.duplicationMsg,$scope.fileExtensionList,$scope.mimeTypeNotAcceptMsg,$scope.totalFileSize,
-			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);};
+			$scope.singleFileSizeMaxExceedMsg,$scope.totalFileSizeMaxExceedMsg,$scope.fileUploadSuccessMsg,$scope.fileNameLengthExceedMsg,$scope.documents.document,commonCtrlMethods,$scope);
+		
+	};
+	// End: handle adding/removing documents.
+	$scope.documentLoadOk = function () {
+		if($scope.skipTo != ''){
+			$timeout(function(){$('#'+$scope.skipTo).focus()}, 200 );
+		}
+		console.log('document is ok');
+	}
+//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+	$scope.formDataChange = function() {
+		if($scope.start == 'VIEW') return;
+		var language = $( "html" ).attr("lang");
 
-			// Start: handle adding/removing documents  
-			$scope.fileCheckingError=[{'errorMessage':''}];
-			$scope.fileSuccessMessage={'successMessage':''};
-			$scope.totalFileSize={'size':0};
-			$scope.filesRejected=[{'filename':''}];
-			$scope.documents={};
-			$scope.documents.document=[];
-			$scope.deleteDocument = function(index,selectedfileSize){commonCtrlMethods.deleteDocument(index,$scope,$timeout,
-					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-					$scope.totalFileSize,$scope.documents.document,
-					selectedfileSize,$scope.totalFileSizeMaxExceedMsg,
-					'admin_lkpHowAwareIncdtId');}
-
-			$scope.deleteAllDocuments = function(){commonCtrlMethods.deleteAllDocuments($scope.documents.document, $scope.totalFileSize,
-					$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
-					'admin_lkpHowAwareIncdtId');}
-
-			// End: handle adding/removing documents.
-
-			//----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
-			$scope.formDataChange = function() {
-				if($scope.start == 'VIEW') return;
-				var language = $( "html" ).attr("lang");
-
-				$scope.saveHiddenFieldValues();
-				for(var i = 0 ; i < $scope.affectedPersons.affectedPerson.length; i++){
-					if($scope.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
-							|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
-							|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
-						$scope.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
-					}
-				}
-				commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
-						$scope.exportExclusions,
-						$scope.nameSpace, $scope);
-				
-			};
-			$scope.importFormData = function() {
-				commonCtrlMethods.formDataImport($scope);
-			};
+		$scope.saveHiddenFieldValues();
+		for(var i = 0 ; i < $scope.affectedPersons.affectedPerson.length; i++){
+			if($scope.affectedPersons.affectedPerson[i].lkpBodyPartId == undefined 
+					|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == null 
+					|| $scope.affectedPersons.affectedPerson[i].lkpBodyPartId == ""){
+				$scope.affectedPersons.affectedPerson[i].lkpBodyPartId = (angular.isNumber($scope.affectedPersons.affectedPerson[i].lkpBodyCategory) ? $scope.affectedPersons.affectedPerson[i].lkpBodyCategory : "");
+			}
+		}
+		commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
+				$scope.exportExclusions,
+				$scope.nameSpace, $scope);
+		
+	};
+	$scope.importFormData = function() {
+		commonCtrlMethods.formDataImport($scope);
+	};
 
 			$scope.saveAndOrShowDoc=function(href,filename)
 			{

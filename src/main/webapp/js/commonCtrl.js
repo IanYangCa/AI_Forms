@@ -1897,7 +1897,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+										||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+									){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
 									scope.alertMsgs =[ '<p>' + errorMessage + '</p><ul>' + fileCheckingError.map(  
@@ -1919,7 +1921,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+										||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+									){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 									scope.alertMsgs =[ errorMessage ];
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
@@ -1936,7 +1940,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+										||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+									){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
 									scope.alertMsgs =[errorMessage];
@@ -1952,7 +1958,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+										||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+									){
 									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 //									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
 									scope.alertMsgs =[ errorMessage];
@@ -1966,7 +1974,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+										||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+									){
 									scope.documentBoxTitle = scope.language == 'fr' ? "totalFileSizeMaxExceedMsg" : "Warning";
 //									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
 									scope.alertMsgs =[ errorMessage];
@@ -2046,7 +2056,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 						
 						//Use fileReader to read as a dataURL
-						if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
+						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								|| scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+							){
 							scope.documentBoxTitle = "Confirmation";
 							scope.alertMsgs = [fileUploadSuccessMsg];
 							scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
@@ -2060,7 +2073,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+							){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<ul>' + fileCheckingError.map(  
 									function(value){
@@ -3170,7 +3185,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}else
 	    					{
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+	    						){
 		    						alert(alertMsg1);
 	    						} else {
 	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
@@ -3182,7 +3199,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 						}catch(e){
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    						){
 								alert(alertMsg2); // error in the above
 								// string(in this case,yes)!
     						} else {
