@@ -398,7 +398,7 @@
 					<div class="row">
 						<div class="col-md-12">
                 		    <div class="col-md-6 ">
-                		    <a class="btn btn-primary pull-right" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-disabled="isAutoFill">Save as .hcxs file</a>
+                		    <a class="btn btn-primary pull-right" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    </div>
                 		    <div class="col-md-6 ">
 							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
@@ -601,7 +601,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious2()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-disabled="isAutoFill">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step"  id="nextStep2"
@@ -1103,7 +1103,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious3()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-disabled="isAutoFill">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step"  id="nextStep3"
@@ -1340,7 +1340,7 @@
 				                      value="BACK" data-ng-click="gotoPrevious4()"/>
 								</div>
 								<div class="col-md-4 text-center">
-                		    		<a class="btn btn-primary" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-disabled="isAutoFill">Save as .hcxs file</a>
+                		    		<a class="btn btn-primary" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    	</div>
                 		    	<div class="col-md-4 ">
 				                  <input type="submit" name="next-step" id="nextStep4"
@@ -1365,8 +1365,8 @@
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<div class="form-group"><strong>Download a copy of your report</strong></div>
-                		<a class="btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-disabled="isAutoFill">Save as .hcxs file</a>
-                		<p class="small">Download the .hcxs of your report if you want to update your report in the future</p>
+                		<a class="btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
+                		<p class="small" data-ng-class="{'hide':isAutoFill}">Download the .hcxs of your report if you want to update your report in the future</p>
                 		<br/>
                 	</div>
                 	<div class="col-md-12">

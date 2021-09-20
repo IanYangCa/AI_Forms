@@ -832,7 +832,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 		   	 			$scope.exportModel();
 	   	 			}
 		   	 		gotoNext();
-		   	 		$("#progressbar").hide();
+		   	 		$(".step-indicator").hide();
 	   	 		}
 	   	 		
 	   	 	};
