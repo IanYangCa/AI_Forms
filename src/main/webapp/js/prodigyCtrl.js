@@ -494,6 +494,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			$scope.isNotStart = false;
    			if ( $scope.start == 'VIEW'){
    	   			$scope.isAutoFill = true;
+   			} else {
+   	   			$scope.isAutoFill = false;
    			}
    			$scope.$apply();
    	 	};
