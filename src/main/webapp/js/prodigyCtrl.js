@@ -375,23 +375,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstAwarePrograms = [
-		{"id": "941", "name": "Other governments (provincial/territorial, municipal)"},
-		{"id": "937", "name": " Health Canada social media"},
-		{"id": "939", "name": "Professional organization (e.g. fire fighter, health care)"},
-		{"id": "938", "name": "Other news, social media and websites"},
-		{"id": "940", "name": "Public events"},
 		{"id": "949902", "name": "Health Canada or other federal websites or publications"},
-		{"id": "949903", "name": "Peers, friends or family"}
+		{"id": "937", "name": " Health Canada social media"},
+		{"id": "941", "name": "Other governments (provincial/territorial, municipal)"},
+		{"id": "939", "name": "Professional organization (e.g. fire fighter, health care)"},
+		{"id": "940", "name": "Public events"},
+		{"id": "949903", "name": "Peers, friends or family"},
+		{"id": "938", "name": "Other news, social media and websites"}
 		];
 
 	$scope.lstAwareProgramsF = [
-		{"id": "941", "name": "Autre"},
-		{"id": "937", "name": "Site Web de Santé Canada"},
-		{"id": "939", "name": "Professionnel de la santé"},
-		{"id": "938", "name": "Recherche sur un autre site Web"},
-		{"id": "940", "name": "Activité de promotion publique"},
 		{"id": "949902", "name": "fr_Health Canada or other federal websites or publications"},
-		{"id": "949903", "name": "fr_Peers, friends or family"}
+		{"id": "937", "name": "Site Web de Santé Canada"},
+		{"id": "941", "name": "Autre"},
+		{"id": "939", "name": "Professionnel de la santé"},
+		{"id": "940", "name": "Activité de promotion publique"},
+		{"id": "949903", "name": "fr_Peers, friends or family"},
+		{"id": "938", "name": "Recherche sur un autre site Web"}
 		];
 
 	$scope.lstPrdctFrmWhmConsumer = [
@@ -684,10 +684,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	}
 	$scope.populatePropertyByValue= function (value, valueTo) {
 		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
-		var phase = this.$root.$$phase;
+		var phase = this.$parent.$$phase;
 		  if(phase == '$apply' || phase == '$digest') {
 		  } else {
-		    this.$apply();
+		    this.$parent.$apply();
 		  }
 	};
 
