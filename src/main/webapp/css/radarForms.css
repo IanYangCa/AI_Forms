@@ -172,7 +172,7 @@ textarea.form-control {
 	}
 }
 
-.myq-info>:first-child:before {
+.myq-info:before {
 	content: "\e085" !important;
 }
 
