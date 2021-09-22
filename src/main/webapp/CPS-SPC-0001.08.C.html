@@ -98,26 +98,30 @@
 								<input type="radio" data-ng-model="start" 
 									id="report_start_{{$index}}" 
 									name="report_start" required
-									onclick='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
-									data-ng-value="obj.id" checked>{{obj.name}}</label>
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
+									data-ng-value="obj.id" checked custom-autofocus>{{obj.name}}</label>
 							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
 								<input type="radio" data-ng-model="start"
 									id="report_start_{{$index}}" 
 									name="report_start" required
-									onclick='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id">{{obj.name}}</label>
 						</div>
 					</fieldset>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'UPDATE' || start == 'VIEW' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
-						<label for="report_caseNo" class="required"><span class="field-name">Case Number (ex.2021-000001)</span> <strong class="required">(required)</strong></label>
-                        <input class="form-control" id="report_caseNo" name="report_caseNo" ng-model="report.caseNo" type="text"
-                         maxlength="11" onkeypress="return noEnter(event)" required/>
+						<label for="report_caseNo" class="required">
+							<span class="field-name">Case Number (ex.2021-000001)</span>
+							<strong class="required">(required)</strong>
+						</label>
+                        <input class="form-control" id="report_caseNo" name="report_caseNo" 
+                        ng-model="report.caseNo" type="text"
+                        maxlength="11" onkeypress="return noEnter(event)" required/>
                     </div>
 					<div data-common-view-report></div>
 				</div>
-			<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitStart()"/>
+				<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitStart()"/>
 			</div>
 
 		</form>
@@ -127,19 +131,24 @@
 <nav aria-label="progress" class="step-indicator">
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
-            <a href="#" onclick="validateForm(0)">What happened?<span class="sr-only">not completed</span></a>
+				<span class="sr-only">step 1</span>
+	            <a href="#" onclick="validateForm(0)">What happened?<span class="sr-only">not completed</span></a>
           </li>
           <li>
-            <a href="#" onclick="validateForm(1)">Product description<span class="sr-only">not completed</span></a>
+				<span class="sr-only">step 2</span>
+    	        <a href="#" onclick="validateForm(1)">Product description<span class="sr-only">not completed</span></a>
           </li>
           <li>
-            <a href="#" onclick="validateForm(2)">Purchase</a><span class="sr-only">not completed</span>
+				<span class="sr-only">step 3</span>
+	            <a href="#" onclick="validateForm(2)">Purchase</a><span class="sr-only">not completed</span>
           </li>
           <li>
-            <a href="#" onclick="validateForm(3)">Contact</a><span class="sr-only">not completed</span>
+				<span class="sr-only">step 4</span>
+	            <a href="#" onclick="validateForm(3)">Contact</a><span class="sr-only">not completed</span>
           </li>
           <li>
-            <a href="#">Submit</a><span class="sr-only">not completed</span>
+				<span class="sr-only">submitted</span>
+				<a href="#">Submit</a><span class="sr-only">not completed</span>
           </li>
       </ul>
  </nav>
@@ -155,12 +164,12 @@
 				<div class="wb-frmvld">
 				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
 					accept-charset="UTF-8" data-ng-submit="submitForm1()">
-					<div class="panel panel-primary"
+					<fieldset class="panel panel-primary"
 						data-ng-repeat="affectedPerson in affectedPersons.affectedPerson"
 						data-on-finish-render-affected-persons>
-						<div class="panel-heading">
+						<legend class="panel-heading">
 							<h3 class="panel-title">Person {{$index + 1}}</h3>
-						</div>
+						</legend>
 						<div class="panel-body">
 							<div class="row">
 								<div class="col-md-12">
@@ -261,7 +270,7 @@
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
 													required
 													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
-													value="{{obj.id}}" checked>{{obj.name}}</label>
+													value="{{obj.id}}" checked custom-autofocus>{{obj.name}}</label>
 											<label for="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpIncidentTypeId != obj.id">
 												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
@@ -282,7 +291,7 @@
 													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
 														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
-														value="{{obj.id}}" checked>{{obj.name}}
+														value="{{obj.id}}" checked custom-autofocus>{{obj.name}}
 												</label>
 												<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpInjuryTypeId != obj.id">
 													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" 
@@ -302,7 +311,7 @@
 													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
 														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
-														value="{{obj.id}}" checked>{{obj.name}}
+														value="{{obj.id}}" checked custom-autofocus>{{obj.name}}
 												</label>
 												<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpTreatmentTypeId != obj.id">
 													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" 
@@ -321,7 +330,7 @@
 													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
 														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
-														value="{{obj.id}}" checked>{{obj.name}}
+														value="{{obj.id}}" checked custom-autofocus>{{obj.name}}
 												</label>
 												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
 													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
@@ -369,7 +378,7 @@
 													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId"
 														id="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}" 
 														name="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}" required
-														value="{{obj.id}}" data-ng-checked="affectedPerson.lkpNoInjuryId == obj.id">{{obj.name}}</label>
+														value="{{obj.id}}" data-ng-checked="affectedPerson.lkpNoInjuryId == obj.id" >{{obj.name}}</label>
 											</div>
 										</fieldset>
 								</div>
@@ -386,7 +395,7 @@
 								</button>
 							</div>
 						</div>
-					</div>
+					</fieldset>
 					<div class="row">
 						<div class="col-md-12 form-group">
 								<button type="button" data-ng-disabled="isAutoFill || affectedPersons.affectedPerson.length > 9"
@@ -439,7 +448,7 @@
 								<div class="form-group">
 									<label for="product_productDescription" class="required">
 										<span class="field-name">Describe the product in detail (for
-											example: colour, packaging, warnings on the label).</span> 
+											example: colour, packaging, warnings on the label)(Maximum: 2000 characters).</span> 
 										<strong class="required">(required)</strong></label><br>
 		
 									<p>
@@ -498,7 +507,7 @@
 											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
 											data-ng-model="product.haveMoreProdInfo1"
 											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-											value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+											value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 									</label>
 									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="obj.id != product.haveMoreProdInfo1">
 										<input type="radio" 
@@ -630,7 +639,7 @@
 									<input type="radio" data-ng-model="product.haveMoreProdInfo3" 
 										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
 										onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
-										value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+										value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 								</label>
 								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 != obj.id">
 									<input type="radio" data-ng-model="product.haveMoreProdInfo3" 
@@ -772,7 +781,7 @@
 												<input type="radio" data-ng-model="whereGotPrdct.country" 
 													name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
 													onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
-													value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+													value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 											</label>
 											<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country != obj.id">
 												<input type="radio" data-ng-model="whereGotPrdct.country" 
@@ -887,7 +896,7 @@
 								<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
 									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
 									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
-									value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+									value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 							</label>
 							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 != obj.id">
 								<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
@@ -1083,7 +1092,7 @@
 										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
-											value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+											value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 									</label>
 									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
 										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
@@ -1248,7 +1257,7 @@
 								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
 									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
 									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
-									value="{{obj.id}}" checked>&nbsp;{{obj.name}}
+									value="{{obj.id}}" checked custom-autofocus>&nbsp;{{obj.name}}
 							</label>
 							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId != obj.id">
 								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 

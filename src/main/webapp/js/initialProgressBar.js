@@ -131,15 +131,6 @@ function activeProgressIcon(current, next, scope){
  			temp.html('<span class="sr-only">completed</span>')
  		}
  	} 
- 		$($("ul.prgs_steps>li")[current]).removeClass("active");
- 		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
- 		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
- 		if(temp.length == 0){
- 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
- 			tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
- 		} else {
- 			temp.html('<span class="sr-only">not completed</span>')
- 		}
  	$($("ul.prgs_steps>li")[next]).removeClass("complete");
 	$($("ul.prgs_steps>li")[next]).addClass("active");
 	$($("ul.prgs_steps>li")[next]).attr("aria-current","true");

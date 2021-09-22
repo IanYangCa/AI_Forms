@@ -3,14 +3,12 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		    	if( ! attrs['isNewClaim'] ||  attrs['isNewClaim'] === 'false'){
-			        $timeout(function() {
-			            element[0].focus();
-			         }, 0);
-		    	}
+		    	console.log(angular.element(window.document.activeElement).attr('name'));
+		        $timeout(function() {
+		            element[0].focus();
+		         }, 0);
 		      }
 		    };
-
 });
 formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 		return {
