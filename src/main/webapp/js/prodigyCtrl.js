@@ -3,10 +3,38 @@ formApp.directive('customAutofocus', function($timeout) {
 	  return {
 		    restrict: 'A',
 		    link: function(scope, element, attrs) {
-		    	console.log(angular.element(window.document.activeElement).attr('name'));
 		        $timeout(function() {
 		            element[0].focus();
 		         }, 0);
+		      }
+		    };
+});
+formApp.directive('radioAutofocus', function($timeout) {
+	  return {
+		    restrict: 'A',
+		    link: function(scope, element, attrs) {
+		    	var id = angular.element(window.document.activeElement).attr('id');
+		    	if(id){
+			    	var lastUnderscore = id.lastIndexOf('_') + 1;
+			    	var lastPart = id.substring(lastUnderscore);
+			    	var isNum = isNaN(lastPart);
+			    	var idStart = id;
+			    	if(! isNum){
+				    	idStart = id.substring(0,lastUnderscore);
+				    	var idStart2 = idStart.substring(0,idStart.length-1);
+				    	lastUnderscore = idStart2.lastIndexOf('_') + 1;
+				    	lastPart = idStart2.substring(lastUnderscore);
+				    	isNum = isNaN(lastPart);
+				    	if(! isNum){
+				    		idStart = idStart.substring(0,lastUnderscore);
+				    	}
+			    	}
+			    	if(element[0].id.startsWith(idStart)){
+				        $timeout(function() {
+				            element[0].focus();
+				         }, 0);
+			    	}
+		    	}
 		      }
 		    };
 });
