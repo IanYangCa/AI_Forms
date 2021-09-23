@@ -228,7 +228,7 @@ html {
 	float: left
 }
 
-#pdgform .next-step {
+.next-step {
 	width: auto;
 	font-weight: bold;
 	font-size: 80%;
@@ -245,7 +245,7 @@ html {
 	background: #26374a;
 }
 
-#pdgform .next-step {
+.next-step {
 	background: #26374a;
 }
 
@@ -253,7 +253,7 @@ html {
 	background-color: #000000
 }
 
-#pdgform .next-step:hover, #pdgform .next-step:focus {
+.next-step:hover, .next-step:focus {
 	background-color: #000000
 }
 
