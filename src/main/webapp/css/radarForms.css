@@ -224,6 +224,7 @@ html {
 	border-radius: 30px;
 	cursor: pointer;
 	padding: 0px 15px 0px 15px;
+	margin-right: 10px;
 	min-width: 80px;
 	float: left
 }
@@ -237,8 +238,9 @@ html {
 	border-radius: 30px !important;
 	cursor: pointer;
 	padding: 0px 15px 0px 15px;
+	margin-left:10px;
 	min-width: 80px;
-	float: right
+	float: left
 }
 
 #pdgform .previous-step {
