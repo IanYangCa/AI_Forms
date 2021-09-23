@@ -555,7 +555,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	};
 	$scope.populatePersonOtherTypeByRadioBtn = function (value, valueTo) {
 		$scope.affectedPersons.affectedPerson[$scope.incidentPersonIdx][valueTo] = value;
-		$scope.$apply();
+		var strongNode = $('#affectedPerson_'+valueTo+'_'+$scope.incidentPersonIdx+'-error');
+		if(strongNode){
+			$(strongNode).remove();
+		}
+        $scope.$apply();
 	};
 	
 	$scope.addAffectedPerson = function () {
