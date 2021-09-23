@@ -111,7 +111,7 @@ function validateForm(which){
 		scope = getScope(current);
 		setTimeout(function(){
 			activeProgressIcon(current, which, scope);
-			showHideStep(which,current);
+			showHideStep(which,current,scope);
 		}, 1000);
 	}
 }
@@ -130,26 +130,29 @@ function activeProgressIcon(current, next, scope){
  		} else {
  			temp.html('<span class="sr-only">completed</span>')
  		}
+ 	 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
+ 		$($("ul.prgs_steps>li")[next]).addClass("active");
+ 		$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
  	} 
- 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
-	$($("ul.prgs_steps>li")[next]).addClass("active");
-	$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
 }
-function showHideStep(show, hide){
-	currentGfgStep = $($("fieldset.steps")[hide]);
-	nextGfgStep = $($("fieldset.steps")[show]);
-	nextGfgStep.show();
-	currentGfgStep.animate({ opacity: 0 }, {
-		step: function (now) {
-			opacity = 1 - now;
+function showHideStep(show, hide,scope){
+	var step = scope['step' + (hide + 1)];
+	if(step){
+		currentGfgStep = $($("fieldset.steps")[hide]);
+		nextGfgStep = $($("fieldset.steps")[show]);
+		nextGfgStep.show();
+		currentGfgStep.animate({ opacity: 0 }, {
+			step: function (now) {
+				opacity = 1 - now;
 
-			currentGfgStep.css({
-				'display': 'none',
-				'position': 'relative'
-			});
-			nextGfgStep.css({ 'opacity': opacity });
-		},
-		duration: 500
-	});
+				currentGfgStep.css({
+					'display': 'none',
+					'position': 'relative'
+				});
+				nextGfgStep.css({ 'opacity': opacity });
+			},
+			duration: 500
+		});
+	}
 
 }
