@@ -531,6 +531,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			}
    			$scope.setStepTitle($scope.stepTitle1);
    			$scope.$apply();
+   			focusOnElement('wb-cont');
    	 	};
 	}
 	$scope.populateRadioBtn = function(value, fieldToPath){
@@ -789,6 +790,7 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	       	 	$scope.$parent.step1 = true;
 	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
+       			focusOnElement('wb-cont');
        	 	};
     	}
     	$scope.$parent.step1 = false;
@@ -814,6 +816,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	    		$scope.$parent.step2 = true;
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
 	   	 		gotoNext();
+	   			focusOnElement('wb-cont');
 	   	 	};
     	}
     	$scope.$parent.step2 = false;
@@ -843,6 +846,7 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   	 		$scope.$parent.step3 = true;
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
 	   	 		gotoNext();
+	   			focusOnElement('wb-cont');
 	   	 	};
     	}
     	$scope.$parent.step3 = false;
@@ -877,6 +881,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 		   			$scope.$parent.stepTitle = "";
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
+		   			focusOnElement('wb-cont');
 	   	 		}
 	   	 		
 	   	 	};
