@@ -2,7 +2,7 @@ function initialProgressBar() {
 	var currentGfgStep, nextGfgStep, previousGfgStep;
 	var opacity;
 	var current = 1;
-	var steps = $("fieldset.steps").length;
+	var steps = $(".prgs_steps>li").length;
 	var stepsWidth = parseFloat(100 / steps);
 	$("ul.prgs_steps>li").each(function(index, element){
 		$(element).css("width", stepsWidth + "%");
@@ -20,23 +20,30 @@ function initialProgressBar() {
 
 };
 function gotoNext() {
-	completeLi = $("ul.prgs_steps>li.complete");
-	activeLi = $("ul.prgs_steps>li.active");
-	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).removeClass("active");
-	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).removeAttr("aria-current");
-	$($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).addClass("complete");
-	var temp = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a>span");
+	var current = -1; 
+	$(".prgs_steps>li").each(function(index,element){
+		var temp = $(element).attr("aria-current");
+		if(temp !== undefined && temp !== false){
+			current = index;
+		}
+	});
+//	completeLi = $("ul.prgs_steps>li.complete");
+//	activeLi = $("ul.prgs_steps>li.active");
+	$($("ul.prgs_steps>li")[current]).removeClass("active");
+	$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
+	$($("ul.prgs_steps>li")[current]).addClass("complete");
+	var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
 	if(temp.length == 0){
 		var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
 		tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
 	} else {
 		temp.html('<span class="sr-only">completed</span>')
 	}
-	$($("ul.prgs_steps>li")[completeLi.length+1]).addClass("active");
-	$($("ul.prgs_steps>li")[completeLi.length+1]).attr("aria-current","true");
+	$($("ul.prgs_steps>li")[current+1]).addClass("active");
+	$($("ul.prgs_steps>li")[current+1]).attr("aria-current","true");
 	
-	currentGfgStep = $($("fieldset.steps")[completeLi.length]);
-	nextGfgStep = $($("fieldset.steps")[completeLi.length+1]);
+	currentGfgStep = $($("fieldset.steps")[current]);
+	nextGfgStep = $($("fieldset.steps")[current+1]);
 
 	nextGfgStep.show();
 	currentGfgStep.animate({ opacity: 0 }, {
@@ -60,8 +67,21 @@ function gotoPrevious(){
 			current = index;
 		}
 	});
-	activeProgressIcon(current, current-1, getScope(current));
-	currentGfgStep = $($("fieldset.steps")[current]);;
+	$($("ul.prgs_steps>li")[current]).removeClass("active");
+	$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
+	var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
+	if(temp.length == 0){
+		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
+		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+	} else {
+		temp.html('<span class="sr-only">not completed</span>')
+	}
+
+ 	$($("ul.prgs_steps>li")[current-1]).removeClass("complete");
+	$($("ul.prgs_steps>li")[current-1]).addClass("active");
+	$($("ul.prgs_steps>li")[current-1]).attr("aria-current","true");
+
+ 	currentGfgStep = $($("fieldset.steps")[current]);
 	previousGfgStep = $($("fieldset.steps")[current-1]);;
 
 	previousGfgStep.show();

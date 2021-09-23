@@ -132,6 +132,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 	$scope.delmsgTxtBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
+	$scope.stepTitle = "";
+	$scope.stepTitle1 = $scope.language == 'fr'? "fr-note" : "What happened - ";
+	$scope.stepTitle2 = $scope.language == 'fr'? "fr-note" : "Product description - ";
+	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase details - ";
+	$scope.stepTitle4 = $scope.language == 'fr'? "fr-note" : "Contact - ";
+	$scope.stepTitle5 = $scope.language == 'fr'? "fr-note" : "What happened - ";
 
 	$scope.report = {};
 	$scope.submission={};
@@ -523,6 +529,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			} else {
    	   			$scope.isAutoFill = false;
    			}
+   			$scope.setStepTitle($scope.stepTitle1);
    			$scope.$apply();
    	 	};
 	}
@@ -765,6 +772,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
 				$scope.whereGotPrdct.country = 'Other';
 				
+			};
+			$scope.setStepTitle = function(title){
+				$('#stepTitle').html(title);
 			}
 
 }]);
@@ -776,8 +786,8 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep1 = function() {
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
        	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
-       	 	$scope.$parent.step1 = true;
-       	 		console.log("step1:"+$scope.step1);
+	       	 	$scope.$parent.step1 = true;
+	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
        	 	};
     	}
@@ -787,8 +797,7 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitForm1 = function() {
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
-	   	 	$scope.$parent.step1 = true;
-	   	 		console.log("step1:"+$scope.step1);
+	   	 		$scope.$parent.step1 = true;
 	   	 	};
     	}
     	$scope.$parent.step1 = false;
@@ -803,7 +812,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	if($("#hcformStep2").data("validator").settings.submitHandler == undefined){
 	    	$("#hcformStep2").data("validator").settings.submitHandler = function () {
 	    		$scope.$parent.step2 = true;
-	   	 		console.log("step2:"+$scope.step2);
+	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
 	   	 		gotoNext();
 	   	 	};
     	}
@@ -821,6 +830,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	return true;
     };
     $scope.gotoPrevious2 = function() {
+		$scope.$parent.setStepTitle($scope.$parent.stepTitle1);
     	gotoPrevious();
     };
 }]);
@@ -830,8 +840,8 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitFormStep3 = function() {
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
-	   	 	$scope.$parent.step3 = true;
-	   	 		console.log("step3:"+$scope.step3);
+	   	 		$scope.$parent.step3 = true;
+	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
 	   	 		gotoNext();
 	   	 	};
     	}
@@ -841,7 +851,7 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.submitForm3 = function() {
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
-	   	 	$scope.$parent.step3 = true;
+	   	 		$scope.$parent.step3 = true;
 	   	 		console.log("step3:"+$scope.step3);
 	   	 	};
     	}
@@ -849,6 +859,7 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	return false;
     };
     $scope.gotoPrevious3 = function() {
+		$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
     	gotoPrevious();
     };
 
@@ -863,6 +874,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   	 			if($scope.$parent.start != 'VIEW'){
 		   	 			$scope.exportModel();
 	   	 			}
+		   			$scope.$parent.stepTitle = "";
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
 	   	 		}
@@ -882,6 +894,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	return false;
     };
     $scope.gotoPrevious4 = function() {
+		$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
     	gotoPrevious();
     };
 }]);

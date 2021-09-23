@@ -82,7 +82,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont">Consumer incident reporting form</h1>
+	<h1 property="name" id="wb-cont"><span id="stepTitle"></span>Consumer incident reporting form</h1>
 	<p class="small"><strong>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada</strong></p>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
 		<div class="wb-frmvld" id="startReport">
@@ -121,7 +121,9 @@
                     </div>
 					<div data-common-view-report></div>
 				</div>
-				<input type="submit" name="next-step" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitStart()"/>
+				<div class="col-md-1">
+					<input type="submit" name="next-step" class="next-step btn btn-primary" value="NEXT" data-ng-click="submitStart()"/>
+				</div>
 			</div>
 
 		</form>
@@ -146,14 +148,14 @@
 				<span class="sr-only">step 4</span>
 	            <a href="#" onclick="validateForm(3)">Contact<span class="sr-only">not completed</span></a>
           </li>
-          <li>
-				<span class="sr-only">submitted</span>
-				<a href="#">Submit</a><span class="sr-only">not completed</span>
-          </li>
+<!--           <li> -->
+<!-- 				<span class="sr-only">submitted</span> -->
+<!-- 				<a href="#">Submit</a><span class="sr-only">not completed</span> -->
+<!--           </li> -->
       </ul>
  </nav>
               <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
-               	<legend class="pull-left small border-bottom-radar" id="beginStep1">1 of 4 <strong>What happened?</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep1">1 of 4 <strong>What happened?</strong></legend>
 				<h2>Tell us what happened</h2>
 				<div id="person">
 					<p>If more than one individual was involved in the incident,
@@ -419,12 +421,10 @@
 					</div>
 					<div class="row">
 						<div class="col-md-12">
-                		    <div class="col-md-6 ">
-                		    <a class="btn btn-primary pull-right" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
+                		    <div class="form-group">
+	                		    <a class="btn btn-primary" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    </div>
-                		    <div class="col-md-6 ">
-							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep1()"/>
-							</div>
+							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep1()"/>
 						</div>
 					</div>		
 				</form>
@@ -433,7 +433,7 @@
 			</fieldset>
 			
               <fieldset class="steps" data-ng-controller="prodigyStep2Ctrl">
-               	<legend class="pull-left small border-bottom-radar" id="beginStep2">2 of 4 <strong>Product description</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep2">2 of 4 <strong>Product description</strong></legend>
 				<div id="product" class="wb-frmvld">
 					<h2>Tell us about the product</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
@@ -514,29 +514,23 @@
 									<span class="field-name">Do you have more
 									information on the product or packaging (such as bar code,
 									serial number, certification)? <strong class="required">(required)</strong></legend>
-								<div class="radio">
-									<div class="col-md-12">
-
-									<label class="col-md-12" for="product_haveMoreProdInfo1_{{$index}}" data-ng-repeat="obj in lstReleaseInfo">
-										<input type="radio" data-ng-if="obj.id == product.haveMoreProdInfo1"
+								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfo">
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
+										<input type="radio"
 											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
-											data-ng-model="product.haveMoreProdInfo1" required
+											data-ng-model="product.haveMoreProdInfo1"
 											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
 											value="{{obj.id}}" checked data-radio-autofocus>
-										<input type="radio" data-rule-required="true" data-ng-if="$index == 0 && obj.id != product.haveMoreProdInfo1"
-											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
-											data-ng-model="product.haveMoreProdInfo1"
-											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-											value="{{obj.id}}">
-										<input type="radio"  data-rule-required="true" data-ng-if="$index > 0 && obj.id != product.haveMoreProdInfo1"
-											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
-											data-ng-model="product.haveMoreProdInfo1"
-											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
-											value="{{obj.id}}">
 											&nbsp;{{obj.name}}
 									</label>
-
-									</div>
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
+										<input type="radio"
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+											value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo1">
+											&nbsp;{{obj.name}}
+									</label>
 								</div>
 							</fieldset>
 						</div>
@@ -625,18 +619,11 @@
 						
 						<div class="row">
 							<div class="col-md-12">
-								<div class="col-md-4 ">
-				                  <input type="button" name="previous-step" 
-				                      class="previous-step btn btn-primary" 
-				                      value="BACK" data-ng-click="gotoPrevious2()"/>
-								</div>
-								<div class="col-md-4 text-center">
+								<div class="form-group">
                 		    		<a class="btn btn-primary" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    	</div>
-                		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step"  id="nextStep2"
-				                      class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep2()"/>
-				                </div>
+			                    <input type="button" name="previous-step" class="previous-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious2()"/>
+				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep2()"/>
 							</div>
 						</div>
 
@@ -644,7 +631,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
-               	<legend class="pull-left small border-bottom-radar" id="beginStep3">3 of 4 <strong>Purchase details</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 of 4 <strong>Purchase details</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
 					<h2>Tell us where you got the product</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
@@ -1133,18 +1120,11 @@
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-								<div class="col-md-4 ">
-				                  <input type="button" name="previous-step" 
-				                      class="previous-step btn btn-primary" 
-				                      value="BACK" data-ng-click="gotoPrevious3()"/>
-								</div>
-								<div class="col-md-4 text-center">
+								<div class="form-group">
                 		    		<a class="btn btn-primary" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
                 		    	</div>
-                		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step"  id="nextStep3"
-				                      class="next-step btn btn-primary pull-right" value="NEXT" data-ng-click="submitFormStep3()"/>
-				                </div>
+				                 <input type="button" name="previous-step" class="previous-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious3()"/>
+				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep3()"/>
 							</div>
 						</div>
 
@@ -1152,7 +1132,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep4Ctrl">
-               	<legend class="pull-left small border-bottom-radar" id="beginStep4">4 of 4 <strong>Contact</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep4">4 of 4 <strong>Contact</strong></legend>
 				<div id="Contact" class="wb-frmvld">
 					<h2>Tell us how we can reach you</h2>
 					<p>Please tell us about yourself. We may need to contact you for
@@ -1370,19 +1350,13 @@
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-								<div class="col-md-4 ">
-				                  <input type="button" name="previous-step" 
-				                      class="previous-step btn btn-primary" 
-				                      value="BACK" data-ng-click="gotoPrevious4()"/>
-								</div>
-								<div class="col-md-4 text-center">
+								<div class="form-group">
                 		    		<a class="btn btn-primary" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
+                		    		<br/>
                 		    	</div>
-                		    	<div class="col-md-4 ">
-				                  <input type="submit" name="next-step" id="nextStep4"
-				                      class="next-step btn btn-primary pull-right" value="SUBMIT" data-ng-click="submitFormStep4()" />
-				                </div>
-							</div>
+				                <input type="button" name="previous-step" class="previous-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious4()"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left" value="SUBMIT" data-ng-click="submitFormStep4()" />
+				            </div>
 						</div>
 					</form>
 				</div>
