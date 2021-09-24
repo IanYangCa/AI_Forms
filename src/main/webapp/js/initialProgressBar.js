@@ -126,6 +126,7 @@ function validateForm(which){
 			$('#hcformStep3').submit();
 			break;
 		case 3: 
+			$('#hcformStep4').submit();
 			break;
 		}
 		scope = getScope(current);
