@@ -882,6 +882,19 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
 		   			focusOnElement('wb-cont');
+	   	 		} else {
+		   	 		$scope.$parent.informationBoxTitle = $scope.$parent.language == 'fr' ? "Avertissement" : "Warning";
+					$scope.$parent.alertMsgs = [('Warning: ' + "Complete these step(s) first before you submit: ")];
+					if(!$scope.$parent.step1){
+						$scope.$parent.alertMsgs.push($scope.$parent.stepTitle1 + ' is not completed.')
+					}
+					if(!$scope.$parent.step2){
+						$scope.$parent.alertMsgs.push($scope.$parent.stepTitle2 + ' is not completed.')
+					}
+					if(!$scope.$parent.step3){
+						$scope.$parent.alertMsgs.push($scope.$parent.stepTitle3 + ' is not completed.')
+					}
+					wb.doc.trigger( "open.wb-lbx", [ [ { src: "#alertPopup", type: "inline" } ],true  ]);
 	   	 		}
 	   	 		
 	   	 	};

@@ -1,5 +1,5 @@
 
-                            <div class="form-group"><label for="file_dataurl"><span class="field-name">{{fileNameMsg}}</span></label>
+                            <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
                                  <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
                                        <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
                                  </div>

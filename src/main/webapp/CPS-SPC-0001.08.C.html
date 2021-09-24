@@ -811,9 +811,9 @@
 										<div data-ng-show="whereGotPrdct.country=='Other'">
 											<label for="whereGotPrdct_region"><span class="field-name">Please specify</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
-												id="whereGotPrdct_region" name="submitter_region"
+												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region"
-												data-ng-change="populateObjectProperty('submitter.region', 'whereGotPrdct.provinceRegion');"
+												data-ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion');"
 												size="50" maxlength="50">
 	                            			</input>
 											<div class="panel panel-default visible-print">
@@ -823,9 +823,9 @@
 											</div>
 										</div>
 										<div data-ng-show="whereGotPrdct.country == 'Canada'">
-											<label for="submitter_lstProvince">
+											<label for="whereGotPrdct_lstProvince">
 												<span class="field-name">Province/Territory</span></label>
-											<select class="form-control" id="submitter_lstProvince"
+											<select class="form-control" id="whereGotPrdct_lstProvince"
 												name="whereGotPrdct_lstProvince"
 												data-ng-model="whereGotPrdct.lstProvince"
 												data-ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
@@ -1418,6 +1418,24 @@
 	<span class="wb-inv">Yes</span></button>
 </div>
 </section>
+
+<div class="mfp-content">
+		<section id="alertPopup"
+			class="mfp-hide modal-dialog modal-content overlay-def">
+			<header class="modal-header">
+				<h2 class="modal-title" id="alertPopupHeader">{{informationBoxTitle}}</h2>
+			</header>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
+			</div>
+			<div class="modal-footer">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
+					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
+					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
+				</button>
+			</div>
+		</section>
+</div>
 	
 </main>
 
