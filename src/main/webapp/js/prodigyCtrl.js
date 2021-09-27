@@ -849,6 +849,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.gotoPrevious2 = function() {
 		$scope.$parent.setStepTitle($scope.$parent.stepTitle1);
     	gotoPrevious();
+		focusOnElement('wb-cont');
     };
 }]);
 
@@ -879,6 +880,7 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.gotoPrevious3 = function() {
 		$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
     	gotoPrevious();
+		focusOnElement('wb-cont');
     };
 
 }]);
@@ -928,6 +930,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     $scope.gotoPrevious4 = function() {
 		$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
     	gotoPrevious();
+		focusOnElement('wb-cont');
     };
 }]);
 
