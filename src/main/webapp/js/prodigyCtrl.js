@@ -536,7 +536,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	}
 	$scope.populateRadioBtn = function(value, fieldToPath){
 		commonCtrlMethods.populateObjectPropertyByValue(value, fieldToPath, $scope);
+		var formStepId = fieldToPath.replaceAll('.', '_');
+		
+		var strongNode = $('#'+formStepId +'-error');
+		if(strongNode){
+			$(strongNode).remove();
+		}
 		$scope.$apply();
+	}
+	$scope.populateYesNoRadioBtn = function(value, fieldToPath, elementId){
+		commonCtrlMethods.populateObjectPropertyByValue(value, fieldToPath, $scope);
+		$scope.$apply();
+		var strongNode = $('#'+elementId+'-error');
+		if(strongNode){
+			$(strongNode).remove();
+		}
 	}
 	$scope.populatePersonIncidentTypeByRadioBtn= function (valueFrom, valueTo, attrName) {
 		var names = attrName.split('_');
