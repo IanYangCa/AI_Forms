@@ -101,46 +101,49 @@ function gotoPrevious(){
 }
 
 function validateForm(which){
-	var current = -1; 
-	var scope = null;
-	$(".prgs_steps>li").each(function(index,element){
-		var temp = $(element).attr("aria-current");
-		if(temp !== undefined && temp !== false){
-			current = index;
-			return;
-		}
-	});
-	$('.wb-frmvld').trigger('wb-init.wb-frmvld');
+	var scope = getScope(which);
+	var step = scope['step' + (which + 1)];
+	if(step){
+		var current = -1; 
+		$(".prgs_steps>li").each(function(index,element){
+			var temp = $(element).attr("aria-current");
+			if(temp !== undefined && temp !== false){
+				current = index;
+				return;
+			}
+		});
+		$('.wb-frmvld').trigger('wb-init.wb-frmvld');
 
-	if(current != -1 && current !== which){
-		//submit current form
-		switch(current){
-		case 0:
-			$('#hcformStep1').submit();
-			break;
-		case 1:
-			$('#hcformStep2').submit();
-			scope = getScope('prodigyStep2Ctrl')
-			break;
-		case 2: 
-			$('#hcformStep3').submit();
-			break;
-		case 3: 
-			$('#hcformStep4').submit();
-			break;
+		if(current != -1 && current !== which){
+			//submit current form
+			switch(current){
+			case 0:
+				$('#hcformStep1').submit();
+				break;
+			case 1:
+				$('#hcformStep2').submit();
+				break;
+			case 2: 
+				$('#hcformStep3').submit();
+				break;
+			case 3: 
+				$('#hcformStep4').submit();
+				break;
+			}
+			scope = getScope(current);
+			step = scope['step' + (current + 1)];
+			if(step) {
+				setTimeout(function(){
+					activeProgressIcon(current, which, scope);
+					showHideStep(which,current,scope);
+				}, 1000);
+			}
 		}
-		scope = getScope(current);
-		setTimeout(function(){
-			activeProgressIcon(current, which, scope);
-			showHideStep(which,current,scope);
-		}, 1000);
 	}
+
 }
 
 function activeProgressIcon(current, next, scope){
-	var step = scope['step' + (current + 1)];
-	console.log("step:" + (current+1) + " value: " + step);
-	if(step) {
  		$($("ul.prgs_steps>li")[current]).removeClass("active");
  		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
  		$($("ul.prgs_steps>li")[current]).addClass("complete");
@@ -154,7 +157,6 @@ function activeProgressIcon(current, next, scope){
  	 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
  		$($("ul.prgs_steps>li")[next]).addClass("active");
  		$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
- 	} 
 }
 function showHideStep(show, hide,scope){
 	var step = scope['step' + (hide + 1)];
@@ -174,6 +176,16 @@ function showHideStep(show, hide,scope){
 			},
 			duration: 500
 		});
+		scope = getScope(show);
+		switch(show){
+		case 0: pageTitle = scope.$parent.stepTitle1; break;
+		case 1: pageTitle = scope.$parent.stepTitle2; break;
+		case 2: pageTitle = scope.$parent.stepTitle3; break;
+		case 3: pageTitle = scope.$parent.stepTitle4; break;
+		}
+		pageTitle += scope.$parent.formTitle;
+		$('#wb-cont').html(pageTitle);
+		$(document).prop('title', pageTitle);
 	}
 
 }

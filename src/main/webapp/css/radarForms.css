@@ -265,7 +265,7 @@ html {
 }
 
 #progressbar {
-	margin-bottom: 30px;
+	margin-bottom: 20px;
 	overflow: hidden;
 	color: lightgrey
 }
@@ -438,4 +438,6 @@ html {
 	white-space: nowrap;
 	border: 0;
 }
-
+.bottom-space-10 {
+	margin-bottom: 10px !important;
+}
