@@ -74,7 +74,7 @@ function gotoPrevious(){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
 		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
 	} else {
-		temp.html('<span class="sr-only">not completed</span>')
+		temp.html('<span class="sr-only">not completed</span>');
 	}
 
  	$($("ul.prgs_steps>li")[current-1]).removeClass("complete");
@@ -82,7 +82,7 @@ function gotoPrevious(){
 	$($("ul.prgs_steps>li")[current-1]).attr("aria-current","true");
 
  	currentGfgStep = $($("fieldset.steps")[current]);
-	previousGfgStep = $($("fieldset.steps")[current-1]);;
+	previousGfgStep = $($("fieldset.steps")[current-1]);
 
 	previousGfgStep.show();
 
