@@ -39,6 +39,7 @@ function gotoNext() {
 	} else {
 		temp.html('<span class="sr-only">completed</span>')
 	}
+	$($("ul.prgs_steps>li")[current+1]).removeClass("complete");
 	$($("ul.prgs_steps>li")[current+1]).addClass("active");
 	$($("ul.prgs_steps>li")[current+1]).attr("aria-current","true");
 	
@@ -102,7 +103,7 @@ function gotoPrevious(){
 
 function validateForm(which){
 	var scope = getScope(which);
-	var step = scope['step' + (which + 1)];
+	var step = scope.$parent['step' + (which + 1)];
 	if(step){
 		var current = -1; 
 		$(".prgs_steps>li").each(function(index,element){
@@ -131,7 +132,7 @@ function validateForm(which){
 				break;
 			}
 			scope = getScope(current);
-			step = scope['step' + (current + 1)];
+			step = scope.$parent['step' + (current + 1)];
 			if(step) {
 				setTimeout(function(){
 					activeProgressIcon(current, which, scope);
@@ -159,7 +160,8 @@ function activeProgressIcon(current, next, scope){
  		$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
 }
 function showHideStep(show, hide,scope){
-	var step = scope['step' + (hide + 1)];
+	var step = scope.$parent['step' + (hide + 1)];
+	var stepTrigger = scope.$parent['stepTrigger' + (hide + 1)];
 	if(step){
 		currentGfgStep = $($("fieldset.steps")[hide]);
 		nextGfgStep = $($("fieldset.steps")[show]);
@@ -176,6 +178,31 @@ function showHideStep(show, hide,scope){
 			},
 			duration: 500
 		});
+		if(show > (hide+1)){
+	 		$($("ul.prgs_steps>li")[hide+1]).removeClass("active");
+	 		$($("ul.prgs_steps>li")[hide+1]).removeAttr("aria-current");
+	 		$($("ul.prgs_steps>li")[hide+1]).addClass("complete");
+	 		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
+	 		if(temp.length == 0){
+	 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
+	 			tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+	 		} else {
+	 			temp.html('<span class="sr-only">completed</span>')
+	 		}
+			currentGfgStep = $($("fieldset.steps")[hide+1]);
+			currentGfgStep.animate({ opacity: 0 }, {
+				step: function (now) {
+					opacity = 1 - now;
+
+					currentGfgStep.css({
+						'display': 'none',
+						'position': 'relative'
+					});
+					nextGfgStep.css({ 'opacity': opacity });
+				},
+				duration: 100
+			});
+		}
 		scope = getScope(show);
 		switch(show){
 		case 0: pageTitle = scope.$parent.stepTitle1; break;

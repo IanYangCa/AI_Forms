@@ -19,7 +19,7 @@
              	                <div class="col-sm-10"> 
                                     <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">({{requiredMsg}})</strong></label>
                                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" data-ng-model="document.infoResourceTitle" 
-                                               placeholder="{{title}}" rows="1" cols="150" maxlength="255" required data-ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')">
+                                               placeholder="{{title}}" rows="1" cols="150" maxlength="255" required data-ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')" data-ng-disabled="isAutoFill">
                                         </textarea>
                                         <div class="panel panel-default visible-print">
                                             <div class="panel-body">

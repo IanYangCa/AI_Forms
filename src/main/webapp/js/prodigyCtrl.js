@@ -142,11 +142,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.report = {};
 	$scope.submission={};
 	$scope.form={};
-	//TODO test only
-	$scope.form.date = (new Date()).toISOString().substring(0,10);
-	$scope.form.assignCaseNo = '2021-000001';
-	$scope.form.submissionNo = '2021-06-17-000001';
-	//TODO end
 	$scope.start = '';
 	$scope.submitter={}; 
 	$scope.product={};
@@ -175,6 +170,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.step2 = false;
 	$scope.step3 = false;
 	$scope.step4 = false;
+	$scope.stepTrigger1 = false;
+	$scope.stepTrigger2 = false;
+	$scope.stepTrigger3 = false;
+	$scope.stepTrigger4 = false;
 	
 	$document.title = $scope.formTitle;
 	
@@ -756,44 +755,41 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		commonCtrlMethods.formDataImport($scope);
 	};
 
-			$scope.saveAndOrShowDoc=function(href,filename)
-			{
-				return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
-			};
-			$scope.updateCountryProvince = function(part){
-				var tempCode = angular.uppercase($scope[part]['postalCode']);
-				if(validatePostalCode(tempCode) == 'CA'){
-//					$scope.whereGotPrdct.country = 'Canada';
-					commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
-//					$scope.whereGotPrdct.lstProvince = $scope.canadaProvinces[tempCode.substr(0,1)][$scope.language];
-					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
-					commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
-					commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.provinceRegion', $scope);
-					return ;
+	$scope.saveAndOrShowDoc=function(href,filename)
+	{
+		return commonCtrlMethods.saveAndOrShowDocumentFireFoxChrome(href);
+	};
+	$scope.updateCountryProvince = function(part){
+		var tempCode = angular.uppercase($scope[part]['postalCode']);
+		if(validatePostalCode(tempCode) == 'CA'){
+			commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
+			commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
+			commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
+			commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.provinceRegion', $scope);
+			return ;
+		}
+		if(validateZipCode(tempCode) == 'USA'){
+			commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+			var zipcode = tempCode.substr(0,5);
+			for(var i = 0; i < $scope.usaStates.length; i++){
+				if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
+					commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
+					commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.lstState', $scope);
+					commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.provinceRegion', $scope);
+					return;
 				}
-				if(validateZipCode(tempCode) == 'USA'){
-//					$scope.whereGotPrdct.country = 'United States';
-					commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
-					var zipcode = tempCode.substr(0,5);
-					for(var i = 0; i < $scope.usaStates.length; i++){
-						if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
-							commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
-							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.lstState', $scope);
-							commonCtrlMethods.populateObjectPropertyByValue($scope.usaStates[i][$scope.language],part + '.provinceRegion', $scope);
-							return;
-						}
-					}
-				}
-				commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
-				commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
-				commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
-				$scope.whereGotPrdct.country = 'Other';
-				
-			};
-			$scope.setStepTitle = function(title){
-				$('#wb-cont').html(title + $scope.formTitle);
-				$(document).prop('title', title + $scope.formTitle);
 			}
+		}
+		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
+		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
+		commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
+		$scope.whereGotPrdct.country = 'Other';
+		
+	};
+	$scope.setStepTitle = function(title){
+		$('#wb-cont').html(title + $scope.formTitle);
+		$(document).prop('title', title + $scope.formTitle);
+	}
 
 }]);
 
@@ -806,6 +802,7 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	if($("#hcformStep1").data("validator").settings.submitHandler == undefined){
        	 	$("#hcformStep1").data("validator").settings.submitHandler = function () {
 	       	 	$scope.$parent.step1 = true;
+	       	 	$scope.$parent.stepTrigger1 = true;
 	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
        			focusOnElement('wb-cont');
@@ -832,13 +829,14 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	if($("#hcformStep2").data("validator").settings.submitHandler == undefined){
 	    	$("#hcformStep2").data("validator").settings.submitHandler = function () {
 	    		$scope.$parent.step2 = true;
+	       	 	$scope.$parent.stepTrigger2 = true;
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
 	   	 	};
     	} else if($scope.$parent.step2){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
-   	 		gotoNext();
+   			if(!$scope.$parent.stepTrigger2) gotoNext();
    			focusOnElement('wb-cont');
     	}
     	$scope.$parent.step2 = false;
@@ -867,13 +865,14 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
 	   	 		$scope.$parent.step3 = true;
+	       	 	$scope.$parent.stepTrigger3 = true;
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
 	   	 	};
     	} else if($scope.$parent.step3){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
-   	 		gotoNext();
+   	 		if(!$scope.$parent.stepTrigger3) gotoNext();
    			focusOnElement('wb-cont');
     	}
     	$scope.$parent.step3 = false;
@@ -905,7 +904,8 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   	 			if($scope.$parent.start != 'VIEW'){
 		   	 			$scope.exportModel();
 	   	 			}
-		   	 		$scope.$parent.step4 = true
+		   	 		$scope.$parent.step4 = true;
+		       	 	$scope.$parent.stepTrigger4 = true;
 		   	 		$scope.$parent.setStepTitle($scope.$parent.stepTitle5);
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
@@ -915,7 +915,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 		   	 			$scope.exportModel();
 	   	 			}
 		   	 		$scope.$parent.setStepTitle($scope.$parent.stepTitle5);
-		   	 		gotoNext();
+		   	 		if(!$scope.$parent.stepTrigger4) gotoNext();
 		   	 		$(".step-indicator").hide();
 		   			focusOnElement('wb-cont');
 	   	 		} else {
@@ -934,6 +934,14 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   	 		}
 	   	 		
 	   	 	};
+    	} else if($scope.$parent.step4){
+   	 			if($scope.$parent.start != 'VIEW'){
+	   	 			$scope.exportModel();
+   	 			}
+	   	 		$scope.$parent.setStepTitle($scope.$parent.stepTitle5);
+	   	 		if(!$scope.$parent.stepTrigger4) gotoNext();
+	   	 		$(".step-indicator").hide();
+	   			focusOnElement('wb-cont');
     	}
  		$scope.$parent.step4 = false;
     	return false;
