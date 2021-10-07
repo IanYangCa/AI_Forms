@@ -191,7 +191,7 @@
 											name="incident_incidentDescription_{{$index}}"
 											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
 											required data-custom-autofocus data-ng-disabled="isAutoFill"
-											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-labelledby="characterRemaining_{{$index}}">
+											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}">
 											<small>You have <span>{{2000-affectedPerson.incidentDescription.length}}</span> characters of 2000 left</small>
@@ -478,7 +478,7 @@
 										id="product_productDescription" data-msd-elastic
 										name="product_productDescription" data-ng-disabled="isAutoFill"
 										data-ng-model="product.productDescription" data-ng-trim="false" required
-										rows="5" cols="150" maxlength="2000" aria-labelledby="characterRemaining1">
+										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
 		                           </textarea>
 									<div id="characterRemaining1">
 										<small>You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
@@ -1227,7 +1227,7 @@
 										class="field-name">Name</span></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
 										id="submitter_personName" name="submitter_personName" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.personName" size="50"
+										data-ng-model="submitter.personName" size="50" autocomplete="on"
 										maxlength="50">
 		                      		</input>
 								</div>
@@ -1240,7 +1240,7 @@
 										<span class="field-name">Email </span></label> 
 									<input class="form-control" type="text" id="submitter_email" data-ng-disabled="isAutoFill"
 										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
-										size="70" onkeypress="return noEnter(event)"/>
+										size="70" onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1250,7 +1250,7 @@
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
-										onkeypress="return noEnter(event)" />
+										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
 							</div>
 						</div>
@@ -1261,7 +1261,7 @@
 										class="field-name">Postal code</span></label> 
 									<input class="form-control" type="text" id="submitter_postalCode"
 										name="submitter_postalCode" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.postalCode" maxlength="10"
+										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="on"
 										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
 								</div>
 							</div>
