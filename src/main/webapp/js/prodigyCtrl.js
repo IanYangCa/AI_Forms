@@ -135,7 +135,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.stepTitle = "";
 	$scope.stepTitle1 = $scope.language == 'fr'? "fr-note" : "What happened - ";
 	$scope.stepTitle2 = $scope.language == 'fr'? "fr-note" : "Product description - ";
-	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase details - ";
+	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase - ";
 	$scope.stepTitle4 = $scope.language == 'fr'? "fr-note" : "Contact - ";
 	$scope.stepTitle5 = $scope.language == 'fr'? "fr-note" : "Submit - ";
 
@@ -383,7 +383,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstAwarePrograms = [
 		{"id": "949902", "name": "Health Canada or other federal websites or publications"},
-		{"id": "937", "name": " Health Canada social media"},
+		{"id": "937", "name": "Health Canada social media"},
 		{"id": "941", "name": "Other governments (provincial/territorial, municipal)"},
 		{"id": "939", "name": "Professional organization (e.g. fire fighter, health care)"},
 		{"id": "940", "name": "Public events"},
