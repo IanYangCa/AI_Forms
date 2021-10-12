@@ -88,6 +88,9 @@
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont" tabindex="0">Consumer incident reporting form</h1>
 	<p class="small"><strong>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada</strong></p>
+	<div class="alert alert-info">
+		<p class="small">Please do not use the browser back button for navigation</p>
+	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
 		<div class="wb-frmvld" id="startReport">
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
@@ -391,7 +394,7 @@
 								
 								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
 										<fieldset class="col-md-12 chkbxrdio-grp">
-											<legend class="required"><span class="field-name">Please specify</span><strong class="required">(required)</strong></legend>
+											<legend class="required"><span class="field-name">Please choose the option below that best describes the incident?</span><strong class="required">(required)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstNoInjury">
 												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId" data-ng-disabled="isAutoFill"
