@@ -81,6 +81,13 @@ function gotoPrevious(){
  	$($("ul.prgs_steps>li")[current-1]).removeClass("complete");
 	$($("ul.prgs_steps>li")[current-1]).addClass("active");
 	$($("ul.prgs_steps>li")[current-1]).attr("aria-current","true");
+	var temp = $($("ul.prgs_steps>li")[current-1]).find("a>span");
+	if(temp.length == 0){
+		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
+		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+	} else {
+		temp.html('<span class="sr-only">not completed</span>');
+	}
 
  	currentGfgStep = $($("fieldset.steps")[current]);
 	previousGfgStep = $($("fieldset.steps")[current-1]);
@@ -158,9 +165,33 @@ function activeProgressIcon(current, next, scope){
  	 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
  		$($("ul.prgs_steps>li")[next]).addClass("active");
  		$($("ul.prgs_steps>li")[next]).attr("aria-current","true");
+ 		var temp = $($("ul.prgs_steps>li")[next]).find("a>span");
+ 		if(temp.length == 0){
+ 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
+ 			tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+ 		} else {
+ 			temp.html('<span class="sr-only">not completed</span>')
+ 		}
 }
+function activePrgrsBarIcon(active){
+ 	$($("ul.prgs_steps>li")[active]).removeClass("complete");
+	$($("ul.prgs_steps>li")[active]).addClass("active");
+	$($("ul.prgs_steps>li")[active]).attr("aria-current","true");
+	var temp = $($("ul.prgs_steps>li")[active]).find("a>span");
+	if(temp.length == 0){
+		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
+		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+	} else {
+		temp.html('<span class="sr-only">not completed</span>')
+	}
+}
+
 function showHideStep(show, hide,scope){
 	var step = scope.$parent['step' + (hide + 1)];
+	if(step == undefined){
+		step = scope['step' + (hide + 1)];
+	}
+	
 	var stepTrigger = scope.$parent['stepTrigger' + (hide + 1)];
 	if(step){
 		currentGfgStep = $($("fieldset.steps")[hide]);

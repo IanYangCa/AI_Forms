@@ -73,6 +73,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.alertCloseBtn = "OK";
 					$scope.alertCloseBtnDesc = "Close window";
 					$scope.deletePersonMsg = "Person";
+					$scope.submitTitle = "Submit report";
+					$scope.submitMsg = "Do you want submit your report ?";
 				}
 				else if(language=="fr")
 				{
@@ -107,6 +109,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.selectProgramText= "Sélectionnez un type de document";
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
+					$scope.submitTitle = "fr_Submit report";
+					$scope.submitMsg = "fr_Do you want submit your report ?";
 
 				}
 			}
@@ -170,10 +174,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.step2 = false;
 	$scope.step3 = false;
 	$scope.step4 = false;
+	$scope.step5 = true;
 	$scope.stepTrigger1 = false;
 	$scope.stepTrigger2 = false;
 	$scope.stepTrigger3 = false;
 	$scope.stepTrigger4 = false;
+	$scope.skipTo = 0;
 	
 	$document.title = $scope.formTitle;
 	
@@ -543,6 +549,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if(strongNode){
 			$(strongNode).remove();
 		}
+		if("start" == fieldToPath){
+				if(value === "NEW"){
+					$("#nextStep0").prop("disabled",false);
+				} else {
+					$("#nextStep0").prop("disabled",true);
+				}
+		}
 		$scope.$apply();
 	}
 	$scope.populateYesNoRadioBtn = function(value, fieldToPath, elementId){
@@ -642,6 +655,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		} else if ('allDocuments' == $scope.component){
 			$scope.deleteAllDocuments();
 			focusOnElement('document_uploadButton');
+		} else if ('submit' == $scope.component){
+ 			$scope.exportModel();
+   	 		$scope.setStepTitle($scope.stepTitle5);
+   	 		gotoNext();
+   	 		$(".step-indicator").hide();
+   			focusOnElement('wb-cont');
+		} else {
+			alert($scope.component);
 		}
 //		$('#mid-screen').trigger('open.wb-overlay');
 		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline" } ],true ]);
@@ -752,6 +773,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
 	};
 	$scope.importFormData = function() {
+		$scope.tempCaseNo = $scope.report.caseNo;
 		commonCtrlMethods.formDataImport($scope);
 	};
 
@@ -790,6 +812,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$('#wb-cont').html(title + $scope.formTitle);
 		$(document).prop('title', title + $scope.formTitle);
 	}
+	$scope.clickAlertOk = function(){
+		if($scope.skipTo != 0){
+			focusOnElement('loadfile');
+		} else {
+			$scope.report.caseNo = $scope.tempCaseNo;
+			focusOnElement('nextStep0');
+			$("#nextStep0").prop("disabled",false);
+		}
+	};
 
 }]);
 
@@ -952,7 +983,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   	 		$scope.$parent.step4 = true;
 	   	 	};
     	}
- 		$scope.step4 = false;
+ 		$scope.$parent.step4 = false;
     	return false;
     };
     $scope.gotoPrevious4 = function() {
@@ -960,6 +991,20 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     	gotoPrevious();
 		focusOnElement('wb-cont');
     };
+	$scope.confirmSubmit = function(){
+    	if($("#hcformStep4").data("validator").settings.submitHandler == undefined){
+	   	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
+	   	 		$scope.$parent.step4 = true;
+				$scope.$parent.component = "submit";
+				$scope.$parent.deleteComponentTitle = $scope.$parent.submitTitle ; 
+				$scope.$parent.deleteComponentMsg = $scope.$parent.submitMsg;
+				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
+	   	 	};
+    	}
+		$scope.$parent.component = "submit";
+		$scope.$parent.deleteComponentTitle = $scope.$parent.submitTitle ; 
+		$scope.$parent.deleteComponentMsg = $scope.$parent.submitMsg;
+	};
 }]);
 
 //Postal code validation
