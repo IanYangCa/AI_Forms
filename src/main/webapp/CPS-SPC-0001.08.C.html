@@ -116,7 +116,7 @@
 						</div>
 					</fieldset>
 				</div>
-				<div class="col-md-12" data-ng-if="start == 'UPDATE' || start == 'VIEW' ">
+				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
 						<label for="report_caseNo" class="required">
 							<span class="field-name">Case Number (ex.2021-000001)</span>
@@ -126,6 +126,8 @@
                         ng-model="report.caseNo" type="text"
                         maxlength="11" onkeypress="return noEnter(event)" required/>
                     </div>
+				</div>
+				<div class="col-md-12" data-ng-if="start != '' ">
 					<div data-common-view-report></div>
 				</div>
 				<div class="col-md-1">
