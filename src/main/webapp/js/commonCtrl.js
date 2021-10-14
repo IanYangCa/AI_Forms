@@ -2586,8 +2586,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
 							}
 							
-							var myNewTab = window.open();
-							myNewTab.location.href = urlTemp;
+//							var myNewTab = window.open();
+//							myNewTab.location.href = urlTemp;
+							window.open(urlTemp, '_blank').focus();
 						}
 						else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
@@ -3485,6 +3486,33 @@ function waitingElementAvailable(id){
 }
 
 // find the list of compatible forms
+var formList = {
+	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+	'CPS-SPC-0004.08.B':{ 'compatibleForm':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+	'CPS-SPC-0007.08':{ 'compatibleForm':'CPS-SPC-0008.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+	'CPS-SPC-0008.08':{ 'compatibleForm':'CPS-SPC-0007.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
+	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+	'HPP-PPD-0001.08':{ 'compatibleForm':'HPP-PPD-0002.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+	'HPP-PPD-0002.08':{ 'compatibleForm':'HPP-PPD-0001.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+	'MD-IM-0001.08':{ 'compatibleForm':'MD-IM-0002.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+	'MD-IM-0002.08':{ 'compatibleForm':'MD-IM-0001.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+	'MD-IM-0003.08':{ 'compatibleForm':'MD-IM-0004.08', 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+	'MD-IM-0004.08':{ 'compatibleForm':'MD-IM-0003.08', 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+	'MD-IM-0005.08':{ 'compatibleForm':'MD-IM-0006.08', 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+	'MD-IM-0006.08':{ 'compatibleForm':'MD-IM-0005.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+};
+
 function findCompatibleFormList(formIdentificationId){
 	
 //	var formList = [
