@@ -726,7 +726,7 @@
 									<div class="col-md-12"
 										data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
 										<fieldset class="chkbxrdio-grp">
-											<legend class="required"><span class="field-name">Please specify</span> <strong class="required">(required) </strong></legend>
+											<legend class="required"><span class="field-name">Was the product was purchased new or used?</span> <strong class="required">(required) </strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
 												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
 													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
@@ -854,7 +854,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Other'">
-											<label for="whereGotPrdct_region"><span class="field-name">Please specify</span></label>
+											<label for="whereGotPrdct_region"><span class="field-name">Please specify the country</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
@@ -1073,7 +1073,7 @@
 									<div class="form-group">
 										<div data-ng-show="productLabel.country=='Other'">
 											<label for="productLabel_region">
-												<span class="field-name">Please specify</span></label>
+												<span class="field-name">Please specify the country</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
@@ -1307,7 +1307,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Other'">
-										<label for="submitter_region"><span class="field-name">Please specify</span></label>
+										<label for="submitter_region"><span class="field-name">Please specify the country</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="submitter_region"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
