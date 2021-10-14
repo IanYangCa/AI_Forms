@@ -2577,7 +2577,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 							
 						var urlTemp = "";
-						if(formIdentifierValue.length == 13
+						if(formIdentifier1.length == 15
 							&& (formIdentifierValue == "CPS-SPC-0001.08" || formIdentifierValue == "CPS-SPC-0002.08")) {
 							if(paramTemp === "a"){
 								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
