@@ -3878,6 +3878,28 @@ function validateRegNum(className, errorMessage) {
 
 }
 //end of validate number
+
+function validateMaxDate(className, errorMessage) {
+	var today = new Date();
+	today.setDate(today.getDate()+1);
+	$.validator.addMethod("maxDate", 
+			function(value, element, today) {
+
+			    if (!/Invalid|NaN/.test(new Date(value))) {
+			        return new Date(value) <= today;
+			    }
+
+			    return isNaN(value)  
+			        || Number(value) > today; 
+			},errorMessage);
+	
+	$("." + className).each(function () {
+		$(this).rules('add', {maxDate:true
+		});
+	});
+
+}
+
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var numDecMsgEnNAP="Please enter a positive number with no decimal."
