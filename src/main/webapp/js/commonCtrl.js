@@ -3121,6 +3121,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                {
 	                                	if(value!=null && value!="" && (scope.formIdentifierVal!=value && !isFormCompatible(scope.formIdentifierVal,value)))
 	                                	{
+	                                		scope.loadFormIndentifier = value;
 	                                		throw "not correct";
 	                                	}
 	                                }	
@@ -3225,6 +3226,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								// string(in this case,yes)!
     						} else {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
+								if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") != -1){
+									alertMsg2 = alertMsg2 + "<br>" + "Or click <a href=\"" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html\">here(" + scope.loadFormIndentifier + ")</a>";
+								}
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
@@ -3881,7 +3885,7 @@ function validateRegNum(className, errorMessage) {
 
 function validateMaxDate(className, errorMessage) {
 	var today = new Date();
-	today.setDate(today.getDate()+1);
+	today.setDate(today.getDate());
 	$.validator.addMethod("maxDate", 
 			function(value, element) {
 
