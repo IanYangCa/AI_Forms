@@ -226,7 +226,7 @@
 											name="affectedPerson_incidentExperiencedDate_{{$index}}"
 											data-ng-model="affectedPerson.incidentExperiencedDate"
 											data-rule-dateISO="true" type="date"
-											data-ng-change="checkPoint()"
+											data-ng-blur="updateDate($index, 'affectedPerson_incidentExperiencedDate_', 'affectedPerson.incidentExperiencedDate','affectedPersons')"
 											max="tomorrow"
 											required onkeypress="return noEnter(event)" />
 									</div>
