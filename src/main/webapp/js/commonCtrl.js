@@ -2593,8 +2593,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
-    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
-       							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    								){
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+           							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
@@ -3081,10 +3083,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var caseNoFound=false;
 				if(!!file) {
 					var reader = new FileReader();
+					var jsonDoc = null;
 					reader.onload = function() {
 							var jsonBuffer = reader.result;
 							try{
-	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
+	                            jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                	var newDate = new Date(value);
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
@@ -3232,6 +3235,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 								scope.skipTo = 2;
     						}
+    						scope.firstLoadData = false;
 						}
 					}
 
@@ -3247,6 +3251,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
 							scope.skipTo = 2;
 						}
+						scope.firstLoadData = false;
 					}
 					reader.readAsText(file);
 					
