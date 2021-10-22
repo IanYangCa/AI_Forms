@@ -233,18 +233,17 @@
 								</div>
 								<div class="col-md-12">
 									<div class="form-group">
-										<label for="affectedPerson_ageRange_{{$index}}"><span
+										<label for="affectedPerson_ageYrs_{{$index}}"><span
 											class="field-name">Age in Years</span></label> 
 										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
-											id="affectedPerson_ageRange_{{$index}}"
-											name="affectedPerson_ageRange_{{$index}}"
-											data-ng-model="affectedPerson.ageRange"
-											data-ng-change="resetAgeInMonthsAndYears($index)" placeholder=""
+											id="affectedPerson_ageYrs_{{$index}}"
+											name="affectedPerson_ageYrs_{{$index}}"
+											data-ng-model="affectedPerson.ageYrs"
 											min="0" max="130" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 								<div class="col-md-12">
-									<div class="form-group" data-ng-if="affectedPerson.ageRange < 4">
+									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 4">
 										<label for="affectedPerson_ageMths_temp_{{$index}}">
 											<span class="field-name">Please specify the child's age in
 												months</span></label> 
@@ -252,7 +251,6 @@
 												id="affectedPerson_ageMths_temp_{{$index}}"
 												name="affectedPerson_ageMths_temp_{{$index}}"
 												data-ng-model="affectedPerson.ageMths_temp" data-ng-disabled="isAutoFill"
-												data-ng-change="populateAgeInMonths('month', affectedPerson.ageMths_temp, $index)"
 												placeholder="" min=0 max=36 onkeypress="return noEnter(event)" />
 									</div>
 								</div>
