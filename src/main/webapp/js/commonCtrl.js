@@ -3226,9 +3226,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								// string(in this case,yes)!
     						} else {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
-								if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") != -1){
-									alertMsg2 = alertMsg2 + "<br>" + "Or click <a href=\"" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html\">here(" + scope.loadFormIndentifier + ")</a>, and upload your previous data again.";
-								}
+								alertMsg2 = alertMsg2 + "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again.";
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
