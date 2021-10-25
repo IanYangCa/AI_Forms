@@ -399,6 +399,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52387", "name": "Oui"}
 		];
 
+
+	$scope.lstHasRelatedCaseF = [
+		{"id": "false", "name": "Non"},
+		{"id": "true", "name": "Oui"}
+		];
+
+
 	$scope.documentTypeMessagesArray = [                           
 		{"id": "1", "name": "The Program value was changed. This has reset the document type selection previously made. Please select a Document Type.", "title":"WARNING"},
 		{"id": "2", "name": "Please select a Program.", "title":"WARNING"}]; 
@@ -461,19 +468,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.report = {};
 	$scope.report.lkpReportTypeId="52386"
-
-	// Populate the case number field with the value in the "assignCaseNo" field (if there is any) 
-	// when the report type is "Yes".
-	// Reset it when the report type is "No".
-	$scope.populateCaseNumber = function (value) {
-		if ((value != null) && (value == 52387)) {
-			// Report type: "Yes".
-			$scope.report.caseNo = $scope.form.assignCaseNo;
-		} else {
-			// Report type: "No".
-			$scope.report.caseNo = "";
-		}
-	};
 
 	//----------------------------END OF HANDLING REPORT SECTION---------------------------------------------------------------------------
 
