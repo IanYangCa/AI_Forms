@@ -3235,7 +3235,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
 								scope.skipTo = 2;
     						}
-    						scope.firstLoadData = false;
 						}
 					}
 
@@ -3251,7 +3250,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
 							scope.skipTo = 2;
 						}
-						scope.firstLoadData = false;
 					}
 					reader.readAsText(file);
 					
