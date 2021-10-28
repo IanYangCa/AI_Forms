@@ -38,6 +38,9 @@ formApp.directive('radioAutofocus', function($timeout) {
 		      }
 		    };
 });
+formApp.directive('commonSaveViewReportProdigy', function() {
+	return{templateUrl:'formTemplates/HowToSaveAndViewProdigy.html'};
+});
 formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 		return {
 			restrict: 'A',
@@ -526,6 +529,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.checkValueEq = function(v1, v2){
 		return v1 == v2;
 	}
+	$scope.whereGotPrd = function(){
+		$scope.whereGotPrdct.newUsedProd = "";
+	}
 	$scope.submitStart = function(){
    	 	$("#hcform").data("validator").settings.submitHandler = function () {
    			$('#startReport').addClass('hide');
@@ -774,12 +780,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	};
 	$scope.importFormData = function() {
 		$scope.tempCaseNo = $scope.report.caseNo;
-		$scope.firstLoadData = true;
 		commonCtrlMethods.formDataImport($scope);
-		if($scope.firstLoadData){
-			$scope.firstLoadData = false;
-			commonCtrlMethods.formDataImport($scope);
-		}
 	};
 
 	$scope.saveAndOrShowDoc=function(href,filename)

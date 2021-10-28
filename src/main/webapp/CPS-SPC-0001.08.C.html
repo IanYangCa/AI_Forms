@@ -716,7 +716,7 @@
 											<strong class="required">(required)</strong></label> 
 										<select class="form-control" id="whereGotPrdct_lkpContactContextId"
 											name="whereGotPrdct_lkpContactContextId" data-ng-disabled="isAutoFill"
-											data-ng-model="whereGotPrdct.lkpContactContextId" required>
+											data-ng-model="whereGotPrdct.lkpContactContextId" data-ng-change="whereGotPrd()" required>
 											<option value=""></option>
 											<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
 										</select>
