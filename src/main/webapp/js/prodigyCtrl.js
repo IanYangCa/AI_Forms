@@ -523,6 +523,47 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'from':53001, 'to':54990, 'en':'Wisconsin','fr':'Wisconsin'},
 				{'from':82001, 'to':83414, 'en':'Wyoming ','fr':'Wyoming'}
 	];
+	if(angular.element('#uuid').length)
+	{
+		console.log($('#uuid').html());
+		var tempMap =commonCtrlMethods.retrieveUuid();
+	    $scope.uuidTemp=tempMap["uuid"];
+		$scope.formIdTemp=tempMap["formId"];
+		$scope.trackIdTemp=tempMap["trackId"];
+		$scope.start = 'VIEW';
+		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
+			var newDate="";
+			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
+				if(value!=null && key.indexOf("Date") != -1  && value!=null) {
+					newDate = new Date(value);
+					var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+					value=convertedDate;
+				}
+				else if(key.indexOf("lkp")!=-1 && value!=null)
+				{
+					if(value==0 || value=="0")
+					{
+						value=null;
+					}
+					else
+					{
+						value=value.toString();
+					}
+				}
+				return value;
+			});//end of parse
+			for (var name in jsonDoc) {
+				if(jsonDoc.hasOwnProperty(name)) {
+					$scope[name] = jsonDoc[name];
+				}
+			}//end of for
+		}).then(function(){
+			angular.element('#uuid').remove();
+			$scope.isAutoFill=true;
+			angular.element('#submitterType').focus();
+		});
+
+	}//end of if
 	$scope.checkPoint = function(){
 		console.log("check me");
 	}
@@ -556,10 +597,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$(strongNode).remove();
 		}
 		if("start" == fieldToPath){
-				if(value === "NEW"){
-					$("#nextStep0").prop("disabled",false);
-				} else {
+				if(value === "VIEW"){
 					$("#nextStep0").prop("disabled",true);
+				} else {
+					$("#nextStep0").prop("disabled",false);
 				}
 		}
 		$scope.$apply();

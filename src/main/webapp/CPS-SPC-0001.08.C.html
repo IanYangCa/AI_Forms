@@ -127,7 +127,13 @@
                         maxlength="11" onkeypress="return noEnter(event)" required/>
                     </div>
 				</div>
-				<div class="col-md-12" data-ng-if="start != '' ">
+				<details class="col-md-12" data-ng-if="start == 'NEW' || start == 'UPDATE' ">
+					<summary>If you have previous saved hcxs file, please click here to upload</summary>
+					<div class="col-md-12">
+						<div data-common-view-report></div>
+					</div>
+				</details>
+				<div class="col-md-12" data-ng-if="start == 'VIEW' ">
 					<div data-common-view-report></div>
 				</div>
 				<div class="col-md-1">

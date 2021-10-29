@@ -3083,11 +3083,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				var caseNoFound=false;
 				if(!!file) {
 					var reader = new FileReader();
-					var jsonDoc = null;
 					reader.onload = function() {
 							var jsonBuffer = reader.result;
 							try{
-	                            jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
+	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                	var newDate = new Date(value);
 	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
