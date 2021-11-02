@@ -92,6 +92,12 @@
 		<p class="small">Please do not use the browser back button for navigation to avoid losing your data</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
+		<div class="alert alert-info" data-ng-if="start == 'UPDATE'">
+			The "Update a report "option can be used to send us additional information for a previously submitted report. Please provide the case number of the original report. You may also upload a previously saved form to use it as a template. 
+		</div>
+		<div class="alert alert-info" data-ng-if="start == 'VIEW'">
+			To view an existing report, upload a copy of the .hcxs file. Note that you can not make modifications to the report using this option. Viewing a saved report provides an option to download a pdf copy of the report." above the box for viewing incident report instruction. 
+		</div>
 		<div class="wb-frmvld" id="startReport">
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 		enctype="multipart/form-data" accept-charset="UTF-8"
@@ -149,19 +155,19 @@
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
 				<span class="sr-only">step 1 of 4</span>
-	            <a href="#" onclick="validateForm(0)">What happened?<span class="sr-only">not completed</span></a>
+	            What happened?<span class="sr-only">not completed</span>
           </li>
           <li>
 				<span class="sr-only">step 2 of 4</span>
-    	        <a href="#" onclick="validateForm(1)">Product description<span class="sr-only">not completed</span></a>
+    	        Product description<span class="sr-only">not completed</span>
           </li>
           <li>
 				<span class="sr-only">step 3 of 4</span>
-	            <a href="#" onclick="validateForm(2)">Purchase<span class="sr-only">not completed</span></a>
+	            Purchase<span class="sr-only">not completed</span>
           </li>
           <li>
 				<span class="sr-only">step 4 of 4</span>
-	            <a href="#" onclick="validateForm(3)">Contact<span class="sr-only">not completed</span></a>
+	            Contact<span class="sr-only">not completed</span>
           </li>
 <!--           <li> -->
 <!-- 				<span class="sr-only">submitted</span> -->
@@ -435,9 +441,9 @@
 										class="next-step btn btn-primary pull-left bottom-space-10"
 										data-ng-click="addAffectedPerson()">Add a Person</button>
 								</li>
-								<li>
-	                		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
-								</li>
+<!-- 								<li> -->
+<!-- 	                		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a> -->
+<!-- 								</li> -->
 								<li>
 									<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep1()"/>
 								</li>
@@ -655,9 +661,9 @@
 						<div class="row">
 							<div class="col-md-2">
 								<ul class="list-unstyled">
-									<li>
-	                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
-									</li>
+<!-- 									<li> -->
+<!-- 	                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a> -->
+<!-- 									</li> -->
 									<li>
 					                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious2()"/>
 									</li>
@@ -1204,9 +1210,9 @@
 						<div class="row">
 							<div class="col-md-2">
 								<ul class="list-unstyled">
-									<li>
-	                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
-									</li>
+<!-- 									<li> -->
+<!-- 	                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a> -->
+<!-- 									</li> -->
 									<li>
 						                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious3()"/>
 									</li>
@@ -1479,9 +1485,9 @@
 						<div class="row">
 							<div class="col-md-2">
 								<ul class="list-unstyled">
-									<li>
-                			    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
-									</li>
+<!-- 									<li> -->
+<!--                 			    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a> -->
+<!-- 									</li> -->
 									<li>
 						                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious4()"/>
 									</li>
