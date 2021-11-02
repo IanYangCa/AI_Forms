@@ -134,7 +134,6 @@ formApp.directive('customAutofocus', function($timeout) {
 		    };
 
 });
-
 formApp.filter('getIngredientRangeById', function() {
 	return function(input, id) {
 		var len=input.length;
@@ -147,7 +146,7 @@ formApp.filter('getIngredientRangeById', function() {
 	}
 });
 
-formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods', 
+formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', 'commonCtrlMethods',
 	function ($scope, $upload, $filter, $http, $timeout, commonCtrlMethods) {
 	$scope.isSubmitProcessing = false;
 	var mapLstNo =commonCtrlMethods.retrieveCaseNoAndSubmissionNo();
@@ -284,14 +283,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.totalFileSize,$scope.documents.document,
 			$scope.documents.document[index].fileSize,$scope.totalFileSizeMaxExceedMsg,
-	'form_formIdentifierDisplay');
+	'document_fileName');
 	};
 	$scope.deleteClaimDocument = function(index,pIdx, selectedfileSize){
 		commonCtrlMethods.deleteDocument(index,$scope,$timeout,
 			$scope.fileCheckingError,$scope.filesRejected,$scope.fileSuccessMessage,
 			$scope.totalFileSize,$scope.claims.claim[pIdx].documents.document,
 			$scope.claims.claim[pIdx].documents.document[index].fileSize,$scope.totalFileSizeMaxExceedMsg,
-	'form_formIdentifierDisplay');
+	'document_fileName_claim_'+pIdx);
 	};
 	$scope.deleteAllDocuments = function(){
 		commonCtrlMethods.deleteAllDocuments($scope.documents.document,$scope.totalFileSize,
@@ -754,69 +753,69 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.functionProducts=[
-				{'text':'Activator','id':'518073', 'isSelected':false},
-				{'text':'Adhesive','id':'518074', 'isSelected':false},
-				{'text':'Catalyst','id':'518075', 'isSelected':false},
-				{'text':'Cleaner','id':'518076', 'isSelected':false},	  
-				{'text':'Corrosion inhibitor','id':'518077', 'isSelected':false},
-				{'text':'Defoamer','id':'518078', 'isSelected':false},
-				{'text':'Deodorizer','id':'518079', 'isSelected':false},
-				{'text':'Descaling agent','id':'518083', 'isSelected':false},		 
-				{'text':'Extraction agent','id':'518084', 'isSelected':false},
-				{'text':'Feedstock','id':'518085', 'isSelected':false},
-				{'text':'Fertilizer','id':'518086', 'isSelected':false},
-				{'text':'Fuel','id':'518087', 'isSelected':false},
-				{'text':'Heavy oil diluent','id':'518088', 'isSelected':false},
-				{'text':'Hydrolic fluid','id':'518097','isSelected':false},
-				{'text':'Insulation','id':'518080', 'isSelected':false},
-				{'text':'Lubricant','id':'518081', 'isSelected':false},
-				{'text':'Metalworking fluid','id':'518089', 'isSelected':false},
-				{'text':'Plasticizer','id':'518090', 'isSelected':false},
-				{'text':'Plating agent','id':'518091', 'isSelected':false},
-				{'text':'Polish','id':'518092', 'isSelected':false},
-				{'text':'Reagent','id':'518093', 'isSelected':false},
-				{'text':'Refrigerant','id':'518094', 'isSelected':false},
-				{'text':'Sanitizer','id':'518095', 'isSelected':false},
-				{'text':'Sealant','id':'518096', 'isSelected':false},
-				{'text':'Solvent','id':'518098', 'isSelected':false},
-				{'text':'Surface coating','id':'518099', 'isSelected':false},
-				{'text':'Surfactant','id':'519050', 'isSelected':false},
-				{'text':'Viscosifier','id':'519051', 'isSelected':false},
-				{'text':'Water treatment','id':'519052', 'isSelected':false},
-				{'text':'Other','id':'519053', 'isSelected':false}];
+				{'text':'Activator','id':'647902', 'isSelected':false},
+				{'text':'Adhesive','id':'518073', 'isSelected':false},
+				{'text':'Catalyst','id':'641907', 'isSelected':false},
+				{'text':'Cleaner','id':'641908', 'isSelected':false},	  
+				{'text':'Corrosion inhibitor','id':'641910', 'isSelected':false},
+				{'text':'Defoamer','id':'641911', 'isSelected':false},
+				{'text':'Deodorizer','id':'641912', 'isSelected':false},
+				{'text':'Descaling agent','id':'641913', 'isSelected':false},		 
+				{'text':'Extraction agent','id':'641914', 'isSelected':false},
+				{'text':'Feedstock','id':'641915', 'isSelected':false},
+				{'text':'Fertilizer','id':'641916', 'isSelected':false},
+				{'text':'Fuel','id':'641917', 'isSelected':false},
+				{'text':'Heavy oil diluent','id':'641918', 'isSelected':false},
+				{'text':'Hydrolic fluid','id':'647903','isSelected':false},
+				{'text':'Insulation','id':'641919', 'isSelected':false},
+				{'text':'Lubricant','id':'641920', 'isSelected':false},
+				{'text':'Metalworking fluid','id':'641921', 'isSelected':false},
+				{'text':'Plasticizer','id':'641923', 'isSelected':false},
+				{'text':'Plating agent','id':'641924', 'isSelected':false},
+				{'text':'Polish','id':'641925', 'isSelected':false},
+				{'text':'Reagent','id':'641926', 'isSelected':false},
+				{'text':'Refrigerant','id':'641927', 'isSelected':false},
+				{'text':'Sanitizer','id':'641928', 'isSelected':false},
+				{'text':'Sealant','id':'641929', 'isSelected':false},
+				{'text':'Solvent','id':'647904', 'isSelected':false},
+				{'text':'Surface coating','id':'647905', 'isSelected':false},
+				{'text':'Surfactant','id':'641930', 'isSelected':false},
+				{'text':'Viscosifier','id':'641931', 'isSelected':false},
+				{'text':'Water treatment','id':'641933', 'isSelected':false},
+				{'text':'Other','id':'641934', 'isSelected':false}];
 
 			//Note the values in this array are stored in a alphabetical order based on french values
 			$scope.functionProductsF=[
-				{'text':'Activateur','id':'518073', 'isSelected':false},
-				{'text':'Adhésif','id':'518075', 'isSelected':false},
-				{'text':'Catalyseur','id':'518080', 'isSelected':false},
-				{'text':'Nettoyeur','id':'518081', 'isSelected':false},
-				{'text':'Un inhibiteur de corrosion','id':'518077', 'isSelected':false},
-				{'text':'Antimousse','id':'518093', 'isSelected':false},
-				{'text':'Désodorisant','id':'519056', 'isSelected':false},
-				{'text':'Agent de détartrage','id':'518084', 'isSelected':false},
-				{'text':"Agent d'extraction",'id':'518074', 'isSelected':false},
-				{'text':'Matière première','id':'518099', 'isSelected':false},
-				{'text':'Engrais','id':'518085', 'isSelected':false},	 
-				{'text':'Carburant','id':'518087', 'isSelected':false},
-				{'text':'Diluant huile lourde','id':'518088', 'isSelected':false},
-				{'text':'Fluide hydrolique','id':'518095', 'isSelected':false},
-				{'text':'Isolation','id':'518090', 'isSelected':false},
-				{'text':'Lubrifiant','id':'518092', 'isSelected':false},
-				{'text':'Fluide de travail des métaux','id':'518091', 'isSelected':false},
-				{'text':'Plastifiant','id':'518079', 'isSelected':false},
-				{'text':'Agent de placage','id':'519054', 'isSelected':false},
-				{'text':'polonais','id':'519053', 'isSelected':false},
-				{'text':'Réactif','id':'518076', 'isSelected':false},	                 		
-				{'text':'Réfrigérant','id':'519055', 'isSelected':false},
-				{'text':'Assainisseur','id':'519052', 'isSelected':false},
-				{'text':'Mastic','id':'518094', 'isSelected':false},
-				{'text':'Solvant','id':'518097', 'isSelected':false},
-				{'text':'Revêtement de surface','id':'519051', 'isSelected':false},
-				{'text':'Tensioactif','id':'518086', 'isSelected':false},
-				{'text':'Viscosifiant','id':'518078', 'isSelected':false},
-				{'text':"Traitement de l'eau",'id':'518083', 'isSelected':false},
-				{'text':'Autre','id':'518096', 'isSelected':false}];
+				{'text':'Activateur','id':'647902', 'isSelected':false},
+				{'text':'Adhésif','id':'518073', 'isSelected':false},
+				{'text':'Catalyseur','id':'641907', 'isSelected':false},
+				{'text':'Nettoyeur','id':'641908', 'isSelected':false},
+				{'text':'Inhibiteur de corrosion','id':'641910', 'isSelected':false},
+				{'text':'Antimousse','id':'641911', 'isSelected':false},
+				{'text':'Désodorisant','id':'641912', 'isSelected':false},
+				{'text':'Agent de détartrage','id':'641913', 'isSelected':false},
+				{'text':"Agent d'extraction",'id':'641914', 'isSelected':false},
+				{'text':'Matière première','id':'641915', 'isSelected':false},
+				{'text':'Engrais','id':'641916', 'isSelected':false},	 
+				{'text':'Carburant','id':'641917', 'isSelected':false},
+				{'text':"Diluant d'huile lourde",'id':'641918', 'isSelected':false},
+				{'text':'Fluide hydrolique','id':'647903', 'isSelected':false},
+				{'text':'Isolation','id':'641919', 'isSelected':false},
+				{'text':'Lubrifiant','id':'641920', 'isSelected':false},
+				{'text':'Fluide de travail des métaux','id':'641921', 'isSelected':false},
+				{'text':'Plastifiant','id':'641923', 'isSelected':false},
+				{'text':'Agent de placage','id':'641924', 'isSelected':false},
+				{'text':'Polissant','id':'641925', 'isSelected':false},
+				{'text':'Réactif','id':'641926', 'isSelected':false},	                 		
+				{'text':'Réfrigérant','id':'641927', 'isSelected':false},
+				{'text':'Désinfectant','id':'641928', 'isSelected':false},
+				{'text':'Scellant','id':'641929', 'isSelected':false},
+				{'text':'Solvant','id':'647904', 'isSelected':false},
+				{'text':'Revêtement de surface','id':'647905', 'isSelected':false},
+				{'text':'Surfactant','id':'641930', 'isSelected':false},
+				{'text':'Viscosifiant','id':'641931', 'isSelected':false},
+				{'text':"Traitement de l'eau",'id':'641933', 'isSelected':false},
+				{'text':'Autre','id':'641934', 'isSelected':false}];
 			//----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
 
 			//START OF SUBMISSION REPORT AND FORM
@@ -1172,31 +1171,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		} else if ($scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit){
 		        			$scope.claims.claim[pIdx].product.upperConcentration = $scope.claims.claim[pIdx].product.upperConcentration * 1 + $scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit * 1;
 		        		}
-		        	}
-		        	if($scope.claims.claim[pIdx].product.lowerConcentration > 100){
-		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span>  Valeurs de limites inférieures de concentration non valides. La valeur nominale est utilisée si la limite inférieure est vide. La somme des concentrations inférieures pour tous les ingrédients saisis doit être <= 100%.</span>"
-		        				:
-	        					"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%.</span>"
-		        		;
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', 'error');
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.lowerConcentration_errorMessage);
-		        	} else {
-		        		$scope.claims.claim[pIdx].product.lowerConcentration_errorMessage = '';
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").attr('class', '');
-		        		jQuery('#claim_product_lowerConcentration_' + pIdx + "-error").html('');
-		        	}
-		        	if($scope.claims.claim[pIdx].product.upperConcentration < 100){
-		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = $scope.language == 'fr'?
-		        				"<span class='label label-danger'><span class='prefix'>Erreur:</span> Valeurs de limites supérieures de concentration non valides. La valeur nominale est utilisée si la limite supérieure est vide. La somme des concentrations supérieures pour tous les ingrédients saisis doit être >= 100%.</span>"
-		        				:
-		        				"<span class='label label-danger'><span class='prefix'>Error:</span> Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%.</span>";
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', 'error');
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html($scope.claims.claim[pIdx].product.upperConcentration_errorMessage);
-		        	} else {
-		        		$scope.claims.claim[pIdx].product.upperConcentration_errorMessage = '';
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").attr('class', '');
-		        		jQuery('#claim_product_upperConcentration_' + pIdx + "-error").html('');
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].lowerlimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].lowerlimit = '';
+		        		}
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].nominallimit = '';
+		        		}
+		        		if($scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit == null){
+		        			$scope.claims.claim[pIdx].product.ingredients.ingredient[i].upperlimit = '';
+		        		}
 		        	}
 		        };
 		        $scope.formatRegNum = function (event, index, value){
@@ -1257,14 +1240,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 				//Check ingredient categories for any checked checkboxes
 
-				//Empty previous values from array in order to store the new values.
-				$scope.product.areas.lkpProductCategoryId=[];
-				$scope.product.prdctForms.lkpProductCategoryId=[];
-				$scope.product.prdctFunctions.lkpProductCategoryId=[];
-
-				$scope.addCategoryForXml(areaObject,$scope.product.areas.lkpProductCategoryId);
-				$scope.addCategoryForXml(formObject,$scope.product.prdctForms.lkpProductCategoryId);
-				$scope.addCategoryForXml(functionObject,$scope.product.prdctFunctions.lkpProductCategoryId);  
 				$scope.saveHiddenFieldValues();
 				commonCtrlMethods.updateFormSaveUrlIEBrowserOnly($scope.exportSections,
 						$scope.exportExclusions,
@@ -1332,13 +1307,62 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						$scope.nameSpace, $scope, $http);
 			};
 
-		    $scope.submitForm = function() {
+		    $scope.submitForm = function($event) {
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};
 		    };
-//			----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
+		    $scope.IngConditionDisabled = function(p1,p2,p3,name){
+		    	var x0 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['notClaimed'];
+		    	var x1 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['chemicalIdentify'];
+		    	var x2 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['concentration'];
+		    	var x3 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['nameOfToxicologicalStudy'];
+		    	if( !x0 && !x1 && !x2 && !x3){
+		    		return false;
+		    	}
+		    	if(name != 'notClaimed' && x0 ){
+		    		return true;
+		    	} else if(name === 'notClaimed'){
+		    		return x1 || x2 || x3;
+		    	}
+		    };
 }]);
+function validateMin100(groupClassName, language) {
+	
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%.";
+	var minMsgFr="";
+	
+	var minMsg="";
+	
+	if(language=="en")
+	{	
+			minMsg=minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg=minMsgFr;
+	}		
+	$.validator.addMethod("minValue100", function(value, element) {	
+		if(language=="fr")
+		{
+			valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+		}
+	    return this.optional(element) || valueTmpMin>=100; 
+	}, minMsg);
+	if(groupClassName=="min_value_100")
+	{
+		$("." + groupClassName).each(function () {
+			$(this).rules('add', {				
+				minValue100:true,					
+			});
+		});
+	}
+}
 
 window.onbeforeunload = function (event) {
 	var message = 'Sure you want to leave?';
