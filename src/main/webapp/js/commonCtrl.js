@@ -2547,7 +2547,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								}
 							}
 						} else {
-							form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+							form['assignCaseNo'] = caseNo;
+							form['submissionNo'] = submissionNo;
 						}
 						scope.form = form;
 						
@@ -2624,7 +2625,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + message)];
-    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+        							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
+    							} else {
+        							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#alertPopup", type: "inline" } ],true  ]);
+    							}
     						}
 						}
 						if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0){

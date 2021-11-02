@@ -32,9 +32,9 @@ function gotoNext() {
 	$($("ul.prgs_steps>li")[current]).removeClass("active");
 	$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
 	$($("ul.prgs_steps>li")[current]).addClass("complete");
-	var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
+	var temp = $($("ul.prgs_steps>li")[current]).find("span.sr-only");
 	if(temp.length == 0){
-		var tempChild = $($("ul.prgs_steps>li")[completeLi.length + activeLi.length - 1]).find("a");
+		var tempChild = $($("ul.prgs_steps>li")[current]);
 		tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
 	} else {
 		temp.html('<span class="sr-only">completed</span>')
