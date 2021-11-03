@@ -820,7 +820,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
 	};
 	$scope.importFormData = function() {
-		$scope.tempCaseNo = $scope.report.caseNo;
+//		$scope.tempCaseNo = $scope.report.caseNo;
 		$scope.firstLoadData = true;
 		commonCtrlMethods.formDataImport($scope);
 		if($scope.firstLoadData){
@@ -868,7 +868,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if($scope.skipTo != 0){
 			focusOnElement('loadfile');
 		} else {
-			$scope.report.caseNo = $scope.tempCaseNo;
+//			$scope.report.caseNo = $scope.tempCaseNo;
 			focusOnElement('nextStep0');
 			$("#nextStep0").prop("disabled",false);
 		}

@@ -3174,6 +3174,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
+                                    if(name === 'report'){
+                                    	scope[name]['caseNo'] = scope['form']['assignCaseNo'];
+                                    }
                                 }
                             }
 							// Rules applies only to medical forms
