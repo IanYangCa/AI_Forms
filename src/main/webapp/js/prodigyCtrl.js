@@ -369,7 +369,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstStartFor = [
 		{"id": "NEW", "name": "Submit a new report"},
-		{"id": "UPDATE", "name": "Update a case"},
+		{"id": "UPDATE", "name": "Update a report"},
 		{"id": "VIEW", "name": "View a saved report"}
 	];
 	$scope.lstStartForFr = [
