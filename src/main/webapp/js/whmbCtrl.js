@@ -1312,6 +1312,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   	 		$scope.exportModel();
 		   	 	};
 		    };
+		    $scope.IngConditionDisabled = function(p1,p2,p3,name){
+		    	var x0 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['notClaimed'];
+		    	var x1 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['chemicalIdentify'];
+		    	var x2 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['concentration'];
+		    	var x3 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['nameOfToxicologicalStudy'];
+		    	if( !x0 && !x1 && !x2 && !x3){
+		    		return false;
+		    	}
+		    	if(name != 'notClaimed' && x0 ){
+		    		return true;
+		    	} else if(name === 'notClaimed'){
+		    		return x1 || x2 || x3;
+		    	}
+		    };
 }]);
 function validateMin100(groupClassName, language) {
 	
