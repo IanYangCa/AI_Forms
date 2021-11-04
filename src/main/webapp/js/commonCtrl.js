@@ -1890,17 +1890,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[ fileCheckingError.map(  
-//											function(value){
-//												return value.errorMessage === '' ? '' : value.errorMessage
-//												}).join('')
-//												];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
-//								}
 							};						
 							
 							//Check for duplicate files
@@ -1912,13 +1901,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-//									scope.alertMsgs =[ errorMessage ];
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1929,14 +1911,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							}
+							//check duplicated file size
+							errorMessage = "";
+							isMatch = commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
+							
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
 							if(isSizeMaxExceed==1)
@@ -1946,13 +1925,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								errorMessage = singleFileSizeMaxExceedMsg + " ("+filename+")";
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							}
 							else if(isSizeMaxExceed==2)
 							{
@@ -1961,19 +1933,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 								errorMessage = totalFileSizeMaxExceedMsg;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
-//								}
 								
 							}
-//							if(isMatchReject)
-//							{
+							if(isMatchReject)
+							{
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
-//							}
+							}
 					
 
 							//end of file check							
@@ -1981,8 +1946,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					});
 				    if(isMatchReject)
 		        	{	
-						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
-		        		//Stores a list of rejected files
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
@@ -2005,8 +1968,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var preDocumentsNumber = documents.length;
 							var isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,
 									fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-							reader.readAsDataURL(this); 
-							reader=null;
+							if(isFileRejected){
+								
+							} else {
+								reader.readAsDataURL(this); 
+								reader=null;
+							}
 						});
 				    	
 				    }
@@ -2076,19 +2043,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						)){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
-//							scope.alertMsgs =[ fileCheckingError.map(  
-//									function(value){
-//										return value.errorMessage === '' ? 'test' : value.errorMessage
-//										}).join('')
-//										];
-//							scope.$apply();	
+							scope.$apply(function(){scope.documentBoxTitle;scope.alertMsgs;})
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 						}
-
 					}
-					return isFileRejected;
 			    }
-		        
+				return isFileRejected;
 			},
 			//Store list of rejected filenames
 			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)

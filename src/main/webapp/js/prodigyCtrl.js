@@ -576,6 +576,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.submitStart = function(){
    	 	$("#hcform").data("validator").settings.submitHandler = function () {
    			$('#startReport').addClass('hide');
+			$('#viewNotice').addClass('hide');
+			$('#updateNotice').addClass('hide');
    			initialProgressBar();
    			$scope.isNotStart = false;
    			if ( $scope.start == 'VIEW'){
@@ -598,8 +600,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		if("start" == fieldToPath){
 				if(value === "VIEW"){
+					$('#viewNotice').removeClass('hide');
+					$('#updateNotice').addClass('hide');
 					$("#nextStep0").prop("disabled",true);
 				} else {
+					if(value==='UPDATE'){
+						$('#viewNotice').addClass('hide');
+						$('#updateNotice').removeClass('hide');
+					} else {
+						$('#viewNotice').addClass('hide');
+						$('#updateNotice').addClass('hide');
+					}
 					$("#nextStep0").prop("disabled",false);
 				}
 		}
