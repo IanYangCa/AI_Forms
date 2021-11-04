@@ -337,7 +337,7 @@
 	                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
 	                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
 	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');
-                                                   countCanadaContact();">
+                                                   	   countCanadaContact();">
 	                                    <option value="">Sélectionnez un pays</option>
 	                                    <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 	                                </select>
@@ -469,7 +469,7 @@
 	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une autre personne-ressource. Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
 	           	<label for="canadaContactSize">
-	           		<span class="field-name"></span> 
+	           		<span class="field-name" style="visibility:hidden;">Informations de contact</span> 
 	           	</label>
 	           	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
 		
@@ -546,7 +546,7 @@
 				                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 				                              ng-model="contact.lstCountry" 
 				                              ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-				                                         resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion')
+				                                         resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');
 			                                      		 countCanadaContact();"
 				                              ng-options="obj.id as obj.name for obj in lstCountriesF">
 				                              <option value="">Sélectionnez un pays</option>
