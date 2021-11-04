@@ -166,10 +166,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.totalFileSize={'size':0};
 	$scope.filesRejected=[{'filename':''}];
 	
-	$scope.claimFileCheckingError=[[{'errorMessage':''}]];
-	$scope.claimFileSuccessMessage=[{'successMessage':''}];
-	$scope.claimFilesRejected=[[{'filename':''}]];
-
 	$scope.documents={};
 	$scope.documents.document=[];
 
@@ -532,12 +528,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		$scope.trackIdTemp=tempMap["trackId"];
 		$scope.start = 'VIEW';
 		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
-			var newDate="";
+			var newDate = "";
 			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 				if(value!=null && key.indexOf("Date") != -1  && value!=null) {
 					newDate = new Date(value);
-					var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-					value=convertedDate;
+					if(Object.prototype.toString.call(newDate) == "[object Date]"){
+						if(isNaN(newDate.getTime())){
+							var convertedDate = new Date(value['year'],value['month'],value['day']);
+							value = convertedDate;
+						} else {
+							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+							value=convertedDate;
+						}
+					}
 				}
 				else if(key.indexOf("lkp")!=-1 && value!=null)
 				{
@@ -831,13 +834,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
 	};
 	$scope.importFormData = function() {
-//		$scope.tempCaseNo = $scope.report.caseNo;
-		$scope.firstLoadData = true;
 		commonCtrlMethods.formDataImport($scope);
-		if($scope.firstLoadData){
-			$scope.firstLoadData = false;
-			commonCtrlMethods.formDataImport($scope);
-		}
 	};
 
 	$scope.saveAndOrShowDoc=function(href,filename)

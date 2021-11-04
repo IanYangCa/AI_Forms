@@ -1912,10 +1912,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
 							}
-							//check duplicated file size
-							errorMessage = "";
-							isMatch = commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
-							
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
 							if(isSizeMaxExceed==1)
@@ -3054,8 +3050,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                	var newDate = new Date(value);
-	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-	                                	value=convertedDate;	                                	
+	                					if(Object.prototype.toString.call(newDate) == "[object Date]"){
+	                						if(isNaN(newDate.getTime())){
+	                							var convertedDate = new Date(value['year'],value['month'],value['day']);
+	                							value = convertedDate;
+	                						} else {
+	                							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                							value=convertedDate;
+	                						}
+	                					}
 	                                }
                         // If atleast one assignCaseNo field contains a value
 						// for each device or product
@@ -3188,15 +3191,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
+							var extra_msg = scope.language == 'fr'? "<br>" + "fr_Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again." 
+									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
     						){
-								alert(alertMsg2); // error in the above
+								alert(alertMsg2+extra_msg); // error in the above
 								// string(in this case,yes)!
     						} else {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
-								alertMsg2 = alertMsg2 + "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again.";
+								alertMsg2 = alertMsg2 + extr_msg;
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
