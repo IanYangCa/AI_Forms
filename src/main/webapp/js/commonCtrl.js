@@ -1627,7 +1627,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	    lstStates: [
 	      {"id": "Alabama", "name": "Alabama"},                
 	      {"id": "Alaska", "name": "Alaska"},
-	      {"id": "American Samoa", "name": "American Samoa"},
 	      {"id": "Arizona", "name": "Arizona"},	      
 	      {"id": "Arkansas", "name": "Arkansas"},
 	      {"id": "California", "name": "California"},
@@ -1637,7 +1636,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "District of Columbia", "name": "District of Columbia"},
 	      {"id": "Florida", "name": "Florida"},
 	      {"id": "Georgia", "name": "Georgia"},
-	      {"id": "Guam", "name": "Guam"},
 	      {"id": "Hawaii", "name": "Hawaii"},
 	      {"id": "Idaho", "name": "Idaho"},
 	      {"id": "Illinois", "name": "Illinois"},           
@@ -1662,13 +1660,10 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "New York", "name": "New York"},
 	      {"id": "North Carolina", "name": "North Carolina"},
 	      {"id": "North Dakota", "name": "North Dakota"},
-	      {"id": "Northern Mariana Islands", "name": "Northern Mariana Islands"},
 	      {"id": "Ohio", "name": "Ohio"},
 	      {"id": "Oklahoma", "name": "Oklahoma"},
 	      {"id": "Oregon", "name": "Oregon"},
-	      {"id": "Palau", "name": "Palau"},
 	      {"id": "Pennsylvania", "name": "Pennsylvania"},
-	      {"id": "Puerto Rico", "name": "Puerto Rico"},
 	      {"id": "Rhode Island", "name": "Rhode Island"},
 	      {"id": "South Carolina", "name": "South Carolina"},
 	      {"id": "South Dakota", "name": "South Dakota"},
@@ -1676,7 +1671,6 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	      {"id": "Texas", "name": "Texas"},
 	      {"id": "Utah", "name": "Utah"},
 	      {"id": "Vermont", "name": "Vermont"},
-	      {"id": "Virgin Islands", "name": "Virgin Islands"},
 	      {"id": "Virginia", "name": "Virginia"},
 	      {"id": "Washington", "name": "Washington"},
 	      {"id": "West Virginia", "name": "West Virginia"},
@@ -1699,11 +1693,8 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "District de Colombie", "name": "District de Colombie"},
        {"id": "Floride", "name": "Floride"},           
        {"id": "Géorgie", "name": "Géorgie"},
-       {"id": "Guam", "name": "Guam"},
        {"id": "Hawaï", "name": "Hawaï"},
        {"id": "Idaho", "name": "Idaho"},
-       {"id": "Îles Mariannes du Nord", "name": "Îles Mariannes du Nord"},
-       {"id": "Îles Vierges", "name": "Îles Vierges"},
        {"id": "Illinois", "name": "Illinois"},
        {"id": "Indiana", "name": "Indiana"},
        {"id": "Iowa", "name": "Iowa"},
@@ -1727,9 +1718,7 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
        {"id": "Ohio", "name": "Ohio"},
        {"id": "Oklahoma", "name": "Oklahoma"},
        {"id": "Oregon", "name": "Oregon"},
-       {"id": "Palau", "name": "Palau"},
        {"id": "Pennsylvanie", "name": "Pennsylvanie"},
-       {"id": "Porto Rico", "name": "Porto Rico"},       
        {"id": "Rhode Island", "name": "Rhode Island"},
        {"id": "Samoa Américaines", "name": "Samoa Américaines"},
        {"id": "Tennessee", "name": "Tennessee"},
@@ -1901,17 +1890,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs =[errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[ fileCheckingError.map(  
-//											function(value){
-//												return value.errorMessage === '' ? '' : value.errorMessage
-//												}).join('')
-//												];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
-//								}
 							};						
 							
 							//Check for duplicate files
@@ -1923,13 +1901,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-//									scope.alertMsgs =[ errorMessage ];
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							};
 							//Check for mimetype 
 							isMatch = commonCtrlMethods.checkMimeType(filename,fileExtensionList);
@@ -1940,13 +1911,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':errorMessage+ " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [errorMessage+ " ("+filename+")"];
-//									scope.alertMsgs =[errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							}
 							//Check for single file size and total file size of alll uploaded files
 							var isSizeMaxExceed = commonCtrlMethods.checkTotalSize(size,filename,totalFileSizeVal);
@@ -1956,14 +1920,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':singleFileSizeMaxExceedMsg+ " ("+filename+")\n"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-								errorMessage = singleFileSizeMaxExceedMsg + " ("+filename+")";
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = [singleFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
-//								}
 							}
 							else if(isSizeMaxExceed==2)
 							{
@@ -1971,20 +1927,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								fileCheckingError.push({'errorMessage':totalFileSizeMaxExceedMsg + " ("+filename+")"});
 								totalFileSizeVal=totalFileSizeVal-size;
 								isMatchReject=true;
-								errorMessage = totalFileSizeMaxExceedMsg;
-//								if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-//										||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
-//									scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
-////									scope.alertMsgs = scope.language == 'fr' ? "" : [totalFileSizeMaxExceedMsg + " ("+filename+")"];
-//									scope.alertMsgs =[ errorMessage];
-//									wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"} ],true ]);
-//								}
 								
 							}
-//							if(isMatchReject)
-//							{
+							if(isMatchReject)
+							{
 								filesRejected.push({'filename':filename+ ' (' +size/1000000+ ' '+ fileUnit + ')'});
-//							}
+							}
 					
 
 							//end of file check							
@@ -1992,12 +1940,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					});
 				    if(isMatchReject)
 		        	{	
-						isFileRejected =commonCtrlMethods.storeRejectedFilenames(filesRejected,filename,size,fileUnit);
-		        		//Stores a list of rejected files
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
+						)){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline"}],true ]);
@@ -2014,8 +1962,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var preDocumentsNumber = documents.length;
 							var isFileRejected = commonCtrlMethods.processFile(commonCtrlMethods,reader,filename,size,documents,duplicationMsg,fileCheckingError,totalFileSize,fileSuccessMessage,
 									fileUploadSuccessMsg,filesRejected,scope,fileUnit,isMatchReject,totalFileSizeVal);
-							reader.readAsDataURL(this); 
-							reader=null;
+							if(isFileRejected){
+								
+							} else {
+								reader.readAsDataURL(this); 
+								reader=null;
+							}
 						});
 				    	
 				    }
@@ -2062,7 +2014,10 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 						
 						//Use fileReader to read as a dataURL
-						if(scope.formIdentifierVal && ((scope.formIdentifierVal.indexOf('HPP-PPD') > -1)||(scope.formIdentifierVal.indexOf('HCE-ESC') > -1))){
+						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								|| scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+							){
 							scope.documentBoxTitle = "Confirmation";
 							scope.alertMsgs = [fileUploadSuccessMsg];
 							scope.skipTo = scope.claimIndex == -1 ? "document_fileName" : "document_fileName_claim_" + scope.claimIndex;
@@ -2077,22 +2032,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		fileSuccessMessage.successMessage="";
 						scope.$apply(function () {documents});
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
-								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1)){
+								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
+						)){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
-//							scope.alertMsgs =[ fileCheckingError.map(  
-//									function(value){
-//										return value.errorMessage === '' ? 'test' : value.errorMessage
-//										}).join('')
-//										];
-//							scope.$apply();	
+							scope.$apply(function(){scope.documentBoxTitle;scope.alertMsgs;})
 							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#documentPopup", type: "inline" } ],true ]);
 						}
-
 					}
-					return isFileRejected;
 			    }
-		        
+				return isFileRejected;
 			},
 			//Store list of rejected filenames
 			storeRejectedFilenames: function (filesRejected,filename,size,fileUnit)
@@ -2551,7 +2501,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								}
 							}
 						} else {
-							form = {'assignCaseNo': caseNo, 'submissionNo': submissionNo};
+							form['assignCaseNo'] = caseNo;
+							form['submissionNo'] = submissionNo;
 						}
 						scope.form = form;
 						
@@ -2581,7 +2532,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var formIdNew=formIdentifierValue.substring(indexDash+1,formIdentifierValue.length);
 							
 						var urlTemp = "";
-						if(paramTemp != '' && (formIdNew == "0001" || formIdNew == "0002")) {
+						if(formIdentifier1.length == 15
+							&& (formIdentifier1 == "CPS-SPC-0001.08" || formIdentifier1 == "CPS-SPC-0002.08")) {
 							if(paramTemp === "a"){
 								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
 							}
@@ -2589,13 +2541,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
 							}
 							
-							var myNewTab = window.open();
-							myNewTab.location.href = urlTemp;
+//							var myNewTab = window.open();
+//							myNewTab.location.href = urlTemp;
+							window.open(urlTemp, '_blank').focus();
 						}
 						else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
-    							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+    								){
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+           							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
     							scope.alertMsgs = [(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ")];
@@ -2607,7 +2563,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						if (statusCode == 7) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
     							alert(alertMsg5 + message + ".");
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -2616,18 +2573,254 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						}
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
     							alert(alertMsg4 + message);
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + message)];
-    							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+        							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
+    							} else {
+        							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#alertPopup", type: "inline" } ],true  ]);
+    							}
     						}
 						}
+						if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0){
+				   	 		$(".step-indicator").show();
+				   	 		activePrgrsBarIcon(3);
+				   	 		localScope.setStepTitle(localScope.stepTitle4);
+				   	 		showHideStep(3,4,localScope);
+				   			focusOnElement('wb-cont');
+						}
+						
 					}
 				}).error(function (data, status, headers, config, scope) {
+==== BASE ====
+					if(formIdentifier.indexOf("HPP-PPD") == -1){
+==== BASE ====
+						alert(alertMsg3);
+					} else {
+						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
+						localScope.alertMsgs = [alertMsg3];
+						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
+					}
+					localScope.isSubmitProcessing=false;
+					if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0){
+			   	 		$(".step-indicator").show();
+			   	 		activePrgrsBarIcon(3);
+			   	 		localScope.setStepTitle(localScope.stepTitle4);
+			   	 		showHideStep(3,4,localScope);
+			   			focusOnElement('wb-cont');
+					}
+				});
+			}, 
+			//download pdf
+			downloadPdf: function(sections, exclusions, nameSpace, scope, http, document) {
+				
+				var localScope = scope;
+				localScope.isSubmitProcessing = true;
+
+				var language = $("html").attr("lang");
+		     	var alertMsg1, alertMsg2, alertMsg3;
+		     	if (language == "en") { 
+		     		alertMsg1 = "Confirmation: Online submission was successful. Assigned Case Number(s) is/are: ";
+		     		alertMsg2 = " and assigned Submission Number is: ";
+		     		alertMsg3 = "Online submission failed. We are experiencing technical difficulties at the moment, please try again later.";
+		     		alertMsg4 = "Online submission failed: ";
+		     		alertMsg5 = "Online submission failed. Case Number(s) does/do not exist: ";
+		  	 	} else	{  
+		  	 		alertMsg1 = "Confirmation : La soumission en ligne est un succès. Le(s) Numéro de cas attribué(s) est ou sont : ";
+		  	 		alertMsg2 = " et le Numéro de soumission attribué est : ";
+		  	 		alertMsg3 = "La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.";
+		  	 		alertMsg4 = "La soumission en ligne a échoué : ";
+		     		alertMsg5 = "La soumission en ligne a échoué. Le(s) Numéro de cas n'existe(nt) pas : ";
+		  	 	}
+				scope.alertCloseBtn = language == 'fr' ? "D'accord" : 'Ok';
+				scope.alertCloseBtnDesc =  language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
+				scope.informationBoxTitle =  language == 'fr' ? 'Informations' : 'Information';
+
+		     	//*********************************************************************************************
+				var formData = {};
+				var arrayLength;
+				
+				if (!!sections) {
+					arrayLength = sections.length;
+					for (var i = 0; i < arrayLength; i++) {		
+						formData[sections[i]] = angular.copy(scope[sections[i]]);
+						if(sections[i]=="incident")
+						{
+							if(sections[i].affectedPersons!=undefined && sections[i].affectedPersons!=null)
+							{
+								//Modify the weight field values that contain commas and/or spaces to properly formatted numbers				
+								  angular.forEach(formData[sections[i]].affectedPersons.affectedPerson, function(value1, key1) 
+								  {
+									  var weightTmp=value1.weightKgs;
+									   	if(weightTmp!="" && weightTmp!=null)
+									 	{ 
+									   		weightTmp=weightTmp.toString();
+									    	if(language=="en")
+											{
+									    		weightTmp=weightTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												weightTmp=weightTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.weightKgs=weightTmp;	
+								 });
+							}
+							
+						}
+						if(sections[i]=="ingredients")
+						{
+							if(sections[i]!=undefined && sections[i]!=null)
+							{
+								//Modify the ingredient lower and upper concentration field values that contain commas and/or spaces to properly formatted numbers				
+								  angular.forEach(formData[sections[i]].ingredient, function(value1, key1) 
+								  {
+									  var concentrationUpperTmp=value1.upperlimit;
+									  var concentrationLowerTmp=value1.lowerlimit;
+									   	if(concentrationUpperTmp!="" && concentrationUpperTmp!=null)
+									 	{ 
+									   		concentrationUpperTmp=concentrationUpperTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationUpperTmp=concentrationUpperTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.upperlimit=concentrationUpperTmp;
+										if(concentrationLowerTmp!="" && concentrationLowerTmp!=null)
+									 	{ 
+											concentrationLowerTmp=concentrationLowerTmp.toString();
+									    	if(language=="en")
+											{
+									    		concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,"").replace(/\s+/g, '');
+											}
+											else if(language=="fr")
+											{	
+												concentrationLowerTmp=concentrationLowerTmp.replace(/\,/g,".").replace(/\s+/g, '');
+											}
+									 	}
+									   	value1.lowerlimit=concentrationLowerTmp;
+								 });
+							}
+						}
+						
+					}
+				}
+				//working remove excluded tags
+				if (!!exclusions) {
+					arrayLength = exclusions.length;
+					for (var i = 0; i < arrayLength; i++) {
+						var fields = exclusions[i].fields;
+						var sectionLst = exclusions[i].section;
+					 	var sectionsArr = sectionLst.split('.');
+					 	var section= formData[sectionsArr[0]];
+					 	//Retrieve reference to last secton in section string
+					 	sectionsArr[0]="";						
+					 	section =this.retrieveLastSectionInSectionListExport(sectionsArr,section,fields);
+					}
+				}
+				var formIdentifier = scope.form.formIdentifier;
+				var x2js = new X2JS();
+				var formDataCopy = angular.copy(formData);
+				reverseArrays(formDataCopy);
+				stripBlanks(formDataCopy);
+				var xmlDoc = x2js.json2xml_str(formDataCopy);
+				xmlDoc = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><package xmlns=\"" + nameSpace + "\">" + xmlDoc + "</package>";
+
+                var serviceEndPoint = radar_pdfService_endpoint;
+
+				var boundary = '--13758877493679251113282846'
+
+				var formData = boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="formid"\r\n';
+				formData += '\r\n';
+				formData += scope.form.formIdentifier + '\r\n';
+
+				formData += boundary + '\r\n';
+				formData += 'Content-Disposition: form-data; name="report"; filename="report"\r\n';
+				formData += 'Content-Type: application/octet-stream\r\n';
+				formData += '\r\n';
+				formData += xmlDoc + '\r\n';
+				var documents = scope.documents.document;
+				for(var i = 0; i < documents.length; i++) {
+					var document = documents[i];
+					formData += boundary + '\r\n';
+
+					formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
+					formData += 'Content-Type: application/octet-stream\r\n';
+					formData += 'Content-Transfer-Encoding: base64\r\n';
+					formData += '\r\n';
+					var dataBlock = document.fileDataUrl;
+					formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
+				}
+				//Process Hazard form claim documents
+				if(scope.form.formIdentifier.startsWith('HPP-PPD')){
+					for(var i = 0; i < scope.claims.claim.length; i++)
+					for(var j = 0; j < scope.claims.claim[i].documents.document.length; j++) {
+						var document = scope.claims.claim[i].documents.document[j];
+						formData += boundary + '\r\n';
+						formData += 'Content-Disposition: form-data; name="attachments"; filename*=UTF-8\'\'' + encodeURIComponent(document.fileName) + '\r\n';
+						formData += 'Content-Type: application/octet-stream\r\n';
+						formData += 'Content-Transfer-Encoding: base64\r\n';
+						formData += '\r\n';
+						var dataBlock = document.fileDataUrl;
+						formData += dataBlock.substring(dataBlock.search("base64,")+7) + '\r\n';
+					}
+				}
+				formData += boundary + '--\r\n';
+				formData += '\r\n';
+
+				http({
+					method: 'POST',
+					url: serviceEndPoint,
+					headers: {
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
+						'Content-Length': formData.length
+
+					},
+					data: formData,
+					transformRequest: function (data) {
+						return data;
+					}
+				}).success(function (data, status, headers, config) {
+	                headers = headers();
+	                var contentType = headers['content-type'];
+	                var contentDisposition = headers['content-disposition'];
+
+	                try {
+	                    var octetStreamMime = 'application/pdf';
+	                    var success = false;
+
+	                    var file = new Blob([data], { type: "application/pdf" });
+
+	                    var fileUrl = `data:application/pdf;base64,${data}`;
+	                    var downloadLink = angular.element('<a>Download</a>');
+	                    downloadLink.css('display','none');
+	                    downloadLink.attr('href', fileUrl);
+	                    downloadLink.attr('download', "test.pdf");
+	                    angular.element(document.body).append(downloadLink);
+	                    downloadLink[0].click();
+	                    // cleanup
+	                    downloadLink.remove();
+	                    URL.revokeObjectURL(fileUrl);
+
+	                } catch (ex) {
+	                    console.log(ex);
+	                }
+
+				}).error(function (data, status, headers, config, scope) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1
-							&& formIdentifier.indexOf("HCE-ESC") == -1){
+							&& formIdentifier.indexOf("HCE-ESC") == -1
+							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1
+					){
 						alert(alertMsg3);
 					} else {
 						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -2664,7 +2857,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						href1=scope.exportLink;
 						filename=scope.downloadFileName;
 						 var exportList=this.saveAndOrShowDocumentFireFoxChrome(scope.exportLink);
-				scope.exportLink = exportList;
+						 scope.exportLink = exportList;
 					}
 			},
 			updateFormSaveUrlIEBrowserOnly: function(sections, exclusions, nameSpace, scope) {
@@ -2855,8 +3048,15 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                            var jsonDoc = JSON.parse(jsonBuffer, function(key, value) {	                            	
 	                                if(key.indexOf("Date") != -1 && value!=null) {
 	                                	var newDate = new Date(value);
-	             	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-	                                	value=convertedDate;	                                	
+	                					if(Object.prototype.toString.call(newDate) == "[object Date]"){
+	                						if(isNaN(newDate.getTime())){
+	                							var convertedDate = new Date(value['year'],value['month'],value['day']);
+	                							value = convertedDate;
+	                						} else {
+	                							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+	                							value=convertedDate;
+	                						}
+	                					}
 	                                }
                         // If atleast one assignCaseNo field contains a value
 						// for each device or product
@@ -2889,6 +3089,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                {
 	                                	if(value!=null && value!="" && (scope.formIdentifierVal!=value && !isFormCompatible(scope.formIdentifierVal,value)))
 	                                	{
+	                                		scope.loadFormIndentifier = value;
 	                                		throw "not correct";
 	                                	}
 	                                }	
@@ -2934,6 +3135,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							for (var name in jsonDoc) {
                                 if(jsonDoc.hasOwnProperty(name)) {
                                     scope[name] = jsonDoc[name];
+                                    if(name === 'report'){
+                                    	scope[name]['caseNo'] = scope['form']['assignCaseNo'];
+                                    }
                                 }
                             }
 							// Rules applies only to medical forms
@@ -2972,7 +3176,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}else
 	    					{
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+	    						){
 		    						alert(alertMsg1);
 	    						} else {
 	    							scope.informationBoxTitle = "Confirmation"; //language == 'fr' ? "Succès" : "Success";
@@ -2983,12 +3189,17 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
+							var extra_msg = scope.language == 'fr'? "<br>" + "fr_Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again." 
+									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
-								alert(alertMsg2); // error in the above
+    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    						){
+								alert(alertMsg2+extra_msg); // error in the above
 								// string(in this case,yes)!
     						} else {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
+								alertMsg2 = alertMsg2 + extr_msg;
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
@@ -2999,7 +3210,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 					reader.onerror = function() {
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+							){
 							alert(alertMsg2);
 						} else {
 							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -3012,7 +3225,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				} else {
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
-							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1){
+							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+						){
 						alert(alertMsg3);
 					} else {
 						scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -3246,76 +3461,108 @@ function waitingElementAvailable(id){
 }
 
 // find the list of compatible forms
+var formList = {
+	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+	'CPS-SPC-0004.08.B':{ 'compatibleForm':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+	'CPS-SPC-0007.08':{ 'compatibleForm':'CPS-SPC-0008.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+	'CPS-SPC-0008.08':{ 'compatibleForm':'CPS-SPC-0007.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
+	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+	'HPP-PPD-0001.08':{ 'compatibleForm':'HPP-PPD-0002.08', 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+	'HPP-PPD-0002.08':{ 'compatibleForm':'HPP-PPD-0001.08', 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+	'MD-IM-0001.08':{ 'compatibleForm':'MD-IM-0002.08', 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+	'MD-IM-0002.08':{ 'compatibleForm':'MD-IM-0001.08', 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+	'MD-IM-0003.08':{ 'compatibleForm':'MD-IM-0004.08', 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+	'MD-IM-0004.08':{ 'compatibleForm':'MD-IM-0003.08', 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+	'MD-IM-0005.08':{ 'compatibleForm':'MD-IM-0006.08', 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+	'MD-IM-0006.08':{ 'compatibleForm':'MD-IM-0005.08', 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+};
+
 function findCompatibleFormList(formIdentificationId){
 	
-	var formList = [
-		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
-		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-	    
-	 ]
+//	var formList = [
+//		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
+//		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
+//		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+//		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
+//		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
+//		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+//		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
+//		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
+//		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
+//		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
+//		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
+//		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
+//		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
+//	    
+//	 ]
 
-	var formCompatibilityList = formList;
+//	var formCompatibilityList = formList;
+//
+//	var formFound = null; 
 
-	var formFound = null; 
-
-	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
-		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
-			return formCompatibilityList[i];
-		}
-	}
+//	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
+//		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
+//			return formCompatibilityList[i];
+//		}
+//	}
 	
-	return formFound;
-
+//	return formFound;
+	return formList[formIdentificationId];
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
 	
-	var formFound = findCompatibleFormList(currentFormIdentifierId);
-	
-	for (var i = 0 ; i < formFound['compatibleForm'].length ; i++){
-		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
-			return true;
-		}
-	}
-	return false;
+//	var formFound = findCompatibleFormList(currentFormIdentifierId);
+//	
+//	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
+//		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
+//			return true;
+//		}
+//	}
+//	return false;
+	return currentFormIdentifierId === loadedFormIdentifierId || formList[currentFormIdentifierId]['compatibleForm'] === loadedFormIdentifierId;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
 
-	var formName = "";
-	
-	var currentForm = findCompatibleFormList(currentFormIdentifierId);
+//	var formName = "";
+//	
+//	var currentForm = findCompatibleFormList(currentFormIdentifierId);
+//
+//	formName = "'" + currentForm['formName'] + "'";
+//	
+//	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
+//		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
+//		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
+//	}
+//	
+//	return formName;
 
-	formName = "'" + currentForm['formName'] + "'";
-	
-	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
-		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
-	}
-	
-	return formName;
+	var currentForm = formList[currentFormIdentifierId];
+	var compatibleForm = formList[currentForm['compatibleForm']];
+	return currentForm['formName'] + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
 	
 }
 
@@ -3606,6 +3853,28 @@ function validateRegNum(className, errorMessage) {
 
 }
 //end of validate number
+
+function validateMaxDate(className, errorMessage) {
+	var today = new Date();
+	today.setDate(today.getDate());
+	$.validator.addMethod("maxDate", 
+			function(value, element) {
+
+			    if (!/Invalid|NaN/.test(new Date(value))) {
+			        return new Date(value) <= today;
+			    }
+
+			    return isNaN(value)  
+			        || Number(value) > today; 
+			},errorMessage);
+	
+	$("." + className).each(function () {
+		$(this).rules('add', {maxDate:true
+		});
+	});
+
+}
+
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
 	var numDecMsgEnNAP="Please enter a positive number with no decimal."

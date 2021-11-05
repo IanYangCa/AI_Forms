@@ -7,13 +7,13 @@
 }
 
 fieldset.checkboxFieldset legend {
-    font-weight: bold;
-    font-size: 98%;
+	font-weight: bold;
+	font-size: 98%;
 }
 
 fieldset.checkboxFieldset div label {
-    font-weight: normal;
-/*     font-size: 85%; */
+	font-weight: normal;
+	/*     font-size: 85%; */
 }
 
 #dialoxBox {
@@ -28,145 +28,331 @@ fieldset.checkboxFieldset div label {
 }
 
 #boxMsg {
-	position:relative;
-	width:600px;
-	min-height:100px;
-	margin-top:50px;
-	border:1px solid #666;
-	background-color:#fff;
-	background-repeat:no-repeat;
-	background-position:20px 30px;
+	position: relative;
+	width: 600px;
+	min-height: 100px;
+	margin-top: 50px;
+	border: 1px solid #666;
+	background-color: #fff;
+	background-repeat: no-repeat;
+	background-position: 20px 30px;
 }
 
-
-#dialoxBox > #boxMsg {
-	position:fixed;
+#dialoxBox>#boxMsg {
+	position: fixed;
 }
 
 #boxMsg h1 {
-	margin:0;
-	font:bold 0.9em verdana,arial;
-	background-color:#3073BB;
-	color:#FFF;
-	border-bottom:1px solid #000;
-	padding:2px 0 2px 5px;
+	margin: 0;
+	font: bold 0.9em verdana, arial;
+	background-color: #3073BB;
+	color: #FFF;
+	border-bottom: 1px solid #000;
+	padding: 2px 0 2px 5px;
 }
 
 #boxMsg p {
 	/*font:0.7em verdana,arial;*/
-	font:0.9em verdana,arial;
-	height:50px;
-	padding-top:5px;
-	padding-left:5px;
-	margin-left:30px;
-	margin-right:15px;
+	font: 0.9em verdana, arial;
+	height: 50px;
+	padding-top: 5px;
+	padding-left: 5px;
+	margin-left: 30px;
+	margin-right: 15px;
 }
 
-
-#boxMsg #noBtn{
-	display:block;
-	float:right;
-	position:relative;
+#boxMsg #noBtn {
+	display: block;
+	float: right;
+	position: relative;
 	margin: 40px 10px 10px 5px;
-	padding:7px;
-	border:0 none;
-	width:70px;
-	font:0.7em verdana,arial;
-	text-transform:uppercase;
-	text-align:left;
-	color:#FFF;
-	background-color:#357EBD;
+	padding: 7px;
+	border: 0 none;
+	width: 70px;
+	font: 0.7em verdana, arial;
+	text-transform: uppercase;
+	text-align: left;
+	color: #FFF;
+	background-color: #357EBD;
 	border-radius: 3px;
-	text-decoration:none;
-}
-#boxMsg #yesBtn{
-	display:block;
-	float:right;
-	position:relative;
-	/*margin:5px auto;*/
-	margin: 40px 10px 10px 5px;	
-	padding:7px;
-	border:0 none;
-	width:70px;
-	font:0.7em verdana,arial;
-	text-transform:uppercase;
-	text-align:left;
-	color:#FFF;
-	background-color:#357EBD;
-	border-radius: 3px;
-	text-decoration:none;
-}
-label.alignCheckboxLabel{
-  display: inline;
-}
-.errorMessageClr{
-color:#FF0000;
-}
-.requiredDocumentCss{
-	color:white!important;
-	 border:0 none;
-	 background:white;
+	text-decoration: none;
 }
 
-textarea.form-control{min-height: 34px; width: 97%;  }
+#boxMsg #yesBtn {
+	display: block;
+	float: right;
+	position: relative;
+	/*margin:5px auto;*/
+	margin: 40px 10px 10px 5px;
+	padding: 7px;
+	border: 0 none;
+	width: 70px;
+	font: 0.7em verdana, arial;
+	text-transform: uppercase;
+	text-align: left;
+	color: #FFF;
+	background-color: #357EBD;
+	border-radius: 3px;
+	text-decoration: none;
+}
+
+label.alignCheckboxLabel {
+	display: inline;
+}
+
+.errorMessageClr {
+	color: #FF0000;
+}
+
+.requiredDocumentCss {
+	color: white !important;
+	border: 0 none;
+	background: white;
+}
+
+textarea.form-control {
+	min-height: 34px;
+	width: 97%;
+}
 
 .inputfile {
-  /* visibility: hidden etc. wont work */
-  width: 0.1px;
-  height: 0.1px;
-  opacity: 0;
-  overflow: hidden;
-  position: absolute;
-  z-index: -1;
-}
-.inputfile:focus + label {
-  /* keyboard navigation */
-  outline: 1px dotted #000;
-  outline: -webkit-focus-ring-color auto 5px;
-}
-.inputfile + label * {
-  pointer-events: none;
+	/* visibility: hidden etc. wont work */
+	width: 0.1px;
+	height: 0.1px;
+	opacity: 0;
+	overflow: hidden;
+	position: absolute;
+	z-index: -1;
 }
 
-@media print {   
-    
-	 @page {
-       size: auto;   /* auto is the initial value */
-       margin:.25in; /* this affects the margin in the printer settings */
-       padding:0;
-     }  
-     #scrollbar { display:none !important; }
-     [type="button"]{ display:none !important; }
-     [type="file"]{ display:none !important; }
-     [type="submit"]{ display:none !important; }
-     [id="SaveOrExport"]{ display:none !important; }  
-     [id="characterRemaining"]{ display:none !important; }
-     [id="DocumentInstructions"]{ display:none !important; }
-     [id="wb-dtmd"]{ display:none !important; }
-     aside { display:none !important; }
-    
-    .col-xs-8,
-    .col-sm-9,
-    .col-sm-10, 
-    .col-md-1,
-    .col-md-10,
-    .col-md-11,    
-    .col-md-2,
-    .col-md-3,
-    .col-md-4,
-    .col-md-5,
-    .col-md-6,
-    .col-md-7,
-    .col-md-8,
-    .col-md-9,
-    .col-md-10,
-    .col-md-11,
-    .col-md-12
-     {
-        float: none !important;
-     }
-     
+.inputfile:focus+label {
+	/* keyboard navigation */
+	outline: 1px dotted #000;
+	outline: -webkit-focus-ring-color auto 5px;
 }
-.myq-info>:first-child:before {
-    content: "\e085" !important;
+
+.inputfile+label * {
+	pointer-events: none;
 }
+
+@media print {
+	@page {
+		size: auto; /* auto is the initial value */
+		margin: .25in; /* this affects the margin in the printer settings */
+		padding: 0;
+	}
+	#scrollbar {
+		display: none !important;
+	}
+	[type="button"] {
+		display: none !important;
+	}
+	[type="file"] {
+		display: none !important;
+	}
+	[type="submit"] {
+		display: none !important;
+	}
+	[id="SaveOrExport"] {
+		display: none !important;
+	}
+	[id="characterRemaining"] {
+		display: none !important;
+	}
+	[id="DocumentInstructions"] {
+		display: none !important;
+	}
+	[id="wb-dtmd"] {
+		display: none !important;
+	}
+	aside {
+		display: none !important;
+	}
+	.col-xs-8, .col-sm-9, .col-sm-10, .col-md-1, .col-md-10, .col-md-11,
+		.col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7,
+		.col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+		float: none !important;
+	}
+}
+
+.myq-info:before {
+	content: "\e085" !important;
+}
+
+* {
+	margin: 0;
+	padding: 0
+}
+
+html {
+	height: 100%
+}
+
+#pdgform .progress-bar h2 {
+	color: #2F8D46;
+}
+
+#pdgform {
+	text-align: center;
+	position: relative;
+	margin-top: 20px
+}
+
+#pdgform fieldset {
+	background: white;
+	border: 0 none;
+	border-radius: 0.5rem;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding-bottom: 20px;
+	position: relative;
+	text-align: left;
+}
+
+.finish {
+	text-align: center
+}
+
+#pdgform fieldset:not (:first-of-type ) {
+	display: none
+}
+
+#pdgform .previous-step {
+	width: auto;
+	font-size: 80%;
+	font-weight: bold;
+	color: white;
+	border: 0 none;
+	border-radius: 30px;
+	cursor: pointer;
+	padding: 0px 15px 0px 15px;
+	margin-right: 10px;
+	min-width: 80px;
+	float: left
+}
+
+.next-step {
+	width: auto;
+	font-weight: bold;
+	font-size: 80%;
+	color: white;
+	border: 0 none;
+	border-radius: 30px !important;
+	cursor: pointer;
+	padding: 0px 15px 0px 15px;
+	margin-left:10px;
+	min-width: 80px;
+	float: left
+}
+
+#pdgform .previous-step {
+	background: #26374a;
+}
+
+.next-step {
+	background: #26374a;
+}
+
+#pdgform .previous-step:hover, #pdgform .previous-step:focus {
+	background-color: #000000
+}
+
+.next-step:hover, .next-step:focus {
+	background-color: #000000
+}
+
+.text {
+	color: #2F8D46;
+	font-weight: normal
+}
+
+#progressbar {
+	margin-bottom: 20px;
+	overflow: hidden;
+	color: lightgrey
+}
+
+#progressbar .active {
+	color: #000000
+}
+
+#progressbar li {
+	list-style-type: none;
+	font-size: 15px;
+	float: left;
+	position: relative;
+	font-weight: 400
+}
+
+#progressbar #step1:before {
+	content: "1"
+}
+
+#progressbar #step2:before {
+	content: "2"
+}
+
+#progressbar #step3:before {
+	content: "3"
+}
+
+#progressbar #step4:before {
+	content: "4"
+}
+
+#progressbar #step5:before {
+	content: "\e013";
+	font-family: "Glyphicons Halflings";
+}
+
+#progressbar li:before {
+	width: 50px;
+	height: 50px;
+	line-height: 45px;
+	display: block;
+	font-size: 20px;
+	color: #ffffff;
+	background: lightgray;
+	border-radius: 50%;
+	margin: 0 auto 10px auto;
+	padding: 2px
+}
+
+#progressbar li:after {
+	content: '';
+	width: 100%;
+	height: 2px;
+	background: lightgray;
+	position: absolute;
+	left: 0;
+	top: 25px;
+	z-index: -1
+}
+
+#progressbar li.active:before, #progressbar li.active:after {
+	background: #2572b4
+}
+
+.progress {
+	height: 20px
+}
+
+.progress-bar {
+	background-color: lightgray
+}
+
+.border-bottom-radar {
+	border-bottom: 1px solid;
+}
+
+.step-indicator {
+	width: auto;
+	height: 70px;
+	margin: 20px auto;
+	font-family: Rubik, sans-serif;
+	font-weight: 400
+}
+==== BASE ====
+
+==== BASE ====
