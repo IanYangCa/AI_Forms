@@ -353,6 +353,94 @@ html {
 	font-family: Rubik, sans-serif;
 	font-weight: 400
 }
-==== BASE ====
 
-==== BASE ====
+.step-indicator .prgs_steps {
+	counter-reset: step;
+	padding: 0
+}
+
+.step-indicator .prgs_steps li {
+	list-style-type: none;
+	width: 10%;
+	float: left;
+	font-size: 12px;
+	position: relative;
+	text-align: center;
+	text-transform: uppercase;
+	color: #666
+}
+
+.step-indicator .prgs_steps li a {
+	text-decoration: none;
+    background-color: transparent;	
+    padding-top: 4rem;
+}
+
+.step-indicator .prgs_steps li:before {
+	width: 40px;
+	height: 40px;
+	content: counter(step);
+	counter-increment: step;
+	line-height: 32px;
+	border: 4px solid #cecece;
+	display: block;
+	text-align: center;
+	margin: 0 auto 10px;
+	border-radius: 50%;
+	background-color: #fff;
+	font-size: 21px
+}
+
+.step-indicator .prgs_steps li:after {
+	width: 100%;
+	height: 4px;
+	content: "";
+	position: absolute;
+	background-color: #cecece;
+	top: 18px;
+	left: -50%;
+	z-index: -1
+}
+
+.step-indicator .prgs_steps li:first-child:after {
+	content: none
+}
+/* .step-indicator .prgs_steps li:last-child:before { */
+/* 	content: "\2713" */
+/* } */
+
+.step-indicator .steps li.complete {
+	color: #0278a4
+}
+
+.step-indicator .prgs_steps li.complete:before {
+	border-color: #058abc;
+	content: "\2713"
+}
+
+.step-indicator .prgs_steps li.complete+li:after {
+	background-color: #058abc
+}
+
+.step-indicator .prgs_steps li.active {
+	color: #0278a4
+}
+
+.step-indicator .prgs_steps li.active:before {
+	border-color: #058abc;
+	box-shadow: 0 0 0 .2rem rgba(5, 138, 188, .25)
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+.bottom-space-10 {
+	margin-bottom: 10px !important;
+}
