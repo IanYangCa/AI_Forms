@@ -843,7 +843,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		
 	};
 	$scope.importFormData = function() {
+		$scope.tempCaseNo = $scope.report.caseNo;
+		$scope.firstLoadData = true;
 		commonCtrlMethods.formDataImport($scope);
+		if($scope.firstLoadData){
+			$scope.firstLoadData = false;
+			commonCtrlMethods.formDataImport($scope);
+		}
 	};
 
 	$scope.saveAndOrShowDoc=function(href,filename)
