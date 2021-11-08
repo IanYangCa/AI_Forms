@@ -2596,9 +2596,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						
 					}
 				}).error(function (data, status, headers, config, scope) {
-==== BASE ====
-					if(formIdentifier.indexOf("HPP-PPD") == -1){
-==== BASE ====
+					if(formIdentifier.indexOf("HPP-PPD") == -1
+							&& formIdentifier.indexOf("HCE-ESC") == -1
+							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1){
 						alert(alertMsg3);
 					} else {
 						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
