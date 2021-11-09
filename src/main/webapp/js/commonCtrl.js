@@ -3874,6 +3874,24 @@ function validateMaxDate(className, errorMessage) {
 	});
 
 }
+function validateMinMths(className, minVal, maxVal, errorMessage) {
+	$.validator.addMethod("minMths", 
+			function(value, element) {
+
+			    if (!/Invalid|NaN/.test(value)) {
+			        return minVal <= value && value <= maxVal;
+			    }
+
+			    return isNaN(value) || Number(value) < minVal
+			        || Number(value) > maxVal; 
+			},errorMessage);
+	
+	$("." + className).each(function () {
+		$(this).rules('add', {minMths:true
+		});
+	});
+
+}
 
 function validateNumberAffectedPersons(groupClassName, language) {
 	var language = $( "html" ).attr("lang");
