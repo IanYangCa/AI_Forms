@@ -151,8 +151,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.stepTitle = "";
 	$scope.stepTitle1 = $scope.language == 'fr'? "fr-note" : "What happened - ";
 	$scope.stepTitle2 = $scope.language == 'fr'? "fr-note" : "Product description - ";
-	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase - ";
-	$scope.stepTitle4 = $scope.language == 'fr'? "fr-note" : "Contact - ";
+	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase details - ";
+	$scope.stepTitle4 = $scope.language == 'fr'? "fr-note" : "Contact information - ";
 	$scope.stepTitle5 = $scope.language == 'fr'? "fr-note" : "Submit - ";
 
 	$scope.report = {};
