@@ -136,6 +136,18 @@ formApp.directive('commonDocumentsMainPanelBodyPrdgy',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyPrdgy.html'};
 		});
+formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+    return {
+    	restrict: 'A',
+    	link: function (scope, element, attr) {
+    		if (scope.$last === true) {
+    			$timeout(function () {
+    				scope.$emit('ngRepeatFinishedAffectedPersons', [scope.$index]);
+    			});
+    		}
+    	}
+    }
+});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', '$document', 'commonCtrlMethods', 
 	function ($scope, $upload, $filter, $http, $timeout, $document, commonCtrlMethods) {
@@ -528,6 +540,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'from':53001, 'to':54990, 'en':'Wisconsin','fr':'Wisconsin'},
 				{'from':82001, 'to':83414, 'en':'Wyoming ','fr':'Wyoming'}
 	];
+	$scope.$on('ngRepeatFinishedAffectedPersons', function() {
+		$("input[type=date]").trigger("wb-init.wb-date");
+
+		// Set focus on the first element of the newly added affected person block.
+		var indexOfLastElement=null;
+		indexOfLastElement = $scope.affectedPersons.affectedPerson.size - 1;
+		// Note if there is only one element, don't set focus 
+		// because it is not added by the "Add" button.
+		if (indexOfLastElement != 0) {
+			angular.element("#incident_incidentDescription_" + indexOfLastElement).focus();
+		}
+		//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
+		//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
+		if($scope.incident.affectedPersons.affectedPerson.length>1 && !$scope.isAutoFill)
+		{
+			var language = $( "html" ).attr("lang");
+			validateMaxDate('maxDate',language);
+		}
+
+	});
+
 	if(angular.element('#uuid').length)
 	{
 		console.log($('#uuid').html());

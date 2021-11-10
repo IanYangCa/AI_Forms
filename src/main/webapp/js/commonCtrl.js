@@ -3859,7 +3859,9 @@ function validateMaxDate(className, errorMessage) {
 	today.setDate(today.getDate());
 	$.validator.addMethod("maxDate", 
 			function(value, element) {
-
+				if(! element.required && value == ""){
+					return true;
+				}
 			    if (!/Invalid|NaN/.test(new Date(value))) {
 			        return new Date(value) <= today;
 			    }
