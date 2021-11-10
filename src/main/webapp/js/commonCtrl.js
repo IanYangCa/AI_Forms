@@ -3163,7 +3163,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							}
 						});
 
-							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+                        thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
 							// changing to update.
@@ -3859,7 +3859,9 @@ function validateMaxDate(className, errorMessage) {
 	today.setDate(today.getDate());
 	$.validator.addMethod("maxDate", 
 			function(value, element) {
-
+				if(! element.required && value == ""){
+					return true;
+				}
 			    if (!/Invalid|NaN/.test(new Date(value))) {
 			        return new Date(value) <= today;
 			    }
