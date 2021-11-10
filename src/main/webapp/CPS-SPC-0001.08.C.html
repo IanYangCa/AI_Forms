@@ -278,7 +278,35 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-12">
+								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId != 0">
+									<fieldset class="chkbxrdio-grp">
+										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentType">
+											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"  data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}" checked data-radio-autofocus>
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index == 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
+													data-rule-required="true" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index > 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+										</div>
+										</div>
+									</fieldset>
+								</div>
+								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId == 0">
 									<fieldset class="chkbxrdio-grp">
 										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 										<div class="radio">
@@ -1498,6 +1526,7 @@
            				<p class="col-md-12 small bottom-space-10">Download the .hcxs of your report if you want to update your report in the future</p>
            				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a></p>
                 	</div>
+                	<div class="row col-md-12"><br/></div>
                 	<div class="row col-md-12">
                 		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">Save as pdf</a></p>
                 	</div>
