@@ -3163,7 +3163,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							}
 						});
 
-							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+                        thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
 							// changing to update.
