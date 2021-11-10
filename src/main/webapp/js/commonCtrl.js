@@ -3163,7 +3163,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							}
 						});
 
-							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+                        thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
 							// changing to update.
@@ -3199,7 +3199,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 								// string(in this case,yes)!
     						} else {
 								scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
-								alertMsg2 = alertMsg2 + extr_msg;
+								alertMsg2 = alertMsg2 + extra_msg;
 								scope.alertMsgs = alertMsg2.split("<br>");
 								scope.$apply();
 								wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline"} ],true ]);
