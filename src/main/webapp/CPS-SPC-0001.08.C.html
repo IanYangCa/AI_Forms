@@ -251,12 +251,12 @@
 								</div>
 								<div class="col-md-12">
 									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 4">
-										<label for="affectedPerson_ageMths_temp_{{$index}}">
+										<label class="required" for="affectedPerson_ageMths_temp_{{$index}}">
 											<span class="field-name">Please specify the child's age in
-												months</span></label> 
+												months</span><strong>(required)</strong></label> 
 											<input class="form-control age_validation_month_CPS minMths" type="number"
 												id="affectedPerson_ageMths_temp_{{$index}}"
-												name="affectedPerson_ageMths_temp_{{$index}}"
+												name="affectedPerson_ageMths_temp_{{$index}}" required
 												data-ng-model="affectedPerson.ageMths_temp" data-ng-disabled="isAutoFill"
 												min=1 max=36 onkeypress="return noEnter(event)" />
 									</div>
@@ -282,7 +282,8 @@
 									<fieldset class="chkbxrdio-grp">
 										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 										<div class="radio">
-											<label class="col-md-12" for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}" data-ng-repeat="obj in lstIncidentType">
+										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentType">
+											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
 												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"  data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id"
 													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
@@ -302,6 +303,7 @@
 												{{obj.name}}
 											</label>
 										</div>
+										</div>
 									</fieldset>
 								</div>
 								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
@@ -310,7 +312,7 @@
 											<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
 												<strong class="required">(required)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstInjury">
-												<label class="col-md-12" for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
+												<label class="row col-md-12" for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id"
 														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
@@ -335,7 +337,8 @@
 											<legend class="required"><span class="field-name">What treatment did the person receive?</span>
 												<strong class="required">(required)</strong></legend>
 											<div class="radio">
-												<label class="col-md-12" for="affectedPerson_lkpTreatmentTypeId_{{$parent.$index}}_{{$index}}" data-ng-repeat="obj in lstTreatment">
+												<div class="row col-md-12" data-ng-repeat="obj in lstTreatment">
+												<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id"
 														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
@@ -350,13 +353,14 @@
 														value="{{obj.id}}" data-ng-disabled="isAutoFill">
 													{{obj.name}}
 												</label>
+												</div>
 											</div>
 										</fieldset>
 									</div>
 									<div class="col-md-12">
 								 		<fieldset class="chkbxrdio-grp">
 											<legend><span class="field-name">What part of the body was injured?</span> </legend>
-											<div class="radio" data-ng-repeat="obj in lstBodyCategory">
+											<div class="row col-md-12 radio" data-ng-repeat="obj in lstBodyCategory">
 												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
 													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
 														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
@@ -402,7 +406,7 @@
 								</div>
 								
 								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
-										<fieldset class="col-md-12 chkbxrdio-grp">
+										<fieldset class="row col-md-12 chkbxrdio-grp">
 											<legend class="required"><span class="field-name">Please choose the option below that best describes the incident?</span><strong class="required">(required)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstNoInjury">
 												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
@@ -428,17 +432,17 @@
 						</div>
 					</fieldset>
 					<div class="row">
-						<div class="col-md-12">
+						<div class="row col-md-12">
 							<button type="button" data-ng-disabled="isAutoFill"
 								id="affectedPerson_addPerson"
 								data-ng-if="!isAutoFill && affectedPersons.affectedPerson.length < 10"
 								class="next-step btn btn-primary pull-left bottom-space-10"
 								data-ng-click="addAffectedPerson()">Add a Person</button>
 						</div>
-						<div class="col-md-12">
+						<div class="row col-md-12">
                		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 						</div>
-						<div class="col-md-12">
+						<div class="row col-md-12">
 							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep1()"/>
 						</div>
 					</div>
@@ -651,10 +655,10 @@
 						</div>
 						
 						<div class="row">
-							<div class="col-md-12">
+							<div class="row col-md-12">
                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 							</div>
-							<div class="col-md-12">
+							<div class="row col-md-12">
 			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious2()"/>
 				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep2()"/>
 							</div>
@@ -1194,10 +1198,10 @@
 							</div>
 						</div>
 						<div class="row">
-							<div class="col-md-12" data-ng-class="{'hide':isAutoFill}">
+							<div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
 	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
 							</div>
-							<div class="col-md-12">
+							<div class="row col-md-12">
 				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious3()"/>
 				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep3()"/>
 							</div>
@@ -1463,10 +1467,10 @@
 						  </div>
 						</div>
 						<div class="row">
-							<div class="col-md-12">
+							<div class="row col-md-12">
               			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 				            </div>
-							<div class="col-md-12">
+							<div class="row col-md-12">
 				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious4()"/>
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="SUBMIT" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
@@ -1486,15 +1490,15 @@
                 	</div>
                 </div>
                 <div class="row">
-                	<div class="col-md-12"><br/></div>
-                	<div class="col-md-12">
+                	<div class="row col-md-12"><br/></div>
+                	<div class="row col-md-12">
 	                	<p><strong>Download a copy of your report</strong></p>
 	                </div>
-	                <div class="col-md-12" data-ng-class="{'hide':isAutoFill}">
+	                <div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
            				<p class="col-md-12 small bottom-space-10">Download the .hcxs of your report if you want to update your report in the future</p>
            				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a></p>
                 	</div>
-                	<div class="col-md-12">
+                	<div class="row col-md-12">
                 		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">Save as pdf</a></p>
                 	</div>
                 </div>
