@@ -277,8 +277,8 @@
 									</div>
 								</div>
 							</div>
-							<div class="row">
-								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId != 0">
+							<div class="">
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId != 0">
 									<fieldset class="chkbxrdio-grp">
 										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 										<div class="radio">
@@ -306,7 +306,7 @@
 										</div>
 									</fieldset>
 								</div>
-								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId == 0">
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId == 0">
 									<fieldset class="chkbxrdio-grp">
 										<legend class="required"><span class="field-name">What was the nature of the incident?</span> <strong class="required">(required)</strong></legend>
 										<div class="radio">
@@ -335,12 +335,14 @@
 									</fieldset>
 								</div>
 								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
-									<div class="col-md-12">
+									<div class="row col-md-12"><fieldset class="chkbxrdio-grp"></fieldset></div>
+									<div class="row col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
-											<legend class="required"><span class="field-name"> What injury did the person sustain?</span>
+											<legend class="required"><span class="field-name">What injury did the person sustain?</span>
 												<strong class="required">(required)</strong></legend>
-											<div class="radio" data-ng-repeat="obj in lstInjury">
-												<label class="row col-md-12" for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
+											<div class="">
+											<div class="row col-md-12" data-ng-repeat="obj in lstInjury">
+												<labelfor="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id"
 														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
@@ -358,9 +360,10 @@
 													{{obj.name}}
 												</label>
 											</div>
+											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-12">
+									<div class="row col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name">What treatment did the person receive?</span>
 												<strong class="required">(required)</strong></legend>
@@ -385,7 +388,7 @@
 											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-12">
+									<div class="row col-md-12">
 								 		<fieldset class="chkbxrdio-grp">
 											<legend><span class="field-name">What part of the body was injured?</span> </legend>
 											<div class="row col-md-12 radio" data-ng-repeat="obj in lstBodyCategory">
@@ -404,7 +407,7 @@
 											</div>
 										</fieldset>
 									</div>
-									<div class="col-md-12">
+									<div class="row col-md-12">
 											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
 												<label for="affectedPerson_lkpBodyPartId_{{$index}}">
 													<span class="field-name">Please select the body part most affected:</span></label>
@@ -433,7 +436,7 @@
 									</div>
 								</div>
 								
-								<div class="col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
 										<fieldset class="row col-md-12 chkbxrdio-grp">
 											<legend class="required"><span class="field-name">Please choose the option below that best describes the incident?</span><strong class="required">(required)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstNoInjury">
