@@ -476,6 +476,9 @@
 						<div class="row col-md-12">
 							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep1()"/>
 						</div>
+						<div class="row col-md-12">
+							<input type="button" name="cancel-step" id="cancelStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Cancel" onclick="location.reload()"/>
+						</div>
 					</div>
 				</form>
 				</div>
@@ -692,6 +695,9 @@
 							<div class="row col-md-12">
 			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious2()"/>
 				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep2()"/>
+							</div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="Cancel" onclick="location.reload()"/>
 							</div>
 						</div>
 
@@ -1232,9 +1238,12 @@
 							<div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
 	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
 							</div>
-							<div class="row col-md-12">
+							<div class="row col-md-12 bottom-space-10">
 				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious3()"/>
 				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep3()"/>
+							</div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep3" class="next-step btn btn-primary pull-left bottom-space-10" value="Cancel" onclick="location.reload()"/>
 							</div>
 						</div>
 
@@ -1506,6 +1515,9 @@
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="SUBMIT" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
 				            </div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Cancel" onclick="location.reload()"/>
+							</div>
 						</div>
 					</form>
 				</div>
