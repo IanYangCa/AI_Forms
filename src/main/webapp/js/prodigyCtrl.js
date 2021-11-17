@@ -626,7 +626,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		console.log("check me");
 	}
 	$scope.checkValueEq = function(v1, v2){
-		console.log("v1: " + v1 +"  v2: " + v2);
 		return v1 == v2;
 	}
 	$scope.whereGotPrd = function(){
@@ -947,7 +946,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$('label[for="report_caseNo"]>strong').html("");
 				$('#report_caseNo').removeAttr("required");
 			}
-			$scope.$apply(function(){$scope.affectedPersons.affectedPerson;});
 		}
 	};
 	$scope.updateDate = function(idx, preId, element, root){
