@@ -235,6 +235,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.repeatSections = [];
 
+	$scope.lstGenders = [
+		{"id": "52392", "name": "Female"},
+		{"id": "52393", "name": "Male"},
+		{"id": "616902", "name": "Other"}
+	];
+	$scope.lstGendersF = [
+		{"id": "52392", "name": "Femme"},
+		{"id": "52393", "name": "Homme"},
+		{"id": "616902", "name": "Autre"}
+	];
+	
 	$scope.lstRelationshipTypes = [
 		{"id": "545696", "name": "My Child"},
 		{"id": "545699", "name": "No Relationship"},
@@ -268,8 +279,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"52139", "name":"Burn"},
 		{"id":"52141", "name":"Cut"},
 		{"id":"511050", "name":"Irritation or allergic reaction"},
-		{"id":"52158", "name":"Other"},
 		{"id":"52153", "name":"Poisoning"},
+		{"id":"52158", "name":"Other"},
 		{"id":"640901", "name":"Unknown"}
 		];
 
@@ -278,8 +289,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"52139", "name":"Brûlure"},
 		{"id":"52141", "name":"Coupe"},
 		{"id":"511050", "name":"Irritation ou réaction allergique"},
-		{"id":"52158", "name":"Autre  ou  non spécifié"},
 		{"id":"52153", "name":"Empoisonnement"},
+		{"id":"52158", "name":"Autre  ou  non spécifié"},
 		{"id":"640901", "name":"Inconnue"}
 		];
 
@@ -927,6 +938,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 //			$scope.report.caseNo = $scope.tempCaseNo;
 			focusOnElement('nextStep0');
 			$("#nextStep0").prop("disabled",false);
+			//if update load file remove required from case_no
+			if($scope.start == 'UPDATE'){
+				$('label[for="report_caseNo"]').removeClass("required");
+				$('label[for="report_caseNo"]>strong').html("");
+				$('#report_caseNo').removeAttr("required");
+			}
 		}
 	};
 	$scope.updateDate = function(idx, preId, element, root){

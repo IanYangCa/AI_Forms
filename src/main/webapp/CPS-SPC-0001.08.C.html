@@ -129,11 +129,12 @@
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
-						<label for="report_caseNo">
+						<label for="report_caseNo" class="required">
 							<span class="field-name">Case Number (ex.2021-000001)</span>
+							<strong class="required">(required)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
-                        ng-model="report.caseNo" type="text"
+                        ng-model="report.caseNo" type="text" required
                         maxlength="11" onkeypress="return noEnter(event)"/>
                     </div>
 				</div>
@@ -174,10 +175,8 @@
                	<legend class="pull-left small border-bottom-radar hide" id="beginStep1">1 of 4 <strong>What happened?</strong></legend>
 				<h2>Tell us what happened</h2>
 				<div id="person">
-					<p>If more than one individual was involved in the incident,
-						enter the information of the person affected the most first. You
-						can report up to 10 affected persons by clicking on the “Add a
-						Person” button.</p>
+					<p>If more than one person was involved in the incident, enter the information of the person affected the most first. 
+					You can report up to 10 affected people by using the “Add a Person” button.</p>
 				</div>
 				<div class="wb-frmvld">
 				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
@@ -246,20 +245,48 @@
 											id="affectedPerson_ageYrs_{{$index}}"
 											name="affectedPerson_ageYrs_{{$index}}"
 											data-ng-model="affectedPerson.ageYrs" maxlength="3"
-											min="0" max="130" onkeypress="return noEnter(event)" />
+											min="0" max="130" onkeypress="return noEnter(event)" 
+											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 3 ? 0 : affectedPerson.ageMths_temp"/>
 									</div>
 								</div>
 								<div class="col-md-12">
 									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 4">
-										<label class="required" for="affectedPerson_ageMths_temp_{{$index}}">
+										<label for="affectedPerson_ageMths_temp_{{$index}}">
 											<span class="field-name">Please specify the child's age in
-												months</span><strong>(required)</strong></label> 
+												months</span></label> 
 											<input class="form-control age_validation_month_CPS minMths" type="number"
 												id="affectedPerson_ageMths_temp_{{$index}}"
-												name="affectedPerson_ageMths_temp_{{$index}}" required
+												name="affectedPerson_ageMths_temp_{{$index}}"
 												data-ng-model="affectedPerson.ageMths_temp" data-ng-disabled="isAutoFill"
-												min=1 max=36 onkeypress="return noEnter(event)" />
+												min=0 max=36 onkeypress="return noEnter(event)" />
 									</div>
+								</div>
+							</div>
+							<div class="row ">
+								<div class="col-md-12">
+									<fieldset class="chkbxrdio-grp">
+										<legend><span class="field-name">Gender</span></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstGenders">
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$index}}_{{$index}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"  data-ng-if="affectedPerson.lkpGenderId == obj.id"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													value="{{obj.id}}" checked data-radio-autofocus>
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index == 0 && affectedPerson.lkpGenderId != obj.id"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}"
+													data-ng-disabled="isAutoFill"
+													value="{{obj.id}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index > 0 && affectedPerson.lkpGenderId != obj.id"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+										</div>
+										</div>
+									</fieldset>
 								</div>
 							</div>
 							<div class="row">
@@ -340,9 +367,9 @@
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name">What injury did the person sustain?</span>
 												<strong class="required">(required)</strong></legend>
-											<div class="">
+											<div class="radio">
 											<div class="row col-md-12" data-ng-repeat="obj in lstInjury">
-												<labelfor="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
+												<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id"
 														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
@@ -693,7 +720,7 @@
                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 							</div>
 							<div class="row col-md-12">
-			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious2()"/>
+			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="PREVIOUS" data-ng-click="gotoPrevious2()"/>
 				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep2()"/>
 							</div>
 							<div class="row col-md-12">
@@ -1239,7 +1266,7 @@
 	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a>
 							</div>
 							<div class="row col-md-12 bottom-space-10">
-				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="BACK" data-ng-click="gotoPrevious3()"/>
+				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="PREVIOUS" data-ng-click="gotoPrevious3()"/>
 				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="NEXT" data-ng-click="submitFormStep3()"/>
 							</div>
 							<div class="row col-md-12">
@@ -1511,7 +1538,7 @@
               			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 				            </div>
 							<div class="row col-md-12">
-				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="BACK" data-ng-click="gotoPrevious4()"/>
+				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="PREVIOUS" data-ng-click="gotoPrevious4()"/>
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="SUBMIT" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
 				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
 				            </div>
@@ -1627,7 +1654,7 @@
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', 'This date can not be in the future');
- 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
+// 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
 	});
 	
 	function focusOnElement(id){
