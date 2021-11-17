@@ -564,7 +564,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
 		//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
-		if($scope.incident.affectedPersons.affectedPerson.length>1 && !$scope.isAutoFill)
+		if($scope.incident.affectedPersons && $scope.incident.affectedPersons.affectedPerson 
+				&& $scope.incident.affectedPersons.affectedPerson.length>1 
+				&& !$scope.isAutoFill)
 		{
 			var language = $( "html" ).attr("lang");
 			validateMaxDate('maxDate',language);
@@ -624,6 +626,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		console.log("check me");
 	}
 	$scope.checkValueEq = function(v1, v2){
+		console.log("v1: " + v1 +"  v2: " + v2);
 		return v1 == v2;
 	}
 	$scope.whereGotPrd = function(){
@@ -944,6 +947,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$('label[for="report_caseNo"]>strong').html("");
 				$('#report_caseNo').removeAttr("required");
 			}
+			$scope.$apply(function(){$scope.affectedPersons.affectedPerson;});
 		}
 	};
 	$scope.updateDate = function(idx, preId, element, root){
