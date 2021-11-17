@@ -268,17 +268,23 @@
 										<legend><span class="field-name">Gender</span></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstGenders">
-											<label  for="affectedPerson_lkpGenderId_{{$parent.$index}}_{{$index}}">
-												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"  data-ng-if="affectedPerson.lkpGenderId == obj.id"
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$index}}_{{$index}}"  data-ng-if="checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
 													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
 													value="{{obj.id}}" checked data-radio-autofocus>
-												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index == 0 && affectedPerson.lkpGenderId != obj.id"
+												{{obj.name}}
+											</label>
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$index}}_{{$index}}"  data-ng-if="$index == 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
 													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}"
 													data-ng-disabled="isAutoFill"
 													value="{{obj.id}}">
-												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index > 0 && affectedPerson.lkpGenderId != obj.id"
+												{{obj.name}}
+											</label>
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$index}}_{{$index}}"  data-ng-if="$index > 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
 													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
 													value="{{obj.id}}">
