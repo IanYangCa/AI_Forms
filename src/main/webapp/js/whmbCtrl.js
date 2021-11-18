@@ -753,10 +753,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.functionProducts=[
-				{'text':'Activator','id':'647902', 'isSelected':false},
+				{'text':'Additive','id':'641905', 'isSelected':false},
 				{'text':'Adhesive','id':'518073', 'isSelected':false},
+				{'text':'Brake fluid','id':'641906', 'isSelected':false},
 				{'text':'Catalyst','id':'641907', 'isSelected':false},
 				{'text':'Cleaner','id':'641908', 'isSelected':false},	  
+				{'text':'Construction','id':'641909', 'isSelected':false},
 				{'text':'Corrosion inhibitor','id':'641910', 'isSelected':false},
 				{'text':'Defoamer','id':'641911', 'isSelected':false},
 				{'text':'Deodorizer','id':'641912', 'isSelected':false},
@@ -766,7 +768,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Fertilizer','id':'641916', 'isSelected':false},
 				{'text':'Fuel','id':'641917', 'isSelected':false},
 				{'text':'Heavy oil diluent','id':'641918', 'isSelected':false},
-				{'text':'Hydrolic fluid','id':'647903','isSelected':false},
 				{'text':'Insulation','id':'641919', 'isSelected':false},
 				{'text':'Lubricant','id':'641920', 'isSelected':false},
 				{'text':'Metalworking fluid','id':'641921', 'isSelected':false},
@@ -777,19 +778,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Refrigerant','id':'641927', 'isSelected':false},
 				{'text':'Sanitizer','id':'641928', 'isSelected':false},
 				{'text':'Sealant','id':'641929', 'isSelected':false},
-				{'text':'Solvent','id':'647904', 'isSelected':false},
 				{'text':'Surface coating','id':'647905', 'isSelected':false},
 				{'text':'Surfactant','id':'641930', 'isSelected':false},
 				{'text':'Viscosifier','id':'641931', 'isSelected':false},
+				{'text':'Waste Stream','id':'641932', 'isSelected':false},
 				{'text':'Water treatment','id':'641933', 'isSelected':false},
 				{'text':'Other','id':'641934', 'isSelected':false}];
 
 			//Note the values in this array are stored in a alphabetical order based on french values
 			$scope.functionProductsF=[
-				{'text':'Activateur','id':'647902', 'isSelected':false},
+				{'text':'Additif','id':'641905', 'isSelected':false},
 				{'text':'Adhésif','id':'518073', 'isSelected':false},
+				{'text':'Liquide de frein','id':'641906', 'isSelected':false},
 				{'text':'Catalyseur','id':'641907', 'isSelected':false},
 				{'text':'Nettoyeur','id':'641908', 'isSelected':false},
+				{'text':'Construction','id':'641909', 'isSelected':false},
 				{'text':'Inhibiteur de corrosion','id':'641910', 'isSelected':false},
 				{'text':'Antimousse','id':'641911', 'isSelected':false},
 				{'text':'Désodorisant','id':'641912', 'isSelected':false},
@@ -814,6 +817,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Revêtement de surface','id':'647905', 'isSelected':false},
 				{'text':'Surfactant','id':'641930', 'isSelected':false},
 				{'text':'Viscosifiant','id':'641931', 'isSelected':false},
+				{'text':'‘Flux de déchets','id':'641932', 'isSelected':false},
 				{'text':"Traitement de l'eau",'id':'641933', 'isSelected':false},
 				{'text':'Autre','id':'641934', 'isSelected':false}];
 			//----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
