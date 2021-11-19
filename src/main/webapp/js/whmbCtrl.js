@@ -726,30 +726,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.formProducts=[
 				{'text':'Aerosol','id':'519058', 'isSelected':false},
-				{'text':'Foam','id':'519059','isSelected':false},
 				{'text':'Gas','id':'604850', 'isSelected':false},
-				{'text':'Liquid Non-oily','id':'519061', 'isSelected':false},
-				{'text':'Liquid Oil','id':'519060', 'isSelected':false},
-				{'text':'Liquid Suspension','id':'519062', 'isSelected':false},		
-				{'text':'Semi-solid Gel','id':'519064', 'isSelected':false},
-				{'text':'Solid Granules','id':'519067', 'isSelected':false},
-				{'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},		 
-				{'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
-				{'text':'Solid - Cake','id':'519070', 'isSelected':false}];	
+				{'text':'Gas under pressure','id':'655950', 'isSelected':false},
+				{'text':'Liquid','id':'606900', 'isSelected':false},
+				{'text':'Solid','id':'642901', 'isSelected':false},
+				{'text':'Other','id':'642900', 'isSelected':false}
+				];	
 
 			//Note the values in this array are stored in a alphabetical order based on french values
 			$scope.formProductsF=[
 				{'text':'Aérosol','id':'519058', 'isSelected':false},
-				{'text':'Mousse','id':'519059', 'isSelected':false},
 				{'text':'Gaz','id':'604850', 'isSelected':false},
-				{'text':'Liquide non-huileux','id':'519061', 'isSelected':false},
-				{'text':'Huile','id':'519060', 'isSelected':false},
-				{'text':'Suspension liquide','id':'519062', 'isSelected':false},
-				{'text':'Gel semi-solide','id':'519064', 'isSelected':false},
-				{'text':'Granules solides','id':'519067', 'isSelected':false},	
-				{'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
-				{'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
-				{'text':'Barre solide','id':'519070', 'isSelected':false}];
+				{'text':'Gaz sous pression','id':'655950', 'isSelected':false},
+				{'text':'Liquide','id':'606900', 'isSelected':false},
+				{'text':'Solide','id':'642901', 'isSelected':false},
+				{'text':'Autre','id':'642900', 'isSelected':false}
+				];
 
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.functionProducts=[
