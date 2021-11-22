@@ -112,43 +112,26 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstProductTypesF = [
-        {"id": "50545", "name": "Alarme ou détecteur de fumée ou d'incendie"},
-        {"id": "50539", "name": "Allumettes"},
-        {"id": "50515", "name": "Amiante"},
-        {"id": "50529", "name": "Barrières extensibles"},
-        {"id": "50524", "name": "Bijoux pour enfants"},
-        {"id": "50517", "name": "Bougies"},
-        {"id": "50536", "name": "Bouilloires"},
-        {"id": "50546", "name": "Bouteilles de soda"},
-        {"id": "50538", "name": "Briquets"},
-        {"id": "50534", "name": "Casques de hockey"},
-        {"id": "50533", "name": "Céramiques ou verre émaillés"},
-        {"id": "50523", "name": "Charbon de bois"},
-        {"id": "50527", "name": "Cosmétiques"},
-        {"id": "546576", "name": "Couvre-fenêtres"},
-        {"id": "546574", "name": "Électriques"},
-        {"id": "546573", "name": "Ensemble de retenue d'enfant"},
-        {"id": "50522", "name": "Isolant cellulosique"},
-        {"id": "50550", "name": "Jouets"},
-        {"id": "546575", "name": "Jouets en vinyle"},        
-        {"id": "50519", "name": "Landaus et poussettes"},
-        {"id": "50528", "name": "Lits d'enfant, berceaux et moïses"},
-        {"id": "50540", "name": "Matelas"},
-        {"id": "50544", "name": "Nécessaires d’expérience scientifique"},
-        {"id": "50543", "name": "Parcs pour enfants"},
-        {"id": "50537", "name": "Plomb (contact avec la bouche)"},
-        {"id": "50532", "name": "Portes et enceintes de verre"},
-        {"id": "546572", "name": "Produits chimiques"},
-        {"id": "50530", "name": "Protecteurs faciaux "},
-        {"id": "50547", "name": "Revêtements"},
-        {"id": "50516", "name": "Siège d'appoint"},
-        {"id": "50541", "name": "Sucettes"},
-        {"id": "50518", "name": "Tapis"},
-        {"id": "50548", "name": "Tentes"},
-        {"id": "50535", "name": "Tétines de biberon"},
-        {"id": "50549", "name": "Textile d'inflammabilité"},
-        {"id": "50525", "name": "Vêtements de nuit pour enfants"},
-        {"id": "546577", "name": "Autres - pas sur cette liste"}		
+    	{"id": "1", "name": "Four"},
+        {"id": "2", "name": "Four à micro-ondes"},
+        {"id": "3", "name": "Téléphone portable"},
+        {"id": "4", "name": "Planche gyroscopique"},
+        {"id": "5", "name": "Chargeurs de piles/batteries"},
+        {"id": "6", "name": "Vélo électrique"},
+        {"id": "7", "name": "Ballon d’eau chaude"},
+        {"id": "8", "name": "Radiateur électrique portatif"},
+        {"id": "9", "name": "Réfrigérateur"},
+        {"id": "10", "name": "Congélateur"},
+        {"id": "11", "name": "Fourneau"},       
+        {"id": "12", "name": "Climatiseur"},
+        {"id": "13", "name": "Lampe"},
+        {"id": "14", "name": "Ventilateur"},
+        {"id": "15", "name": "Sécheuse de linge"},
+        {"id": "16", "name": "Rallonge électrique/barre d’alimentation"},
+        {"id": "17", "name": "Chiffons/Vêtements"},
+        {"id": "18", "name": "Séchoir à cheveux"},
+        {"id": "19", "name": "Fer à friser"},
+        {"id": "20", "name": "Autre/Non répertorié, veuillez décrire le produit"}		
     ];
     
     $scope.lstSex = [
@@ -177,15 +160,16 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
 
     $scope.lstIncidentNatureF = [
-        {"id": "52121", "name": "Mort"},
-        {"id": "52122", "name": "Blessure grave"},
-        {"id": "52123", "name": "Blessure"},
-        {"id": "52124", "name": "Défectuosité du produit"},
-        {"id": "52125", "name": "Information inexacte ou insuffisante"},
-        {"id": "52126", "name": "Rappel"},
-        {"id": "52127", "name": "Dommages matériaux"},
-        {"id": "52128", "name": "Incident sans dommage"},
-        {"id": "52129", "name": "Autre"}
+    	{"id": "1", "name": "Feu"},
+        {"id": "2", "name": "Fumée"},
+        {"id": "3", "name": "Surchauffe"},
+        {"id": "4", "name": "Choc/électrocution"},
+        {"id": "5", "name": "Fuite de gaz"},
+        {"id": "6", "name": "Détecteur de fumée activé"},
+        {"id": "7", "name": "Avertisseur de monoxyde de carbone activé"},
+        {"id": "8", "name": "Monoxyde de carbone détecté"},
+        {"id": "9", "name": "Défaut du produit"},
+        {"id": "10", "name": "Autre/Non répertorié"}
    ];
 	
     $scope.lstCivilianInjury = [
@@ -197,26 +181,11 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
 
     $scope.lstCivilianInjuryF = [
-        {"id": "52135", "name": "Aucune blessure"},
-        {"id": "52136", "name": "Amputation"},
-        {"id": "52139", "name": "Brûlure, ébouillantement"},
-        {"id": "52146", "name": "Choc électrique"},
-        {"id": "52140", "name": "Commotion"},
-        {"id": "52141", "name": "Coupure, lacération"},
-        {"id": "52138", "name": "Ecchymose, éraflure, contusion, pincement"},
-        {"id": "52153", "name": "Empoisonnement"},
-        {"id": "52151", "name": "Étouffement"},
-        {"id": "52149", "name": "Étranglement"},
-        {"id": "52157", "name": "Foulure, entorse"},
-        {"id": "52137", "name": "Fracture"},
-        {"id": "511050", "name": "Inflammation, irritation, dermatite"},
-        {"id": "52148", "name": "Lésion d'organe interne"},
-        {"id": "52144", "name": "Luxation"},
-        {"id": "52145", "name": "Noyade"},
-        {"id": "52152", "name": "Objet ingéré"},
-        {"id": "52147", "name": "Perçage, perforation, pénétration"},
-        {"id": "511051", "name": "Suffocation"},
-        {"id": "52158", "name": "Autre, non spécifié"}
+    	{"id": "1", "name": "Décès"},
+        {"id": "2", "name": "Blessure"},
+        {"id": "3", "name": "Aucune"},
+        {"id": "4", "name": "Inconnue"},
+        {"id": "5", "name": "Blessure grave"}
     ];
     
     $scope.lstSecuredBy = [
@@ -229,16 +198,12 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstSecuredByF = [
-        {"id": "52299", "name": "Aucun"},
-        {"id": "52305", "name": "Autre service d'un hôpital"},
-        {"id": "52306", "name": "Autre professionnel de la santé"},
-        {"id": "52302", "name": "Centre anti-poison"},
-        {"id": "52303", "name": "Médecin de famille"},
-        {"id": "52300", "name": "Premiers soins"},
-        {"id": "52301", "name": "Service infosanté provincial"},
-        {"id": "52304", "name": "Urgence d'un hôpital"},
-        {"id": "52307", "name": "Autre"},
-        {"id": "52308", "name": "Inconnu"}
+    	{"id": "1", "name": "Non sécurisé"},
+        {"id": "2", "name": "Enquêteur des pompiers"},
+        {"id": "3", "name": "Enquêteur de l’assurance"},
+        {"id": "4", "name": "Compagnie d’assurance/expert"},
+        {"id": "5", "name": "Police"},
+        {"id": "10", "name": "Autre"}
     ];
     
     $scope.lstCertBody = [
@@ -251,28 +216,12 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
 
     $scope.lstCertBodyF = [
-        {"id": "51581", "name": "25-50% Du corps"},
-        {"id": "51582", "name": "Toutes les parties du corps"},
-        {"id": "51595", "name": "Bouche"},
-        {"id": "51584", "name": "Bras"},        
-        {"id": "51583", "name": "Cheville"},
-        {"id": "51596", "name": "Cou"},
-        {"id": "51586", "name": "Coude"},
-        {"id": "51589", "name": "Doigt"},
-        {"id": "51599", "name": "Épaule (y compris la clavicule)"},
-        {"id": "51593", "name": "Genou"},
-        {"id": "51587", "name": "Globe oculaire"},
-        {"id": "51592", "name": "Interne (à utiliser avec aspiration et ingestion)"},
-        {"id": "51594", "name": "Jambe"},
-        {"id": "51591", "name": "Main"},
-        {"id": "51585", "name": "Oreille"},
-        {"id": "51600", "name": "Orteil"},
-        {"id": "51590", "name": "Pied"},
-        {"id": "51602", "name": "Poignet"},
-        {"id": "51598", "name": "Région pubienne"},
-        {"id": "51601", "name": "Tronc"},
-        {"id": "51588", "name": "Visage (Y compris le contour des yeux, les paupières et le nez)"},
-        {"id": "51597", "name": "Pas enregistré"}
+    	{"id": "1", "name": "Association canadienne de normalisation (CSA)"},
+        {"id": "2", "name": "Underwrite Laboratories (UL) ou société à responsabilité illimitée (SRI)"},
+        {"id": "3", "name": "Intertek"},
+        {"id": "4", "name": "TUV (Technischer Uberwachungsverein)"},
+        {"id": "5", "name": "Office des normes techniques et de la sécurité (TSSA)"},
+        {"id": "6", "name": "International Code Council (ICC)"}
     ];
     
     $scope.lstDocumentTypes = [        
@@ -329,8 +278,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstMarkIsOnF = [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"}
+    	{"id": "1", "name": "Produit"},
+        {"id": "2", "name": "Emballage"},
+        {"id": "3", "name": "Documentation"}
     ];
    
     // Industry
