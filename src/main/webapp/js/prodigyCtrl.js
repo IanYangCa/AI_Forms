@@ -248,18 +248,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
 	$scope.lstRelationshipTypes = [
 		{"id": "545696", "name": "My Child"},
-		{"id": "545699", "name": "No Relationship"},
-		{"id": "546551", "name": "Other"},
 		{"id": "546552", "name": "My parent, spouse or other relative"},
-		{"id": "546553", "name": "Myself"}
+		{"id": "546553", "name": "Myself"},
+		{"id": "545699", "name": "No Relationship"},
+		{"id": "546551", "name": "Other"}
 		];
 
 	$scope.lstRelationshipTypesF = [
 		{"id": "545696", "name": "Mon enfant"},
-		{"id": "545699", "name": "Aucune relation"},
-		{"id": "546551", "name": "Autre"},
 		{"id": "546552", "name": "Mon parent, conjoint, ou autre personne apparentée"},
-		{"id": "546553", "name": "Déposant"}
+		{"id": "546553", "name": "Déposant"},
+		{"id": "545699", "name": "Aucune relation"},
+		{"id": "546551", "name": "Autre"}
 		];
 
 	$scope.lstIncidentType = [
