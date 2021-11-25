@@ -95,7 +95,7 @@
 					<div class="radio" data-ng-repeat="item in lstReportTypes">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 							id="report_lkpReportTypeId" name="report_lkpReportTypeId"
-							value="{{item.id}}">{{item.name}}
+							value="{{item.id}}"/>{{item.name}}
 					</div>
 				</fieldset>
 			
@@ -165,6 +165,64 @@
 								<option value="">Select Civilian Injury Type</option>
 							</select>
 						</div>
+					</div>
+					<div class="col-md-6 pull-right">
+	                    <div class="form-group" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3"><label for="victim_Number"><span class="field-name">Number of Victims</span></label>
+	                        <input class="form-control" type="text" id="victim_NumberId" name="victim_Number" ng-model="incident.victim_Number" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
+				</div>
+				<div class="row" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3">
+					<div class="col-md-12 pull-left">
+						<fieldset class="checkboxFieldset">
+							<legend>
+								<span class="field-name">Age Range(s)</span>
+							</legend>
+							<div class="col-md-6">
+							<div data-ng-repeat="ageRange in ageRanges">
+								<input type="checkbox"
+									name="incident_ageRanges_{{$parent.$parent.$index}}"
+									data-ng-model="ageRange[$parent.$parent.$index].isSelected"
+									id="incident_ageRanges_{{$parent.$parent.$index}}_{{$index}}"
+									data-ng-click="toggleCheckboxes(ageRange, $parent.$parent.$index, 'incident.ageRanges')"/> 
+								<label for="incident_ageRanges_{{$parent.$parent.$index}}_{{$index}}"
+									class="alignCheckboxLabel">{{ageRange.text}}</label>
+							</div>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+				<div class="row" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3">
+					<div class="col-md-12 pull-right">
+						<fieldset class="checkboxFieldset">
+							<legend>
+								<span class="field-name">Injury Type(s)</span>
+							</legend>
+							<div class="col-md-6">
+							<div data-ng-repeat="injuryType in injuryTypes" data-ng-if="$index<injuryTypes.length/2">
+								<input type="checkbox"
+									name="incident_injuryTypes_{{$parent.$parent.$index}}"
+									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
+									id="incident_injuryTypes_{{$parent.$parent.$index}}_{{$index}}"
+									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryType')"/> 
+								<label for="incident_injuryTypes_{{$parent.$parent.$index}}_{{$index}}"
+									class="alignCheckboxLabel">{{injuryType.text}}</label>
+							</div>
+							</div>
+							<div class="col-md-6">
+							<div data-ng-repeat="injuryType in injuryTypes"
+								data-ng-if="$index>=injuryTypes.length/2">
+								<input type="checkbox"
+									name="incident_injuryTypes_{{$parent.$parent.$index}}"
+									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
+									id="incident_injuryTypes_{{$parent.$parent.$index}}_{{$index}}" 
+									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryType')"
+								 />
+								<label for="incident_injuryTypes_{{$parent.$parent.$index}}_{{$index}}"
+									class="alignCheckboxLabel">{{injuryType.text}}</label>
+							</div>
+							</div>
+						</fieldset>
 					</div>
 				</div>
 				<div class="row">

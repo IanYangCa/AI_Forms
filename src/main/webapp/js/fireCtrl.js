@@ -282,6 +282,44 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "2", "name": "Emballage"},
         {"id": "3", "name": "Documentation"}
     ];
+    
+    $scope.ageRanges=[
+		 {'text':'Infant (0-2)','id':'1', 'isSelected':false},
+		 {'text':'Children (3- 11 years of age)','id':'2', 'isSelected':false},
+		 {'text':'Youth (12-17 years of age)','id':'3', 'isSelected':false},
+		 {'text':'Adult (18-64 years of age)','id':'4', 'isSelected':false},	  
+		 {'text':'Senior (65 years of age or older)','id':'5', 'isSelected':false}];
+    
+    $scope.injuryTypes=[
+		 {'text':'Bone injury or fracture','id':'1', 'isSelected':false},
+		 {'text':'Electric Shock','id':'2', 'isSelected':false},
+		 {'text':'Injury to muscle, ligament or joints','id':'3', 'isSelected':false},
+		 {'text':'Minor cuts, abrasion, bruises','id':'4', 'isSelected':false},
+		 {'text':'Smoke Inhalation - asphyxia/respiratory condition','id':'5', 'isSelected':false}, 
+		 {'text':'Wounds - Cut/laceration/puncture','id':'6', 'isSelected':false},
+		 {'text':'CO poisoning','id':'7', 'isSelected':false},
+		 {'text':'Burn/Scald','id':'8', 'isSelected':false},
+		 {'text':'Head, neck, spine injury','id':'9', 'isSelected':false},
+		 {'text':'Other/Not Stated','id':'10', 'isSelected':false}];
+    
+    $scope.ageRangesF=[
+		 {'text':'Nourrissons','id':'1', 'isSelected':false},
+		 {'text':'Enfants (entre 3 et 11 ans)','id':'2', 'isSelected':false},
+		 {'text':'Jeunes','id':'3', 'isSelected':false},
+		 {'text':'Adultes','id':'4', 'isSelected':false},	  
+		 {'text':'Aînés','id':'5', 'isSelected':false}];
+   
+   $scope.injuryTypesF=[
+		 {'text':'Lésion osseuse ou fracture','id':'1', 'isSelected':false},
+		 {'text':'Brûlure/ébouillantage','id':'2', 'isSelected':false},
+		 {'text':'Choc électrique','id':'3', 'isSelected':false},
+		 {'text':'Blessure à la tête, au cou, à la colonne vertébrale','id':'4', 'isSelected':false},
+		 {'text':'Blessure musculaire, ligamentaire ou articulaire','id':'5', 'isSelected':false}, 
+		 {'text':'Coupures mineures, écorchures, ecchymoses','id':'6', 'isSelected':false},
+		 {'text':'Inhalation de fumée — Asphyxie/condition respiratoire','id':'7', 'isSelected':false},
+		 {'text':'Plaies — Coupure/lacération/perforation','id':'8', 'isSelected':false},
+		 {'text':'Intoxication au monoxyde de carbone','id':'9', 'isSelected':false},
+		 {'text':'Autre/Non répertorié','id':'10', 'isSelected':false}];
    
     // Industry
     
