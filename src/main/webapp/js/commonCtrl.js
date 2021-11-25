@@ -1274,6 +1274,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.alertCloseBtnDesc = "Close window";
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
+					$scope.chooseFileUpload="Choose file";
 
 				}
 				else if (language=='fr')
@@ -1396,6 +1397,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.alertCloseBtnDesc = "Fermer la fenêtre";
 				$scope.fileUploadButtonText = "Naviguer...";
 				$scope.selectProgramText= "Sélectionnez un type de document";
+				$scope.chooseFileUpload="Choisir fichier";
+
 				}
 				$scope.claimIndex = -1;
 	   		}
@@ -3464,8 +3467,8 @@ function waitingElementAvailable(id){
 var formList = {
 	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
 	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08.C', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08.C', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
 	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
 	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
 	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 

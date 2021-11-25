@@ -1,19 +1,22 @@
   <div class="panel panel-primary" data-ng-hide="isAutoFill">
         <div class="panel-heading"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
         	<div class="panel-body">
-		    	<div>
-					<p>
-						<ol>
-								<li>{{howToViewFormMsg1}}</li>
-								<li>{{howToViewFormMsg2}}</li>
-								<li>{{howToViewFormMsg3}}</li>
-								<li>{{howToViewFormMsg4}}</li>
-								
-						</ol>	
-					</p>
+		    	<div class="row col-md-12">
+					<ol class="col-md-12">
+							<li>{{howToViewFormMsg1}}</li>
+							<li>{{howToViewFormMsg2}}</li>
+							<li>{{howToViewFormMsg3}}</li>
+							<li>{{howToViewFormMsg4}}</li>
+							
+					</ol>	
 					
 				 	<div id="loadData">
-			                    <input type="file" id="loadfile"/><br>
+			                    <label class="radar-file-choose">
+			                    <input type="file" id="loadfile" onchange="showFileName('loadfile')"/>
+			                    {{chooseFileUpload}} 
+			                    </label>&nbsp;&nbsp;<span id="chooseFilename"></span>
+			                    <br>
+			                    
 			                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 			                      {{howToViewformButton}}
 			                    </button>
@@ -24,3 +27,15 @@
 				</div>                  
 		    </div>
     	</div>
+<script>
+function showFileName(ele){
+	e = $('#'+ele);
+	if(e.length > 0){
+		files = e[0].files;
+		if(files.length > 0){
+			file = files[0];
+			$('#chooseFilename').html(file.name);
+		}
+	}
+}
+</script>
