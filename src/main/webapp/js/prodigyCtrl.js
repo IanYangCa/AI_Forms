@@ -85,25 +85,24 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				}
 				else if(language=="fr")
 				{
-					$scope.formTitle="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l'intention des consommateurs";
+					$scope.formTitle="Formulaire de rapport d’incident concernant un produit de consommation";
 					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 					$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
-					$scope.howToViewFormHeader="fr_Steps to upload a saved .hcxs consumer report";
+					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident concernant un produit de consommation sauvegardé au format .hcxs";
 					$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
 					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
-					$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
-					$scope.howToViewFormMsg1='fr_From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
-					$scope.howToViewFormMsg2='fr_Use "Browse/Choose File" button to select previously saved .hcxs file.';
-					$scope.howToViewFormMsg3='fr_Use "Upload Information" button and previously saved information will appear on the form.';
-					$scope.howToViewFormMsg4="fr_Edit, save and submit the information.";
+					$scope.howToViewFormMsg1="À partir d’un formulaire vierge (cliquez sur F5/réactualiser pour effacer le formulaire actuel et rafraîchir la page).";
+					$scope.howToViewFormMsg2="Utilisez le bouton « Parcourir/Choisir fichier » pour sélectionner le fichier .hcxs précédemment enregistré.";
+					$scope.howToViewFormMsg3="Utilisez le bouton « Télécharger les renseignements » et les renseignements précédemment enregistrés apparaîtront sur le formulaire.";
+					$scope.howToViewFormMsg4="Modifiez, enregistrez et soumettez les renseignements.";
 					$scope.howToViewFormMsg5="";
 					$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident pour consommateur) AVANT de télécharger les renseignements.';
 					$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour consommateur, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 					$scope.formIdentifierVal="CPS-SPC-0002.08.C";
 					$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 					$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
-					$scope.DocumentsTitle="Documents et images - Section 7";
+					$scope.DocumentsTitle="Téléverser des documents et des photos";
 					$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Rapport d'incident.";
 					$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 					$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
@@ -256,9 +255,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	$scope.lstRelationshipTypesF = [
 		{"id": "545696", "name": "Mon enfant"},
-		{"id": "546552", "name": "Mon parent, conjoint, ou autre personne apparentée"},
-		{"id": "546553", "name": "Déposant"},
-		{"id": "545699", "name": "Aucune relation"},
+		{"id": "546552", "name": "Parenté, conjoint(e) ou autre membre de la famille"},
+		{"id": "546553", "name": "Moi-même"},
+		{"id": "545699", "name": "Aucun lien de famille"},
 		{"id": "546551", "name": "Autre"}
 		];
 
@@ -271,7 +270,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstIncidentTypeF = [
 		{"id": "52121", "name": "Mort"},
 		{"id": "52123", "name": "Blessure"},
-		{"id": "52128", "name": "Incident sans dommage"}
+		{"id": "52128", "name": "Pas de blessure"}
 		];
 
 	$scope.lstInjury = [
@@ -290,8 +289,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id":"52141", "name":"Coupe"},
 		{"id":"511050", "name":"Irritation ou réaction allergique"},
 		{"id":"52153", "name":"Empoisonnement"},
-		{"id":"52158", "name":"Autre  ou  non spécifié"},
-		{"id":"640901", "name":"Inconnue"}
+		{"id":"52158", "name":"Autre"},
+		{"id":"640901", "name":"Inconnu"}
 		];
 
 	$scope.lstTreatment = [
@@ -307,8 +306,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstTreatmentF = [
 		{"id": "52303", "name": "Médecin de famille"},
 		{"id": "52300", "name": "Premiers soins ou médicaments en vente libre"},
-		{"id": "52304", "name": "Département d'urgence"},
-		{"id": "52305", "name": "Admission à l'hôpital"},
+		{"id": "52304", "name": "Service d’urgence"},
+		{"id": "52305", "name": "Hospitalisation"},
 		{"id": "52299", "name": "Aucun"},
 		{"id": "52307", "name": "Autre"},
 		{"id": "52308", "name": "Inconnu"}
@@ -328,7 +327,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "51592", "name": "Interne"},
 		{"id": "51581", "name": "Multiples parties du corps"},
 		{"id": "51582", "name": "Toutes les parties du corps"},
-		{"id": "51597", "name": "Pas enregistré"}
+		{"id": "51597", "name": "Inconnu"}
 	];
 
 	$scope.lstBodyPart = [
@@ -341,6 +340,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "51589", "name": "Finger", "part": "upperBody"},
 		{"id": "51590", "name": "Foot", "part": "lowerBody"},
 		{"id": "51591", "name": "Hand", "part": "upperBody"},
+		{"id": "640904", "name": "Head", "part": "upperBody"},
 		{"id": "51593", "name": "Knee", "part": "lowerBody"},
 		{"id": "51594", "name": "Leg", "part": "lowerBody"},
 		{"id": "51595", "name": "Mouth", "part": "upperBody"},
@@ -363,6 +363,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "51589", "name": "Doigt", "part": "upperBody"},
 		{"id": "51590", "name": "Pied", "part": "lowerBody"},
 		{"id": "51591", "name": "Main", "part": "lowerBody"},
+		{"id": "640904", "name": "Tête", "part": "lowerBody"},
 		{"id": "51593", "name": "Genou", "part": "lowerBody"},
 		{"id": "51594", "name": "Jambe", "part": "lowerBody"},
 		{"id": "51595", "name": "Bouche", "part": "upperBody"},
@@ -380,9 +381,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52125", "name": "Incorrect/Insufficient Information"}
 	];
 	$scope.lstNoInjuryF = [
-		{"id": "52124", "name": "Défectuosité du produit"},
-		{"id": "52127", "name": "Dommages matériaux"},
-		{"id": "52125", "name": "Information inexacte ou insuffisante"}
+		{"id": "52124", "name": "Produit défectueux"},
+		{"id": "52127", "name": "Dommage matériel"},
+		{"id": "52125", "name": "Renseignements insuffisants/inexacts"}
 	];
 	
 	$scope.lstReleaseInfo = [
@@ -401,9 +402,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "VIEW", "name": "View a saved report"}
 	];
 	$scope.lstStartForFr = [
-		{"id": "NEW", "name": "fr_Submit a new report"},
-		{"id": "UPDATE", "name": "fr_Update a case"},
-		{"id": "VIEW", "name": "fr_View a saved report"}
+		{"id": "NEW", "name": "Soumettre un nouveau rapport"},
+		{"id": "UPDATE", "name": "Mettre à jour un rapport"},
+		{"id": "VIEW", "name": "Consulter un rapport sauvegardé"}
 	]
 
 	$scope.lstIncidentReportedTo = [
@@ -415,7 +416,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstIncidentReportedToF = [
 		{"id": "52428", "name": "Fabricant"},
 		{"id": "52429", "name": "Détaillant"},
-		{"id": "52427", "name": "fr_Did not report"}
+		{"id": "52427", "name": "Pas signalé"}
 		];
 
 	$scope.lstAwarePrograms = [
@@ -429,13 +430,13 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		];
 
 	$scope.lstAwareProgramsF = [
-		{"id": "949902", "name": "fr_Health Canada or other federal websites or publications"},
-		{"id": "937", "name": "Site Web de Santé Canada"},
-		{"id": "941", "name": "Autre"},
-		{"id": "939", "name": "Professionnel de la santé"},
-		{"id": "940", "name": "Activité de promotion publique"},
-		{"id": "949903", "name": "fr_Peers, friends or family"},
-		{"id": "938", "name": "Recherche sur un autre site Web"}
+		{"id": "949902", "name": "Santé Canada ou sites Web et publications d’autres ministères"},
+		{"id": "937", "name": "Réseaux sociaux de Santé Canada"},
+		{"id": "941", "name": "Autres gouvernements (provinciaux/territoriaux/municipaux)"},
+		{"id": "939", "name": "Organisation professionnelle (par exemple : pompiers, travailleurs de la santé)"},
+		{"id": "940", "name": "Événements publics"},
+		{"id": "949903", "name": "Pairs, amis ou famille"},
+		{"id": "938", "name": "Autres médias sociaux ou sites Web"}
 		];
 
 	$scope.lstPrdctFrmWhmConsumer = [

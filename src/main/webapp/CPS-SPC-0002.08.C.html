@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="fr" dir="ltr" data-ng-app="hcFormApp">
+<!--<![endif]-->
+<meta charset="utf-8">
+<head>
+<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
+<script async
+	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag() {
+		dataLayer.push(arguments);
+	}
+	gtag('js', new Date());
+	gtag('config', 'UA-127043734-1');
+</script>
+<!-- Fin des scripts Google Analytics -->
+
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<title>Formulaire de rapport d’incident concernant un produit de consommation</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<!-- Meta data -->
+<meta name="dcterms.title"
+	content="Formulaire de rapport d’incident concernant un produit de consommation" />
+<meta name="dcterms.description"
+	content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic, pest management and recreational products" />
+<meta name="dcterms.subject"
+	content="Product safety; Consumer products; Consumer protection; Dangerous products; Complaints; Cosmetics; Adverse effects" />
+<meta name="dcterms.creator"
+	content="Government of Canada, Health Canada, Healthy Environments and Consumer Safety Branch, Consumer Product Safety Directorate" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />
+<meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
+<!-- Meta data-->
+<!-- Load closure template scripts -->
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-fr.js"></script>
+
+<noscript>
+	<!-- Write closure fall-back static file -->
+	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/refTop.html -->
+	<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
+</noscript>
+<link rel="stylesheet" href="css/radarForms.css">
+<!-- Write closure template -->
+<script type="text/javascript">
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod",
+		isApplication : true
+	}));
+</script>
+</head>
+
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
+	data-ng-controller="hcFormCtrl">
+	<div id="def-top"></div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "en",
+				href : "CPS-SPC-0001.08.C.html",
+				text : "Français"
+			} ],
+			breadcrumbs: [{
+				title: "Home",
+				href: "http://www.canada.ca/fr/index.html"
+			}]
+		});
+	</script>
+
+	<!-- Main page content -->
+	<div id="version">
+		<div class="row">
+			<div class="pull-right">
+				<input type="text" id="form_environnement"
+					value="{{formEnvironment}}" size="10" data-ng-readonly="true" style=""><br>
+			</div>
+		</div>
+	</div>
+	<main role="main" property="mainContentOfPage" class="container">
+	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommationm</h1>
+	<p class="small"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
+	<div class="alert alert-danger">
+		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données.</p>
+	</div>
+	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
+		<div id="updateNotice" class="alert alert-info small hide">
+			<p>"Mettre à jour un rapport"</p>
+				<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de dossier du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
+				<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
+		</div>
+		<div id="viewNotice" class="alert alert-info small hide">
+			<p>To view an existing report, upload a copy of the .hcxs file. Note that you can not make modifications to the report using this option. Viewing a saved report provides an option to download a pdf copy of the report.</p>
+		</div>
+		<div class="wb-frmvld" id="startReport">
+		<form role="form" name="hcform" action="#" method="post" id="hcform"
+		enctype="multipart/form-data" accept-charset="UTF-8"
+		autocomplete="off" novalidate>
+			<div class="row">
+				<div class="col-md-12">
+					<fieldset class="chkbxrdio-grp">
+						<legend class="required"><span class="field-name">Je cherche à…</span> <strong class="required">(obligatoire)</strong></legend>
+						<div class="radio" data-ng-repeat="obj in lstStartForFr">
+							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
+								<input type="radio" data-ng-model="start" 
+									id="report_start_{{$index}}" 
+									name="report_start"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
+									data-ng-value="obj.id" checked data-radio-autofocus>{{obj.name}}</label>
+							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
+								<input type="radio" data-ng-model="start"
+									id="report_start_{{$index}}" 
+									name="report_start" data-ng-required="!start"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
+									data-ng-value="obj.id">{{obj.name}}</label>
+						</div>
+					</fieldset>
+				</div>
+				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
+					<div data-common-view-report-prod></div>
+				</div>
+				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
+					<div class="form-group" data-ng-if="start == 'UPDATE'">
+						<label for="report_caseNo" class="required">
+							<span class="field-name">Case Number (ex.2021-000001)</span>
+							<strong class="required">(Case number OR .hcxs file is required, both are allowed)</strong>
+						</label>
+                        <input class="form-control" id="report_caseNo" name="report_caseNo" 
+                        ng-model="report.caseNo" type="text" required
+                        maxlength="11" onkeypress="return noEnter(event)"/>
+                    </div>
+				</div>
+				<div class="col-md-1">
+					<input type="submit" name="next-step" id="nextStep0" class="next-step btn btn-primary" value="NEXT" data-ng-click="submitStart()"/>
+				</div>
+			</div>
+
+		</form>
+		</div>
+
+		<div id="pdgform" data-ng-class="{'hide': isNotStart}">
+<nav aria-label="progress" class="step-indicator">
+     <ul class="prgs_steps">
+          <li class="active" aria-current="true">
+				<span class="sr-only">step 1 of 4</span>
+	            Que s’est-il passé?<span class="sr-only">not completed</span>
+          </li>
+          <li>
+				<span class="sr-only">step 2 of 4</span>
+    	        Product description<span class="sr-only">not completed</span>
+          </li>
+          <li>
+				<span class="sr-only">step 3 of 4</span>
+	            Purchase details<span class="sr-only">not completed</span>
+          </li>
+          <li>
+				<span class="sr-only">step 4 of 4</span>
+	            Contact information<span class="sr-only">not completed</span>
+          </li>
+<!--           <li> -->
+<!-- 				<span class="sr-only">submitted</span> -->
+<!-- 				<a href="#">Submit</a><span class="sr-only">not completed</span> -->
+<!--           </li> -->
+      </ul>
+ </nav>
+              <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep1">1 of 4 <strong>Que s’est-il passé?</strong></legend>
+				<h2>Dites-nous ce qui s’est passé</h2>
+				<div id="person">
+					<p>Si plusieurs personnes ont été impliquées dans l’incident, saisissez d’abord les renseignements concernant la personne qui a été la plus affectée. Vous pouvez signaler jusqu’à 10 personnes affectées en utilisant le bouton « Ajouter une personne ».</p>
+				</div>
+				<div class="wb-frmvld">
+				<form role="form" name="hcformStep1" action="#" method="post" id="hcformStep1"
+					accept-charset="UTF-8" data-ng-submit="submitForm1()">
+					<fieldset class="panel panel-primary"
+						data-ng-repeat="affectedPerson in affectedPersons.affectedPerson"
+						data-on-finish-render-affected-persons>
+						<legend class="panel-heading">
+							<h3 class="panel-title">Personne {{$index + 1}}</h3>
+						</legend>
+						<div class="panel-body">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="incident_incidentDescription_{{$index}}" class="required">
+											<span class="field-name">Que s’est-il passé</span>? 
+											Décrivez l’incident en détail, y compris toute blessure subie et la manière dont le ou les produits ont été utilisés. 
+											Ces renseignements aideront au traitement de votre dossier (maximum : 2000 caractères). 
+											<strong class="required">(obligatoire)</strong></label><br>
+										<textarea class="form-control word-wrap hidden-print"
+											id="incident_incidentDescription_{{$index}}"
+											name="incident_incidentDescription_{{$index}}"
+											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
+											required data-custom-autofocus data-ng-disabled="isAutoFill"
+											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
+	                                    </textarea>
+										<div id="characterRemaining_{{$index}}">
+											<small>Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 10">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 5">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length < 3">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+										</div>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="incident_incidentDescription_txt_{{$index}}"
+												class="visible-print">{{affectedPerson.incidentDescription}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
+											<span class="field-name">Quand l’incident s’est-il produit?</span>
+											<span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+											<strong class="required">(obligatoire)</strong>
+										</label> 
+										<input class="form-control maxDate" data-ng-disabled="isAutoFill"
+											id="affectedPerson_incidentExperiencedDate_{{$index}}"
+											name="affectedPerson_incidentExperiencedDate_{{$index}}"
+											data-ng-model="affectedPerson.incidentExperiencedDate"
+											data-rule-dateISO="true" type="date"
+											data-ng-blur="updateDate($index, 'affectedPerson_incidentExperiencedDate_', 'affectedPerson.incidentExperiencedDate','affectedPersons')"
+											max="tomorrow"
+											required onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="affectedPerson_ageYrs_{{$index}}"><span
+											class="field-name">Âge (en années)</span></label> 
+										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
+											id="affectedPerson_ageYrs_{{$index}}"
+											name="affectedPerson_ageYrs_{{$index}}"
+											data-ng-model="affectedPerson.ageYrs" maxlength="3"
+											min="0" max="130" onkeypress="return noEnter(event)" 
+											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 3 ? 0 : affectedPerson.ageMths_temp"/>
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 4">
+										<label for="affectedPerson_ageMths_temp_{{$index}}">
+											<span class="field-name">Veuillez spécifier l’âge de l’enfant en mois</span></label> 
+											<input class="form-control age_validation_month_CPS minMths" type="number"
+												id="affectedPerson_ageMths_temp_{{$index}}"
+												name="affectedPerson_ageMths_temp_{{$index}}"
+												data-ng-model="affectedPerson.ageMths_temp" data-ng-disabled="isAutoFill"
+												min=0 max=36 onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row ">
+								<div class="col-md-12">
+									<fieldset class="chkbxrdio-grp">
+										<legend><span class="field-name">Genre</span></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstGendersF">
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													value="{{obj.id}}" checked data-radio-autofocus>
+												{{obj.name}}
+											</label>
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="$index == 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}"
+													data-ng-disabled="isAutoFill"
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="$index > 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+										</div>
+										</div>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
+											<span class="field-name">Qui a été blessé/impliqué dans l’incident</span>?
+										</label>
+										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
+											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
+											data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
+											<option value="">Select</option>
+											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+							<div class="">
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId != 0">
+									<fieldset class="chkbxrdio-grp">
+										<legend class="required"><span class="field-name">Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentTypeF">
+											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"  data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}" checked data-radio-autofocus>
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index == 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
+													data-rule-required="true" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index > 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+										</div>
+										</div>
+									</fieldset>
+								</div>
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId == 0">
+									<fieldset class="chkbxrdio-grp">
+										<legend class="required"><span class="field-name">Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentTypeF">
+											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId"  data-ng-if="affectedPerson.lkpIncidentTypeId == obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}" checked data-radio-autofocus>
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index == 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}"
+													data-rule-required="true" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpIncidentTypeId" data-ng-if="$index > 0 && affectedPerson.lkpIncidentTypeId != obj.id"
+													id="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpIncidentTypeId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+													onclick='angular.element(document.getElementById("person")).scope().populatePersonIncidentTypeByRadioBtn($(this).val(), "submission.lkpCaseSubtypeId",$(this).attr("name"))'
+													value="{{obj.id}}">
+												{{obj.name}}
+											</label>
+										</div>
+										</div>
+									</fieldset>
+								</div>
+								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
+									<div class="row col-md-12"><fieldset class="chkbxrdio-grp"></fieldset></div>
+									<div class="row col-md-12">
+		 								<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name">Quelle blessure la personne a-t-elle subie?</span>
+												<strong class="required">(obligatoire)</strong></legend>
+											<div class="radio">
+											<div class="row col-md-12" data-ng-repeat="obj in lstInjuryF">
+												<label for="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}">
+													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="affectedPerson.lkpInjuryTypeId == obj.id"
+														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+														value="{{obj.id}}" checked data-radio-autofocus data-ng-disabled="isAutoFill">
+													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="$index == 0 && affectedPerson.lkpInjuryTypeId != obj.id"
+														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+														data-ng-value="obj.id" data-ng-disabled="isAutoFill"
+														data-rule-required="true">
+													<input type="radio" data-ng-model="affectedPerson.lkpInjuryTypeId" data-ng-if="$index > 0 && affectedPerson.lkpInjuryTypeId != obj.id"
+														name="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpInjuryTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpInjuryTypeId")'
+														data-ng-value="obj.id" data-ng-disabled="isAutoFill"
+														>
+													{{obj.name}}
+												</label>
+											</div>
+											</div>
+										</fieldset>
+									</div>
+									<div class="row col-md-12">
+		 								<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name">Quel traitement la personne a-t-elle reçu?</span>
+												<strong class="required">(obligatoire)</strong></legend>
+											<div class="radio">
+												<div class="row col-md-12" data-ng-repeat="obj in lstTreatmentF">
+												<label for="affectedPerson_lkpTreatmentTypeId_{{$parent.$index}}_{{$index}}">
+													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" data-ng-if="affectedPerson.lkpTreatmentTypeId == obj.id"
+														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+														value="{{obj.id}}" checked data-radio-autofocus data-ng-disabled="isAutoFill">
+													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" data-ng-if="$index == 0 && affectedPerson.lkpTreatmentTypeId != obj.id"
+														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+														value="{{obj.id}}" data-rule-required="true" data-ng-disabled="isAutoFill">
+													<input type="radio" data-ng-model="affectedPerson.lkpTreatmentTypeId" data-ng-if="$index > 0 && affectedPerson.lkpTreatmentTypeId != obj.id"
+														name="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}" id="affectedPerson_lkpTreatmentTypeId_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpTreatmentTypeId")'
+														value="{{obj.id}}" data-ng-disabled="isAutoFill">
+													{{obj.name}}
+												</label>
+												</div>
+											</div>
+										</fieldset>
+									</div>
+									<div class="row col-md-12">
+								 		<fieldset class="chkbxrdio-grp">
+											<legend><span class="field-name">Quelle partie du corps a été affectée?</span> </legend>
+											<div class="row col-md-12 radio" data-ng-repeat="obj in lstBodyCategoryF">
+												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
+														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+														value="{{obj.id}}" checked data-radio-autofocus data-ng-disabled="isAutoFill">{{obj.name}}
+												</label>
+												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory != obj.id">
+													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory"  data-ng-disabled="isAutoFill"
+														name="affectedPerson_bodyCategory_{{$parent.$parent.$index}}" id="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePersonOtherTypeByRadioBtn($(this).val(), "lkpBodyCategory")'
+														value="{{obj.id}}">{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
+									<div class="row col-md-12">
+											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
+												<label for="affectedPerson_lkpBodyPartId_{{$index}}">
+													<span class="field-name">Veuillez indiquer la partie du corps principalement affectée:</span></label>
+													<select class="form-control" data-ng-disabled="isAutoFill"
+														id="affectedPerson_lkpBodyPartId_{{$index}}"
+														name="affectedPerson_lkpBodyPartId_{{$index}}"
+														data-ng-model="affectedPerson.lkpBodyPartId"
+														data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF">{{item.name}}</option>
+													</select>
+												<select class="form-control" data-ng-disabled="isAutoFill"
+													id="affectedPerson_lkpBodyPartId_{{$index}}"
+													name="affectedPerson_lkpBodyPartId_{{$index}}"
+													data-ng-model="affectedPerson.lkpBodyPartId"
+													data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true">{{item.name}}</option>
+												</select> 
+												<select class="form-control" data-ng-disabled="isAutoFill"
+													id="affectedPerson_lkpBodyPartId_{{$index}}"
+													name="affectedPerson_lkpBodyPartId_{{$index}}"
+													data-ng-model="affectedPerson.lkpBodyPartId"
+													data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true">{{item.name}}</option>
+												</select>
+											</div>
+									</div>
+								</div>
+								
+								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
+										<fieldset class="row col-md-12 chkbxrdio-grp">
+											<legend class="required"><span class="field-name">Veuillez choisir l’option ci-dessous qui décrit le mieux l’incident ?</span><strong class="required">(obligatoire)</strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstNoInjuryF">
+												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
+													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId" data-ng-disabled="isAutoFill"
+														id="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}" 
+														name="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}" required
+														value="{{obj.id}}" data-ng-checked="affectedPerson.lkpNoInjuryId == obj.id" >{{obj.name}}</label>
+											</div>
+										</fieldset>
+								</div>
+							</div>
+							<div class="row" data-ng-if="$index > 0">
+								<button type="button" data-ng-disabled="isAutoFill"
+										data-ng-click="deleteComponent('person', $index);"
+										onclick="return false;" 
+										data-ng-disabled="isAutoFill"
+										aria-controls="mid-screen"  data-ng-disabled="isAutoFill"
+										class="btn btn-sm btn-danger overlay-lnk" 
+										role="button">
+										fr_Remove Person # {{$index + 1}}
+								</button>
+							</div>
+						</div>
+					</fieldset>
+					<div class="row">
+						<div class="row col-md-12">
+							<button type="button" data-ng-disabled="isAutoFill"
+								id="affectedPerson_addPerson"
+								data-ng-if="!isAutoFill && affectedPersons.affectedPerson.length < 10"
+								class="next-step btn btn-primary pull-left bottom-space-10"
+								data-ng-click="addAffectedPerson()">fr_Add a Person</button>
+						</div>
+						<div class="row col-md-12">
+               		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
+						</div>
+						<div class="row col-md-12">
+							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="NEXT" data-ng-click="submitFormStep1()"/>
+						</div>
+						<div class="row col-md-12">
+							<input type="button" name="cancel-step" id="cancelStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Cancel" onclick="location.reload()"/>
+						</div>
+					</div>
+				</form>
+				</div>
+
+			</fieldset>
+			
+              <fieldset class="steps" data-ng-controller="prodigyStep2Ctrl">
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep2">2 of 4 <strong>fr_Product description</strong></legend>
+				<div id="product" class="wb-frmvld">
+					<h2>Décrivez le produit</h2>
+					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
+					accept-charset="UTF-8"  data-ng-submit="submitForm2()">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-group">
+									<label for="product_productBrandName" class="required">
+										<span class="field-name">Quelle est la marque et quel est le nom du produit</span>? 
+										<strong class="required">(obligatoire)</strong></label>
+									<input type="text" class="form-control word-wrap hidden-print" data-custom-autofocus
+										id="product_productBrandName" name="product_productBrandName" required data-ng-disabled="isAutoFill"
+										data-ng-model="product.productBrandName" size="100" maxlength="100">
+		                         	</input>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-sm-12">
+								<div class="form-group">
+									<label for="product_productDescription" class="required">
+										<span class="field-name">Décrivez le produit en détail (par exemple : couleur de l’emballage, avertissements sur l’étiquette) 
+										(maximum : 2000 caractères)</span> 
+										<strong class="required">(obligatoire)</strong></label><br>
+		
+									<p>
+										<small>Veuillez noter que vous pourrez téléverser des photos du produit dans la section suivante.</small>
+									</p>
+									<textarea class="form-control word-wrap hidden-print"
+										id="product_productDescription" data-msd-elastic
+										name="product_productDescription" data-ng-disabled="isAutoFill"
+										data-ng-model="product.productDescription" data-ng-trim="false" required
+										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
+		                           </textarea>
+									<div id="characterRemaining1">
+										<small>Caractères restants : <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} sur 2000</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} sur 2000</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} sur 2000</div>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="product_productDescription_txt" class="visible-print">{{product.productDescription}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-group">
+									<label for="product_modelNumber">
+										<span class="field-name">Numéros de série</span></label>
+									<input type="text" class="form-control word-wrap hidden-print"
+										id="product_modelNumber" name="product_modelNumber" data-ng-disabled="isAutoFill"
+										data-ng-model="product.modelNumber" size="50" maxlength="50">
+		                            </input>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="product_modelNumber_txt" class="visible-print">{{product.modelNumber}}</p>
+										</div>
+									</div>
+								</div>
+		
+							</div>
+						</div>
+
+						<div class="row">
+							<fieldset class="col-md-12 chkbxrdio-grp">
+								<legend class="required">
+									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage 
+									(tel que la certification du numéro de série par code à barres))</span>? <strong class="required">(obligatoire)</strong></legend>
+								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
+										<input type="radio"
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+											value="{{obj.id}}" checked data-radio-autofocus>
+											&nbsp;{{obj.name}}
+									</label>
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
+										<input type="radio"
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo1", $(this).attr("name"))'
+											value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo1">
+											&nbsp;{{obj.name}}
+									</label>
+								</div>
+								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="isAutoFill">
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
+										<input type="radio"
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo1")'
+											value="{{obj.id}}" checked disabled>
+											&nbsp;{{obj.name}}
+									</label>
+									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 != obj.id">
+										<input type="radio"
+											name="product_haveMoreProdInfo1" id="product_haveMoreProdInfo1_{{$index}}"
+											data-ng-model="product.haveMoreProdInfo1"
+											onclick='angular.element(document.getElementById("product_modelNumber")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo1", $(this).attr("name"))'
+											value="{{obj.id}}" disabled>
+											&nbsp;{{obj.name}}
+									</label>
+								</div>
+							</fieldset>
+						</div>
+
+						<div data-ng-if="product.haveMoreProdInfo1 == '1501'">
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="product_serialNumber">
+											<span class="field-name">Numéros de série</span>
+										</label> 
+										<input class="form-control" type="text" id="product_serialNumber" data-ng-disabled="isAutoFill"
+											name="product_serialNumber" data-ng-model="product.serialNumber"
+											maxlength="45" size="70" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="product_dateCode">
+											<span class="field-name">Codes de dates</span>
+										</label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="product_dateCode" name="product_dateCode" data-ng-disabled="isAutoFill"
+											data-ng-model="product.dateCode" size="50" maxlength="50"
+											>
+		                          		</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="product_dateCode_txt" class="visible-print">{{product.dateCode}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="product_upc">
+											<span class="field-name">Code universel de produit ou code à barres</span>
+										</label>
+										<input class="form-control" data-ng-disabled="isAutoFill"
+											type="text" id="product_upc" name="product_upc"
+											data-ng-model="product.upc" maxlength="20" size="50"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="product_certification">
+											<span class="field-name">Certifications et normes (par exemple : étiquettes CSA et ULC)</span>
+										</label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="product_certification" data-ng-disabled="isAutoFill"
+											name="product_certification" data-ng-model="product.certification"
+											size="50" maxlength="50">
+		                         		</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="product_certification_txt" class="visible-print">{{product.certification}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="product_batchNumber">
+											<span class="field-name">Numéro de lot</span>
+										</label>
+										<input class="form-control" type="text" id="product_batchNumber"
+											name="product_batchNumber" data-ng-model="product.batchNumber"
+											maxlength="45" size="70" data-ng-disabled="isAutoFill"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id="document">
+							<div data-common-documents-main-prdgy></div>
+						</div>
+						
+						<div class="row">
+							<div class="row col-md-12">
+               		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
+							</div>
+							<div class="row col-md-12">
+			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_PREVIOUS" data-ng-click="gotoPrevious2()"/>
+				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_NEXT" data-ng-click="submitFormStep2()"/>
+							</div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+							</div>
+						</div>
+
+					</form>
+				</div>
+              </fieldset>
+              <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 of 4 <strong>fr_Purchase details</strong></legend>
+				<div id="whereGotPrdct" class="wb-frmvld">
+					<h2>Comment vous êtes-vous procuré le produit?</h2>
+					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
+					accept-charset="UTF-8"  data-ng-submit="submitForm3()">
+						<div class="row">
+							<fieldset class="col-md-12 chkbxrdio-grp">
+								<legend class="required">
+									<span class="field-name required">Pouvez-vous nous fournir des renseignements sur comment vous vous êtes procuré le produit?</span>
+									<strong class="required">(obligatoire) </strong></legend>
+								<div class="radio" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
+								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
+									<input type="radio" data-ng-model="product.haveMoreProdInfo3"
+										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+										onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+										value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+								</label>
+								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 != obj.id">
+									<input type="radio" data-ng-model="product.haveMoreProdInfo3" data-ng-disabled="isAutoFill"
+										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+										onclick='angular.element(document.getElementById("product_productBrandName")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo3", $(this).attr("name"))'
+										value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo3">&nbsp;{{obj.name}}
+								</label>
+								</div>
+								<div class="radio" data-ng-repeat="obj in lstReleaseInfo" data-ng-if="isAutoFill">
+								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
+									<input type="radio" data-ng-model="product.haveMoreProdInfo3"
+										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+										onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo3")'
+										value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
+								</label>
+								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 != obj.id">
+									<input type="radio" data-ng-model="product.haveMoreProdInfo3"
+										name="product_haveMoreProdInfo3" id="product_haveMoreProdInfo3_{{$index}}"
+										onclick='angular.element(document.getElementById("product_productBrandName")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo3", $(this).attr("name"))'
+										value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
+								</label>
+								</div>
+							</fieldset>
+						</div>
+						<div data-ng-if="product.haveMoreProdInfo3 == 1501">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="whereGotPrdct_lkpContactContextId" class="required"><span
+											class="field-name">Comment le produit a-t-il été acheté?</span>
+											<strong class="required">(obligatoire)</strong></label> 
+										<select class="form-control" id="whereGotPrdct_lkpContactContextId"
+											name="whereGotPrdct_lkpContactContextId" data-ng-disabled="isAutoFill"
+											data-ng-model="whereGotPrdct.lkpContactContextId" data-ng-change="whereGotPrd()" required>
+											<option value=""></option>
+											<option data-ng-repeat="obj in lstPrdctFrmWhmConsumer" value="{{obj.id}}" data-ng-selected="{{whereGotPrdct.lkpContactContextId == obj.id}}">{{obj.name}}</option>
+										</select>
+									</div>
+								</div>
+								<div class="col-md-12">
+									<div class="col-md-12"
+										data-ng-if="whereGotPrdct.lkpContactContextId== 640905 || whereGotPrdct.lkpContactContextId== 640906">
+										<fieldset class="chkbxrdio-grp">
+											<legend class="required"><span class="field-name">Le produit a-t-il été acheté neuf ou usagé?</span> <strong class="required">(obligatoire) </strong></legend>
+											<div class="radio" data-ng-repeat="obj in lstProdNewUsed">
+												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
+													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
+														name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+														value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+												</label>
+												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd != obj.id">
+													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd"  data-ng-disabled="isAutoFill"
+														name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
+														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
+														value="{{obj.id}}" data-ng-required="product.haveMoreProdInfo3">&nbsp;{{obj.name}}
+												</label>
+											</div>
+										</fieldset>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_acquiredProductDate"><span
+											class="field-name">Quand avez-vous fait l’acquisition du produit (approximativement) ?</span><span class="datepicker-format">
+											(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+										</span></label> 
+										<input class="form-control maxDate" id="whereGotPrdct_acquiredProductDate"
+											name="whereGotPrdct_acquiredProductDate" data-ng-disabled="isAutoFill"
+											data-ng-model="whereGotPrdct.acquiredProductDate" data-hcform-datepicker
+											type="date" data-rule-dateISO="true"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+		
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_organizationName"><span
+											class="field-name">Nom du détaillant</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="whereGotPrdct_organizationName" data-ng-disabled="isAutoFill"
+											name="whereGotPrdct_organizationName"
+											data-ng-model="whereGotPrdct.organizationName" size="60"
+											maxlength="60">
+			                            </input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="whereGotPrdct_organizationName_txt"
+													class="visible-print">{{whereGotPrdct.organizationName}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_address"><span
+											class="field-name">Adresse (numéro civique et rue)</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="whereGotPrdct_address" data-msd-elastic data-ng-disabled="isAutoFill"
+											name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
+											size="100" maxlength="100">
+			                            </input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="whereGotPrdct_address_txt" class="visible-print">{{whereGotPrdct.address}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_city"><span
+											class="field-name">Ville</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="whereGotPrdct_city" name="whereGotPrdct_city"
+											data-ng-model="whereGotPrdct.city" size="50" data-ng-disabled="isAutoFill"
+											maxlength="50">
+	                         		    </input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="whereGotPrdct_city_txt" class="visible-print">{{whereGotPrdct.city}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_postalCode"><span
+											class="field-name">Code postal/ZIP</span></label> 
+										<input class="form-control" type="text" id="whereGotPrdct_postalCode"
+											name="whereGotPrdct_postalCode" data-ng-disabled="isAutoFill"
+											data-ng-model="whereGotPrdct.postalCode" maxlength="10"
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('whereGotPrdct')"/>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<fieldset class="chkbxrdio-grp">
+										<legend><span class="field-name">Pays</span></legend>
+										<div class="radio" data-ng-repeat="obj in lstCountries">
+											<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country == obj.id">
+												<input type="radio" data-ng-model="whereGotPrdct.country" 
+													name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
+													onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+													value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+											</label>
+											<label for="whereGotPrdct_country_{{$index}}" data-ng-if="whereGotPrdct.country != obj.id">
+												<input type="radio" data-ng-model="whereGotPrdct.country"  data-ng-disabled="isAutoFill"
+													name="whereGotPrdct_country" id="whereGotPrdct_country_{{$index}}"
+													onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.country")'
+													value="{{obj.id}}">&nbsp;{{obj.name}}
+											</label>
+										</div>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<div data-ng-show="whereGotPrdct.country=='Other'">
+											<label for="whereGotPrdct_region"><span class="field-name">fr_Please specify the country</span></label>
+											<input type="text" class="form-control word-wrap hidden-print"
+												id="whereGotPrdct_region" name="whereGotPrdct_region"
+												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
+												data-ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion');"
+												size="50" maxlength="50">
+	                            			</input>
+											<div class="panel panel-default visible-print">
+												<div class="panel-body">
+													<p id="whereGotPrdct_region_txt" class="visible-print">{{whereGotPrdct.region}}</p>
+												</div>
+											</div>
+										</div>
+										<div data-ng-show="whereGotPrdct.country == 'Canada'">
+											<label for="whereGotPrdct_lstProvince">
+												<span class="field-name">fr_Province/Territory</span></label>
+											<select class="form-control" id="whereGotPrdct_lstProvince"
+												name="whereGotPrdct_lstProvince" data-ng-disabled="isAutoFill"
+												data-ng-model="whereGotPrdct.lstProvince"
+												data-ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
+												<option value=""></option>
+												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstProvince == obj.id">{{obj.name}}</option>
+											</select>
+										</div>
+										<div data-ng-show="whereGotPrdct.country == 'United States'">
+											<label for="whereGotPrdct_lstState">
+												<span class="field-name">fr_State</span></label>
+											<select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
+												data-ng-model="whereGotPrdct.lstState" data-ng-disabled="isAutoFill"
+												data-ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
+												<option value=""></option>
+												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstState == obj.id">{{obj.name}}</option>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_website"><span
+											class="field-name">Site Web</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="whereGotPrdct_website" data-ng-disabled="isAutoFill"
+											name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
+											size="50" maxlength="50">
+	                             		</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="whereGotPrdct_website_txt" class="visible-print">{{whereGotPrdct.website}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_email"><span
+											class="field-name">Courriel</span></label>
+										<input type="email" data-ng-disabled="isAutoFill"
+											class="form-control word-wrap hidden-print"
+											id="whereGotPrdct_email"
+											name="whereGotPrdct_email" data-ng-model="whereGotPrdct.email"
+											size="50" maxlength="50">
+	                         			</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="whereGotPrdct_email_txt" class="visible-print">{{whereGotPrdct.email}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="whereGotPrdct_telephoneNumber"><span
+											class="field-name">Téléphone (incluant l’indicatif régional)</span></label> 
+										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
+											id="whereGotPrdct_telephoneNumber"
+											name="whereGotPrdct_telephoneNumber"
+											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
+											size="70" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<fieldset class="chkbxrdio-grp">
+							<legend class="required"><span class="field-name required">Des renseignements sur le fabricant du produit 
+							peuvent être trouvés sur l’étiquette de l’emballage ou ailleurs. Pouvez-vous fournir ces renseignements?</span>
+									<strong class="required">(obligatoire)</strong></legend>
+							<div class="radio" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
+							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
+								<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
+									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+									value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+							</label>
+							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 != obj.id">
+								<input type="radio" data-ng-model="product.haveMoreProdInfo2"
+									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo2", $(this).attr("name"))'
+									value="{{obj.id}}" data-ng-required="!product.haveMoreProdInfo2">&nbsp;{{obj.name}}
+							</label>
+							</div>
+							<div class="radio" data-ng-repeat="obj in lstReleaseInfo" data-ng-if="isAutoFill">
+							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 == obj.id">
+								<input type="radio" data-ng-model="product.haveMoreProdInfo2" 
+									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "product.haveMoreProdInfo2")'
+									value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
+							</label>
+							<label for="product_haveMoreProdInfo2_{{$index}}" data-ng-if="product.haveMoreProdInfo2 != obj.id">
+								<input type="radio" data-ng-model="product.haveMoreProdInfo2" data-ng-disabled="isAutoFill"
+									name="product_haveMoreProdInfo2" id="product_haveMoreProdInfo2_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populateYesNoRadioBtn($(this).val(), "product.haveMoreProdInfo2", $(this).attr("name"))'
+									value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+			
+						<div id="productLabel" data-ng-if="product.haveMoreProdInfo2 == 1501">
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="productLabel_organizationName"><span
+											class="field-name">Nom du fabricant</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											data-msd-elastic id="productLabel_organizationName"
+											name="productLabel_organizationName" data-ng-disabled="isAutoFill"
+											data-ng-model="productLabel.organizationName" size="60"
+											maxlength="60"
+											data-ng-change="copyText(productLabel.organizationName, 'productLabel_organizationName')">
+		                      			</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="productLabel_organizationName_txt"
+													class="visible-print">{{productLabel.organizationName}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="productLabel_address"><span
+											class="field-name">Adresse (numéro civique et rue)</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											data-msd-elastic id="productLabel_address"
+											name="productLabel_address" data-ng-model="productLabel.address"
+											size="100" maxlength="100" data-ng-disabled="isAutoFill"
+											data-ng-change="copyText(productLabel.address, 'productLabel_address')">
+		                     			</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="productLabel_address_txt" class="visible-print">{{productLabel.address}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="productLabel_city"><span class="field-name">Ville</span></label>
+										<input type="text" class="form-control word-wrap hidden-print" data-ng-disabled="isAutoFill"
+											data-msd-elastic id="productLabel_city" name="productLabel_city"
+											data-ng-model="productLabel.city" size="50" maxlength="50"
+											data-ng-change="copyText(productLabel.city, 'productLabel_city')">
+		                     			</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="productLabel_city_txt" class="visible-print">{{productLabel.city}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="productLabel_postalCode"><span
+											class="field-name">Code postal/ZIP</span></label> 
+										<input class="form-control" type="text" id="productLabel_postalCode"
+											name="productLabel_postalCode" data-ng-disabled="isAutoFill"
+											data-ng-model="productLabel.postalCode" maxlength="10"
+											onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('productLabel')"/>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<fieldset class="col-md-12 chkbxrdio-grp">
+									<legend><span class="field-name required">Pays</legend>
+									<div class="radio" data-ng-repeat="obj in lstCountriesF">
+										<label for="productLabel_country_{{$index}}" data-ng-if="obj.id == productLabel.country">
+											<input type="radio" data-ng-model="productLabel.country" 
+												name="productLabel_country" id="productLabel_country_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "productLabel.country")'
+												value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+										</label>
+										<label for="productLabel_country_{{$index}}" data-ng-if="obj.id != productLabel.country">
+											<input type="radio" data-ng-model="productLabel.country" data-ng-disabled="isAutoFill"
+												name="productLabel_country" id="productLabel_country_{{$index}}"
+												onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "productLabel.country")'
+												value="{{obj.id}}">&nbsp;{{obj.name}}
+										</label>
+									</div>
+								</fieldset>
+							</div>
+		
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<div data-ng-show="productLabel.country=='Other'">
+											<label for="productLabel_region">
+												<span class="field-name">fr_Please specify the country</span></label>
+											<input type="text" class="form-control word-wrap hidden-print"
+												id="productLabel_region" name="submitter_region"
+												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
+												data-ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion');"
+												size="50" maxlength="50">
+		                            		</input>
+											<div class="panel panel-default visible-print">
+												<div class="panel-body">
+													<p id="productLabel_region_txt" class="visible-print">{{productLabel.region}}</p>
+												</div>
+											</div>
+										</div>
+										<div data-ng-show="productLabel.country=='Canada'">
+											<label for="productLabel_lstProvince"><span
+												class="field-name">fr_Province/Territory</span></label> 
+												<select class="form-control" id="productLabel_lstProvince" data-ng-disabled="isAutoFill"
+													name="productLabel_lstProvince" data-ng-model="productLabel.lstProvince"
+													data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
+													<option value="">fr_Select Province or Territory</option>
+												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
+											</select>
+										</div>
+										<div data-ng-show="productLabel.country=='United States'">
+											<label for="productLabel_lstState"><span
+												class="field-name">fr_State</span></label> 
+											<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
+												data-ng-model="productLabel.lstState" data-ng-disabled="isAutoFill"
+												data-ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
+												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
+											</select>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="productLabel_website">
+											<span class="field-name">Site Web</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="productLabel_website" data-ng-disabled="isAutoFill"
+											name="productLabel_website" data-ng-model="productLabel.website"
+											size="50" maxlength="50">
+			                             </input>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="productLabel_website_txt" class="visible-print">{{productLabel.website}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="form-group">
+										<label for="productLabel_email"><span class="field-name">Courriel</span></label>
+										<input type="email" data-ng-disabled="isAutoFill"
+											class="form-control word-wrap hidden-print"
+											id="productLabel_email" name="productLabel_email"
+											data-ng-model="productLabel.email" size="50" maxlength="50">
+					                    </input>
+									</div>
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="productLabel_email_txt" class="visible-print">{{productLabel.email}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12 pull-left">
+									<div class="form-group">
+										<label for="productLabel_telephoneNumber">
+											<span class="field-name">Téléphone (incluant l’indicatif régional)</span>
+										</label> 
+										<input class="form-control" type="tel"
+											id="productLabel_telephoneNumber"
+											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
+											data-ng-model="productLabel.telephoneNumber" maxlength="50"
+											size="70" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+		 					<div class="col-md-12">
+		 					<fieldset class="chkbxrdio-grp">
+								<legend>
+									<span class="field-name">Avez-vous signalé cet incident au fabricant ou au détaillant?</span>
+								</legend>
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo" data-ng-if="!isAutoFill">
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+									</label>
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" data-ng-disabled="isAutoFill"
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}">&nbsp;{{obj.name}}
+									</label>
+								</div>
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo" data-ng-if="isAutoFill">
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
+									</label>
+									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId != obj.id">
+										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" data-ng-disabled="isAutoFill"
+											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpReportedIncidentId")'
+											value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
+									</label>
+								</div>
+							</fieldset>
+							</div>
+						</div>
+						<div class="row">
+							<div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
+	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">fr_Save as .hcxs file</a>
+							</div>
+							<div class="row col-md-12 bottom-space-10">
+				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="fr_PREVIOUS" data-ng-click="gotoPrevious3()"/>
+				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="fr_NEXT" data-ng-click="submitFormStep3()"/>
+							</div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep3" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+							</div>
+						</div>
+
+					</form>
+				</div>
+              </fieldset>
+              <fieldset class="steps" data-ng-controller="prodigyStep4Ctrl">
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep4">4 of 4 <strong>Contact</strong></legend>
+				<div id="Contact" class="wb-frmvld">
+					<h2>Comment pouvons-nous vous contacter</h2>
+					<p>N’hésitez pas à nous donner des renseignements sur vous. Il se peut que nous devions vous contacter pour obtenir 
+					plus de détails afin d’évaluer le(s) risque(s) du produit. Si vous choisissez de soumettre ce rapport de manière anonyme, 
+					nous ne serons pas en mesure de vous contacter. Si des renseignements supplémentaires sont nécessaires, il se peut que nous ne 
+					soyons pas en mesure de poursuivre l’évaluation de votre rapport.</p>
+					<form role="form" name="hcformStep4" action="#" method="post" id="hcformStep4"
+					accept-charset="UTF-8"  data-ng-submit="submitForm4()">
+						<div class="row">
+							<div class="col-md-12 pull-left">
+								<div class="form-group">
+									<label for="submitter_personName"><span
+										class="field-name">Nom</span></label>
+									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
+										id="submitter_personName" name="submitter_personName" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.personName" size="50" autocomplete="on"
+										maxlength="50">
+		                      		</input>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12 pull-left">
+								<div class="form-group">
+									<label for="submitter_email">
+										<span class="field-name">Courriel </span></label> 
+									<input class="form-control" type="email" id="submitter_email" data-ng-disabled="isAutoFill"
+										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
+										size="70" onkeypress="return noEnter(event)" autocomplete="on"/>
+								</div>
+							</div>
+							<div class="col-md-12 pull-left">
+								<div class="form-group">
+									<label for="submitter_telephoneNumber"><span
+										class="field-name">Téléphone (incluant l’indicatif régional) </span></label>
+									<input class="form-control" type="tel" id="submitter_telephoneNumber"
+										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
+										onkeypress="return noEnter(event)" autocomplete="on"/>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12 pull-left">
+								<div class="form-group">
+									<label for="submitter_postalCode"><span
+										class="field-name">Code postal/ZIP</span></label> 
+									<input class="form-control" type="text" id="submitter_postalCode"
+										name="submitter_postalCode" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="on"
+										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<fieldset class="col-md-12 chkbxrdio-grp">
+								<legend><span class="field-name">Pays</span></legend>
+								<div class="radio" data-ng-repeat="obj in lstCountriesF" data-ng-if="!isAutoFill">
+								
+									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
+										<input type="radio" data-ng-model="submitter.country" 
+											name="submitter_country" id="submitter_country_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+											value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+									</label>
+									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
+										<input type="radio" data-ng-model="submitter.country"
+											name="submitter_country" id="submitter_country_{{$index}}"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
+											value="{{obj.id}}">&nbsp;{{obj.name}}
+									</label>
+								</div>
+								<div class="radio" data-ng-repeat="obj in lstCountries" data-ng-if="isAutoFill">
+									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
+										<input type="radio" data-ng-model="submitter.country" 
+											name="submitter_country" id="submitter_country_{{$index}}"
+											value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
+									</label>
+									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
+										<input type="radio" data-ng-model="submitter.country"
+											name="submitter_country" id="submitter_country_{{$index}}"
+											value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
+									</label>
+								</div>
+							</fieldset>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-group">
+									<div data-ng-show="submitter.country=='Other'">
+										<label for="submitter_region"><span class="field-name">fr_Please specify the country</span></label>
+										<input type="text" class="form-control word-wrap hidden-print"
+											id="submitter_region" name="submitter_region"
+											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
+											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
+											size="50" maxlength="50">
+		                            	</input>
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+		
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-group">
+		
+									<div data-ng-show="submitter.country=='Canada'">
+										<label for="submitter_lstProvince"><span
+											class="field-name">fr_Province/Territory</span></label> 
+										<select class="form-control" data-ng-disabled="isAutoFill"
+											id="submitter_lstProvince" name="submitter_lstProvince"
+											data-ng-model="submitter.lstProvince"
+											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+											<option value="">fr_Select Province or Territory</option>
+											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
+										</select>
+									</div>
+									<div data-ng-show="submitter.country=='United States'">
+										<label for="submitter_lstState"><span class="field-name">State</span></label>
+										<select class="form-control" id="submitter_lstState" data-ng-disabled="isAutoFill"
+											name="submitter_lstState" data-ng-model="submitter.lstState"
+											data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+											<option value="">fr_Select State</option>
+											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
+										</select>
+									</div>
+								</div>
+							</div>
+						</div>
+	 					<div class="row col-md-12">
+	 					<fieldset class="chkbxrdio-grp">
+							<legend><span class="field-name">Comment avez-vous eu connaissance des rapports d’incidents concernant les produits de consommation?</span></legend>
+							<div class="radio" data-ng-repeat="obj in lstAwareProgramsF" data-ng-if="!isAutoFill">
+							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
+								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
+									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+									value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
+							</label>
+							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId != obj.id">
+								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" data-ng-disabled="isAutoFill"
+									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+									onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "admin.lkpHowAwareIncdtId")'
+									value="{{obj.id}}">&nbsp;{{obj.name}}
+							</label>
+							</div>
+							<div class="radio" data-ng-repeat="obj in lstAwarePrograms" data-ng-if="isAutoFill">
+							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
+								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
+									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+									value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
+							</label>
+							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId != obj.id">
+								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId"
+									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
+									value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+						</div>
+						<div class="row col-md-12">
+							<h2> Énoncé de confidentialité </h2>
+						</div>
+						<div class="row col-md-12">
+						  <div class="card card-body">
+			    			<div>
+								<fieldset class="chkbxrdio-grp">
+									<legend class="required">
+										<span class="field-name">J’autorise Santé Canada à communiquer mes renseignements personnels à une 
+										personne ou à un gouvernement qui exerce des fonctions liées à la protection de la santé ou de la 
+										sécurité humaine et/ou au fournisseur du produit afin qu’ils puissent évaluer cet incident.</span> 
+											<strong class="required">(obligatoire)</strong>
+									</legend>
+									<div class="radio" data-ng-repeat="item in lstReleaseInfo" data-ng-if="!isAutoFill">
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}" checked data-radio-autofocus>
+											{{item.name}}
+										</label> 
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}">
+											{{item.name}}
+										</label> 
+									</div>
+									<div class="radio" data-ng-repeat="item in lstReleaseInfo" data-ng-if="isAutoFill">
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
+											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}" checked disabled>
+											{{item.name}}
+										</label> 
+										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId != item.id">
+											<input type="radio" data-ng-model="submitter.lkpPersonalInfoReleaseId"
+											id="submitter_lkpPersonalInfoReleaseId_{{$index}}" name="submitter_lkpPersonalInfoReleaseId"
+											value="{{item.id}}" disabled>
+											{{item.name}}
+										</label> 
+									</div>
+								</fieldset>
+							</div>
+							<details class="row myq-info alert alert-info small" open>
+								<summary>
+									<h3 id="privacyNotice"> Énoncé de confidentialité </h3>
+								</summary>
+							<div class="form-group" role="contentinfo">
+								<p>
+									<small>En vertu de la <abbr title="Canada Consumer Product Safety Act ">LCSPC</abbr>
+										les fabricants, importateurs et vendeurs d’un produit de consommation à des fins 
+										commerciales sont tenus de fournir des renseignements concernant tout incident lié 
+										à ce produit. Ces renseignements sont recueillis dans le but d’évaluer et d’atténuer 
+										les risques que présentent les produits de consommation pour la santé ou la sécurité 
+										humaines. Le non-respect des dispositions de la LCSPC peut entraîner des poursuites judiciaires.
+									</small>
+								</p>
+								<p>
+									<small>Certains des renseignements demandés peuvent être des renseignements personnels 
+									tels que définis conformément à la Loi sur la protection des renseignements personnels. 
+									Les renseignements personnels sollicités dans cette demande sont recueillis en vertu de 
+									la Loi sur le ministère de la Santé dans le but de soutenir un large éventail d’activités 
+									de Santé Canada en matière de promotion et de préservation de la santé, y compris la surveillance des tendances.
+									</small>
+								</p>
+								<p>
+									<small>Les renseignements personnels que vous fournissez sont protégés en vertu des dispositions 
+									de la Loi sur la protection des renseignements personnels, qui autorise également la divulgation 
+									de renseignements personnels dans certaines circonstances. La Loi sur la protection des renseignements 
+									personnels vous confère le droit d’accéder à vos renseignements personnels et/ou de les corriger. 
+									Les renseignements personnels et leur utilisation sont décrits dans Info Source sous le Fichier 
+									de renseignements personnels ordinaire intitulé : « Système de déclaration des incidents » (HC PPU 088).
+									</small>
+								</p>
+							</div>
+							</details>
+						  </div>
+						</div>
+						<div class="row">
+							<div class="row col-md-12">
+              			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">fr_Save as .hcxs file</a>
+				            </div>
+							<div class="row col-md-12">
+				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_PREVIOUS" data-ng-click="gotoPrevious4()"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_SUBMIT" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_NEXT" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
+				            </div>
+							<div class="row col-md-12">
+								<input type="button" name="cancel-step" id="cancelStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+							</div>
+						</div>
+					</form>
+				</div>
+				
+              </fieldset>
+              <fieldset class="steps">
+               	<legend class=""><h2> fr_Thank you, your report was successfully submitted. </h2></legend>
+                <div class="row">
+                	<div class="col-md-12">
+                		<div><b>fr_Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
+                		<div><b>fr_Case Number:		  </b><span>{{form.assignCaseNo}}</span></div>
+                		<div><b>fr_Submission Number:    </b><span>{{form.submissionNo}}</span></div>
+                	</div>
+                </div>
+                <div class="row">
+                	<div class="row col-md-12"><br/></div>
+                	<div class="row col-md-12">
+	                	<p><strong>fr_Download a copy of your report</strong></p>
+	                </div>
+	                <div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
+           				<p class="col-md-12 small bottom-space-10">fr_Download the .hcxs of your report if you want to update your report in the future</p>
+           				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">fr_Save as .hcxs file</a></p>
+                	</div>
+                	<div class="row col-md-12"><br/></div>
+                	<div class="row col-md-12">
+                		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">fr_Save as pdf</a></p>
+                	</div>
+                </div>
+              </fieldset>
+		</div>
+
+
+	</div>
+
+	<div id="def-preFooter">
+	</div>
+	<!-- Write closure template --> 
+	<script type="text/javascript">
+		var defPreFooter = document.getElementById("def-preFooter");
+		defPreFooter.outerHTML = wet.builder.preFooter({
+			cdnEnv : "prod",
+			dateModified : "2021-12-08"
+		});
+	</script> 
+	
+<section id="mid-screen" class="mfp-hide modal-dialog modal-content overlay-def" aria-hidden="true" style="height:260px;width:300px;">
+<header class="modal-header">
+<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+</header>
+<div class="modal-body">
+	<p>{{deleteComponentMsg}}</p>
+</div>
+<div class="modal-footer" style="border: 0px;">
+	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" title="No" style="background:#335075">No
+	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
+	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
+	<span class="wb-inv">Yes</span></button>
+</div>
+</section>
+
+<div class="mfp-content">
+		<section id="alertPopup"
+			class="mfp-hide modal-dialog modal-content overlay-def">
+			<header class="modal-header">
+				<h2 class="modal-title" id="alertPopupHeader">{{informationBoxTitle}}</h2>
+			</header>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
+			</div>
+			<div class="modal-footer">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
+					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
+					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
+				</button>
+			</div>
+		</section>
+</div>
+	
+</main>
+
+	<div id="def-footer"></div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
+	<script
+		src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.2/js/bootstrap.min.js"></script>
+	<script
+		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/environment.js"></script>
+	<script src="js/commonCtrl.js"></script>
+	<script src="js/prodigyCtrl.js"></script>
+<!-- 	<script src="js/prodigyStep1Ctrl.js"></script> -->
+	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+	<script src="js/fileUpload/angular-file-upload.min.js"></script>
+	<script src="js/elastic/elastic.js"></script>
+	<script src="js/initialProgressBar.js"></script>
+	<script>
+	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
+ 		validateMaxDate('maxDate', 'This date can not be in the future');
+// 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
+	});
+	
+	function focusOnElement(id){
+			console.log("id: " + id);
+			if($('#'+id).length == 0 ){
+				setTimeout(waitingElementAvailable(id), 300);
+			} else {
+				setTimeout(function(){$('#'+id).focus();}, 20);
+			}
+		}
+		function waitingElementAvailable(id){
+			setTimeout(focusOnElement(id), 200);
+		}
+	</script>
+	<!--<![endif]-->
+	<!--[if lt IE 9]>
+<script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
+<![endif]-->
+</body>
+</html>
+			
