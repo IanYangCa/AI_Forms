@@ -20,6 +20,8 @@ function initialProgressBar() {
 
 };
 function gotoNext() {
+	var lang = $("html").attr("lang");
+	var COMPLETED = lang == 'fr'? 'complété' : 'completed'
 	var current = -1; 
 	$(".prgs_steps>li").each(function(index,element){
 		var temp = $(element).attr("aria-current");
@@ -35,9 +37,9 @@ function gotoNext() {
 	var temp = $($("ul.prgs_steps>li")[current]).find("span.sr-only");
 	if(temp.length == 0){
 		var tempChild = $($("ul.prgs_steps>li")[current]);
-		tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+		tempChild.html(tempChild.html() + '<span class="sr-only">' + COMPLETED + '</span>');
 	} else {
-		temp.html('<span class="sr-only">completed</span>')
+		temp.html('<span class="sr-only">' + COMPLETED + '</span>')
 	}
 	$($("ul.prgs_steps>li")[current+1]).removeClass("complete");
 	$($("ul.prgs_steps>li")[current+1]).addClass("active");
@@ -61,6 +63,8 @@ function gotoNext() {
 	});
 }
 function gotoPrevious(){
+	var lang = $("html").attr("lang");
+	var NOT_COMPLETED = lang == 'fr'? 'non complété' : 'not completed'
 	var current = -1; 
 	$(".prgs_steps>li").each(function(index,element){
 		var temp = $(element).attr("aria-current");
@@ -73,9 +77,9 @@ function gotoPrevious(){
 	var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
 	if(temp.length == 0){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
-		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+		tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	} else {
-		temp.html('<span class="sr-only">not completed</span>');
+		temp.html('<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	}
 
  	$($("ul.prgs_steps>li")[current-1]).removeClass("complete");
@@ -84,9 +88,9 @@ function gotoPrevious(){
 	var temp = $($("ul.prgs_steps>li")[current-1]).find("a>span");
 	if(temp.length == 0){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
-		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+		tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	} else {
-		temp.html('<span class="sr-only">not completed</span>');
+		temp.html('<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	}
 
  	currentGfgStep = $($("fieldset.steps")[current]);
@@ -152,15 +156,18 @@ function validateForm(which){
 }
 
 function activeProgressIcon(current, next, scope){
+	var lang = $("html").attr("lang");
+	var COMPLETED = lang == 'fr'? 'complété' : 'completed'
+	var NOT_COMPLETED = lang == 'fr'? 'non complété' : 'not completed'
  		$($("ul.prgs_steps>li")[current]).removeClass("active");
  		$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
  		$($("ul.prgs_steps>li")[current]).addClass("complete");
  		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
  		if(temp.length == 0){
  			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
- 			tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+ 			tempChild.html(tempChild.html() + '<span class="sr-only">' + COMPLETED + '</span>');
  		} else {
- 			temp.html('<span class="sr-only">completed</span>')
+ 			temp.html('<span class="sr-only">' + COMPLETED + '</span>')
  		}
  	 	$($("ul.prgs_steps>li")[next]).removeClass("complete");
  		$($("ul.prgs_steps>li")[next]).addClass("active");
@@ -168,25 +175,31 @@ function activeProgressIcon(current, next, scope){
  		var temp = $($("ul.prgs_steps>li")[next]).find("a>span");
  		if(temp.length == 0){
  			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
- 			tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+ 			tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED + '</span>');
  		} else {
- 			temp.html('<span class="sr-only">not completed</span>')
+ 			temp.html('<span class="sr-only">' + NOT_COMPLETED + '</span>')
  		}
 }
 function activePrgrsBarIcon(active){
+	var lang = $("html").attr("lang");
+	var COMPLETED = lang == 'fr'? 'complété' : 'completed'
+	var NOT_COMPLETED = lang == 'fr'? 'non complété' : 'not completed'
  	$($("ul.prgs_steps>li")[active]).removeClass("complete");
 	$($("ul.prgs_steps>li")[active]).addClass("active");
 	$($("ul.prgs_steps>li")[active]).attr("aria-current","true");
 	var temp = $($("ul.prgs_steps>li")[active]).find("a>span");
 	if(temp.length == 0){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
-		tempChild.html(tempChild.html() + '<span class="sr-only">not completed</span>');
+		tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED + '</span>');
 	} else {
-		temp.html('<span class="sr-only">not completed</span>')
+		temp.html('<span class="sr-only">' + NOT_COMPLETED + '</span>')
 	}
 }
 
 function showHideStep(show, hide,scope){
+	var lang = $("html").attr("lang");
+	var COMPLETED = lang == 'fr'? 'complété' : 'completed'
+	var NOT_COMPLETED = lang == 'fr'? 'non complété' : 'not completed'
 	var step = scope.$parent['step' + (hide + 1)];
 	if(step == undefined){
 		step = scope['step' + (hide + 1)];
@@ -216,9 +229,9 @@ function showHideStep(show, hide,scope){
 	 		var temp = $($("ul.prgs_steps>li")[current]).find("a>span");
 	 		if(temp.length == 0){
 	 			var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
-	 			tempChild.html(tempChild.html() + '<span class="sr-only">completed</span>');
+	 			tempChild.html(tempChild.html() + '<span class="sr-only">' + COMPLETED + '</span>');
 	 		} else {
-	 			temp.html('<span class="sr-only">completed</span>')
+	 			temp.html('<span class="sr-only">' + COMPLETED + '</span>')
 	 		}
 			currentGfgStep = $($("fieldset.steps")[hide+1]);
 			currentGfgStep.animate({ opacity: 0 }, {

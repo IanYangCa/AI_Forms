@@ -25,11 +25,11 @@
 <meta name="dcterms.title"
 	content="Formulaire de rapport d’incident concernant un produit de consommation" />
 <meta name="dcterms.description"
-	content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic, pest management and recreational products" />
+	content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />
 <meta name="dcterms.subject"
-	content="Product safety; Consumer products; Consumer protection; Dangerous products; Complaints; Cosmetics; Adverse effects" />
+	content="Produit de consommation; Protection du consommateur; Produit dangereux; Plainte; Sécurité des produits; Cosmétiques; Effet indésirable" />
 <meta name="dcterms.creator"
-	content="Government of Canada, Health Canada, Healthy Environments and Consumer Safety Branch, Consumer Product Safety Directorate" />
+	content="Gouvernement du Canada, Santé Canada, Direction générale de la santé environnementale et de la sécurité des consommateurs, Direction de la sécurité des produits de consommation" />
 <meta name="dcterms.language" title="ISO639-2" content="eng" />
 <meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
 <meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
@@ -138,7 +138,7 @@
                     </div>
 				</div>
 				<div class="col-md-1">
-					<input type="submit" name="next-step" id="nextStep0" class="next-step btn btn-primary" value="NEXT" data-ng-click="submitStart()"/>
+					<input type="submit" name="next-step" id="nextStep0" class="next-step btn btn-primary" value="Suivant" data-ng-click="submitStart()"/>
 				</div>
 			</div>
 
@@ -149,20 +149,20 @@
 <nav aria-label="progress" class="step-indicator">
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
-				<span class="sr-only">step 1 of 4</span>
-	            Que s’est-il passé?<span class="sr-only">not completed</span>
+				<span class="sr-only">Étape 1 de 4</span>
+	            Que s’est-il passé?<span class="sr-only">non complété</span>
           </li>
           <li>
-				<span class="sr-only">step 2 of 4</span>
-    	        Product description<span class="sr-only">not completed</span>
+				<span class="sr-only">Étape 2 de 4</span>
+    	        Description du produit<span class="sr-only">non complété</span>
           </li>
           <li>
-				<span class="sr-only">step 3 of 4</span>
-	            Purchase details<span class="sr-only">not completed</span>
+				<span class="sr-only">Étape 3 de 4</span>
+	            Détails sur l’achat<span class="sr-only">non complété</span>
           </li>
           <li>
-				<span class="sr-only">step 4 of 4</span>
-	            Contact information<span class="sr-only">not completed</span>
+				<span class="sr-only">Étape 4 de 4</span>
+	            Coordonnées<span class="sr-only">non complété</span>
           </li>
 <!--           <li> -->
 <!-- 				<span class="sr-only">submitted</span> -->
@@ -486,7 +486,7 @@
 										aria-controls="mid-screen"  data-ng-disabled="isAutoFill"
 										class="btn btn-sm btn-danger overlay-lnk" 
 										role="button">
-										fr_Remove Person # {{$index + 1}}
+										Supprimer une personne # {{$index + 1}}
 								</button>
 							</div>
 						</div>
@@ -497,16 +497,16 @@
 								id="affectedPerson_addPerson"
 								data-ng-if="!isAutoFill && affectedPersons.affectedPerson.length < 10"
 								class="next-step btn btn-primary pull-left bottom-space-10"
-								data-ng-click="addAffectedPerson()">fr_Add a Person</button>
+								data-ng-click="addAffectedPerson()">Ajouter une personne </button>
 						</div>
 						<div class="row col-md-12">
-               		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">fr_Save as .hcxs file</a>
+               		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 						</div>
 						<div class="row col-md-12">
-							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_NEXT" data-ng-click="submitFormStep1()"/>
+							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep1()"/>
 						</div>
 						<div class="row col-md-12">
-							<input type="button" name="cancel-step" id="cancelStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+							<input type="button" name="cancel-step" id="cancelStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 						</div>
 					</div>
 				</form>
@@ -717,14 +717,14 @@
 						
 						<div class="row">
 							<div class="row col-md-12">
-               		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">fr_Save as .hcxs file</a>
+               		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 							</div>
 							<div class="row col-md-12">
-			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_PREVIOUS" data-ng-click="gotoPrevious2()"/>
-				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_NEXT" data-ng-click="submitFormStep2()"/>
+			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="Précédent" data-ng-click="gotoPrevious2()"/>
+				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep2()"/>
 							</div>
 							<div class="row col-md-12">
-								<input type="button" name="cancel-step" id="cancelStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+								<input type="button" name="cancel-step" id="cancelStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 							</div>
 						</div>
 
@@ -1228,7 +1228,7 @@
 								<legend>
 									<span class="field-name">Avez-vous signalé cet incident au fabricant ou au détaillant?</span>
 								</legend>
-								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo" data-ng-if="!isAutoFill">
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedToF" data-ng-if="!isAutoFill">
 									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
 										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
@@ -1261,14 +1261,14 @@
 						</div>
 						<div class="row">
 							<div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
-	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">fr_Save as .hcxs file</a>
+	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Sauvegarder le fichier .hcxs</a>
 							</div>
 							<div class="row col-md-12 bottom-space-10">
-				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="fr_PREVIOUS" data-ng-click="gotoPrevious3()"/>
-				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="fr_NEXT" data-ng-click="submitFormStep3()"/>
+				                 <input type="button" name="previous-step" class="next-step btn btn-primary pull-left" value="Précédent" data-ng-click="gotoPrevious3()"/>
+				                 <input type="submit" name="next-step"  id="nextStep3" class="next-step btn btn-primary pull-left" value="Suivant" data-ng-click="submitFormStep3()"/>
 							</div>
 							<div class="row col-md-12">
-								<input type="button" name="cancel-step" id="cancelStep3" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+								<input type="button" name="cancel-step" id="cancelStep3" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 							</div>
 						</div>
 
@@ -1524,15 +1524,15 @@
 						</div>
 						<div class="row">
 							<div class="row col-md-12">
-              			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">fr_Save as .hcxs file</a>
+              			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 				            </div>
 							<div class="row col-md-12">
-				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_PREVIOUS" data-ng-click="gotoPrevious4()"/>
-				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_SUBMIT" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
-				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_NEXT" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
+				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="Précédent" data-ng-click="gotoPrevious4()"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Soumettre" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
 				            </div>
 							<div class="row col-md-12">
-								<input type="button" name="cancel-step" id="cancelStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="fr_Cancel" onclick="location.reload()"/>
+								<input type="button" name="cancel-step" id="cancelStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 							</div>
 						</div>
 					</form>
@@ -1555,11 +1555,11 @@
 	                </div>
 	                <div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
            				<p class="col-md-12 small bottom-space-10">fr_Download the .hcxs of your report if you want to update your report in the future</p>
-           				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">fr_Save as .hcxs file</a></p>
+           				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Sauvegarder le fichier .hcxs</a></p>
                 	</div>
                 	<div class="row col-md-12"><br/></div>
                 	<div class="row col-md-12">
-                		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">fr_Save as pdf</a></p>
+                		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">Sauvegarder le fichier .pdf</a></p>
                 	</div>
                 </div>
               </fieldset>
