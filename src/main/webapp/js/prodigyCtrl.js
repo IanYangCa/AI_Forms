@@ -160,11 +160,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 	$scope.delmsgTxtBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
 	$scope.stepTitle = "";
-	$scope.stepTitle1 = $scope.language == 'fr'? "fr-note" : "What happened - ";
-	$scope.stepTitle2 = $scope.language == 'fr'? "fr-note" : "Product description - ";
-	$scope.stepTitle3 = $scope.language == 'fr'? "fr-note" : "Purchase details - ";
-	$scope.stepTitle4 = $scope.language == 'fr'? "fr-note" : "Contact information - ";
-	$scope.stepTitle5 = $scope.language == 'fr'? "fr-note" : "Submit - ";
+	$scope.stepTitle1 = $scope.language == 'fr'? "Que s’est-il passé - " : "What happened - ";
+	$scope.stepTitle2 = $scope.language == 'fr'? "Description du produit - " : "Product description - ";
+	$scope.stepTitle3 = $scope.language == 'fr'? "Détails sur l’achat - " : "Purchase details - ";
+	$scope.stepTitle4 = $scope.language == 'fr'? "Coordonnées - " : "Contact information - ";
+	$scope.stepTitle5 = $scope.language == 'fr'? "Soumettre - " : "Submit - ";
 
 	$scope.report = {};
 	$scope.submission={};
