@@ -25,11 +25,11 @@
 <meta name="dcterms.title"
 	content="Formulaire de rapport d’incident concernant un produit de consommation" />
 <meta name="dcterms.description"
-	content="Health Canada's role in consumer product safety; links to health risk and safety hazard information, research, reports, advisories, recalls, safety testing, and legislation with topical content related to children's, household, cosmetic, pest management and recreational products" />
+	content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />
 <meta name="dcterms.subject"
-	content="Product safety; Consumer products; Consumer protection; Dangerous products; Complaints; Cosmetics; Adverse effects" />
+	content="Produit de consommation; Protection du consommateur; Produit dangereux; Plainte; Sécurité des produits; Cosmétiques; Effet indésirable" />
 <meta name="dcterms.creator"
-	content="Government of Canada, Health Canada, Healthy Environments and Consumer Safety Branch, Consumer Product Safety Directorate" />
+	content="Gouvernement du Canada, Santé Canada, Direction générale de la santé environnementale et de la sécurité des consommateurs, Direction de la sécurité des produits de consommation" />
 <meta name="dcterms.language" title="ISO639-2" content="eng" />
 <meta name="dcterms.issued" title="W3CDTF" content="2021-08-31" />
 <meta name="dcterms.modified" title="W3CDTF" content="2021-05-16" />
@@ -138,7 +138,7 @@
                     </div>
 				</div>
 				<div class="col-md-1">
-					<input type="submit" name="next-step" id="nextStep0" class="next-step btn btn-primary" value="NEXT" data-ng-click="submitStart()"/>
+					<input type="submit" name="next-step" id="nextStep0" class="next-step btn btn-primary" value="fr_NEXT" data-ng-click="submitStart()"/>
 				</div>
 			</div>
 
@@ -1228,7 +1228,7 @@
 								<legend>
 									<span class="field-name">Avez-vous signalé cet incident au fabricant ou au détaillant?</span>
 								</legend>
-								<div class="radio" data-ng-repeat="obj in lstIncidentReportedTo" data-ng-if="!isAutoFill">
+								<div class="radio" data-ng-repeat="obj in lstIncidentReportedToF" data-ng-if="!isAutoFill">
 									<label for="admin_lkpReportedIncidentId_{{$index}}" data-ng-if="admin.lkpReportedIncidentId == obj.id">
 										<input type="radio" data-ng-model="admin.lkpReportedIncidentId" 
 											name="admin_lkpReportedIncidentId" id="admin_lkpReportedIncidentId_{{$index}}"
