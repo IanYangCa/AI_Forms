@@ -1428,7 +1428,7 @@
 									value="{{obj.id}}">&nbsp;{{obj.name}}
 							</label>
 							</div>
-							<div class="radio" data-ng-repeat="obj in lstAwarePrograms" data-ng-if="isAutoFill">
+							<div class="radio" data-ng-repeat="obj in lstAwareProgramsF" data-ng-if="isAutoFill">
 							<label for="admin_lkpHowAwareIncdtId_{{$index}}" data-ng-if="admin.lkpHowAwareIncdtId == obj.id">
 								<input type="radio" data-ng-model="admin.lkpHowAwareIncdtId" 
 									name="admin_lkpHowAwareIncdtId" id="admin_lkpHowAwareIncdtId_{{$index}}"
@@ -1455,7 +1455,7 @@
 										sécurité humaine et/ou au fournisseur du produit afin qu’ils puissent évaluer cet incident.</span> 
 											<strong class="required">(obligatoire)</strong>
 									</legend>
-									<div class="radio" data-ng-repeat="item in lstReleaseInfo" data-ng-if="!isAutoFill">
+									<div class="radio" data-ng-repeat="item in lstReleaseInfoF" data-ng-if="!isAutoFill">
 										<label for="submitter_lkpPersonalInfoReleaseId_{{$index}}" data-ng-if="submitter.lkpPersonalInfoReleaseId==item.id">
 											<input type="radio" required="required" data-ng-model="submitter.lkpPersonalInfoReleaseId"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.lkpPersonalInfoReleaseId")'
