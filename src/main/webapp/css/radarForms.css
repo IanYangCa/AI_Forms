@@ -181,7 +181,7 @@ textarea.form-control {
 
 * {
 	margin: 0;
-	padding: 0
+	/* padding: 0 */
 }
 
 html {
