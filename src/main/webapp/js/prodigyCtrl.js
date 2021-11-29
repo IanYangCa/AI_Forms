@@ -122,6 +122,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.selectProgramText= "Select Document Type";
 					$scope.submitTitle = "fr_Submit report";
 					$scope.submitMsg = "fr_Do you want submit your report ?";
+					$scope.chooseFileUpload="Choisir un fichier";
 
 				}
 			}

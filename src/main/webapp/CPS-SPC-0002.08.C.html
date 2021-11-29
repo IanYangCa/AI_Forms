@@ -85,7 +85,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommationm</h1>
+	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommation</h1>
 	<p class="small"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
 	<div class="alert alert-danger">
 		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données.</p>
@@ -93,7 +93,7 @@
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
 		<div id="updateNotice" class="alert alert-info small hide">
 			<p>"Mettre à jour un rapport"</p>
-				<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de dossier du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
+				<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de cas du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
 				<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
 		</div>
 		<div id="viewNotice" class="alert alert-info small hide">
@@ -129,7 +129,7 @@
 				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
 						<label for="report_caseNo" class="required">
-							<span class="field-name">Numéro de dossier (p. ex. 2021-000001)</span>
+							<span class="field-name">Numéro de cas (p. ex. 2021-000001)</span>
 							<strong class="required">(numéro de cas OU fichier .hcxs requis, ou les deux)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
@@ -1544,7 +1544,7 @@
                 <div class="row">
                 	<div class="col-md-12">
                 		<div><b>fr_Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
-                		<div><b>Numéro de dossier:	  </b><span>{{form.assignCaseNo}}</span></div>
+                		<div><b>Numéro de cas:	  </b><span>{{form.assignCaseNo}}</span></div>
                 		<div><b>fr_Submission Number:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
