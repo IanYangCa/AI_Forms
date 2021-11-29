@@ -1274,6 +1274,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.alertCloseBtnDesc = "Close window";
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
+					$scope.chooseFileUpload="Choose file";
 
 				}
 				else if (language=='fr')
@@ -1396,6 +1397,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.alertCloseBtnDesc = "Fermer la fenêtre";
 				$scope.fileUploadButtonText = "Naviguer...";
 				$scope.selectProgramText= "Sélectionnez un type de document";
+				$scope.chooseFileUpload="Choisir fichier";
+
 				}
 				$scope.claimIndex = -1;
 	   		}
@@ -1945,6 +1948,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
 								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
+								||  scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") > -1
 						)){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
@@ -2016,7 +2020,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						//Use fileReader to read as a dataURL
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
 								|| scope.formIdentifierVal.indexOf('HCE-ESC') > -1
-								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1)
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') > -1
+								)
 							){
 							scope.documentBoxTitle = "Confirmation";
 							scope.alertMsgs = [fileUploadSuccessMsg];
@@ -2034,6 +2040,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
 								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
+								||  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') > -1
 						)){
 							scope.documentBoxTitle = scope.language == 'fr' ? "Avertissement" : "Warning";
 							scope.alertMsgs =[ '<p>' + scope.fileUploadFailed + '</p>'];
@@ -2549,7 +2556,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								){
-    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    									&&  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') == -1
+    									){
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							}
     						} else {
@@ -2564,7 +2573,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if (statusCode == 7) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
-    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
+    								){
     							alert(alertMsg5 + message + ".");
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -2574,19 +2585,25 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						} else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
-    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
+    								){
     							alert(alertMsg4 + message);
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
     							scope.alertMsgs = [(alertMsg4 + message)];
-    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1){
+    							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    									&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
+    									){
         							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     							} else {
         							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#alertPopup", type: "inline" } ],true  ]);
     							}
     						}
 						}
-						if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0){
+						if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0
+								|| formIdentifier.indexOf("CPS-SPC-0002.08.C") == 0
+								){
 				   	 		$(".step-indicator").show();
 				   	 		activePrgrsBarIcon(3);
 				   	 		localScope.setStepTitle(localScope.stepTitle4);
@@ -2598,7 +2615,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				}).error(function (data, status, headers, config, scope) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1
 							&& formIdentifier.indexOf("HCE-ESC") == -1
-							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1){
+							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1
+							&& formIdentifier.indexOf("CPS-SPC-0002.08.C") == -1
+							){
 						alert(alertMsg3);
 					} else {
 						localScope.informationBoxTitle = language == 'fr' ? "Avertissement" : "Warning";
@@ -2606,7 +2625,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true ]);
 					}
 					localScope.isSubmitProcessing=false;
-					if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0){
+					if(formIdentifier.indexOf("CPS-SPC-0001.08.C") == 0
+							|| formIdentifier.indexOf("CPS-SPC-0002.08.C") == 0
+							){
 			   	 		$(".step-indicator").show();
 			   	 		activePrgrsBarIcon(3);
 			   	 		localScope.setStepTitle(localScope.stepTitle4);
@@ -2820,6 +2841,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(formIdentifier.indexOf("HPP-PPD") == -1
 							&& formIdentifier.indexOf("HCE-ESC") == -1
 							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1
+							&& formIdentifier.indexOf("CPS-SPC-0002.08.C") == -1
 					){
 						alert(alertMsg3);
 					} else {
@@ -3178,6 +3200,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
 	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
 	    						){
 		    						alert(alertMsg1);
 	    						} else {
@@ -3194,6 +3217,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
     						){
 								alert(alertMsg2+extra_msg); // error in the above
 								// string(in this case,yes)!
@@ -3212,6 +3236,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
 								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
 							){
 							alert(alertMsg2);
 						} else {
@@ -3227,6 +3252,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
 							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 							&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
 						){
 						alert(alertMsg3);
 					} else {
@@ -3464,8 +3490,8 @@ function waitingElementAvailable(id){
 var formList = {
 	'CPS-SPC-0001.08':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
 	'CPS-SPC-0002.08':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
+	'CPS-SPC-0001.08.C':{ 'compatibleForm':'CPS-SPC-0002.08.C', 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
+	'CPS-SPC-0002.08.C':{ 'compatibleForm':'CPS-SPC-0001.08.C', 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
 	'CPS-SPC-0003.08':{ 'compatibleForm':'CPS-SPC-0004.08', 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
 	'CPS-SPC-0004.08':{ 'compatibleForm':'CPS-SPC-0003.08', 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
 	'CPS-SPC-0003.08.B':{ 'compatibleForm':'CPS-SPC-0004.08.B', 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
