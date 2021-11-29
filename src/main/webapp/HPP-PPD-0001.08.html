@@ -886,21 +886,21 @@
 											                     </div>
 															</div>
 														</div>
-														<div data-ng-if="claim.product.ingredients.ingredient[$index]['chemicalIdentify'] == true">
-															<div class="row">
-																<div class="col-md-9 pull-left">
-																	<div class="form-group">
-																		<label for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}" class="required">
-																			<span class="field-name">CAS Registry Number</span> <strong class="required">(required)</strong></label>
-																		<textarea class="form-control word-wrap"
-																			id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			data-ng-model="ingredient.casRegistryNumber" required
-																			rows="1" cols="150" maxlength="12">
-						    											</textarea>
-																	</div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">CAS Registry Number</span> <strong class="required">(required when available)</strong></label>
+																	<textarea class="form-control word-wrap"
+																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.casRegistryNumber"
+																		rows="1" cols="150" maxlength="12">
+					    											</textarea>
 																</div>
 															</div>
+														</div>
+														<div data-ng-if="claim.product.ingredients.ingredient[$index]['chemicalIdentify'] == true">
 															<div class="row">
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
@@ -943,21 +943,6 @@
 															</div>
 														</div>
 														<div data-ng-if="! claim.product.ingredients.ingredient[$index]['chemicalIdentify']">
-															<div class="row">
-																<div class="col-md-9 pull-left">
-																	<div class="form-group">
-																		<label
-																			for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
-																			class="field-name">CAS Registry Number</span> </label>
-																		<textarea class="form-control word-wrap"
-																			id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			data-ng-model="ingredient.casRegistryNumber"
-																			rows="1" cols="150" maxlength="12">
-						    											</textarea>
-																	</div>
-																</div>
-															</div>
 															<div class="row">
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">

@@ -839,7 +839,7 @@
 																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																		id="ingredient_ingredientName_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_ingredientName__{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.ingredientName" required
+																		data-ng-model="ingredient.ingredientName"
 																		rows="1" cols="150"
 																		maxlength="2000">
 					    											</textarea>
@@ -851,26 +851,26 @@
 											                     </div>
 															</div>
 														</div>
-														<div data-ng-if="claim.product.ingredients.ingredient[$index]['chemicalIdentify'] == true">
-															<div class="row">
-																<div class="col-md-9 pull-left">
-																	<div class="form-group">
-																		<label for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}" class="required"><span
-																			class="field-name">Num&eacute;ro de registre CAS</span> <strong class="required">(obligatoire)</strong></label>
-																		<textarea class="form-control hidden-print" data-msd-elastic
-																			id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			data-ng-model="ingredient.casRegistryNumber"
-																			rows="1" cols="150" maxlength="12">
-																		</textarea>
-																	</div>
-												                	 <div class="panel panel-default visible-print">
-												                         <div class="panel-body">
-												                              <p id="ingredient_casRegistryNumber_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
-												                         </div>
-												                     </div>
+														<div class="row">
+															<div class="col-md-9 pull-left">
+																<div class="form-group">
+																	<label for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}" class="required"><span
+																		class="field-name">Num&eacute;ro de registre CAS</span> <strong class="required">(obligatoire lorsqu’il est disponible)</strong></label>
+																	<textarea class="form-control hidden-print" data-msd-elastic
+																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="ingredient.casRegistryNumber"
+																		rows="1" cols="150" maxlength="12">
+																	</textarea>
 																</div>
+											                	 <div class="panel panel-default visible-print">
+											                         <div class="panel-body">
+											                              <p id="ingredient_casRegistryNumber_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
+											                         </div>
+											                     </div>
 															</div>
+														</div>
+														<div data-ng-if="claim.product.ingredients.ingredient[$index]['chemicalIdentify'] == true">
 															<div class="row">
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
@@ -914,26 +914,6 @@
 															</div>
 														</div>
 														<div data-ng-if="! claim.product.ingredients.ingredient[$index]['chemicalIdentify']">
-															<div class="row">
-																<div class="col-md-9 pull-left">
-																	<div class="form-group">
-																		<label
-																			for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
-																			class="field-name">Num&eacute;ro de registre CAS</span> </label>
-																		<textarea class="form-control hidden-print" data-msd-elastic
-																			id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
-																			data-ng-model="ingredient.casRegistryNumber"
-																			rows="1" cols="150" maxlength="12">
-																		</textarea>
-																	</div>
-												                	 <div class="panel panel-default visible-print">
-												                         <div class="panel-body">
-												                              <p id="ingredient_casRegistryNumber_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
-												                         </div>
-												                     </div>
-																</div>
-															</div>
 															<div class="row">
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
