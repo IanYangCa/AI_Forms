@@ -57,7 +57,7 @@
 				lngLinks: [{
 					lang: "fr",
 					href: "CPS-SPC-0009.08.html",
-					text: "Français"
+					text: "English"
 				}],
 			//	breadcrumbs: [{
 			//		title: "Home",
@@ -166,12 +166,11 @@
 							</select>
 						</div>
 					</div>
-				</div>
-				<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-right">
 	                    <div class="form-group" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3"><label for="victim_Number"><span class="field-name">Nombre de victimes</span></label>
 	                        <input class="form-control" type="text" id="victim_NumberId" name="victim_Number" ng-model="incident.victim_Number" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
-	                </div>
+	            	</div>
 				</div>
 				<div class="row" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3">
 					<div class="col-md-12 pull-left">
@@ -226,22 +225,27 @@
 						</fieldset>
 					</div>
 				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="incidentInfo_fireContained_InProduct">L’incendie a-t-il été confiné à l’intérieur du produit?</label><br>
-		  					<input type="radio" id="incidentInfo_fireContained_InProduct_Yes" name="incidentInfo_fireContained_InProduct_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-							<input type="radio" id="incidentInfo_fireContained_InProduct_No" name="incidentInfo_fireContained_InProduct_No" value="No">No</input>
-						</div>
+				<fieldset class="chkbxrdio-grp">
+					<legend><span class="field-name">L’incendie a-t-il été confiné à l’intérieur du produit?</legend>
+					<div class="radio" data-ng-repeat="obj in lstfireContainedF">
+					<label for="incidentInfo_fireContained_InProductF_{{$index}}">
+						<input type="radio" 
+							name="incidentInfo_fireContained_InProduct" id="incidentInfo_fireContained_InProductF_{{$index}}"
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
 					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="incidentInfo_fireContained_InProduct">Dommages matériels</label><br>
-		  					<input type="radio" id="incidentInfo_PropertyDamage_Yes" name="incidentInfo_PropertyDamage_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-							<input type="radio" id="incidentInfo_PropertyDamage_No" name="incidentInfo_PropertyDamage_No" value="No">No</input>
-						</div>
+				</fieldset>
+				
+				<fieldset class="chkbxrdio-grp">
+					<legend><span class="field-name">Dommages matériels</legend>
+					<div class="radio" data-ng-repeat="obj in lstpropertyDamageF">
+					<label for="incidentInfo_PropertyDamageF_{{$index}}">
+						<input type="radio" 
+							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamageF_{{$index}}"
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
 					</div>
-				</div>
+				</fieldset>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -395,17 +399,16 @@
                 </div>               
             </div>
         </div>
-        <div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group">
-					<label for="productLabel_secondCertMark">Deuxième marque de certification?</label><br><input
-						type="radio" id="productLabel_secondCertMarkId_Yes"
-						name="productLabel_secondCertMark_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-					<input type="radio" id="productLabel_secondCertMarkId_No"
-						name="productLabel_secondCertMark_No" value="No">No</input>
-				</div>
+		<fieldset class="chkbxrdio-grp">
+			<legend><span class="field-name">Deuxième marque de certification?</legend>
+			<div class="radio" data-ng-repeat="obj in lstcertMarkF">
+			<label for="productLabel_secondCertMarkF_{{$index}}">
+				<input type="radio" 
+					name="productLabel_secondCertMarkF" id="productLabel_secondCertMarkF_{{$index}}"
+					value="{{obj.id}}">&nbsp;{{obj.name}}
+			</label>
 			</div>
-		</div>
+		</fieldset>
     </div>
 
     <div id="whereGotPrdct">
@@ -533,15 +536,16 @@
 					the product so that they may evaluate this incident.</b></p>
 				</div>	
 			</div>
-			<div class="col-md-6 pull-right">
-				<div class="form-group">
-						<label for="incidentInfo_fireContained_InProduct" class="required">Authorization</label><br><input
-							type="radio" id="incidentInfo_fireContained_InProduct_Yes"
-							name="incidentInfo_fireContained_InProduct_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-						<input type="radio" id="incidentInfo_fireContained_InProduct_No"
-							name="incidentInfo_fireContained_InProduct_No" value="No">No</input>
+			<fieldset class="chkbxrdio-grp">
+				<legend><span class="field-name">Authorization</legend>
+				<div class="radio" data-ng-repeat="obj in lstauthorizationF">
+				<label for="authorizationF_{{$index}}">
+					<input type="radio" 
+						name="authorizationF" id="authorizationF_{{$index}}"
+						value="{{obj.id}}">&nbsp;{{obj.name}}
+				</label>
 				</div>
-			</div>
+			</fieldset>
 	</div>
 	
     

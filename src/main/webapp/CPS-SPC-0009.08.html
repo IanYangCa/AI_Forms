@@ -225,22 +225,28 @@
 						</fieldset>
 					</div>
 				</div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="incidentInfo_fireContained_InProduct">Was the fire contained within the product?</label><br>
-		  					<input type="radio" id="incidentInfo_fireContained_InProduct_Yes" name="incidentInfo_fireContained_InProduct_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-							<input type="radio" id="incidentInfo_fireContained_InProduct_No" name="incidentInfo_fireContained_InProduct_No" value="No">No</input>
-						</div>
+				<fieldset class="chkbxrdio-grp">
+					<legend><span class="field-name">Was the fire contained within the product?</legend>
+					<div class="radio" data-ng-repeat="obj in lstfireContained">
+					<label for="incidentInfo_fireContained_InProduct_{{$index}}">
+						<input type="radio" 
+							name="incidentInfo_fireContained_InProduct" id="incidentInfo_fireContained_InProduct_{{$index}}"
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
 					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="incidentInfo_fireContained_InProduct">Property Damage</label><br>
-		  					<input type="radio" id="incidentInfo_PropertyDamage_Yes" name="incidentInfo_PropertyDamage_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-							<input type="radio" id="incidentInfo_PropertyDamage_No" name="incidentInfo_PropertyDamage_No" value="No">No</input>
-						</div>
+				</fieldset>
+				
+				<fieldset class="chkbxrdio-grp">
+					<legend><span class="field-name">Property Damage</legend>
+					<div class="radio" data-ng-repeat="obj in lstpropertyDamage">
+					<label for="incidentInfo_PropertyDamage_{{$index}}">
+						<input type="radio" 
+							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}"
+							value="{{obj.id}}">&nbsp;{{obj.name}}
+					</label>
 					</div>
-				</div>
+				</fieldset>
+				
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -394,17 +400,16 @@
                 </div>               
             </div>
         </div>
-        <div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group">
-					<label for="productLabel_secondCertMark">Second Certification Mark?</label><br><input
-						type="radio" id="productLabel_secondCertMarkId_Yes"
-						name="productLabel_secondCertMark_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-					<input type="radio" id="productLabel_secondCertMarkId_No"
-						name="productLabel_secondCertMark_No" value="No">No</input>
-				</div>
+		<fieldset class="chkbxrdio-grp">
+			<legend><span class="field-name">Second Certification Mark?</legend>
+			<div class="radio" data-ng-repeat="obj in lstcertMark">
+			<label for="productLabel_secondCertMark_{{$index}}">
+				<input type="radio" 
+					name="productLabel_secondCertMark" id="productLabel_secondCertMark_{{$index}}"
+					value="{{obj.id}}">&nbsp;{{obj.name}}
+			</label>
 			</div>
-		</div>
+		</fieldset>
     </div>
 
     <div id="whereGotPrdct">
@@ -532,15 +537,16 @@
 					the product so that they may evaluate this incident.</b></p>
 				</div>	
 			</div>
-			<div class="col-md-6 pull-right">
-				<div class="form-group">
-						<label for="incidentInfo_fireContained_InProduct" class="required">Authorization</label><br><input
-							type="radio" id="incidentInfo_fireContained_InProduct_Yes"
-							name="incidentInfo_fireContained_InProduct_Yes" value="Yes">Yes</input>&nbsp;&nbsp;
-						<input type="radio" id="incidentInfo_fireContained_InProduct_No"
-							name="incidentInfo_fireContained_InProduct_No" value="No">No</input>
+			<fieldset class="chkbxrdio-grp">
+				<legend><span class="field-name">Authorization</legend>
+				<div class="radio" data-ng-repeat="obj in lstauthorization">
+				<label for="authorization_{{$index}}">
+					<input type="radio" 
+						name="authorization" id="authorization_{{$index}}"
+						value="{{obj.id}}">&nbsp;{{obj.name}}
+				</label>
 				</div>
-			</div>
+			</fieldset>
 	</div>
 	
     
