@@ -94,7 +94,7 @@
 						class="field-name">Report type</span> <strong class="required">(required)</strong></legend>
 					<div class="radio" data-ng-repeat="item in lstReportTypes">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-							id="report_lkpReportTypeId" name="report_lkpReportTypeId"
+							id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId_{{$index}}"
 							value="{{item.id}}"/>{{item.name}}
 					</div>
 				</fieldset>
@@ -437,9 +437,9 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="form-group"><label for="submitter_organizationName"><span class="field-name">Name</span></label>
-                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_organizationName" name="submitter_organizationName" data-ng-model="submitter.organizationName" 
-                              placeholder="Business Name" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
+                <div class="form-group"><label for="submitter_Name"><span class="field-name">Name</span></label>
+                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_Name" name="submitter_Name" data-ng-model="submitter.Name" 
+                              placeholder="Name" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.Name, 'submitter_Name')">
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
