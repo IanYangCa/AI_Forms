@@ -121,7 +121,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
 					$scope.submitTitle = "fr_Submit report";
-					$scope.submitMsg = "fr_Do you want submit your report ?";
+					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
 					$scope.chooseFileUpload="Choisir un fichier";
 
 				}

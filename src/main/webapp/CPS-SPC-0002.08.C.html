@@ -97,7 +97,7 @@
 				<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
 		</div>
 		<div id="viewNotice" class="alert alert-info small hide">
-			<p>fr_To view an existing report, upload a copy of the .hcxs file. Note that you can not make modifications to the report using this option. Viewing a saved report provides an option to download a pdf copy of the report.</p>
+			<p>Pour afficher un rapport existant, télécharger une copie du fichier .hcxs. Notez que vous ne pouvez pas apporter de modifications au rapport utilisant cette option.  Affichez un rapport sauvegardé fournit une option pour télécharger une copie en format PDF du rapport.</p>
 		</div>
 		<div class="wb-frmvld" id="startReport">
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
@@ -515,7 +515,7 @@
 			</fieldset>
 			
               <fieldset class="steps" data-ng-controller="prodigyStep2Ctrl">
-               	<legend class="pull-left small border-bottom-radar hide" id="beginStep2">2 of 4 <strong>fr_Product description</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep2">2 of 4 <strong>Description du produit</strong></legend>
 				<div id="product" class="wb-frmvld">
 					<h2>Décrivez le produit</h2>
 					<form role="form" name="hcformStep2" action="#" method="post" id="hcformStep2"
@@ -1642,7 +1642,7 @@
 	<script src="js/initialProgressBar.js"></script>
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
- 		validateMaxDate('maxDate', 'This date can not be in the future');
+ 		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
 	});
 	
