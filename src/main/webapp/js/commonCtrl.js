@@ -2560,6 +2560,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     									&&  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') == -1
     									){
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
+    							} else {
+    					   			window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
     							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
