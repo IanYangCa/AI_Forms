@@ -1664,6 +1664,10 @@
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', 'This date can not be in the future');
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
+		$('[aria-hidden="true"]').each(function(key,value){
+			console.log("key:"+key+"  value:"+value);
+			$(this).attr('aria-hidden', false);
+		});
 	});
 	
 	function focusOnElement(id){
