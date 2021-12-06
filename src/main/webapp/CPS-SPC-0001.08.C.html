@@ -564,10 +564,10 @@
 										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
 		                           </textarea>
 									<div id="characterRemaining1">
-										<small>You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<small aria-hidden="true">You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
