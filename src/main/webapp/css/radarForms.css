@@ -445,9 +445,9 @@ html {
 	margin-bottom: 10px !important;
 }
 .radar-file-choose {
-    border: 1px solid #ccc;
+    border: 0px solid #ccc;
     display: inline-block;
-    padding: 6px 12px;
+    padding: 0px 0px;
     cursor: pointer;
 }
 .radar-file-choose input[type="file"] {

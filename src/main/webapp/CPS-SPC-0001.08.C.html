@@ -92,14 +92,6 @@
 		<p class="small">Please do not use the browser back button for navigation to avoid losing your data</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
-		<div id="updateNotice" class="alert alert-info small hide">
-			<p>"Update a report"</p>
-				<p>This option can be used to send us additional information for a previously submitted report. Please provide the case number of the original report. You may also upload a previously saved form to use it as a template.</p>
-				<p>This option can also be used to continue working on a previously saved form by uploading a copy of the saved .hcxs file.</p>
-		</div>
-		<div id="viewNotice" class="alert alert-info small hide">
-			<p>To view an existing report, upload a copy of the .hcxs file. Note that you can not make modifications to the report using this option. Viewing a saved report provides an option to download a pdf copy of the report.</p>
-		</div>
 		<div class="wb-frmvld" id="startReport">
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 		enctype="multipart/form-data" accept-charset="UTF-8"
@@ -124,14 +116,26 @@
 						</div>
 					</fieldset>
 				</div>
+				<div class="col-md-12">
+					<div id="updateNotice" class="alert alert-info small hide">
+						<p>"Update a report"</p>
+							<p>This option can be used to send us additional information for a previously submitted report. Please provide the case number of the original report. You may also upload a previously saved form to use it as a template.</p>
+							<p>This option can also be used to continue working on a previously saved form by uploading a copy of the saved .hcxs file.</p>
+					</div>
+				</div>
+				<div class="col-md-12">
+					<div id="viewNotice" class="alert alert-info small hide">
+						<p>To view an existing report, upload a copy of the .hcxs file. Note that you can not make modifications to the report using this option. Viewing a saved report provides an option to download a pdf copy of the report.</p>
+					</div>
+				</div>
 				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
 					<div data-common-view-report-prod></div>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
-						<label for="report_caseNo" class="required">
+						<label for="report_caseNo">
 							<span class="field-name">Case Number (ex.2021-000001)</span>
-							<strong class="required">(Case number OR .hcxs file is required, both are allowed)</strong>
+							<strong class="text-danger">(Case number OR .hcxs file is required, both are allowed)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
                         ng-model="report.caseNo" type="text" required
@@ -233,7 +237,6 @@
 											data-ng-model="affectedPerson.incidentExperiencedDate"
 											data-rule-dateISO="true" type="date"
 											data-ng-blur="updateDate($index, 'affectedPerson_incidentExperiencedDate_', 'affectedPerson.incidentExperiencedDate','affectedPersons')"
-											max="tomorrow"
 											required onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -244,7 +247,7 @@
 										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
 											id="affectedPerson_ageYrs_{{$index}}"
 											name="affectedPerson_ageYrs_{{$index}}"
-											data-ng-model="affectedPerson.ageYrs" maxlength="3"
+											data-ng-model="affectedPerson.ageYrs"
 											min="0" max="130" onkeypress="return noEnter(event)" 
 											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 3 ? 0 : affectedPerson.ageMths_temp"/>
 									</div>

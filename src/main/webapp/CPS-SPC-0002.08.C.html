@@ -66,7 +66,7 @@
 			lngLinks : [ {
 				lang : "en",
 				href : "CPS-SPC-0001.08.C.html",
-				text : "Français"
+				text : "English"
 			} ],
 			breadcrumbs: [{
 				title: "Home",
@@ -91,14 +91,6 @@
 		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données.</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
-		<div id="updateNotice" class="alert alert-info small hide">
-			<p>"Mettre à jour un rapport"</p>
-				<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de cas du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
-				<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
-		</div>
-		<div id="viewNotice" class="alert alert-info small hide">
-			<p>Pour afficher un rapport existant, télécharger une copie du fichier .hcxs. Notez que vous ne pouvez pas apporter de modifications au rapport utilisant cette option.  Affichez un rapport sauvegardé fournit une option pour télécharger une copie en format PDF du rapport.</p>
-		</div>
 		<div class="wb-frmvld" id="startReport">
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 		enctype="multipart/form-data" accept-charset="UTF-8"
@@ -123,14 +115,26 @@
 						</div>
 					</fieldset>
 				</div>
+				<div class="col-md-12">
+					<div id="updateNotice" class="alert alert-info small hide">
+						<p>"Mettre à jour un rapport"</p>
+							<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de cas du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
+							<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
+					</div>
+				</div>
+				<div class="col-md-12">
+					<div id="viewNotice" class="alert alert-info small hide">
+						<p>Pour afficher un rapport existant, télécharger une copie du fichier .hcxs. Notez que vous ne pouvez pas apporter de modifications au rapport utilisant cette option.  Affichez un rapport sauvegardé fournit une option pour télécharger une copie en format PDF du rapport.</p>
+					</div>
+				</div>
 				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
 					<div data-common-view-report-prod></div>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'UPDATE' ">
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
-						<label for="report_caseNo" class="required">
+						<label for="report_caseNo">
 							<span class="field-name">Numéro de cas (p. ex. 2021-000001)</span>
-							<strong class="required">(numéro de cas OU fichier .hcxs requis, ou les deux)</strong>
+							<strong class="text-danger">(numéro de cas OU fichier .hcxs requis, ou les deux)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
                         ng-model="report.caseNo" type="text" required
@@ -230,7 +234,6 @@
 											data-ng-model="affectedPerson.incidentExperiencedDate"
 											data-rule-dateISO="true" type="date"
 											data-ng-blur="updateDate($index, 'affectedPerson_incidentExperiencedDate_', 'affectedPerson.incidentExperiencedDate','affectedPersons')"
-											max="tomorrow"
 											required onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -241,7 +244,7 @@
 										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
 											id="affectedPerson_ageYrs_{{$index}}"
 											name="affectedPerson_ageYrs_{{$index}}"
-											data-ng-model="affectedPerson.ageYrs" maxlength="3"
+											data-ng-model="affectedPerson.ageYrs"
 											min="0" max="130" onkeypress="return noEnter(event)" 
 											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 3 ? 0 : affectedPerson.ageMths_temp"/>
 									</div>
