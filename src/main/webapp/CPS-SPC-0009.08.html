@@ -109,6 +109,27 @@
 				</div>
 			</div>
 		</div>
+			<!--div class="col-md-6 pull-left ">
+				<div class="form-group">
+					<legend class="required">
+						<span class="field-name">Report type</span> <strong class="required">(required)</strong>
+					</legend>
+						<div class="radio" data-ng-repeat="item in lstReportTypes">
+							<input type="radio" data-ng-model="report.lkpReportTypeId"
+								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
+								value="{{item.id}}" checked>
+							<label for="report_lkpReportTypeId_{{$index}}">{{item.name}}</label>
+						</div>
+				</div>
+					<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
+						<label for="report_caseNo" class="required"><span
+							class="field-name">Case number</span> <strong class="required">(required)</strong></label>
+						<input class="form-control" id="report_caseNo"
+							name="report_caseNo" data-ng-model="report.caseNo" type="text"
+							placeholder="ex.2014-000001" maxlength="11"
+							onkeypress="return noEnter(event)" />
+					</div>
+			</div-->
     </div>
 
     <div id="incident">
