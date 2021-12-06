@@ -206,10 +206,10 @@
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}">
-											<small>Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
-											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 10">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
-											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length == 5">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
-											<div role="alert" id="alert" class="sr-only" data-ng-if="2000-affectedPerson.incidentDescription.length < 3">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<small aria-hidden="true">Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
+											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length == 10">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length == 5">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length < 3">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -559,10 +559,10 @@
 										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
 		                           </textarea>
 									<div id="characterRemaining1">
-										<small>Caractères restants : <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} sur 2000</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} sur 2000</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} sur 2000</div>
+										<small aria-hidden="true">Caractères restants : <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} sur 2000</div>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} sur 2000</div>
+										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} sur 2000</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1647,6 +1647,9 @@
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
+		$('[aria-hidden="true"]').each(function(key,value){
+			console.log("key:"+key+"  value:"+value);
+			$(this).attr('aria-hidden', false);
 	});
 	
 	function focusOnElement(id){
