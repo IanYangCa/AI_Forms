@@ -82,6 +82,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.deletePersonMsg = "Person";
 					$scope.submitTitle = "Submit report";
 					$scope.submitMsg = "Do you want submit your report ?";
+					$scope.fileUploadButtonText = "Choose file";
 				}
 				else if(language=="fr")
 				{
@@ -116,9 +117,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 						$scope.deleteComponentTitle = "Supprimer";
 					$scope.alertCloseBtn = "D'accord";
 					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
-					$scope.fileUploadButtonText = "Naviguer...";
+					$scope.fileUploadButtonText = "Choisir un fichier";
 					$scope.selectProgramText= "Sélectionnez un type de document";
-					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
 					$scope.submitTitle = "fr_Submit report";
 					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
