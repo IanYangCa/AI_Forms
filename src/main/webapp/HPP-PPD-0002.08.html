@@ -190,19 +190,22 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_address"><span class="field-name">Adresse (num&eacute;ro et rue)</span></label>
+							<label for="submitter_address" class="required">
+							<span class="field-name">Adresse (num&eacute;ro et rue)</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control word-wrap" data-msd-elastic
 								id="submitter_address" name="submitter_address"
-								data-ng-model="submitter.address" rows="1"
+								data-ng-model="submitter.address" rows="1" required
 								cols="60" maxlength="100">
                       		</textarea>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_city"><span class="field-name">Ville</span></label>
+							<label for="submitter_city" class="required"><span class="field-name">Ville</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<textarea class="form-control"
-								id="submitter_city" name="submitter_city"
+								id="submitter_city" name="submitter_city" required
 								data-ng-model="submitter.city" rows="1" cols="60"
 								maxlength="50">
                      		</textarea>
@@ -210,20 +213,22 @@
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_postalCode"><span
-								class="field-name">Code postal</span></label> 
+							<label for="submitter_postalCode" class="required">
+							<span class="field-name">Code postal</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<input class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
-								maxlength="10"
+								maxlength="10" required
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_lstCountry"><span
-								class="field-name">Pays</span></label> 
+							<label for="submitter_lstCountry" class="required">
+							<span class="field-name">Pays</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" size="1"
-								data-ng-model="submitter.lstCountry"
+								data-ng-model="submitter.lstCountry" required
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<option value="" selected>s&eacute;lectionner</option>
@@ -233,9 +238,10 @@
 					</div>
 					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Autre'">
 						<div class="form-group">
-							<label for="submitter_otherCountry"><span
-								class="field-name">Autre pays</span></label>
-							<input type="text" class="form-control" id="submitter_otherCountry"
+							<label for="submitter_otherCountry" class="required">
+							<span class="field-name">Autre pays</span>
+							<strong class="required">(obligatoire)</strong></label>
+							<input type="text" class="form-control" id="submitter_otherCountry" required
 								name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
 								data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
 								size="60" maxlength="50">
@@ -243,9 +249,10 @@
 					</div>
 					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Canada'">
 						<div class="form-group">
-							<label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+							<label for="submitter_lstProvince" class="required"><span class="field-name">Province</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" size="1"
-								data-ng-model="submitter.lstProvince"
+								data-ng-model="submitter.lstProvince" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">S&eacute;lectionnez une province ou un territoire</option>
 								<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
@@ -254,8 +261,9 @@
 					</div>
 					<div class="col-md-6" data-ng-if="submitter.lstCountry=='&eacute;tats-Unis'">
 						<div class="form-group">
-						<label for="submitter_lstState"><span class="field-name">&eacute;tat</span></label>
-						<select class="form-control" id="submitter_lstState" size="1"
+						<label for="submitter_lstState" class="required"><span class="field-name">&eacute;tat</span>
+						<strong class="required">(obligatoire)</strong></label>
+						<select class="form-control" id="submitter_lstState" size="1" required
 							name="submitter_lstState" data-ng-model="submitter.lstState"
 							data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 							<option value="">S&eacute;lectionnez un &eacute;tat</option>
@@ -265,10 +273,11 @@
 					</div>
 					<div class="col-md-6" data-ng-if="submitter.lstCountry=='Autre'">
 						<div class="form-group">
-							<label for="submitter_region"><span class="field-name">R&eacute;gion</span></label>
+							<label for="submitter_region" class="required"><span class="field-name">R&eacute;gion</span>
+							<strong class="required">(obligatoire)</strong></label>
 							<input type="text" class="form-control"
 								id="submitter_region" name="submitter_region"
-								data-ng-model="submitter.region"
+								data-ng-model="submitter.region" required
 								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
 								size="60" maxlength="50">
 						</div>
