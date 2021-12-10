@@ -137,8 +137,8 @@
 
 				<div class="row">
 	                <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="incident_Number"><span class="field-name">Incident Number</span></label>
-	                        <input class="form-control" type="text" id="incident_Number" name="incident_Number" data-ng-model="incident.incident_Number" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group"><label for="incidentNum"><span class="field-name">Incident Number</span></label>
+	                        <input class="form-control" type="text" id="incidentNum" name="incidentNum" data-ng-model="incident.incidentNum" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 					<div class="col-md-6 pull-right">
@@ -159,41 +159,46 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="affectedPerson_lkpIncidentTypeId_{{$index}}"
+							<label for="affectedPerson_incidentNature_{{$index}}"
 								><span class="field-name">Nature of Incident</span></label> <select
 								class="form-control"
-								id="affectedPerson_lkpIncidentTypeId_{{$index}}"
-								name="affectedPerson_lkpIncidentTypeId_{{$index}}"
-								data-ng-model="affectedPerson.lkpIncidentTypeId"
+								id="affectedPerson_incidentNature_{{$index}}"
+								name="affectedPerson_incidentNature_{{$index}}"
+								data-ng-model="affectedPerson.incidentNature"
 								data-ng-options="obj.id as obj.name for obj in lstIncidentNature"
-								data-ng-change="populateObjectPropertyByValue(affectedPerson.lkpIncidentTypeId, 'submission.lkpCaseSubtypeId', $index)"
+								data-ng-change="populateObjectPropertyByValue(affectedPerson.incidentNature, 'submission.lkpCaseSubtypeId', $index)"
 								required>
 								<option value="">Select Incident Type</option>
 							</select>
 						</div>
 					</div>
+					<div class="col-md-6 pull-right">
+	                    <div class="form-group" data-ng-if="affectedPerson.incidentNature==10"><label for="affectedPerson_otherIncidentNature_{{$index}}"><span class="field-name">Other/not listed</span></label>
+	                        <input class="form-control" type="text" id="affectedPerson_otherIncidentNature_{{$index}}" name="affectedPerson_otherIncidentNature_{{$index}}" data-ng-model="affectedPerson.otherIncidentNature" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="affectedPerson_lkpInjuryTypeId_{{$index}}"
+							<label for="affectedPerson_injuryType_{{$index}}"
 								><span class="field-name">Civilian Injuries</span></label> <select
 								class="form-control"
-								id="affectedPerson_lkpInjuryTypeId_{{$index}}"
-								name="affectedPerson_lkpInjuryTypeId_{{$index}}"
-								data-ng-model="affectedPerson.lkpInjuryTypeId"
+								id="affectedPerson_injuryType_{{$index}}"
+								name="affectedPerson_injuryType_{{$index}}"
+								data-ng-model="affectedPerson.injuryType"
 								data-ng-options="obj.id as obj.name for obj in lstCivilianInjury" required>
 								<option value="">Select Civilian Injury Type</option>
 							</select>
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3"><label for="victim_Number"><span class="field-name">Number of Victims</span></label>
+	                    <div class="form-group" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3"><label for="victim_Number"><span class="field-name">Number of Victims</span></label>
 	                        <input class="form-control" type="text" id="victim_NumberId" name="victim_Number" data-ng-model="incident.victim_Number" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
-				<div class="row" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3">
+				<div class="row" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3">
 					<div class="col-md-12 pull-left">
 						<fieldset class="checkboxFieldset">
 							<legend>
@@ -213,7 +218,7 @@
 						</fieldset>
 					</div>
 				</div>
-				<div class="row" data-ng-if="affectedPerson.lkpInjuryTypeId==2 || affectedPerson.lkpInjuryTypeId==3">
+				<div class="row" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3">
 					<div class="col-md-12 pull-right">
 						<fieldset class="checkboxFieldset">
 							<legend>
@@ -251,23 +256,51 @@
 					<div class="radio" data-ng-repeat="obj in lstfireContained">
 					<label for="incidentInfo_fireContained_InProduct_{{$index}}">
 						<input type="radio" 
-							name="incidentInfo_fireContained_InProduct" id="incidentInfo_fireContained_InProduct_{{$index}}"
+							name="incidentInfo_fireContained_InProduct" id="incidentInfo_fireContained_InProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
 							value="{{obj.id}}">&nbsp;{{obj.name}}
 					</label>
 					</div>
 				</fieldset>
 				
-				<fieldset class="chkbxrdio-grp">
+				<!-- <fieldset class="chkbxrdio-grp">
 					<legend><span class="field-name">Property Damage</legend>
 					<div class="radio" data-ng-repeat="obj in lstpropertyDamage">
 					<label for="incidentInfo_PropertyDamage_{{$index}}">
-						<input type="radio" 
-							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}"
+						<input type="radio" #button 
+							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
 							value="{{obj.id}}">&nbsp;{{obj.name}}
 					</label>
 					</div>
 				</fieldset>
-				
+				<div class="row">
+					<div class="col-md-6 pull-left">
+	                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
+	                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
+				</div> -->
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<fieldset class="chkbxrdio-grp">
+							<legend><span class="field-name">Property Damage</legend>
+							<div class="radio" data-ng-repeat="obj in lstpropertyDamage">
+							<label for="incidentInfo_PropertyDamage_{{$index}}">
+								<input type="radio" #button 
+									name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
+									value="{{obj.id}}">&nbsp;{{obj.name}}
+							</label>
+							</div>
+						</fieldset>
+					
+						<div class="row">
+							<div class="col-md-6 pull-left" data-ng-if="incident.propertyDamage==1501">
+			                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
+			                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
+			                    </div>
+			                </div>
+						</div>
+					</div>
+				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -276,12 +309,29 @@
 								class="form-control"
 								id="incidentSecuredBy_{{$index}}"
 								name="incidentSecuredBy_{{$index}}"
-								data-ng-model="affectedPerson.incidentSecuredBy"
+								data-ng-model="incident.incidentSecuredBy"
 								data-ng-options="obj.id as obj.name for obj in lstSecuredBy" required>
 								<option value="">Select</option>
 							</select>
 						</div>
 					</div>
+					<div class="col-md-6 pull-right">
+	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_organizationName_{{$index}}"><span class="field-name">Organization Name</span></label>
+	                        <input class="form-control" type="text" id="incidentInfo_organizationName_{{$index}}" name="incidentInfo_organizationName_{{$index}}" data-ng-model="incident.organizationName" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_contactName_{{$index}}"><span class="field-name">Contact Name</span></label>
+	                        <input class="form-control" type="text" id="incidentInfo_contactName_{{$index}}" name="incidentInfo_contactName_{{$index}}" data-ng-model="incident.contactName" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
+	                <div class="col-md-6 pull-right">
+	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_contactEmail_{{$index}}"><span class="field-name">Contact Email</span></label>
+	                        <input class="form-control" type="text" id="incidentInfo_contactEmail_{{$index}}" name="incidentInfo_contactEmail_{{$index}}" data-ng-model="incident.contactEmail" placeholder="" onkeypress="return noEnter(event)"/>
+	                    </div>
+	                </div>
 				</div>
             <br>
              <div class="row">
@@ -399,7 +449,7 @@
 								class="form-control"
 								id="productLabel_Mark"
 								name="productLabel_Mark"
-								data-ng-model="productLabel.product_Mark"
+								data-ng-model="productLabel.MarkOn"
 								data-ng-options="obj.id as obj.name for obj in lstMarkIsOn"
 								required>
 								<option value="">Select</option>
@@ -417,7 +467,7 @@
             </div>
             <div class="col-md-6">
                 <div class="form-group"><label for="productLabel_issueNumber"><span class="field-name">Control/Issue Number</span></label>
-                     <input class="form-control" type="text" id="productLabel_issueNumber" name="productLabel_issueNumber" data-ng-model="productLabel.productLabel_issueNumber" placeholder="" maxlength="10" onkeypress="return noEnter(event)"/>
+                     <input class="form-control" type="text" id="productLabel_issueNumber" name="productLabel_issueNumber" data-ng-model="productLabel.issueNumber" placeholder="" maxlength="10" onkeypress="return noEnter(event)"/>
                 </div>               
             </div>
         </div>
@@ -458,9 +508,9 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="form-group"><label for="submitter_Name"><span class="field-name">Name</span></label>
-                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_Name" name="submitter_Name" data-ng-model="submitter.Name" 
-                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.Name, 'submitter_Name')">
+                <div class="form-group"><label for="submitter_personName"><span class="field-name">Name</span></label>
+                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_personName" name="submitter_personName" data-ng-model="submitter.personName" 
+                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.personName, 'submitter_personName')">
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
@@ -470,13 +520,13 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="form-group"><label for="submitter_organizationIdentifier"><span class="field-name">Title</span></label>
-                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_organizationIdentifier" name="submitter_organizationIdentifier" data-ng-model="submitter.organizationIdentifier" 
-                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.organizationIdentifier, 'submitter_organizationIdentifier')">
+                <div class="form-group"><label for="submitter_title"><span class="field-name">Title</span></label>
+                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_title" name="submitter_title" data-ng-model="submitter.title" 
+                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.title, 'submitter_title')">
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
-                              <p id="submitter_organizationIdentifier_txt" class="visible-print">{{submitter.organizationIdentifier}}</p>                              
+                              <p id="submitter_title_txt" class="visible-print">{{submitter.title}}</p>                              
                          </div>
                      </div>
                 </div>

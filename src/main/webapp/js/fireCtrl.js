@@ -194,7 +194,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "3", "name": "Insurance Investigator"},
         {"id": "4", "name": "Insurance Comp./Adjuster"},
         {"id": "5", "name": "Police"},
-        {"id": "10", "name": "Other"}
+        {"id": "6", "name": "Other"}
     ];
     
     $scope.lstSecuredByF = [
@@ -203,7 +203,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "3", "name": "Enquêteur de l’assurance"},
         {"id": "4", "name": "Compagnie d’assurance/expert"},
         {"id": "5", "name": "Police"},
-        {"id": "10", "name": "Autre"}
+        {"id": "6", "name": "Autre"}
     ];
     
     $scope.lstCertBody = [
