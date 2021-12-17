@@ -71,8 +71,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	        }
 	    });
 	 // CONFIRM BOX MESSAGES
-	$scope.deleteAffectedPersonMsg = "Affected Person";
-	$scope.deleteAffectedPersonMsgF ="la personne affectée";
+	$scope.deleteAffectedPersonMsg = "Listing mark information";
+	$scope.deleteAffectedPersonMsgF ="Informations sur la marque de l'annonce";
 	
 	
 	//END OF CONFIRM BOX MESSAGES
@@ -493,79 +493,38 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
     
-    //----------------------------START OF AFFECTED PERSON---------------------------------------------------------------------------
-	$scope.incident = {};
-	$scope.incident.affectedPersons = {};
-    $scope.incident.affectedPersons.affectedPerson = [{}];
-    $scope.incident.totalAffectedPersons = {size: 1};
+  //----------------------------START OF LISTING MARK INFORMATION---------------------------------------------------------------------------
+	$scope.productLabel = {};
+	$scope.productLabel.certificationMarks = {};
+    $scope.productLabel.certificationMarks.certificationMark = [{}];
+    $scope.productLabel.totalcertificationMarks = {size: 1};
     
-    $scope.addAffectedPerson = function () {
-    	var currentIndex = $scope.incident.affectedPersons.affectedPerson.length;
-    	$scope.incident.affectedPersons.affectedPerson.push({});
-        $scope.incident.totalAffectedPersons.size = currentIndex + 1;
+    $scope.addCertificationMark = function () {
+    	var currentIndex = $scope.productLabel.certificationMarks.certificationMark.length;
+    	$scope.productLabel.certificationMarks.certificationMark.push({});
+        $scope.productLabel.totalcertificationMarks.size = currentIndex + 1;
     };
     
-    $scope.deleteAffectedPerson = function (index) {
-        $scope.incident.affectedPersons.affectedPerson.splice(index, 1);
-        var currentSize = $scope.incident.affectedPersons.affectedPerson.length;
-        $scope.incident.totalAffectedPersons.size = currentSize;
+    $scope.deleteCertificationMark = function (index) {
+        $scope.productLabel.certificationMarks.certificationMark.splice(index, 1);
+        var currentSize = $scope.productLabel.certificationMarks.certificationMark.length;
+        $scope.productLabel.totalcertificationMarks.size = currentSize;
         
         // Set focus to the first element of the next affected person block.
         // If there is no next block, set focus on the "Add a Person" button.
         if (index == currentSize) {
-        	angular.element("#affectedPerson_addPerson").focus();
+        	angular.element("#certificationMark_addMark").focus();
         } else {
         	$timeout(function () {
-        		angular.element("#affectedPerson_incidentExperiencedDate_" + index).focus();
+        		angular.element("#submitter_organizationName").focus();
 			});
         }
     };
-    
-    $scope.resetAgeInMonthsAndYears = function (index) {
-    	$scope.incident.affectedPersons.affectedPerson[index].ageYrs = '';
-    	$scope.incident.affectedPersons.affectedPerson[index].ageMths = '';
-    	$scope.incident.affectedPersons.affectedPerson[index].ageMths_temp = '';
-    }
-    
-    $scope.populateAgeInMonths = function (type, value, index) {    	  	
-    	if (type == 'year') {
-    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value * 12;
-    	} else if (type == 'month') {
-    		$scope.incident.affectedPersons.affectedPerson[index].ageMths = value;
-    	}
-	};
-    
-    $scope.$on('ngRepeatFinishedAffectedPersons', function() {
-    	$("input[type=date]").trigger("wb-init.wb-date");
-    	
-    	// Set focus on the first element of the newly added affected person block.
-    	var indexOfLastElement =null;
-    	if($scope.incident.totalAffectedPersons!=null)
-    		{
-    	var indexOfLastElement = $scope.incident.totalAffectedPersons.size - 1;
-    		}
-    	
-    	// Note if there is only one element, don't set focus 
-    	// because it is not added by the "Add" button.
-    	if (indexOfLastElement != 0) {
-    		angular.element("#affectedPerson_incidentExperiencedDate_" + indexOfLastElement).focus();
-    	}
-    	//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
-    	//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
-    	if($scope.incident.affectedPersons.affectedPerson.length>1 && !$scope.isAutoFill)
-		{    	
-    	   var language = $( "html" ).attr("lang");
-    	    validateNumberYearCPS('age_validation_year_CPS',language);
-    	    validateNumberMonth('age_validation_month_CPS',language);
-    	    validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
-		}
-    });
-    //----------------------------END OF AFFECTED PERSON---------------------------------------------------------------------------
+    //----------------------------END OF LISTING MARK INFORMATION---------------------------------------------------------------------------
 	
     //START OF SUBMISSION, PRODUCTLABEL AND FORM
 	$scope.submission={};
 	$scope.form={};
-	$scope.productLabel={};
 	//END OF SUBMISSION, PRODUCTLABEL AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
@@ -655,7 +614,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
                              'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'incident.affectedPersons.affectedPerson','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+                               {'section': 'productLabel.certificationMarks.certificationMark','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
@@ -663,9 +622,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
               				   {'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
               				   {'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
     
-    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0003.08";
+    $scope.nameSpace="http://www.hc-sc.gc.ca/schema/CPS-SPC-0009.08";
     
-    $scope.repeatSections = [['incident','affectedPersons','affectedPerson']];
+    $scope.repeatSections = [['productLabel','certificationMarks','certificationMark']];
 
     $scope.formDataChange = function() {
     	var language = $( "html" ).attr("lang");   	 	

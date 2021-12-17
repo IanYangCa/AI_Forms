@@ -1534,7 +1534,7 @@ function() {
 					messageTextNotePart2="information associated to the";
 					messageTextNotePart3=" selected will also be removed.";
 					textForAnd="and";
-					numberText="# ";
+					numberText=" # ";
 				}
 				else if(language=='fr')
 				{

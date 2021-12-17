@@ -426,61 +426,65 @@
     </div>
 
     <div id="productLabel">
-        <h2>Listing Mark Information:</h2>        
-        <div class="row">
-					<div class="col-md-6 pull-left">
-						<div class="form-group">
-							<label for="productLabel_certificationBody"
-								><span class="field-name">Certification Body</span></label><select
-								class="form-control"
-								id="productLabel_certificationBody"
-								name="productLabel_certificationBody"
-								data-ng-model="propductLabel.certificationBody"
-								data-ng-options="obj.id as obj.name for obj in lstCertBody"
-								required>
-								<option value="">Select</option>
-							</select>
-						</div>
-					</div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="productLabel_Mark"
-								><span class="field-name">Mark is on:</span></label><select
-								class="form-control"
-								id="productLabel_Mark"
-								name="productLabel_Mark"
-								data-ng-model="productLabel.MarkOn"
-								data-ng-options="obj.id as obj.name for obj in lstMarkIsOn"
-								required>
-								<option value="">Select</option>
-							</select>
-						</div>
-					</div>
-            </div>
-        <div class="row">
-            <div class="col-md-6">
-                <div class="form-group"><label for="productLabel_fileNumber"><span class="field-name">File Number</span></label>
-                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="productLabel_fileNumber" name="productLabel_fileNumber" data-ng-model="productLabel.fileNumber" 
-                               placeholder="" rows="1" cols="60" maxlength="50">
-                     </textarea>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="form-group"><label for="productLabel_issueNumber"><span class="field-name">Control/Issue Number</span></label>
-                     <input class="form-control" type="text" id="productLabel_issueNumber" name="productLabel_issueNumber" data-ng-model="productLabel.issueNumber" placeholder="" maxlength="10" onkeypress="return noEnter(event)"/>
-                </div>               
-            </div>
+    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index">
+                <div class="panel-heading"><h2 class="panel-title">Listing Mark Information {{$index + 1}} </h2></div>
+                <div class="panel-body">
+		                <div class="row">
+							<div class="col-md-6 pull-left">
+								<div class="form-group">
+									<label for="certificationMark_certificationBody_{{$index}}"
+										><span class="field-name">Certification Body</span></label><select
+										class="form-control"
+										id="certificationMark_certificationBody_{{$index}}"
+										name="certificationMark_certificationBody_{{$index}}"
+										data-ng-model="certificationMark.certificationBody"
+										data-ng-options="obj.id as obj.name for obj in lstCertBody"
+										required>
+										<option value="">Select</option>
+									</select>
+								</div>
+							</div>
+							<div class="col-md-6 pull-right">
+								<div class="form-group">
+									<label for="certificationMark_Mark_{{$index}}"
+										><span class="field-name">Mark is on:</span></label><select
+										class="form-control"
+										id="certificationMark_Mark_{{$index}}"
+										name="certificationMark_Mark_{{$index}}"
+										data-ng-model="certificationMark.MarkOn"
+										data-ng-options="obj.id as obj.name for obj in lstMarkIsOn"
+										required>
+										<option value="">Select</option>
+									</select>
+								</div>
+							</div>
+		            </div>
+			        <div class="row">
+			            <div class="col-md-6">
+			                <div class="form-group"><label for="certificationMark_fileNumber_{{$index}}"><span class="field-name">File Number</span></label>
+			                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_fileNumber_{{$index}}" name="certificationMark_fileNumber_{{$index}}" data-ng-model="certificationMark.fileNumber" 
+			                               placeholder="" rows="1" cols="60" maxlength="50">
+			                     </textarea>
+			                </div>
+			            </div>
+			            <div class="col-md-6">
+			                <div class="form-group"><label for="certificationMark_issueNumber_{{$index}}"><span class="field-name">Control/Issue Number</span></label>
+			                     <input class="form-control" type="text" id="certificationMark_issueNumber_{{$index}}" name="certificationMark_issueNumber_{{$index}}" data-ng-model="certificationMark.issueNumber" placeholder="" maxlength="10" onkeypress="return noEnter(event)"/>
+			                </div>               
+			            </div>
+			        </div>
+		           	<div class="panel-body">
+			          	<div ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
+			          		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteCertificationMark($index)" ng-confirm-box="{{deleteAffectedPersonMsg}}:{{$index + 1}}">Remove Mark # {{$index + 1}}</button>
+			          	</div>
+		       		</div>
+    			</div>
+	    </div>
+	    <div class="row">
+	        <div class="form-group">
+	            <div ng-show="productLabel.totalcertificationMarks.size < 10"><button type="button" id="certificationMark_addMark" class="btn btn-lg btn-primary pull-left" ng-click="addCertificationMark()">Add another Mark</button></div>
+	        </div>
         </div>
-		<fieldset class="chkbxrdio-grp">
-			<legend><span class="field-name">Second Certification Mark?</legend>
-			<div class="radio" data-ng-repeat="obj in lstcertMark">
-			<label for="productLabel_secondCertMark_{{$index}}">
-				<input type="radio" 
-					name="productLabel_secondCertMark" id="productLabel_secondCertMark_{{$index}}"
-					value="{{obj.id}}">&nbsp;{{obj.name}}
-			</label>
-			</div>
-		</fieldset>
     </div>
 
     <div id="whereGotPrdct">
@@ -582,46 +586,34 @@
             </div>
         </div>
 
-        <div><h3>Privacy Notice</h3></div>
-		<div class="form-group">
-			<p>The information is being collected for the purpose of
-				assessing and mitigating risks to human health or safety from
-				hazardous products. Some of the information required may be
-				personal information as that term is defined under the Privacy
-				Act. The personal information requested in this submission is
-				collected under the authority of the Department of Health Act for
-				the purpose of informing a broad range of Health Canada's
-				activities in relation to promotion and preservation of health,
-				including monitoring trends. Personal information that you provide
-				is protected under the provisions of the Privacy Act which also
-				authorizes the disclosure of personal information in certain
-				circumstances. The Privacy Act gives you the right to access
-				and/or to correct your personal information.</p>
-		</div>
-	</div>
-	<div class="row">
-			<div class="col-md-6 pull-left">
-				<div class="form-group">
-				<p><b>I authorize Health Canada to release my personal information
-					to a person or a government that carries out functions relating to
-					the protection of human health or safety and/or to the supplier of
-					the product so that they may evaluate this incident.</b></p>
-				</div>	
+		<div><h3>Privacy Notice</h3></div>
+	        <div class="form-group"><label for="submitter_authorization_{{$index}}" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+	               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
+	                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" ng-model="submitter.authorization" required>
+	                            <option value="">Select Yes or No.</option>
+	                            <option ng-repeat="obj in lstauthorization" value="{{obj.id}}">{{obj.name}}</option>
+	                    </select>
+	        </div>
+			<div class="form-group">
+				<p><small>Some of the information required may be personal
+						information as that term is defined under the Privacy Act. The
+						personal information requested in this submission is collected
+						under the authority of the Department of Health Act for the
+						purpose of informing a broad range of Health Canada's activities
+						in relation to promotion and preservation of health, including
+						monitoring trends. Personal information that you provide is
+						protected under the provisions of the Privacy Act which also
+						authorizes the disclosure of personal information in certain
+						circumstances. The Privacy Act gives you the right to access
+						and/or to correct your personal information. The personal
+						information and its use is described in Info Source under the
+						Standard Personal Information Bank "Branch Incident Reporting
+						System" (HC PPU 088).</small></p>
 			</div>
-			<fieldset class="chkbxrdio-grp">
-				<legend><span class="field-name">Authorization</legend>
-				<div class="radio" data-ng-repeat="obj in lstauthorization">
-				<label for="authorization_{{$index}}">
-					<input type="radio" 
-						name="authorization" id="authorization_{{$index}}"
-						value="{{obj.id}}">&nbsp;{{obj.name}}
-				</label>
-				</div>
-			</fieldset>
-	</div>
-	
-    
-	<div id="submitForm" >                    
+		</div>
+
+
+				<div id="submitForm" >                    
                  <div data-common-submit-online-only-fire></div>                    
                   
     </div>
