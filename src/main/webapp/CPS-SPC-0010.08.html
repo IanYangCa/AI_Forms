@@ -84,9 +84,8 @@
   <div class="wb-frmvld" data-common-message-display data-set-text-fire>
       <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
             novalidate data-ng-submit="submitForm()">
-      <p><b>This Incident Report will automatically be shared with the Certification Bodies or Safety Authorities you list below. No additional submissions are required.</b></p>
       <div class="report">
-        <h2>Rapport</h2>       
+        <h2>Rapport - Section 1</h2>       
         <div class="row">
 			<div class="col-md-6 pull-left">
 				<fieldset class="chkbxrdio-grp">
@@ -112,7 +111,7 @@
     </div>
 
     <div id="incident">
-            <h2>Incident Information:</h2>
+            <h2>Incident - Section 2</h2>
 
 				<div class="row">
 	                <div class="col-md-6 pull-left">
@@ -309,7 +308,7 @@
     </div>
 
     <div id="product">
-            <h2>Renseignements sur le produit:</h2>
+            <h2>Produit de consommation - Section 3</h2>
             <div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -383,6 +382,7 @@
     </div>
     
     <div id="productLabel">
+    	<h2>Informations sur la marque d'inscription - Section 4</h2>
     	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index">
                 <div class="panel-heading"><h2 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h2></div>
                 <div class="panel-body">
@@ -445,7 +445,7 @@
     </div>
 
     <div id="whereGotPrdct">
-            <div id="section6"><h2>Informations supplémentaires:</h2></div>
+            <div id="section6"><h2>Informations supplémentaires - Section 5</h2></div>
             <p><b>Ajoutez tous les autres fichiers que vous souhaitez inclure dans le rapport d’incident, y compris des photos.</b></p>
             
             <div id="document">
@@ -454,7 +454,7 @@
     </div>
 
         <div class="submitter">
-        <h2>Signalé par:</h2>
+        <h2>Signalé par - Section 6</h2>
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group"><label for="submitter_organizationName"><span class="field-name">Nom de l’organisme</span></label>

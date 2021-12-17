@@ -588,13 +588,13 @@ return {
 		if(language=="en")
 		{
 			$scope.formTitle="Consumer Product Fire & Safety Authority Incident Reporting";
-			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer Product Fire & Safety Authority";
+			$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer Product Fire & Safety Authority - Section 7";
 			$scope.sectionNumber="";
 			$scope.uploadSideBtnMsg="Incident Report for Consumer Product Fire & Safety Authority";
 			$scope.howToViewFormHeader="Viewing or editing a Consumer Product Fire & Safety Authority Report";
 			$scope.howToSaveFormHeader="Saving your Consumer Product Fire & Safety Authority Report information";
-			$scope.saveViewMainTitle1="How to save your Consumer Product Fire & Safety Authority Report";
-			$scope.saveViewMainTitle2="How to view/edit your previous Consumer Product Fire & Safety Authority Report";
+			$scope.saveViewMainTitle1="How to save your Consumer Product Fire & Safety Authority Report - Section 8";
+			$scope.saveViewMainTitle2="How to view/edit your previous Consumer Product Fire & Safety Authority Report - Section 9";
 			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Consumer Product Fire & Safety Authority) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Consumer Product Fire & Safety Authority Report, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
@@ -617,13 +617,13 @@ return {
 		else if(language=="fr")
 		{
 			$scope.formTitle="Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie";
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident liés à des produits de consommation auprès de l’Autorité de sécurité-incendie";
+			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident liés à des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 7";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
-			$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie';
-			$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie';
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 8";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier un Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 9";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
