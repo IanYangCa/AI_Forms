@@ -35,11 +35,11 @@ function gotoNext() {
 	$($("ul.prgs_steps>li")[current]).removeAttr("aria-current");
 	$($("ul.prgs_steps>li")[current]).addClass("complete");
 	var temp = $($("ul.prgs_steps>li")[current]).find("span.sr-only");
-	if(temp.length == 0){
+	if(temp.length < 2){
 		var tempChild = $($("ul.prgs_steps>li")[current]);
 		tempChild.html(tempChild.html() + '<span class="sr-only">' + COMPLETED + '</span>');
 	} else {
-		temp.html('<span class="sr-only">' + COMPLETED + '</span>')
+		$(temp[1]).html(COMPLETED)
 	}
 	$($("ul.prgs_steps>li")[current+1]).removeClass("complete");
 	$($("ul.prgs_steps>li")[current+1]).addClass("active");
@@ -79,18 +79,18 @@ function gotoPrevious(){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
 		tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	} else {
-		temp.html('<span class="sr-only">' + NOT_COMPLETED +'</span>');
+		temp.html(NOT_COMPLETED);
 	}
 
  	$($("ul.prgs_steps>li")[current-1]).removeClass("complete");
 	$($("ul.prgs_steps>li")[current-1]).addClass("active");
 	$($("ul.prgs_steps>li")[current-1]).attr("aria-current","true");
-	var temp = $($("ul.prgs_steps>li")[current-1]).find("a>span");
-	if(temp.length == 0){
+	var temp = $($("ul.prgs_steps>li")[current-1]).find("span.sr-only");
+	if(temp.length < 2){
 		var tempChild = $($("ul.prgs_steps>li")[0]).find("a");
 		tempChild.html(tempChild.html() + '<span class="sr-only">' + NOT_COMPLETED +'</span>');
 	} else {
-		temp.html('<span class="sr-only">' + NOT_COMPLETED +'</span>');
+		$(temp[1]).html(NOT_COMPLETED);
 	}
 
  	currentGfgStep = $($("fieldset.steps")[current]);
