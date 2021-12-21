@@ -525,6 +525,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     //START OF SUBMISSION, PRODUCTLABEL AND FORM
 	$scope.submission={};
 	$scope.form={};
+	$scope.incident={};
 	//END OF SUBMISSION, PRODUCTLABEL AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------

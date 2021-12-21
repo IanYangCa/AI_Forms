@@ -91,7 +91,7 @@
 				<fieldset class="chkbxrdio-grp">
 					<legend class="required"><span
 						class="field-name">Report type</span> <strong class="required">(required)</strong></legend>
-					<div class="radio" data-ng-repeat="item in lstReportTypes">
+					<div data-ng-repeat="item in lstReportTypes">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 							id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId_{{$index}}"
 							value="{{item.id}}"/>{{item.name}}
@@ -260,39 +260,19 @@
 					</label>
 					</div>
 				</fieldset>
-				
-				<!-- <fieldset class="chkbxrdio-grp">
-					<legend><span class="field-name">Property Damage</legend>
-					<div class="radio" data-ng-repeat="obj in lstpropertyDamage">
-					<label for="incidentInfo_PropertyDamage_{{$index}}">
-						<input type="radio" #button 
-							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
-							value="{{obj.id}}">&nbsp;{{obj.name}}
-					</label>
-					</div>
-				</fieldset>
-				<div class="row">
-					<div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
-	                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
-	                    </div>
-	                </div>
-				</div> -->
+
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<legend><span class="field-name">Property Damage</legend>
-							<div class="radio" data-ng-repeat="obj in lstpropertyDamage">
-							<label for="incidentInfo_PropertyDamage_{{$index}}">
+							<label for="incidentInfo_PropertyDamage"><legend><span class="field-name">Property Damage</legend></label>
+							<div data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" #button 
 									name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
 									value="{{obj.id}}">&nbsp;{{obj.name}}
-							</label>
 							</div>
 						</fieldset>
-					
-						<div class="row">
-							<div class="col-md-6 pull-left" data-ng-if="incident.propertyDamage==1501">
+						<div class="row" data-ng-if="incident.propertyDamage==1501">
+							<div class="col-md-6 pull-left" >
 			                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
 			                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
 			                    </div>
@@ -300,6 +280,7 @@
 						</div>
 					</div>
 				</div>
+				<p />
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -320,6 +301,7 @@
 	                    </div>
 	                </div>
 				</div>
+				
 				<div class="row">
 					<div class="col-md-6 pull-left">
 	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_contactName_{{$index}}"><span class="field-name">Contact Name</span></label>
