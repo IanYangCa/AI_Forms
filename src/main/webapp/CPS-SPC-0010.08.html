@@ -91,10 +91,10 @@
 				<fieldset class="chkbxrdio-grp">
 					<legend class="required"><span
 						class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></legend>
-					<div class="radio" data-ng-repeat="item in lstReportTypesF">
+					<div data-ng-repeat="item in lstReportTypesF">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 							id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId_{{$index}}"
-							value="{{item.id}}"/>{{item.name}}
+							value="{{item.id}}"/>&nbsp;{{item.name}}
 					</div>
 				</fieldset>
 			
@@ -241,22 +241,21 @@
 				</fieldset>
 				
 				<fieldset class="chkbxrdio-grp">
-					<legend><span class="field-name">Dommages matériels</legend>
-					<div class="radio" data-ng-repeat="obj in lstpropertyDamageF">
-					<label for="incidentInfo_PropertyDamageF_{{$index}}">
+					<label for="incidentInfo_PropertyDamageF"><legend><span class="field-name">Dommages matériels</legend></label>
+					<div data-ng-repeat="obj in lstpropertyDamageF">
 						<input type="radio" 
-							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamageF_{{$index}}"
+							name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}"  data-ng-model="incident.propertyDamage"
 							value="{{obj.id}}">&nbsp;{{obj.name}}
-					</label>
 					</div>
 				</fieldset>
-				<div class="row">
-					<div class="col-md-6 pull-left" data-ng-if="incident.propertyDamage==1501">
+				<div class="row" data-ng-if="incident.propertyDamage==1501">
+					<div class="col-md-6 pull-left" >
 	                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Perte estimée</span></label>
-	                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
+	                        123<input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
+				<p />
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
