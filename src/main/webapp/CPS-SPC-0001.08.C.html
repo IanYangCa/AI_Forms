@@ -587,9 +587,9 @@
 		                           </textarea>
 									<div id="characterRemaining1">
 										<small aria-hidden="true">You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1695,10 +1695,10 @@
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', 'This date can not be in the future');
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
-		$('[aria-hidden="true"]').each(function(key,value){
-			$(this).attr('aria-hidden', false);
-		});
-		$('#incidentDescription_alert_0').attr('aria-hidden', true);
+// 		$('[aria-hidden="true"]').each(function(key,value){
+// 			$(this).attr('aria-hidden', false);
+// 		});
+// 		$('#incidentDescription_alert_0').attr('aria-hidden', true);
 	});
 	
 	function focusOnElement(id){
