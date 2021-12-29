@@ -6,21 +6,20 @@
 			<li>{{howToViewFormMsg1}}</li>
 			<li>{{howToViewFormMsg2}}</li>
 			<li>{{howToViewFormMsg3}}</li>
-			<li>{{howToViewFormMsg4}}</li>
 			
 		</ol>
 	
  		<div id="loadData">
             <button tabindex="0" onclick="$('#loadfile').click();return false;">
             {{chooseFileUpload}}
-            </button>&nbsp;&nbsp;<span id="chooseFilename"></span>
+            </button>&nbsp;&nbsp;<span id="chooseFilename">{{noFileChosen}}</span>
             <span class="radar-file-choose">
             <input type="file" id="loadfile" onchange="showFileName('loadfile')"/>
             </span>
             <br>
             <br>
             
-            <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
+            <button data-ng-click="importFormData()" id="importFormData" class="btn btn-primary" type="button">
               {{howToViewformButton}}
             </button>
             {{uploadSideBtnMsg}}
