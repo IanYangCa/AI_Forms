@@ -1143,14 +1143,14 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			if(formIdNew.indexOf("2")!=-1 || formIdNew.indexOf("4")!=-1 || formIdNew.indexOf("6")!=-1 ||  formIdNew.indexOf("8")!=-1)
 			{	
 				var href=$('li').find('a').attr('href'); 
-				var prefix=radar_french_url;
+				var prefix= typeof radar_french_url == "undefined" ? "" : radar_french_url;
 				var hrefVarNew=prefix+hrefVar; 
 				$("a[lang]").attr("href",hrefVarNew) 
 			}
 			else
 			{
 				var href=$('li').find('a').attr('href'); 
-				var prefix=radar_english_url;
+				var prefix= typeof radar_english_url == "undefined" ? "" : radar_english_url;
 				var hrefVarNew=prefix+hrefVar; 
 				$("a[lang]").attr("href",hrefVarNew) 
 			}
@@ -1274,7 +1274,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.alertCloseBtnDesc = "Close window";
 					$scope.fileUploadButtonText = "Browse...";
 					$scope.selectProgramText= "Select Document Type";
-					$scope.chooseFileUpload="Choose file";
+					$scope.chooseFileUpload="Choose File";
 
 				}
 				else if (language=='fr')
@@ -2097,7 +2097,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 			        
 				        	angular.element("#remove_all_documents").focus();
 			        	} else {
-			        		$('#'+idOfFirstElementInNextSection).val('');
+			        		if(! idOfFirstElementInNextSection.startsWith("prodigy_")){
+				        		$('#'+idOfFirstElementInNextSection).val('');
+			        		}
 			        		angular.element("#" + idOfFirstElementInNextSection).focus();
 			        	}
 			        } else {

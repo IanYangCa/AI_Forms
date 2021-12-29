@@ -86,9 +86,9 @@
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommation</h1>
-	<p class="small"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
-	<div class="alert alert-danger">
-		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données.</p>
+	<p class="small internalUse"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
+	<div class="alert alert-danger internalUse">
+		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données, utilisez plutôt les boutons « précédent » et « suivant » situés en bas de la page.</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
 		<div class="wb-frmvld" id="startReport">
@@ -116,14 +116,13 @@
 					</fieldset>
 				</div>
 				<div class="col-md-12">
-					<div id="updateNotice" class="alert alert-info small hide">
-						<p>"Mettre à jour un rapport"</p>
-							<p>Cette option peut être utilisée pour nous envoyer des renseignements supplémentaires pour un rapport déjà soumis. Veuillez indiquer le numéro de cas du rapport original. Vous pouvez également télécharger un formulaire précédemment enregistré pour l’utiliser comme modèle.</p>
-							<p>Cette option peut également être utilisée pour permettre de continuer à travailler sur un formulaire précédemment enregistré en téléchargeant une copie du fichier .hcxs enregistré.</p>
+					<div id="updateNotice" class="alert alert-info hide">
+						<p>De nous envoyer des renseignements supplémentaires pour un rapport soumis antérieurement, veuillez fournir le numéro de cas du rapport initial. Vous pouvez également choisir de télécharger un formulaire préalablement sauvegardé à l’utiliser comme modèle.</p>
+						<p>Cette option peut également être utilisé pour continuer de travailler sur un formulaire préalablement sauvegarder en téléversant une copie du fichier .hcxs sauvegardé.</p>
 					</div>
 				</div>
 				<div class="col-md-12">
-					<div id="viewNotice" class="alert alert-info small hide">
+					<div id="viewNotice" class="alert alert-info hide">
 						<p>Pour afficher un rapport existant, télécharger une copie du fichier .hcxs. Notez que vous ne pouvez pas apporter de modifications au rapport utilisant cette option.  Affichez un rapport sauvegardé fournit une option pour télécharger une copie en format PDF du rapport.</p>
 					</div>
 				</div>
@@ -137,7 +136,8 @@
 							<strong class="text-danger">(numéro de cas OU fichier .hcxs requis, ou les deux)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
-                        ng-model="report.caseNo" type="text" required
+                        data-ng-model="report.caseNo" type="text" required
+                        data-ng-blur="report.caseNo = report.caseNo.trim()"
                         maxlength="11" onkeypress="return noEnter(event)"/>
                     </div>
 				</div>
@@ -150,7 +150,7 @@
 		</div>
 
 		<div id="pdgform" data-ng-class="{'hide': isNotStart}">
-<nav aria-label="progress" class="step-indicator">
+<div aria-label="progrès réalisés" class="step-indicator internalUse">
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
 				<span class="sr-only">Étape 1 de 4</span>
@@ -173,7 +173,7 @@
 <!-- 				<a href="#">Submit</a><span class="sr-only">not completed</span> -->
 <!--           </li> -->
       </ul>
- </nav>
+ </div>
               <fieldset class="steps" data-ng-controller="prodigyStep1Ctrl">
                	<legend class="pull-left small border-bottom-radar hide" id="beginStep1">1 of 4 <strong>Que s’est-il passé?</strong></legend>
 				<h2>Dites-nous ce qui s’est passé</h2>
@@ -203,6 +203,7 @@
 											name="incident_incidentDescription_{{$index}}"
 											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
 											required data-custom-autofocus data-ng-disabled="isAutoFill"
+											 data-ng-blur="person.incidentDescription = person.incidentDescription.trim()"
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}">
@@ -225,14 +226,14 @@
 									<div class="form-group">
 										<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
 											<span class="field-name">Quand l’incident s’est-il produit?</span>
-											<span class="datepicker-format"> (<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+											<span class="datepicker-format"> (<abbr title="Quatre chiffres année, un tiret, deux chiffres mois, un tiret, deux chiffres jour">AAAA-MM-JJ</abbr>)</span>
 											<strong class="required">(obligatoire)</strong>
 										</label> 
 										<input class="form-control maxDate" data-ng-disabled="isAutoFill"
 											id="affectedPerson_incidentExperiencedDate_{{$index}}"
 											name="affectedPerson_incidentExperiencedDate_{{$index}}"
 											data-ng-model="affectedPerson.incidentExperiencedDate"
-											data-rule-dateISO="true" type="date"
+											data-rule-dateiso="true" type="date"
 											data-ng-blur="updateDate($index, 'affectedPerson_incidentExperiencedDate_', 'affectedPerson.incidentExperiencedDate','affectedPersons')"
 											required onkeypress="return noEnter(event)" />
 									</div>
@@ -240,52 +241,68 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="affectedPerson_ageYrs_{{$index}}"><span
-											class="field-name">Âge (en années)</span></label> 
+											class="field-name">L’âge de la personne affectée (en années)</span></label> 
 										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
 											id="affectedPerson_ageYrs_{{$index}}"
 											name="affectedPerson_ageYrs_{{$index}}"
 											data-ng-model="affectedPerson.ageYrs"
 											min="0" max="130" onkeypress="return noEnter(event)" 
-											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 3 ? 0 : affectedPerson.ageMths_temp"/>
+											data-ng-change="affectedPerson.ageMths_temp = affectedPerson.ageYrs > 2 ? 0 : affectedPerson.ageMths_temp"/>
 									</div>
 								</div>
 								<div class="col-md-12">
-									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 4">
+									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 3">
 										<label for="affectedPerson_ageMths_temp_{{$index}}">
 											<span class="field-name">Veuillez spécifier l’âge de l’enfant en mois</span></label> 
 											<input class="form-control age_validation_month_CPS minMths" type="number"
 												id="affectedPerson_ageMths_temp_{{$index}}"
 												name="affectedPerson_ageMths_temp_{{$index}}"
 												data-ng-model="affectedPerson.ageMths_temp" data-ng-disabled="isAutoFill"
-												min=0 max=36 onkeypress="return noEnter(event)" />
+												min=0 max=35 onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
-							<div class="row ">
+							<div class="row " data-ng-if="!affectedPerson.lkpGenderId">
 								<div class="col-md-12">
 									<fieldset class="chkbxrdio-grp">
 										<legend><span class="field-name">Genre</span></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstGendersF">
-											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="checkValueEq(affectedPerson.lkpGenderId, obj.id)">
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}">
 												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
 													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
-													value="{{obj.id}}" checked data-radio-autofocus>
-												{{obj.name}}
-											</label>
-											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="$index == 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
-												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
-													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
-													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}"
-													data-ng-disabled="isAutoFill"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateGenderRadioBtn($(this).val(),"lkpGenderId", $(this).attr("name"))'
 													value="{{obj.id}}">
 												{{obj.name}}
 											</label>
-											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="$index > 0 && !checkValueEq(affectedPerson.lkpGenderId, obj.id)">
-												<input type="radio" data-ng-model="affectedPerson.lkpGenderId"
+										</div>
+										</div>
+									</fieldset>
+								</div>
+							</div>
+							<div class="row " data-ng-if="affectedPerson.lkpGenderId">
+								<div class="col-md-12">
+									<fieldset class="chkbxrdio-grp">
+										<legend><span class="field-name">Genre</span></legend>
+										<div class="radio">
+										<div class="row col-md-12" data-ng-repeat="obj in lstGendersF">
+											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="checkValueEq(affectedPerson.lkpGenderId, obj.id)"
 													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
 													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateGenderRadioBtn($(this).val(),"lkpGenderId", $(this).attr("name"))'
+													value="{{obj.id}}" checked data-radio-autofocus>
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index == 0 && affectedPerson.lkpGenderId != obj.id"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}"
+													data-ng-disabled="isAutoFill"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateGenderRadioBtn($(this).val(),"lkpGenderId", $(this).attr("name"))'
+													value="{{obj.id}}">
+												<input type="radio" data-ng-model="affectedPerson.lkpGenderId" data-ng-if="$index > 0 && affectedPerson.lkpGenderId != obj.id"
+													id="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}" 
+													name="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}" data-ng-disabled="isAutoFill"
+									onchange='angular.element(document.getElementById("report_start_0")).scope().populateGenderRadioBtn($(this).val(),"lkpGenderId", $(this).attr("name"))'
 													value="{{obj.id}}">
 												{{obj.name}}
 											</label>
@@ -448,6 +465,7 @@
 														name="affectedPerson_lkpBodyPartId_{{$index}}"
 														data-ng-model="affectedPerson.lkpBodyPartId"
 														data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
+														<option value=""></option>
 														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF">{{item.name}}</option>
 													</select>
 												<select class="form-control" data-ng-disabled="isAutoFill"
@@ -455,6 +473,7 @@
 													name="affectedPerson_lkpBodyPartId_{{$index}}"
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
+														<option value=""></option>
 													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true">{{item.name}}</option>
 												</select> 
 												<select class="form-control" data-ng-disabled="isAutoFill"
@@ -462,6 +481,7 @@
 													name="affectedPerson_lkpBodyPartId_{{$index}}"
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
+														<option value=""></option>
 													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true">{{item.name}}</option>
 												</select>
 											</div>
@@ -502,13 +522,13 @@
 								class="next-step btn btn-primary pull-left bottom-space-10"
 								data-ng-click="addAffectedPerson()">Ajouter une personne </button>
 						</div>
-						<div class="row col-md-12">
+						<div class="row col-md-12 internalUse">
                		    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink1" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-click="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 						</div>
-						<div class="row col-md-12">
+						<div class="row col-md-12 internalUse">
 							<input type="submit" name="next-step" id="nextStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep1()"/>
 						</div>
-						<div class="row col-md-12">
+						<div class="row col-md-12 internalUse">
 							<input type="button" name="cancel-step" id="cancelStep1" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 						</div>
 					</div>
@@ -531,6 +551,7 @@
 										<strong class="required">(obligatoire)</strong></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-custom-autofocus
 										id="product_productBrandName" name="product_productBrandName" required data-ng-disabled="isAutoFill"
+										data-ng-blur="product.productBrandName = product.productBrandName.trim()"
 										data-ng-model="product.productBrandName" size="100" maxlength="100">
 		                         	</input>
 									<div class="panel panel-default visible-print">
@@ -556,6 +577,7 @@
 										id="product_productDescription" data-msd-elastic
 										name="product_productDescription" data-ng-disabled="isAutoFill"
 										data-ng-model="product.productDescription" data-ng-trim="false" required
+										data-ng-blur="product.productDescription = product.productDescription.trim()"
 										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
 		                           </textarea>
 									<div id="characterRemaining1">
@@ -718,15 +740,15 @@
 							<div data-common-documents-main-prdgy></div>
 						</div>
 						
-						<div class="row">
-							<div class="row col-md-12">
+						<div class="row internalUse">
+							<div class="row col-md-12 internalUse">
                		    		<a class="next-step btn btn-primary bottom-space-10" id="formDataLink2" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 							</div>
-							<div class="row col-md-12">
+							<div class="row col-md-12 internalUse">
 			                    <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="Précédent" data-ng-click="gotoPrevious2()"/>
 				                <input type="submit" name="next-step"  id="nextStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep2()"/>
 							</div>
-							<div class="row col-md-12">
+							<div class="row col-md-12 internalUse">
 								<input type="button" name="cancel-step" id="cancelStep2" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
 							</div>
 						</div>
@@ -735,7 +757,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
-               	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 of 4 <strong>fr_Purchase details</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 of 4 <strong>Détails sur l’achat</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
 					<h2>Comment vous êtes-vous procuré le produit?</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
@@ -776,6 +798,8 @@
 							</fieldset>
 						</div>
 						<div data-ng-if="product.haveMoreProdInfo3 == 1501">
+							<fieldset>
+								<legend><strong>Coordonnées de détaillant</strong></legend>
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
@@ -797,7 +821,7 @@
 											<legend class="required"><span class="field-name">Le produit a-t-il été acheté neuf ou usagé?</span> <strong class="required">(obligatoire) </strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstProdNewUsedF">
 												<label for="whereGotPrdct_newUsedProd_{{$index}}" data-ng-if="whereGotPrdct.newUsedProd == obj.id">
-													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" 
+													<input type="radio" data-ng-model="whereGotPrdct.newUsedProd" data-ng-disabled="isAutoFill"
 														name="whereGotPrdct_newUsedProd" id="whereGotPrdct_newUsedProd_{{$index}}"
 														onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "whereGotPrdct.newUsedProd")'
 														value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
@@ -818,7 +842,7 @@
 									<div class="form-group">
 										<label for="whereGotPrdct_acquiredProductDate"><span
 											class="field-name">Quand avez-vous fait l’acquisition du produit (approximativement) ?</span><span class="datepicker-format">
-											(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+											(<abbr title="Quatre chiffres année, un tiret, deux chiffres mois, un tiret, deux chiffres jour">AAAA-MM-JJ</abbr>)
 										</span></label> 
 										<input class="form-control maxDate" id="whereGotPrdct_acquiredProductDate"
 											name="whereGotPrdct_acquiredProductDate" data-ng-disabled="isAutoFill"
@@ -922,7 +946,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Other'">
-											<label for="whereGotPrdct_region"><span class="field-name">fr_Please specify the country</span></label>
+											<label for="whereGotPrdct_region"><span class="field-name">SVP sélectionnez pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
@@ -937,7 +961,7 @@
 										</div>
 										<div data-ng-show="whereGotPrdct.country == 'Canada'">
 											<label for="whereGotPrdct_lstProvince">
-												<span class="field-name">fr_Province/Territory</span></label>
+												<span class="field-name">Province/Territoire</span></label>
 											<select class="form-control" id="whereGotPrdct_lstProvince"
 												name="whereGotPrdct_lstProvince" data-ng-disabled="isAutoFill"
 												data-ng-model="whereGotPrdct.lstProvince"
@@ -948,7 +972,7 @@
 										</div>
 										<div data-ng-show="whereGotPrdct.country == 'États-Unis'">
 											<label for="whereGotPrdct_lstState">
-												<span class="field-name">fr_State</span></label>
+												<span class="field-name">État</span></label>
 											<select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState"
 												data-ng-model="whereGotPrdct.lstState" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
@@ -1009,6 +1033,7 @@
 									</div>
 								</div>
 							</div>
+							</fieldset>
 						</div>
 
 						<fieldset class="chkbxrdio-grp">
@@ -1046,6 +1071,8 @@
 						</fieldset>
 			
 						<div id="productLabel" data-ng-if="product.haveMoreProdInfo2 == 1501">
+							<fieldset>
+								<legend><strong>Coordonnées de fabricant</strong></legend>
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
@@ -1140,7 +1167,7 @@
 									<div class="form-group">
 										<div data-ng-show="productLabel.country=='Other'">
 											<label for="productLabel_region">
-												<span class="field-name">fr_Please specify the country</span></label>
+												<span class="field-name">SVP sélectionnez pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
@@ -1155,17 +1182,17 @@
 										</div>
 										<div data-ng-show="productLabel.country=='Canada'">
 											<label for="productLabel_lstProvince"><span
-												class="field-name">fr_Province/Territory</span></label> 
+												class="field-name">Province/Territoire</span></label> 
 												<select class="form-control" id="productLabel_lstProvince" data-ng-disabled="isAutoFill"
 													name="productLabel_lstProvince" data-ng-model="productLabel.lstProvince"
 													data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
-													<option value="">fr_Select Province or Territory</option>
+													<option value="">Sélectionnez province ou territoire</option>
 												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-show="productLabel.country=='États-Unis'">
 											<label for="productLabel_lstState"><span
-												class="field-name">fr_State</span></label> 
+												class="field-name">État</span></label> 
 											<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
 												data-ng-model="productLabel.lstState" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
@@ -1224,6 +1251,7 @@
 									</div>
 								</div>
 							</div>
+							</fieldset>
 						</div>
 						<div class="row">
 		 					<div class="col-md-12">
@@ -1262,7 +1290,7 @@
 							</fieldset>
 							</div>
 						</div>
-						<div class="row">
+						<div class="row internalUse">
 							<div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
 	           		    		 <a class="next-step btn btn-primary bottom-space-10" id="formDataLink3" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Sauvegarder le fichier .hcxs</a>
 							</div>
@@ -1279,7 +1307,7 @@
 				</div>
               </fieldset>
               <fieldset class="steps" data-ng-controller="prodigyStep4Ctrl">
-               	<legend class="pull-left small border-bottom-radar hide" id="beginStep4">4 of 4 <strong>Contact</strong></legend>
+               	<legend class="pull-left small border-bottom-radar hide" id="beginStep4">4 of 4 <strong>Coordonnées</strong></legend>
 				<div id="Contact" class="wb-frmvld">
 					<h2>Comment pouvons-nous vous contacter</h2>
 					<p>N’hésitez pas à nous donner des renseignements sur vous. Il se peut que nous devions vous contacter pour obtenir 
@@ -1370,7 +1398,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Other'">
-										<label for="submitter_region"><span class="field-name">fr_Please specify the country</span></label>
+										<label for="submitter_region"><span class="field-name">SVP sélectionnez pays</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="submitter_region"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
@@ -1393,12 +1421,12 @@
 		
 									<div data-ng-show="submitter.country=='Canada'">
 										<label for="submitter_lstProvince"><span
-											class="field-name">fr_Province/Territory</span></label> 
+											class="field-name">Province/Territoire</span></label> 
 										<select class="form-control" data-ng-disabled="isAutoFill"
 											id="submitter_lstProvince" name="submitter_lstProvince"
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-											<option value="">fr_Select Province or Territory</option>
+											<option value="">Sélectionnez province ou territoire</option>
 											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
@@ -1407,7 +1435,7 @@
 										<select class="form-control" id="submitter_lstState" data-ng-disabled="isAutoFill"
 											name="submitter_lstState" data-ng-model="submitter.lstState"
 											data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-											<option value="">fr_Select State</option>
+											<option value="">Sélectionnez État</option>
 											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
@@ -1526,13 +1554,13 @@
 						  </div>
 						</div>
 						<div class="row">
-							<div class="row col-md-12">
+							<div class="row col-md-12 internalUse">
               			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Sauvegarder le fichier .hcxs</a>
 				            </div>
 							<div class="row col-md-12">
-				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10" value="Précédent" data-ng-click="gotoPrevious4()"/>
-				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Soumettre" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
-				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Suivant" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
+				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10 internalUse" value="Précédent" data-ng-click="gotoPrevious4()"/>
+				                <input type="submit" name="next-step" id="submitForm" class="next-step btn btn-primary pull-left bottom-space-10" value="Soumettre" data-ng-click="confirmSubmit()" data-ng-if="!isAutoFill"/>
+				                <input type="submit" name="next-step" id="nextStep4" class="next-step btn btn-primary pull-left bottom-space-10 internalUse" value="Suivant" data-ng-click="submitFormStep4()" data-ng-if="isAutoFill"/>
 				            </div>
 							<div class="row col-md-12">
 								<input type="button" name="cancel-step" id="cancelStep4" class="next-step btn btn-primary pull-left bottom-space-10" value="Annuler" onclick="location.reload()"/>
@@ -1543,26 +1571,29 @@
 				
               </fieldset>
               <fieldset class="steps">
-               	<legend class=""><h2> fr_Thank you, your report was successfully submitted. </h2></legend>
+               	<legend class=" internalUse">
+               		<h2 data-ng-if="!isAutoFill"> Merci, votre rapport a été soumis avec succès. </h2>
+               		<h2 data-ng-if="isAutoFill"> Merci d'avoir regardé le rapport. </h2>
+               	</legend>
                 <div class="row">
                 	<div class="col-md-12">
-                		<div><b>fr_Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
-                		<div><b>Numéro de cas:	  </b><span>{{form.assignCaseNo}}</span></div>
-                		<div><b>fr_Submission Number:    </b><span>{{form.submissionNo}}</span></div>
+                		<div><b>Date de soumission: 	 </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
+                		<div><b>Numéro de cas:	         </b><span>{{form.assignCaseNo}}</span></div>
+                		<div><b>Numéro de soumission:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
                 <div class="row">
-                	<div class="row col-md-12"><br/></div>
-                	<div class="row col-md-12">
-	                	<p><strong>fr_Download a copy of your report</strong></p>
+                	<div class="col-md-12"><br/></div>
+                	<div class="col-md-12">
+	                	<p><strong>Télécharger une copie de votre rapport</strong></p>
 	                </div>
-	                <div class="row col-md-12" data-ng-class="{'hide':isAutoFill}">
-           				<p class="col-md-12 small bottom-space-10">fr_Download the .hcxs of your report if you want to update your report in the future</p>
+	                <div class="col-md-12" data-ng-class="{'hide':isAutoFill}">
+           				<p class="col-md-12 small bottom-space-10">Télécharger le .hcxs de votre rapport si vous voulez mettre à jour votre rapport dans l’avenir</p>
            				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Sauvegarder le fichier .hcxs</a></p>
                 	</div>
-                	<div class="row col-md-12"><br/></div>
-                	<div class="row col-md-12">
-                		<p class="col-md-12"><a class="next-step btn btn-primary bottom-space-10" id="formDataLink8" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="saveAsPdf()">Sauvegarder le fichier .pdf</a></p>
+                	<div class="col-md-12"><br/></div>
+                	<div class="col-md-12">
+                		<p class="col-md-12"><a href="" class="next-step btn btn-primary bottom-space-10" id="formDataLink8" data-ng-click="saveAsPdf()">Sauvegarder le fichier PDF</a></p>
                 	</div>
                 </div>
               </fieldset>
@@ -1646,10 +1677,13 @@
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
-// 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
 		$('[aria-hidden="true"]').each(function(key,value){
 			console.log("key:"+key+"  value:"+value);
 			$(this).attr('aria-hidden', false);
+		});
+		$.extend($.validator.messages, {
+		    email: "Veuillez fournir un courriel valide."
+		});
 	});
 	
 	function focusOnElement(id){
