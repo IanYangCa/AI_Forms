@@ -570,18 +570,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		//Apply the validation again after an affected person is added.  Do not re-validate on first initial load because that is already
 		//covered by $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) { in html form
-		$('[aria-hidden="true"]').each(function(key,value){
-			$(this).attr('aria-hidden', false);
-		});
+//		$('[aria-hidden="true"]').each(function(key,value){
+//			$(this).attr('aria-hidden', false);
+//		});
 		if($scope.affectedPersons && $scope.affectedPersons.affectedPerson 
 				&& $scope.affectedPersons.affectedPerson.length>1 
 				&& !$scope.isAutoFill)
 		{
 			var language = $( "html" ).attr("lang");
 			validateMaxDate('maxDate',language);
-			for(i=1; i<=$scope.affectedPersons.affectedPerson.length; i++){
-				$('#incidentDescription_alert_'+i).attr('aria-hidden', true);
-			}
+//			for(i=1; i<=$scope.affectedPersons.affectedPerson.length; i++){
+//				$('#incidentDescription_alert_'+i).attr('aria-hidden', true);
+//			}
 		}
 	});
 
