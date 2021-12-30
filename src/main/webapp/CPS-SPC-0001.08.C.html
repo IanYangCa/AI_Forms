@@ -587,9 +587,9 @@
 		                           </textarea>
 									<div id="characterRemaining1">
 										<small aria-hidden="true">You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
-										<div role="alert" id="alert" class="sr-only" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert1" class="sr-only" data-ng-if="2000-product.productDescription.length > 498 && 2000-product.productDescription.length < 500">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert2" class="sr-only" data-ng-if="2000-product.productDescription.length > 298 && 2000-product.productDescription.length < 300">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+										<div role="alert" id="alert3" class="sr-only" data-ng-if="2000-product.productDescription.length < 10">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
