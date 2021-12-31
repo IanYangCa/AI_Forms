@@ -387,9 +387,10 @@
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_address"><span class="field-name">Adresse (num&eacute;ro et rue)</span></label>
+								<label for="agent_address" class="required"><span class="field-name">Adresse (num&eacute;ro et rue)</span>
+								 <strong class="required">(obligatoire)</strong></label>
 								<input type="text" class="form-control" id="agent_address" name="agent_address"
-									data-ng-model="agent.address"
+									data-ng-model="agent.address" required
 									size="60" maxlength="100" >
 							</div>
 						</div>
@@ -397,18 +398,20 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_city"><span class="field-name">Ville</span></label>
+								<label for="agent_city"><span class="field-name">Ville</span>
+								 <strong class="required">(obligatoire)</strong></label>
 								<input type="text" class="form-control word-wrap" id="agent_city" name="agent_city"
-									data-ng-model="agent.city" size="60"
+									data-ng-model="agent.city" size="60" required
 									maxlength="50">
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_postalCode"><span class="field-name">Code postal</span></label>
+								<label for="agent_postalCode" class="required"><span class="field-name">Code postal</span>
+								 <strong class="required">(obligatoire)</strong></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode"
+									data-ng-model="agent.postalCode" required
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -416,8 +419,9 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_lstCountry"><span class="field-name">Pays</span></label>
-								<select class="form-control" id="agent_lstCountry" size="1"
+								<label for="agent_lstCountry" class="required"><span class="field-name">Pays</span>
+								 <strong class="required">(obligatoire)</strong></label>
+								<select class="form-control" id="agent_lstCountry" size="1" required
 									name="agent_lstCountry" data-ng-model="agent.lstCountry"
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
@@ -429,9 +433,10 @@
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<div data-ng-if="agent.lstCountry=='Autre'">
-									<label for="agent_otherCountry"><span class="field-name">Autre pays</span></label>
+									<label for="agent_otherCountry" class="required"><span class="field-name">Autre pays</span>
+									 <strong class="required">(obligatoire)</strong></label>
 									<input type="text" class="form-control" id="agent_otherCountry" name="agent_otherCountry"
-										data-ng-model="agent.otherCountry"
+										data-ng-model="agent.otherCountry" required
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
 										size="60" maxlength="50">
 								</div>
@@ -441,26 +446,29 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div data-ng-if="agent.lstCountry=='Canada'">
-								<label for="agent_lstProvince"><span class="field-name">Province</span></label>
+								<label for="agent_lstProvince" class="required"><span class="field-name">Province</span>
+								 <strong class="required">(obligatoire)</strong></label>
 								<select class="form-control" id="agent_lstProvince" size="1"
-									name="agent_lstProvince" data-ng-model="agent.lstProvince"
+									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez une province ou un territoire</option>
 									<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='&eacute;tats-Unis'">
-								<label for="agent_lstState"><span class="field-name">&eacute;tat</span></label>
+								<label for="agent_lstState" class="required"><span class="field-name">&eacute;tat</span>
+								 <strong class="required">(obligatoire)</strong></label>
 								<select class="form-control" id="agent_lstState" size="1"
-									name="agent_lstState" data-ng-model="agent.lstState"
+									name="agent_lstState" data-ng-model="agent.lstState" required
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">S&eacute;lectionnez un &eacute;tat</option>
 									<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='Autre'">
-								<label for="agent_region"><span class="field-name">R&eacute;gion</span></label>
-								<input type="text" class="form-control"
+								<label for="agent_region" class="required"><span class="field-name">R&eacute;gion</span>
+								 <strong class="required">(obligatoire)</strong></label>
+								<input type="text" class="form-control" required
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
 									size="60" maxlength="50">

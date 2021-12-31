@@ -402,11 +402,13 @@
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_address"><span class="field-name">Address
-										(number and street)</span></label>
+								<label for="agent_address" class="required"><span class="field-name">Address
+										(number and street)</span>
+										<strong class="required">(required)</strong>
+								</label>
 								<textarea class="form-control word-wrap" id="agent_address" name="agent_address"
 									data-ng-model="agent.address" rows="1" data-msd-elastic
-									cols="60" maxlength="100">
+									cols="60" maxlength="100" required>
                       			</textarea>
 							</div>
 						</div>
@@ -414,19 +416,22 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_city"><span class="field-name">City</span></label>
+								<label for="agent_city" class="required"><span class="field-name">City</span>
+									<strong class="required">(required)</strong>
+								</label>
 								<textarea class="form-control word-wrap" id="agent_city" name="agent_city"
-									data-ng-model="agent.city" rows="1" cols="60"
+									data-ng-model="agent.city" rows="1" cols="60" required
 									maxlength="50">
                      			</textarea>
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_postalCode"><span class="field-name">Postal Code</span></label>
+								<label for="agent_postalCode" class="required"><span class="field-name">Postal Code</span>
+								<strong class="required">(required)</strong></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode"
+									data-ng-model="agent.postalCode" required
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -434,9 +439,10 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_lstCountry"><span class="field-name">Country</span></label>
+								<label for="agent_lstCountry" class="required"><span class="field-name">Country</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstCountry" size="1"
-									name="agent_lstCountry" data-ng-model="agent.lstCountry"
+									name="agent_lstCountry" data-ng-model="agent.lstCountry" required
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
 									<option value="" selected>Select</option>
@@ -447,11 +453,12 @@
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<div data-ng-if="agent.lstCountry=='Other'">
-									<label for="agent_otherCountry"><span class="field-name">Other Country</span></label>
+									<label for="agent_otherCountry" class="required"><span class="field-name">Other Country</span>
+									<strong class="required">(required)</strong></label>
 									<textarea class="form-control word-wrap" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
-										rows="1" cols="60" maxlength="50">
+										rows="1" cols="60" maxlength="50" required>
 		                           </textarea>
 								</div>
 							</div>
@@ -460,29 +467,32 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div data-ng-if="agent.lstCountry=='Canada'">
-								<label for="agent_lstProvince"><span class="field-name">Province</span></label>
+								<label for="agent_lstProvince" class="required"><span class="field-name">Province</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstProvince" size="1"
-									name="agent_lstProvince" data-ng-model="agent.lstProvince"
+									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">Select Province or Territory</option>
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='United States'">
-								<label for="agent_lstState"><span class="field-name">State</span></label>
+								<label for="agent_lstState" class="required"><span class="field-name">State</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstState" size="1"
-									name="agent_lstState" data-ng-model="agent.lstState"
+									name="agent_lstState" data-ng-model="agent.lstState" required
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">Select State</option>
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='Other'">
-								<label for="agent_region"><span class="field-name">Region</span></label>
+								<label for="agent_region" class="required"><span class="field-name">Region</span>
+								<strong class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
-									rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50" required>
 		                        </textarea>
 							</div>
 						</div>
