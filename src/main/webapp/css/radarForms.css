@@ -453,3 +453,7 @@ html {
 .radar-file-choose input[type="file"] {
     display: none;
 }
+.radar-required {
+	color:#d3080c;
+	font-weight:700
+}
