@@ -1013,6 +1013,7 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
        			focusOnElement('wb-cont');
+       			_gaq.push(['_trackEvent','Form Next 1', 'Click', $scope.language]);
        	 	};
     	}
     	$scope.$parent.step1 = false;
@@ -1040,6 +1041,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
+       			_gaq.push(['_trackEvent','Form Next 2', 'Click', $scope.language]);
 	   	 	};
     	} else if($scope.$parent.step2){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
@@ -1076,6 +1078,7 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
+       			_gaq.push(['_trackEvent','Form Next 3', 'Click', $scope.language]);
 	   	 	};
     	} else if($scope.$parent.step3){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);

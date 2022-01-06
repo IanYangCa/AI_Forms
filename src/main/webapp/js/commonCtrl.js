@@ -2564,6 +2564,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							} else {
     					   			window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
+    				       			_gaq.push(['_trackEvent','Form Submit', 'Click', language]);
     							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
