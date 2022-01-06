@@ -93,11 +93,11 @@
 						class="field-name">Report type</span> <strong class="required">(required)</strong></legend>
 					<div data-ng-repeat="item in lstReportTypes">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-							id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId_{{$index}}"
+							id="report_lkpReportTypeId" name="report_lkpReportTypeId"
 							value="{{item.id}}"/>{{item.name}}
 					</div>
 				</fieldset>
-			
+				
 				<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 					<label for="report_caseNo" class="required"><span
 						class="field-name">Health Canada Case Number</span> <strong class="required">(required)</strong></label>
@@ -136,20 +136,20 @@
 
 				<div class="row">
 	                <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="incidentNum"><span class="field-name">Incident Number</span></label>
-	                        <input class="form-control" type="text" id="incidentNum" name="incidentNum" data-ng-model="incident.incidentNum" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group"><label for="incident_incidentNum"><span class="field-name">Incident Number</span></label>
+	                        <input class="form-control" type="text" id="incident_incidentNum" name="incident_incidentNum" data-ng-model="incident.incidentNum" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
-							<label for="affectedPerson_incidentExperiencedDate_{{$index}}"
+							<label for="incident_incidentExperiencedDate_{{$index}}"
 								class="required"><span class="field-name">Incident Date</span><span class="datepicker-format">(<abbr
 									title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 							</span> <strong class="required">(required)</strong></label> <input
 								class="form-control"
-								id="affectedPerson_incidentExperiencedDate_{{$index}}"
-								name="affectedPerson_incidentExperiencedDate_{{$index}}"
-								data-ng-model="affectedPerson.incidentExperiencedDate"
+								id="incident_incidentExperiencedDate_{{$index}}"
+								name="incident_incidentExperiencedDate_{{$index}}"
+								data-ng-model="incident.incidentExperiencedDate"
 								hcform-datepicker type="date" data-rule-dateISO="true" required
 								onkeypress="return noEnter(event)" />
 						</div>
@@ -158,46 +158,45 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="affectedPerson_incidentNature_{{$index}}"
+							<label for="incident_incidentNature_{{$index}}"
 								><span class="field-name">Nature of Incident</span></label> <select
 								class="form-control"
-								id="affectedPerson_incidentNature_{{$index}}"
-								name="affectedPerson_incidentNature_{{$index}}"
-								data-ng-model="affectedPerson.incidentNature"
+								id="incident_incidentNature_{{$index}}"
+								name="incident_incidentNature_{{$index}}"
+								data-ng-model="incident.incidentNature"
 								data-ng-options="obj.id as obj.name for obj in lstIncidentNature"
-								data-ng-change="populateObjectPropertyByValue(affectedPerson.incidentNature, 'submission.lkpCaseSubtypeId', $index)"
 								required>
 								<option value="">Select Incident Type</option>
 							</select>
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="affectedPerson.incidentNature==10"><label for="affectedPerson_otherIncidentNature_{{$index}}"><span class="field-name">Other/not listed</span></label>
-	                        <input class="form-control" type="text" id="affectedPerson_otherIncidentNature_{{$index}}" name="affectedPerson_otherIncidentNature_{{$index}}" data-ng-model="affectedPerson.otherIncidentNature" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.incidentNature==10"><label for="incident_otherIncidentNature_{{$index}}"><span class="field-name">Other/not listed</span></label>
+	                        <input class="form-control" type="text" id="incident_otherIncidentNature_{{$index}}" name="incident_otherIncidentNature_{{$index}}" data-ng-model="incident.otherIncidentNature" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="affectedPerson_injuryType_{{$index}}"
+							<label for="incident_injuryType_{{$index}}"
 								><span class="field-name">Civilian Injuries</span></label> <select
 								class="form-control"
-								id="affectedPerson_injuryType_{{$index}}"
-								name="affectedPerson_injuryType_{{$index}}"
-								data-ng-model="affectedPerson.injuryType"
+								id="incident_injuryType_{{$index}}"
+								name="incident_injuryType_{{$index}}"
+								data-ng-model="incident.injuryType"
 								data-ng-options="obj.id as obj.name for obj in lstCivilianInjury" required>
 								<option value="">Select Civilian Injury Type</option>
 							</select>
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3"><label for="victim_Number"><span class="field-name">Number of Victims</span></label>
-	                        <input class="form-control" type="text" id="victim_NumberId" name="victim_Number" data-ng-model="incident.victim_Number" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991"><label for="incident_victimNumber"><span class="field-name">Number of Victims</span></label>
+	                        <input class="form-control" type="text" id="incident_victimNumber" name="incident_victimNumber" data-ng-model="incident.victimNumber" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
-				<div class="row" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3">
+				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-left">
 						<fieldset class="checkboxFieldset">
 							<legend>
@@ -217,7 +216,7 @@
 						</fieldset>
 					</div>
 				</div>
-				<div class="row" data-ng-if="affectedPerson.injuryType==2 || affectedPerson.injuryType==3">
+				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-right">
 						<fieldset class="checkboxFieldset">
 							<legend>
@@ -253,9 +252,9 @@
 				<fieldset class="chkbxrdio-grp">
 					<legend><span class="field-name">Was the fire contained within the product?</legend>
 					<div class="radio" data-ng-repeat="obj in lstfireContained">
-					<label for="incidentInfo_fireContained_InProduct_{{$index}}">
+					<label for="incident_fireContainedInProduct_{{$index}}">
 						<input type="radio" 
-							name="incidentInfo_fireContained_InProduct" id="incidentInfo_fireContained_InProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
+							name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
 							value="{{obj.id}}">&nbsp;{{obj.name}}
 					</label>
 					</div>
@@ -264,17 +263,17 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<label for="incidentInfo_PropertyDamage"><legend><span class="field-name">Property Damage</legend></label>
+							<label for="incident_PropertyDamage"><legend><span class="field-name">Property Damage</legend></label>
 							<div data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" #button 
-									name="incidentInfo_PropertyDamage" id="incidentInfo_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
+									name="incident_PropertyDamage" id="incident_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
 									value="{{obj.id}}">&nbsp;{{obj.name}}
 							</div>
 						</fieldset>
 						<div class="row" data-ng-if="incident.propertyDamage==1501">
 							<div class="col-md-6 pull-left" >
-			                    <div class="form-group"><label for="incidentInfo_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
-			                        <input class="form-control" type="text" id="incidentInfo_estimatedLoss_{{$index}}" name="incidentInfo_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
+			                    <div class="form-group"><label for="incident_estimatedLoss_{{$index}}"><span class="field-name">Estimated Loss</span></label>
+			                        <input class="form-control" type="text" id="incident_estimatedLoss_{{$index}}" name="incident_estimatedLoss_{{$index}}" data-ng-model="incident.estimatedLoss" placeholder="" onkeypress="return noEnter(event)"/>
 			                    </div>
 			                </div>
 						</div>
@@ -284,33 +283,33 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="incidentSecuredBy_{{$index}}"
+							<label for="incident_securedBy_{{$index}}"
 								><span class="field-name">Incident product secured by:</span></label> <select
 								class="form-control"
-								id="incidentSecuredBy_{{$index}}"
-								name="incidentSecuredBy_{{$index}}"
-								data-ng-model="incident.incidentSecuredBy"
+								id="incident_securedBy_{{$index}}"
+								name="incident_securedBy_{{$index}}"
+								data-ng-model="incident.securedBy"
 								data-ng-options="obj.id as obj.name for obj in lstSecuredBy" required>
 								<option value="">Select</option>
 							</select>
 						</div>
 					</div>
 					<div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_organizationName_{{$index}}"><span class="field-name">Organization Name</span></label>
-	                        <input class="form-control" type="text" id="incidentInfo_organizationName_{{$index}}" name="incidentInfo_organizationName_{{$index}}" data-ng-model="incident.organizationName" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.securedBy==2 || incident.securedBy==3 || incident.securedBy==4 || incident.securedBy==5 || incident.securedBy==6"><label for="incident_securedNameOfOrg_{{$index}}"><span class="field-name">Organization Name</span></label>
+	                        <input class="form-control" type="text" id="incident_securedNameOfOrg_{{$index}}" name="incident_securedNameOfOrg_{{$index}}" data-ng-model="incident.securedNameOfOrg" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
 				
 				<div class="row">
 					<div class="col-md-6 pull-left">
-	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_contactName_{{$index}}"><span class="field-name">Contact Name</span></label>
-	                        <input class="form-control" type="text" id="incidentInfo_contactName_{{$index}}" name="incidentInfo_contactName_{{$index}}" data-ng-model="incident.contactName" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.securedBy==2 || incident.securedBy==3 || incident.securedBy==4 || incident.securedBy==5 || incident.securedBy==6"><label for="incident_securedContactName_{{$index}}"><span class="field-name">Contact Name</span></label>
+	                        <input class="form-control" type="text" id="incident_securedContactName_{{$index}}" name="incident_securedContactName_{{$index}}" data-ng-model="incident.securedContactName" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 	                <div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="incident.incidentSecuredBy==2 || incident.incidentSecuredBy==3 || incident.incidentSecuredBy==4 || incident.incidentSecuredBy==5 || incident.incidentSecuredBy==6"><label for="incidentInfo_contactEmail_{{$index}}"><span class="field-name">Contact Email</span></label>
-	                        <input class="form-control" type="text" id="incidentInfo_contactEmail_{{$index}}" name="incidentInfo_contactEmail_{{$index}}" data-ng-model="incident.contactEmail" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.securedBy==2 || incident.securedBy==3 || incident.securedBy==4 || incident.securedBy==5 || incident.securedBy==6"><label for="incident_securedContactEmail_{{$index}}"><span class="field-name">Contact Email</span></label>
+	                        <input class="form-control" type="text" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
@@ -469,8 +468,8 @@
         </div>
     </div>
 
-    <div id="whereGotPrdct">
-            <div id="section6"><h2>Supplemental Information - Section 5</h2></div>
+    <div id="documents">
+            <div id="section5"><h2>Supplemental Information - Section 5</h2></div>
             <p><b>Add any files you wish to include in the Incident Report, including photos.</b></p>
             
             <div id="document">

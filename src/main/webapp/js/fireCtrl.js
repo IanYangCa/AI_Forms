@@ -89,49 +89,50 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstProductTypes = [
-        {"id": "1", "name": "Oven"},
-        {"id": "2", "name": "Microwave"},
-        {"id": "3", "name": "Cell Phone"},
-        {"id": "4", "name": "Hoverboard"},
-        {"id": "5", "name": "Battery Charger"},
-        {"id": "6", "name": "E-bike"},
-        {"id": "7", "name": "Hot Water Tank"},
-        {"id": "8", "name": "Space Heater - Portable"},
-        {"id": "9", "name": "Refrigerator"},
-        {"id": "10", "name": "Freezer"},
-        {"id": "11", "name": "Furnace"},       
-        {"id": "12", "name": "Lamp"},
-        {"id": "13", "name": "Fan"},
+        {"id": "657960", "name": "Oven"},
+        {"id": "657961", "name": "Microwave"},
+        {"id": "657962", "name": "Cell Phone"},
+        {"id": "657963", "name": "Hoverboard"},
+        {"id": "657964", "name": "Battery Charger"},
+        {"id": "657965", "name": "E-bike"},
+        {"id": "657966", "name": "Hot Water Tank"},
+        {"id": "657967", "name": "Space Heater - Portable"},
+        {"id": "657968", "name": "Refrigerator"},
+        {"id": "657969", "name": "Freezer"},
+        {"id": "657970", "name": "Furnace"},
+        {"id": "657971", "name": "Air Conditioner"}, 
+        {"id": "657972", "name": "Lamp"},
+        {"id": "657973", "name": "Fan"},
         {"id": "14", "name": "Clothes Dryer"},
-        {"id": "15", "name": "Extension Cord/Power bar"},
-        {"id": "16", "name": "Rags/Clothing"},
-        {"id": "17", "name": "Luminaire/Light Fixture"},
-        {"id": "18", "name": "Hair Dryer"},
-        {"id": "19", "name": "Curling Iron"},
-        {"id": "20", "name": "Other/Not listed"}
+        {"id": "657975", "name": "Extension Cord/Power bar"},
+        {"id": "657976", "name": "Rags/Clothing"},
+        {"id": "657978", "name": "Luminaire/Light Fixture"},
+        {"id": "657977", "name": "Hair Dryer"},
+        {"id": "657980", "name": "Curling Iron"},
+        {"id": "546577", "name": "Other/Not listed"}
     ];
     
     $scope.lstProductTypesF = [
-    	{"id": "1", "name": "Four"},
-        {"id": "2", "name": "Four à micro-ondes"},
-        {"id": "3", "name": "Téléphone portable"},
-        {"id": "4", "name": "Planche gyroscopique"},
-        {"id": "5", "name": "Chargeurs de piles/batteries"},
-        {"id": "6", "name": "Vélo électrique"},
-        {"id": "7", "name": "Ballon d’eau chaude"},
-        {"id": "8", "name": "Radiateur électrique portatif"},
-        {"id": "9", "name": "Réfrigérateur"},
-        {"id": "10", "name": "Congélateur"},
-        {"id": "11", "name": "Fourneau"},       
-        {"id": "12", "name": "Climatiseur"},
-        {"id": "13", "name": "Lampe"},
-        {"id": "14", "name": "Ventilateur"},
+    	{"id": "657960", "name": "Four"},
+        {"id": "657961", "name": "Four à micro-ondes"},
+        {"id": "657962", "name": "Téléphone portable"},
+        {"id": "657963", "name": "Planche gyroscopique"},
+        {"id": "657964", "name": "Chargeurs de piles/batteries"},
+        {"id": "657965", "name": "Vélo électrique"},
+        {"id": "657966", "name": "Ballon d’eau chaude"},
+        {"id": "657967", "name": "Radiateur électrique portatif"},
+        {"id": "657968", "name": "Réfrigérateur"},
+        {"id": "657969", "name": "Congélateur"},
+        {"id": "657970", "name": "Fourneau"},       
+        {"id": "657971", "name": "Climatiseur"},
+        {"id": "657972", "name": "Lampe"},
+        {"id": "657973", "name": "Ventilateur"},
         {"id": "15", "name": "Sécheuse de linge"},
-        {"id": "16", "name": "Rallonge électrique/barre d’alimentation"},
-        {"id": "17", "name": "Chiffons/Vêtements"},
-        {"id": "18", "name": "Séchoir à cheveux"},
-        {"id": "19", "name": "Fer à friser"},
-        {"id": "20", "name": "Autre/Non répertorié, veuillez décrire le produit"}		
+        {"id": "657975", "name": "Rallonge électrique/barre d’alimentation"},
+        {"id": "657976", "name": "Chiffons/Vêtements"},
+        {"id": "657977", "name": "Séchoir à cheveux"},
+        {"id": "657980", "name": "Fer à friser"},
+        {"id": "546577", "name": "Autre/Non répertorié, veuillez décrire le produit"}		
     ];
     
     $scope.lstSex = [
@@ -147,81 +148,80 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstIncidentNature = [
-        {"id": "1", "name": "Fire"},
-        {"id": "2", "name": "Smoke"},
-        {"id": "3", "name": "Overheat"},
-        {"id": "4", "name": "Shock/Electrocution"},
-        {"id": "5", "name": "Gas Leak"},
-        {"id": "6", "name": "Activated Smoke Alarm"},
-        {"id": "7", "name": "Activated Carbon Monoxide Alarm"},
-        {"id": "8", "name": "Carbon Monoxide Detected"},
-        {"id": "9", "name": "Product Defect"},
-        {"id": "10", "name": "Other/Not listed"}
+        {"id": "655976", "name": "Fire"},
+        {"id": "655977", "name": "Smoke"},
+        {"id": "655978", "name": "Overheat"},
+        {"id": "655979", "name": "Shock/Electrocution"},
+        {"id": "655980", "name": "Gas Leak"},
+        {"id": "655981", "name": "Activated Smoke Alarm"},
+        {"id": "655982", "name": "Activated Carbon Monoxide Alarm"},
+        {"id": "655983", "name": "Carbon Monoxide Detected"},
+        {"id": "655984", "name": "Product Defect"},
+        {"id": "655985", "name": "Other/Not listed"}
     ];
 
     $scope.lstIncidentNatureF = [
-    	{"id": "1", "name": "Feu"},
-        {"id": "2", "name": "Fumée"},
-        {"id": "3", "name": "Surchauffe"},
-        {"id": "4", "name": "Choc/électrocution"},
-        {"id": "5", "name": "Fuite de gaz"},
-        {"id": "6", "name": "Détecteur de fumée activé"},
-        {"id": "7", "name": "Avertisseur de monoxyde de carbone activé"},
-        {"id": "8", "name": "Monoxyde de carbone détecté"},
-        {"id": "9", "name": "Défaut du produit"},
-        {"id": "10", "name": "Autre/Non répertorié"}
+    	{"id": "655976", "name": "Feu"},
+        {"id": "655977", "name": "Fumée"},
+        {"id": "655978", "name": "Surchauffe"},
+        {"id": "655979", "name": "Choc/électrocution"},
+        {"id": "655980", "name": "Fuite de gaz"},
+        {"id": "655981", "name": "Détecteur de fumée activé"},
+        {"id": "655982", "name": "Avertisseur de monoxyde de carbone activé"},
+        {"id": "655983", "name": "Monoxyde de carbone détecté"},
+        {"id": "655984", "name": "Défaut du produit"},
+        {"id": "655985", "name": "Autre/Non répertorié"}
    ];
 	
     $scope.lstCivilianInjury = [
-        {"id": "1", "name": "Death"},
-        {"id": "2", "name": "Serious - hospitalized and/or work absence"},
-        {"id": "3", "name": "Minor - no hospitalization or work absence"},
-        {"id": "4", "name": "None"},
-        {"id": "5", "name": "Unknown"}
+        {"id": "655987", "name": "Death"},
+        {"id": "655989", "name": "Serious - hospitalized and/or work absence"},
+        {"id": "655991", "name": "Minor - no hospitalization or work absence"},
+        {"id": "655990", "name": "Unknown"}
     ];
 
     $scope.lstCivilianInjuryF = [
-    	{"id": "1", "name": "Décès"},
-        {"id": "2", "name": "Blessure"},
-        {"id": "3", "name": "Aucune"},
-        {"id": "4", "name": "Inconnue"},
-        {"id": "5", "name": "Blessure grave"}
+    	{"id": "655987", "name": "Décès"},
+        {"id": "655989", "name": "Blessure"},
+        {"id": "655991", "name": "Aucune"},
+        {"id": "655989", "name": "Inconnue"},
+        {"id": "655990", "name": "Blessure grave"}
     ];
     
     $scope.lstSecuredBy = [
-        {"id": "1", "name": "Not Secured"},
-        {"id": "2", "name": "Fire Dept. Investigator"},
-        {"id": "3", "name": "Insurance Investigator"},
-        {"id": "4", "name": "Insurance Comp./Adjuster"},
-        {"id": "5", "name": "Police"},
-        {"id": "6", "name": "Other"}
+        {"id": "656959", "name": "Not Secured"},
+        {"id": "656954", "name": "Fire Dept. Investigator"},
+        {"id": "656955", "name": "Insurance Investigator"},
+        {"id": "656956", "name": "Insurance Comp./Adjuster"},
+        {"id": "656957", "name": "Police"},
+        {"id": "656958", "name": "Other"}
     ];
     
     $scope.lstSecuredByF = [
-    	{"id": "1", "name": "Non sécurisé"},
-        {"id": "2", "name": "Enquêteur des pompiers"},
-        {"id": "3", "name": "Enquêteur de l’assurance"},
-        {"id": "4", "name": "Compagnie d’assurance/expert"},
-        {"id": "5", "name": "Police"},
-        {"id": "6", "name": "Autre"}
+    	{"id": "656959", "name": "Non sécurisé"},
+        {"id": "656954", "name": "Enquêteur des pompiers"},
+        {"id": "656955", "name": "Enquêteur de l’assurance"},
+        {"id": "656956", "name": "Compagnie d’assurance/expert"},
+        {"id": "656957", "name": "Police"},
+        {"id": "656958", "name": "Autre"}
     ];
     
     $scope.lstCertBody = [
-        {"id": "1", "name": "CSA"},
-        {"id": "2", "name": "UL or ULC"},
-        {"id": "3", "name": "Intertek"},
-        {"id": "4", "name": "TUV"},
-        {"id": "5", "name": "TSSA"},
-        {"id": "6", "name": "ICC"}
+        {"id": "657953", "name": "CSA"},
+        {"id": "657954", "name": "UL or ULC"},
+        {"id": "657955", "name": "Intertek"},
+        {"id": "657956", "name": "TUV"},
+        {"id": "657957", "name": "TSSA"},
+        {"id": "657958", "name": "ICC"}
     ];
 
     $scope.lstCertBodyF = [
-    	{"id": "1", "name": "Association canadienne de normalisation (CSA)"},
-        {"id": "2", "name": "Underwrite Laboratories (UL) ou société à responsabilité illimitée (SRI)"},
-        {"id": "3", "name": "Intertek"},
-        {"id": "4", "name": "TUV (Technischer Uberwachungsverein)"},
-        {"id": "5", "name": "Office des normes techniques et de la sécurité (TSSA)"},
-        {"id": "6", "name": "International Code Council (ICC)"}
+    	{"id": "657953", "name": "Association canadienne de normalisation (CSA)"},
+        {"id": "657954", "name": "Underwrite Laboratories (UL) ou société à responsabilité illimitée (SRI)"},
+        {"id": "657955", "name": "Intertek"},
+        {"id": "657956", "name": "TUV (Technischer Uberwachungsverein)"},
+        {"id": "657957", "name": "Office des normes techniques et de la sécurité (TSSA)"},
+        {"id": "657958", "name": "International Code Council (ICC)"}
     ];
     
     $scope.lstDocumentTypes = [        
@@ -271,55 +271,54 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstMarkIsOn = [
-        {"id": "1", "name": "Product"},
-        {"id": "2", "name": "Packaging"},
-        {"id": "3", "name": "Literature"}
+        {"id": "657982", "name": "Product"},
+        {"id": "657983", "name": "Packaging"},
+        {"id": "657984", "name": "Literature"}
         
     ];
     
     $scope.lstMarkIsOnF = [
-    	{"id": "1", "name": "Produit"},
-        {"id": "2", "name": "Emballage"},
-        {"id": "3", "name": "Documentation"}
+    	{"id": "657982", "name": "Produit"},
+        {"id": "657983", "name": "Emballage"},
+        {"id": "657984", "name": "Documentation"}
     ];
     
     $scope.ageRanges=[
-		 {'text':'Infant (0-2)','id':'1', 'isSelected':false},
-		 {'text':'Children (3- 11 years of age)','id':'2', 'isSelected':false},
-		 {'text':'Youth (12-17 years of age)','id':'3', 'isSelected':false},
-		 {'text':'Adult (18-64 years of age)','id':'4', 'isSelected':false},	  
-		 {'text':'Senior (65 years of age or older)','id':'5', 'isSelected':false}];
+		 {'text':'Infant (0-2)','id':'655993', 'isSelected':false},
+		 {'text':'Children (3- 11 years of age)','id':'655994', 'isSelected':false},
+		 {'text':'Youth (12-17 years of age)','id':'655995', 'isSelected':false},
+		 {'text':'Adult (18-64 years of age)','id':'655996', 'isSelected':false},	  
+		 {'text':'Senior (65 years of age or older)','id':'655997', 'isSelected':false}];
     
     $scope.injuryTypes=[
-		 {'text':'Bone injury or fracture','id':'1', 'isSelected':false},
-		 {'text':'Electric Shock','id':'2', 'isSelected':false},
-		 {'text':'Injury to muscle, ligament or joints','id':'3', 'isSelected':false},
-		 {'text':'Minor cuts, abrasion, bruises','id':'4', 'isSelected':false},
-		 {'text':'Smoke Inhalation - asphyxia/respiratory condition','id':'5', 'isSelected':false}, 
-		 {'text':'Wounds - Cut/laceration/puncture','id':'6', 'isSelected':false},
-		 {'text':'CO poisoning','id':'7', 'isSelected':false},
-		 {'text':'Burn/Scald','id':'8', 'isSelected':false},
-		 {'text':'Head, neck, spine injury','id':'9', 'isSelected':false},
-		 {'text':'Other/Not Stated','id':'10', 'isSelected':false}];
+		 {'text':'Fracture','id':'562893', 'isSelected':false},
+		 {'text':'Electric Shock','id':'562891', 'isSelected':false},
+		 {'text':'Injury to muscle, ligament or joints','id':'655999', 'isSelected':false},
+		 {'text':'Minor cuts, abrasion, bruises','id':'656951', 'isSelected':false},
+		 {'text':'Smoke Inhalation - asphyxia/respiratory condition','id':'656950', 'isSelected':false}, 
+		 {'text':'Wounds - Cut/laceration/puncture','id':'562890', 'isSelected':false},
+		 {'text':'CO poisoning','id':'656952', 'isSelected':false},
+		 {'text':'Burn/Scald','id':'562889', 'isSelected':false},
+		 {'text':'Head, neck, spine injury','id':'655998', 'isSelected':false},
+		 {'text':'Other/Not Stated','id':'562896', 'isSelected':false}];
     
     $scope.ageRangesF=[
-		 {'text':'Nourrissons','id':'1', 'isSelected':false},
-		 {'text':'Enfants (entre 3 et 11 ans)','id':'2', 'isSelected':false},
-		 {'text':'Jeunes','id':'3', 'isSelected':false},
-		 {'text':'Adultes','id':'4', 'isSelected':false},	  
-		 {'text':'Aînés','id':'5', 'isSelected':false}];
+		 {'text':'Nourrissons','id':'655993', 'isSelected':false},
+		 {'text':'Enfants (entre 3 et 11 ans)','id':'655994', 'isSelected':false},
+		 {'text':'Jeunes','id':'655995', 'isSelected':false},
+		 {'text':'Adultes','id':'655996', 'isSelected':false},	  
+		 {'text':'Aînés','id':'655997', 'isSelected':false}];
    
    $scope.injuryTypesF=[
-		 {'text':'Lésion osseuse ou fracture','id':'1', 'isSelected':false},
-		 {'text':'Brûlure/ébouillantage','id':'2', 'isSelected':false},
-		 {'text':'Choc électrique','id':'3', 'isSelected':false},
-		 {'text':'Blessure à la tête, au cou, à la colonne vertébrale','id':'4', 'isSelected':false},
-		 {'text':'Blessure musculaire, ligamentaire ou articulaire','id':'5', 'isSelected':false}, 
-		 {'text':'Coupures mineures, écorchures, ecchymoses','id':'6', 'isSelected':false},
-		 {'text':'Inhalation de fumée — Asphyxie/condition respiratoire','id':'7', 'isSelected':false},
-		 {'text':'Plaies — Coupure/lacération/perforation','id':'8', 'isSelected':false},
-		 {'text':'Intoxication au monoxyde de carbone','id':'9', 'isSelected':false},
-		 {'text':'Autre/Non répertorié','id':'10', 'isSelected':false}];
+		 {'text':'Lésion osseuse ou fracture','id':'562893', 'isSelected':false},
+		 {'text':'Brûlure/ébouillantage','id':'562889', 'isSelected':false},
+		 {'text':'Choc électrique','id':'562891', 'isSelected':false},
+		 {'text':'Blessure à la tête, au cou, à la colonne vertébrale','id':'655998', 'isSelected':false},
+		 {'text':'Coupures mineures, écorchures, ecchymoses','id':'656951', 'isSelected':false},
+		 {'text':'Inhalation de fumée — Asphyxie/condition respiratoire','id':'656950', 'isSelected':false},
+		 {'text':'Plaies — Coupure/lacération/perforation','id':'562890', 'isSelected':false},
+		 {'text':'Intoxication au monoxyde de carbone','id':'656952', 'isSelected':false},
+		 {'text':'Autre/Non répertorié','id':'562896', 'isSelected':false}];
    
     // Industry
     
@@ -674,9 +673,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
-   	 $scope.submission.lkpCaseTypeId=51604;
+   	 $scope.submission.lkpCaseTypeId=51605;
    	 $scope.submission.subjectDefId=1;
-   	 $scope.submission.lkpSubmissionTypeId=1532;
+   	 $scope.submission.lkpSubmissionTypeId=1531;
    	 $scope.productLabel.lkpContactContextId=51765;
     }
 
