@@ -249,25 +249,26 @@
 						</fieldset>
 					</div>
 				</div>
-				<fieldset class="chkbxrdio-grp">
-					<legend><span class="field-name">Was the fire contained within the product?</legend>
-					<div class="radio" data-ng-repeat="obj in lstfireContained">
-					<label for="incident_fireContainedInProduct_{{$index}}">
-						<input type="radio" 
-							name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
-							value="{{obj.id}}">&nbsp;{{obj.name}}
-					</label>
-					</div>
-				</fieldset>
-
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<label for="incident_PropertyDamage"><legend><span class="field-name">Property Damage</legend></label>
+							<label for="incident_fireContainedInProduct"><legend><span class="field-name">Was the fire contained within the product?</span></legend></label>
+							<div data-ng-repeat="obj in lstfireContained">
+								<input type="radio" #button 
+									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
+									value="{{obj.id}}"/>&nbsp;{{obj.name}}
+							</div>
+						</fieldset>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6 pull-left">
+						<fieldset class="chkbxrdio-grp">
+							<label for="incident_PropertyDamage"><legend><span class="field-name">Property Damage</span></legend></label>
 							<div data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" #button 
 									name="incident_PropertyDamage" id="incident_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
-									value="{{obj.id}}">&nbsp;{{obj.name}}
+									value="{{obj.id}}"/>&nbsp;{{obj.name}}
 							</div>
 						</fieldset>
 						<div class="row" data-ng-if="incident.propertyDamage==1501">
