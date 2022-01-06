@@ -134,7 +134,7 @@
 					<div class="form-group" data-ng-if="start == 'UPDATE'">
 						<label for="report_caseNo">
 							<span class="field-name">Case Number (ex.2021-000001)</span>
-							<strong class="text-danger">(Case number OR .hcxs file is required, both are allowed)</strong>
+							<strong class="radar-required">(Case number OR .hcxs file is required, both are allowed)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
                         ng-model="report.caseNo" type="text" required
@@ -1691,6 +1691,26 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script src="js/initialProgressBar.js"></script>
+		<!-- GA Code Start --> 
+            <script src="js/ga-addon.js" type="text/javascript"></script> 
+
+			<script> 
+				var _gaq = _gaq || []; 
+	            _gaq.push(['_setAccount', 'UA-21671527-4']); 
+	            _gaq.push(['_gat._anonymizeIp']); 
+	            _gaq.push(['_setDomainName', 'none']); 
+	            _gaq.push(['_setAllowLinker', true]); 
+	            _gaq.push(['_trackPageview']); 
+	            _gaq.push(['_trackDownload']); // Recently added 
+	            _gaq.push(['_trackOutbound']); // Recently added 
+	            
+	            (function() { 
+	            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true; 
+	            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js'; 
+	            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s); 
+	            })(); 
+            </script> 
+        <!-- GA Code Ends -->
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', 'This date can not be in the future');
