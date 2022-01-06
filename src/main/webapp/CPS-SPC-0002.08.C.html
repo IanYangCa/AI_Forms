@@ -123,7 +123,7 @@
 				</div>
 				<div class="col-md-12">
 					<div id="viewNotice" class="alert alert-info hide">
-						<p>Pour afficher un rapport existant, télécharger une copie du fichier .hcxs. Notez que vous ne pouvez pas apporter de modifications au rapport utilisant cette option.  Affichez un rapport sauvegardé fournit une option pour télécharger une copie en format PDF du rapport.</p>
+						<p>Pour visualiser un rapport existant, télécharger une copie sauvegardé de la .hcxs fichier. Noter qu’il s’agit d’une version en lecture seule où vous ne pouvez pas apporter des modifications au rapport au moyen de cette option. Vous serez en mesure de télécharger une copie en format PDF du rapport au moyen de cette option.</p>
 					</div>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
@@ -208,9 +208,13 @@
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}">
 											<small aria-hidden="true">Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
-											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length == 10">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
-											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length == 5">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
-											<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-affectedPerson.incidentDescription.length < 3">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											<div  data-ng-if="(2000-person.incidentDescription.length > 497 && 2000-person.incidentDescription.length <= 500)
+																|| (2000-person.incidentDescription.length > 297 && 2000-person.incidentDescription.length <= 300)
+																|| (2000-person.incidentDescription.length > 97 && 2000-person.incidentDescription.length <= 100)
+																|| (2000-person.incidentDescription.length < 10)">
+												<div role="alert" id="incident_incidentDescription_{{$index}}_alert1" class="sr-only">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+											</div>
+											<div role="alert" id="incident_incidentDescription_{{$index}}_alert2" class="sr-only" data-ng-if="2000 == affectedPerson.incidentDescription.length">Caractères restants : 0 sur 2000</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -578,13 +582,17 @@
 										name="product_productDescription" data-ng-disabled="isAutoFill"
 										data-ng-model="product.productDescription" data-ng-trim="false" required
 										data-ng-blur="product.productDescription = product.productDescription.trim()"
-										rows="5" cols="150" maxlength="2000" aria-describedby="characterRemaining1">
+										rows="5" cols="150" maxlength="2000" aria-describedby="prdct_characterRemaining1">
 		                           </textarea>
-									<div id="characterRemaining1">
-										<small aria-hidden="true">Caractères restants : <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 10">you have {{2000-product.productDescription.length}} sur 2000</div>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length == 5">you have {{2000-product.productDescription.length}} sur 2000</div>
-										<div role="alert" id="alert" class="sr-only" aria-hidden="true" data-ng-if="2000-product.productDescription.length < 3">you have {{2000-product.productDescription.length}} sur 2000</div>
+									<div id="prdct_characterRemaining1">
+										<small aria-hidden="true">Caractères restants : <span>{{2000-product.productDescription.length}}</span> sur 2000</small>
+										<div  data-ng-if="(2000-product.productDescription.length > 497 && 2000-product.productDescription.length <= 500)
+																|| (2000-product.productDescription.length > 297 && 2000-product.productDescription.length <= 300)
+																|| (2000-product.productDescription.length > 97 && 2000-product.productDescription.length <= 100)
+																|| (2000-product.productDescription.length < 10)">
+											<div role="alert" id="prdct_alert1" class="sr-only">Caractères restants : {{2000-product.productDescription.length}} sur 2000</div>
+										</div>
+										<div role="alert" id="prdct_alert2" class="sr-only" data-ng-if="2000-product.productDescription.length == 2000">Caractères restants :e 0 sur 2000</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
