@@ -217,6 +217,7 @@
 																|| (2000-person.incidentDescription.length < 10)">
 												<div role="alert" id="incidentDescription_alert_{{$index}}_alert" class="sr-only">you have {{2000-person.incidentDescription.length}} characters of 2000 left</div>
 											</div>
+											<div role="alert" id="incidentDescription_alert_{{$index}}_alert" class="sr-only" data-ng-if="person.incidentDescription.length == 2000">you have 0 characters of 2000 left</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
