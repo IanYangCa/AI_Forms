@@ -576,6 +576,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{
 			var language = $( "html" ).attr("lang");
 			validateMaxDate('maxDate',language);
+			for(var i=1; i<$scope.affectedPersons.affectedPerson.length;i++){
+		 		$('#characterRemaining_'+i).attr('aria-hidden', false);
+			}
 		}
 	});
 

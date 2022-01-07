@@ -214,6 +214,7 @@
 																|| (2000-affectedPerson.incidentDescription.length < 10)">
 												<div role="alert" id="incident_incidentDescription_{{$index}}_alert1" class="sr-only">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
 											</div>
+											<div role="alert" id="incidentDescription_alert_{{$index}}_alert2" class="sr-only" data-ng-if="affectedPerson.incidentDescription.length >= 2000">you have 0 characters of 2000 left</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -591,6 +592,7 @@
 																|| (2000-product.productDescription.length < 10)">
 											<div role="alert" id="prdct_alert1" class="sr-only">Caractères restants : {{2000-product.productDescription.length}} sur 2000</div>
 										</div>
+										<div role="alert" id="prdct_alert2" class="sr-only" data-ng-if="product.productDescription.length >= 2000">Caractères restants : 0 sur 2000</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
