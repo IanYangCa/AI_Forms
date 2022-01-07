@@ -209,15 +209,15 @@
 											required data-custom-autofocus data-ng-disabled="isAutoFill" data-ng-blur="person.incidentDescription = person.incidentDescription.trim()"
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
-										<div id="characterRemaining_{{$index}}">
+										<div id="characterRemaining_{{$index}}" aria-hidden="true">
 											<small id="incidentDescription_alert_{{$index}}" aria-hidden="true">You have <span>{{2000-person.incidentDescription.length}}</span> characters of 2000 left</small>
 											<div  data-ng-if="(2000-person.incidentDescription.length > 497 && 2000-person.incidentDescription.length <= 500)
 																|| (2000-person.incidentDescription.length > 297 && 2000-person.incidentDescription.length <= 300)
 																|| (2000-person.incidentDescription.length > 97 && 2000-person.incidentDescription.length <= 100)
 																|| (2000-person.incidentDescription.length < 10)">
-												<div role="alert" id="incidentDescription_alert_{{$index}}_alert1" class="sr-only" aria-hidden="true">you have {{2000-person.incidentDescription.length}} characters of 2000 left</div>
+												<div role="alert" id="incidentDescription_alert_{{$index}}_alert1" class="sr-only">you have {{2000-person.incidentDescription.length}} characters of 2000 left</div>
 											</div>
-											<div role="alert" id="incidentDescription_alert_{{$index}}_alert2" data-ng-if="person.incidentDescription.length == 2000" aria-hidden="true" aria-label="you have 0 incidentDescription characters of 2000 left"/>
+											<div role="alert" id="incidentDescription_alert_{{$index}}_alert2" data-ng-if="person.incidentDescription.length == 2000" aria-label="you have 0 incidentDescription characters of 2000 left"/>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -589,15 +589,15 @@
 										data-ng-blur="product.productDescription = product.productDescription.trim()"
 										rows="5" cols="150" maxlength="2000" aria-describedby="prdct_characterRemaining1">
 		                           </textarea>
-									<div id="prdct_characterRemaining1">
+									<div id="prdct_characterRemaining1" aria-hidden="true">
 										<small aria-hidden="true">You have <span>{{2000-product.productDescription.length}}</span> characters of 2000 left</small>
 										<div  data-ng-if="(2000-product.productDescription.length > 497 && 2000-product.productDescription.length <= 500)
 																|| (2000-product.productDescription.length > 297 && 2000-product.productDescription.length <= 300)
 																|| (2000-product.productDescription.length > 97 && 2000-product.productDescription.length <= 100)
 																|| (2000-product.productDescription.length < 10)">
-											<div role="alert" id="prdct_alert1" class="sr-only" aria-hidden="true">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
+											<div role="alert" id="prdct_alert1" class="sr-only">you have {{2000-product.productDescription.length}} characters of 2000 left</div>
 										</div>
-										<div role="alert" id="prdct_alert2" class="sr-only" aria-hidden="true" data-ng-if="2000 == product.productDescription.length">you have 0 characters of 2000 left</div>
+										<div role="alert" id="prdct_alert2" class="sr-only" data-ng-if="2000 == product.productDescription.length">you have 0 characters of 2000 left</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1726,10 +1726,8 @@
 // 		$('[aria-hidden="true"]').each(function(key,value){
 // 			$(this).attr('aria-hidden', false);
 // 		});
- 		$('#incidentDescription_alert_0_alert1').attr('aria-hidden', false);
- 		$('#incidentDescription_alert_0_alert2').attr('aria-hidden', false);
- 		$('#prdct_alert1').attr('aria-hidden', false);
- 		$('#prdct_alert2').attr('aria-hidden', false);
+ 		$('#characterRemaining_0').attr('aria-hidden', false);
+ 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
 	
 	function focusOnElement(id){
