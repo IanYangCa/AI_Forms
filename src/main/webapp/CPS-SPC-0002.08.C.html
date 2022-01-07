@@ -953,7 +953,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="whereGotPrdct.country=='Other'">
+										<div data-ng-show="whereGotPrdct.country=='Autre'">
 											<label for="whereGotPrdct_region"><span class="field-name">SVP sélectionnez pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
@@ -975,7 +975,7 @@
 												data-ng-model="whereGotPrdct.lstProvince"
 												data-ng-change="populateObjectProperty('whereGotPrdct.lstProvince', 'whereGotPrdct.provinceRegion')">
 												<option value=""></option>
-												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstProvince == obj.id">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-show="whereGotPrdct.country == 'États-Unis'">
@@ -985,7 +985,7 @@
 												data-ng-model="whereGotPrdct.lstState" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
 												<option value=""></option>
-												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstState == obj.id">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="whereGotPrdct.lstState == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
 									</div>
@@ -1173,7 +1173,7 @@
 							<div class="row">
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
-										<div data-ng-show="productLabel.country=='Other'">
+										<div data-ng-show="productLabel.country=='Autre'">
 											<label for="productLabel_region">
 												<span class="field-name">SVP sélectionnez pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
@@ -1195,7 +1195,7 @@
 													name="productLabel_lstProvince" data-ng-model="productLabel.lstProvince"
 													data-ng-change="populateObjectProperty('productLabel.lstProvince', 'productLabel.provinceRegion')">
 													<option value="">Sélectionnez province ou territoire</option>
-												<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="productLabel.lstProvince == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
 										<div data-ng-show="productLabel.country=='États-Unis'">
@@ -1204,7 +1204,7 @@
 											<select class="form-control" id="productLabel_lstState" name="productLabel_lstState"
 												data-ng-model="productLabel.lstState" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
-												<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
+												<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="productLabel.lstState == obj.id">{{obj.name}}</option>
 											</select>
 										</div>
 									</div>
