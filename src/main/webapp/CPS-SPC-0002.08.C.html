@@ -208,10 +208,10 @@
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}" aria-hidden="true">
 											<small aria-hidden="true">Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
-											<div  data-ng-if="(2000-person.incidentDescription.length > 497 && 2000-person.incidentDescription.length <= 500)
-																|| (2000-person.incidentDescription.length > 297 && 2000-person.incidentDescription.length <= 300)
-																|| (2000-person.incidentDescription.length > 97 && 2000-person.incidentDescription.length <= 100)
-																|| (2000-person.incidentDescription.length < 10)">
+											<div  data-ng-if="(2000-affectedPerson.incidentDescription.length > 497 && 2000-affectedPerson.incidentDescription.length <= 500)
+																|| (2000-affectedPerson.incidentDescription.length > 297 && 2000-affectedPersonn.incidentDescription.length <= 300)
+																|| (2000-affectedPerson.incidentDescription.length > 97 && 2000-affectedPerson.incidentDescription.length <= 100)
+																|| (2000-affectedPerson.incidentDescription.length < 10)">
 												<div role="alert" id="incident_incidentDescription_{{$index}}_alert1" class="sr-only">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
 											</div>
 										</div>
