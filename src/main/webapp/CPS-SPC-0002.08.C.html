@@ -203,7 +203,7 @@
 											name="incident_incidentDescription_{{$index}}"
 											data-ng-model="affectedPerson.incidentDescription" data-ng-trim="false"
 											required data-custom-autofocus data-ng-disabled="isAutoFill"
-											 data-ng-blur="person.incidentDescription = person.incidentDescription.trim()"
+											onblur="this.value = this.value.trim()"
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}" aria-hidden="true">
@@ -554,7 +554,7 @@
 										<strong class="required">(obligatoire)</strong></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-custom-autofocus
 										id="product_productBrandName" name="product_productBrandName" required data-ng-disabled="isAutoFill"
-										data-ng-blur="product.productBrandName = product.productBrandName.trim()"
+										onblur="this.value = this.value.trim();"
 										data-ng-model="product.productBrandName" size="100" maxlength="100">
 		                         	</input>
 									<div class="panel panel-default visible-print">

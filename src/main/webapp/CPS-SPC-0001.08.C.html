@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <head>
 <!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
-<script type="text/javascript" async="" src="https://www.google-analytics.com/analytics-debug.js"></script>
+<script type="text/javascript" async="" src="https://www.google-analytics.com/analytics_debug.js"></script>
 <script async
 	src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 <script>
@@ -206,7 +206,8 @@
 											id="incident_incidentDescription_{{$index}}"
 											name="incident_incidentDescription_{{$index}}"
 											data-ng-model="person.incidentDescription" data-ng-trim="false"
-											required data-custom-autofocus data-ng-disabled="isAutoFill" data-ng-blur="person.incidentDescription = person.incidentDescription.trim()"
+											required data-custom-autofocus data-ng-disabled="isAutoFill" 
+											onblur="this.value = this.value.trim()"
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
 										<div id="characterRemaining_{{$index}}" aria-hidden="true">
@@ -558,7 +559,7 @@
 										<strong class="required">(required)</strong></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-custom-autofocus
 										id="product_productBrandName" name="product_productBrandName" required data-ng-disabled="isAutoFill"
-										data-ng-blur="product.productBrandName = product.productBrandName.trim()"
+										onblur="this.value = this.value.trim();"
 										data-ng-model="product.productBrandName" size="100" maxlength="100">
 		                         	</input>
 									<div class="panel panel-default visible-print">
