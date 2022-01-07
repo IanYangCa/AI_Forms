@@ -206,7 +206,7 @@
 											 data-ng-blur="person.incidentDescription = person.incidentDescription.trim()"
 											aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
 	                                    </textarea>
-										<div id="characterRemaining_{{$index}}">
+										<div id="characterRemaining_{{$index}}" aria-hidden="true">
 											<small aria-hidden="true">Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
 											<div  data-ng-if="(2000-person.incidentDescription.length > 497 && 2000-person.incidentDescription.length <= 500)
 																|| (2000-person.incidentDescription.length > 297 && 2000-person.incidentDescription.length <= 300)
@@ -214,7 +214,6 @@
 																|| (2000-person.incidentDescription.length < 10)">
 												<div role="alert" id="incident_incidentDescription_{{$index}}_alert1" class="sr-only">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
 											</div>
-											<div role="alert" id="incident_incidentDescription_{{$index}}_alert2" class="sr-only" data-ng-if="2000 == affectedPerson.incidentDescription.length">Caractères restants : 0 sur 2000</div>
 										</div>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -584,7 +583,7 @@
 										data-ng-blur="product.productDescription = product.productDescription.trim()"
 										rows="5" cols="150" maxlength="2000" aria-describedby="prdct_characterRemaining1">
 		                           </textarea>
-									<div id="prdct_characterRemaining1">
+									<div id="prdct_characterRemaining1" aria-hidden="true">
 										<small aria-hidden="true">Caractères restants : <span>{{2000-product.productDescription.length}}</span> sur 2000</small>
 										<div  data-ng-if="(2000-product.productDescription.length > 497 && 2000-product.productDescription.length <= 500)
 																|| (2000-product.productDescription.length > 297 && 2000-product.productDescription.length <= 300)
@@ -592,7 +591,6 @@
 																|| (2000-product.productDescription.length < 10)">
 											<div role="alert" id="prdct_alert1" class="sr-only">Caractères restants : {{2000-product.productDescription.length}} sur 2000</div>
 										</div>
-										<div role="alert" id="prdct_alert2" class="sr-only" data-ng-if="2000-product.productDescription.length == 2000">Caractères restants :e 0 sur 2000</div>
 									</div>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -1621,7 +1619,7 @@
 		});
 	</script> 
 	
-<section id="mid-screen" class="mfp-hide modal-dialog modal-content overlay-def" aria-hidden="true" style="height:260px;width:300px;">
+<section id="mid-screen" class="mfp-hide modal-dialog modal-content overlay-def" style="height:260px;width:300px;">
 <header class="modal-header">
 <h2 class="modal-title">{{deleteComponentTitle}}</h2>
 </header>
@@ -1629,10 +1627,10 @@
 	<p>{{deleteComponentMsg}}</p>
 </div>
 <div class="modal-footer" style="border: 0px;">
-	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" title="No" style="background:#335075">No
-	<span class="wb-inv">No</span></button>&nbsp;&nbsp;
-	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" title="Yes" data-ng-click="confirmDelComponent()" style="background:#335075">Yes
-	<span class="wb-inv">Yes</span></button>
+	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="Non" style="background:#335075">Non
+	</button>&nbsp;&nbsp;
+	<button type="button" class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="Oui" data-ng-click="confirmDelComponent()" style="background:#335075">Oui
+	</button>
 </div>
 </section>
 
@@ -1685,13 +1683,11 @@
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
-		$('[aria-hidden="true"]').each(function(key,value){
-			console.log("key:"+key+"  value:"+value);
-			$(this).attr('aria-hidden', false);
-		});
 		$.extend($.validator.messages, {
 		    email: "Veuillez fournir un courriel valide."
 		});
+ 		$('#characterRemaining_0').attr('aria-hidden', false);
+ 		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
 	
 	function focusOnElement(id){
