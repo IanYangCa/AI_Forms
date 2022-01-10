@@ -1004,8 +1004,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 }]);
 
 
-formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
-	function ($scope, $http, $timeout, commonCtrlMethods) {
+formApp.controller('prodigyStep1Ctrl', ['$scope', '$window', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $window, $http, $timeout, commonCtrlMethods) {
 	$(document).title = $scope.$parent.stepTitle1 + $scope.$parent.formTitle;
 	$scope.deleteComponentTitle = $scope.$parent.deleteComponentTitle;
     $scope.submitFormStep1 = function() {
@@ -1016,6 +1016,8 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
        			focusOnElement('wb-cont');
+       			$window._gaq.push(['_trackEvent', 'Step1', 'Click', 'en']);
+       			console.log($window._gaq);
        	 	};
     	}
     	$scope.$parent.step1 = false;

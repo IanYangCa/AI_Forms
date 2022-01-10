@@ -138,7 +138,7 @@
 							<strong class="radar-required">(Case number OR .hcxs file is required, both are allowed)</strong>
 						</label>
                         <input class="form-control" id="report_caseNo" name="report_caseNo" 
-                        ng-model="report.caseNo" type="text" required
+                        data-ng-model="report.caseNo" type="text" required
 						data-ng-blur="report.caseNo = report.caseNo.trim()"
                         maxlength="11" onkeypress="return noEnter(event)"/>
                     </div>
@@ -1044,6 +1044,7 @@
 										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
 											id="whereGotPrdct_telephoneNumber"
 											name="whereGotPrdct_telephoneNumber"
+											pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1264,6 +1265,7 @@
 										<input class="form-control" type="tel"
 											id="productLabel_telephoneNumber"
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
+											pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1364,6 +1366,7 @@
 										class="field-name">Telephone (including area code) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
+										pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
@@ -1710,8 +1713,8 @@
 	            _gaq.push(['_setDomainName', 'none']); 
 	            _gaq.push(['_setAllowLinker', true]); 
 	            _gaq.push(['_trackPageview']); 
-	            _gaq.push(['_trackDownload']); // Recently added 
-	            _gaq.push(['_trackOutbound']); // Recently added 
+// 	            _gaq.push(['_trackDownload']); // Recently added 
+// 	            _gaq.push(['_trackOutbound']); // Recently added 
 	            
 	            (function() { 
 	            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true; 
