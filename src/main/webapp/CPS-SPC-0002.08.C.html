@@ -1685,11 +1685,30 @@
 	<script src="js/fileUpload/angular-file-upload.min.js"></script>
 	<script src="js/elastic/elastic.js"></script>
 	<script src="js/initialProgressBar.js"></script>
+		<!-- GA Code Start --> 
+            <script src="js/ga-addon.js" type="text/javascript"></script> 
+
+			<script> 
+				var _gaq = _gaq || []; 
+	            _gaq.push(['_setAccount', 'UA-21671527-4']); 
+	            _gaq.push(['_gat._anonymizeIp']); 
+	            _gaq.push(['_setDomainName', 'none']); 
+	            _gaq.push(['_setAllowLinker', true]); 
+	            _gaq.push(['_trackPageview']); 
+	            
+	            (function() { 
+	            var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true; 
+	            ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js'; 
+	            var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s); 
+	            })(); 
+            </script> 
+        <!-- GA Code Ends -->
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
 		$.extend($.validator.messages, {
-		    email: "Veuillez fournir un courriel valide."
+		    email: "Veuillez fournir un courriel valide.",
+		    pattern: "Format incorrect."
 		});
  		$('#characterRemaining_0').attr('aria-hidden', false);
  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
