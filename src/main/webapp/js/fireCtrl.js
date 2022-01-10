@@ -614,7 +614,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
                              'admin'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'productLabel.certificationMarks.certificationMark','fields': [{'name': 'ageRange'}, {'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
+                               {'section': 'productLabel.totalcertificationMarks','fields': [{'name': 'size'}]}, 
                                {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
@@ -676,7 +676,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
    	 $scope.submission.lkpCaseTypeId=51605;
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1531;
-   	 $scope.productLabel.lkpContactContextId=51765;
     }
 
     $scope.importFormData = function() {

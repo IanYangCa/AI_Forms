@@ -364,8 +364,8 @@
             </div>
             <div class="row">
             	<div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_ManufacturerBrand"><span class="field-name">Manufacturer or Brand</span></label>
-                         <input class="form-control" type="text" id="product_ManufacturerBrand" name="product_ManufacturerBrand" data-ng-model="product.ManufacturerBrand" 
+                    <div class="form-group"><label for="product_manufacturerBrand"><span class="field-name">Manufacturer or Brand</span></label>
+                         <input class="form-control" type="text" id="product_manufacturerBrand" name="product_manufacturerBrand" data-ng-model="product.manufacturerBrand" 
                                 placeholder="" maxlength="45" size="70" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
@@ -428,12 +428,12 @@
 							</div>
 							<div class="col-md-6 pull-right">
 								<div class="form-group">
-									<label for="certificationMark_Mark_{{$index}}"
+									<label for="certificationMark_markOn_{{$index}}"
 										><span class="field-name">Mark is on:</span></label><select
 										class="form-control"
-										id="certificationMark_Mark_{{$index}}"
-										name="certificationMark_Mark_{{$index}}"
-										data-ng-model="certificationMark.MarkOn"
+										id="certificationMark_markOn_{{$index}}"
+										name="certificationMark_markOn_{{$index}}"
+										data-ng-model="certificationMark.markOn"
 										data-ng-options="obj.id as obj.name for obj in lstMarkIsOn"
 										required>
 										<option value="">Select</option>
