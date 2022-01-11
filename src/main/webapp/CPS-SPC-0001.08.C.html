@@ -100,7 +100,7 @@
 				<div class="col-md-12">
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
-						<!-- div class="radio" data-ng-repeat="obj in lstStartFor">
+						<div class="radio" data-ng-repeat="obj in lstStartFor">
 							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
 								<input type="radio" data-ng-model="start" 
 									id="report_start_{{$index}}" 
@@ -113,23 +113,6 @@
 									name="report_start" data-ng-required="!start"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id">{{obj.name}}</label>
-						</div> -->
-						<div class="radio">
-						<label for="report_start_0" aria-describedby="">
-							<input type="radio" data-ng-model="start" 
-									id="report_start_0" 
-									name="report_start" value="NEW">Submit a new report
-						</label>
-						<label for="report_start_1" aria-describedby="updateNotice">
-							<input type="radio" data-ng-model="start" 
-									id="report_start_1" 
-									name="report_start" value="UPDATE">Update a report
-						</label>
-						<label for="report_start_2" aria-describedby="viewNotice">
-							<input type="radio" data-ng-model="start" 
-									id="report_start_2" 
-									name="report_start" value="VIEW">View a read-only version of the report
-						</label>
 						</div>
 					</fieldset>
 				</div>
