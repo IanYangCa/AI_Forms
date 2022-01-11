@@ -1036,7 +1036,7 @@
 										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
 											id="whereGotPrdct_telephoneNumber"
 											name="whereGotPrdct_telephoneNumber"
-											pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
+											data-rule-phoneUS="true"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1255,7 +1255,7 @@
 										<input class="form-control" type="tel"
 											id="productLabel_telephoneNumber"
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
-											pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
+											data-rule-phoneUS="true"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1355,7 +1355,7 @@
 										class="field-name">Téléphone (incluant l’indicatif régional) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
-										pattern="^[+]?[0-9]{1,5}[-]?[0-9]{1,4}[-]?[0-9]+"
+										data-rule-phoneUS="true"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
