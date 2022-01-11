@@ -3330,7 +3330,7 @@ function findCompatibleFormList(formIdentificationId){
 		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
 		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
 		{'formIdentifier':'CPS-SPC-0009.08', 'compatibleForm':['CPS-SPC-0010.08'], 'formName':'Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie formulaire', 'lang':'en'}, 
-		{'formIdentifier':'CPS-SPC-0010.08', 'compatibleForm':['CPS-SPC-009.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+		{'formIdentifier':'CPS-SPC-0010.08', 'compatibleForm':['CPS-SPC-0009.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
 		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
 		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
 		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
