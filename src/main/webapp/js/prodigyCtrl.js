@@ -679,16 +679,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		if("start" == fieldToPath){
 				if(value === "VIEW"){
-					$('#viewNotice').removeClass('hide');
-					$('#updateNotice').addClass('hide');
+					$('#desc_start_2').removeClass('hide');
+					$('#desc_start_1').addClass('hide');
 					$("#nextStep0").prop("disabled",true);
 				} else {
 					if(value==='UPDATE'){
-						$('#viewNotice').addClass('hide');
-						$('#updateNotice').removeClass('hide');
+						$('#desc_start_2').addClass('hide');
+						$('#desc_start_1').removeClass('hide');
 					} else {
-						$('#viewNotice').addClass('hide');
-						$('#updateNotice').addClass('hide');
+						$('#desc_start_1').addClass('hide');
+						$('#desc_start_2').addClass('hide');
 					}
 					$("#nextStep0").prop("disabled",false);
 				}
