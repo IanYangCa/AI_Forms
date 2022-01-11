@@ -101,18 +101,18 @@
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
 						<div class="radio" data-ng-repeat="obj in lstStartFor">
-							<label for="report_start_{{$index}}" data-ng-if="start == obj.id" aria-describedby="desc_start_{{$index}}">
+							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
 								<input type="radio" data-ng-model="start" 
 									id="report_start_{{$index}}" 
 									name="report_start"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
-									data-ng-value="obj.id" checked data-radio-autofocus>{{obj.name}}</label>
-							<label for="report_start_{{$index}}" data-ng-if="start != obj.id" aria-describedby="desc_start_{{$index}}">
+									data-ng-value="obj.id" checked data-radio-autofocus  aria-describedby="desc_start_{{$index}}">{{obj.name}}</label>
+							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
 								<input type="radio" data-ng-model="start"
 									id="report_start_{{$index}}" 
 									name="report_start" data-ng-required="!start"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
-									data-ng-value="obj.id">{{obj.name}}</label>
+									data-ng-value="obj.id" aria-describedby="desc_start_{{$index}}">{{obj.name}}</label>
 						</div>
 					</fieldset>
 				</div>
