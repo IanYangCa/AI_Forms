@@ -103,12 +103,12 @@
 							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
 								<input type="radio" data-ng-model="start" 
 									id="report_start_{{$index}}" 
-									name="report_start"
+									name="report_start" aria-describedby="desc_start_{{$index}}"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id" checked data-radio-autofocus>{{obj.name}}</label>
 							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
 								<input type="radio" data-ng-model="start"
-									id="report_start_{{$index}}" 
+									id="report_start_{{$index}}" aria-describedby="desc_start_{{$index}}"F
 									name="report_start" data-ng-required="!start"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id">{{obj.name}}</label>
@@ -116,13 +116,13 @@
 					</fieldset>
 				</div>
 				<div class="col-md-12">
-					<div id="updateNotice" class="alert alert-info hide">
+					<div id="desc_start_1" class="alert alert-info hide">
 						<p>De nous envoyer des renseignements supplémentaires pour un rapport soumis antérieurement, veuillez fournir le numéro de cas du rapport initial. Vous pouvez également choisir de télécharger un formulaire préalablement sauvegardé à l’utiliser comme modèle.</p>
 						<p>Cette option peut également être utilisé pour continuer de travailler sur un formulaire préalablement sauvegarder en téléversant une copie du fichier .hcxs sauvegardé.</p>
 					</div>
 				</div>
 				<div class="col-md-12">
-					<div id="viewNotice" class="alert alert-info hide">
+					<div id="desc_start_2" class="alert alert-info hide">
 						<p>Pour visualiser un rapport existant, télécharger une copie sauvegardé de la .hcxs fichier. Noter qu’il s’agit d’une version en lecture seule où vous ne pouvez pas apporter des modifications au rapport au moyen de cette option. Vous serez en mesure de télécharger une copie en format PDF du rapport au moyen de cette option.</p>
 					</div>
 				</div>
