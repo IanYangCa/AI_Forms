@@ -2564,7 +2564,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							} else {
     					   			window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
-//    				       			_gaq.push(['_trackEvent','Form Submit', 'Click', language]);
+    					   			if(scope.mywindow){
+        				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'success']);
+    					   			}
     							}
     						} else {
     							scope.informationBoxTitle = language == 'fr' ? "Succès" : "Success";
@@ -2588,6 +2590,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     							wb.doc.trigger( "open.wb-lbx", [ [ { src: "#importAlertPopup", type: "inline" } ],true  ]);
     						}
 						} else {
+				   			if(scope.mywindow){
+				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
+				   			}
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
@@ -2614,10 +2619,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				   	 		localScope.setStepTitle(localScope.stepTitle4);
 				   	 		showHideStep(3,4,localScope);
 				   			focusOnElement('wb-cont');
+				   			if(scope.mywindow){
+				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
+				   			}
 						}
 						
 					}
 				}).error(function (data, status, headers, config, scope) {
+		   			if(scope.mywindow){
+		       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
+		   			}
 					if(formIdentifier.indexOf("HPP-PPD") == -1
 							&& formIdentifier.indexOf("HCE-ESC") == -1
 							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1

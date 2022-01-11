@@ -118,13 +118,13 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 						$scope.deleteComponentTitle = "Supprimer";
 					$scope.alertCloseBtn = "D'accord";
 					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
-					$scope.fileUploadButtonText = "Choisir un fichier";
+					$scope.fileUploadButtonText = "Choisir fichier";
 					$scope.selectProgramText= "Sélectionnez un type de document";
 					$scope.selectProgramText= "Select Document Type";
 					$scope.deletePersonMsgF = "Personne";
 					$scope.submitTitle = "Soumettre le rapport";
 					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
-					$scope.chooseFileUpload="Choisir un fichier";
+					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
 
 				}
@@ -1016,8 +1016,7 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$window', '$http', '$timeout'
 	       	 	$scope.$parent.setStepTitle($scope.$parent.stepTitle2);
        	 		gotoNext();
        			focusOnElement('wb-cont');
-       			$window._gaq.push(['_trackEvent', 'Step1', 'Click', 'en']);
-       			console.log($window._gaq);
+       			$window._gaq.push(['_trackEvent', 'Step1', 'Click', $scope.$parent.language]);
        	 	};
     	}
     	$scope.$parent.step1 = false;
@@ -1035,8 +1034,8 @@ formApp.controller('prodigyStep1Ctrl', ['$scope', '$window', '$http', '$timeout'
 
 }]);
 
-formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
-	function ($scope, $http, $timeout, commonCtrlMethods) {
+formApp.controller('prodigyStep2Ctrl', ['$scope', '$window', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $window, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep2 = function() {
     	if($("#hcformStep2").data("validator").settings.submitHandler == undefined){
 	    	$("#hcformStep2").data("validator").settings.submitHandler = function () {
@@ -1045,6 +1044,7 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
+       			$window._gaq.push(['_trackEvent', 'Step2', 'Click', $scope.$parent.language]);
 	   	 	};
     	} else if($scope.$parent.step2){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle3);
@@ -1071,8 +1071,8 @@ formApp.controller('prodigyStep2Ctrl', ['$scope', '$http', '$timeout', 'commonCt
     };
 }]);
 
-formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
-	function ($scope, $http, $timeout, commonCtrlMethods) {
+formApp.controller('prodigyStep3Ctrl', ['$scope', '$window', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $window, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep3 = function() {
     	if($("#hcformStep3").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep3").data("validator").settings.submitHandler = function () {
@@ -1081,6 +1081,8 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 	   			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
 	   	 		gotoNext();
 	   			focusOnElement('wb-cont');
+       			$window._gaq.push(['_trackEvent', 'Step3', 'Click', $scope.$parent.language]);
+	   			$scope.$parent.mywindow = $window;
 	   	 	};
     	} else if($scope.$parent.step3){
    			$scope.$parent.setStepTitle($scope.$parent.stepTitle4);
@@ -1107,14 +1109,16 @@ formApp.controller('prodigyStep3Ctrl', ['$scope', '$http', '$timeout', 'commonCt
 
 }]);
 
-formApp.controller('prodigyStep4Ctrl', ['$scope', '$http', '$timeout', 'commonCtrlMethods', 
-	function ($scope, $http, $timeout, commonCtrlMethods) {
+formApp.controller('prodigyStep4Ctrl', ['$scope', '$window', '$http', '$timeout', 'commonCtrlMethods', 
+	function ($scope, $window, $http, $timeout, commonCtrlMethods) {
     $scope.submitFormStep4 = function() {
     	if($("#hcformStep4").data("validator").settings.submitHandler == undefined){
 	   	 	$("#hcformStep4").data("validator").settings.submitHandler = function () {
 	   	 		if($scope.$parent.step1 && $scope.$parent.step2 && $scope.$parent.step3){
 	   	 			if($scope.$parent.start != 'VIEW'){
 		   	 			$scope.exportModel();
+	   	 			} else {
+	   	       			$window._gaq.push(['_trackEvent', 'View', 'Click', $scope.$parent.language]);
 	   	 			}
 		   	 		$scope.$parent.step4 = true;
 		       	 	$scope.$parent.stepTrigger4 = true;
