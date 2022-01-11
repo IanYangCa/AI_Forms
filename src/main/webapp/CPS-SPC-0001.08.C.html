@@ -101,13 +101,13 @@
 					<fieldset class="chkbxrdio-grp">
 						<legend class="required"><span class="field-name">I am here to...</span> <strong class="required">(required)</strong></legend>
 						<div class="radio" data-ng-repeat="obj in lstStartFor">
-							<label for="report_start_{{$index}}" data-ng-if="start == obj.id">
+							<label for="report_start_{{$index}}" data-ng-if="start == obj.id" aria-describedby="desc_start_{{$index}}">
 								<input type="radio" data-ng-model="start" 
 									id="report_start_{{$index}}" 
 									name="report_start"
 									onchange='angular.element(document.getElementById("report_start_0")).scope().populateRadioBtn($(this).val(),"start")'
 									data-ng-value="obj.id" checked data-radio-autofocus>{{obj.name}}</label>
-							<label for="report_start_{{$index}}" data-ng-if="start != obj.id">
+							<label for="report_start_{{$index}}" data-ng-if="start != obj.id" aria-describedby="desc_start_{{$index}}">
 								<input type="radio" data-ng-model="start"
 									id="report_start_{{$index}}" 
 									name="report_start" data-ng-required="!start"
@@ -117,13 +117,13 @@
 					</fieldset>
 				</div>
 				<div class="col-md-12">
-					<div id="updateNotice" class="alert alert-info hide">
+					<div id="desc_start_1" class="alert alert-info hide">
 						<p>To send us additional information for a previously submitted report, please provide the case number of the initial report. You may also choose to upload a previously saved form to use it as a template.</p>
 						<p>This option can also be used to continue working on a previously saved form by uploading a copy of the saved .hcxs file.</p>
 					</div>
 				</div>
 				<div class="col-md-12">
-					<div id="viewNotice" class="alert alert-info hide">
+					<div id="desc_start_2" class="alert alert-info hide">
 						<p>To view an existing report, upload a saved copy of the .hcxs file. Note that this is a read-only version where you can not make modifications to the report using this option. You will be able to download a pdf copy of the report using this option.</p>
 					</div>
 				</div>
