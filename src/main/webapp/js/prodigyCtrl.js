@@ -58,7 +58,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.saveViewMainTitle1="Save a copy of your report";
 					$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
 					$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
-					$scope.howToViewFormMsg2='Use "Browse/Choose File" button to select previously saved .hcxs file.';
+					$scope.howToViewFormMsg2='Use "Choose File" button to select previously saved .hcxs file.';
 					$scope.howToViewFormMsg3='Use "Upload Information" button and previously saved information will appear on the form.';
 					$scope.howToViewFormMsg4="Edit, save and submit the information.";
 					$scope.howToViewFormMsg5="";
@@ -95,7 +95,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
 					$scope.howToViewFormMsg1="À partir d’un formulaire vierge (cliquez sur F5/réactualiser pour effacer le formulaire actuel et rafraîchir la page).";
-					$scope.howToViewFormMsg2="Utilisez le bouton « Parcourir/Choisir fichier » pour sélectionner le fichier .hcxs précédemment enregistré.";
+					$scope.howToViewFormMsg2="Utilisez le bouton « Choisir fichier » pour sélectionner le fichier .hcxs précédemment enregistré.";
 					$scope.howToViewFormMsg3="Utilisez le bouton « Télécharger les renseignements » et les renseignements précédemment enregistrés apparaîtront sur le formulaire.";
 					$scope.howToViewFormMsg4="Modifiez, enregistrez et soumettez les renseignements.";
 					$scope.howToViewFormMsg5="";
