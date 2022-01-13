@@ -1581,19 +1581,19 @@
 				</div>
 				
               </fieldset>
-              <fieldset class="steps">
-               	<legend class=" internalUse">
+              <div class="steps">
+               	<div class=" internalUse">
                		<h2 data-ng-if="!isAutoFill"> Merci, votre rapport a été soumis avec succès. </h2>
                		<h2 data-ng-if="isAutoFill"> Merci d'avoir consulté le rapport. </h2>
-               	</legend>
-                <div class="row">
+               	</div>
+                <div class="row radar-text-align-left">
                 	<div class="col-md-12">
                 		<div><b>Date de soumission: 	 </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
                 		<div><b>Numéro de cas:	         </b><span>{{form.assignCaseNo}}</span></div>
                 		<div><b>Numéro de soumission:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
-                <div class="row">
+                <div class="row radar-text-align-left">
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<p><strong>Télécharger une copie de votre rapport</strong></p>
@@ -1607,7 +1607,7 @@
                 		<p class="col-md-12"><a href="" class="next-step btn btn-primary bottom-space-10" id="formDataLink8" data-ng-click="saveAsPdf()">Sauvegarder le fichier PDF</a></p>
                 	</div>
                 </div>
-              </fieldset>
+              </div>
 		</div>
 
 
