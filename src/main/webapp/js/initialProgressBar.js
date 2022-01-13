@@ -7,7 +7,7 @@ function initialProgressBar() {
 	$("ul.prgs_steps>li").each(function(index, element){
 		$(element).css("width", stepsWidth + "%");
 	});
-	$("#pdgform>fieldset.steps").each(function(index,element){
+	$("#pdgform>.steps").each(function(index,element){
 		if(index > 0)
 			$(element).css("display", "none");
 	});
@@ -45,8 +45,8 @@ function gotoNext() {
 	$($("ul.prgs_steps>li")[current+1]).addClass("active");
 	$($("ul.prgs_steps>li")[current+1]).attr("aria-current","true");
 	
-	currentGfgStep = $($("fieldset.steps")[current]);
-	nextGfgStep = $($("fieldset.steps")[current+1]);
+	currentGfgStep = $($(".steps")[current]);
+	nextGfgStep = $($(".steps")[current+1]);
 
 	nextGfgStep.show();
 	currentGfgStep.animate({ opacity: 0 }, {
@@ -93,8 +93,8 @@ function gotoPrevious(){
 		$(temp[1]).html(NOT_COMPLETED);
 	}
 
- 	currentGfgStep = $($("fieldset.steps")[current]);
-	previousGfgStep = $($("fieldset.steps")[current-1]);
+ 	currentGfgStep = $($(".steps")[current]);
+	previousGfgStep = $($(".steps")[current-1]);
 
 	previousGfgStep.show();
 

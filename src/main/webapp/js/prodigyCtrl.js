@@ -804,6 +804,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
  	   	 		$scope.setStepTitle($scope.stepTitle5);
  	   	 		gotoNext();
  	   	 		$(".step-indicator").hide();
+	   	 		$("#all_steps_note").hide();
  	   			focusOnElement('wb-cont');
  			}
 		} else {

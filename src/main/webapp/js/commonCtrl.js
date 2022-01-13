@@ -2626,8 +2626,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						
 					}
 				}).error(function (data, status, headers, config, scope) {
-		   			if(scope.mywindow){
-		       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
+		   			if(localScope.mywindow){
+		   				localScope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
 		   			}
 					if(formIdentifier.indexOf("HPP-PPD") == -1
 							&& formIdentifier.indexOf("HCE-ESC") == -1
@@ -2645,6 +2645,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							|| formIdentifier.indexOf("CPS-SPC-0002.08.C") == 0
 							){
 			   	 		$(".step-indicator").show();
+			   	 		$("#all_steps_note").show();
 			   	 		activePrgrsBarIcon(3);
 			   	 		localScope.setStepTitle(localScope.stepTitle4);
 			   	 		showHideStep(3,4,localScope);

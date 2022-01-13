@@ -88,7 +88,7 @@
 	<main role="main" property="mainContentOfPage" class="container">
 	<h1 property="name" id="wb-cont" tabindex="0">Consumer incident reporting form</h1>
 	<p class="small internalUse"><strong>We encourage consumers to complete this form to help us monitor and improve the safety of products in Canada</strong></p>
-	<div class="alert alert-danger internalUse">
+	<div class="alert alert-danger internalUse" id="all_steps_note">
 		<p class="small">Please do not use the browser back button for navigation to avoid losing your data, instead use the “previous” and “next” buttons located at the bottom on the page.</p>
 	</div>
 	<div class="wb-init" data-common-message-display data-set-text-consum-prod2>
@@ -1043,7 +1043,7 @@
 										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
 											id="whereGotPrdct_telephoneNumber"
 											name="whereGotPrdct_telephoneNumber"
-											data-rule-phoneUS="true"
+											data-rule-phoneAll="true"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1264,7 +1264,7 @@
 										<input class="form-control" type="tel"
 											id="productLabel_telephoneNumber"
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
-											data-rule-phoneUS="true"
+											data-rule-phoneAll="true"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1365,7 +1365,7 @@
 										class="field-name">Telephone (including area code) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
-										data-rule-phoneUS="true"
+										data-rule-phoneAll="true"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
@@ -1599,19 +1599,19 @@
 				</div>
 				
               </fieldset>
-              <fieldset class="steps">
-               	<legend class="internalUse">
+              <div class="steps">
+               	<div class="internalUse">
                		<h2 data-ng-if="!isAutoFill"> Thank you, your report was successfully submitted. </h2>
                		<h2 data-ng-if="isAutoFill"> Thank you for viewing the report. </h2>
-               	</legend>
-                <div class="row">
+               	</div>
+                <div class="row radar-text-align-left">
                 	<div class="col-md-12">
                 		<div><b>Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
                 		<div><b>Case Number:		  </b><span>{{form.assignCaseNo}}</span></div>
                 		<div><b>Submission Number:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
-                <div class="row">
+                <div class="row radar-text-align-left">
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<p><strong>Download a copy of your report</strong></p>
@@ -1625,7 +1625,7 @@
                 		<p class="col-md-12"><a href="" class="next-step btn btn-primary bottom-space-10" id="formDataLink8" data-ng-mousedown="saveAsPdf()">SAVE AS PDF</a></p>
                 	</div>
                 </div>
-              </fieldset>
+              </div>
 		</div>
 
 
@@ -1727,7 +1727,13 @@
 // 		$('[aria-hidden="true"]').each(function(key,value){
 // 			$(this).attr('aria-hidden', false);
 // 		});
- 		$('#characterRemaining_0').attr('aria-hidden', false);
+		$.validator.addMethod( "phoneAll", function( phone_number, element ) {
+			phone_number = phone_number.replace( /\s+/g, "" );
+			return this.optional( element ) || phone_number.length > 9 &&
+				phone_number.match( /^[\+|0-9]?[0-9]{9,20}$/);
+// 				phone_number.match( /^(\+?1-?)?(\([2-9]([02-9]\d|1[02-9])\)|[2-9]([02-9]\d|1[02-9]))-?[2-9]([02-9]\d|1[02-9])-?\d{4}$/ );
+		}, "Please specify a valid phone number." );
+		$('#characterRemaining_0').attr('aria-hidden', false);
  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
 	
