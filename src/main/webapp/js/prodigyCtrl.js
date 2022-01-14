@@ -47,6 +47,9 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 			controller: function($scope) 
 			{
 				var language = $("html").attr("lang");
+				$scope.deleteComponentTitle = "WCAG";
+				$scope.informationBoxTitle = "WCAG";
+				$scope.documentBoxTitle = "WCAG"; 
 				if(language=="en")
 				{
 					$scope.formTitle="Consumer incident reporting form";
