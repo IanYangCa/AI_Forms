@@ -26,8 +26,8 @@
 		<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" />		
 		<!-- Meta data CHANGE THIS-->
 		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/compiled/wet-en.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
 		<noscript>
@@ -89,8 +89,8 @@
         <div class="row">
 			<div class="col-md-6 pull-left">
 				<fieldset class="chkbxrdio-grp">
-					<legend class="required"><span
-						class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></legend>
+					<legend><label for="report_lkpReportTypeId"><span
+						class="field-name">Type de rapport</span> <strong class="required">(obligatoire)</strong></label></legend>
 					<div data-ng-repeat="item in lstReportTypesF">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
 							id="report_lkpReportTypeId" name="report_lkpReportTypeId"
@@ -145,7 +145,7 @@
 								data-ng-model="incident.incidentNature"
 								data-ng-options="obj.id as obj.name for obj in lstIncidentNatureF"
 								data-ng-change="populateObjectPropertyByValue(affectedPerson.incidentNature, 'submission.lkpCaseSubtypeId', $index)"
-								required>
+								>
 								<option value="">Sélectionnez la nature de l'incident</option>
 							</select>
 						</div>
@@ -234,8 +234,8 @@
 						<fieldset class="chkbxrdio-grp">
 							<label for="incident_fireContainedInProduct"><legend><span class="field-name">L’incendie a-t-il été confiné à l’intérieur du produit?</legend></label>
 							<div data-ng-repeat="obj in lstfireContained">
-								<input type="radio" #button 
-									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
+								<input type="radio" 
+									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct" data-ng-model="incident.fireContainedInProduct"
 									value="{{obj.id}}"/>&nbsp;{{obj.name}} 
 							</div>
 						</fieldset>
@@ -244,10 +244,10 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<label for="incident_PropertyDamage"><legend><span class="field-name">Dommages matériels</legend></label>
+							<legend><label for="incident_PropertyDamage"><span class="field-name">Dommages matériels</label></legend>
 							<div data-ng-repeat="obj in lstpropertyDamageF">
 								<input type="radio" 
-									name="incident_PropertyDamage" id="incident_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
+									name="incident_PropertyDamage" id="incident_PropertyDamage" data-ng-model="incident.propertyDamage"
 									value="{{obj.id}}">&nbsp;{{obj.name}}
 							</div>
 						</fieldset>
@@ -270,7 +270,7 @@
 								id="incident_securedBy_{{$index}}"
 								name="incident_securedBy_{{$index}}"
 								data-ng-model="incident.securedBy"
-								data-ng-options="obj.id as obj.name for obj in lstSecuredByF" required>
+								data-ng-options="obj.id as obj.name for obj in lstSecuredByF">
 								<option value="">Sélectionnez</option>
 							</select>
 						</div>
@@ -296,7 +296,7 @@
             <br>
              <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Détails de l’incident:</span> <strong class="required">(obligatoire)</strong></label><br>
+                    <div class="form-group"><label for="incident_incidentDescription"><span class="field-name" class="required">Détails de l’incident:</span> <strong class="required">(obligatoire)</strong></label><br>
                     	<div id="characterRemaining"><small>caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
                     	<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="incident_incidentDescription" name="incident_incidentDescription" data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
                     	         placeholder="" aria-multiline="true" rows="5" cols="150" maxlength="2000" data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
@@ -316,8 +316,7 @@
             <div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="product_productType"
-								><span class="field-name" class="required">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><select
+							<label for="product_productType"><span class="field-name" class="required">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><select
 								class="form-control"
 								id="product_productType"
 								name="product_productType"
@@ -330,7 +329,7 @@
 					</div>
 					<div class="col-md-6 pull-right">
                     <div class="form-group"><label for="product_productBrandName"><span class="field-name">Nom commun du produit</span></label>
-                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" required 
+                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" 
                                   placeholder="" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
                          </textarea>
                     	 <div class="panel panel-default visible-print">
@@ -400,7 +399,7 @@
 										name="certificationMark_certificationBody_{{$index}}"
 										data-ng-model="certificationMark.certificationBody"
 										data-ng-options="obj.id as obj.name for obj in lstCertBodyF"
-										required>
+										>
 										<option value="">Sélectionnez</option>
 									</select>
 								</div>
@@ -414,7 +413,7 @@
 										name="certificationMark_markOn_{{$index}}"
 										data-ng-model="certificationMark.markOn"
 										data-ng-options="obj.id as obj.name for obj in lstMarkIsOnF"
-										required>
+										>
 										<option value="">Sélectionnez</option>
 									</select>
 								</div>
@@ -435,23 +434,20 @@
 			            </div>
 			        </div>
 		           	<div class="panel-body">
-			          	<div ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
-			          		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteCertificationMark($index)" ng-confirm-box="{{deleteAffectedPersonMsgF}}:{{$index + 1}}">Supprimer la marque # {{$index + 1}}</button>
+			          	<div data-ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
+			          		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteCertificationMark($index)" data-ng-confirm-box="{{deleteListingMarkInfoF}}:{{$index + 1}}">Supprimer la marque # {{$index + 1}}</button>
 			          	</div>
 		       		</div>
     			</div>
 	    </div>
 	    <div class="row">
 	        <div class="form-group">
-	            <div ng-show="productLabel.totalcertificationMarks.size < 10"><button type="button" id="certificationMark_addMark" class="btn btn-lg btn-primary pull-left" ng-click="addCertificationMark()">Ajouter une autre marque</button></div>
+	            <div data-ng-show="productLabel.totalcertificationMarks.size < 10"><button type="button" id="certificationMark_addMark" class="btn btn-lg btn-primary pull-left" data-ng-click="addCertificationMark()">Ajouter une autre marque</button></div>
 	        </div>
         </div>
     </div>
 
     <div id="documents">
-            <div id="section5"><h2>Informations supplémentaires - Section 5</h2></div>
-            <p><b>Ajoutez tous les autres fichiers que vous souhaitez inclure dans le rapport d’incident, y compris des photos.</b></p>
-            
             <div id="document">
   				<div data-common-documents-main></div>
   			</div>   
@@ -463,7 +459,7 @@
             <div class="col-md-6">
                 <div class="form-group"><label for="submitter_organizationName" class="required"><span class="field-name">Nom de l’organisme</span> <strong class="required">(obligatoire)</strong></label>
                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_organizationName" name="submitter_organizationName" data-ng-model="submitter.organizationName" 
-                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
+                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')" required>
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
@@ -475,7 +471,7 @@
             <div class="col-md-6">
                 <div class="form-group"><label for="submitter_personName" class="required"><span class="field-name">Nom</span> <strong class="required">(obligatoire)</strong></label>
                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_personName" name="submitter_personName" data-ng-model="submitter.personName" 
-                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.personName, 'submitter_personName')">
+                              placeholder="" rows="1" cols="60" maxlength="60" data-ng-change="copyText(submitter.personName, 'submitter_personName')" required>
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
@@ -526,14 +522,14 @@
         <div class="row">
 			<div class="col-md-6 pull-left">
 				<div class="form-group">
-					<div ng-show="submitter.lstCountry=='Autre'">
+					<div data-ng-show="submitter.lstCountry=='Autre'">
 						<label for="submitter_otherCountry"><span
 							class="field-name">Autre pays</span></label>
 						<textarea class="form-control word-wrap hidden-print"
 							msd-elastic id="submitter_otherCountry"
 							name="submitter_otherCountry"
-							ng-model="submitter.otherCountry"
-							ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
+							data-ng-model="submitter.otherCountry"
+							data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
 	                                           copyText(submitter.otherCountry, 'submitter_otherCountry');"
 							placeholder="" rows="1" cols="60" maxlength="50">
 	                           </textarea>
@@ -549,34 +545,34 @@
 		<div class="row">
 			<div class="col-md-6 pull-left">
 				<div class="form-group">
-					<div ng-show="submitter.lstCountry=='Canada'">
+					<div data-ng-show="submitter.lstCountry=='Canada'">
 						<label for="submitter_lstProvince"><span
 							class="field-name">Province</span></label> <select
 							class="form-control" id="submitter_lstProvince"
 							name="submitter_lstProvince"
-							ng-model="submitter.lstProvince"
-							ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+							data-ng-model="submitter.lstProvince"
+							data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 							<option value="">Sélectionnez une province ou un territoire</option>
-							<option ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
+							<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
 					</div>
-					<div ng-show="submitter.lstCountry=='États-Unis'">
+					<div data-ng-show="submitter.lstCountry=='États-Unis'">
 						<label for="submitter_lstState"><span
 							class="field-name">État</span></label> <select class="form-control"
 							id="submitter_lstState" name="submitter_lstState"
-							ng-model="submitter.lstState"
-							ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+							data-ng-model="submitter.lstState"
+							data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 							<option value="">Sélectionnez un état</option>
-							<option ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+							<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
 					</div>
-					<div ng-show="submitter.lstCountry=='Autre'">
+					<div data-ng-show="submitter.lstCountry=='Autre'">
 						<label for="submitter_region"><span
 							class="field-name">Région</span></label>
 						<textarea class="form-control word-wrap hidden-print"
 							msd-elastic id="submitter_region"
-							name="submitter_region" ng-model="submitter.region"
-							ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
+							name="submitter_region" data-ng-model="submitter.region"
+							data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                              copyText(submitter.region, 'submitter_region');"
 							placeholder="" rows="1" cols="60" maxlength="50">
                       </textarea>
@@ -614,9 +610,9 @@
         <div><h3>Avis de confidentialité</h3></div>
 	        <div class="form-group"><label for="submitter_authorization_{{$index}}" class="required"><span class="field-name">J'autorise Santé Canada à communiquer mes renseignements personnels à toute personne ou administration exerçant des fonctions relatives à la protection
 				    de la santé ou de la sécurité humaines ou au fournisseur du produit afin qu'ils puissent évaluer cet incident.</span> <strong class="required">(obligatoire)</strong></label>
-	                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" ng-model="submitter.authorization" required>
+	                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" data-ng-model="submitter.authorization" required>
 	                            <option value="">Select Yes or No.</option>
-	                            <option ng-repeat="obj in lstauthorizationF" value="{{obj.id}}">{{obj.name}}</option>
+	                            <option data-ng-repeat="obj in lstauthorizationF" value="{{obj.id}}">{{obj.name}}</option>
 	                    </select>
 	        </div>
 			<div class="form-group">

@@ -71,8 +71,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	        }
 	    });
 	 // CONFIRM BOX MESSAGES
-	$scope.deleteAffectedPersonMsg = "Listing mark information";
-	$scope.deleteAffectedPersonMsgF ="Informations sur la marque de l'annonce";
+	$scope.deleteListingMarkInfo = "Listing mark information";
+	$scope.deleteListingMarkInfoF ="Informations sur la marque de l'annonce";
 	
 	
 	//END OF CONFIRM BOX MESSAGES
