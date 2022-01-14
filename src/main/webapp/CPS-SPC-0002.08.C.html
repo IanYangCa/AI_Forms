@@ -614,7 +614,7 @@
 										<span class="field-name">Numéros de série</span></label>
 									<input type="text" class="form-control word-wrap hidden-print"
 										id="product_modelNumber" name="product_modelNumber" data-ng-disabled="isAutoFill"
-										data-ng-model="product.modelNumber" size="50" maxlength="50">
+										data-ng-model="product.modelNumber" size="30" maxlength="50">
 		                            </input>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -629,7 +629,7 @@
 						<div class="row">
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
-									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage 
+									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage </span><span>
 									(tel que la certification du numéro de série par code à barres))</span>? <strong class="required">(obligatoire)</strong></legend>
 								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
 									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
@@ -679,7 +679,7 @@
 										</label> 
 										<input class="form-control" type="text" id="product_serialNumber" data-ng-disabled="isAutoFill"
 											name="product_serialNumber" data-ng-model="product.serialNumber"
-											maxlength="45" size="70" onkeypress="return noEnter(event)" />
+											maxlength="45" size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -691,7 +691,7 @@
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_dateCode" name="product_dateCode" data-ng-disabled="isAutoFill"
-											data-ng-model="product.dateCode" size="50" maxlength="50"
+											data-ng-model="product.dateCode" size="30" maxlength="50"
 											>
 		                          		</input>
 										<div class="panel panel-default visible-print">
@@ -710,7 +710,7 @@
 										</label>
 										<input class="form-control" data-ng-disabled="isAutoFill"
 											type="text" id="product_upc" name="product_upc"
-											data-ng-model="product.upc" maxlength="20" size="50"
+											data-ng-model="product.upc" maxlength="20" size="30"
 											onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -719,12 +719,12 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_certification">
-											<span class="field-name">Certifications et normes (par exemple : étiquettes CSA et ULC)</span>
+											<span class="field-name">Certifications et normes> (par exemple : étiquettes CSA et ULC)</span>
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_certification" data-ng-disabled="isAutoFill"
 											name="product_certification" data-ng-model="product.certification"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 		                         		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -873,7 +873,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_organizationName" data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_organizationName"
-											data-ng-model="whereGotPrdct.organizationName" size="60"
+											data-ng-model="whereGotPrdct.organizationName" size="30"
 											maxlength="60">
 			                            </input>
 										<div class="panel panel-default visible-print">
@@ -893,7 +893,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_address" data-msd-elastic data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
-											size="100" maxlength="100">
+											size="30" maxlength="100">
 			                            </input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -910,7 +910,7 @@
 											class="field-name">Ville</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_city" name="whereGotPrdct_city"
-											data-ng-model="whereGotPrdct.city" size="50" data-ng-disabled="isAutoFill"
+											data-ng-model="whereGotPrdct.city" size="30" data-ng-disabled="isAutoFill"
 											maxlength="50">
 	                         		    </input>
 										<div class="panel panel-default visible-print">
@@ -963,7 +963,7 @@
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion');"
-												size="50" maxlength="50">
+												size="30" maxlength="50">
 	                            			</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
@@ -1003,7 +1003,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_website" data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 	                             		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -1022,7 +1022,7 @@
 											class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_email"
 											name="whereGotPrdct_email" data-ng-model="whereGotPrdct.email"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 	                         			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -1042,7 +1042,7 @@
 											name="whereGotPrdct_telephoneNumber"
 											data-rule-phoneAll="true"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
-											size="70" onkeypress="return noEnter(event)" />
+											size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -1094,7 +1094,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_organizationName"
 											name="productLabel_organizationName" data-ng-disabled="isAutoFill"
-											data-ng-model="productLabel.organizationName" size="60"
+											data-ng-model="productLabel.organizationName" size="30"
 											maxlength="60"
 											data-ng-change="copyText(productLabel.organizationName, 'productLabel_organizationName')">
 		                      			</input>
@@ -1115,7 +1115,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_address"
 											name="productLabel_address" data-ng-model="productLabel.address"
-											size="100" maxlength="100" data-ng-disabled="isAutoFill"
+											size="30" maxlength="100" data-ng-disabled="isAutoFill"
 											data-ng-change="copyText(productLabel.address, 'productLabel_address')">
 		                     			</input>
 										<div class="panel panel-default visible-print">
@@ -1132,7 +1132,7 @@
 										<label for="productLabel_city"><span class="field-name">Ville</span></label>
 										<input type="text" class="form-control word-wrap hidden-print" data-ng-disabled="isAutoFill"
 											data-msd-elastic id="productLabel_city" name="productLabel_city"
-											data-ng-model="productLabel.city" size="50" maxlength="50"
+											data-ng-model="productLabel.city" size="30" maxlength="50"
 											data-ng-change="copyText(productLabel.city, 'productLabel_city')">
 		                     			</input>
 										<div class="panel panel-default visible-print">
@@ -1185,7 +1185,7 @@
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion');"
-												size="50" maxlength="50">
+												size="30" maxlength="50">
 		                            		</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
@@ -1223,7 +1223,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="productLabel_website" data-ng-disabled="isAutoFill"
 											name="productLabel_website" data-ng-model="productLabel.website"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 			                             </input>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -1240,7 +1240,7 @@
 										<input type="email" data-ng-disabled="isAutoFill"
 											class="form-control word-wrap hidden-print"
 											id="productLabel_email" name="productLabel_email"
-											data-ng-model="productLabel.email" size="50" maxlength="50">
+											data-ng-model="productLabel.email" size="30" maxlength="50">
 					                    </input>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -1261,7 +1261,7 @@
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
 											data-rule-phoneAll="true"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
-											size="70" onkeypress="return noEnter(event)" />
+											size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -1337,7 +1337,7 @@
 										class="field-name">Nom</span></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
 										id="submitter_personName" name="submitter_personName" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.personName" size="50" autocomplete="on"
+										data-ng-model="submitter.personName" size="28" autocomplete="on"
 										maxlength="50">
 		                      		</input>
 								</div>
@@ -1350,7 +1350,7 @@
 										<span class="field-name">Courriel </span></label> 
 									<input class="form-control" type="email" id="submitter_email" data-ng-disabled="isAutoFill"
 										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
-										size="70" onkeypress="return noEnter(event)" autocomplete="on"/>
+										size="28" onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1360,7 +1360,7 @@
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
 										data-rule-phoneAll="true"
-										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
+										data-ng-model="submitter.telephoneNumber" maxlength="50" size="28"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
 							</div>
@@ -1418,7 +1418,7 @@
 											id="submitter_region" name="submitter_region"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
 											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
-											size="50" maxlength="50">
+											size="28" maxlength="50">
 		                            	</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
