@@ -1047,7 +1047,6 @@
 										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
 											id="whereGotPrdct_telephoneNumber"
 											name="whereGotPrdct_telephoneNumber"
-											data-rule-phoneAll="true"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1268,7 +1267,6 @@
 										<input class="form-control" type="tel"
 											id="productLabel_telephoneNumber"
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
-											data-rule-phoneAll="true"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
 											size="70" onkeypress="return noEnter(event)" />
 									</div>
@@ -1369,7 +1367,6 @@
 										class="field-name">Telephone (including area code) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="tel" data-ng-disabled="isAutoFill"
-										data-rule-phoneAll="true"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="30"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
@@ -1731,12 +1728,6 @@
 // 		$('[aria-hidden="true"]').each(function(key,value){
 // 			$(this).attr('aria-hidden', false);
 // 		});
-		$.validator.addMethod( "phoneAll", function( phone_number, element ) {
-			phone_number = phone_number.replace( /\s+/g, "" );
-			return this.optional( element ) || phone_number.length > 9 &&
-				phone_number.match( /^[\+|0-9]?[0-9]{9,20}$/);
-// 				phone_number.match( /^(\+?1-?)?(\([2-9]([02-9]\d|1[02-9])\)|[2-9]([02-9]\d|1[02-9]))-?[2-9]([02-9]\d|1[02-9])-?\d{4}$/ );
-		}, "Please specify a valid phone number." );
 		$('#characterRemaining_0').attr('aria-hidden', false);
  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
