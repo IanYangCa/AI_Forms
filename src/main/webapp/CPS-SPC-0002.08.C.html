@@ -1336,7 +1336,7 @@
 									<label for="submitter_personName"><span
 										class="field-name">Nom</span></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
-										id="submitter_personName" name="submitter_personName" data-ng-disabled="isAutoFill"
+										id="submitter_personName" name="name" data-ng-disabled="isAutoFill"
 										data-ng-model="submitter.personName" size="28" autocomplete="on"
 										maxlength="50">
 		                      		</input>
@@ -1349,7 +1349,7 @@
 									<label for="submitter_email">
 										<span class="field-name">Courriel </span></label> 
 									<input class="form-control" type="email" id="submitter_email" data-ng-disabled="isAutoFill"
-										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
+										name="email" data-ng-model="submitter.email" maxlength="50"
 										size="28" onkeypress="return noEnter(event)" autocomplete="on"/>
 								</div>
 							</div>
@@ -1358,7 +1358,7 @@
 									<label for="submitter_telephoneNumber"><span
 										class="field-name">Téléphone (incluant l’indicatif régional) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
-										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
+										name="tel" data-ng-disabled="isAutoFill"
 										data-rule-phoneAll="true"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="28"
 										onkeypress="return noEnter(event)" autocomplete="on"/>
@@ -1371,7 +1371,7 @@
 									<label for="submitter_postalCode"><span
 										class="field-name">Code postal/ZIP</span></label> 
 									<input class="form-control" type="text" id="submitter_postalCode"
-										name="submitter_postalCode" data-ng-disabled="isAutoFill"
+										name="postal-code" data-ng-disabled="isAutoFill"
 										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="on"
 										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
 								</div>
@@ -1384,13 +1384,13 @@
 								
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
 										<input type="radio" data-ng-model="submitter.country" 
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 											value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
 									</label>
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
 										<input type="radio" data-ng-model="submitter.country"
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 											value="{{obj.id}}">&nbsp;{{obj.name}}
 									</label>
@@ -1398,12 +1398,12 @@
 								<div class="radio" data-ng-repeat="obj in lstCountriesF" data-ng-if="isAutoFill">
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
 										<input type="radio" data-ng-model="submitter.country" 
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
 									</label>
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
 										<input type="radio" data-ng-model="submitter.country"
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
 									</label>
 								</div>
