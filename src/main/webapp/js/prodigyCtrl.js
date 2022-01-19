@@ -115,7 +115,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Numéro de formulaire "+  $scope.formIdentifierVal+ ".";
 				    $scope.alertMsg2_post = "";
 				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir fichier/Parcourir »";
+				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir un fichier/Parcourir »";
 				    $scope.title="Titre";
 				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 						$scope.deleteComponentTitle = "Supprimer";

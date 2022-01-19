@@ -155,7 +155,7 @@
 		</div>
 
 		<div id="pdgform" data-ng-class="{'hide': isNotStart}">
-<div aria-label="progress" class="step-indicator internalUse">
+<div class="step-indicator internalUse">
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
 				<span class="sr-only">step 1 of 4</span>
@@ -396,8 +396,8 @@
 									</fieldset>
 								</div>
 								<div data-ng-if="person.lkpIncidentTypeId && (person.lkpIncidentTypeId == '52121' || person.lkpIncidentTypeId == '52123')">
-									<div class="row col-md-12"><fieldset class="chkbxrdio-grp"></fieldset></div>
-									<div class="row col-md-12">
+									<div class="row">
+									<div class="col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
 											<legend class="required"><span class="field-name">What injury did the person sustain?</span>
 												<strong class="required">(required)</strong></legend>
@@ -423,6 +423,7 @@
 											</div>
 											</div>
 										</fieldset>
+									</div>
 									</div>
 									<div class="row col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
@@ -1345,7 +1346,7 @@
 										class="field-name">Name</span></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
 										id="submitter_personName" name="name" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.personName" size="30" autocomplete="on"
+										data-ng-model="submitter.personName" size="30" autocomplete="name"
 										maxlength="50">
 		                      		</input>
 								</div>
@@ -1358,7 +1359,7 @@
 										<span class="field-name">Email </span></label> 
 									<input class="form-control" type="email" id="submitter_email" data-ng-disabled="isAutoFill"
 										name="email" data-ng-model="submitter.email" maxlength="50"
-										size="30" onkeypress="return noEnter(event)" autocomplete="on"/>
+										size="30" onkeypress="return noEnter(event)" autocomplete="email"/>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1368,7 +1369,7 @@
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
 										name="tel" data-ng-disabled="isAutoFill"
 										data-ng-model="submitter.telephoneNumber" maxlength="50" size="30"
-										onkeypress="return noEnter(event)" autocomplete="on"/>
+										onkeypress="return noEnter(event)" autocomplete="tel"/>
 								</div>
 							</div>
 						</div>
@@ -1379,7 +1380,7 @@
 										class="field-name">Postal / Zip code</span></label> 
 									<input class="form-control" type="text" id="submitter_postalCode"
 										name="postal-code" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="on"
+										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="postal-code"
 										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
 								</div>
 							</div>
@@ -1422,10 +1423,10 @@
 									<div data-ng-show="submitter.country=='Other'">
 										<label for="submitter_region"><span class="field-name">Please specify the country</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
-											id="submitter_region" name="submitter_region"
+											id="submitter_region" name="country-name"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
 											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
-											size="30" maxlength="50">
+											size="30" maxlength="50" autocomplete="country-name">
 		                            	</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
