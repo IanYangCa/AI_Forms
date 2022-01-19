@@ -1440,7 +1440,7 @@
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 											<option value="">Sélectionnez province ou territoire</option>
-											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
 									<div data-ng-show="submitter.country=='États-Unis'">
@@ -1449,7 +1449,7 @@
 											name="submitter_lstState" data-ng-model="submitter.lstState"
 											data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 											<option value="">Sélectionnez État</option>
-											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
