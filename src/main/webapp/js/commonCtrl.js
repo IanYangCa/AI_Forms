@@ -1097,6 +1097,10 @@ angular.module('commonCtrl').directive('commonDocumentsMain',function()
 {
 	return{templateUrl:'formTemplates/DocumentsMain.html'};
 });
+angular.module('commonCtrl').directive('commonDocumentsMainWcag',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMainWCAG.html'};
+		});
 angular.module('commonCtrl').directive('commonDocumentsMainProd',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMainProd.html'};
@@ -1140,6 +1144,10 @@ angular.module('commonCtrl').directive('commonDocumentsMainBodyPanel',function()
 {
 	return{templateUrl:'formTemplates/DocumentsMain_PanelBody.html'};
 });
+angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelWcag',function()
+		{
+			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyWCAG.html'};
+		});
 angular.module('commonCtrl').directive('commonDocumentsMainBodyPanelProd',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyProd.html'};

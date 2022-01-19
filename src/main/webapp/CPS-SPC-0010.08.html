@@ -199,13 +199,13 @@
 				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-right">
 						<fieldset class="checkboxFieldset">
-							<legend>
-								<span class="field-name" class="required">Type(s) de blessure</span> <strong class="required">(obligatoire)</strong>
+							<legend class="required">
+								<span class="field-name">Type(s) de blessure</span> <strong class="required">(obligatoire)</strong>
 							</legend>
 							<div class="col-md-6">
 							<div data-ng-repeat="injuryType in injuryTypesF" data-ng-if="$index<injuryTypesF.length/2">
 								<input type="checkbox"
-									name="incident_injuryTypesF_{{$parent.$parent.$index}}"
+									name="incident_injuryTypesF"
 									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
 									id="incident_injuryTypesF_{{$parent.$parent.$index}}_{{$index}}"
 									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryTypesF')"/> 
@@ -296,7 +296,7 @@
             <br>
              <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="incident_incidentDescription"><span class="field-name" class="required">Détails de l’incident:</span> <strong class="required">(obligatoire)</strong></label><br>
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name" class="required">Détails de l’incident</span> <strong class="required">(obligatoire)</strong></label><br>
                     	<div id="characterRemaining"><small>caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
                     	<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="incident_incidentDescription" name="incident_incidentDescription" data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
                     	         placeholder="" aria-multiline="true" rows="5" cols="150" maxlength="2000" data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
@@ -316,7 +316,7 @@
             <div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
-							<label for="product_productType"><span class="field-name" class="required">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><select
+							<label for="product_productType" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><select
 								class="form-control"
 								id="product_productType"
 								name="product_productType"
@@ -407,7 +407,7 @@
 							<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="certificationMark_markOn_{{$index}}"
-										><span class="field-name">La marque s’affiche ici:</span></label><select
+										><span class="field-name">La marque s’affiche ici</span></label><select
 										class="form-control"
 										id="certificationMark_markOn_{{$index}}"
 										name="certificationMark_markOn_{{$index}}"
@@ -449,7 +449,7 @@
 
     <div id="documents">
             <div id="document">
-  				<div data-common-documents-main></div>
+  				<div data-common-documents-main-wcag></div>
   			</div>   
     </div>
 
@@ -475,7 +475,7 @@
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
-                              <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>                              
+                              <p id="submitter_personName_txt" class="visible-print">{{submitter.organizationName}}</p>                              
                          </div>
                      </div>
                 </div>
@@ -526,7 +526,7 @@
 						<label for="submitter_otherCountry"><span
 							class="field-name">Autre pays</span></label>
 						<textarea class="form-control word-wrap hidden-print"
-							msd-elastic id="submitter_otherCountry"
+							data-msd-elastic id="submitter_otherCountry"
 							name="submitter_otherCountry"
 							data-ng-model="submitter.otherCountry"
 							data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
@@ -570,7 +570,7 @@
 						<label for="submitter_region"><span
 							class="field-name">Région</span></label>
 						<textarea class="form-control word-wrap hidden-print"
-							msd-elastic id="submitter_region"
+							data-msd-elastic id="submitter_region"
 							name="submitter_region" data-ng-model="submitter.region"
 							data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                              copyText(submitter.region, 'submitter_region');"

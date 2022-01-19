@@ -487,7 +487,57 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	if (indexOfLastElement != 0) {
     		angular.element("#document_documentType_" + indexOfLastElement).focus();
     	}
+    	
+
+		$scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
+		$scope.component = '';
+		$scope.componentIdx = '';
+		$scope.componentPIdx = '';
+		$scope.deleteComponentTitle = "Document";
+		$scope.deleteComponentMsg = '';
+		
+		$scope.isAutoFillForDocumentType=false;
+    	
     });
+    
+    
+
+	$scope.deleteComponent = function(component, index, pIndex, fileSize){
+		$scope.component = component;
+		$scope.componentIdx = index;
+		$scope.componentPIdx = pIndex;
+		$scope.fileSize = fileSize;
+		//console.log("delete:" + component + " index:" + index + " parent index:" + pIndex);
+		if ('document' == component){
+			$scope.deleteComponentTitle = 'Document' ; 
+			$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
+		} else if ('allDocuments' == component){
+			$scope.deleteComponentTitle = 'Documents' ; 
+			$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+		}
+//		$('#mid-screen').trigger('open.wb-overlay');
+		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
+	};
+
+
+	$scope.confirmDelComponent = function(){
+		console.log("confirmed delete:" + $scope.component + " index:" + $scope.componentIdx + " parent index:" + $scope.componentPIdx +" filesize:" + $scope.fileSize);
+	
+		if ('document' == $scope.component){
+			$scope.deleteDocument($scope.componentIdx, $scope.fileSize);
+			if($scope.componentIdx === $scope.documents.document.length){
+				$scope.skipTo = 'document_uploadButton';
+			} else {
+				$scope.skipTo = 'document_documentType_' + $scope.componentPIdx;
+			}
+			focusOnElement($scope.skipTo);
+		} else if ('allDocuments' == $scope.component){
+			$scope.deleteAllDocuments();
+			focusOnElement('document_uploadButton');
+		}
+	};
+    
+    
 	// End: handle adding/removing documents.
 	
     //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
@@ -502,6 +552,8 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	var currentIndex = $scope.productLabel.certificationMarks.certificationMark.length;
     	$scope.productLabel.certificationMarks.certificationMark.push({});
         $scope.productLabel.totalcertificationMarks.size = currentIndex + 1;
+        var certificationBodyToFocus = "#certificationMark_certificationBody_" + currentIndex;
+        angular.element(certificationBodyToFocus).focus();
     };
     
     $scope.deleteCertificationMark = function (index) {

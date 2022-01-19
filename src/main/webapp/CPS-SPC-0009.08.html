@@ -2,6 +2,7 @@
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
 <!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp"><!--<![endif]-->
 	<head>
+		<meta charset="utf-8">
 		<!-- Global site tag (gtag.js) -Début des scripts Google Analytics -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-127043734-1"></script>
 		<script>
@@ -12,7 +13,6 @@
 		</script>
 		<!-- Fin des scripts Google Analytics -->
 			
-		<meta charset="utf-8">
 		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
 		<title>Consumer Product Fire & Safety Authority Incident Reporting</title>
 		<meta content="width=device-width,initial-scale=1" name="viewport">
@@ -108,27 +108,6 @@
 				</div>
 			</div>
 		</div>
-			<!--div class="col-md-6 pull-left ">
-				<div class="form-group">
-					<legend class="required">
-						<span class="field-name">Report type</span> <strong class="required">(required)</strong>
-					</legend>
-						<div class="radio" data-ng-repeat="item in lstReportTypes">
-							<input type="radio" data-ng-model="report.lkpReportTypeId"
-								id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
-								value="{{item.id}}" checked>
-							<label for="report_lkpReportTypeId_{{$index}}">{{item.name}}</label>
-						</div>
-				</div>
-					<div class="form-group" data-ng-show="report.lkpReportTypeId==52387">
-						<label for="report_caseNo" class="required"><span
-							class="field-name">Case number</span> <strong class="required">(required)</strong></label>
-						<input class="form-control" id="report_caseNo"
-							name="report_caseNo" data-ng-model="report.caseNo" type="text"
-							placeholder="ex.2014-000001" maxlength="11"
-							onkeypress="return noEnter(event)" />
-					</div>
-			</div-->
     </div>
 
     <div id="incident">
@@ -150,7 +129,7 @@
 								id="incident_incidentExperiencedDate_{{$index}}"
 								name="incident_incidentExperiencedDate_{{$index}}"
 								data-ng-model="incident.incidentExperiencedDate"
-								hcform-datepicker type="date" data-rule-dateISO="true" required
+								data-hcform-datepicker type="date" data-rule-dateISO="true" required
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -218,13 +197,13 @@
 				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-right">
 						<fieldset class="checkboxFieldset">
-							<legend>
-								<span class="field-name" class="required">Injury Type(s)</span> <strong class="required">(required)</strong>
+							<legend class="required">
+								<span class="field-name">Injury Type(s)</span> <strong class="required">(required)</strong>
 							</legend>
 							<div class="col-md-6">
 							<div data-ng-repeat="injuryType in injuryTypes" data-ng-if="$index<injuryTypes.length/2">
 								<input type="checkbox"
-									name="incident_injuryTypes_{{$parent.$parent.$index}}"
+									name="incident_injuryTypes"
 									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
 									id="incident_injuryTypes_{{$parent.$parent.$index}}_{{$index}}"
 									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryType')"/> 
@@ -263,7 +242,7 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<label for="incident_PropertyDamage"><legend><span class="field-name">Property Damage</span></legend></label>
+							<legend><label for="incident_PropertyDamage"><span class="field-name">Property Damage</span></label></legend>
 							<div data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" 
 									name="incident_PropertyDamage" id="incident_PropertyDamage" data-ng-model="incident.propertyDamage"
@@ -428,7 +407,7 @@
 							<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="certificationMark_markOn_{{$index}}"
-										><span class="field-name">Mark is on:</span></label><select
+										><span class="field-name">Mark is on</span></label><select
 										class="form-control"
 										id="certificationMark_markOn_{{$index}}"
 										name="certificationMark_markOn_{{$index}}"
@@ -470,7 +449,7 @@
 
     <div id="documents">
             <div id="document">
-  				<div data-common-documents-main></div>
+  				<div data-common-documents-main-wcag></div>
   			</div>   
     </div>
 
@@ -496,7 +475,7 @@
                      </textarea>
                 	 <div class="panel panel-default visible-print">
                          <div class="panel-body">
-                              <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>                              
+                              <p id="submitter_PersonName_txt" class="visible-print">{{submitter.organizationName}}</p>                              
                          </div>
                      </div>
                 </div>
@@ -547,7 +526,7 @@
 						<label for="submitter_otherCountry"><span
 							class="field-name">Other Country</span></label>
 						<textarea class="form-control word-wrap hidden-print"
-							msd-elastic id="submitter_otherCountry"
+							data-msd-elastic id="submitter_otherCountry"
 							name="submitter_otherCountry"
 							data-ng-model="submitter.otherCountry"
 							data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
@@ -591,7 +570,7 @@
 						<label for="submitter_region"><span
 							class="field-name">Region</span></label>
 						<textarea class="form-control word-wrap hidden-print"
-							msd-elastic id="submitter_region"
+							data-msd-elastic id="submitter_region"
 							name="submitter_region" data-ng-model="submitter.region"
 							data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                              copyText(submitter.region, 'submitter_region');"
