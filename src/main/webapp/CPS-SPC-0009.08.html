@@ -386,7 +386,7 @@
 
     <div id="productLabel">
     	<h2>Listing Mark Information - Section 4</h2>
-    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index">
+    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" on-finish-render-listing-marks>
                 <div class="panel-heading"><h2 class="panel-title">Listing Mark Information {{$index + 1}} </h2></div>
                 <div class="panel-body">
 		                <div class="row">

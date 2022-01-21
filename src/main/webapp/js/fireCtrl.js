@@ -1,12 +1,12 @@
 var formApp = angular.module('hcFormApp', ['angularFileUpload','commonCtrl']);
 
-formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
+formApp.directive('onFinishRenderListingMarks', function ($timeout) {
     return {
     	restrict: 'A',
     	link: function (scope, element, attr) {
     		if (scope.$last === true) {
     			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedAffectedPersons');
+    				scope.$emit('ngRepeatFinishedListingMarks', [scope.$index]);
     			});
     		}
     	}
@@ -552,8 +552,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     	var currentIndex = $scope.productLabel.certificationMarks.certificationMark.length;
     	$scope.productLabel.certificationMarks.certificationMark.push({});
         $scope.productLabel.totalcertificationMarks.size = currentIndex + 1;
-        var certificationBodyToFocus = "#certificationMark_certificationBody_" + currentIndex;
-        angular.element(certificationBodyToFocus).focus();
     };
     
     $scope.deleteCertificationMark = function (index) {
@@ -567,10 +565,24 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         	angular.element("#certificationMark_addMark").focus();
         } else {
         	$timeout(function () {
-        		angular.element("#submitter_organizationName").focus();
+        		angular.element("#certificationMark_certificationBody_" + currentIndex).focus();
 			});
         }
     };
+    
+    $scope.$on('ngRepeatFinishedListingMarks', function() {
+
+		// Set focus on the first element of the newly added listing marks.
+		var indexOfLastElement=null;
+		if($scope.productLabel.totalcertificationMarks!=null)
+		{
+			indexOfLastElement = $scope.productLabel.totalcertificationMarks.size - 1;
+		}
+		// Note if there is only one element, don't set focus 
+		if (indexOfLastElement != 0) {
+			angular.element("#certificationMark_certificationBody_" + indexOfLastElement).focus();
+		}
+	});
     //----------------------------END OF LISTING MARK INFORMATION---------------------------------------------------------------------------
 	
     //START OF SUBMISSION, PRODUCTLABEL AND FORM
