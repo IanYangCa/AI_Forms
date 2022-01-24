@@ -540,7 +540,30 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     
 	// End: handle adding/removing documents.
 	
-    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+   //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
+	
+  //----------------------------START OF INCIDENT---------------------------------------------------------------------------
+	$scope.incident=[];
+	$scope.incident.ageRanges=[];
+	$scope.incident.injuryTypes=[];
+	
+	$scope.addCategoryForXml = function(object,productObjectCat)
+	{	 	 
+	 	$scope.addCategory(object,productObjectCat);
+	}
+	
+	$scope.addCategory=function(object,productObjectCat)
+	{
+	    	 angular.forEach(object, function(value, key) 
+	 		{
+	 		    if(value.isSelected)
+	 		    {	
+	 		    	productObjectCat.push(value.id);
+	 		    }
+	 		});	
+	}
+	
+  //----------------------------END OF INCIDENT-----------------------------------------------------------------------------
     
   //----------------------------START OF LISTING MARK INFORMATION---------------------------------------------------------------------------
 	$scope.productLabel = {};
@@ -662,6 +685,31 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.copyText = function (val, nm) {
     	commonCtrlMethods.copyText(val, nm);    	
     };
+    
+  //This method is only used for autofilling the form
+    //valuesArray contains the selected product forms, areas or functions retrieved from the case
+    //productArray contains the values for the checkboxes on the form for product forms, areas and functions
+   $scope.loadAreaFormFunctionChkbx=function(valuesArray,productArray)
+   {
+	    JSON.parse(JSON.stringify(valuesArray), function(key, value) {
+		   if(value!=null)
+			   {
+			   var lkpProductCategoryId=value.toString();
+			   var arrayLst=lkpProductCategoryId.split(",");
+				  angular.forEach(arrayLst,function(value2,key2)
+				  {
+					  angular.forEach(productArray, function(value1, key1)
+						{
+						   	if(value1.id!=null && value2!=null && value1.id==value2.toString())
+						 	{
+						   	   	value1.isSelected=true;
+						 	}
+						});
+				  });
+			   }
+
+		});
+   }
 	//----------------------------END OF CALLING COMMON FUNCTIONS--------------------------------------------------------------------------- 
     
 	//----------------------------START OF EXPORT FUNCTIONS---------------------------------------------------------------------------
@@ -672,14 +720,10 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
                              'incident',
                              'product',
                              'productLabel',
-                             'whereGotPrdct',
-                             'measure',
-                             'documents',
-                             'admin'];
+                             'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
-                               {'section': 'productLabel.totalcertificationMarks','fields': [{'name': 'size'}]}, 
-                               {'section': 'incident', 'fields': [{'name': 'totalAffectedPersons'}]}, 
+                               {'section': 'productLabel.totalcertificationMarks','fields': [{'name': 'size'}]},
               				   {'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
               				   {'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
               				   {'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
@@ -691,12 +735,28 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.repeatSections = [['productLabel','certificationMarks','certificationMark']];
 
     $scope.formDataChange = function() {
-    	var language = $( "html" ).attr("lang");   	 	
-
-	    $scope.saveHiddenFieldValues();
-	    commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
-	    									$scope.exportExclusions,
-	    									$scope.nameSpace, $scope)
+    	var language = $("html").attr("lang");
+    	var agesObject;
+ 	 
+    	if(language=="en")
+    	{
+    		agesObject=$scope.ageRanges;
+		}
+		else if(language=="fr")
+		{
+			agesObject=$scope.ageRangesF;
+		}
+		//Check ingredient categories for any checked checkboxes
+		 
+		//Empty previous values from array in order to store the new values.
+    	$scope.incident.ageRanges=[];
+    	$scope.incident.injuryTypes=[];
+    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges);
+    	//$scope.addCategoryForXml(functionObject,$scope.incident.injuryType);
+		$scope.saveHiddenFieldValues();
+		commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
+					$scope.exportExclusions,
+					$scope.nameSpace, $scope)
     };
     $scope.formDataChangeIEBrowserOnly = function() {
     	var language = $( "html" ).attr("lang");
@@ -723,12 +783,14 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
      	var languageId;     	 	
      	if (language == "en")
      	{ 
+     		$scope.loadAreaFormFunctionChkbx($scope["incident"],$scope.ageRanges);
      		languageId = 512051;
      		formIdentifier="CPS-SPC-0009.08";
      		instructions = "To View this form please visit https://healthycanadians.gc.ca/apps/radar/CPS-SPC-0009.08.html and go to the final section to load the form.";
   	 	} 
      	else
      	{  
+     		$scope.loadAreaFormFunctionChkbx($scope["incident"],$scope.ageRangesF);
      		languageId = 512052;
      		formIdentifier="CPS-SPC-0010.08";
      		instructions = "Pour consulter ce formulaire, veuillez visiter https://canadiensensante.gc.ca/apps/radar/CPS-SPC-0010.08.html et allez à la dernière section pour charger le formulaire.";
@@ -744,11 +806,33 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 
     $scope.importFormData = function() {
     	commonCtrlMethods.formDataImport($scope);
+    	
+    	var checkBoxArrays = 
+			[ {'section': 'incident', 'fields': {'name':'ageRanges'},'scopeArrayE': 'ageRanges', 'scopeArrayF':'ageRangesF'}];
+	
+        commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
 
     $scope.exportModel = function () {
-        var language = $("html").attr("lang");
-	    $scope.saveHiddenFieldValues();
+    	var language = $("html").attr("lang");
+    	var agesObject;
+ 	 
+    	if(language=="en")
+    	{
+    		agesObject=$scope.ageRanges;
+		}
+		else if(language=="fr")
+		{
+			agesObject=$scope.ageRangesF;
+		}
+		//Check ingredient categories for any checked checkboxes
+		 
+		//Empty previous values from array in order to store the new values.
+    	$scope.incident.ageRanges=[];
+    	$scope.incident.injuryTypes=[];
+    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges);
+    	//$scope.addCategoryForXml(functionObject,$scope.incident.injuryType);
+		$scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,
         											  $scope.nameSpace, $scope, $http);
