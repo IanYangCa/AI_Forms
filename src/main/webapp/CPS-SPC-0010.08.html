@@ -185,11 +185,10 @@
 							<div class="col-md-6">
 							<div data-ng-repeat="ageRange in ageRangesF">
 								<input type="checkbox"
-									name="incident_ageRangesF_{{$parent.$parent.$index}}"
-									data-ng-model="ageRange[$parent.$parent.$index].isSelected"
-									id="incident_ageRangesF_{{$parent.$parent.$index}}_{{$index}}"
-									data-ng-click="toggleCheckboxes(ageRange, $parent.$parent.$index, 'incident.ageRangesF')"/> 
-								<label for="incident_ageRangesF_{{$parent.$parent.$index}}_{{$index}}"
+									name="incident_ageRangesF"
+									data-ng-model="ageRange.isSelected"
+									id="incident_ageRangesF_{{$index}}"/> 
+								<label for="incident_ageRangesF_{{$index}}"
 									class="alignCheckboxLabel">{{ageRange.text}}</label>
 							</div>
 							</div>
@@ -206,10 +205,9 @@
 							<div data-ng-repeat="injuryType in injuryTypesF" data-ng-if="$index<injuryTypesF.length/2">
 								<input type="checkbox"
 									name="incident_injuryTypesF"
-									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
-									id="incident_injuryTypesF_{{$parent.$parent.$index}}_{{$index}}"
-									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryTypesF')"/> 
-								<label for="incident_injuryTypesF_{{$parent.$parent.$index}}_{{$index}}"
+									data-ng-model="injuryType.isSelected"
+									id="incident_injuryTypesF_{{$index}}"/> 
+								<label for="incident_injuryTypesF_{{$index}}"
 									class="alignCheckboxLabel">{{injuryType.text}}</label>
 							</div>
 							</div>
@@ -217,12 +215,10 @@
 							<div data-ng-repeat="injuryType in injuryTypesF"
 								data-ng-if="$index>=injuryTypesF.length/2">
 								<input type="checkbox"
-									name="incident_injuryTypesF_{{$parent.$parent.$index}}"
-									data-ng-model="injuryType[$parent.$parent.$index].isSelected"
-									id="incident_injuryTypesF_{{$parent.$parent.$index}}_{{$index}}" 
-									data-ng-click="toggleCheckboxes(injuryType, $parent.$parent.$index, 'incident.injuryTypesF')"
-								 />
-								<label for="incident_injuryTypesF_{{$parent.$parent.$index}}_{{$index}}"
+									name="incident_injuryTypesF"
+									data-ng-model="injuryType.isSelected"
+									id="incident_injuryTypesF_{{$index}}"/>
+								<label for="incident_injuryTypesF_{{$index}}"
 									class="alignCheckboxLabel">{{injuryType.text}}</label>
 							</div>
 							</div>
@@ -386,7 +382,7 @@
     
     <div id="productLabel">
     	<h2>Informations sur la marque d'inscription - Section 4</h2>
-    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index">
+    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" on-finish-render-listing-marks>
                 <div class="panel-heading"><h2 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h2></div>
                 <div class="panel-body">
 		                <div class="row">

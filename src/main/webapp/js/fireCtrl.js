@@ -543,7 +543,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
    //----------------------------END OF DOCUMENTS---------------------------------------------------------------------------
 	
   //----------------------------START OF INCIDENT---------------------------------------------------------------------------
-	$scope.incident=[];
+	$scope.incident={};
 	$scope.incident.ageRanges=[];
 	$scope.incident.injuryTypes=[];
 	
