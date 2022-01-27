@@ -2959,7 +2959,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 	                   				  if(value==0 || value=="0") {
 			  	    					  value=null;
-			  	    				  } else {
+			  	    				  } else if(!Array.isArray(value)){
 			  	    					  value=value.toString();
 			  	    				  }
 	               			     }
@@ -3040,6 +3040,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
+							if(scope.incident && scope.incident.ageRanges && Array.isArray(scope.incident.ageRanges)){
+								if(scope.ageRanges){
+									$(scope.ageRanges).each(function() {
+										var ageRange = this;
+										$(scope.incident.ageRanges).each(function() {
+											var value = this;
+											if(value == ageRange.id) {
+												ageRange.isSelected = true;
+											}	
+										});
+									});
+									scope.$apply();
+								}
+							}
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
 							// changing to update.
