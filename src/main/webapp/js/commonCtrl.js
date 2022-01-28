@@ -603,6 +603,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Supplemental Information - Section 5";
 			$scope.DocumentsSubText="Add any files you wish to include in the Incident Report, including photos.";
+			$scope.documentBoxTitle="Documents";
 			//$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
@@ -632,6 +633,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Informations supplémentaires - Section 5";
 			$scope.DocumentsSubText="Ajoutez tous les autres fichiers que vous souhaitez inclure dans le rapport d’incident, y compris des photos.";
+			$scope.documentBoxTitle="Documents";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";

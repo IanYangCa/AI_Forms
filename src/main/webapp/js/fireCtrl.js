@@ -805,7 +805,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     }
 
     $scope.importFormData = function() {
-    	commonCtrlMethods.formDataImport($scope);
     	
     	var checkBoxArrays = 
 			[ {'section': 'incident', 'fields': {'name':'ageRanges'},'scopeArrayE': 'ageRanges', 'scopeArrayF':'ageRangesF'}];

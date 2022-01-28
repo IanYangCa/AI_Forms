@@ -89,12 +89,12 @@
         <div class="row">
 			<div class="col-md-6 pull-left">
 				<fieldset class="chkbxrdio-grp">
-					<legend><label for="report_lkpReportTypeId"><span
-						class="field-name">Report type</span> <strong class="required">(required)</strong></label></legend>
+					<legend class="required"><span
+						class="field-name">Report type</span> <strong class="required">(required)</strong></legend>
 					<div data-ng-repeat="item in lstReportTypes">
 						<input type="radio" data-ng-required="!report.lkpReportTypeId" data-ng-model="report.lkpReportTypeId"
-							id="report_lkpReportTypeId" name="report_lkpReportTypeId"
-							value="{{item.id}}"/>&nbsp;{{item.name}}
+							id="report_lkpReportTypeId_{{$index}}" name="report_lkpReportTypeId"
+							value="{{item.id}}"/>&nbsp;<label for="report_lkpReportTypeId_{{$index}}">{{item.name}}</label>
 					</div>
 				</fieldset>
 				
@@ -104,7 +104,7 @@
 					<input class="form-control" id="report_caseNo"
 						name="report_caseNo" data-ng-model="report.caseNo" type="text"
 						placeholder="ex.2014-000001" maxlength="11"
-						onkeypress="return noEnter(event)" />
+						onkeypress="return noEnter(event)" required/>
 				</div>
 			</div>
 		</div>
@@ -226,11 +226,11 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<legend><label for="incident_fireContainedInProduct"><span class="field-name">Was the fire contained within the product?</span></label></legend>
+							<legend><span class="field-name">Was the fire contained within the product?</span></legend>
 							<div data-ng-repeat="obj in lstfireContained">
 								<input type="radio" 
-									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct" data-ng-model="incident.fireContainedInProduct"
-									value="{{obj.id}}"/>&nbsp;{{obj.name}}
+									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
+									value="{{obj.id}}"/>&nbsp;<label for="incident_fireContainedInProduct_{{$index}}">{{obj.name}}</label>
 							</div>
 						</fieldset>
 					</div>
@@ -238,11 +238,11 @@
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
-							<legend><label for="incident_PropertyDamage"><span class="field-name">Property Damage</span></label></legend>
+							<legend><span class="field-name">Property Damage</span></legend>
 							<div data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" 
-									name="incident_PropertyDamage" id="incident_PropertyDamage" data-ng-model="incident.propertyDamage"
-									value="{{obj.id}}"/>&nbsp;{{obj.name}}
+									name="incident_PropertyDamage" id="incident_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
+									value="{{obj.id}}"/>&nbsp;<label for="incident_PropertyDamage_{{$index}}">{{obj.name}}</label>
 							</div>
 						</fieldset>
 						<div class="row" data-ng-if="incident.propertyDamage==1501">
@@ -283,8 +283,8 @@
 	                    </div>
 	                </div>
 	                <div class="col-md-6 pull-right">
-	                    <div class="form-group" data-ng-if="incident.securedBy==656954 || incident.securedBy==656955 || incident.securedBy==656956 || incident.securedBy==656957 || incident.securedBy==656958"><label for="incident_securedContactEmail_{{$index}}"><span class="field-name">Contact Email</span></label>
-	                        <input class="form-control" type="text" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
+	                    <div class="form-group" data-ng-if="incident.securedBy==656954 || incident.securedBy==656955 || incident.securedBy==656956 || incident.securedBy==656957 || incident.securedBy==656958"><label for="incident_securedContactEmail_{{$index}}"><span class="field-name">Contact Email (user@example.com)</span></label>
+	                        <input class="form-control emailValidation" type="email" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
@@ -382,7 +382,7 @@
 
     <div id="productLabel">
     	<h2>Listing Mark Information - Section 4</h2>
-    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" on-finish-render-listing-marks>
+    	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" data-on-finish-render-listing-marks>
                 <div class="panel-heading"><h2 class="panel-title">Listing Mark Information {{$index + 1}} </h2></div>
                 <div class="panel-body">
 		                <div class="row">
@@ -431,7 +431,7 @@
 			        </div>
 		           	<div class="panel-body">
 			          	<div data-ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
-			          		<button type="button" class="btn btn-lg btn-danger pull-right" confirm-click="deleteCertificationMark($index)" data-ng-confirm-box="{{deleteListingMarkInfo}}:{{$index + 1}}">Remove Mark # {{$index + 1}}</button>
+			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteCertificationMark($index)" data-ng-confirm-box="{{deleteListingMarkInfo}}:{{$index + 1}}">Remove Mark # {{$index + 1}}</button>
 			          	</div>
 		       		</div>
     			</div>
@@ -645,41 +645,39 @@
 				</div>
 			</div>
 			<div class="privacyNotice">
-		<div><h3>Privacy Notice</h3></div>
-	        <div class="form-group"><label for="submitter_authorization_{{$index}}" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
-	               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
-	                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" data-ng-model="submitter.authorization" required>
-	                            <option value="">Select Yes or No.</option>
-	                            <option data-ng-repeat="obj in lstauthorization" value="{{obj.id}}">{{obj.name}}</option>
-	                    </select>
-	        </div>
-			<div class="form-group">
-				<p><small>Some of the information required may be personal
-						information as that term is defined under the Privacy Act. The
-						personal information requested in this submission is collected
-						under the authority of the Department of Health Act for the
-						purpose of informing a broad range of Health Canada's activities
-						in relation to promotion and preservation of health, including
-						monitoring trends. Personal information that you provide is
-						protected under the provisions of the Privacy Act which also
-						authorizes the disclosure of personal information in certain
-						circumstances. The Privacy Act gives you the right to access
-						and/or to correct your personal information. The personal
-						information and its use is described in Info Source under the
-						Standard Personal Information Bank "Branch Incident Reporting
-						System" (HC PPU 088).</small></p>
+				<div><h3>Privacy Notice</h3></div>
+		        <div class="form-group"><label for="submitter_authorization_{{$index}}" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
+		               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
+		                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" data-ng-model="submitter.authorization" required>
+		                            <option value="">Select Yes or No.</option>
+		                            <option data-ng-repeat="obj in lstauthorization" value="{{obj.id}}">{{obj.name}}</option>
+		                    </select>
+		        </div>
+				<div class="form-group">
+					<p><small>Some of the information required may be personal
+							information as that term is defined under the Privacy Act. The
+							personal information requested in this submission is collected
+							under the authority of the Department of Health Act for the
+							purpose of informing a broad range of Health Canada's activities
+							in relation to promotion and preservation of health, including
+							monitoring trends. Personal information that you provide is
+							protected under the provisions of the Privacy Act which also
+							authorizes the disclosure of personal information in certain
+							circumstances. The Privacy Act gives you the right to access
+							and/or to correct your personal information. The personal
+							information and its use is described in Info Source under the
+							Standard Personal Information Bank "Branch Incident Reporting
+							System" (HC PPU 088).</small></p>
+				</div>
 			</div>
-		</div>
 
 
-				<div id="submitForm" >                    
-                 <div data-common-submit-online-only-fire></div>                    
-                  
-    </div>
-	<div id="SaveOrExport" >
-	
-		<div data-common-save-view-report-main></div>
-	</div>
+			<div id="submitForm" >                    
+       			<div data-common-submit-online-only-fire></div>          
+		    </div>
+			<div id="SaveOrExport" >
+				<div data-common-save-view-report-main></div>
+			</div>
 
     </form>
   </div>
