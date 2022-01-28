@@ -2543,6 +2543,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						var urlTemp = "";
 						if(formIdentifier1.length == 15
 							&& (formIdentifier1 == "CPS-SPC-0001.08" || formIdentifier1 == "CPS-SPC-0002.08")) {
+							if(formIdentifierValue === ""){
+								formIdentifierValue = pathName.substring(0, pathName.indexOf("HtmlForm")) + formIdentifier1.substring(0, formIdentifier1.indexOf('.'));
+							}
 							if(paramTemp === "a"){
 								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
 							}
