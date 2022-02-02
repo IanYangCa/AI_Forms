@@ -116,6 +116,10 @@
 					</fieldset>
 				</div>
 				<div class="col-md-12">
+					<div id="desc_start_0" class="alert alert-info hide">
+					</div>
+				</div>
+				<div class="col-md-12">
 					<div id="desc_start_1" class="alert alert-info hide">
 						<p>De nous envoyer des renseignements supplémentaires pour un rapport soumis antérieurement, veuillez fournir le numéro de cas du rapport initial. Vous pouvez également choisir de télécharger un formulaire préalablement sauvegardé à l’utiliser comme modèle.</p>
 						<p>Cette option peut également être utilisé pour continuer de travailler sur un formulaire préalablement sauvegarder en téléversant une copie du fichier .hcxs sauvegardé.</p>
@@ -150,7 +154,7 @@
 		</div>
 
 		<div id="pdgform" data-ng-class="{'hide': isNotStart}">
-<div aria-label="progrès réalisés" class="step-indicator internalUse">
+<div class="step-indicator internalUse">
      <ul class="prgs_steps">
           <li class="active" aria-current="true">
 				<span class="sr-only">Étape 1 de 4</span>
@@ -194,7 +198,7 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="incident_incidentDescription_{{$index}}" class="required">
-											<span class="field-name">Que s’est-il passé</span>? 
+											<span class="field-name">Personne {{$index + 1}} - Que s’est-il passé</span>? 
 											Décrivez l’incident en détail, y compris toute blessure subie et la manière dont le ou les produits ont été utilisés. 
 											Ces renseignements aideront au traitement de votre dossier (maximum : 2000 caractères). 
 											<strong class="required">(obligatoire)</strong></label><br>
@@ -229,8 +233,8 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="affectedPerson_incidentExperiencedDate_{{$index}}" class="required">
-											<span class="field-name">Quand l’incident s’est-il produit?</span>
-											<span class="datepicker-format"> (<abbr title="Quatre chiffres année, un tiret, deux chiffres mois, un tiret, deux chiffres jour">AAAA-MM-JJ</abbr>)</span>
+											<span class="field-name">Personne {{$index + 1}} - Quand l’incident s’est-il produit?</span>
+											<span class="datepicker-format"> (<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span>
 											<strong class="required">(obligatoire)</strong>
 										</label> 
 										<input class="form-control maxDate" data-ng-disabled="isAutoFill"
@@ -245,7 +249,7 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="affectedPerson_ageYrs_{{$index}}"><span
-											class="field-name">L’âge de la personne affectée (en années)</span></label> 
+											class="field-name">Personne {{$index + 1}} - L’âge de la personne affectée (en années)</span></label> 
 										<input class="form-control" type="number" data-ng-disabled="isAutoFill"
 											id="affectedPerson_ageYrs_{{$index}}"
 											name="affectedPerson_ageYrs_{{$index}}"
@@ -257,7 +261,7 @@
 								<div class="col-md-12">
 									<div class="form-group" data-ng-if="affectedPerson.ageYrs < 3">
 										<label for="affectedPerson_ageMths_temp_{{$index}}">
-											<span class="field-name">Veuillez spécifier l’âge de l’enfant en mois</span></label> 
+											<span class="field-name">Personne {{$index + 1}} - Veuillez spécifier l’âge de l’enfant en mois</span></label> 
 											<input class="form-control age_validation_month_CPS minMths" type="number"
 												id="affectedPerson_ageMths_temp_{{$index}}"
 												name="affectedPerson_ageMths_temp_{{$index}}"
@@ -269,7 +273,7 @@
 							<div class="row " data-ng-if="!affectedPerson.lkpGenderId">
 								<div class="col-md-12">
 									<fieldset class="chkbxrdio-grp">
-										<legend><span class="field-name">Genre</span></legend>
+										<legend><span class="field-name">Personne {{$index + 1}} - Genre</span></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstGendersF">
 											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}">
@@ -288,7 +292,7 @@
 							<div class="row " data-ng-if="affectedPerson.lkpGenderId">
 								<div class="col-md-12">
 									<fieldset class="chkbxrdio-grp">
-										<legend><span class="field-name">Genre</span></legend>
+										<legend><span class="field-name">Personne {{$index + 1}} - Genre</span></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstGendersF">
 											<label  for="affectedPerson_lkpGenderId_{{$parent.$parent.$index}}_{{$index}}">
@@ -319,7 +323,7 @@
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
-											<span class="field-name">Qui a été blessé/impliqué dans l’incident</span>?
+											<span class="field-name">Personne {{$index + 1}} - Qui a été blessé/impliqué dans l’incident</span>?
 										</label>
 										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
 											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
@@ -333,7 +337,7 @@
 							<div class="">
 								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId != 0">
 									<fieldset class="chkbxrdio-grp">
-										<legend class="required"><span class="field-name">Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
+										<legend class="required"><span class="field-name">Personne {{$index + 1}} - Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentTypeF">
 											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
@@ -361,7 +365,7 @@
 								</div>
 								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId == 0">
 									<fieldset class="chkbxrdio-grp">
-										<legend class="required"><span class="field-name">Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
+										<legend class="required"><span class="field-name">Personne {{$index + 1}} - Quelle était la nature de l’incident?</span> <strong class="required">(obligatoire)</strong></legend>
 										<div class="radio">
 										<div class="row col-md-12" data-ng-repeat="obj in lstIncidentTypeF">
 											<label  for="affectedPerson_lkpIncidentTypeId_{{$parent.$index}}_{{$index}}">
@@ -388,10 +392,10 @@
 									</fieldset>
 								</div>
 								<div data-ng-if="affectedPerson.lkpIncidentTypeId && (affectedPerson.lkpIncidentTypeId == '52121' || affectedPerson.lkpIncidentTypeId == '52123')">
-									<div class="row col-md-12"><fieldset class="chkbxrdio-grp"></fieldset></div>
-									<div class="row col-md-12">
+									<div class="row">
+									<div class="col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
-											<legend class="required"><span class="field-name">Quelle blessure la personne a-t-elle subie?</span>
+											<legend class="required"><span class="field-name">Personne {{$index + 1}} - Quelle blessure la personne a-t-elle subie?</span>
 												<strong class="required">(obligatoire)</strong></legend>
 											<div class="radio">
 											<div class="row col-md-12" data-ng-repeat="obj in lstInjuryF">
@@ -416,9 +420,10 @@
 											</div>
 										</fieldset>
 									</div>
+									</div>
 									<div class="row col-md-12">
 		 								<fieldset class="chkbxrdio-grp">
-											<legend class="required"><span class="field-name">Quel traitement la personne a-t-elle reçu?</span>
+											<legend class="required"><span class="field-name">Personne {{$index + 1}} - Quel traitement la personne a-t-elle reçu?</span>
 												<strong class="required">(obligatoire)</strong></legend>
 											<div class="radio">
 												<div class="row col-md-12" data-ng-repeat="obj in lstTreatmentF">
@@ -443,7 +448,7 @@
 									</div>
 									<div class="row col-md-12">
 								 		<fieldset class="chkbxrdio-grp">
-											<legend><span class="field-name">Quelle partie du corps a été affectée?</span> </legend>
+											<legend><span class="field-name">Personne {{$index + 1}} - Quelle partie du corps a été affectée?</span> </legend>
 											<div class="row col-md-12 radio" data-ng-repeat="obj in lstBodyCategoryF">
 												<label for="affectedPerson_bodyCategory_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="affectedPerson.lkpBodyCategory == obj.id">
 													<input type="radio" data-ng-model="affectedPerson.lkpBodyCategory" 
@@ -463,7 +468,7 @@
 									<div class="row col-md-12">
 											<div class="form-group" data-ng-if="affectedPerson.lkpBodyCategory == '51581' || affectedPerson.lkpBodyCategory == '640903' || affectedPerson.lkpBodyCategory == '640902'">
 												<label for="affectedPerson_lkpBodyPartId_{{$index}}">
-													<span class="field-name">Veuillez indiquer la partie du corps principalement affectée:</span></label>
+													<span class="field-name">Personne {{$index + 1}} - Veuillez indiquer la partie du corps principalement affectée:</span></label>
 													<select class="form-control" data-ng-disabled="isAutoFill"
 														id="affectedPerson_lkpBodyPartId_{{$index}}"
 														name="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -494,7 +499,7 @@
 								
 								<div class="row col-md-12" data-ng-if="affectedPerson.lkpIncidentTypeId && affectedPerson.lkpIncidentTypeId != '0' && affectedPerson.lkpIncidentTypeId != 52121 && affectedPerson.lkpIncidentTypeId != 52123">
 										<fieldset class="row col-md-12 chkbxrdio-grp">
-											<legend class="required"><span class="field-name">Veuillez choisir l’option ci-dessous qui décrit le mieux l’incident ?</span><strong class="required">(obligatoire)</strong></legend>
+											<legend class="required"><span class="field-name">Personne {{$index + 1}} - Veuillez choisir l’option ci-dessous qui décrit le mieux l’incident ?</span><strong class="required">(obligatoire)</strong></legend>
 											<div class="radio" data-ng-repeat="obj in lstNoInjuryF">
 												<label for="affectedPerson.lkpNoInjuryId_{{$parent.$parent.$index}}_{{$index}}">
 													<input type="radio" data-ng-model="affectedPerson.lkpNoInjuryId" data-ng-disabled="isAutoFill"
@@ -610,7 +615,7 @@
 										<span class="field-name">Numéros de série</span></label>
 									<input type="text" class="form-control word-wrap hidden-print"
 										id="product_modelNumber" name="product_modelNumber" data-ng-disabled="isAutoFill"
-										data-ng-model="product.modelNumber" size="50" maxlength="50">
+										data-ng-model="product.modelNumber" size="30" maxlength="50">
 		                            </input>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -625,7 +630,7 @@
 						<div class="row">
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
-									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage 
+									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage </span><span>
 									(tel que la certification du numéro de série par code à barres))</span>? <strong class="required">(obligatoire)</strong></legend>
 								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
 									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
@@ -675,7 +680,7 @@
 										</label> 
 										<input class="form-control" type="text" id="product_serialNumber" data-ng-disabled="isAutoFill"
 											name="product_serialNumber" data-ng-model="product.serialNumber"
-											maxlength="45" size="70" onkeypress="return noEnter(event)" />
+											maxlength="45" size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -687,7 +692,7 @@
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_dateCode" name="product_dateCode" data-ng-disabled="isAutoFill"
-											data-ng-model="product.dateCode" size="50" maxlength="50"
+											data-ng-model="product.dateCode" size="30" maxlength="50"
 											>
 		                          		</input>
 										<div class="panel panel-default visible-print">
@@ -706,7 +711,7 @@
 										</label>
 										<input class="form-control" data-ng-disabled="isAutoFill"
 											type="text" id="product_upc" name="product_upc"
-											data-ng-model="product.upc" maxlength="20" size="50"
+											data-ng-model="product.upc" maxlength="20" size="30"
 											onkeypress="return noEnter(event)" />
 									</div>
 								</div>
@@ -715,12 +720,12 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_certification">
-											<span class="field-name">Certifications et normes (par exemple : étiquettes CSA et ULC)</span>
+											<span class="field-name">Certifications et normes> (par exemple : étiquettes CSA et ULC)</span>
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_certification" data-ng-disabled="isAutoFill"
 											name="product_certification" data-ng-model="product.certification"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 		                         		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -869,7 +874,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_organizationName" data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_organizationName"
-											data-ng-model="whereGotPrdct.organizationName" size="60"
+											data-ng-model="whereGotPrdct.organizationName" size="30"
 											maxlength="60">
 			                            </input>
 										<div class="panel panel-default visible-print">
@@ -889,7 +894,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_address" data-msd-elastic data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_address" data-ng-model="whereGotPrdct.address"
-											size="100" maxlength="100">
+											size="30" maxlength="100">
 			                            </input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -906,7 +911,7 @@
 											class="field-name">Ville</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_city" name="whereGotPrdct_city"
-											data-ng-model="whereGotPrdct.city" size="50" data-ng-disabled="isAutoFill"
+											data-ng-model="whereGotPrdct.city" size="30" data-ng-disabled="isAutoFill"
 											maxlength="50">
 	                         		    </input>
 										<div class="panel panel-default visible-print">
@@ -959,7 +964,7 @@
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('whereGotPrdct.region', 'whereGotPrdct.provinceRegion');"
-												size="50" maxlength="50">
+												size="30" maxlength="50">
 	                            			</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
@@ -999,7 +1004,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_website" data-ng-disabled="isAutoFill"
 											name="whereGotPrdct_website" data-ng-model="whereGotPrdct.website"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 	                             		</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -1018,7 +1023,7 @@
 											class="form-control word-wrap hidden-print"
 											id="whereGotPrdct_email"
 											name="whereGotPrdct_email" data-ng-model="whereGotPrdct.email"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 	                         			</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -1036,9 +1041,8 @@
 										<input class="form-control" type="tel" data-ng-disabled="isAutoFill"
 											id="whereGotPrdct_telephoneNumber"
 											name="whereGotPrdct_telephoneNumber"
-											data-rule-phoneAll="true"
 											data-ng-model="whereGotPrdct.telephoneNumber" maxlength="50"
-											size="70" onkeypress="return noEnter(event)" />
+											size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -1090,7 +1094,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_organizationName"
 											name="productLabel_organizationName" data-ng-disabled="isAutoFill"
-											data-ng-model="productLabel.organizationName" size="60"
+											data-ng-model="productLabel.organizationName" size="30"
 											maxlength="60"
 											data-ng-change="copyText(productLabel.organizationName, 'productLabel_organizationName')">
 		                      			</input>
@@ -1111,7 +1115,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											data-msd-elastic id="productLabel_address"
 											name="productLabel_address" data-ng-model="productLabel.address"
-											size="100" maxlength="100" data-ng-disabled="isAutoFill"
+											size="30" maxlength="100" data-ng-disabled="isAutoFill"
 											data-ng-change="copyText(productLabel.address, 'productLabel_address')">
 		                     			</input>
 										<div class="panel panel-default visible-print">
@@ -1128,7 +1132,7 @@
 										<label for="productLabel_city"><span class="field-name">Ville</span></label>
 										<input type="text" class="form-control word-wrap hidden-print" data-ng-disabled="isAutoFill"
 											data-msd-elastic id="productLabel_city" name="productLabel_city"
-											data-ng-model="productLabel.city" size="50" maxlength="50"
+											data-ng-model="productLabel.city" size="30" maxlength="50"
 											data-ng-change="copyText(productLabel.city, 'productLabel_city')">
 		                     			</input>
 										<div class="panel panel-default visible-print">
@@ -1181,7 +1185,7 @@
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
 												data-ng-change="populateObjectProperty('productLabel.region', 'productLabel.provinceRegion');"
-												size="50" maxlength="50">
+												size="30" maxlength="50">
 		                            		</input>
 											<div class="panel panel-default visible-print">
 												<div class="panel-body">
@@ -1219,7 +1223,7 @@
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="productLabel_website" data-ng-disabled="isAutoFill"
 											name="productLabel_website" data-ng-model="productLabel.website"
-											size="50" maxlength="50">
+											size="30" maxlength="50">
 			                             </input>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -1236,7 +1240,7 @@
 										<input type="email" data-ng-disabled="isAutoFill"
 											class="form-control word-wrap hidden-print"
 											id="productLabel_email" name="productLabel_email"
-											data-ng-model="productLabel.email" size="50" maxlength="50">
+											data-ng-model="productLabel.email" size="30" maxlength="50">
 					                    </input>
 									</div>
 									<div class="panel panel-default visible-print">
@@ -1255,9 +1259,8 @@
 										<input class="form-control" type="tel"
 											id="productLabel_telephoneNumber"
 											name="productLabel_telephoneNumber" data-ng-disabled="isAutoFill"
-											data-rule-phoneAll="true"
 											data-ng-model="productLabel.telephoneNumber" maxlength="50"
-											size="70" onkeypress="return noEnter(event)" />
+											size="30" onkeypress="return noEnter(event)" />
 									</div>
 								</div>
 							</div>
@@ -1332,8 +1335,8 @@
 									<label for="submitter_personName"><span
 										class="field-name">Nom</span></label>
 									<input type="text" class="form-control word-wrap hidden-print" data-msd-elastic
-										id="submitter_personName" name="submitter_personName" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.personName" size="50" autocomplete="on"
+										id="submitter_personName" name="name" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.personName" size="28" autocomplete="name"
 										maxlength="50">
 		                      		</input>
 								</div>
@@ -1345,8 +1348,8 @@
 									<label for="submitter_email">
 										<span class="field-name">Courriel </span></label> 
 									<input class="form-control" type="email" id="submitter_email" data-ng-disabled="isAutoFill"
-										name="submitter_email" data-ng-model="submitter.email" maxlength="50"
-										size="70" onkeypress="return noEnter(event)" autocomplete="on"/>
+										name="email" data-ng-model="submitter.email" maxlength="50"
+										size="28" onkeypress="return noEnter(event)" autocomplete="email"/>
 								</div>
 							</div>
 							<div class="col-md-12 pull-left">
@@ -1354,10 +1357,9 @@
 									<label for="submitter_telephoneNumber"><span
 										class="field-name">Téléphone (incluant l’indicatif régional) </span></label>
 									<input class="form-control" type="tel" id="submitter_telephoneNumber"
-										name="submitter_telephoneNumber" data-ng-disabled="isAutoFill"
-										data-rule-phoneAll="true"
-										data-ng-model="submitter.telephoneNumber" maxlength="50" size="70"
-										onkeypress="return noEnter(event)" autocomplete="on"/>
+										name="tel" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.telephoneNumber" maxlength="50" size="28"
+										onkeypress="return noEnter(event)" autocomplete="tel"/>
 								</div>
 							</div>
 						</div>
@@ -1367,8 +1369,8 @@
 									<label for="submitter_postalCode"><span
 										class="field-name">Code postal/ZIP</span></label> 
 									<input class="form-control" type="text" id="submitter_postalCode"
-										name="submitter_postalCode" data-ng-disabled="isAutoFill"
-										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="on"
+										name="postal-code" data-ng-disabled="isAutoFill"
+										data-ng-model="submitter.postalCode" maxlength="10" autocomplete="postal-code"
 										onkeypress="return noEnter(event)" data-ng-blur="updateCountryProvince('submitter')"/>
 								</div>
 							</div>
@@ -1380,13 +1382,13 @@
 								
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
 										<input type="radio" data-ng-model="submitter.country" 
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 											value="{{obj.id}}" checked data-radio-autofocus>&nbsp;{{obj.name}}
 									</label>
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
 										<input type="radio" data-ng-model="submitter.country"
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											onclick='angular.element(document.getElementById("product_productBrandName")).scope().populatePropertyByValue($(this).val(), "submitter.country")'
 											value="{{obj.id}}">&nbsp;{{obj.name}}
 									</label>
@@ -1394,12 +1396,12 @@
 								<div class="radio" data-ng-repeat="obj in lstCountriesF" data-ng-if="isAutoFill">
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country == obj.id">
 										<input type="radio" data-ng-model="submitter.country" 
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											value="{{obj.id}}" checked disabled>&nbsp;{{obj.name}}
 									</label>
 									<label for="submitter_country_{{$index}}" data-ng-if="submitter.country != obj.id">
 										<input type="radio" data-ng-model="submitter.country"
-											name="submitter_country" id="submitter_country_{{$index}}"
+											name="country-name" id="submitter_country_{{$index}}"
 											value="{{obj.id}}" disabled>&nbsp;{{obj.name}}
 									</label>
 								</div>
@@ -1408,13 +1410,13 @@
 						<div class="row">
 							<div class="col-md-12">
 								<div class="form-group">
-									<div data-ng-show="submitter.country=='Other'">
+									<div data-ng-show="submitter.country=='Autre'">
 										<label for="submitter_region"><span class="field-name">SVP sélectionnez pays</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
-											id="submitter_region" name="submitter_region"
+											id="submitter_region" name="country-name"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
 											data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
-											size="50" maxlength="50">
+											size="28" maxlength="50" autocomplete="country-name">
 		                            	</input>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -1438,7 +1440,7 @@
 											data-ng-model="submitter.lstProvince"
 											data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 											<option value="">Sélectionnez province ou territoire</option>
-											<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}" data-ng-selected="submitter.lstProvince == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
 									<div data-ng-show="submitter.country=='États-Unis'">
@@ -1447,7 +1449,7 @@
 											name="submitter_lstState" data-ng-model="submitter.lstState"
 											data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 											<option value="">Sélectionnez État</option>
-											<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}" data-ng-selected="submitter.lstState == obj.id">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
@@ -1710,12 +1712,6 @@
 		    email: "Veuillez fournir un courriel valide.",
 		    pattern: "Format incorrect."
 		});
-		$.validator.addMethod( "phoneAll", function( phone_number, element ) {
-			phone_number = phone_number.replace( /\s+/g, "" );
-			return this.optional( element ) || phone_number.length > 9 &&
-				phone_number.match( /^[\+|0-9]?[0-9]{9,20}$/);
-// 				phone_number.match( /^(\+?1-?)?(\([2-9]([02-9]\d|1[02-9])\)|[2-9]([02-9]\d|1[02-9]))-?[2-9]([02-9]\d|1[02-9])-?\d{4}$/ );
-		}, "Veuillez fournir un numéro de téléphone valide." );
  		$('#characterRemaining_0').attr('aria-hidden', false);
  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});

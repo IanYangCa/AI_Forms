@@ -1,6 +1,6 @@
 /*var radar_environment_name = "CATE";
 var radar_submission_endpoint = "https://ex-was7cat-http.hc-sc.gc.ca/external/services/rest/submitXMLForm";
-var radar_submission_endpoint = "https://ex-was7cat-http.hc-sc.gc.ca/external/services/rest/pdf";
+var radar_pdfService_endpoint = "https://ex-was7cat-http.hc-sc.gc.ca/external/services/rest/pdf";
 var radar_cosmetic_endpoint = "https://ex-was7cat-http.hc-sc.gc.ca/CosmeticValidation/api/";
 var radar_french_url = "";
 var radar_english_url = "";*/

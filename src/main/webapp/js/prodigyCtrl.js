@@ -47,6 +47,9 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 			controller: function($scope) 
 			{
 				var language = $("html").attr("lang");
+				$scope.deleteComponentTitle = "Component";
+				$scope.informationBoxTitle = "Information";
+				$scope.documentBoxTitle = "Document"; 
 				if(language=="en")
 				{
 					$scope.formTitle="Consumer incident reporting form";
@@ -58,7 +61,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.saveViewMainTitle1="Save a copy of your report";
 					$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
 					$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
-					$scope.howToViewFormMsg2='Use "Choose File" button to select previously saved .hcxs file.';
+					$scope.howToViewFormMsg2='Use "Choose File/Browse" button to select previously saved .hcxs file.';
 					$scope.howToViewFormMsg3='Use "Upload Information" button and previously saved information will appear on the form.';
 					$scope.howToViewFormMsg4="Edit, save and submit the information.";
 					$scope.howToViewFormMsg5="";
@@ -73,7 +76,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
 					$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 				    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
-				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Choose file" button.';
+				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Choose file/Browse" button.';
 				    $scope.title="Title";
 				    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 					$scope.deleteComponentTitle = "Delete";
@@ -95,7 +98,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
 					$scope.howToViewFormMsg1="À partir d’un formulaire vierge (cliquez sur F5/réactualiser pour effacer le formulaire actuel et rafraîchir la page).";
-					$scope.howToViewFormMsg2="Utilisez le bouton « Choisir fichier » pour sélectionner le fichier .hcxs précédemment enregistré.";
+					$scope.howToViewFormMsg2="Utilisez le bouton « Choisir fichier/Parcourir » pour sélectionner le fichier .hcxs précédemment enregistré.";
 					$scope.howToViewFormMsg3="Utilisez le bouton « Télécharger les renseignements » et les renseignements précédemment enregistrés apparaîtront sur le formulaire.";
 					$scope.howToViewFormMsg4="Modifiez, enregistrez et soumettez les renseignements.";
 					$scope.howToViewFormMsg5="";
@@ -112,7 +115,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> •  Vous avez sélectionné un fichier de renseignements qui n'est pas un pour un " + $scope.uploadSideBtnMsg + ". Veuillez-vous assurez que le fichier porte le Numéro de formulaire "+  $scope.formIdentifierVal+ ".";
 				    $scope.alertMsg2_post = "";
 				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
-				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir fichier »";
+				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir un fichier/Parcourir »";
 				    $scope.title="Titre";
 				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 						$scope.deleteComponentTitle = "Supprimer";

@@ -59,7 +59,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     			
     			//new
     			angular.element('#uuid').remove();
-    			  $scope.isAutoFill=true; 
+    			  $scope.isAutoFill=false; 
     			angular.element('#report_lkpReportTypeId').focus();
     		});
 	}

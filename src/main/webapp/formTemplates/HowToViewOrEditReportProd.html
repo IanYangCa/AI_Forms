@@ -10,15 +10,10 @@
 		</ol>
 	
  		<div id="loadData">
-            <button tabindex="0" onclick="$('#loadfile').click();return false;">
-            {{chooseFileUpload}}
-            </button>&nbsp;&nbsp;<span id="chooseFilename">{{noFileChosen}}</span>
-            <span class="radar-file-choose">
+			<label for="loadfile">{{documentChooseFile}}</label>
             <input type="file" id="loadfile" onchange="showFileName('loadfile')"/>
-            </span>
             <br>
             <br>
-            
             <button data-ng-click="importFormData()" id="importFormData" class="btn btn-primary" type="button">
               {{howToViewformButton}}
             </button>
