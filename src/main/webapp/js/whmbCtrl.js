@@ -726,37 +726,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.formProducts=[
 				{'text':'Aerosol','id':'519058', 'isSelected':false},
-				{'text':'Foam','id':'519059','isSelected':false},
 				{'text':'Gas','id':'604850', 'isSelected':false},
-				{'text':'Liquid Non-oily','id':'519061', 'isSelected':false},
-				{'text':'Liquid Oil','id':'519060', 'isSelected':false},
-				{'text':'Liquid Suspension','id':'519062', 'isSelected':false},		
-				{'text':'Semi-solid Gel','id':'519064', 'isSelected':false},
-				{'text':'Solid Granules','id':'519067', 'isSelected':false},
-				{'text':'Solid Powder - Loose','id':'519068', 'isSelected':false},		 
-				{'text':'Solid Powder - Pressed','id':'519069', 'isSelected':false},
-				{'text':'Solid - Cake','id':'519070', 'isSelected':false}];	
+				{'text':'Gas under pressure','id':'655950', 'isSelected':false},
+				{'text':'Liquid','id':'606900', 'isSelected':false},
+				{'text':'Solid','id':'642901', 'isSelected':false},
+				{'text':'Other','id':'642900', 'isSelected':false}
+				];	
 
 			//Note the values in this array are stored in a alphabetical order based on french values
 			$scope.formProductsF=[
 				{'text':'Aérosol','id':'519058', 'isSelected':false},
-				{'text':'Mousse','id':'519059', 'isSelected':false},
 				{'text':'Gaz','id':'604850', 'isSelected':false},
-				{'text':'Liquide non-huileux','id':'519061', 'isSelected':false},
-				{'text':'Huile','id':'519060', 'isSelected':false},
-				{'text':'Suspension liquide','id':'519062', 'isSelected':false},
-				{'text':'Gel semi-solide','id':'519064', 'isSelected':false},
-				{'text':'Granules solides','id':'519067', 'isSelected':false},	
-				{'text':'Poudre solide - libre','id':'519068', 'isSelected':false},
-				{'text':'Poudre solide - pressée','id':'519069', 'isSelected':false},
-				{'text':'Barre solide','id':'519070', 'isSelected':false}];
+				{'text':'Gaz sous pression','id':'655950', 'isSelected':false},
+				{'text':'Liquide','id':'606900', 'isSelected':false},
+				{'text':'Solide','id':'642901', 'isSelected':false},
+				{'text':'Autre','id':'642900', 'isSelected':false}
+				];
 
 			//Note the values in this array are stored in a alphabetical order based on english values
 			$scope.functionProducts=[
-				{'text':'Activator','id':'647902', 'isSelected':false},
+				{'text':'Additive','id':'641905', 'isSelected':false},
 				{'text':'Adhesive','id':'518073', 'isSelected':false},
+				{'text':'Brake fluid','id':'641906', 'isSelected':false},
 				{'text':'Catalyst','id':'641907', 'isSelected':false},
 				{'text':'Cleaner','id':'641908', 'isSelected':false},	  
+				{'text':'Construction','id':'641909', 'isSelected':false},
 				{'text':'Corrosion inhibitor','id':'641910', 'isSelected':false},
 				{'text':'Defoamer','id':'641911', 'isSelected':false},
 				{'text':'Deodorizer','id':'641912', 'isSelected':false},
@@ -766,10 +760,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Fertilizer','id':'641916', 'isSelected':false},
 				{'text':'Fuel','id':'641917', 'isSelected':false},
 				{'text':'Heavy oil diluent','id':'641918', 'isSelected':false},
-				{'text':'Hydrolic fluid','id':'647903','isSelected':false},
 				{'text':'Insulation','id':'641919', 'isSelected':false},
 				{'text':'Lubricant','id':'641920', 'isSelected':false},
 				{'text':'Metalworking fluid','id':'641921', 'isSelected':false},
+				{'text':'Painting or Coating','id':'641922', 'isSelected':false},
 				{'text':'Plasticizer','id':'641923', 'isSelected':false},
 				{'text':'Plating agent','id':'641924', 'isSelected':false},
 				{'text':'Polish','id':'641925', 'isSelected':false},
@@ -777,19 +771,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Refrigerant','id':'641927', 'isSelected':false},
 				{'text':'Sanitizer','id':'641928', 'isSelected':false},
 				{'text':'Sealant','id':'641929', 'isSelected':false},
-				{'text':'Solvent','id':'647904', 'isSelected':false},
-				{'text':'Surface coating','id':'647905', 'isSelected':false},
 				{'text':'Surfactant','id':'641930', 'isSelected':false},
 				{'text':'Viscosifier','id':'641931', 'isSelected':false},
+				{'text':'Waste Stream','id':'641932', 'isSelected':false},
 				{'text':'Water treatment','id':'641933', 'isSelected':false},
 				{'text':'Other','id':'641934', 'isSelected':false}];
 
 			//Note the values in this array are stored in a alphabetical order based on french values
 			$scope.functionProductsF=[
-				{'text':'Activateur','id':'647902', 'isSelected':false},
+				{'text':'Additif','id':'641905', 'isSelected':false},
 				{'text':'Adhésif','id':'518073', 'isSelected':false},
+				{'text':'Liquide de frein','id':'641906', 'isSelected':false},
 				{'text':'Catalyseur','id':'641907', 'isSelected':false},
 				{'text':'Nettoyeur','id':'641908', 'isSelected':false},
+				{'text':'Construction','id':'641909', 'isSelected':false},
 				{'text':'Inhibiteur de corrosion','id':'641910', 'isSelected':false},
 				{'text':'Antimousse','id':'641911', 'isSelected':false},
 				{'text':'Désodorisant','id':'641912', 'isSelected':false},
@@ -799,10 +794,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Engrais','id':'641916', 'isSelected':false},	 
 				{'text':'Carburant','id':'641917', 'isSelected':false},
 				{'text':"Diluant d'huile lourde",'id':'641918', 'isSelected':false},
-				{'text':'Fluide hydrolique','id':'647903', 'isSelected':false},
 				{'text':'Isolation','id':'641919', 'isSelected':false},
 				{'text':'Lubrifiant','id':'641920', 'isSelected':false},
 				{'text':'Fluide de travail des métaux','id':'641921', 'isSelected':false},
+				{'text':'Peinture ou revêtement','id':'641922', 'isSelected':false},
 				{'text':'Plastifiant','id':'641923', 'isSelected':false},
 				{'text':'Agent de placage','id':'641924', 'isSelected':false},
 				{'text':'Polissant','id':'641925', 'isSelected':false},
@@ -810,10 +805,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'text':'Réfrigérant','id':'641927', 'isSelected':false},
 				{'text':'Désinfectant','id':'641928', 'isSelected':false},
 				{'text':'Scellant','id':'641929', 'isSelected':false},
-				{'text':'Solvant','id':'647904', 'isSelected':false},
-				{'text':'Revêtement de surface','id':'647905', 'isSelected':false},
 				{'text':'Surfactant','id':'641930', 'isSelected':false},
 				{'text':'Viscosifiant','id':'641931', 'isSelected':false},
+				{'text':'Flux de déchets','id':'641932', 'isSelected':false},
 				{'text':"Traitement de l'eau",'id':'641933', 'isSelected':false},
 				{'text':'Autre','id':'641934', 'isSelected':false}];
 			//----------------------------END PRODUC AREA OF APPLICATION, FORM OF PRODUCT, FUNCTION OF PRODUCT----------------------------------------
@@ -897,7 +891,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '618905', 'name':'Cover Letter'},
 				{'id': '618910', 'name':'Declaration'},
 				{'id': '52030', 'name':'Evidence of Safety'},
-				{'id': '594906', 'name':'Form - Payment Authorisation'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
 				{'id': '641904', 'name':'Order - Response'},
@@ -926,7 +919,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '618905', 'name':'Lettre de motivation'},
 				{'id': '618910', 'name':'Déclaration'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
-				{'id': '594906', 'name':'Formulaire - Autorisation de paiement'},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
 				{'id': '641904', 'name':'Ordre - Réponse'},
@@ -1294,6 +1286,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.clickAlertOk = function(){
 				if($scope.skipTo != 0){
 					focusOnElement('loadfile');
+					angular.forEach($scope.claims.claim,function(claim, key){
+						var functions = claim.product.prdctFunctions.lkpProductCategoryId;
+						var filteredFunctions = [];
+						for(var j=0; j<functions.length; j++){
+							for(var i = 0; i<$scope.functionProducts.length; i++){
+								if($scope.functionProducts[i].id == functions[j]){
+									filteredFunctions.push(functions[j]);
+								}
+							}
+						};
+						claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
+						var forms = claim.product.prdctForms.lkpProductCategoryId;
+						var filteredForms = [];
+						for(var j=0; j<forms.length; j++){
+							for(var i = 0; i<$scope.formProducts.length; i++){
+								if($scope.formProducts[i].id == forms[j]){
+									filteredForms.push(forms[j]);
+								}
+							}
+						};
+						claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+					});
 				} else {
 					focusOnElement('submitterType');
 				}
@@ -1311,6 +1325,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};
+		    };
+		    $scope.IngConditionDisabled = function(p1,p2,p3,name){
+		    	var x0 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['notClaimed'];
+		    	var x1 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['chemicalIdentify'];
+		    	var x2 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['concentration'];
+		    	var x3 = $scope.claims.claim[p1].product.ingredients.ingredient[p2]['nameOfToxicologicalStudy'];
+		    	if( !x0 && !x1 && !x2 && !x3){
+		    		return false;
+		    	}
+		    	if(name != 'notClaimed' && x0 ){
+		    		return true;
+		    	} else if(name === 'notClaimed'){
+		    		return x1 || x2 || x3;
+		    	}
 		    };
 }]);
 function validateMin100(groupClassName, language) {

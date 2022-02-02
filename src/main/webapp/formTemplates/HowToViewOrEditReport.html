@@ -8,15 +8,12 @@
 								<li>{{howToViewFormMsg2}}</li>
 								<li>{{howToViewFormMsg3}}</li>
 								<li>{{howToViewFormMsg4}}</li>
-								<li>{{howToViewFormMsg5}}</li>
+								<li data-ng-if="howToViewFormMsg5 !=''">{{howToViewFormMsg5}}</li>
 						</ol>	
-					</p>
 					
 				 	<div id="loadData">
 				 		<label for="loadfile">{{documentChooseFile}}</label>
-	                    <input type="file" id="loadfile" style="display: none;" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
-	                    <input type="button" class="btn btn-primary" value='{{fileUploadButtonText}}' onclick="document.getElementById('loadfile').click();" />
-	                    <div style="display:inline;" id="fileText"></div><br><br>
+	                    <input type="file" id="loadfile" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
 	                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 	                      {{howToViewformButton}}
 	                    </button>

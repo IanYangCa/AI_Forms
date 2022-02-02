@@ -1,11 +1,11 @@
 <label for="document_uploadButton">
 <span class="field-name">{{fileNameMsgLbl}}</span>
 </label> <br>  
-<input type="file" class="hidden" aria-hidden="true"  data-ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" 
+<input type="file" data-ng-disabled="isAutoFill" id="document_fileName" name="document_fileName" 
 	data-ng-model="document.fileName" aria-label="file input"
 	data-ng-file-select="storeDocument($files)" 
 	data-ng-file-change="storeDocument($files)" multiple/>
-<input type="button" id='document_uploadButton' class="btn btn-primary" value="{{fileUploadButtonText}}" onclick="document.getElementById('document_fileName').click();" /> <br>
+<br>
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong> {{documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in fileCheckingError">{{message.errorMessage}}</div>
