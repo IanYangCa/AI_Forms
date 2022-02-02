@@ -536,7 +536,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 	    			//new
 	    			angular.element('#uuid').remove();
-	    			$scope.isAutoFill=true;
+	    			$scope.isAutoFill=false;
 	    			$scope.isAutoFillForReporterType=true;
 	    			$scope.isAutoFillForReportPurpose=true;
 	    			angular.element('#report_lkpReportTypeId').focus();
