@@ -17,13 +17,13 @@
 		<title>Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie</title>
 		<meta content="width=device-width,initial-scale=1" name="viewport">
 		<!-- Meta data CHANGE THIS -->
-		<meta name="dcterms.title" content="Rapport d'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l’intention des consommateurs" />
-		<meta name="dcterms.description" content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />    
-		<meta name="dcterms.subject" content="Produit de consommation; Protection du consommateur; Produit dangereux; Plainte; Sécurité des produits; Cosmétiques; Effet indésirable" />
-		<meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada, Direction générale de la santé environnementale et de la sécurité des consommateurs, Direction de la sécurité des produits de consommation" />
+		<meta name="dcterms.title" content="Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie" />
+		<meta name="dcterms.description" content="Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie" />    
+		<meta name="dcterms.subject" content="Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie" />
+		<meta name="dcterms.creator" content="Gouvernement du Canada, Santé Canada" />
 		<meta name="dcterms.language" title="ISO639-2" content="fra" />
-		<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
-		<meta name="dcterms.modified" title="W3CDTF" content="2016-08-31" />		
+		<meta name="dcterms.issued" title="W3CDTF" content="2022-01-01" />
+		<meta name="dcterms.modified" title="W3CDTF" content="2022-01-01" />		
 		<!-- Meta data CHANGE THIS-->
 		<!-- Load closure template scripts -->
 		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
@@ -125,7 +125,7 @@
 								class="required"><span class="field-name">Date de l’incident</span><span class="datepicker-format">(<abbr
 									title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
 							</span> <strong class="required">(obligatoire)</strong></label> <input
-								class="form-control"
+								class="form-control maxDate"
 								id="incident_incidentExperiencedDate_{{$index}}"
 								name="incident_incidentExperiencedDate_{{$index}}"
 								data-ng-model="incident.incidentExperiencedDate"
@@ -293,10 +293,16 @@
              <div class="row">
                  <div class="col-sm-10">
                     <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name" class="required">Détails de l’incident</span> <strong class="required">(obligatoire)</strong></label><br>
-                    	<div id="characterRemaining"><small>caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
-                    	<textarea class="form-control word-wrap hidden-print" data-msd-elastic id="incident_incidentDescription" name="incident_incidentDescription" data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
-                    	         placeholder="" aria-multiline="true" rows="5" cols="150" maxlength="2000" data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
+                    	<textarea class="form-control word-wrap hidden-print" 
+                    			 data-msd-elastic id="incident_incidentDescription" 
+                    			 name="incident_incidentDescription" 
+                    			 data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
+                    	         placeholder="" 
+                    	         aria-multiline="true" rows="5" cols="150" maxlength="2000" 
+                    	         data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')"
+                    	         aria-labelledby='characterRemaining'>
                     	</textarea>
+                    	<div id="characterRemaining"><small>caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
                		    <div class="panel panel-default visible-print">
                              <div class="panel-body"> 
                                   <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
@@ -598,7 +604,7 @@
         <div class="row">
             <div class="col-md-6 pull-left">
                 <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">téléphone (y compris l'indicatif régional)</span></label>
-                     <input class="form-control required_group" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" data-ng-model="submitter.telephoneNumber" placeholder="" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
+                     <input class="form-control required_group phoneValidation" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" data-ng-model="submitter.telephoneNumber" placeholder="" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
                 </div>
             </div>
         </div>
@@ -688,15 +694,15 @@
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateGroup('required_group', 'An email or telephone number is required.');
-    
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
-    
+	validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
     validateWhereGotPrdctContactContext("This field is required when this section is completed.");
     var language = $( "html" ).attr("lang");
     validateNumberYearCPS('age_validation_year_CPS',language);
     validateNumberMonth('age_validation_month_CPS',language);
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
     validateEmail('emailValidation', language);
+	validatePhone('phoneValidation', language);
 });
 $( "textarea" ).keyup(function() {
     var val = $(this).val();
