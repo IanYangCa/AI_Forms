@@ -100,10 +100,10 @@
 			
 				<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 					<label for="report_caseNo" class="required"><span
-						class="field-name">Numéro de dossier de Santé Canada</span> <strong class="required">(obligatoire)</strong></label>
+						class="field-name">Numéro de dossier de Santé Canada (ex.2014-000001)</span> <strong class="required">(obligatoire)</strong></label>
 					<input class="form-control" id="report_caseNo"
 						name="report_caseNo" data-ng-model="report.caseNo" type="text"
-						placeholder="ex.2014-000001" maxlength="11"
+						placeholder="" maxlength="11"
 						onkeypress="return noEnter(event)" required/>
 				</div>
 			</div>
@@ -556,9 +556,9 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-left" data-ng-show="submitter.lstCountry=='Autre'">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Autre'">
+							<div>
 								<label for="submitter_otherCountry"><span
 									class="field-name">Autre pays</span></label>
 								<textarea class="form-control word-wrap hidden-print"
@@ -577,8 +577,6 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Canada'">
@@ -640,8 +638,6 @@
 							</div>
 						</div>
 					</div>
-				</div>
-				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber"><span
