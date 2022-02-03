@@ -1,26 +1,61 @@
-  <div class="panel panel-primary" data-ng-hide="isAutoFill">
-        <div class="panel-heading"><h3 class="panel-title">{{howToViewFormHeader}}</h3></div>
-        	<div class="panel-body">
-		    	<div>
-					<p>
-						<ol>
-								<li>{{howToViewFormMsg1}}</li>
-								<li>{{howToViewFormMsg2}}</li>
-								<li>{{howToViewFormMsg3}}</li>
-								<li>{{howToViewFormMsg4}}</li>
-								
-						</ol>	
-					</p>
-					
-				 	<div id="loadData">
-			                    <input type="file" id="loadfile"/><br>
-			                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
-			                      {{howToViewformButton}}
-			                    </button>
-			                    {{uploadSideBtnMsg}}
-			         </div>
-			         <br>
-			     <a href="{{htmlFormHelpLinkText}}" target="_blank">{{htmlFormHelpLink}}</a>
-				</div>                  
-		    </div>
-    	</div>
+<div class="panel panel-primary" data-ng-hide="isAutoFill">
+    <div class="panel-heading"><h2 class="panel-title">{{howToViewFormHeader}}</h2></div>
+    <div class="panel-body">
+  	<div class="row col-md-12">
+		<ol class="col-md-12">
+			<li>{{howToViewFormMsg1}}</li>
+			<li>{{howToViewFormMsg2}}</li>
+			<li>{{howToViewFormMsg3}}</li>
+			
+		</ol>
+	
+ 		<div id="loadData">
+			<label for="loadfile">{{documentChooseFile}}</label>
+            <input type="file" id="loadfile" onchange="showFileName('loadfile')"/>
+            <br>
+            <br>
+            <button data-ng-click="importFormData()" id="importFormData" class="btn btn-primary" type="button">
+              {{howToViewformButton}}
+            </button>
+            {{uploadSideBtnMsg}}
+        </div>
+        <br>
+	    <a href="{{htmlFormHelpLinkText}}" target="_blank">{{htmlFormHelpLink}}</a>
+	</div>                  
+  </div>
+</div>
+<div class="mfp-content">
+		<section id="importAlertPopup"
+			class="mfp-hide modal-dialog modal-content overlay-def" role="dialog" aria-describedby="lbx-title">
+			<header class="modal-header">
+				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
+			</header>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe"></p>
+			</div>
+			<div class="modal-footer">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
+					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}
+					<span class="wb-inv">{{alertCloseBtnDesc}}</span>
+				</button>
+			</div>
+		</section>
+</div>
+
+<script>
+
+function setFileName(fullFilename){
+    var filenamelist = fullFilename.split("\\");
+    document.getElementById("fileText").innerHTML = filenamelist.reverse()[0]; 
+}
+function showFileName(ele){
+	e = $('#'+ele);
+	if(e.length > 0){
+		files = e[0].files;
+		if(files.length > 0){
+			file = files[0];
+			$('#chooseFilename').html(file.name);
+		}
+	}
+}
+</script>

@@ -36,7 +36,7 @@
 <!-- Meta data-->
 <!-- Load closure template scripts -->
 <!-- <script type="text/javascript" -->
-<!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_22/js/jquery/2.1.4/jquery.min.js" -->
+<!-- 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/js/jquery/2.1.4/jquery.min.js" -->
 <!-- > </script> -->
 <script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
@@ -46,8 +46,8 @@
 <link rel="stylesheet" href="css/radarForms.css">
 <noscript>
 	<!-- Write closure fall-back static file -->
-	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/refTop.html -->
-	<!--#include virtual="gcweb/v4_0_22/cdts/static/refTop.html" -->
+	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/refTop.html -->
+	<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
 </noscript>
 <!-- Write closure template -->
 <script type="text/javascript">
@@ -106,7 +106,7 @@
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small>Under the Hazardous Material Information Review Act
+				<p><small>Under the Hazardous Materials Information Review Act
 					(HMIRA), suppliers of and employers using a hazardous product are
 					required to provide information to substantiate a claim for
 					exemption from disclosing confidential business information. The
@@ -138,10 +138,10 @@
 					<ol>
 						<li>The submitter has authority to act on the claimant's behalf.
 						</li>
-						<li>The claimant information in respect of which the exemption is
+						<li>The information in respect of which the exemption is
 							sought is confidential business information that meets the criteria
 							prescribed under paragraph 3(1) of the Hazardous Materials
-							Information Review Act (HMIRA).
+							Information Review Regulation (HMIRR).
 						</li>
 						<li>Information
 							substantiating this claim is available to the claimant and will be
@@ -201,43 +201,44 @@
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_address"><span class="field-name">Address
-									(number and street)</span></label>
+							<label for="submitter_address" class="required"><span class="field-name">Address
+									(number and street)</span><strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap" data-msd-elastic
 								id="submitter_address" name="submitter_address"
-								data-ng-model="submitter.address" rows="1"
+								data-ng-model="submitter.address" rows="1" required
 								cols="60" maxlength="100">
                       		</textarea>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_city"><span class="field-name">City</span></label>
+							<label for="submitter_city" class="required"><span class="field-name">City</span><strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap"
-								id="submitter_city" name="submitter_city"
+								id="submitter_city" name="submitter_city" required
 								data-ng-model="submitter.city" rows="1" cols="60"
 								maxlength="50">
                      		</textarea>
 						</div>
 					</div>
 					<div class="col-md-6">
-						<div class="form-group">
-							<label for="submitter_postalCode"><span
-								class="field-name">Postal Code</span>
+						<div class="form-group" class="required">
+							<label for="submitter_postalCode" class="required"><span
+								class="field-name">Postal Code</span><strong class="required">(required)</strong>
 							</label> 
 							<input
 								class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
-								maxlength="10"
+								maxlength="10" required
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_lstCountry"><span
-								class="field-name">Country</span></label> <select class="form-control"
+							<label for="submitter_lstCountry" class="required"><span
+								class="field-name">Country</span><strong class="required">(required)</strong></label>
+							 <select class="form-control"
 								id="submitter_lstCountry" name="submitter_lstCountry" size="1"
-								data-ng-model="submitter.lstCountry"
+								data-ng-model="submitter.lstCountry" required
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                                    resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<!-- <option value="">Canada</option> -->
@@ -249,10 +250,10 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<div data-ng-if="submitter.lstCountry=='Other'">
-								<label for="submitter_otherCountry"><span
-									class="field-name">Other Country</span></label>
+								<label for="submitter_otherCountry" class="required"><span
+									class="field-name">Other Country</span><strong class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap" id="submitter_otherCountry"
-									name="submitter_otherCountry" data-ng-model="submitter.otherCountry"
+									name="submitter_otherCountry" data-ng-model="submitter.otherCountry" required
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country');"
 									rows="1" cols="60" maxlength="50">
 		                        </textarea>
@@ -261,28 +262,28 @@
 					</div>
 					<div class="col-md-6">
 						<div data-ng-if="submitter.lstCountry=='Canada'">
-							<label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+							<label for="submitter_lstProvince" class="required"><span class="field-name">Province</span><strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince"
-								data-ng-model="submitter.lstProvince" size="1"
+								data-ng-model="submitter.lstProvince" size="1" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">Select Province or Territory</option>
 								<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 						<div data-ng-if="submitter.lstCountry=='United States'">
-							<label for="submitter_lstState"><span class="field-name">State</span></label>
+							<label for="submitter_lstState" class="required"><span class="field-name">State</span><strong class="required">(required)</strong></label>
 							<select class="form-control" id="submitter_lstState" size="1"
-								name="submitter_lstState" data-ng-model="submitter.lstState"
+								name="submitter_lstState" data-ng-model="submitter.lstState" required
 								data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 								<option value="">Select State</option>
 								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 						<div data-ng-if="submitter.lstCountry=='Other'">
-							<label for="submitter_region"><span class="field-name">Region</span></label>
+							<label for="submitter_region" class="required"><span class="field-name">Region</span><strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap"
 								id="submitter_region" name="submitter_region"
-								data-ng-model="submitter.region"
+								data-ng-model="submitter.region" required
 								data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion');"
 								rows="1" cols="60" maxlength="50">
 	                        </textarea>
@@ -401,11 +402,13 @@
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_address"><span class="field-name">Address
-										(number and street)</span></label>
+								<label for="agent_address" class="required"><span class="field-name">Address
+										(number and street)</span>
+										<strong class="required">(required)</strong>
+								</label>
 								<textarea class="form-control word-wrap" id="agent_address" name="agent_address"
 									data-ng-model="agent.address" rows="1" data-msd-elastic
-									cols="60" maxlength="100">
+									cols="60" maxlength="100" required>
                       			</textarea>
 							</div>
 						</div>
@@ -413,19 +416,22 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_city"><span class="field-name">City</span></label>
+								<label for="agent_city" class="required"><span class="field-name">City</span>
+									<strong class="required">(required)</strong>
+								</label>
 								<textarea class="form-control word-wrap" id="agent_city" name="agent_city"
-									data-ng-model="agent.city" rows="1" cols="60"
+									data-ng-model="agent.city" rows="1" cols="60" required
 									maxlength="50">
                      			</textarea>
 							</div>
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<label for="agent_postalCode"><span class="field-name">Postal Code</span></label>
+								<label for="agent_postalCode" class="required"><span class="field-name">Postal Code</span>
+								<strong class="required">(required)</strong></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode"
+									data-ng-model="agent.postalCode" required
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -433,9 +439,10 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<label for="agent_lstCountry"><span class="field-name">Country</span></label>
+								<label for="agent_lstCountry" class="required"><span class="field-name">Country</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstCountry" size="1"
-									name="agent_lstCountry" data-ng-model="agent.lstCountry"
+									name="agent_lstCountry" data-ng-model="agent.lstCountry" required
 									data-ng-change="populateObjectProperty('agent.lstCountry', 'agent.country');
                                                    resetCountryRelatedFields('agent.otherCountry', 'agent.lstProvince', 'agent.lstState', 'agent.region', 'agent.provinceRegion')">
 									<option value="" selected>Select</option>
@@ -446,11 +453,12 @@
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
 								<div data-ng-if="agent.lstCountry=='Other'">
-									<label for="agent_otherCountry"><span class="field-name">Other Country</span></label>
+									<label for="agent_otherCountry" class="required"><span class="field-name">Other Country</span>
+									<strong class="required">(required)</strong></label>
 									<textarea class="form-control word-wrap" id="agent_otherCountry" name="agent_otherCountry"
 										data-ng-model="agent.otherCountry"
 										data-ng-change="populateCounty('agent.lstCountry', 'agent.otherCountry', 'agent.country');"
-										rows="1" cols="60" maxlength="50">
+										rows="1" cols="60" maxlength="50" required>
 		                           </textarea>
 								</div>
 							</div>
@@ -459,29 +467,32 @@
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div data-ng-if="agent.lstCountry=='Canada'">
-								<label for="agent_lstProvince"><span class="field-name">Province</span></label>
+								<label for="agent_lstProvince" class="required"><span class="field-name">Province</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstProvince" size="1"
-									name="agent_lstProvince" data-ng-model="agent.lstProvince"
+									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">Select Province or Territory</option>
 									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='United States'">
-								<label for="agent_lstState"><span class="field-name">State</span></label>
+								<label for="agent_lstState" class="required"><span class="field-name">State</span>
+								<strong class="required">(required)</strong></label>
 								<select class="form-control" id="agent_lstState" size="1"
-									name="agent_lstState" data-ng-model="agent.lstState"
+									name="agent_lstState" data-ng-model="agent.lstState" required
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">Select State</option>
 									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='Other'">
-								<label for="agent_region"><span class="field-name">Region</span></label>
+								<label for="agent_region" class="required"><span class="field-name">Region</span>
+								<strong class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap"
 									id="agent_region" name="agent_region" data-ng-model="agent.region"
 									data-ng-change="populateObjectProperty('agent.region', 'agent.provinceRegion');"
-									rows="1" cols="60" maxlength="50">
+									rows="1" cols="60" maxlength="50" required>
 		                        </textarea>
 							</div>
 						</div>
@@ -811,10 +822,7 @@
 										</div>
 										<div class="panel-body">
 											<div class="row">
-												<div class="col-md-12">Required for claims where subject matter pertains to:
-													chemical identity and/or concentration of one or more
-													ingredients and/or the name of toxicological study. Please
-													list all ingredients in the products.</div>
+												<div class="col-md-12">Please list all materials, substances, ingredients, impurities, stabilizing additives and stabilizing solvents in the product.</div>
 											</div>
 											<div class="row">
 												<div class="panel panel-primary"
@@ -832,13 +840,13 @@
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
-																		data-custom-autofocus
+																		data-custom-autofocus data-ng-disabled="IngConditionDisabled($parent.$parent.$parent.$index, $parent.$parent.$index, $parent.$index, ic.name)"
 																		data-ng-if="$index === 0"/>
 																	<input type="checkbox"
 																		name="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}"
 																		data-ng-model="claim.product.ingredients.ingredient[$parent.$parent.$index][ic.name]"
 																		id="ingredients_ingredient_{{$parent.$parent.$parent.$index}}_{{$parent.$parent.$index}}_{{$parent.$index}}" 
-																		data-ng-if="$index > 0"/>
+																		data-ng-if="$index > 0" data-ng-disabled="IngConditionDisabled($parent.$parent.$parent.$index, $parent.$parent.$index, $parent.$index, ic.name)"/>
 																	<label for="ingredients_ingredient_{{$parent.$parent.$index}}_{{$parent.$index}}_{{$index}}"
 																		class="alignCheckboxLabel">{{ic.text}}</label>
 																</div>
@@ -890,9 +898,8 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label
-																		for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"><span
-																		class="field-name">CAS Registry Number</span> </label>
+																	<label for="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}" class="required">
+																		<span class="field-name">CAS Registry Number</span> <strong class="required">(required when available)</strong></label>
 																	<textarea class="form-control word-wrap"
 																		id="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_casRegistryNumber_{{$parent.$index}}_{{$index}}"
@@ -902,45 +909,87 @@
 																</div>
 															</div>
 														</div>
-														<div class="row">
-															<div class="col-md-9 pull-left">
-																<div class="form-group">
-																	<label
-																		for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"><span
-																		class="field-name">Generic chemical name English</span></label>
-																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
-																		id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
-																		name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.genericChemicalNameEn"
-																		rows="1" cols="150" maxlength="4000">
-					    											</textarea>
+														<div data-ng-if="claim.product.ingredients.ingredient[$index]['chemicalIdentify'] == true">
+															<div class="row">
+																<div class="col-md-9 pull-left">
+																	<div class="form-group">
+																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			class="required"><span
+																			class="field-name">Generic chemical name English</span> <strong class="required">(required)</strong></label>
+																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			data-ng-model="ingredient.genericChemicalNameEn" required
+																			rows="1" cols="150" maxlength="4000">
+						    											</textarea>
+																	</div>
+												                	 <div class="panel panel-default visible-print">
+												                         <div class="panel-body">
+												                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
+												                         </div>
+												                     </div>
 																</div>
-											                	 <div class="panel panel-default visible-print">
-											                         <div class="panel-body">
-											                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
-											                         </div>
-											                     </div>
+															</div>
+															<div class="row">
+																<div class="col-md-9 pull-left">
+																	<div class="form-group">
+																		<label for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}" class="required">
+																			<span class="field-name">Generic chemical name French</span> <strong class="required">(required)</strong></label>
+																		<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+																			id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																			name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																			data-ng-model="ingredient.genericChemicalNameFr" required
+																			rows="1" cols="150" maxlength="4000">
+						    											</textarea>
+																	</div>
+												                	 <div class="panel panel-default visible-print">
+												                         <div class="panel-body">
+												                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
+												                         </div>
+												                     </div>
+																</div>
 															</div>
 														</div>
-														<div class="row">
-															<div class="col-md-9 pull-left">
-																<div class="form-group">
-																	<label
-																		for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"><span
-																		class="field-name">Generic chemical name French</span></label>
-																	<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
-																	<textarea class="form-control word-wrap hidden-print" data-msd-elastic
-																		id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
-																		name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.genericChemicalNameFr"
-																		rows="1" cols="150" maxlength="4000">
-					    											</textarea>
+														<div data-ng-if="! claim.product.ingredients.ingredient[$index]['chemicalIdentify']">
+															<div class="row">
+																<div class="col-md-9 pull-left">
+																	<div class="form-group">
+																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}" >
+																			<span class="field-name">Generic chemical name English</span></label>
+																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			data-ng-model="ingredient.genericChemicalNameEn" readonly
+																			rows="1" cols="150" maxlength="4000">
+						    											</textarea>
+																	</div>
+												                	 <div class="panel panel-default visible-print">
+												                         <div class="panel-body">
+												                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
+												                         </div>
+												                     </div>
 																</div>
-											                	 <div class="panel panel-default visible-print">
-											                         <div class="panel-body">
-											                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
-											                         </div>
-											                     </div>
+															</div>
+															<div class="row">
+																<div class="col-md-9 pull-left">
+																	<div class="form-group">
+																		<label for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}">
+																			<span class="field-name">Generic chemical name French</span></label>
+																		<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
+																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+																			id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																			name="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
+																			data-ng-model="ingredient.genericChemicalNameFr" readonly
+																			rows="1" cols="150" maxlength="4000">
+						    											</textarea>
+																	</div>
+												                	 <div class="panel panel-default visible-print">
+												                         <div class="panel-body">
+												                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
+												                         </div>
+												                     </div>
+																</div>
 															</div>
 														</div>
 														<div class="row">
@@ -1166,7 +1215,7 @@
 											</dd>
 											<dt>note 2</dt>
 											<dd id="fn1">
-												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 2.2%.</p>
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, -0.2%.</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
 													<a href="#fn1-1-rf"><span class="wb-invisible">Return to </span>Note 2<span class="wb-invisible"> referrer</span></a>
 												</p>
@@ -1280,7 +1329,7 @@
 											</dd>
 											<dt>note 2</dt>
 											<dd id="fn1">
-												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 2.2%.</p>
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, -0.2%.</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
 													<a href="#fn1-1-rf"><span class="wb-invisible">Return to </span>Note 2<span class="wb-invisible"> referrer</span></a>
 												</p>
@@ -1391,8 +1440,8 @@
 	</div>
 	<div id="def-preFooter">
 		<!-- Write closure fall-back static file -->
-		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/preFooter-en.html -->
-		<!--#include virtual="gcweb/v4_0_22/cdts/static/preFooter-en.html" -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/preFooter-en.html -->
+		<!--#include virtual="gcweb/v4_0_39/cdts/static/preFooter-en.html" -->
 	</div>
 	<!-- Write closure template --> <script type="text/javascript">
 		var defPreFooter = document.getElementById("def-preFooter");

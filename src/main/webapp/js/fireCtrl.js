@@ -214,7 +214,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "657957", "name": "Technical Standards and Safety Authority (TSSA)"},
         {"id": "657958", "name": "International Code Council (ICC)"}
     ];
-
+    
     $scope.lstCertBodyF = [
     	{"id": "657953", "name": "Association canadienne de normalisation (CSA)"},
         {"id": "657954", "name": "Underwrite Laboratories (UL) ou société à responsabilité illimitée (SRI)"},

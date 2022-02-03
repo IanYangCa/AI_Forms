@@ -1,0 +1,53 @@
+
+<h2>{{DocumentsTitle}}</h2>
+<p>{{DocumentsSubText}}</p>
+
+<div class="panel panel-primary">
+	<div class="panel-heading">
+		<h3 class="panel-title">{{DocumentMainPanelTitle}}</h3>
+	</div>
+	<div class="panel-body">
+		<div id="DocumentInstructions">
+			<p>{{documentInstructions}}
+				<a href="mailto:cps-spc@hc-sc.gc.ca">cps-spc@hc-sc.gc.ca</a> 
+			</p>
+		</div>
+		<div class="form-group">
+			<div data-common-documents-main-browse-button></div>
+		</div>
+		<div class="panel panel-primary"
+			data-ng-repeat="document in documents.document track by $index"
+			data-ng-show="{{documents.document.length > 0}}"
+			data-on-finish-render-documents>
+			<div class="panel-heading">
+				<h4 class="panel-title">{{DocumentSubSectionsPanelTitle}}
+					{{$index+1}}</h4>
+			</div>
+			<div class="panel-body">
+				<div data-common-documents-main-panel-body-prdgy></div>
+			</div>
+		</div>
+		<div data-ng-show="documents.document.length > 0">
+			<button type="button" data-ng-disabled="isAutoFill"
+				id="remove_all_documents" class="btn btn-md btn-danger pull-right"
+		 		data-ng-click="deleteComponent('allDocuments', -1, -1);" 
+				>{{removeAll}}</button>
+		</div>
+	</div>
+</div>
+<div class="mfp-content">
+		<section id="documentPopup"
+			class=" mfp-hide modal-dialog modal-content overlay-def">
+			<header class="modal-header">
+				<h2 class="modal-title" id="documentPopupHeader">{{documentBoxTitle}}</h2>
+			</header>
+			<div class="modal-body"><p data-ng-repeat=" alertMsg in alertMsgs" data-ng-bind-html="alertMsg | unsafe">{{alertMsg}}</p>
+			<div class="modal-footer">
+				<button type="button"
+					class="btn btn-sm btn-primary pull-left popup-modal-dismiss" data-ng-click="documentLoadOk()"
+					title="{{alertCloseBtnDesc}}">{{alertCloseBtn}}<span class="wb-inv">{{alertCloseBtnDesc}}</span>
+				</button>
+			</div>
+			</div>
+		</section>
+</div>
