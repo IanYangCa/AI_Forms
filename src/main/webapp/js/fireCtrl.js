@@ -36,7 +36,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	                    var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
                    	value=convertedDate;
     			  }
-    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRange")!=-1))
+    			  else if(value!=null && (key.indexOf("lkp")!=-1 || key.indexOf("ageRangeId")!=-1))
 			     {
 
     				  if(value==0 || value=="0")
@@ -544,8 +544,10 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	
   //----------------------------START OF INCIDENT---------------------------------------------------------------------------
 	$scope.incident={};
-	$scope.incident.ageRanges=[];
-	$scope.incident.injuryTypes=[];
+	$scope.incident.ageRanges={};
+	$scope.incident.ageRanges.ageRangeId=[];
+	$scope.incident.injuryTypes={};
+	$scope.incident.injuryTypes.injuryType=[];
 	
 	$scope.addCategoryForXml = function(object,productObjectCat)
 	{	 	 
@@ -737,22 +739,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.formDataChange = function() {
     	var language = $("html").attr("lang");
     	var agesObject;
+    	var injuryTypeObject;
  	 
     	if(language=="en")
     	{
     		agesObject=$scope.ageRanges;
+    		injuryTypeObject=$scope.injuryTypes
 		}
 		else if(language=="fr")
 		{
 			agesObject=$scope.ageRangesF;
+    		injuryTypeObject=$scope.injuryTypesF
 		}
 		//Check ingredient categories for any checked checkboxes
 		 
 		//Empty previous values from array in order to store the new values.
-    	$scope.incident.ageRanges=[];
-    	$scope.incident.injuryTypes=[];
-    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges);
-    	//$scope.addCategoryForXml(functionObject,$scope.incident.injuryType);
+    	$scope.incident.ageRanges={};
+    	$scope.incident.ageRanges.ageRangeId=[];
+    	$scope.incident.injuryTypes={};
+    	$scope.incident.injuryTypes.injuryType=[];
+    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges.ageRangeId);
+    	$scope.addCategoryForXml(injuryTypeObject,$scope.incident.injuryTypes.injuryType);
 		$scope.saveHiddenFieldValues();
 		commonCtrlMethods.updateFormSaveUrlNOTIEBrowser($scope.exportSections,
 					$scope.exportExclusions,
@@ -807,7 +814,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.importFormData = function() {
     	
     	var checkBoxArrays = 
-			[ {'section': 'incident', 'fields': {'name':'ageRanges'},'scopeArrayE': 'ageRanges', 'scopeArrayF':'ageRangesF'}];
+			[ {'section': 'incident.ageRanges', 'fields': {'name':'ageRangeId'},'scopeArrayE': 'ageRanges', 'scopeArrayF':'ageRangesF'}
+			 ,{'section': 'incident.injuryTypes', 'fields': {'name':'injuryType'},'scopeArrayE': 'injuryTypes', 'scopeArrayF':'injuryTypesF'}
+			];
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
     };
@@ -815,22 +824,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.exportModel = function () {
     	var language = $("html").attr("lang");
     	var agesObject;
+    	var injuryTypeObject;
  	 
     	if(language=="en")
     	{
     		agesObject=$scope.ageRanges;
+    		injuryTypeObject=$scope.injuryTypes
 		}
 		else if(language=="fr")
 		{
 			agesObject=$scope.ageRangesF;
+    		injuryTypeObject=$scope.injuryTypesF
 		}
 		//Check ingredient categories for any checked checkboxes
 		 
 		//Empty previous values from array in order to store the new values.
-    	$scope.incident.ageRanges=[];
-    	$scope.incident.injuryTypes=[];
-    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges);
-    	//$scope.addCategoryForXml(functionObject,$scope.incident.injuryType);
+    	$scope.incident.ageRanges={};
+    	$scope.incident.ageRanges.ageRangeId=[];
+    	$scope.incident.injuryTypes={};
+    	$scope.incident.injuryTypes.injuryType=[];
+    	$scope.addCategoryForXml(agesObject,$scope.incident.ageRanges.ageRangeId);
+    	$scope.addCategoryForXml(injuryTypeObject,$scope.incident.injuryTypes.injuryType);
 		$scope.saveHiddenFieldValues();
         var xmlDoc = commonCtrlMethods.submitFormData($scope.exportSections,
         											  $scope.exportExclusions,

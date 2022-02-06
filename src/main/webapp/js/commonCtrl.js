@@ -3195,7 +3195,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                else if((value!=null && key.indexOf("lkpProductCategoryId")==-1 
 	                                		&& key.indexOf("lkpPurposeId")==-1)
 	                                		&& (key.indexOf("lkp")!=-1 
-	                                		|| key.indexOf("ageRange")!=-1 
+	                                		|| key == "ageRange" 
 	                                		|| key.indexOf("Flg")!=-1 
 	                                		|| key.indexOf("flg")!=-1 || key.indexOf("emittingRadiation")!=-1 
 	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1))
@@ -3288,20 +3288,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						});
 
 							thisTemp.updateCheckBoxValue(scope, checkBoxArrays);
-							if(scope.incident && scope.incident.ageRanges && Array.isArray(scope.incident.ageRanges)){
-								if(scope.ageRanges){
-									$(scope.ageRanges).each(function() {
-										var ageRange = this;
-										$(scope.incident.ageRanges).each(function() {
-											var value = this;
-											if(value == ageRange.id) {
-												ageRange.isSelected = true;
-											}	
-										});
-									});
-									scope.$apply();
-								}
-							}
+
 	                        // This message is only used for update of medical
 							// forms to inform the user of the reportType id
 							// changing to update.

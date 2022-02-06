@@ -183,13 +183,13 @@
 								<span class="field-name">Plage(s) d’âge</span>
 							</legend>
 							<div class="col-md-6">
-							<div data-ng-repeat="ageRange in ageRangesF">
+							<div data-ng-repeat="ageRangeId in ageRangesF">
 								<input type="checkbox"
 									name="incident_ageRangesF"
-									data-ng-model="ageRange.isSelected"
+									data-ng-model="ageRangeId.isSelected"
 									id="incident_ageRangesF_{{$index}}"/> 
 								<label for="incident_ageRangesF_{{$index}}"
-									class="alignCheckboxLabel">{{ageRange.text}}</label>
+									class="alignCheckboxLabel">{{ageRangeId.text}}</label>
 							</div>
 							</div>
 						</fieldset>
