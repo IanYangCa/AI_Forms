@@ -639,7 +639,7 @@
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
 									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage </span><span>
-									(tel que la certification du numéro de série par code à barres))</span>? <strong class="required">(obligatoire)</strong></legend>
+									(tel que la certification du numéro de série par code à barres)</span>? <strong class="required">(obligatoire)</strong></legend>
 								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
 									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
 										<input type="radio"
@@ -728,7 +728,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_certification">
-											<span class="field-name">Certifications et normes> (par exemple : étiquettes CSA et ULC)</span>
+											<span class="field-name">Certifications et normes (par exemple : étiquettes CSA et ULC)</span>
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_certification" data-ng-disabled="isAutoFill"
@@ -1592,7 +1592,7 @@
 				
               </fieldset>
               <div class="steps">
-               	<div class=" internalUse">
+               	<div class=" internalUse radar-text-align-left">
                		<h2 data-ng-if="!isAutoFill"> Merci, votre rapport a été soumis avec succès. </h2>
                		<h2 data-ng-if="isAutoFill"> Merci d'avoir consulté le rapport. </h2>
                	</div>

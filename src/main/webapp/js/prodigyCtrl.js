@@ -945,7 +945,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			return ;
 		}
 		if(validateZipCode(tempCode) == 'USA'){
-			commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+			if($scope.language == 'fr'){
+				commonCtrlMethods.populateObjectPropertyByValue('États-Unis',part + '.country', $scope);
+			} else {
+				commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+			}
 			var zipcode = tempCode.substr(0,5);
 			for(var i = 0; i < $scope.usaStates.length; i++){
 				if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
