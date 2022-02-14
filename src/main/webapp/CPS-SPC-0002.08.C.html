@@ -780,7 +780,7 @@
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
                	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 de 4 <strong>Détails sur l’achat</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
-					<h2>Comment vous êtes-vous procuré le produit?</h2>
+					<h2>Comment avez-vous obtenu le produit?</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
 					accept-charset="UTF-8"  data-ng-submit="submitForm3()">
 						<div class="row">
@@ -967,7 +967,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Autre'">
-											<label for="whereGotPrdct_region"><span class="field-name">SVP sélectionnez pays</span></label>
+											<label for="whereGotPrdct_region"><span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
@@ -1188,7 +1188,7 @@
 									<div class="form-group">
 										<div data-ng-show="productLabel.country=='Autre'">
 											<label for="productLabel_region">
-												<span class="field-name">SVP sélectionnez pays</span></label>
+												<span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
