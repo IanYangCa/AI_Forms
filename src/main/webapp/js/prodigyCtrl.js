@@ -87,6 +87,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.submitMsg = "Do you want to submit your report?";
 					$scope.fileUploadButtonText = "Choose File";
 					$scope.noFileChosen = "No file chosen";
+					$scope.pdfFileName = "Consumer Incident Report_Case Number ";
 				}
 				else if(language=="fr")
 				{
@@ -129,6 +130,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
 					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
+					$scope.pdfFileName = "Formulaire de rapport d’incident concernant un produit de consommation - Numéro de cas ";
 
 				}
 			}
@@ -229,9 +231,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
-	$scope.exportExclusionsPDF = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+	$scope.exportExclusionsPDF = [
+		{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'report', 'fields': [{'name': 'start'}]}, 
-		{'section': 'affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
 		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name':'formEnvironment'}]},

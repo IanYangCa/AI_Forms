@@ -2846,7 +2846,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                    var downloadLink = angular.element('<a>Download</a>');
 	                    downloadLink.css('display','none');
 	                    downloadLink.attr('href', fileUrl);
-	                    downloadLink.attr('download', "test.pdf");
+	                    downloadLink.attr('download', localScope.pdfFileName + localScope.form.assignCaseNo + ".pdf");
 	                    angular.element(document.body).append(downloadLink);
 	                    downloadLink[0].click();
 	                    // cleanup
