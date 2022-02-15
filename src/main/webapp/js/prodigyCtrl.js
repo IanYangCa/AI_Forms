@@ -674,6 +674,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			focusOnElement('wb-cont');
    	 	};
 	}
+	$scope.populateObjectProperty= function (valueFrom, valueTo) {
+		commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+	};    
 	$scope.populateRadioBtn = function(value, fieldToPath){
 		commonCtrlMethods.populateObjectPropertyByValue(value, fieldToPath, $scope);
 		var formStepId = fieldToPath.replaceAll('.', '_');
