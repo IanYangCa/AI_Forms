@@ -386,7 +386,7 @@
     <div id="productLabel">
     	<h2>Informations sur la marque d'inscription - Section 4</h2>
     	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" data-on-finish-render-listing-marks>
-                <div class="panel-heading"><h2 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h2></div>
+                <div class="panel-heading"><h3 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h3></div>
                 <div class="panel-body">
 		                <div class="row">
 							<div class="col-md-6 pull-left">
@@ -693,7 +693,50 @@
 					dateModified: "2021-07-19"
 				});
 			</script>
-		</main>
+
+			<section id="mid-screen"
+				class="mfp-hide modal-dialog modal-content overlay-def"
+				style="height: 260px; width: 300px;">
+				<header class="modal-header">
+					<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+				</header>
+				<div class="modal-body">
+					<p>{{deleteComponentMsg}}</p>
+				</div>
+				<div class="modal-footer" style="border: 0px;">
+					<button type="button"
+						class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+						aria-label="Non" style="background: #335075">Non</button>
+					&nbsp;&nbsp;
+					<button type="button"
+						class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+						aria-label="Oui" data-ng-click="confirmDelComponent()"
+						style="background: #335075">Oui</button>
+				</div>
+			</section>
+		
+			<div class="mfp-content">
+				<section id="alertPopup"
+					class="mfp-hide modal-dialog modal-content overlay-def">
+					<header class="modal-header">
+						<h2 class="modal-title" id="alertPopupHeader">{{informationBoxTitle}}</h2>
+					</header>
+					<div class="modal-body">
+						<p data-ng-repeat=" alertMsg in alertMsgs"
+							data-ng-bind-html="alertMsg | unsafe"></p>
+					</div>
+					<div class="modal-footer">
+						<button type="button"
+							class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
+							aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
+							title="{{alertCloseBtnDesc}}">
+							{{alertCloseBtn}} <span class="wb-inv">{{alertCloseBtnDesc}}</span>
+						</button>
+					</div>
+				</section>
+			</div>
+
+	</main>
 		
 		<div id="def-footer">
 			<!-- Write closure fall-back static file -->
