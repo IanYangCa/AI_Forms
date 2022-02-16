@@ -484,10 +484,10 @@
 													<select class="form-control" data-ng-disabled="isAutoFill"
 														id="affectedPerson_lkpBodyPartId_{{$index}}"
 														name="affectedPerson_lkpBodyPartId_{{$index}}"
-														data-ng-model="person.lkpBodyPartId"
+														data-ng-model="person.lkpBodyPartId" data-ng-selected="{{person.lkpBodyPartId}}"
 														data-ng-if="person.lkpBodyCategory == '51581'">
 														<option value=""></option>
-														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 													</select>
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -495,7 +495,7 @@
 													data-ng-model="person.lkpBodyPartId"
 													data-ng-if="person.lkpBodyCategory == '640903'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 												</select> 
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -503,7 +503,7 @@
 													data-ng-model="person.lkpBodyPartId"
 													data-ng-if="person.lkpBodyCategory == '640902'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 												</select>
 											</div>
 									</div>

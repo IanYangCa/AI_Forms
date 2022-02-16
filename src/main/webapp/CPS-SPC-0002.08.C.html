@@ -483,7 +483,7 @@
 														data-ng-model="affectedPerson.lkpBodyPartId"
 														data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
 														<option value=""></option>
-														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF">{{item.name}}</option>
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 													</select>
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -491,7 +491,7 @@
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 												</select> 
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -499,7 +499,7 @@
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 												</select>
 											</div>
 									</div>
