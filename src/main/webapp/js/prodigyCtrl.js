@@ -317,7 +317,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52303", "name": "Médecin de famille"},
 		{"id": "52300", "name": "Premiers soins ou médicaments en vente libre"},
 		{"id": "52304", "name": "Service d’urgence"},
-		{"id": "52305", "name": "admission à l'hôpital"},
+		{"id": "52305", "name": "Admission à l'hôpital"},
 		{"id": "52299", "name": "Aucun"},
 		{"id": "52307", "name": "Autre"},
 		{"id": "52308", "name": "Inconnu"}
