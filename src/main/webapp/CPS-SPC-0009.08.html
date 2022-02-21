@@ -59,14 +59,19 @@
 					href: "CPS-SPC-0010.08.html",
 					text: "Français"
 				}],
-			//	breadcrumbs: [{
-			//		title: "Home",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}, {
-			//		title: "PEP",
-			//		acronym: "Public Engagement Portal",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}]
+				breadcrumbs: [{
+					title: "Home",
+					href: "http://www.canada.ca/en.html"
+				}, {
+					title: "Health",
+					href: "https://www.canada.ca/en/services/health.html"
+				}, {
+					title: "Product Safety",
+					href: "https://www.canada.ca/en/services/health/product-safety.html"
+				}, {
+					title: "Consumer products and cosmetics",
+					href: "https://www.canada.ca/en/health-canada/services/consumer-product-safety.html"
+				}]
 			});
 		</script>
 <script src="js/environment.js"></script>
@@ -135,7 +140,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="incident_incidentNature_{{$index}}"
 								><span class="field-name">Nature of Incident</span></label> <select
@@ -148,6 +153,8 @@
 							</select>
 						</div>
 					</div>
+				</div>
+				<div class="row">
 					<div class="col-md-6 pull-right">
 	                    <div class="form-group" data-ng-if="incident.incidentNature==10"><label for="incident_otherIncidentNature_{{$index}}"><span class="field-name">Other/not listed</span></label>
 	                        <input class="form-control" type="text" id="incident_otherIncidentNature_{{$index}}" name="incident_otherIncidentNature_{{$index}}" data-ng-model="incident.otherIncidentNature" placeholder="" onkeypress="return noEnter(event)"/>
@@ -155,7 +162,7 @@
 	                </div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="incident_injuryType_{{$index}}"
 								class="required"><span class="field-name">Civilian Injuries</span> <strong class="required">(required)</strong></label> <select
@@ -315,7 +322,7 @@
     <div id="product">
             <h2>Product - Section 3</h2>
             <div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="product_productType"
 								class="required"><span class="field-name">Product Type Involved or Source of Ignition</span> <strong class="required">(required)</strong></label><select
@@ -387,9 +394,9 @@
     	<h2>Listing Mark Information - Section 4</h2>
     	<div class="panel panel-primary" data-ng-repeat="certificationMark in productLabel.certificationMarks.certificationMark track by $index" data-on-finish-render-listing-marks>
                 <div class="panel-heading"><h3 class="panel-title">Listing Mark Information {{$index + 1}} </h3></div>
-                <div class="panel-body">
+                <div class="panel-body" id="listingMark">
 		                <div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-12 pull-left">
 								<div class="form-group">
 									<label for="certificationMark_certificationBody_{{$index}}"
 										><span class="field-name">Certification Body</span></label><select
@@ -433,7 +440,9 @@
 			        </div>
 		           	<div class="panel-body">
 			          	<div data-ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
-			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteCertificationMark($index)" data-ng-confirm-box="{{deleteListingMarkInfo}}:{{$index + 1}}">Remove Mark # {{$index + 1}}</button>
+			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-ng-click="deleteComponent('certificationMark', $index, -1, 0);" onclick="return false;" 
+															data-ng-disabled="isAutoFill"
+															aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">Remove Mark # {{$index + 1}}</button>
 			          	</div>
 		       		</div>
     			</div>
@@ -691,8 +700,35 @@
 				});
 			</script>
 		</main>
-		
-		<div id="def-footer">
+
+		<div class="mfp-content">
+			<section id="mid-screen"
+				class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+				style="min-height: 260px; min-width: 300px;">
+				<header class="modal-header">
+					<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+				</header>
+				<div class="modal-body">
+					<p>{{deleteComponentMsg}}</p>
+				</div>
+				<div class="modal-footer" style="border: 0px;">
+					<button type="button"
+						class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+						title="No" style="background: #335075">
+						No <span class="wb-inv">No</span>
+					</button>
+					&nbsp;&nbsp;
+					<button type="button"
+						class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+						title="Yes" data-ng-click="confirmDelComponent()"
+						style="background: #335075">
+						Yes <span class="wb-inv">Yes</span>
+					</button>
+				</div>
+			</section>
+		</div>
+
+	<div id="def-footer">
 			<!-- Write closure fall-back static file -->
 			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
 			<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->

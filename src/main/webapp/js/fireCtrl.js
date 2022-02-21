@@ -24,6 +24,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload','$filter','$http', '$timeo
     $scope.uuidTemp=tempMap["uuid"];
 	$scope.formIdTemp=tempMap["formId"];
 	$scope.trackIdTemp=tempMap["trackId"];
+	$scope.language = $( "html" ).attr("lang");
+	$scope.addNewElement = '';
+	$scope.alertCloseBtn = $scope.language == 'fr' ? "D'accord" : 'Ok';
+	$scope.alertCloseBtnDesc =  $scope.language == 'fr' ? 'Fermer la boîte de dialogue' : 'Close dialog box';
 //new
 if(angular.element('#uuid').length)
 	{
@@ -212,16 +216,19 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "657955", "name": "Intertek"},
         {"id": "657956", "name": "Technischer Uberwachungsverein (TUV)"},
         {"id": "657957", "name": "Technical Standards and Safety Authority (TSSA)"},
-        {"id": "657958", "name": "International Code Council (ICC)"}
+        {"id": "657958", "name": "International Code Council (ICC)"},
+        {"id": "657959", "name": "Others (TBD)"}
+        
     ];
     
     $scope.lstCertBodyF = [
     	{"id": "657953", "name": "Association canadienne de normalisation (CSA)"},
-        {"id": "657954", "name": "Underwrite Laboratories (UL) ou société à responsabilité illimitée (SRI)"},
+        {"id": "657954", "name": "Société à responsabilité illimitée (SRI)"},
         {"id": "657955", "name": "Intertek"},
         {"id": "657956", "name": "Technischer Uberwachungsverein (TUV)"},
         {"id": "657957", "name": "Office des normes techniques et de la sécurité (TSSA)"},
-        {"id": "657958", "name": "International Code Council (ICC)"}
+        {"id": "657958", "name": "International Code Council (ICC)"},
+        {"id": "657959", "name": "Autres (à déterminer)"}
     ];
     
     $scope.lstDocumentTypes = [        
@@ -501,7 +508,12 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     });
     
     
-
+    $scope.messageTextBeginning = $scope.language == 'fr' ? "Êtes-vous certain de vouloir enlever les renseignements pour" : "Are you sure you want to remove ";
+	$scope.component = '';
+	$scope.componentIdx = '';
+	$scope.componentPIdx = '';
+	$scope.deleteComponentTitle = '';
+	$scope.deleteComponentMsg = '';
 	$scope.deleteComponent = function(component, index, pIndex, fileSize){
 		$scope.component = component;
 		$scope.componentIdx = index;
@@ -514,6 +526,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 		} else if ('allDocuments' == component){
 			$scope.deleteComponentTitle = 'Documents' ; 
 			$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+		} else if ('certificationMark' == component){
+			$scope.deleteComponentTitle = $scope.language == 'fr' ? $scope.deleteListingMarkInfoF : $scope.deleteListingMarkInfo ; 
+			$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + " " + (index + 1) + '?';
 		}
 //		$('#mid-screen').trigger('open.wb-overlay');
 		wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
@@ -534,7 +549,15 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 		} else if ('allDocuments' == $scope.component){
 			$scope.deleteAllDocuments();
 			focusOnElement('document_uploadButton');
-		}
+		} else if ('certificationMark' == $scope.component){
+			$scope.deleteCertificationMark($scope.componentIdx);
+			if($scope.componentIdx === $scope.productLabel.certificationMarks.certificationMark.length){
+				$scope.skipTo = 'certificationMark_addMark';
+			} else {
+				$scope.skipTo = 'certificationMark_certificationBody_' + $scope.componentIdx;
+			}
+			focusOnElement($scope.skipTo);
+		} 
 	};
     
     

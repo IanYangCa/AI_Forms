@@ -59,14 +59,19 @@
 					href: "CPS-SPC-0009.08.html",
 					text: "English"
 				}],
-			//	breadcrumbs: [{
-			//		title: "Home",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}, {
-			//		title: "PEP",
-			//		acronym: "Public Engagement Portal",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}]
+				breadcrumbs: [{
+					title: "Home",
+					href: "http://www.canada.ca/en.html"
+				}, {
+					title: "Health",
+					href: "https://www.canada.ca/en/services/health.html"
+				}, {
+					title: "Product Safety",
+					href: "https://www.canada.ca/en/services/health/product-safety.html"
+				}, {
+					title: "Consumer products and cosmetics",
+					href: "https://www.canada.ca/en/health-canada/services/consumer-product-safety.html"
+				}]
 			});
 		</script>
 <script src="js/environment.js"></script>
@@ -157,7 +162,7 @@
 	                </div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="incident_injuryType_{{$index}}"
 								class="required"><span class="field-name">Blessures de la population civile</span> <strong class="required">(obligatoire)</strong></label> <select
@@ -316,7 +321,7 @@
     <div id="product">
             <h2>Produit de consommation - Section 3</h2>
             <div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="product_productType" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><select
 								class="form-control"
@@ -389,7 +394,7 @@
                 <div class="panel-heading"><h3 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h3></div>
                 <div class="panel-body">
 		                <div class="row">
-							<div class="col-md-6 pull-left">
+							<div class="col-md-12 pull-left">
 								<div class="form-group">
 									<label for="certificationMark_certificationBody_{{$index}}"
 										><span class="field-name">Organisme de certification</span></label><select
@@ -433,7 +438,9 @@
 			        </div>
 		           	<div class="panel-body">
 			          	<div data-ng-show="{{productLabel.certificationMarks.certificationMark.length > 1}}">
-			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteCertificationMark($index)" data-ng-confirm-box="{{deleteListingMarkInfoF}}:{{$index + 1}}">Supprimer la marque # {{$index + 1}}</button>
+			          		<button type="button" class="btn btn-lg btn-danger pull-right" data-ng-click="deleteComponent('certificationMark', $index, -1, 0);" onclick="return false;" 
+															data-ng-disabled="isAutoFill"
+															aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">Supprimer la marque # {{$index + 1}}</button>
 			          	</div>
 		       		</div>
     			</div>
@@ -693,52 +700,36 @@
 					dateModified: "2021-07-19"
 				});
 			</script>
-
-			<section id="mid-screen"
-				class="mfp-hide modal-dialog modal-content overlay-def"
-				style="height: 260px; width: 300px;">
-				<header class="modal-header">
-					<h2 class="modal-title">{{deleteComponentTitle}}</h2>
-				</header>
-				<div class="modal-body">
-					<p>{{deleteComponentMsg}}</p>
-				</div>
-				<div class="modal-footer" style="border: 0px;">
-					<button type="button"
-						class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
-						aria-label="Non" style="background: #335075">Non</button>
-					&nbsp;&nbsp;
-					<button type="button"
-						class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
-						aria-label="Oui" data-ng-click="confirmDelComponent()"
-						style="background: #335075">Oui</button>
-				</div>
-			</section>
-		
-			<div class="mfp-content">
-				<section id="alertPopup"
-					class="mfp-hide modal-dialog modal-content overlay-def">
-					<header class="modal-header">
-						<h2 class="modal-title" id="alertPopupHeader">{{informationBoxTitle}}</h2>
-					</header>
-					<div class="modal-body">
-						<p data-ng-repeat=" alertMsg in alertMsgs"
-							data-ng-bind-html="alertMsg | unsafe"></p>
-					</div>
-					<div class="modal-footer">
-						<button type="button"
-							class="btn btn-sm btn-primary pull-left popup-modal-dismiss"
-							aria-label="{{alertCloseBtn}}" data-ng-click="clickAlertOk()"
-							title="{{alertCloseBtnDesc}}">
-							{{alertCloseBtn}} <span class="wb-inv">{{alertCloseBtnDesc}}</span>
-						</button>
-					</div>
-				</section>
-			</div>
-
 	</main>
-		
-		<div id="def-footer">
+	
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+			style="min-height: 260px; min-width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="No" style="background: #335075">
+					No <span class="wb-inv">No</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					title="Yes" data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Yes <span class="wb-inv">Yes</span>
+				</button>
+			</div>
+		</section>
+	</div>
+
+	<div id="def-footer">
 			<!-- Write closure fall-back static file -->
 			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_22/cdts/static/footer-en.html -->
 			<!--#include virtual="gcweb/v4_0_22/cdts/static/footer-en.html" -->

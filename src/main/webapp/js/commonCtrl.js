@@ -2028,6 +2028,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		scope.$apply(function () {filesRejected;});		
 		        		fileSuccessMessage.successMessage="";
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") > -1
 								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
 								||  scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") > -1
@@ -2101,6 +2103,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						
 						//Use fileReader to read as a dataURL
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") > -1
 								|| scope.formIdentifierVal.indexOf('HCE-ESC') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') > -1
@@ -2120,6 +2124,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		        		fileSuccessMessage.successMessage="";
 						scope.$apply(function () {documents});
 						if(scope.formIdentifierVal && (scope.formIdentifierVal.indexOf('HPP-PPD') > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") > -1
+								|| scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") > -1
 								||  scope.formIdentifierVal.indexOf('HCE-ESC') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0001.08.C') > -1
 								||  scope.formIdentifierVal.indexOf('CPS-SPC-0002.08.C') > -1
@@ -2641,6 +2647,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}
 						else {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								){
     							if(scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
@@ -2664,6 +2672,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					} else {
 						if (statusCode == 7) {
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
@@ -2679,6 +2689,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
 				   			}
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
@@ -2715,6 +2727,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 		   				localScope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'failure']);
 		   			}
 					if(formIdentifier.indexOf("HPP-PPD") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
 							&& formIdentifier.indexOf("HCE-ESC") == -1
 							&& formIdentifier.indexOf("CPS-SPC-0001.08.C") == -1
 							&& formIdentifier.indexOf("CPS-SPC-0002.08.C") == -1
@@ -3301,6 +3315,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}else
 	    					{
 	    						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
 	    								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
 	    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
@@ -3318,6 +3334,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							var extra_msg = scope.language == 'fr'? "<br>" + "fr_Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again." 
 									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+    								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
@@ -3337,6 +3355,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 
 					reader.onerror = function() {
 						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
 								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 								&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
 								&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
@@ -3353,6 +3373,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 				} else {
 					if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
+							&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
 							&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
 							&& scope.formIdentifierVal.indexOf("CPS-SPC-0001.08.C") == -1
 							&& scope.formIdentifierVal.indexOf("CPS-SPC-0002.08.C") == -1
