@@ -1162,6 +1162,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			var language = $( "html" ).attr("lang"); 		
 			$scope.canUseMSSaveorOpenBlobMthd = canUseMsSaveOrOpenBlobMthd();
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
+			$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
+			$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
@@ -1185,7 +1187,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.title = commonCtrlLabels.title_en;
 					$scope.docTypeReminderMsg = commonCtrlLabels.docTypeReminderMsg_en;
 					
-					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
 					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
@@ -1299,7 +1300,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentType = commonCtrlLabels.documentType_fr;
 					$scope.title = commonCtrlLabels.title_fr;
 					
-					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
 					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
@@ -2566,7 +2566,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     									){
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							} else {
-    					   			window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
+    								$('#waiting').addClass('hide');
+   					   				window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
     					   			if(scope.mywindow){
         				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'success']);
     					   			}
@@ -3117,14 +3118,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		|| key.indexOf("Flg")!=-1 
 	                                		|| key.indexOf("flg")!=-1 || key.indexOf("emittingRadiation")!=-1 
 	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1))
-	               			     {
+	               			       {
 
 	                   				  if(value==0 || value=="0") {
 			  	    					  value=null;
 			  	    				  } else {
 			  	    					  value=value.toString();
 			  	    				  }
-	               			     }
+	               			       }
 	                                // Prevent a form not matching the current
 									// loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
@@ -3134,7 +3135,22 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		scope.loadFormIndentifier = value;
 	                                		throw "not correct";
 	                                	}
-	                                }	
+	                                }
+	                                else if(key.indexOf("country")!= -1){
+	                                	if(language == 'fr'){
+	                                		scope.lstCountries.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstCountriesF[index].id;
+	                                			}
+	                                		});
+	                                	} else {
+	                                		scope.lstCountriesF.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstCountries[index].id;
+	                                			}
+	                                		});
+	                                	}
+	                                }
 	                                return value;
 	                            });
 							
@@ -3232,6 +3248,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
+							console.log(e);
 							var extra_msg = scope.language == 'fr'? "<br>" + "fr_Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + '.html?v=a>here(' + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again." 
 									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + '.html?v=a>here(' + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1

@@ -807,6 +807,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.deleteAllDocuments();
 			focusOnElement('document_uploadButton');
 		} else if ('submit' == $scope.component){
+			$('#waiting').removeClass('hide');
  			$scope.exportModel();
  			if(!$scope.internalUse){
  	   	 		$scope.setStepTitle($scope.stepTitle5);

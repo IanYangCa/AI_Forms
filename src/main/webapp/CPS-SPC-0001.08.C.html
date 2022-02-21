@@ -1614,6 +1614,8 @@
                		<h2 data-ng-if="!isAutoFill"> Thank you, your report was successfully submitted. </h2>
                		<h2 data-ng-if="isAutoFill"> Thank you for viewing the report. </h2>
                	</div>
+				<div id="waiting" class="radar-loader hide"></div>
+
                 <div class="row radar-text-align-left">
                 	<div class="col-md-12">
                 		<div><b>Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
@@ -1684,7 +1686,6 @@
 			</div>
 		</section>
 </div>
-	
 </main>
 
 	<div id="def-footer"></div>
