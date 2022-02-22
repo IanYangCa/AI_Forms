@@ -330,12 +330,12 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
-										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
+										<label for="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}">
 											<span class="field-name">Personne {{$index + 1}} - Qui a été blessé/impliqué dans l’incident</span>?
 										</label>
-										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
-											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
-											data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
+										<select class="form-control" id="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}"
+											name="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
+											data-ng-model="affectedPerson.lkpReltnshpAffctdPrsnId">
 											<option value="">Sélect</option>
 											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
 										</select>
