@@ -888,10 +888,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.populatePropertyByValue= function (value, valueTo) {
 		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
 		var phase = this.$parent.$$phase;
-		  if(phase == '$apply' || phase == '$digest') {
-		  } else {
-		    this.$parent.$apply();
-		  }
+		if(valueTo.endsWith("country")){
+			var tempStrVal = valueTo.substring(0, valueTo.length-7);
+			valueTo = tempStrVal + 'provinceRegion';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'lstProvince';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'lstState';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'region';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+		}
+		if(phase != '$apply' && phase != '$digest') {
+			this.$parent.$apply();
+		}
 	};
 
 	$scope.storeDocument = function (files) {
