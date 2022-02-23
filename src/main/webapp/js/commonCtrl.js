@@ -2546,15 +2546,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(formIdentifierValue === ""){
 								formIdentifierValue = pathName.substring(0, pathName.indexOf("HtmlForm")) + formIdentifier1.substring(0, formIdentifier1.indexOf('.'));
 							}
-							if(paramTemp === "a"){
-								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-							}
-							else {
-								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-							}
+							urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
 							
-//							var myNewTab = window.open();
-//							myNewTab.location.href = urlTemp;
 							window.open(urlTemp, '_blank').focus();
 						}
 						else {
