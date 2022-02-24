@@ -954,6 +954,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.updateCountryProvince = function(part){
 		var tempCode = angular.uppercase($scope[part]['postalCode']);
 		if(validatePostalCode(tempCode) == 'CA'){
+			commonCtrlMethods.populateObjectPropertyByValue("",part + '.region', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
@@ -961,6 +962,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			return ;
 		}
 		if(validateZipCode(tempCode) == 'USA'){
+			commonCtrlMethods.populateObjectPropertyByValue("",part + '.region', $scope);
 			if($scope.language == 'fr'){
 				commonCtrlMethods.populateObjectPropertyByValue('États-Unis',part + '.country', $scope);
 			} else {
@@ -978,9 +980,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
 		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
-		commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
-		$scope.whereGotPrdct.country = 'Other';
-		
+		commonCtrlMethods.populateObjectPropertyByValue($scope[part].region,part + '.provinceRegion', $scope);
+		$scope[part].country = $scope.language == 'fr' ? 'Autre':'Other';
 	};
 	$scope.setStepTitle = function(title){
 		$('#wb-cont').html(title + $scope.formTitle);
