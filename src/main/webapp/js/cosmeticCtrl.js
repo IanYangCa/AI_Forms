@@ -1166,8 +1166,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
         
-        $scope.countCanadaContact();
-        
     };
     
     $scope.countCanadaContact = function(){
@@ -1224,6 +1222,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
+    	$scope.countCanadaContact();
+    	$scope.$apply();
 
    	  if(!angular.element("#hcform").valid())
      {

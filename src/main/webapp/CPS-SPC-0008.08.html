@@ -336,8 +336,7 @@
 	                <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
 	                                <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" ng-model="submitter.lstCountry" 
 	                                        ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
-	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');
-                                                   	   countCanadaContact();">
+	                                                   resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion');">
 	                                    <option value="">Sélectionnez un pays</option>
 	                                    <option ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
 	                                </select>
@@ -546,8 +545,7 @@
 				                     <select class="form-control" id="contact_lstCountry_{{$index}}" name="contact_lstCountry_{{$index}}"
 				                              ng-model="contact.lstCountry" 
 				                              ng-change="populateObjectPropertyNgRepeatSection('contacts.contact',$index,'country',contact.lstCountry);
-				                                         resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');
-			                                      		 countCanadaContact();"
+				                                         resetCountryRelatedFieldsNgRepeatSection('contacts.contact',$index,'otherCountry.lstProvince.lstState.region.provinceRegion');"
 				                              ng-options="obj.id as obj.name for obj in lstCountriesF">
 				                              <option value="">Sélectionnez un pays</option>
 				                      </select>
