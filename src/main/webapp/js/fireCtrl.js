@@ -180,16 +180,18 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstCivilianInjury = [
         {"id": "655987", "name": "Death"},
         {"id": "655989", "name": "Serious - hospitalized and/or work absence"},
-        {"id": "655991", "name": "Minor - no hospitalization or work absence"},
-        {"id": "655990", "name": "Unknown"}
+        {"id": "655990", "name": "Minor - no hospitalization or work absence"},
+        {"id": "655991", "name": "Unknown"},
+        {"id": "655992", "name": "None"}
     ];
 
     $scope.lstCivilianInjuryF = [
     	{"id": "655987", "name": "Décès"},
         {"id": "655989", "name": "Blessure"},
-        {"id": "655991", "name": "Aucune"},
-        {"id": "655989", "name": "Inconnue"},
-        {"id": "655990", "name": "Blessure grave"}
+        {"id": "655990", "name": "Blessure grave"},
+        {"id": "655991", "name": "Inconnue"},
+        {"id": "655992", "name": "Aucune"}
+        
     ];
     
     $scope.lstSecuredBy = [

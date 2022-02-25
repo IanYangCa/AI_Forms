@@ -105,7 +105,7 @@
 				
 				<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 					<label for="report_caseNo" class="required"><span
-						class="field-name">Health Canada Case Number (ex.2014-000001)</span> <strong class="required">(required)</strong></label>
+						class="field-name">Health Canada Case Number E.g. "example 2020-024561"</span> <strong class="required">(required)</strong></label>
 					<input class="form-control" id="report_caseNo"
 						name="report_caseNo" data-ng-model="report.caseNo" type="text"
 						placeholder="" maxlength="11"
@@ -117,10 +117,10 @@
 
     <div id="incident">
             <h2>Incident - Section 2</h2>
-
+            
 				<div class="row">
 	                <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="incident_incidentNum"><span class="field-name">Incident Number</span></label>
+	                    <div class="form-group"><label for="incident_incidentNum"><span class="field-name"><abbr title="Reference number used by your organization">Incident Number</abbr></span></label>
 	                        <input class="form-control" type="text" id="incident_incidentNum" name="incident_incidentNum" data-ng-model="incident.incidentNum" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
@@ -175,7 +175,7 @@
 							</select>
 						</div>
 					</div>
-					<div class="col-md-6 pull-right">
+					<div class="col-md-6 pull-left">
 	                    <div class="form-group" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991"><label for="incident_victimNumber"><span class="field-name">Number of Victims</span></label>
 	                        <input class="form-control" type="text" id="incident_victimNumber" name="incident_victimNumber" data-ng-model="incident.victimNumber" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
@@ -200,6 +200,7 @@
 						</fieldset>
 					</div>
 				</div>
+				<br />
 				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-right">
 						<fieldset class="checkboxFieldset">
@@ -230,6 +231,7 @@
 						</fieldset>
 					</div>
 				</div>
+				<br />
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
@@ -242,6 +244,7 @@
 						</fieldset>
 					</div>
 				</div>
+				<br />
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<fieldset class="chkbxrdio-grp">
@@ -325,34 +328,31 @@
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
 							<label for="product_productType"
-								class="required"><span class="field-name">Product Type Involved or Source of Ignition</span> <strong class="required">(required)</strong></label><select
+								class="required"><span class="field-name">Product Type Involved or Source of Ignition</span> <strong class="required">(required)</strong></label><input
 								class="form-control"
 								id="product_productType"
 								name="product_productType"
 								data-ng-model="product.productType"
-								data-ng-options="obj.id as obj.name for obj in lstProductTypes"
-								required>
-								<option value="">Select Product Type Involved</option>
-							</select>
+								placeholder="" maxlength="50" required>
 						</div>
 					</div>
-					<div class="col-md-6 pull-left">
-                    <div class="form-group"><label for="product_productBrandName"><span class="field-name">Common Product Name</span></label>
-                         <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" 
-                                  placeholder="" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-                    	 <div class="panel panel-default visible-print">
-                             <div class="panel-body">
-                                  <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>                              	  
-                             </div>
-                   	     </div>
-                    </div>
-                </div>
+					<!-- <div class="col-md-6 pull-left">
+	                    <div class="form-group"><label for="product_productBrandName"><span class="field-name">Common Product Name</span></label>
+	                         <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" 
+	                                  placeholder="" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
+	                    	 <div class="panel panel-default visible-print">
+	                             <div class="panel-body">
+	                                  <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>                              	  
+	                             </div>
+	                   	     </div>
+	                    </div>
+	                </div> -->
             </div>
             <div class="row">
             	<div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_manufacturerBrand"><span class="field-name">Manufacturer or Brand</span></label>
                          <input class="form-control" type="text" id="product_manufacturerBrand" name="product_manufacturerBrand" data-ng-model="product.manufacturerBrand" 
-                                placeholder="" maxlength="45" onkeypress="return noEnter(event)"/>
+                                placeholder="" maxlength="50" onkeypress="return noEnter(event)"/>
                     </div>
                 </div>
                 <div class="col-md-6 pull-left">
@@ -411,7 +411,13 @@
 								</div>
 							</div>
 							<div class="col-md-6 pull-left">
-								<div class="form-group">
+								 <div class="form-group" data-ng-if="certificationMark.certificationBody==657959"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Other field</span></label>
+				                     <input class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_otherCertificateName_{{$index}}" name="certificationMark_otherCertificateName_{{$index}}" data-ng-model="certificationMark.otherCertificateName" 
+				                               placeholder="" rows="1" cols="60" maxlength="50">
+				                </div>
+							</div>
+							<div class="col-md-6 pull-left">
+				                <div class="form-group">
 									<label for="certificationMark_markOn_{{$index}}"
 										><span class="field-name">Mark is on</span></label><select
 										class="form-control"
@@ -423,7 +429,7 @@
 										<option value="">Select</option>
 									</select>
 								</div>
-							</div>
+			            	</div>
 		            </div>
 			        <div class="row">
 			            <div class="col-md-6">
