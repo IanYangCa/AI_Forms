@@ -594,7 +594,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    $scope.uuidTemp=tempMap["uuid"];
 		$scope.formIdTemp=tempMap["formId"];
 		$scope.trackIdTemp=tempMap["trackId"];
-		$scope.start = 'VIEW';
+		$scope.start = 'UPDATE';
 		commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.trackIdTemp).then(function(data){
 			var newDate = "";
 			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
