@@ -19,11 +19,11 @@
 <!-- Fin des scripts Google Analytics -->
 
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Formulaire de rapport d’incident concernant un produit de consommation</title>
+<title>Formulaire de rapport d’incident de consommateur</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
-	content="Formulaire de rapport d’incident concernant un produit de consommation" />
+	content="Formulaire de rapport d’incident de consommateur" />
 <meta name="dcterms.description"
 	content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />
 <meta name="dcterms.subject"
@@ -93,7 +93,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommation</h1>
+	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident de consommateur</h1>
 	<p class="small internalUse"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
 	<div class="alert alert-danger internalUse" id="all_steps_note">
 		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données, utilisez plutôt les boutons « précédent » et « suivant » situés en bas de la page.</p>
@@ -337,7 +337,7 @@
 											name="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
 											data-ng-model="affectedPerson.lkpReltnshpAffctdPrsnId">
 											<option value="">Sélect</option>
-											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}" data-ng-selected="obj.id == affectedPerson.lkpReltnshpAffctdPrsnId">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
