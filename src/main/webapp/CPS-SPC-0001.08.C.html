@@ -341,7 +341,7 @@
 											name="person_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
 											data-ng-model="person.lkpReltnshpAffctdPrsnId">
 											<option value="">Select</option>
-											<option data-ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}" data-ng-selected="obj.id == person.lkpReltnshpAffctdPrsnId">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
