@@ -91,7 +91,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				}
 				else if(language=="fr")
 				{
-					$scope.formTitle="Formulaire de rapport d’incident concernant un produit de consommation";
+					$scope.formTitle="Formulaire de rapport d’incident de consommateur";
 					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 					$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
 					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident concernant un produit de consommation sauvegardé au format .hcxs";
@@ -130,7 +130,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
 					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
-					$scope.pdfFileName = "Formulaire de rapport d’incident concernant un produit de consommation - Numéro de cas ";
+					$scope.pdfFileName = "Formulaire de rapport d’incident de consommateur - Numéro de cas ";
 
 				}
 			}
