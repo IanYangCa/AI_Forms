@@ -296,7 +296,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstInjuryF = [
 		{"id":"52138", "name":"Ecchymose"},
 		{"id":"52139", "name":"Brûlure"},
-		{"id":"52141", "name":"Coupe"},
+		{"id":"52141", "name":"Coupure"},
 		{"id":"511050", "name":"Irritation ou réaction allergique"},
 		{"id":"52153", "name":"Empoisonnement"},
 		{"id":"52158", "name":"Autre"},
@@ -335,7 +335,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "640902", "name": "Haut du corps"},
 		{"id": "640903", "name": "Bas du corps"},
 		{"id": "51592", "name": "Interne"},
-		{"id": "51581", "name": "Multiples parties du corps"},
+		{"id": "51581", "name": "Plusieurs parties du corps"},
 		{"id": "51582", "name": "Toutes les parties du corps"},
 		{"id": "51597", "name": "Inconnu"}
 	];
