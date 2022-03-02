@@ -127,7 +127,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.selectProgramText= "Select Document Type";
 					$scope.deletePersonMsgF = "Personne";
 					$scope.submitTitle = "Soumettre le rapport";
-					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
+					$scope.submitMsg = "Voulez-vous soumettre votre rapport?";
 					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
 					$scope.pdfFileName = "Formulaire de rapport d’incident de consommateur - Numéro de cas ";
