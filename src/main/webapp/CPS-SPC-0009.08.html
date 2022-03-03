@@ -105,7 +105,7 @@
 				
 				<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 					<label for="report_caseNo" class="required"><span
-						class="field-name">Health Canada Case Number E.g. "example 2022-024561"</span> <strong class="required">(required)</strong></label>
+						class="field-name">Health Canada Case Number E.g. "2022-024561"</span> <strong class="required">(required)</strong></label>
 					<input class="form-control" id="report_caseNo"
 						name="report_caseNo" data-ng-model="report.caseNo" type="text"
 						placeholder="" maxlength="11"
@@ -140,7 +140,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-12 pull-left">
+					<div class="col-md-12">
 						<div class="form-group">
 							<label for="incident_incidentNature_{{$index}}"
 								><span class="field-name">Nature of Incident</span></label> <select
@@ -294,7 +294,7 @@
 	                </div>
 	                <div class="col-md-6 pull-right">
 	                    <div class="form-group" data-ng-if="incident.securedBy==656954 || incident.securedBy==656955 || incident.securedBy==656956 || incident.securedBy==656957 || incident.securedBy==656958"><label for="incident_securedContactEmail_{{$index}}"><span class="field-name">Contact Email (user@example.com)</span></label>
-	                        <input class="form-control emailValidation" type="email" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
+	                        <input class="form-control emailValidation" type="email" autocomplete="email" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
@@ -327,26 +327,15 @@
             <div class="row">
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
-							<label for="product_productType"
+							<label for="product_productBrandName"
 								class="required"><span class="field-name">Product Type Involved or Source of Ignition</span> <strong class="required">(required)</strong></label><input
 								class="form-control"
-								id="product_productType"
-								name="product_productType"
-								data-ng-model="product.productType"
+								id="product_productBrandName"
+								name="product_productBrandName"
+								data-ng-model="product.productBrandName"
 								placeholder="" maxlength="50" required>
 						</div>
 					</div>
-					<!-- <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="product_productBrandName"><span class="field-name">Common Product Name</span></label>
-	                         <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" 
-	                                  placeholder="" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-	                    	 <div class="panel panel-default visible-print">
-	                             <div class="panel-body">
-	                                  <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>                              	  
-	                             </div>
-	                   	     </div>
-	                    </div>
-	                </div> -->
             </div>
             <div class="row">
             	<div class="col-md-6 pull-left">
@@ -396,7 +385,7 @@
                 <div class="panel-heading"><h3 class="panel-title">Listing Mark Information {{$index + 1}} </h3></div>
                 <div class="panel-body" id="listingMark">
 		                <div class="row">
-							<div class="col-md-12 pull-left">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label for="certificationMark_certificationBody_{{$index}}"
 										><span class="field-name">Certification Body</span></label><select
@@ -410,8 +399,8 @@
 									</select>
 								</div>
 							</div>
-							<div class="col-md-6 pull-left">
-								 <div class="form-group" data-ng-if="certificationMark.certificationBody==657959"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Other  Certification body</span></label>
+							<div class="col-md-6 pull-left" data-ng-if="certificationMark.certificationBody==657959">
+								 <div class="form-group"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Other  Certification body</span></label>
 				                     <input class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_otherCertificateName_{{$index}}" name="certificationMark_otherCertificateName_{{$index}}" data-ng-model="certificationMark.otherCertificateName" 
 				                               placeholder="" rows="1" cols="60" maxlength="50">
 				                </div>
@@ -627,13 +616,13 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Email</span> <strong class="required">(required)</strong></label>
+								class="field-name">Email (yourname@domain.com)</span> <strong class="required">(required)</strong></label>
 								<input
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								data-msd-elastic id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email" placeholder="" rows="1"
 								cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.email, 'submitter_email')">
+								type="email" autocomplete="email">
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
@@ -659,7 +648,7 @@
 		        <div class="form-group"><label for="submitter_authorization_{{$index}}" class="required"><span class="field-name">I authorize Health Canada to release my personal information to a person or a government that carries out functions relating to the protection of human health or
 		               safety and/or to the supplier of the product so that they may evaluate this incident.</span> <strong class="required">(required)</strong></label>
 		                    <select class="form-control" id="submitter_authorization_{{$index}}" name="submitter_authorization_{{$index}}" data-ng-model="submitter.authorization" required>
-		                            <option value="">Select Yes or No.</option>
+		                            <option value="">Select Yes or No</option>
 		                            <option data-ng-repeat="obj in lstauthorization" value="{{obj.id}}">{{obj.name}}</option>
 		                    </select>
 		        </div>

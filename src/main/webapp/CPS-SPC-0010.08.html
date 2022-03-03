@@ -61,16 +61,16 @@
 				}],
 				breadcrumbs: [{
 					title: "Home",
-					href: "http://www.canada.ca/en.html"
+					href: "https://www.canada.ca/fr.html"
 				}, {
-					title: "Health",
-					href: "https://www.canada.ca/en/services/health.html"
+					title: "Santé",
+					href: "https://www.canada.ca/fr/services/sante.html"
 				}, {
-					title: "Product Safety",
-					href: "https://www.canada.ca/en/services/health/product-safety.html"
+					title: "Sécurité des produits",
+					href: "https://www.canada.ca/fr/services/sante/securite-produits.html"
 				}, {
-					title: "Consumer products and cosmetics",
-					href: "https://www.canada.ca/en/health-canada/services/consumer-product-safety.html"
+					title: "Produits de consommation et cosmétiques",
+					href: "https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation.html"
 				}]
 			});
 		</script>
@@ -105,7 +105,7 @@
 			
 				<div class="form-group" data-ng-if="report.lkpReportTypeId==52387">
 					<label for="report_caseNo" class="required"><span
-						class="field-name">Numéro de dossier de Santé Canada E.g. "exemple 2022-024561"</span> <strong class="required">(obligatoire)</strong></label>
+						class="field-name">Numéro de dossier de Santé Canada Par ex. "2022-024561"</span> <strong class="required">(obligatoire)</strong></label>
 					<input class="form-control" id="report_caseNo"
 						name="report_caseNo" data-ng-model="report.caseNo" type="text"
 						placeholder="" maxlength="11"
@@ -140,7 +140,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6">
 						<div class="form-group">
 							<label for="incident_incidentNature_{{$index}}"
 								><span class="field-name">Nature de l’incident</span></label> <select
@@ -293,7 +293,7 @@
 	                </div>
 	                <div class="col-md-6 pull-right">
 	                    <div class="form-group" data-ng-if="incident.securedBy==656954 || incident.securedBy==656955 || incident.securedBy==656956 || incident.securedBy==656957 || incident.securedBy==656958"><label for="incident_securedContactEmail_{{$index}}"><span class="field-name">Adresse électronique du contact (utilisateur@exemple.com)</span></label>
-	                        <input class="form-control" type="email" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
+	                        <input class="form-control" type="email" autocomplete="email" id="incident_securedContactEmail_{{$index}}" name="incident_securedContactEmail_{{$index}}" data-ng-model="incident.securedContactEmail" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
 				</div>
@@ -326,25 +326,14 @@
             <div class="row">
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
-							<label for="product_productType" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><input
+							<label for="product_productBrandName" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><input
 								class="form-control"
-								id="product_productType"
-								name="product_productType"
-								data-ng-model="product.productType"
+								id="product_productBrandName"
+								name="product_productBrandName"
+								data-ng-model="product.productBrandName"
 								placeholder="" maxlength="50" required>
 						</div>
 					</div>
-					<!-- <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="product_productBrandName"><span class="field-name">Nom commun du produit</span></label>
-	                         <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_productBrandName" name="product_productBrandName" data-ng-model="product.productBrandName" 
-	                                  placeholder="" rows="1" cols="60" maxlength="100" data-ng-change="copyText(product.productBrandName, 'product_productBrandName')">
-	                    	 <div class="panel panel-default visible-print">
-	                             <div class="panel-body">
-	                                  <p id="product_productBrandName_txt" class="visible-print">{{product.productBrandName}}</p>                              	  
-	                             </div>
-	                   	     </div>
-	                    </div>
-	                </div> -->
             </div>
             <div class="row">
             	<div class="col-md-6 pull-left">
@@ -394,7 +383,7 @@
                 <div class="panel-heading"><h3 class="panel-title">Informations sur la marque d'inscription {{$index + 1}} </h3></div>
                 <div class="panel-body">
 		                <div class="row">
-							<div class="col-md-12 pull-left">
+							<div class="col-md-12">
 								<div class="form-group">
 									<label for="certificationMark_certificationBody_{{$index}}"
 										><span class="field-name">Organisme de certification</span></label><select
@@ -408,8 +397,8 @@
 									</select>
 								</div>
 							</div>
-							<div class="col-md-6 pull-left">
-								 <div class="form-group" data-ng-if="certificationMark.certificationBody==657959"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Autre Organisme de certification</span></label>
+							<div class="col-md-6 pull-left" data-ng-if="certificationMark.certificationBody==657959">
+								 <div class="form-group"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Autre Organisme de certification</span></label>
 				                     <input class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_otherCertificateName_{{$index}}" name="certificationMark_otherCertificateName_{{$index}}" data-ng-model="certificationMark.otherCertificateName" 
 				                               placeholder="" rows="1" cols="60" maxlength="50">
 				                </div>
@@ -540,7 +529,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_postalCode"><span
-								class="field-name">code postal</span></label> <input
+								class="field-name">Code postal</span></label> <input
 								class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
 								placeholder="" maxlength="10" onkeypress="return noEnter(event)" />
@@ -549,7 +538,7 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_lstCountry"><span
-								class="field-name">pays</span></label> <select class="form-control"
+								class="field-name">Pays</span></label> <select class="form-control"
 								id="submitter_lstCountry" name="submitter_lstCountry"
 								data-ng-model="submitter.lstCountry"
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
@@ -625,14 +614,14 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Adresse électronique du contact</span> <strong
+								class="field-name">Adresse électronique du contact (votrenom@domaine.com)</span> <strong
 								class="required">(obligatoire)</strong></label>
 								<input
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								data-msd-elastic id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email" placeholder="" rows="1"
 								cols="60" maxlength="50"
-								data-ng-change="copyText(submitter.email, 'submitter_email')">
+								type="email" autocomplete="email">
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
 									<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
@@ -643,7 +632,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber"><span
-								class="field-name">téléphone (y compris l'indicatif
+								class="field-name">Téléphone (y compris l'indicatif
 									régional)</span></label> <input class="form-control required_group phoneValidation" type="tel"
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber" placeholder=""
