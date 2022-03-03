@@ -78,7 +78,6 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Choose file/Browse" button.';
 				    $scope.title="Title";
-				    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 					$scope.deleteComponentTitle = "Delete";
 					$scope.alertCloseBtn = "OK";
 					$scope.alertCloseBtnDesc = "Close window";
@@ -119,7 +118,6 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir un fichier/Parcourir »";
 				    $scope.title="Titre";
-				    $scope.documentInstructions = "Les fichiers téléchargés doivent être moins de 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 						$scope.deleteComponentTitle = "Supprimer";
 					$scope.alertCloseBtn = "D'accord";
 					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
