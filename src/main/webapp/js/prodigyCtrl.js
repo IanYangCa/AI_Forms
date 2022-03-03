@@ -55,8 +55,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.formTitle="Consumer incident reporting form";
 					$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
 					$scope.sectionNumber="- Section 9";
-					$scope.uploadSideBtnMsg="Incident Report for Consumer";
-					$scope.howToViewFormHeader="Steps to upload a saved .hcxs consumer report";
+					$scope.uploadSideBtnMsg=" Consumer incident reporting form";
+					$scope.howToViewFormHeader="Steps to upload a saved .hcxs consumer incident reporting form";
 					$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 					$scope.saveViewMainTitle1="Save a copy of your report";
 					$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
@@ -88,13 +88,14 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.fileUploadButtonText = "Choose File";
 					$scope.noFileChosen = "No file chosen";
 					$scope.pdfFileName = "Consumer Incident Report_Case Number ";
+				    $scope.documentInstructions = "Uploaded files must be smaller than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot to upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 				}
 				else if(language=="fr")
 				{
 					$scope.formTitle="Formulaire de rapport d’incident de consommateur";
 					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
-					$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
-					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident concernant un produit de consommation sauvegardé au format .hcxs";
+					$scope.uploadSideBtnMsg="Formulaire de rapport d’incident pour les consommateur";
+					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident pour les consommateurs sauvegardé au format .hcxs";
 					$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
 					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
@@ -118,7 +119,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir un fichier/Parcourir »";
 				    $scope.title="Titre";
-				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
+				    $scope.documentInstructions = "Les fichiers téléchargés doivent être moins de 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 						$scope.deleteComponentTitle = "Supprimer";
 					$scope.alertCloseBtn = "D'accord";
 					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
@@ -131,6 +132,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
 					$scope.pdfFileName = "Formulaire de rapport d’incident de consommateur - Numéro de cas ";
+				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 
 				}
 			}
