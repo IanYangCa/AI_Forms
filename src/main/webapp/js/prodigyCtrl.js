@@ -91,7 +91,7 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				}
 				else if(language=="fr")
 				{
-					$scope.formTitle="Formulaire de rapport d’incident de consommateur";
+					$scope.formTitle="Formulaire de rapport d’incident pour les consommateurs";
 					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
 					$scope.uploadSideBtnMsg="Formulaire de rapport d’incident pour les consommateur";
 					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident pour les consommateurs sauvegardé au format .hcxs";
@@ -468,8 +468,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "640907", "name": "Purchased used"}
 	];
 	$scope.lstProdNewUsedF= [
-	    {"id": "52397", "name": "Achat neuf"},                
-	    {"id": "640907", "name": "Acheté utilise"}
+	    {"id": "52397", "name": "Acheté neuf"},                
+	    {"id": "640907", "name": "Acheté usagé"}
 	];
 	$scope.lstDocumentTypesFd= [
 	    {"id": "531067", "name": "Response to Deficiency"},                
