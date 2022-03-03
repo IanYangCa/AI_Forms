@@ -602,7 +602,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					newDate = new Date(value);
 					if(Object.prototype.toString.call(newDate) == "[object Date]"){
 						if(isNaN(newDate.getTime())){
-							var convertedDate = new Date(value['year'],value['month']-1,value['day']);
+							var convertedDate = new Date(value['year'],value['month'],value['day']);
 							value = convertedDate;
 						} else {
 							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
