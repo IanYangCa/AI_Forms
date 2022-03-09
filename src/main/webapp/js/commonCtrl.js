@@ -3242,7 +3242,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					
 						}catch(e){
 							console.log(e);
-							var extra_msg = scope.language == 'fr'? "<br>" + "Ou cliquez ici <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html?v=a'>here(" + scope.loadFormIndentifier + ")</a>, et téléchargez à nouveau vos données enregistrées précédentes." 
+							var extra_msg = scope.language == 'fr'? "<br>" + "Ou cliquez <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html?v=a'>ici(" + scope.loadFormIndentifier + ")</a>, et téléchargez à nouveau vos données enregistrées précédentes." 
 									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html?v=a'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("HCE-ESC") == -1
