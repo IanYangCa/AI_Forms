@@ -3243,7 +3243,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 						}catch(e){
 							console.log(e);
 							pathname = window.location.pathname.substring(1);
-							serviceName = pathname.substring(0, pathname.indexOf('/'));
+							serviceName = pathname.substring(0, pathname.lastIndexOf('/'));
 							var extra_msg = scope.language == 'fr'? "<br>" + "Ou cliquez <a href='" + window.location.protocol + "//" + window.location.host + "/" + serviceName + "/" + scope.loadFormIndentifier + ".html?v=a'>ici(" + scope.loadFormIndentifier + ")</a>, et téléchargez à nouveau vos données enregistrées précédentes." 
 									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/" + serviceName + "/" + scope.loadFormIndentifier + ".html?v=a'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
