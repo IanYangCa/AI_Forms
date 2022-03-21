@@ -144,18 +144,6 @@ formApp.directive('commonDocumentsMainPanelBodyPrdgy',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyPrdgy.html'};
 		});
-formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {
-    		if (scope.$last === true) {
-    			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedAffectedPersons', [scope.$index]);
-    			});
-    		}
-    	}
-    }
-});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', '$document', 'commonCtrlMethods', 
 	function ($scope, $upload, $filter, $http, $timeout, $document, commonCtrlMethods) {
