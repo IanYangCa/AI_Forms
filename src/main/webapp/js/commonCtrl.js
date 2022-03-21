@@ -2560,6 +2560,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							} else {
     								$('#waiting').addClass('hide');
+    								$('#downloadButtons').removeClass('hide');
    					   				window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
     					   			if(scope.mywindow){
         				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'success']);
