@@ -1139,6 +1139,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$window', '$http', '$timeout'
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
 		   			focusOnElement('wb-cont');
+					$('#downloadButtons').removeClass('hide');
 	   	    	} else if($scope.$parent.step4){
 	   	 			if($scope.$parent.start != 'VIEW'){
 		   	 			$scope.exportModel();
