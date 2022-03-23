@@ -207,8 +207,8 @@ function showHideStep(show, hide,scope){
 	
 	var stepTrigger = scope.$parent['stepTrigger' + (hide + 1)];
 	if(step){
-		currentGfgStep = $($("fieldset.steps")[hide]);
-		nextGfgStep = $($("fieldset.steps")[show]);
+		currentGfgStep = $($(".steps")[hide]);
+		nextGfgStep = $($(".steps")[show]);
 		nextGfgStep.show();
 		currentGfgStep.animate({ opacity: 0 }, {
 			step: function (now) {
