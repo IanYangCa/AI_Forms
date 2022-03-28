@@ -195,6 +195,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope[name] = jsonDoc[name];
 				}
 			}//end of for
+			$scope['submitter'].lstCountry = $scope.submitter.country;
+			$scope['agent'].lstCountry = $scope.agent.country;
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
