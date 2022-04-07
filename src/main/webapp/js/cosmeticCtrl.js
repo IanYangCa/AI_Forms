@@ -1204,7 +1204,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };
     
     $scope.submitForm = function(event) {
-    	$scope.$apply();
 
    	  if(!angular.element("#hcform").valid())
      {
