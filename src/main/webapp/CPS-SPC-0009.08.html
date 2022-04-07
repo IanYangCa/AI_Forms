@@ -117,13 +117,17 @@
 
     <div id="incident">
             <h2>Incident - Section 2</h2>
-            
 				<div class="row">
 	                <div class="col-md-6 pull-left">
-	                    <div class="form-group"><label for="incident_incidentNum"><span class="field-name"><abbr title="Reference number used by your organization">Incident Number</abbr></span></label>
+	                    <div class="form-group"><label for="incident_incidentNum"><span class="field-name">Incident Number</span></label>
 	                        <input class="form-control" type="text" id="incident_incidentNum" name="incident_incidentNum" data-ng-model="incident.incidentNum" placeholder="" onkeypress="return noEnter(event)"/>
 	                    </div>
 	                </div>
+	            </div>
+	            <div class="row alert alert-info">
+            		<p><strong>Note:</strong> Reference number used by your organization</p>
+            	</div>
+	            <div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="incident_incidentExperiencedDate_{{$index}}"

@@ -215,21 +215,21 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstCertBody = [
         {"id": "657953", "name": "Canadian Standards Association (CSA)"},
         {"id": "657954", "name": "Underwrite Laboratories (UL) or Unlimited Liability Corporation (ULC)"},
-        {"id": "657955", "name": "Intertek"},
-        {"id": "657956", "name": "Technischer Uberwachungsverein (TUV)"},
-        {"id": "657957", "name": "Technical Standards and Safety Authority (TSSA)"},
+        {"id": "657955", "name": "Intertek (ETL)"},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)"},
         {"id": "657958", "name": "International Code Council (ICC)"},
         {"id": "657959", "name": "Others (TBD)"}
         
     ];
     
     $scope.lstCertBodyF = [
-    	{"id": "657953", "name": "Association canadienne de normalisation (CSA)"},
+    	{"id": "657953", "name": "Association canadienne de normalisation (Groupe CSA)"},
         {"id": "657954", "name": "Société à responsabilité illimitée (SRI)"},
-        {"id": "657955", "name": "Intertek"},
-        {"id": "657956", "name": "Technischer Uberwachungsverein (TUV)"},
-        {"id": "657957", "name": "Office des normes techniques et de la sécurité (TSSA)"},
-        {"id": "657958", "name": "International Code Council (ICC)"},
+        {"id": "657955", "name": "Intertek (ETL)"},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)"},
+        {"id": "657958", "name": "International Code Council (CIC)"},
         {"id": "657959", "name": "Autres (à déterminer)"}
     ];
     
@@ -371,22 +371,26 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	
     $scope.lstfireContained = [
         {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"}
+        {"id": "1502", "name": "No"},
+        {"id": "1503", "name": "Not Applicable"}
     ];
     
     $scope.lstfireContainedF = [
         {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"}
+        {"id": "1502", "name": "Non"},
+        {"id": "1503", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstpropertyDamage = [
         {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"}
+        {"id": "1502", "name": "No"},
+        {"id": "1503", "name": "Not Applicable"}
     ];
     
     $scope.lstpropertyDamageF = [
         {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"}
+        {"id": "1502", "name": "Non"},
+        {"id": "1503", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstcertMark = [
