@@ -464,14 +464,9 @@
 	   	<div class="contact">    	
 	      	    <h2>Fabrication et distribution - Section 4</h2>
 	    		<div>
-	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tout autre fabricants, distributeur canadien et les agents authorisé d’agir au nom du notifiant. Une des personne-ressource de la section 3 ou 4 doit être située au Canada.</p>
+	    			<p>Sélectionnez la personne-ressource. Fournissez le nom du fabricant comme il apparaît sur l'étiquette du produit. Fournissez également tout autre fabricants, distributeur canadien et les agents authorisé d’agir au nom du notifiant.</p>
 	    			<p>Cliquez sur le bouton « Ajouter une personne-ressource » pour ajouter une autre personne-ressource. Cliquez sur le bouton « Enlever personne-ressource » pour enlever une personne-ressource.</p>
 	    		</div>
-	           	<label for="canadaContactSize">
-	           		<span class="field-name" style="visibility:hidden;">Informations de contact</span> 
-	           	</label>
-	           	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
-		
 	    		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 		   			<div class="panel-heading"><h3 class="panel-title">Personne-ressource {{$index + 1}} </h3></div>
 		   			<div class="panel-body">

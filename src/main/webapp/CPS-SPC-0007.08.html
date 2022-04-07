@@ -453,14 +453,9 @@
  	<div class="contact"> 
     		<h2>Manufacturing and Distribution - Section 4</h2>
     		<div>
-    			<p>Select the contact. List the manufacturer as it appears on the product label. Also list any additional manufacturers, Canadian distributors and agents authorized to act on behalf of the notifier. One of the contacts in section 3 or 4 must be located in Canada.</p>
+    			<p>Select the contact. List the manufacturer as it appears on the product label. Also list any additional manufacturers, Canadian distributors and agents authorized to act on behalf of the notifier.</p>
     			<p>Click on the “Add Contact” button to add each additional contact. Click on the “Remove Contact” button to remove a contact.</p>
     		</div>
-           	<label for="canadaContactSize">
-           		<span class="field-name" style="visibility:hidden;">Contact Information</span> 
-           	</label>
-           	<input type="text" style="visibility:hidden;" id="canadaContactSize" readonly name="canadaContactSize" ng-model="canadaContactSize" min="1" />
-				
     		<div class="panel panel-primary" ng-repeat="contact in contacts.contact track by $index" on-finish-render-contacts>
 	   			<div class="panel-heading"><h3 class="panel-title">Contact {{$index + 1}} </h3></div>
 	   			<div class="panel-body">
