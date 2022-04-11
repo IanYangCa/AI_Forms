@@ -55,7 +55,7 @@
 			defTop.outerHTML = wet.builder.top({
 				cdnEnv: "prod",
 				lngLinks: [{
-					lang: "fr",
+					lang: "en",
 					href: "CPS-SPC-0009.08.html",
 					text: "English"
 				}],
@@ -394,10 +394,9 @@
 										class="form-control"
 										id="certificationMark_certificationBody_{{$index}}"
 										name="certificationMark_certificationBody_{{$index}}"
-										data-ng-model="certificationMark.certificationBody"
-										data-ng-options="obj.id as obj.name for obj in lstCertBodyF"
-										>
+										data-ng-model="certificationMark.certificationBody">
 										<option value="">Sélectionnez</option>
+										<option data-ng-repeat="obj in lstCertBodyF" value="{{obj.id}}" lang="{{obj.lang}}">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
@@ -453,7 +452,7 @@
 
     <div id="documents">
             <div id="document">
-  				<div data-common-documents-main-wcag></div>
+  				<div data-common-documents-main-wcag-fr></div>
   			</div>   
     </div>
 
@@ -714,15 +713,15 @@
 			<div class="modal-footer" style="border: 0px;">
 				<button type="button"
 					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
-					title="No" style="background: #335075">
-					No <span class="wb-inv">No</span>
+					style="background: #335075">
+					Non <span class="wb-inv">Non</span>
 				</button>
 				&nbsp;&nbsp;
 				<button type="button"
 					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
-					title="Yes" data-ng-click="confirmDelComponent()"
+					data-ng-click="confirmDelComponent()"
 					style="background: #335075">
-					Yes <span class="wb-inv">Yes</span>
+					Oui <span class="wb-inv">Oui</span>
 				</button>
 			</div>
 		</section>

@@ -213,24 +213,24 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstCertBody = [
-        {"id": "657953", "name": "Canadian Standards Association (CSA)"},
-        {"id": "657954", "name": "Underwrite Laboratories (UL) or Unlimited Liability Corporation (ULC)"},
-        {"id": "657955", "name": "Intertek (ETL)"},
-        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)"},
-        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)"},
-        {"id": "657958", "name": "International Code Council (ICC)"},
-        {"id": "657959", "name": "Others (TBD)"}
+        {"id": "657953", "name": "Canadian Standards Association (CSA)", "lang":"en"},
+        {"id": "657954", "name": "Underwrite Laboratories (UL) or Unlimited Liability Corporation (ULC)", "lang":"en"},
+        {"id": "657955", "name": "Intertek (ETL)", "lang":"en"},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"en"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"en"},
+        {"id": "657958", "name": "International Code Council (ICC)", "lang":"en"},
+        {"id": "657959", "name": "Others (TBD)", "lang":"en"}
         
     ];
     
     $scope.lstCertBodyF = [
-    	{"id": "657953", "name": "Association canadienne de normalisation (Groupe CSA)"},
-        {"id": "657954", "name": "Société à responsabilité illimitée (SRI)"},
-        {"id": "657955", "name": "Intertek (ETL)"},
-        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)"},
-        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)"},
-        {"id": "657958", "name": "International Code Council (CIC)"},
-        {"id": "657959", "name": "Autres (à déterminer)"}
+    	{"id": "657953", "name": "Association canadienne de normalisation (Groupe CSA)", "lang":"fr"},
+        {"id": "657954", "name": "Société à responsabilité illimitée (SRI)", "lang":"fr"},
+        {"id": "657955", "name": "Intertek (ETL)", "lang":"en"},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"en"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"en"},
+        {"id": "657958", "name": "International Code Council (CIC)", "lang":"en"},
+        {"id": "657959", "name": "Autres (à déterminer)", "lang":"fr"}
     ];
     
     $scope.lstDocumentTypes = [        
@@ -637,6 +637,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 			angular.element("#certificationMark_certificationBody_" + indexOfLastElement).focus();
 		}
 	});
+    
     //----------------------------END OF LISTING MARK INFORMATION---------------------------------------------------------------------------
 	
     //START OF SUBMISSION, PRODUCTLABEL AND FORM

@@ -396,10 +396,9 @@
 										class="form-control"
 										id="certificationMark_certificationBody_{{$index}}"
 										name="certificationMark_certificationBody_{{$index}}"
-										data-ng-model="certificationMark.certificationBody"
-										data-ng-options="obj.id as obj.name for obj in lstCertBody"
-										>
+										data-ng-model="certificationMark.certificationBody">
 										<option value="">Select</option>
+										<option data-ng-repeat="obj in lstCertBody" value="{{obj.id}}" lang="{{obj.lang}}">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
@@ -713,13 +712,13 @@
 				<div class="modal-footer" style="border: 0px;">
 					<button type="button"
 						class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
-						title="No" style="background: #335075">
+						style="background: #335075">
 						No <span class="wb-inv">No</span>
 					</button>
 					&nbsp;&nbsp;
 					<button type="button"
 						class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
-						title="Yes" data-ng-click="confirmDelComponent()"
+						data-ng-click="confirmDelComponent()"
 						style="background: #335075">
 						Yes <span class="wb-inv">Yes</span>
 					</button>
