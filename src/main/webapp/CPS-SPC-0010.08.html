@@ -349,7 +349,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_modelNumber"><span class="field-name">Modèle/Numéro de catalogue</span></label>
                          <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_modelNumber" name="product_modelNumber" 
-                                  data-ng-model="product.modelNumber" placeholder="" rows="1" cols="60" maxlength="50" 
+                                  data-ng-model="product.modelNumber" placeholder="" maxlength="50" 
                                   data-ng-change="copyText(product.modelNumber, 'product_modelNumber')">
                          <div class="panel panel-default visible-print">
                                <div class="panel-body">
@@ -369,7 +369,7 @@
                 <div class="col-md-6 pull-left">
                     <div class="form-group"><label for="product_dateCode"><span class="field-name">Code date de fabrication</span></label>
                          <input class="form-control word-wrap hidden-print" data-msd-elastic id="product_dateCode" name="product_dateCode" data-ng-model="product.dateCode" 
-                               placeholder="" rows="1" cols="60" maxlength="50" 
+                               placeholder="" maxlength="50" 
                                data-ng-change="copyText(product.dateCode, 'product_dateCode')">
                          <div class="panel panel-default visible-print">
                                <div class="panel-body">
@@ -403,7 +403,7 @@
 							<div class="col-md-6 pull-left" data-ng-if="certificationMark.certificationBody==657959">
 								 <div class="form-group"><label for="certificationMark_otherCertificateName_{{$index}}"><span class="field-name">Autre Organisme de certification</span></label>
 				                     <input class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_otherCertificateName_{{$index}}" name="certificationMark_otherCertificateName_{{$index}}" data-ng-model="certificationMark.otherCertificateName" 
-				                               placeholder="" rows="1" cols="60" maxlength="50">
+				                               placeholder="" maxlength="50">
 				                </div>
 							</div>
 							<div class="col-md-6 pull-left">
@@ -425,7 +425,7 @@
 			            <div class="col-md-6">
 			                <div class="form-group"><label for="certificationMark_fileNumber_{{$index}}"><span class="field-name">Numéro de dossier</span></label>
 			                     <input class="form-control word-wrap hidden-print" data-msd-elastic id="certificationMark_fileNumber_{{$index}}" name="certificationMark_fileNumber_{{$index}}" data-ng-model="certificationMark.fileNumber" 
-			                               placeholder="" rows="1" cols="60" maxlength="50">
+			                               placeholder="" maxlength="50">
 			                </div>
 			            </div>
 			            <div class="col-md-6">
@@ -468,7 +468,7 @@
 								data-msd-elastic id="submitter_organizationName"
 								name="submitter_organizationName"
 								data-ng-model="submitter.organizationName" placeholder=""
-								rows="1" cols="60" maxlength="60"
+								maxlength="60"
 								data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')"
 								required>
 							<div class="panel panel-default visible-print">
@@ -485,7 +485,7 @@
 								<input class="form-control word-wrap hidden-print"
 								data-msd-elastic id="submitter_personName"
 								name="submitter_personName" data-ng-model="submitter.personName"
-								placeholder="" rows="1" cols="60" maxlength="60"
+								placeholder="" maxlength="60"
 								data-ng-change="copyText(submitter.personName, 'submitter_personName')"
 								required>
 							<div class="panel panel-default visible-print">
@@ -502,8 +502,7 @@
 							<label for="submitter_title"><span class="field-name">Titre</span></label>
 								<input class="form-control word-wrap hidden-print"
 								data-msd-elastic id="submitter_title" name="submitter_title"
-								data-ng-model="submitter.title" placeholder="" rows="1"
-								cols="60" maxlength="60"
+								data-ng-model="submitter.title" placeholder="" maxlength="60"
 								data-ng-change="copyText(submitter.title, 'submitter_title')">
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
@@ -517,7 +516,7 @@
 							<label for="submitter_city"><span class="field-name">Ville</span></label>
 								<input class="form-control word-wrap hidden-print"
 								data-msd-elastic id="submitter_city" name="submitter_city"
-								data-ng-model="submitter.city" placeholder="" rows="1" cols="60"
+								data-ng-model="submitter.city" placeholder=""
 								maxlength="50"
 								data-ng-change="copyText(submitter.city, 'submitter_city')">
 							<div class="panel panel-default visible-print">
@@ -564,7 +563,7 @@
 									data-ng-model="submitter.otherCountry"
 									data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
 	                                           copyText(submitter.otherCountry, 'submitter_otherCountry');"
-									placeholder="" rows="1" cols="60" maxlength="50">
+									placeholder="" maxlength="50">
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
@@ -603,7 +602,7 @@
 									data-ng-model="submitter.region"
 									data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                              copyText(submitter.region, 'submitter_region');"
-									placeholder="" rows="1" cols="60" maxlength="50">
+									placeholder="" maxlength="50">
 								<div class="panel panel-default visible-print">
 									<div class="panel-body">
 										<p id="submitter_region_txt" class="visible-print">{{submitter.region}}</p>
@@ -622,8 +621,7 @@
 								<input
 								class="form-control word-wrap hidden-print emailValidation required_group"
 								data-msd-elastic id="submitter_email" name="submitter_email"
-								data-ng-model="submitter.email" placeholder="" rows="1"
-								cols="60" maxlength="50"
+								data-ng-model="submitter.email" placeholder="" maxlength="50"
 								type="email" autocomplete="email">
 							<div class="panel panel-default visible-print">
 								<div class="panel-body">
