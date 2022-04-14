@@ -1164,6 +1164,9 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
 			$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
 			$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
+			$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
+			$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
+
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
@@ -1187,7 +1190,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.title = commonCtrlLabels.title_en;
 					$scope.docTypeReminderMsg = commonCtrlLabels.docTypeReminderMsg_en;
 					
-					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
@@ -1300,7 +1302,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentType = commonCtrlLabels.documentType_fr;
 					$scope.title = commonCtrlLabels.title_fr;
 					
-					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
@@ -1598,34 +1599,34 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 			{"id": "Autre", "name": "Autre"}
 		], 
 		lstProvinces : [
-	      {"id": "Alberta", "name": "Alberta"},                
-	      {"id": "British Columbia", "name": "British Columbia"},
-	      {"id": "Manitoba", "name": "Manitoba"},
-	      {"id": "New Brunswick", "name": "New Brunswick"},
-	      {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador"},
-	      {"id": "Northwest Territories", "name": "Northwest Territories"},
-	      {"id": "Nova Scotia", "name": "Nova Scotia"},
-	      {"id": "Nunavut", "name": "Nunavut"},
-	      {"id": "Ontario", "name": "Ontario"},
-	      {"id": "Prince Edward Island", "name": "Prince Edward Island"},
-	      {"id": "Quebec", "name": "Quebec"},
-	      {"id": "Saskatchewan", "name": "Saskatchewan"},           
-	      {"id": "Yukon", "name": "Yukon"}
+	      {"id": "Alberta", "name": "Alberta", "name_f":"Alberta"},                
+	      {"id": "British Columbia", "name": "British Columbia", "name_f":"Colombie-Britannique"},
+	      {"id": "Manitoba", "name": "Manitoba", "name_f":"Manitoba"},
+	      {"id": "New Brunswick", "name": "New Brunswick", "name_f":"Nouveau-Brunswick"},
+	      {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador", "name_f":"Terre-Neuve-et-Labrador"},
+	      {"id": "Northwest Territories", "name": "Northwest Territories", "name_f":"Territoires du Nord-Ouest"},
+	      {"id": "Nova Scotia", "name": "Nova Scotia", "name_f":"Nouvelle-Écosse"},
+	      {"id": "Nunavut", "name": "Nunavut", "name_f":"Nunavut"},
+	      {"id": "Ontario", "name": "Ontario", "name_f":"Ontario"},
+	      {"id": "Prince Edward Island", "name": "Prince Edward Island", "name_f":"Île-du-Prince-Édouard"},
+	      {"id": "Quebec", "name": "Quebec", "name_f":"Québec"},
+	      {"id": "Saskatchewan", "name": "Saskatchewan", "name_f":"Saskatchewan"},           
+	      {"id": "Yukon", "name": "Yukon", "name_f":"Yukon"}
 	    ], 
       	lstProvincesF : [
-	     {"id": "Alberta", "name": "Alberta"},                
-	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique"},
-	     {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard"},
-	     {"id": "Manitoba", "name": "Manitoba"},
-	     {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick"},
-	     {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse"},
-	     {"id": "Nunavut", "name": "Nunavut"},          
-	     {"id": "Ontario", "name": "Ontario"},
-	     {"id": "Québec", "name": "Québec"},
-	     {"id": "Saskatchewan", "name": "Saskatchewan"},
-	     {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador"},
-	     {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest"},                   
-	     {"id": "Yukon", "name": "Yukon"}
+	     {"id": "Alberta", "name": "Alberta", "name_e":"Alberta"},                
+	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique", "name_e":"British Columbia"},
+	     {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard", "name_e":"Prince Edward Island"},
+	     {"id": "Manitoba", "name": "Manitoba", "name_e":"Manitoba"},
+	     {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick", "name_e":"New Brunswick"},
+	     {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse", "name_e":"Nova Scotia"},
+	     {"id": "Nunavut", "name": "Nunavut", "name_e":"Nunavut"},          
+	     {"id": "Ontario", "name": "Ontario", "name_e":"Ontario"},
+	     {"id": "Québec", "name": "Québec", "name_e":"Quebec"},
+	     {"id": "Saskatchewan", "name": "Saskatchewan", "name_e":"Saskatchewan"},
+	     {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador", "name_e":"Newfoundland and Labrador"},
+	     {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest", "name_e":"Northwest Territories"},                   
+	     {"id": "Yukon", "name": "Yukon", "name_e":"Yukon"}
 	    ], 
 	    lstStates: [
 	      {"id": "Alabama", "name": "Alabama"},                
@@ -3130,7 +3131,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		throw "not correct";
 	                                	}
 	                                }
-	                                else if(key.indexOf("country")!= -1){
+	                                else if(key.indexOf("country")!= -1 || key.indexOf("Country")!= -1){
 	                                	if(language == 'fr'){
 	                                		scope.lstCountries.forEach(function(item, index){
 	                                			if(item.id == value){
@@ -3141,6 +3142,21 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		scope.lstCountriesF.forEach(function(item, index){
 	                                			if(item.id == value){
 	                                				value = scope.lstCountries[index].id;
+	                                			}
+	                                		});
+	                                	}
+	                                }
+	                                else if(key.indexOf("province")!= -1 || key.indexOf("Province")!= -1){
+	                                	if(language == 'fr'){
+	                                		scope.lstProvinces.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstProvinces[index].name_f
+	                                			}
+	                                		});
+	                                	} else {
+	                                		scope.lstProvincesF.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstProvincesF[index].name_e;
 	                                			}
 	                                		});
 	                                	}

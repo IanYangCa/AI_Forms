@@ -223,9 +223,9 @@
                     </div>
                     <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
                         <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
-                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')"
+                                    ng-options="obj.id as obj.name for obj in lstStates">
                                 <option value="">Select State</option>
-                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                         </select>
                     </div> 
                     <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
@@ -654,9 +654,9 @@
                     </div>
                     <div ng-show="productLabel.lstCountry=='United States'"><label for="productLabel_lstState"><span class="field-name">State</span></label>
                          <select class="form-control" id="productLabel_lstState" name="productLabel_lstState" ng-model="productLabel.lstState" 
-                                 ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')">
+                                 ng-change="populateObjectProperty('productLabel.lstState', 'productLabel.provinceRegion')"
+									ng-options="obj.id as obj.name for obj in lstStates">
                                 <option value="">Select State</option>
-                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                     </div>
                     <div ng-show="productLabel.lstCountry=='Other'"><label for="productLabel_region"><span class="field-name">Region</span></label>
@@ -816,9 +816,9 @@
                      </div>
                      <div ng-show="whereGotPrdct.lstCountry=='United States'"><label for="whereGotPrdct_lstState"><span class="field-name">State</span></label>
                          <select class="form-control" id="whereGotPrdct_lstState" name="whereGotPrdct_lstState" ng-model="whereGotPrdct.lstState" 
-                                    ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')">
+                                    ng-change="populateObjectProperty('whereGotPrdct.lstState', 'whereGotPrdct.provinceRegion')"
+									ng-options="obj.id as obj.name for obj in lstStates">
                                 <option value="">Select State</option>
-                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
                           </select>
                       </div>
                       <div ng-show="whereGotPrdct.lstCountry=='Other'"><label for="whereGotPrdct_region"><span class="field-name">Region</span></label>
