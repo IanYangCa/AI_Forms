@@ -460,3 +460,7 @@ html {
 .radar-text-align-left {
 	text-align: left;
 }
+.browse-button-wcag {
+	inline-size: 100%;
+    overflow-wrap: break-word;
+}
