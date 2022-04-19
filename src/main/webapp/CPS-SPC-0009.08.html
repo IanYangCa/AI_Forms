@@ -305,17 +305,36 @@
             <br>
              <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name">Incident Details</span> <strong class="required">(required)</strong></label><br>
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name" id="concatenate-labels" tabindex="=-1">Incident Details</span> <strong class="required">(required)</strong></label><br>
                     	<textarea class="form-control word-wrap hidden-print" 
-                    				data-msd-elastic id="incident_incidentDescription" 
+                    				id="incident_incidentDescription" 
                     				name="incident_incidentDescription" 
-                    				data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
-                    	         	placeholder="" 
-                    	         	aria-multiline="true" rows="5" cols="150" maxlength="2000" 
-                    	         	data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')"
-                    	         	>
+                    				data-ng-model="incident.incidentDescription" data-ng-trim="false" 
+                    				required  data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')"
+                    	         	onblur="this.value = this.value.trim()"
+                    	         	aria-multiline="true" rows="5" cols="150" maxlength="2000" aria-labelledby='characterRemaining' >
                     	</textarea>
+						<textarea class="form-control word-wrap hidden-print"
+							id="incident_incidentDescription_{{$index}}"
+							name="incident_incidentDescription_{{$index}}"
+							data-ng-model="person.incidentDescription" data-ng-trim="false"
+							required data-custom-autofocus data-ng-disabled="isAutoFill" 
+							onblur="this.value = this.value.trim()"
+							aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
+                        </textarea>
+
                     	<div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
+						<div id="characterRemaining" aria-hidden="true">
+							<small id="incidentDescription_alert" aria-hidden="true">You have <span>{{2000-incident.incidentDescription.length}}</span> characters of 2000 left</small>
+							<div  data-ng-if="(2000-incident.incidentDescription.length > 497 && 2000-incident.incidentDescription.length <= 500)
+												|| (2000-incident.incidentDescription.length > 297 && 2000-incident.incidentDescription.length <= 300)
+												|| (2000-incident.incidentDescription.length > 97 && 2000-incident.incidentDescription.length <= 100)
+												|| (2000-incident.incidentDescription.length < 10)">
+								<div role="alert" id="incidentDescription_alert_alert1" class="sr-only">you have {{2000-incident.incidentDescription.length}} characters of 2000 left</div>
+							</div>
+							<div role="alert" id="incidentDescription_alert_alert2" class="sr-only" data-ng-if="incident.incidentDescription.length >= 2000">you have 0 characters of 2000 left</div>
+
+                    	
                		    <div class="panel panel-default visible-print">
                              <div class="panel-body"> 
                                   <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
@@ -763,6 +782,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
     validateEmail('emailValidation', language);
 	validatePhone('phoneValidation', language);
+	$('#characterRemaining').attr('aria-hidden', false);
 });
 $( "textarea" ).keyup(function() {
     var val = $(this).val();
