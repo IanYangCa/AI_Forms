@@ -1166,7 +1166,8 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
 			$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 			$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
-
+			$scope.lstEngFraCa=commonCtrlDropDownListValues.lstEngFraCa;
+			$scope.lstEngFraUS=commonCtrlDropDownListValues.lstEngFraUS;
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
@@ -1752,7 +1753,75 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	   lstAgeRangeF:[
 	   {"id": "1", "name": "2 ans et moins"},                
 	   {"id": "2", "name": "Plus de 2 ans"}
-	   ]
+	   ],
+	   lstEngFraCa: [
+		   {"en": "Alberta",                   "fr": "Alberta"},                
+		   {"en": "British Columbia",          "fr": "Colombie-Britannique"},
+		   {"en": "Manitoba",                  "fr": "Manitoba"},
+		   {"en": "New Brunswick",             "fr": "Nouveau-Brunswick"},
+		   {"en": "Newfoundland and Labrador", "fr": "Terre-Neuve-et-Labrador"},
+		   {"en": "Northwest Territories",     "fr": "Territoires du Nord-Ouest"},
+		   {"en": "Nova Scotia",               "fr": "Nouvelle-Écosse"},
+		   {"en": "Nunavut",                   "fr": "Nunavut"},
+		   {"en": "Ontario",                   "fr": "Ontario"},
+		   {"en": "Prince Edward Island",      "fr": "Île-du-Prince-Édouard"},
+		   {"en": "Quebec",                    "fr": "Québec"},
+		   {"en": "Saskatchewan",              "fr": "Saskatchewan"},           
+		   {"en": "Yukon",                     "fr": "Yukon"}
+		   ],
+	  lstEngFraUS: [
+		  {"en": "Alabama",              "fr": "Alabama"},                
+		  {"en": "Alaska",               "fr": "Alaska"},
+		  {"en": "Arizona",              "fr": "Arizona"},	      
+		  {"en": "Arkansas",             "fr": "Arkansas"},
+		  {"en": "California",           "fr": "Californie"},
+		  {"en": "Colorado",             "fr": "Colorado"},
+		  {"en": "Connecticut",          "fr": "Connecticut"},
+		  {"en": "Delaware",             "fr": "Delaware"},
+		  {"en": "District of Columbia", "fr": "District de Colombie"},
+		  {"en": "Florida",              "fr": "Floride"},
+		  {"en": "Georgia",              "fr": "Géorgie"},
+		  {"en": "Hawaii",               "fr": "Hawaii"},
+		  {"en": "Idaho",                "fr": "Idaho"},
+		  {"en": "Illinois",             "fr": "Illinois"},           
+		  {"en": "Indiana",              "fr": "Indiana"},
+		  {"en": "Iowa",                 "fr": "Iowa"},
+		  {"en": "Kansas",               "fr": "Kansas"},
+		  {"en": "Kentucky",             "fr": "Kentucky"},
+		  {"en": "Louisiana",            "fr": "Louisiane"},
+		  {"en": "Maine",                "fr": "Maine"},
+		  {"en": "Maryland",             "fr": "Maryland"},
+		  {"en": "Massachusetts",        "fr": "Massachusetts"},
+		  {"en": "Michigan",             "fr": "Michigan"},
+		  {"en": "Minnesota",            "fr": "Minnesota"},
+		  {"en": "Mississippi",          "fr": "Mississippi"},
+		  {"en": "Missouri",             "fr": "Missouri"},
+		  {"en": "Montana",              "fr": "Montana"},
+		  {"en": "Nebraska",             "fr": "Nebraska"},
+		  {"en": "Nevada",               "fr": "Nevada"},
+		  {"en": "New Hampshire",        "fr": "New Hampshire"},
+		  {"en": "New Jersey",           "fr": "New Jersey"},           
+		  {"en": "New Mexico",           "fr": "Nouveau-Mexique"},
+		  {"en": "New York",             "fr": "New York"},
+		  {"en": "North Carolina",       "fr": "Caroline du Nord"},
+		  {"en": "North Dakota",         "fr": "Dakota du Nord"},
+		  {"en": "Ohio",                 "fr": "Ohio"},
+		  {"en": "Oklahoma",             "fr": "Oklahoma"},
+		  {"en": "Oregon",               "fr": "Oregon"},
+		  {"en": "Pennsylvania",         "fr": "Pennsylvanie"},
+		  {"en": "Rhode Island",         "fr": "Rhode Island"},
+		  {"en": "South Carolina",       "fr": "Caroline du Sud"},
+		  {"en": "South Dakota",         "fr": "South Dakota"},
+		  {"en": "Tennessee",            "fr": "Tennessee"},
+		  {"en": "Texas",                "fr": "Texas"},
+		  {"en": "Utah",                 "fr": "Utah"},
+		  {"en": "Vermont",              "fr": "Vermont"},
+		  {"en": "Virginia",             "fr": "Virginie"},
+		  {"en": "Washington",           "fr": "Washington"},
+		  {"en": "West Virginia",        "fr": "Virginie-Occidentale"},
+		  {"en": "Wisconsin",            "fr": "Wisconsin"},
+		  {"en": "Wyoming",              "fr": "Wyoming"}
+		  ]
 	};
 });
 
@@ -3570,76 +3639,16 @@ var formList = {
 };
 
 function findCompatibleFormList(formIdentificationId){
-	
-//	var formList = [
-//		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-//		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-//		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-//		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-//		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-//		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
-//		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-//		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-//		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-//	    
-//	 ]
-
-//	var formCompatibilityList = formList;
-//
-//	var formFound = null; 
-
-//	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
-//		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
-//			return formCompatibilityList[i];
-//		}
-//	}
-	
-//	return formFound;
 	return formList[formIdentificationId];
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
-	
-//	var formFound = findCompatibleFormList(currentFormIdentifierId);
-//	
-//	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
-//		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
-//			return true;
-//		}
-//	}
-//	return false;
 	return currentFormIdentifierId === loadedFormIdentifierId || formList[currentFormIdentifierId]['compatibleForm'] === loadedFormIdentifierId;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
-
-//	var formName = "";
-//	
-//	var currentForm = findCompatibleFormList(currentFormIdentifierId);
-//
-//	formName = "'" + currentForm['formName'] + "'";
-//	
-//	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
-//		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-//		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
-//	}
-//	
-//	return formName;
 
 	var currentForm = formList[currentFormIdentifierId];
 	var compatibleForm = formList[currentForm['compatibleForm']];
