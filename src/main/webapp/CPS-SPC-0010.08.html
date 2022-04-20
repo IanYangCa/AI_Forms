@@ -772,6 +772,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
     validateEmail('emailValidation', language);
 	validatePhone('phoneValidation', language);
+	$('#characterRemaining').attr('aria-hidden', false);
 });
 $( "textarea" ).keyup(function() {
     var val = $(this).val();
