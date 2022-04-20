@@ -314,15 +314,6 @@
                     	         	onblur="this.value = this.value.trim()"
                     	         	aria-multiline="true" rows="5" cols="150" maxlength="2000" aria-labelledby='characterRemaining' >
                     	</textarea>
-						<textarea class="form-control word-wrap hidden-print"
-							id="incident_incidentDescription_{{$index}}"
-							name="incident_incidentDescription_{{$index}}"
-							data-ng-model="person.incidentDescription" data-ng-trim="false"
-							required data-custom-autofocus data-ng-disabled="isAutoFill" 
-							onblur="this.value = this.value.trim()"
-							aria-multiline="true" rows="5" cols="150" maxlength="2000"  aria-describedby="characterRemaining_{{$index}}">
-                        </textarea>
-
                     	<div id="characterRemaining"><small>Characters remaining: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
 						<div id="characterRemaining" aria-hidden="true">
 							<small id="incidentDescription_alert" aria-hidden="true">You have <span>{{2000-incident.incidentDescription.length}}</span> characters of 2000 left</small>
