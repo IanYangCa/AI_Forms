@@ -304,22 +304,30 @@
             <br>
              <div class="row">
                  <div class="col-sm-10">
-                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name" id="concatenate-labels" tabindex="=-1">Détails de l’incident</span> <strong class="required">(obligatoire)</strong></label><br>
+                    <div class="form-group"><label for="incident_incidentDescription" class="required"><span class="field-name" id="concatenate-labels" tabindex="=-1">Détails de l’incident (maximum : 2000 caractères)</span> <strong class="required">(obligatoire)</strong></label><br>
                     	<textarea class="form-control word-wrap hidden-print" 
-                    			 data-msd-elastic id="incident_incidentDescription" 
-                    			 name="incident_incidentDescription" 
-                    			 data-ng-model="incident.incidentDescription" data-ng-trim="false" required 
-                    	         placeholder="" 
-                    	         aria-multiline="true" rows="5" cols="150" maxlength="2000" 
-                    	         data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')"
-                    	         aria-labelledby='concatenate-labels incident_incidentDescription characterRemaining' >
+                    				id="incident_incidentDescription" 
+                    				name="incident_incidentDescription" 
+                    				data-ng-model="incident.incidentDescription" data-ng-trim="false" 
+                    				required  data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')"
+                    	         	onblur="this.value = this.value.trim()"
+                    	         	aria-multiline="true" rows="5" cols="150" maxlength="2000" aria-describedby='characterRemaining' >
                     	</textarea>
-                    	<div id="characterRemaining"><small>caractères restants: <span>{{2000-incident.incidentDescription.length}}</span></small></div>
-               		    <div class="panel panel-default visible-print">
-                             <div class="panel-body"> 
-                                  <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
-                             </div>
-                   	    </div>
+						<div id="characterRemaining" aria-hidden="true">
+							<small id="incidentDescription_alert" aria-hidden="true">Caractères restants : <span>{{2000-affectedPerson.incidentDescription.length}}</span> sur 2000</small>
+							<div  data-ng-if="(2000-incident.incidentDescription.length > 497 && 2000-incident.incidentDescription.length <= 500)
+												|| (2000-incident.incidentDescription.length > 297 && 2000-incident.incidentDescription.length <= 300)
+												|| (2000-incident.incidentDescription.length > 97 && 2000-incident.incidentDescription.length <= 100)
+												|| (2000-incident.incidentDescription.length < 10)">
+								<div role="alert" id="incidentDescription_alert_alert1" class="sr-only">Caractères restants : {{2000-affectedPerson.incidentDescription.length}} sur 2000</div>
+							</div>
+							<div role="alert" id="incidentDescription_alert_alert2" class="sr-only" data-ng-if="incident.incidentDescription.length >= 2000">you have 0 characters of 2000 left</div>
+	               		    <div class="panel panel-default visible-print">
+	                             <div class="panel-body"> 
+	                                  <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
+	                             </div>
+	                   	    </div>
+               			</div>               		
                		</div>
                	</div>
             </div>

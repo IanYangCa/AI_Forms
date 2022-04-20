@@ -323,14 +323,12 @@
 								<div role="alert" id="incidentDescription_alert_alert1" class="sr-only">you have {{2000-incident.incidentDescription.length}} characters of 2000 left</div>
 							</div>
 							<div role="alert" id="incidentDescription_alert_alert2" class="sr-only" data-ng-if="incident.incidentDescription.length >= 2000">you have 0 characters of 2000 left</div>
-
-                    	
-               		    <div class="panel panel-default visible-print">
-                             <div class="panel-body"> 
-                                  <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
-                             </div>
-                   	    </div>
-               		</div>
+	               		    <div class="panel panel-default visible-print">
+	                             <div class="panel-body"> 
+	                                  <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>                               	 
+	                             </div>
+	                   	    </div>
+               			</div>
                	</div>
             </div>
     </div>
@@ -762,7 +760,7 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'An email or telephone number is required.');
+    //validateGroup('required_group', 'An email or telephone number is required.');
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
 	validateMaxDate('maxDate', 'This date cannot be in the future');
     validateWhereGotPrdctContactContext("This field is required when this section is completed.");
