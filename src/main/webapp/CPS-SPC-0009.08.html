@@ -760,7 +760,6 @@
 <script src="js/elastic/elastic.js"></script>
 <script>
 $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-    validateGroup('required_group', 'An email or telephone number is required.');
     validateCaseNumber('report_caseNo', 'Wrong format for this field. Use this format: ex. 2014-000001.');
 	validateMaxDate('maxDate', 'This date cannot be in the future');
     validateWhereGotPrdctContactContext("This field is required when this section is completed.");
@@ -768,8 +767,9 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberYearCPS('age_validation_year_CPS',language);
     validateNumberMonth('age_validation_month_CPS',language);
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
-    //validateEmail('emailValidation', language);
-	//validatePhone('phoneValidation', language);
+    validateGroup('required_group', 'An email or telephone number is required.');
+    validateEmail('emailValidation', language);
+	validatePhone('phoneValidation', language);
 	$('#characterRemaining').attr('aria-hidden', false);
 });
 $( "textarea" ).keyup(function() {
