@@ -3886,14 +3886,14 @@ function validateNumberDecimalsIngredLimit(groupClassName, language) {
 // Validate that at least field in a group is required.
 function validateGroup(groupClassName, errorMessage) {
 
-	$("." + groupClassName).each(function () {	
+//	$("." + groupClassName).each(function () {	
         $(this).rules('add', {
             require_from_group: [1, "." + groupClassName],
             messages: {
                 require_from_group: errorMessage
             }        	
         });
-    });
+//    });
 }
 
 //JQuery validation function.
