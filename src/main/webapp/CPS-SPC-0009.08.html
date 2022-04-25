@@ -767,7 +767,22 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
     validateNumberYearCPS('age_validation_year_CPS',language);
     validateNumberMonth('age_validation_month_CPS',language);
     validateNumberAffectedPersons('numAffectedPers_validation_CPS',language);
-    validateGroup('required_group', 'An email or telephone number is required.');
+    /* validateGroup('required_group', 'An email or telephone number is required.'); */
+    $("#submitter_email").rules("add", {
+            require_from_group: [1, ".required_group"],
+            messages: {
+                require_from_group: 'An email or telephone number is required.'
+            }        	
+        });
+    $("#submitter_telephoneNumber").rules("add", {
+        require_from_group: [1, ".required_group"],
+        messages: {
+            require_from_group: 'An email or telephone number is required.'
+        }        	
+    });
+
+    
+    
     validateEmail('emailValidation', language);
 	validatePhone('phoneValidation', language);
 	$('#characterRemaining').attr('aria-hidden', false);
