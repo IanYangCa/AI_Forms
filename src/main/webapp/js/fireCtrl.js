@@ -224,13 +224,13 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstCertBodyF = [
-    	{"id": "657953", "name": "Association canadienne de normalisation (Groupe CSA)", "lang":"fr"},
-        {"id": "657954", "name": "Société à responsabilité illimitée (SRI)", "lang":"fr"},
+    	{"id": "657953", "name": "Association canadienne de normalisation (Groupe CSA)", "lang":""},
+        {"id": "657954", "name": "Société à responsabilité illimitée (SRI)", "lang":""},
         {"id": "657955", "name": "Intertek (ETL)", "lang":"en"},
-        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"en"},
-        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"en"},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"de"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"de"},
         {"id": "657958", "name": "International Code Council (CIC)", "lang":"en"},
-        {"id": "657959", "name": "Autres (à déterminer)", "lang":"fr"}
+        {"id": "657959", "name": "Autres (à déterminer)", "lang":""}
     ];
     
     $scope.lstDocumentTypes = [        
