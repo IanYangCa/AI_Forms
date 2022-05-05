@@ -213,13 +213,13 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     ];
     
     $scope.lstCertBody = [
-        {"id": "657953", "name": "Canadian Standards Association (CSA)", "lang":"en"},
-        {"id": "657954", "name": "Underwrite Laboratories (UL) or Unlimited Liability Corporation (ULC)", "lang":"en"},
-        {"id": "657955", "name": "Intertek (ETL)", "lang":"en"},
-        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"en"},
-        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"en"},
-        {"id": "657958", "name": "International Code Council (ICC)", "lang":"en"},
-        {"id": "657959", "name": "Others (TBD)", "lang":"en"}
+        {"id": "657953", "name": "Canadian Standards Association (CSA)", "lang":""},
+        {"id": "657954", "name": "Underwrite Laboratories (UL) or Unlimited Liability Corporation (ULC)", "lang":""},
+        {"id": "657955", "name": "Intertek (ETL)", "lang":""},
+        {"id": "657956", "name": "TUV Sud (Technischer Uberwachungsverein)", "lang":"de"},
+        {"id": "657957", "name": "TUV Rheinland (Technischer Uberwachungsverein)", "lang":"de"},
+        {"id": "657958", "name": "International Code Council (ICC)", "lang":""},
+        {"id": "657959", "name": "Others (TBD)", "lang":""}
         
     ];
     

@@ -144,7 +144,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6">
+					<div class="col-md-12">
 						<div class="form-group">
 							<label for="incident_incidentNature_{{$index}}"
 								><span class="field-name">Nature de l’incident</span></label> <select
@@ -560,9 +560,9 @@
 					</div>
 				</div>
 				<div class="row">
-					<div class="col-md-6 pull-left" data-ng-show="submitter.lstCountry=='Autre'">
+					<div class="col-md-6">
 						<div class="form-group">
-							<div>
+							<div data-ng-show="submitter.lstCountry=='Autre'">
 								<label for="submitter_otherCountry"><span
 									class="field-name">Autre pays</span></label>
 									<input class="form-control word-wrap hidden-print"
@@ -580,7 +580,7 @@
 							</div>
 						</div>
 					</div>
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12">
 						<div class="form-group">
 							<div data-ng-show="submitter.lstCountry=='Canada'">
 								<label for="submitter_lstProvince"><span
