@@ -185,7 +185,7 @@
 	                    </div>
 	            	</div>
 				</div>
-				<div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
+				<!-- <div class="row" data-ng-if="incident.injuryType==655987 || incident.injuryType==655989 || incident.injuryType==655991">
 					<div class="col-md-12 pull-left">
 						<fieldset class="checkboxFieldset">
 							<legend>
@@ -234,7 +234,7 @@
 							</div>
 						</fieldset>
 					</div>
-				</div>
+				</div> -->
 				<br />
 				<div class="row">
 					<div class="col-md-6 pull-left">
@@ -259,6 +259,7 @@
 									value="{{obj.id}}">&nbsp;<label for="incident_PropertyDamage_{{$index}}">{{obj.name}}</label>
 							</div>
 						</fieldset>
+						<br>
 						<div class="row" data-ng-if="incident.propertyDamage==1501">
 							<div class="col-md-6 pull-left" >
 	                    		<div class="form-group"><label for="incident_estimatedLoss_{{$index}}"><span class="field-name">Perte estimée</span></label>
@@ -338,11 +339,11 @@
             <div class="row">
 					<div class="col-md-12 pull-left">
 						<div class="form-group">
-							<label for="product_productType" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><input
+							<label for="product_productBrandName" class="required"><span class="field-name">Type de produit impliqué ou source d’inflammation</span> <strong class="required">(obligatoire)</strong></label><input
 								class="form-control"
-								id="product_productType"
-								name="product_productType"
-								data-ng-model="product.productType"
+								id="product_productBrandName"
+								name="product_productBrandName"
+								data-ng-model="product.productBrandName"
 								placeholder="" maxlength="50" required>
 						</div>
 					</div>
@@ -554,7 +555,7 @@
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                         resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<option value="">Sélectionnez un pays</option>
-								<option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstCountriesF" ng-selected="$first" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -582,7 +583,7 @@
 					</div>
 					<div class="col-md-12">
 						<div class="form-group">
-							<div data-ng-show="submitter.lstCountry=='Canada'">
+							<div data-ng-hide="submitter.lstCountry=='États-Unis' || submitter.lstCountry=='Autre' || submitter.lstCountry==''">
 								<label for="submitter_lstProvince"><span
 									class="field-name">Province</span></label> <select class="form-control"
 									id="submitter_lstProvince" name="submitter_lstProvince"

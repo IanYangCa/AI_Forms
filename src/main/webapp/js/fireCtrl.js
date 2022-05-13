@@ -139,18 +139,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "546577", "name": "Autre/Non répertorié, veuillez décrire le produit"}		
     ];
     
-    $scope.lstSex = [
-        {"id": "52392", "name": "Female"},
-        {"id": "52393", "name": "Male"},
-		{"id": "616902", "name": "Other"}
-    ];
-    
-    $scope.lstSexF = [
-        {"id": "52392", "name": "Femme"},
-        {"id": "52393", "name": "Homme"},
-		{"id": "616902", "name": "Autre"}
-    ];
-    
     $scope.lstIncidentNature = [
         {"id": "655976", "name": "Fire"},
         {"id": "655977", "name": "Smoke"},
@@ -179,19 +167,18 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	
     $scope.lstCivilianInjury = [
         {"id": "655987", "name": "Death"},
-        {"id": "655989", "name": "Serious - hospitalized and/or work absence"},
-        {"id": "655990", "name": "Minor - no hospitalization or work absence"},
-        {"id": "655991", "name": "Unknown"},
-        {"id": "655992", "name": "None"}
+        {"id": "655989", "name": "None"},
+        {"id": "655991", "name": "Minor - no hospitalization or work absence"},
+        {"id": "655988", "name": "Serious - hospitalized and/or work absence"},
+        {"id": "655990", "name": "Unknown"}  
     ];
 
     $scope.lstCivilianInjuryF = [
     	{"id": "655987", "name": "Décès"},
-        {"id": "655989", "name": "Blessure"},
-        {"id": "655990", "name": "Blessure grave"},
-        {"id": "655991", "name": "Inconnue"},
-        {"id": "655992", "name": "Aucune"}
-        
+    	{"id": "655989", "name": "Aucune"},
+        {"id": "655991", "name": "Blessure"},
+        {"id": "655988", "name": "Blessure grave"},
+        {"id": "655990", "name": "Inconnue"}   
     ];
     
     $scope.lstSecuredBy = [
@@ -200,7 +187,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "656955", "name": "Insurance Investigator"},
         {"id": "656956", "name": "Insurance Comp./Adjuster"},
         {"id": "656957", "name": "Police"},
-        {"id": "656958", "name": "Other"}
+        {"id": "51769", "name": "Other"}
     ];
     
     $scope.lstSecuredByF = [
@@ -209,7 +196,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "656955", "name": "Enquêteur de l’assurance"},
         {"id": "656956", "name": "Compagnie d’assurance/expert"},
         {"id": "656957", "name": "Police"},
-        {"id": "656958", "name": "Autre"}
+        {"id": "51769", "name": "Autre"}
     ];
     
     $scope.lstCertBody = [
@@ -292,7 +279,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "657984", "name": "Documentation"}
     ];
     
-    $scope.ageRanges=[
+/*    $scope.ageRanges=[
 		 {'text':'Infant (0-2)','id':'655993', 'isSelected':false},
 		 {'text':'Children (3- 11 years of age)','id':'655994', 'isSelected':false},
 		 {'text':'Youth (12-17 years of age)','id':'655995', 'isSelected':false},
@@ -327,47 +314,9 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 		 {'text':'Inhalation de fumée — Asphyxie/condition respiratoire','id':'656950', 'isSelected':false},
 		 {'text':'Plaies — Coupure/lacération/perforation','id':'562890', 'isSelected':false},
 		 {'text':'Intoxication au monoxyde de carbone','id':'656952', 'isSelected':false},
-		 {'text':'Autre/Non répertorié','id':'562896', 'isSelected':false}];
+		 {'text':'Autre/Non répertorié','id':'562896', 'isSelected':false}];*/
    
     // Industry
-    
-    
-    $scope.lstReportPurposes = [
-	    {"id": "545623", "name": "14(2) - Information regarding incident (Section 7 not required)"},
-        {"id": "545624", "name": "14(3) - Manufacturer/Importer report (Section 7 required)"},
-        {"id": "545627", "name": "Notification - evaluated as not an incident"}	    
-    ];
-	
-    
-	$scope.lstReportPurposesF = [
-	    {"id": "545623", "name": "14(2) - Renseignements concernant un incident (section 7 n'est pas nécessaire)"},
-        {"id": "545624", "name": "14(3) - Fabricant - importateur seulement : rapport (section 7 est requise)"},
-        {"id": "545627", "name": "Déclaration - non-considéré comme un incident"}
-	];
-    
-    $scope.lstProductFromWhom = [
-        {"id": "51748", "name": "Distributor"},
-        {"id": "51749", "name": "Importer"},
-        {"id": "51751", "name": "Manufacturer"},
-        {"id": "51747", "name": "Retailer"}
-    ];
-    
-    $scope.lstProductFromWhomF = [
-        {"id": "51747", "name": "Détaillant"},
-        {"id": "51748", "name": "Distributeur"},
-        {"id": "51751", "name": "Fabricant"},
-        {"id": "51749", "name": "Importateur"}
-    ];
-    
-    $scope.lstcbiClaim = [
-        {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"}
-    ];
-	
-    $scope.lstcbiClaimF = [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"}
-    ]; 
 	
     $scope.lstfireContained = [
         {"id": "1501", "name": "Yes"},
@@ -425,24 +374,6 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "51748", "name": "Distributeur"},
         {"id": "51751", "name": "Fabricant"},
         {"id": "51749", "name": "Importateur"}
-    ];
-    
-    $scope.lstHowAwares = [
-        {"id": "1182", "name": "Direct Experience"},
-        {"id": "1183", "name": "Consumer Report"},
-        {"id": "1184", "name": "Trade Report"},
-        {"id": "1185", "name": "Internal Testing"},
-        {"id": "1186", "name": "Health Canada Notice"},
-        {"id": "1187", "name": "Other"}
-    ];
-    
-    $scope.lstHowAwaresF = [
-        {"id": "1186", "name": "Avis de Santé Canada"},
-        {"id": "1182", "name": "Expérience directe"}, 
-        {"id": "1185", "name": "Essais internes"},
-        {"id": "1183", "name": "Rapports de consommateur"},
-        {"id": "1184", "name": "Rapports commerciaux"},
-        {"id": "1187", "name": "Autre"}
     ];
 	//----------------------------END OF FORM INCIDENT FOR INDUSTRY AND CONSUMER---------------------------------------------------------------------------
     
