@@ -321,25 +321,25 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstfireContained = [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"},
-        {"id": "1503", "name": "Not Applicable"}
+        {"id": "662952", "name": "Not Applicable"}
     ];
     
     $scope.lstfireContainedF = [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"},
-        {"id": "1503", "name": "Ne s'applique pas"}
+        {"id": "662952", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstpropertyDamage = [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"},
-        {"id": "1503", "name": "Not Applicable"}
+        {"id": "662958", "name": "Not Applicable"}
     ];
     
     $scope.lstpropertyDamageF = [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"},
-        {"id": "1503", "name": "Ne s'applique pas"}
+        {"id": "662958", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstcertMark = [
