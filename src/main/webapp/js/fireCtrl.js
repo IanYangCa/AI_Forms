@@ -333,7 +333,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     $scope.lstpropertyDamage = [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"},
-        {"id": "662958", "name": "Not Applicable"}
+        {"id": "662956", "name": "Not Applicable"}
     ];
     
     $scope.lstpropertyDamageF = [
