@@ -55,8 +55,8 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.formTitle="Consumer incident reporting form";
 					$scope.submitTitleInsertVal="How to submit your Incident Report for Consumer"; //prodigy
 					$scope.sectionNumber="- Section 9";
-					$scope.uploadSideBtnMsg="Incident Report for Consumer";
-					$scope.howToViewFormHeader="Steps to upload a saved .hcxs consumer report";
+					$scope.uploadSideBtnMsg=" Consumer incident reporting form";
+					$scope.howToViewFormHeader="Steps to upload a saved .hcxs consumer incident reporting form";
 					$scope.howToSaveFormHeader="Saving your Incident Report for Consumer information";
 					$scope.saveViewMainTitle1="Save a copy of your report";
 					$scope.saveViewMainTitle2="How to view/edit your previous Incident Report for Consumer"; //prodigy
@@ -78,7 +78,6 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> • The file selected might be damaged<br> • You selected an Information file that is not an " + $scope.uploadSideBtnMsg + ". Please ensure the file selected is for online form with Form Identifier " +  $scope.formIdentifierVal + ".";
 				    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Choose file/Browse" button.';
 				    $scope.title="Title";
-				    $scope.documentInstructions = "Uploaded files must not be larger than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 					$scope.deleteComponentTitle = "Delete";
 					$scope.alertCloseBtn = "OK";
 					$scope.alertCloseBtnDesc = "Close window";
@@ -87,13 +86,15 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.submitMsg = "Do you want to submit your report?";
 					$scope.fileUploadButtonText = "Choose File";
 					$scope.noFileChosen = "No file chosen";
+					$scope.pdfFileName = "Consumer Incident Report_Case Number ";
+				    $scope.documentInstructions = "Uploaded files must be smaller than 70Mb. We do not accept some file formats, such as .zip and .exe. If you cannot to upload a file, please complete the form and e-mail us your files. Be sure to include the case or submission number. E-mail:";
 				}
 				else if(language=="fr")
 				{
-					$scope.formTitle="Formulaire de rapport d’incident concernant un produit de consommation";
+					$scope.formTitle="Formulaire de rapport d’incident pour les consommateurs";
 					$scope.submitTitleInsertVal="Comment soumettre votre Rapport d\'incident pour consommateur - Section 9";
-					$scope.uploadSideBtnMsg="Rapport d\'incident pour consommateur";
-					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident concernant un produit de consommation sauvegardé au format .hcxs";
+					$scope.uploadSideBtnMsg="Formulaire de rapport d’incident pour les consommateur";
+					$scope.howToViewFormHeader="Étapes à suivre pour télécharger un rapport d’incident pour les consommateurs sauvegardé au format .hcxs";
 					$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour consommateur";
 					$scope.saveViewMainTitle1='Comment sauvegarder votre Rapport d\'incident pour consommateur - Section 10';
 					$scope.saveViewMainTitle2='Comment consulter ou modifier un Rapport d\'incident pour consommateur préalablement sauvegardé - Section 11';
@@ -117,7 +118,6 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 				    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 				     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Choisir un fichier/Parcourir »";
 				    $scope.title="Titre";
-				    $scope.documentInstructions = "Les fichiers téléchargés ne doivent pas dépasser 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 						$scope.deleteComponentTitle = "Supprimer";
 					$scope.alertCloseBtn = "D'accord";
 					$scope.alertCloseBtnDesc = "Fermer la fenêtre";
@@ -126,9 +126,11 @@ formApp.directive('setTextConsumProd2', function (commonCtrlMessages) {
 					$scope.selectProgramText= "Select Document Type";
 					$scope.deletePersonMsgF = "Personne";
 					$scope.submitTitle = "Soumettre le rapport";
-					$scope.submitMsg = "Voulez-vous présenter votre rapport ?";
+					$scope.submitMsg = "Voulez-vous soumettre votre rapport?";
 					$scope.chooseFileUpload="Choisir fichier";
 					$scope.noFileChosen = "Aucun fichier choisi";
+					$scope.pdfFileName = "Rapport d’incident pour les consommateurs_Numéro de cas ";
+				    $scope.documentInstructions = "Les fichiers téléchargés doivent être moins de 70 Mo. Nous n'acceptons pas certains formats de fichiers, tels que .zip et .exe. Si vous ne parvenez pas à télécharger un fichier, veuillez remplir le formulaire et envoyez-nous vos fichiers par courriel. N'oubliez pas d'inclure le numéro de dossier ou de soumission. Courriel:"
 
 				}
 			}
@@ -142,18 +144,6 @@ formApp.directive('commonDocumentsMainPanelBodyPrdgy',function()
 		{
 			return{templateUrl:'formTemplates/DocumentsMain_PanelBodyPrdgy.html'};
 		});
-formApp.directive('onFinishRenderAffectedPersons', function ($timeout) {
-    return {
-    	restrict: 'A',
-    	link: function (scope, element, attr) {
-    		if (scope.$last === true) {
-    			$timeout(function () {
-    				scope.$emit('ngRepeatFinishedAffectedPersons', [scope.$index]);
-    			});
-    		}
-    	}
-    }
-});
 
 formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$timeout', '$document', 'commonCtrlMethods', 
 	function ($scope, $upload, $filter, $http, $timeout, $document, commonCtrlMethods) {
@@ -229,9 +219,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 		{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'}, {'name':'fileSize'}]},
 		{'section': 'admin', 'fields': [{'name': 'submitOption'}]}];
-	$scope.exportExclusionsPDF = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
+	$scope.exportExclusionsPDF = [
+		{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'}, {'name': 'region'}]}, 
 		{'section': 'report', 'fields': [{'name': 'start'}]}, 
-		{'section': 'affectedPersons.affectedPerson','fields': [{'name': 'ageYrs'}, {'name': 'ageMths_temp'}]}, 
 		{'section': 'productLabel', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
 		{'section': 'whereGotPrdct', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]},
 		{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'date'}, {'name':'formEnvironment'}]},
@@ -294,7 +284,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.lstInjuryF = [
 		{"id":"52138", "name":"Ecchymose"},
 		{"id":"52139", "name":"Brûlure"},
-		{"id":"52141", "name":"Coupe"},
+		{"id":"52141", "name":"Coupure"},
 		{"id":"511050", "name":"Irritation ou réaction allergique"},
 		{"id":"52153", "name":"Empoisonnement"},
 		{"id":"52158", "name":"Autre"},
@@ -315,7 +305,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "52303", "name": "Médecin de famille"},
 		{"id": "52300", "name": "Premiers soins ou médicaments en vente libre"},
 		{"id": "52304", "name": "Service d’urgence"},
-		{"id": "52305", "name": "Hospitalisation"},
+		{"id": "52305", "name": "Admission à l'hôpital"},
 		{"id": "52299", "name": "Aucun"},
 		{"id": "52307", "name": "Autre"},
 		{"id": "52308", "name": "Inconnu"}
@@ -333,7 +323,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "640902", "name": "Haut du corps"},
 		{"id": "640903", "name": "Bas du corps"},
 		{"id": "51592", "name": "Interne"},
-		{"id": "51581", "name": "Multiples parties du corps"},
+		{"id": "51581", "name": "Plusieurs parties du corps"},
 		{"id": "51582", "name": "Toutes les parties du corps"},
 		{"id": "51597", "name": "Inconnu"}
 	];
@@ -370,8 +360,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "51588", "name": "Visage", "part": "upperBody"},
 		{"id": "51589", "name": "Doigt", "part": "upperBody"},
 		{"id": "51590", "name": "Pied", "part": "lowerBody"},
-		{"id": "51591", "name": "Main", "part": "lowerBody"},
-		{"id": "640904", "name": "Tête", "part": "lowerBody"},
+		{"id": "51591", "name": "Main", "part": "upperBody"},
+		{"id": "640904", "name": "Tête", "part": "upperBody"},
 		{"id": "51593", "name": "Genou", "part": "lowerBody"},
 		{"id": "51594", "name": "Jambe", "part": "lowerBody"},
 		{"id": "51595", "name": "Bouche", "part": "upperBody"},
@@ -466,8 +456,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "640907", "name": "Purchased used"}
 	];
 	$scope.lstProdNewUsedF= [
-	    {"id": "52397", "name": "Achat neuf"},                
-	    {"id": "640907", "name": "Acheté utilise"}
+	    {"id": "52397", "name": "Acheté neuf"},                
+	    {"id": "640907", "name": "Acheté usagé"}
 	];
 	$scope.lstDocumentTypesFd= [
 	    {"id": "531067", "name": "Response to Deficiency"},                
@@ -600,7 +590,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					newDate = new Date(value);
 					if(Object.prototype.toString.call(newDate) == "[object Date]"){
 						if(isNaN(newDate.getTime())){
-							var convertedDate = new Date(value['year'],value['month'],value['day']);
+							var convertedDate = new Date(value['year'],value['month']-1,value['day']);
 							value = convertedDate;
 						} else {
 							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
@@ -631,7 +621,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.isAutoFill=false;
 			angular.element('#submitterType').focus();
 			$scope.internalUse = true;
-			$scope.start = "VIEW";
+			$scope.start = "UPDATE";
 			$scope.isNotStart = false;
 			$('#pdgform').removeClass('hide');
 			$('#submitForm').removeClass('hide');
@@ -672,6 +662,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
    			focusOnElement('wb-cont');
    	 	};
 	}
+	$scope.populateObjectProperty= function (valueFrom, valueTo) {
+		commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
+	};    
 	$scope.populateRadioBtn = function(value, fieldToPath){
 		commonCtrlMethods.populateObjectPropertyByValue(value, fieldToPath, $scope);
 		var formStepId = fieldToPath.replaceAll('.', '_');
@@ -802,6 +795,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.deleteAllDocuments();
 			focusOnElement('document_uploadButton');
 		} else if ('submit' == $scope.component){
+			$('#waiting').removeClass('hide');
  			$scope.exportModel();
  			if(!$scope.internalUse){
  	   	 		$scope.setStepTitle($scope.stepTitle5);
@@ -882,10 +876,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.populatePropertyByValue= function (value, valueTo) {
 		commonCtrlMethods.populateObjectPropertyByValue(value, valueTo, $scope);
 		var phase = this.$parent.$$phase;
-		  if(phase == '$apply' || phase == '$digest') {
-		  } else {
-		    this.$parent.$apply();
-		  }
+		if(valueTo.endsWith("country")){
+			var tempStrVal = valueTo.substring(0, valueTo.length-7);
+			valueTo = tempStrVal + 'provinceRegion';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'lstProvince';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'lstState';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+			valueTo = tempStrVal + 'region';
+			commonCtrlMethods.populateObjectPropertyByValue('', valueTo, $scope);
+		}
+		if(phase != '$apply' && phase != '$digest') {
+			this.$parent.$apply();
+		}
 	};
 
 	$scope.storeDocument = function (files) {
@@ -938,6 +942,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	$scope.updateCountryProvince = function(part){
 		var tempCode = angular.uppercase($scope[part]['postalCode']);
 		if(validatePostalCode(tempCode) == 'CA'){
+			commonCtrlMethods.populateObjectPropertyByValue("",part + '.region', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue('Canada',part + '.country', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue($scope.canadaProvinces[tempCode.substr(0,1)][$scope.language],part + '.lstProvince', $scope);
 			commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
@@ -945,7 +950,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			return ;
 		}
 		if(validateZipCode(tempCode) == 'USA'){
-			commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+			commonCtrlMethods.populateObjectPropertyByValue("",part + '.region', $scope);
+			if($scope.language == 'fr'){
+				commonCtrlMethods.populateObjectPropertyByValue('États-Unis',part + '.country', $scope);
+			} else {
+				commonCtrlMethods.populateObjectPropertyByValue('United States',part + '.country', $scope);
+			}
 			var zipcode = tempCode.substr(0,5);
 			for(var i = 0; i < $scope.usaStates.length; i++){
 				if(zipcode >= $scope.usaStates[i]['from'] && zipcode <= $scope.usaStates[i]['to']){
@@ -958,9 +968,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstProvince', $scope);
 		commonCtrlMethods.populateObjectPropertyByValue("",part + '.lstState', $scope);
-		commonCtrlMethods.populateObjectPropertyByValue("",part + '.provinceRegion', $scope);
-		$scope.whereGotPrdct.country = 'Other';
-		
+		commonCtrlMethods.populateObjectPropertyByValue($scope[part].region,part + '.provinceRegion', $scope);
+		$scope[part].country = $scope.language == 'fr' ? 'Autre':'Other';
 	};
 	$scope.setStepTitle = function(title){
 		$('#wb-cont').html(title + $scope.formTitle);
@@ -1130,6 +1139,7 @@ formApp.controller('prodigyStep4Ctrl', ['$scope', '$window', '$http', '$timeout'
 		   	 		gotoNext();
 		   	 		$(".step-indicator").hide();
 		   			focusOnElement('wb-cont');
+					$('#downloadButtons').removeClass('hide');
 	   	    	} else if($scope.$parent.step4){
 	   	 			if($scope.$parent.start != 'VIEW'){
 		   	 			$scope.exportModel();

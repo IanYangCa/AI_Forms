@@ -1252,6 +1252,15 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 			var language = $( "html" ).attr("lang"); 		
 			$scope.canUseMSSaveorOpenBlobMthd = canUseMsSaveOrOpenBlobMthd();
 			$scope.fileExtensionList=commonCtrlArrays.fileExtensionList;
+			$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
+			$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
+			$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
+			$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
+			$scope.lstStates=commonCtrlDropDownListValues.lstStates;
+			$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
+
+			$scope.lstEngFraCa=commonCtrlDropDownListValues.lstEngFraCa;
+			$scope.lstEngFraUS=commonCtrlDropDownListValues.lstEngFraUS;
 				if(language=='en')
 				{
 					$scope.duplicationMsg=commonCtrlMessages.duplicationMsg_en;
@@ -1275,8 +1284,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.title = commonCtrlLabels.title_en;
 					$scope.docTypeReminderMsg = commonCtrlLabels.docTypeReminderMsg_en;
 					
-					$scope.lstCountries=commonCtrlDropDownListValues.lstCountries;
-					$scope.lstProvinces=commonCtrlDropDownListValues.lstProvinces;
 					$scope.lstStates=commonCtrlDropDownListValues.lstStates;
 					$scope.lstSubmitOptions=commonCtrlDropDownListValues.lstSubmitOptions;
 					$scope.lstAgeRange=commonCtrlDropDownListValues.lstAgeRange;
@@ -1389,8 +1396,6 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentType = commonCtrlLabels.documentType_fr;
 					$scope.title = commonCtrlLabels.title_fr;
 					
-					$scope.lstCountriesF=commonCtrlDropDownListValues.lstCountriesF;
-					$scope.lstProvincesF=commonCtrlDropDownListValues.lstProvincesF;
 					$scope.lstStatesF=commonCtrlDropDownListValues.lstStatesF;  
 					$scope.lstSubmitOptionsF=commonCtrlDropDownListValues.lstSubmitOptionsF;
 					$scope.lstAgeRangeF=commonCtrlDropDownListValues.lstAgeRangeF;
@@ -1688,142 +1693,147 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 			{"id": "Autre", "name": "Autre"}
 		], 
 		lstProvinces : [
-	      {"id": "Alberta", "name": "Alberta"},                
-	      {"id": "British Columbia", "name": "British Columbia"},
-	      {"id": "Manitoba", "name": "Manitoba"},
-	      {"id": "New Brunswick", "name": "New Brunswick"},
-	      {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador"},
-	      {"id": "Northwest Territories", "name": "Northwest Territories"},
-	      {"id": "Nova Scotia", "name": "Nova Scotia"},
-	      {"id": "Nunavut", "name": "Nunavut"},
-	      {"id": "Ontario", "name": "Ontario"},
-	      {"id": "Prince Edward Island", "name": "Prince Edward Island"},
-	      {"id": "Quebec", "name": "Quebec"},
-	      {"id": "Saskatchewan", "name": "Saskatchewan"},           
-	      {"id": "Yukon", "name": "Yukon"}
+	      {"id": "Alberta", "name": "Alberta", "name_f":"Alberta"},                
+	      {"id": "British Columbia", "name": "British Columbia", "name_f":"Colombie-Britannique"},
+	      {"id": "Manitoba", "name": "Manitoba", "name_f":"Manitoba"},
+	      {"id": "New Brunswick", "name": "New Brunswick", "name_f":"Nouveau-Brunswick"},
+	      {"id": "Newfoundland and Labrador", "name": "Newfoundland and Labrador", "name_f":"Terre-Neuve-et-Labrador"},
+	      {"id": "Northwest Territories", "name": "Northwest Territories", "name_f":"Territoires du Nord-Ouest"},
+	      {"id": "Nova Scotia", "name": "Nova Scotia", "name_f":"Nouvelle-Écosse"},
+	      {"id": "Nunavut", "name": "Nunavut", "name_f":"Nunavut"},
+	      {"id": "Ontario", "name": "Ontario", "name_f":"Ontario"},
+	      {"id": "Prince Edward Island", "name": "Prince Edward Island", "name_f":"Île-du-Prince-Édouard"},
+	      {"id": "Quebec", "name": "Quebec", "name_f":"Québec"},
+	      {"id": "Saskatchewan", "name": "Saskatchewan", "name_f":"Saskatchewan"},           
+	      {"id": "Yukon", "name": "Yukon", "name_f":"Yukon"}
 	    ], 
       	lstProvincesF : [
-	     {"id": "Alberta", "name": "Alberta"},                
-	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique"},
-	     {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard"},
-	     {"id": "Manitoba", "name": "Manitoba"},
-	     {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick"},
-	     {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse"},
-	     {"id": "Nunavut", "name": "Nunavut"},          
-	     {"id": "Ontario", "name": "Ontario"},
-	     {"id": "Québec", "name": "Québec"},
-	     {"id": "Saskatchewan", "name": "Saskatchewan"},
-	     {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador"},
-	     {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest"},                   
-	     {"id": "Yukon", "name": "Yukon"}
+	     {"id": "Alberta", "name": "Alberta", "name_e":"Alberta"},                
+	     {"id": "Colombie-Britannique", "name": "Colombie-Britannique", "name_e":"British Columbia"},
+	     {"id": "Île-du-Prince-Édouard", "name": "Île-du-Prince-Édouard", "name_e":"Prince Edward Island"},
+	     {"id": "Manitoba", "name": "Manitoba", "name_e":"Manitoba"},
+	     {"id": "Nouveau-Brunswick", "name": "Nouveau-Brunswick", "name_e":"New Brunswick"},
+	     {"id": "Nouvelle-Écosse", "name": "Nouvelle-Écosse", "name_e":"Nova Scotia"},
+	     {"id": "Nunavut", "name": "Nunavut", "name_e":"Nunavut"},          
+	     {"id": "Ontario", "name": "Ontario", "name_e":"Ontario"},
+	     {"id": "Québec", "name": "Québec", "name_e":"Quebec"},
+	     {"id": "Saskatchewan", "name": "Saskatchewan", "name_e":"Saskatchewan"},
+	     {"id": "Terre-Neuve-et-Labrador", "name": "Terre-Neuve-et-Labrador", "name_e":"Newfoundland and Labrador"},
+	     {"id": "Territoires du Nord-Ouest", "name": "Territoires du Nord-Ouest", "name_e":"Northwest Territories"},                   
+	     {"id": "Yukon", "name": "Yukon", "name_e":"Yukon"}
 	    ], 
 	    lstStates: [
-	      {"id": "Alabama", "name": "Alabama"},                
-	      {"id": "Alaska", "name": "Alaska"},
-	      {"id": "Arizona", "name": "Arizona"},	      
-	      {"id": "Arkansas", "name": "Arkansas"},
-	      {"id": "California", "name": "California"},
-	      {"id": "Colorado", "name": "Colorado"},
-	      {"id": "Connecticut", "name": "Connecticut"},
-	      {"id": "Delaware", "name": "Delaware"},
-	      {"id": "District of Columbia", "name": "District of Columbia"},
-	      {"id": "Florida", "name": "Florida"},
-	      {"id": "Georgia", "name": "Georgia"},
-	      {"id": "Hawaii", "name": "Hawaii"},
-	      {"id": "Idaho", "name": "Idaho"},
-	      {"id": "Illinois", "name": "Illinois"},           
-	      {"id": "Indiana", "name": "Indiana"},
-	      {"id": "Iowa", "name": "Iowa"},
-	      {"id": "Kansas", "name": "Kansas"},
-	      {"id": "Kentucky", "name": "Kentucky"},
-	      {"id": "Louisiana", "name": "Louisiana"},
-	      {"id": "Maine", "name": "Maine"},
-	      {"id": "Maryland", "name": "Maryland"},
-	      {"id": "Massachusetts", "name": "Massachusetts"},
-	      {"id": "Michigan", "name": "Michigan"},
-	      {"id": "Minnesota", "name": "Minnesota"},
-	      {"id": "Mississippi", "name": "Mississippi"},
-	      {"id": "Missouri", "name": "Missouri"},
-	      {"id": "Montana", "name": "Montana"},
-	      {"id": "Nebraska", "name": "Nebraska"},
-	      {"id": "Nevada", "name": "Nevada"},
-	      {"id": "New Hampshire", "name": "New Hampshire"},
-	      {"id": "New Jersey", "name": "New Jersey"},           
-	      {"id": "New Mexico", "name": "New Mexico"},
-	      {"id": "New York", "name": "New York"},
-	      {"id": "North Carolina", "name": "North Carolina"},
-	      {"id": "North Dakota", "name": "North Dakota"},
-	      {"id": "Ohio", "name": "Ohio"},
-	      {"id": "Oklahoma", "name": "Oklahoma"},
-	      {"id": "Oregon", "name": "Oregon"},
-	      {"id": "Pennsylvania", "name": "Pennsylvania"},
-	      {"id": "Rhode Island", "name": "Rhode Island"},
-	      {"id": "South Carolina", "name": "South Carolina"},
-	      {"id": "South Dakota", "name": "South Dakota"},
-	      {"id": "Tennessee", "name": "Tennessee"},
-	      {"id": "Texas", "name": "Texas"},
-	      {"id": "Utah", "name": "Utah"},
-	      {"id": "Vermont", "name": "Vermont"},
-	      {"id": "Virginia", "name": "Virginia"},
-	      {"id": "Washington", "name": "Washington"},
-	      {"id": "West Virginia", "name": "West Virginia"},
-	      {"id": "Wisconsin", "name": "Wisconsin"},
-	      {"id": "Wyoming", "name": "Wyoming"}
-      ], 
-      lstStatesF : [
-       {"id": "Alabama", "name": "Alabama"},                
-       {"id": "Alaska", "name": "Alaska"},
-       {"id": "Arizona", "name": "Arizona"},
-       {"id": "Arkansas", "name": "Arkansas"},
-       {"id": "Californie", "name": "Californie"},
-       {"id": "Caroline du Nord", "name": "Caroline du Nord"},
-       {"id": "Caroline du Sud", "name": "Caroline du Sud"},
-       {"id": "Colorado", "name": "Colorado"},
-       {"id": "Connecticut", "name": "Connecticut"},
-       {"id": "Dakota du Nord", "name": "Dakota du Nord"},
-       {"id": "Dakota du Sud", "name": "Dakota du Sud"},
-       {"id": "Delaware", "name": "Delaware"},
-       {"id": "District de Colombie", "name": "District de Colombie"},
-       {"id": "Floride", "name": "Floride"},           
-       {"id": "Géorgie", "name": "Géorgie"},
-       {"id": "Hawaï", "name": "Hawaï"},
-       {"id": "Idaho", "name": "Idaho"},
-       {"id": "Illinois", "name": "Illinois"},
-       {"id": "Indiana", "name": "Indiana"},
-       {"id": "Iowa", "name": "Iowa"},
-       {"id": "Kansas", "name": "Kansas"},
-       {"id": "Kentucky", "name": "Kentucky"},
-       {"id": "Louisiane", "name": "Louisiane"},
-       {"id": "Maine", "name": "Maine"},
-       {"id": "Maryland", "name": "Maryland"},
-       {"id": "Massachusetts", "name": "Massachusetts"},
-       {"id": "Michigan", "name": "Michigan"},
-       {"id": "Minnesota", "name": "Minnesota"},
-       {"id": "Mississippi", "name": "Mississippi"}, 
-       {"id": "Missouri", "name": "Missouri"},
-       {"id": "Montana", "name": "Montana"},
-       {"id": "Nebraska", "name": "Nebraska"},
-       {"id": "Nevada", "name": "Nevada"},           
-       {"id": "New Hampshire", "name": "New Hampshire"},
-       {"id": "New Jersey", "name": "New Jersey"},
-       {"id": "New York", "name": "New York"},
-       {"id": "Nouveau-Mexique", "name": "Nouveau-Mexique"},
-       {"id": "Ohio", "name": "Ohio"},
-       {"id": "Oklahoma", "name": "Oklahoma"},
-       {"id": "Oregon", "name": "Oregon"},
-       {"id": "Pennsylvanie", "name": "Pennsylvanie"},
-       {"id": "Rhode Island", "name": "Rhode Island"},
-       {"id": "Samoa Américaines", "name": "Samoa Américaines"},
-       {"id": "Tennessee", "name": "Tennessee"},
-       {"id": "Texas", "name": "Texas"},
-       {"id": "Utah", "name": "Utah"},
-       {"id": "Vermont", "name": "Vermont"},
-       {"id": "Virginie", "name": "Virginie"},
-       {"id": "Virginie-Occidentale", "name": "Virginie-Occidentale"},
-       {"id": "Washington", "name": "Washington"},
-       {"id": "Wisconsin", "name": "Wisconsin"},
-       {"id": "Wyoming", "name": "Wyoming"}
-       ], 
+	        {"id": "Alabama", "name": "Alabama", "name_f": "Alabama"},                
+	        {"id": "Alaska", "name": "Alaska", "name_f": "Alaska"},
+	        {"id": "American Samoa", "name": "American Samoa", "name_f": "Samoa Américaines"},
+	        {"id": "Arizona", "name": "Arizona", "name_f": "Arizona"},
+	        {"id": "Arkansas", "name": "Arkansas", "name_f": "Arkansas"},
+	        {"id": "California", "name": "California", "name_f": "Californie"},
+	        {"id": "Colorado", "name": "Colorado", "name_f": "Colorado"},
+	        {"id": "Connecticut", "name": "Connecticut", "name_f": "Connecticut"},
+	        {"id": "Delaware", "name": "Delaware", "name_f": "Delaware"},
+	        {"id": "District of Columbia", "name": "District of Columbia","name_f": "District de Colombie"},
+	        {"id": "Florida", "name": "Florida", "name_f": "Floride"},          
+	        {"id": "Georgia", "name": "Georgia", "name_f": "Géorgie"},
+	        {"id": "Hawaii", "name": "Hawaii", "name_f": "Hawaï"},
+	        {"id": "Idaho", "name": "Idaho", "name_f": "Idaho"},
+	        {"id": "Illinois", "name": "Illinois", "name_f": "Illinois"},
+	        {"id": "Indiana", "name": "Indiana", "name_f": "Indiana"},
+	        {"id": "Iowa", "name": "Iowa", "name_f": "Iowa"},
+	        {"id": "Kansas", "name": "Kansas", "name_f": "Kansas"},
+	        {"id": "Kentucky", "name": "Kentucky", "name_f": "Kentucky"},
+	        {"id": "Louisiana", "name": "Louisiana", "name_f": "Louisiane"},
+	        {"id": "Maine", "name": "Maine", "name_f": "Maine"},
+	        {"id": "Maryland", "name": "Maryland", "name_f": "Maryland"},
+	        {"id": "Massachusetts", "name": "Massachusetts", "name_f": "Massachusetts"},
+	        {"id": "Michigan", "name": "Michigan", "name_f": "Michigan"},
+	        {"id": "Minnesota", "name": "Minnesota", "name_f": "Minnesota"},
+	        {"id": "Mississippi", "name": "Mississippi", "name_f": "Mississippi"},
+	        {"id": "Missouri", "name": "Missouri", "name_f": "Missouri"},
+	        {"id": "Montana", "name": "Montana", "name_f": "Montana"},
+	        {"id": "Nebraska", "name": "Nebraska", "name_f": "Nebraska"},
+	        {"id": "Nevada", "name": "Nevada", "name_f": "Nevada"},          
+	        {"id": "New Hampshire", "name": "New Hampshire", "name_f": "New Hampshire"},
+	        {"id": "New Jersey", "name": "New Jersey", "name_f": "New Jersey"},
+	        {"id": "New Mexico", "name": "New Mexico", "name_f": "Nouveau-Mexique"},
+	        {"id": "New York", "name": "New York", "name_f": "New York"},
+	        {"id": "North Carolina", "name": "North Carolina", "name_f": "Caroline du Nord"},
+	        {"id": "North Dakota", "name": "North Dakota", "name_f": "Dakota du Nord"},
+	        {"id": "Ohio", "name": "Ohio", "name_f": "Ohio"},
+	        {"id": "Oklahoma", "name": "Oklahoma", "name_f": "Oklahoma"},
+	        {"id": "Oregon", "name": "Oregon", "name_f": "Oregon"},
+	        {"id": "Pennsylvania", "name": "Pennsylvania", "name_f": "Pennsylvanie"},
+	        {"id": "Rhode Island", "name": "Rhode Island", "name_f": "Rhode Island"},
+	        {"id": "South Carolina", "name": "South Carolina", "name_f": "Caroline du Sud"},
+	        {"id": "South Dakota", "name": "South Dakota", "name_f": "Dakota du Sud"},
+	        {"id": "Tennessee", "name": "Tennessee", "name_f": "Tennessee"},
+	        {"id": "Texas", "name": "Texas", "name_f": "Texas"},
+	        {"id": "Utah", "name": "Utah", "name_f": "Utah"},
+	        {"id": "Vermont", "name": "Vermont", "name_f": "Vermont"},
+	        {"id": "Virginia", "name": "Virginia", "name_f": "Virginie"},
+	        {"id": "Washington", "name": "Washington", "name_f": "Virginie-Occidentale"},
+	        {"id": "West Virginia", "name": "West Virginia", "name_f": "Washington"},
+	        {"id": "Wisconsin", "name": "Wisconsin", "name_f": "Wisconsin"},
+	        {"id": "Wyoming", "name": "Wyoming", "name_f": "Wyoming"}
+	       ], 
+	       
+	       
+	     lstStatesF : [ 
+	        {"id": "Alabama", "name": "Alabama", "name_e": "Alabama"},              
+	        {"id": "Alaska", "name": "Alaska", "name_e": "Alaska"},
+	        {"id": "Arizona", "name": "Arizona", "name_e": "Arizona"},            
+	        {"id": "Arkansas", "name": "Arkansas", "name_e": "Arkansas"},
+	        {"id": "Californie", "name": "Californie", "name_e": "California"},
+	        {"id": "Caroline du Nord", "name": "Caroline du Nord", "name_e": "North Carolina"},
+	        {"id": "Caroline du Sud", "name": "Caroline du Sud", "name_e": "South Carolina"},
+	        {"id": "Colorado", "name": "Colorado", "name_e": "Colorado"},
+	        {"id": "Connecticut", "name": "Connecticut", "name_e": "Connecticut"},
+	        {"id": "Dakota du Nord", "name": "Dakota du Nord", "name_e": "North Dakota"},
+	        {"id": "Dakota du Sud", "name": "Dakota du Sud", "name_e": "South Dakota"},
+	        {"id": "Delaware", "name": "Delaware", "name_e": "Delaware"},
+	        {"id": "District de Colombie", "name": "District de Colombie","name_e": "District of Columbia"},
+	        {"id": "Floride", "name": "Floride", "name_e": "Florida"},
+	        {"id": "Géorgie", "name": "Géorgie", "name_e": "Georgia"},
+	        {"id": "Hawaï", "name": "Hawaï", "name_e": "Hawaii"},
+	        {"id": "Idaho", "name": "Idaho", "name_e": "Idaho"},
+	        {"id": "Illinois", "name": "Illinois", "name_e": "Illinois"},          
+	        {"id": "Indiana", "name": "Indiana", "name_e": "Indiana"},
+	        {"id": "Iowa", "name": "Iowa", "name_e": "Iowa"},
+	        {"id": "Kansas", "name": "Kansas", "name_e": "Kansas"},
+	        {"id": "Kentucky", "name": "Kentucky", "name_e": "Kentucky"},
+	        {"id": "Louisiane", "name": "Louisiane", "name_e": "Louisiana"},
+	        {"id": "Maine", "name": "Maine", "name_e": "Maine"},
+	        {"id": "Maryland", "name": "Maryland", "name_e": "Maryland"},
+	        {"id": "Massachusetts", "name": "Massachusetts", "name_e": "Massachusetts"},
+	        {"id": "Michigan", "name": "Michigan", "name_e": "Michigan"},
+	        {"id": "Minnesota", "name": "Minnesota", "name_e": "Minnesota"},
+	        {"id": "Mississippi", "name": "Mississippi", "name_e": "Mississippi"},
+	        {"id": "Missouri", "name": "Missouri", "name_e": "Missouri"},
+	        {"id": "Montana", "name": "Montana", "name_e": "Montana"},
+	        {"id": "Nebraska", "name": "Nebraska", "name_e": "Nebraska"},
+	        {"id": "Nevada", "name": "Nevada", "name_e": "Nevada"},
+	        {"id": "New Hampshire", "name": "New Hampshire", "name_e": "New Hampshire"},
+	        {"id": "New Jersey", "name": "New Jersey", "name_e": "New Jersey"},          
+	        {"id": "New York", "name": "New York", "name_e": "New York"},
+	        {"id": "Nouveau-Mexique", "name": "Nouveau-Mexique", "name_e": "New Mexico"},
+	        {"id": "Ohio", "name": "Ohio", "name_e": "Ohio"},
+	        {"id": "Oklahoma", "name": "Oklahoma", "name_e": "Oklahoma"},
+	        {"id": "Oregon", "name": "Oregon", "name_e": "Oregon"},
+	        {"id": "Pennsylvanie", "name": "Pennsylvanie", "name_e": "Pennsylvania"},
+	        {"id": "Rhode Island", "name": "Rhode Island", "name_e": "Rhode Island"},
+	        {"id": "Samoa Américaines", "name": "Samoa Américaines", "name_e": "American Samoa"},
+	        {"id": "Tennessee", "name": "Tennessee", "name_e": "Tennessee"},
+	        {"id": "Texas", "name": "Texas", "name_e": "Texas"},
+	        {"id": "Utah", "name": "Utah", "name_e": "Utah"},
+	        {"id": "Vermont", "name": "Vermont", "name_e": "Vermont"},
+	        {"id": "Virginie", "name": "Virginie", "name_e": "Virginia"},
+	        {"id": "Virginie-Occidentale", "name": "Virginie-Occidentale","name_e": "Washington"},
+	        {"id": "Washington", "name": "Washington", "name_e": "West Virginia"},
+	        {"id": "Wisconsin", "name": "Wisconsin", "name_e": "Wisconsin"},
+	        {"id": "Wyoming", "name": "Wyoming", "name_e": "Wyoming"}
+	        ], 
+	        
+
 	 	lstSubmitOptions : [
         {"id": "0", "name": "Submit online"},
 	    {"id": "2", "name": "Print and submit by post"}   
@@ -1841,7 +1851,75 @@ angular.module('commonCtrl').factory('commonCtrlDropDownListValues', function ()
 	   lstAgeRangeF:[
 	   {"id": "1", "name": "2 ans et moins"},                
 	   {"id": "2", "name": "Plus de 2 ans"}
-	   ]
+	   ],
+	   lstEngFraCa: [
+		   {"en": "Alberta",                   "fr": "Alberta"},                
+		   {"en": "British Columbia",          "fr": "Colombie-Britannique"},
+		   {"en": "Manitoba",                  "fr": "Manitoba"},
+		   {"en": "New Brunswick",             "fr": "Nouveau-Brunswick"},
+		   {"en": "Newfoundland and Labrador", "fr": "Terre-Neuve-et-Labrador"},
+		   {"en": "Northwest Territories",     "fr": "Territoires du Nord-Ouest"},
+		   {"en": "Nova Scotia",               "fr": "Nouvelle-Écosse"},
+		   {"en": "Nunavut",                   "fr": "Nunavut"},
+		   {"en": "Ontario",                   "fr": "Ontario"},
+		   {"en": "Prince Edward Island",      "fr": "Île-du-Prince-Édouard"},
+		   {"en": "Quebec",                    "fr": "Québec"},
+		   {"en": "Saskatchewan",              "fr": "Saskatchewan"},           
+		   {"en": "Yukon",                     "fr": "Yukon"}
+		   ],
+	  lstEngFraUS: [
+		  {"en": "Alabama",              "fr": "Alabama"},                
+		  {"en": "Alaska",               "fr": "Alaska"},
+		  {"en": "Arizona",              "fr": "Arizona"},	      
+		  {"en": "Arkansas",             "fr": "Arkansas"},
+		  {"en": "California",           "fr": "Californie"},
+		  {"en": "Colorado",             "fr": "Colorado"},
+		  {"en": "Connecticut",          "fr": "Connecticut"},
+		  {"en": "Delaware",             "fr": "Delaware"},
+		  {"en": "District of Columbia", "fr": "District de Colombie"},
+		  {"en": "Florida",              "fr": "Floride"},
+		  {"en": "Georgia",              "fr": "Géorgie"},
+		  {"en": "Hawaii",               "fr": "Hawaii"},
+		  {"en": "Idaho",                "fr": "Idaho"},
+		  {"en": "Illinois",             "fr": "Illinois"},           
+		  {"en": "Indiana",              "fr": "Indiana"},
+		  {"en": "Iowa",                 "fr": "Iowa"},
+		  {"en": "Kansas",               "fr": "Kansas"},
+		  {"en": "Kentucky",             "fr": "Kentucky"},
+		  {"en": "Louisiana",            "fr": "Louisiane"},
+		  {"en": "Maine",                "fr": "Maine"},
+		  {"en": "Maryland",             "fr": "Maryland"},
+		  {"en": "Massachusetts",        "fr": "Massachusetts"},
+		  {"en": "Michigan",             "fr": "Michigan"},
+		  {"en": "Minnesota",            "fr": "Minnesota"},
+		  {"en": "Mississippi",          "fr": "Mississippi"},
+		  {"en": "Missouri",             "fr": "Missouri"},
+		  {"en": "Montana",              "fr": "Montana"},
+		  {"en": "Nebraska",             "fr": "Nebraska"},
+		  {"en": "Nevada",               "fr": "Nevada"},
+		  {"en": "New Hampshire",        "fr": "New Hampshire"},
+		  {"en": "New Jersey",           "fr": "New Jersey"},           
+		  {"en": "New Mexico",           "fr": "Nouveau-Mexique"},
+		  {"en": "New York",             "fr": "New York"},
+		  {"en": "North Carolina",       "fr": "Caroline du Nord"},
+		  {"en": "North Dakota",         "fr": "Dakota du Nord"},
+		  {"en": "Ohio",                 "fr": "Ohio"},
+		  {"en": "Oklahoma",             "fr": "Oklahoma"},
+		  {"en": "Oregon",               "fr": "Oregon"},
+		  {"en": "Pennsylvania",         "fr": "Pennsylvanie"},
+		  {"en": "Rhode Island",         "fr": "Rhode Island"},
+		  {"en": "South Carolina",       "fr": "Caroline du Sud"},
+		  {"en": "South Dakota",         "fr": "South Dakota"},
+		  {"en": "Tennessee",            "fr": "Tennessee"},
+		  {"en": "Texas",                "fr": "Texas"},
+		  {"en": "Utah",                 "fr": "Utah"},
+		  {"en": "Vermont",              "fr": "Vermont"},
+		  {"en": "Virginia",             "fr": "Virginie"},
+		  {"en": "Washington",           "fr": "Washington"},
+		  {"en": "West Virginia",        "fr": "Virginie-Occidentale"},
+		  {"en": "Wisconsin",            "fr": "Wisconsin"},
+		  {"en": "Wyoming",              "fr": "Wyoming"}
+		  ]
 	};
 });
 
@@ -2642,15 +2720,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 							if(formIdentifierValue === ""){
 								formIdentifierValue = pathName.substring(0, pathName.indexOf("HtmlForm")) + formIdentifier1.substring(0, formIdentifier1.indexOf('.'));
 							}
-							if(paramTemp === "a"){
-								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.A.html?case=" + caseNo + "&submission=" + submissionNo;	
-							}
-							else {
-								urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
-							}
+							urlTemp = protocol + "//" + host + formIdentifierValue + ".08.B.html?case=" + caseNo + "&submission=" + submissionNo;	
 							
-//							var myNewTab = window.open();
-//							myNewTab.location.href = urlTemp;
 							window.open(urlTemp, '_blank').focus();
 						}
 						else {
@@ -2664,7 +2735,9 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
     									){
            							alert(alertMsg1 + caseNo + alertMsg2 + submissionNo + ". ");					
     							} else {
-    					   			window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
+    								$('#waiting').addClass('hide');
+    								$('#downloadButtons').removeClass('hide');
+   					   				window.history.pushState("", "", "?case=" + caseNo + "&submission=" + submissionNo);
     					   			if(scope.mywindow){
         				       			scope.mywindow._gaq.push(['_trackEvent','Form Submit', 'Click', 'success']);
     					   			}
@@ -2950,7 +3023,7 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                    var downloadLink = angular.element('<a>Download</a>');
 	                    downloadLink.css('display','none');
 	                    downloadLink.attr('href', fileUrl);
-	                    downloadLink.attr('download', "test.pdf");
+	                    downloadLink.attr('download', localScope.pdfFileName + localScope.form.assignCaseNo + ".pdf");
 	                    angular.element(document.body).append(downloadLink);
 	                    downloadLink[0].click();
 	                    // cleanup
@@ -3221,14 +3294,14 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		|| key.indexOf("Flg")!=-1 
 	                                		|| key.indexOf("flg")!=-1 || key.indexOf("emittingRadiation")!=-1 
 	                                		|| key.indexOf("singleUse")!=-1 || key.indexOf("healthRiskClassification")!=-1 || key.indexOf("weightOption")!=-1))
-	               			     {
+	               			       {
 
 	                   				  if(value==0 || value=="0") {
 			  	    					  value=null;
 			  	    				  } else {
 			  	    					  value=value.toString();
 			  	    				  }
-	               			     }
+	               			       }
 	                                // Prevent a form not matching the current
 									// loaded formId from being imported
 	                                else if(key.indexOf("formIdentifier")!= -1)
@@ -3238,7 +3311,53 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	                                		scope.loadFormIndentifier = value;
 	                                		throw "not correct";
 	                                	}
-	                                }	
+	                                }
+	                                else if(key.indexOf("country")!= -1 || key.indexOf("Country")!= -1){
+	                                	if(language == 'fr'){
+	                                		scope.lstCountries.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstCountriesF[index].id;
+	                                			}
+	                                		});
+	                                	} else {
+	                                		scope.lstCountriesF.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstCountries[index].id;
+	                                			}
+	                                		});
+	                                	}
+	                                }
+	                                else if(key.indexOf("province")!= -1 || key.indexOf("Province")!= -1){
+	                                	if(language == 'fr'){
+	                                		scope.lstProvinces.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstProvinces[index].name_f
+	                                			}
+	                                		});
+	                                	} else {
+	                                		scope.lstProvincesF.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstProvincesF[index].name_e;
+	                                			}
+	                                		});
+	                                	}
+	                                }
+	                                else if(key.indexOf("lstState")!= -1 || key.indexOf("lstState")!= -1){
+	                                	if(language == 'fr'){
+	                                		scope.lstStates.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstStates[index].name_f
+	                                			}
+	                                		});
+	                                	} else {
+	                                		scope.lstStatesF.forEach(function(item, index){
+	                                			if(item.id == value){
+	                                				value = scope.lstStatesF[index].name_e;
+	                                			}
+	                                		});
+	                                	}
+	                                }
+
 	                                return value;
 	                            });
 							
@@ -3272,6 +3391,12 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         						ingredient.lowerlimit = !ingredient.lowerlimit ? '' : Number(ingredient.lowerlimit);
                         						ingredient.nominallimit = !ingredient.nominallimit ? '' : Number(ingredient.nominallimit);
                         						ingredient.upperlimit = !ingredient.upperlimit ? '' : Number(ingredient.upperlimit);
+                        					});
+                        					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
+                        						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
+                        					});
+                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
+                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();
                         					});
                         				}
                         				);
@@ -3339,8 +3464,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 	    					}
 					
 						}catch(e){
-							var extra_msg = scope.language == 'fr'? "<br>" + "fr_Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again." 
-									: "<br>" + "Or click <a href='" + window.location.protocol + "//" + window.location.host + "/forms/" + scope.loadFormIndentifier + ".html'>here(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
+							console.log(e);
+							pathname = window.location.pathname.substring(1);
+							serviceName = pathname.substring(0, pathname.lastIndexOf('/'));
+							var extra_msg = scope.language == 'fr'? "<br>" + "Ou cliquez ici <a href='" + window.location.protocol + "//" + window.location.host + "/" + serviceName + "/" + scope.loadFormIndentifier + ".html?v=a'>(" + scope.loadFormIndentifier + ")</a>, et téléchargez à nouveau vos données enregistrées précédentes." 
+									: "<br>" + "Or click here <a href='" + window.location.protocol + "//" + window.location.host + "/" + serviceName + "/" + scope.loadFormIndentifier + ".html?v=a'>(" + scope.loadFormIndentifier + ")</a>, and upload your previous saved data again."
     						if(scope.formIdentifierVal.indexOf("HPP-PPD") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0009.08") == -1
     								&& scope.formIdentifierVal.indexOf("CPS-SPC-0010.08") == -1
@@ -3446,7 +3574,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 		fileUploadSuccessMsg_en:'Confirmation: The document(s) selected was(were) attached successfully to the form.',
 		fileUploadFailed_en: 'Warning: The selected document(s) failed to attach to the form. See warning on form for details.',
 	
-		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur la demande pour les détails.",
+		fileUploadFailed_fr: "Avertissement : Le(s) document(s) sélectionné(s) n'a (ont) pas été joint(s) au formulaire. Voir l’avertissement sur le formulaire pour les détails.",
 
 		duplicationContentMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Bien que le nom du fichier soit différent le contenu est identique. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
 		duplicationMsg_fr : "Avertissement : Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Le(s) document(s) n\'a(ont) pas été ajouté(s).",
@@ -3650,76 +3778,16 @@ var formList = {
 };
 
 function findCompatibleFormList(formIdentificationId){
-	
-//	var formList = [
-//		{'formIdentifier':'CPS-SPC-0001.08', 'compatibleForm':['CPS-SPC-0002.08'], 'formName':'Cosmetic or Consumer Product Incident Report - Form for Consumer', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0002.08', 'compatibleForm':['CPS-SPC-0001.08'], 'formName':'Rapport d\'incident concernant un produit de consommation ou un produit cosmétique - Formulaire à l\'intention des consommateurs', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08', 'compatibleForm':['CPS-SPC-0004.08'], 'formName':'Consumer Product Incident Report - Form for Industry', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08', 'compatibleForm':['CPS-SPC-0003.08'], 'formName':'Rapport d\'incident concernant un produit de consommation - Formulaire à l\'intention de l\'industrie', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0003.08.B', 'compatibleForm':['CPS-SPC-0004.08.B'], 'formName':'PRODigy Form Phase I English', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0004.08.B', 'compatibleForm':['CPS-SPC-0003.08.B'], 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
-//		{'formIdentifier':'CPS-SPC-0007.08', 'compatibleForm':['CPS-SPC-0008.08'], 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
-//		{'formIdentifier':'CPS-SPC-0008.08', 'compatibleForm':['CPS-SPC-0007.08'], 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-//		{'formIdentifier':'FD-DA-0001.08', 'compatibleForm':['FD-DA-0002.08'], 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
-//		{'formIdentifier':'FD-DA-0002.08', 'compatibleForm':['FD-DA-0001.08'], 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-//		{'formIdentifier':'HCT-TSC-0001.08', 'compatibleForm':['HCT-TSC-0002.08'], 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
-//		{'formIdentifier':'HCT-TSC-0002.08', 'compatibleForm':['HCT-TSC-0001.08'], 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
-//		{'formIdentifier':'HCE-ESC-0001.08', 'compatibleForm':['HCE-ESC-0002.08'], 'formName':'Enquiry Form', 'lang':'en'}, 
-//		{'formIdentifier':'HCE-ESC-0002.08', 'compatibleForm':['HCE-ESC-0001.08'], 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
-//		{'formIdentifier':'HPP-PPD-0001.08', 'compatibleForm':['HPP-PPD-0002.08'], 'formName':'Claim for Exemption under the Hazardous Materials Information Review Act - Application Form', 'lang':'en'}, 
-//		{'formIdentifier':'HPP-PPD-0002.08', 'compatibleForm':['HPP-PPD-0001.08'], 'formName':'Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0001.08', 'compatibleForm':['MD-IM-0002.08'], 'formName':'Medical Device Incident Report Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0002.08', 'compatibleForm':['MD-IM-0001.08'], 'formName':'Formulaire pour rapporter les incidents liés aux instruments médicaux', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0003.08', 'compatibleForm':['MD-IM-0004.08'], 'formName':'Medical Device - Recall Form', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0004.08', 'compatibleForm':['MD-IM-0003.08'], 'formName':'Instruments médicaux - Formulaire de rappel', 'lang':'fr'},
-//		{'formIdentifier':'MD-IM-0005.08', 'compatibleForm':['MD-IM-0006.08'], 'formName':'Health Product Complaint Form (FRM-0317)', 'lang':'en'}, 
-//		{'formIdentifier':'MD-IM-0006.08', 'compatibleForm':['MD-IM-0005.08'], 'formName':'Formulaire de plainte d\'un produit de santé (FRM-0317)', 'lang':'fr'}
-//	    
-//	 ]
-
-//	var formCompatibilityList = formList;
-//
-//	var formFound = null; 
-
-//	for (var i = 0 ; 1 < formCompatibilityList.length ; i++){
-//		if(formCompatibilityList[i]['formIdentifier'] == formIdentificationId){
-//			return formCompatibilityList[i];
-//		}
-//	}
-	
-//	return formFound;
 	return formList[formIdentificationId];
 }
 
 // return true if the forms are compatible
 function isFormCompatible(currentFormIdentifierId, loadedFormIdentifierId){
-	
-//	var formFound = findCompatibleFormList(currentFormIdentifierId);
-//	
-//	for (var i = 0 ; 1 < formFound['compatibleForm'].length ; i++){
-//		if(formFound['compatibleForm'][i] == loadedFormIdentifierId){
-//			return true;
-//		}
-//	}
-//	return false;
 	return currentFormIdentifierId === loadedFormIdentifierId || formList[currentFormIdentifierId]['compatibleForm'] === loadedFormIdentifierId;
 }
 
 // Get the list all the name of forms in the same group
 function getCompatibleFormNames(currentFormIdentifierId){
-
-//	var formName = "";
-//	
-//	var currentForm = findCompatibleFormList(currentFormIdentifierId);
-//
-//	formName = "'" + currentForm['formName'] + "'";
-//	
-//	for (var i = 0 ; i < currentForm['compatibleForm'].length ; i++){
-//		var compatibleForm = findCompatibleFormList(currentForm['compatibleForm'][i]);
-//		formName = formName + (compatibleForm['lang'] == 'en'? " ou ": " or ") + "<span lang='" + compatibleForm['lang'] + "'>'" + compatibleForm['formName']+ "'</span>";
-//	}
-//	
-//	return formName;
 
 	var currentForm = formList[currentFormIdentifierId];
 	var compatibleForm = formList[currentForm['compatibleForm']];

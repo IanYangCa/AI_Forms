@@ -211,7 +211,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     		}).then(function(){ 		
     			//new
     			angular.element('#uuid').remove();
-    			  $scope.isAutoFill=true; 
+    			  $scope.isAutoFill=false; 
     			  $scope.isAutoFillForDocumentType=true;
     			angular.element('#report_lkpReportTypeId').focus();
     		});

@@ -259,7 +259,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    			
 	    			//new
 	    			angular.element('#uuid').remove();
-	    			$scope.isAutoFill=true;
+	    			$scope.isAutoFill=false;
 	    			angular.element('#report_lkpReportTypeId').focus();
 	    		});
 
@@ -455,7 +455,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     //----------------------------START CONTACTS---------------------------------------------------------------------------
     $scope.contacts = {};
     $scope.contacts.contact = [{}];
-    $scope.canadaContactSize=0;
     
     $scope.addContact = function () {
     	$scope.contacts.contact.push({});	
@@ -1166,28 +1165,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	
         commonCtrlMethods.formDataImport($scope,checkBoxArrays);
         
-        $scope.countCanadaContact();
-        
     };
     
-    $scope.countCanadaContact = function(){
-    	
-    	var submitter=$scope.submitter;
-	   	var contactObject=$scope.contacts;
-		 
-		var contactSize = contactObject.contact.length;
-		var canadaContactSize = (submitter.country =="Canada")? 1:0;
-		
-	    for (var count=0; count<contactSize; count++) {
-	    	if (contactObject.contact[count].country == "Canada") {
-	    		canadaContactSize ++;
-	    	}
-	    }
-	    
-	    $scope.canadaContactSize = canadaContactSize;
-
-   };
-    
+  
     $scope.exportModel = function () {
     	 var language = $( "html" ).attr("lang");    	 
     	 var areaObject;

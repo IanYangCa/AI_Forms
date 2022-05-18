@@ -19,11 +19,11 @@
 <!-- Fin des scripts Google Analytics -->
 
 <!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
-<title>Formulaire de rapport d’incident concernant un produit de consommation</title>
+<title>Formulaire de rapport d’incident de consommateur</title>
 <meta content="width=device-width,initial-scale=1" name="viewport">
 <!-- Meta data -->
 <meta name="dcterms.title"
-	content="Formulaire de rapport d’incident concernant un produit de consommation" />
+	content="Formulaire de rapport d’incident pour les consommateurs" />
 <meta name="dcterms.description"
 	content="Rôle de Santé Canada en ce qui a trait à la Sécurité des produits de consommation; liens vers de l'information sur les risques pour la santé et la sécurité, la recherche, les rapports, les avis, les rappels, les mises à l'essai, et la législation portant sur des sujets particuliers, tels que les produits pour enfants ou pour la maison, les produits cosmétiques, les produits pour la lutte antiparasitaire et les produits pour les sports et les loisirs" />
 <meta name="dcterms.subject"
@@ -70,8 +70,16 @@
 			} ],
 			breadcrumbs: [{
 				title: "Home",
-				href: "http://www.canada.ca/fr/index.html"
-			}]
+				href: "http://www.canada.ca/fr/index.html"},
+				{title: "Santé Canada",
+				href: "https://www.canada.ca/fr/sante-canada.html"},
+				{title: "Sécurité des produits",
+				href: "https://www.canada.ca/fr/services/sante/securite-produits.html"},
+				{title: "Produits de consommation",
+				href: "https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation.html"},
+				{title: "Signaler un incident",
+				href: "https://sante.canada.ca/fr/sante-canada/services/securite-produits-consommation/avis-mises-garde-retraits/signaler-incident-concernant-produit-consommation-b.html"}
+			]
 		});
 	</script>
 
@@ -85,7 +93,7 @@
 		</div>
 	</div>
 	<main role="main" property="mainContentOfPage" class="container">
-	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident concernant un produit de consommation</h1>
+	<h1 property="name" id="wb-cont" tabindex="0">Formulaire de rapport d’incident pour les consommateurs</h1>
 	<p class="small internalUse"><strong>Nous encourageons les consommateurs à remplir ce formulaire pour nous aider à surveiller et à améliorer la sûreté des produits au Canada.</strong></p>
 	<div class="alert alert-danger internalUse" id="all_steps_note">
 		<p class="small">Veuillez ne pas utiliser le bouton de retour de votre navigateur pour éviter les pertes de données, utilisez plutôt les boutons « précédent » et « suivant » situés en bas de la page.</p>
@@ -121,13 +129,13 @@
 				</div>
 				<div class="col-md-12">
 					<div id="desc_start_1" class="alert alert-info hide">
-						<p>De nous envoyer des renseignements supplémentaires pour un rapport soumis antérieurement, veuillez fournir le numéro de cas du rapport initial. Vous pouvez également choisir de télécharger un formulaire préalablement sauvegardé à l’utiliser comme modèle.</p>
-						<p>Cette option peut également être utilisé pour continuer de travailler sur un formulaire préalablement sauvegarder en téléversant une copie du fichier .hcxs sauvegardé.</p>
+						<p>Pour nous envoyer des renseignements supplémentaires concernant un rapport soumis antérieurement, veuillez fournir le numéro de cas du rapport initial. Vous pouvez également choisir de télécharger un formulaire préalablement sauvegardé et l’utiliser comme modèle.</p>
+						<p>Cette option peut également être utilisée pour continuer de travailler sur un formulaire préalablement sauvegarder en téléversant une copie du fichier .hcxs sauvegardé.</p>
 					</div>
 				</div>
 				<div class="col-md-12">
 					<div id="desc_start_2" class="alert alert-info hide">
-						<p>Pour visualiser un rapport existant, télécharger une copie sauvegardé de la .hcxs fichier. Noter qu’il s’agit d’une version en lecture seule où vous ne pouvez pas apporter des modifications au rapport au moyen de cette option. Vous serez en mesure de télécharger une copie en format PDF du rapport au moyen de cette option.</p>
+						<p>Pour visualiser un rapport existant, télécharger une copie sauvegardée du fichier  .hcxs. Noter qu’il s’agit d’une version en lecture seule où vous ne pouvez pas apporter des modifications au rapport au moyen de cette option. Vous serez en mesure de télécharger une copie en format PDF du rapport au moyen de cette option.</p>
 					</div>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
@@ -189,7 +197,7 @@
 					accept-charset="UTF-8" data-ng-submit="submitForm1()">
 					<fieldset class="panel panel-primary"
 						data-ng-repeat="affectedPerson in affectedPersons.affectedPerson"
-						data-on-finish-render-affected-persons>
+						>
 						<legend class="panel-heading">
 							<h3 class="panel-title">Personne {{$index + 1}}</h3>
 						</legend>
@@ -322,14 +330,14 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
-										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
+										<label for="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}">
 											<span class="field-name">Personne {{$index + 1}} - Qui a été blessé/impliqué dans l’incident</span>?
 										</label>
-										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
-											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
-											data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
+										<select class="form-control" id="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}"
+											name="affectedPerson_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
+											data-ng-model="affectedPerson.lkpReltnshpAffctdPrsnId">
 											<option value="">Sélect</option>
-											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstRelationshipTypesF" value="{{obj.id}}" data-ng-selected="obj.id == affectedPerson.lkpReltnshpAffctdPrsnId">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
@@ -475,7 +483,7 @@
 														data-ng-model="affectedPerson.lkpBodyPartId"
 														data-ng-if="affectedPerson.lkpBodyCategory == '51581'">
 														<option value=""></option>
-														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF">{{item.name}}</option>
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 													</select>
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -483,7 +491,7 @@
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640903'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'lowerBody': true" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 												</select> 
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -491,7 +499,7 @@
 													data-ng-model="affectedPerson.lkpBodyPartId"
 													data-ng-if="affectedPerson.lkpBodyCategory == '640902'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPartF | filter: 'upperBody': true" data-ng-selected="{{item.id == affectedPerson.lkpBodyPartId}}">{{item.name}}</option>
 												</select>
 											</div>
 									</div>
@@ -612,7 +620,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<label for="product_modelNumber">
-										<span class="field-name">Numéros de série</span></label>
+										<span class="field-name">Numéro de modèle</span></label>
 									<input type="text" class="form-control word-wrap hidden-print"
 										id="product_modelNumber" name="product_modelNumber" data-ng-disabled="isAutoFill"
 										data-ng-model="product.modelNumber" size="30" maxlength="50">
@@ -631,7 +639,7 @@
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
 									<span class="field-name">Pouvez-vous nous fournir d’autres renseignements sur le produit ou l’emballage </span><span>
-									(tel que la certification du numéro de série par code à barres))</span>? <strong class="required">(obligatoire)</strong></legend>
+									(tel que la certification du numéro de série par code à barres)</span>? <strong class="required">(obligatoire)</strong></legend>
 								<div class="radio col-md-12" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
 									<label for="product_haveMoreProdInfo1_{{$index}}" data-ng-if="product.haveMoreProdInfo1 == obj.id">
 										<input type="radio"
@@ -720,7 +728,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="product_certification">
-											<span class="field-name">Certifications et normes> (par exemple : étiquettes CSA et ULC)</span>
+											<span class="field-name">Certifications et normes (par exemple : étiquettes CSA et ULC)</span>
 										</label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="product_certification" data-ng-disabled="isAutoFill"
@@ -772,13 +780,13 @@
               <fieldset class="steps" data-ng-controller="prodigyStep3Ctrl">
                	<legend class="pull-left small border-bottom-radar hide" id="beginStep3">3 de 4 <strong>Détails sur l’achat</strong></legend>
 				<div id="whereGotPrdct" class="wb-frmvld">
-					<h2>Comment vous êtes-vous procuré le produit?</h2>
+					<h2>Comment avez-vous obtenu le produit?</h2>
 					<form role="form" name="hcformStep3" action="#" method="post" id="hcformStep3"
 					accept-charset="UTF-8"  data-ng-submit="submitForm3()">
 						<div class="row">
 							<fieldset class="col-md-12 chkbxrdio-grp">
 								<legend class="required">
-									<span class="field-name required">Pouvez-vous nous fournir des renseignements sur comment vous vous êtes procuré le produit?</span>
+									<span class="field-name required">Pouvez-vous nous fournir des renseignements sur comment vous avez obtenu le produit?</span>
 									<strong class="required">(obligatoire) </strong></legend>
 								<div class="radio" data-ng-repeat="obj in lstReleaseInfoF" data-ng-if="!isAutoFill">
 								<label for="product_haveMoreProdInfo3_{{$index}}" data-ng-if="product.haveMoreProdInfo3 == obj.id">
@@ -812,12 +820,12 @@
 						</div>
 						<div data-ng-if="product.haveMoreProdInfo3 == 1501">
 							<fieldset>
-								<legend><strong>Coordonnées de détaillant</strong></legend>
+								<legend><strong>Coordonnées du détaillant</strong></legend>
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
 										<label for="whereGotPrdct_lkpContactContextId" class="required"><span
-											class="field-name">Comment le produit a-t-il été acheté?</span>
+											class="field-name">Comment le produit a-t-il été obtenu?</span>
 											<strong class="required">(obligatoire)</strong></label> 
 										<select class="form-control" id="whereGotPrdct_lkpContactContextId"
 											name="whereGotPrdct_lkpContactContextId" data-ng-disabled="isAutoFill"
@@ -854,7 +862,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<label for="whereGotPrdct_acquiredProductDate"><span
-											class="field-name">Quand avez-vous fait l’acquisition du produit (approximativement) ?</span><span class="datepicker-format">
+											class="field-name">Quand avez-vous obtenu le produit (peut-être approximatif) ?</span><span class="datepicker-format">
 											(<abbr title="Quatre chiffres année, un tiret, deux chiffres mois, un tiret, deux chiffres jour">AAAA-MM-JJ</abbr>)
 										</span></label> 
 										<input class="form-control maxDate" id="whereGotPrdct_acquiredProductDate"
@@ -959,7 +967,7 @@
 								<div class="col-md-12 pull-left">
 									<div class="form-group">
 										<div data-ng-show="whereGotPrdct.country=='Autre'">
-											<label for="whereGotPrdct_region"><span class="field-name">SVP sélectionnez pays</span></label>
+											<label for="whereGotPrdct_region"><span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="whereGotPrdct_region" name="whereGotPrdct_region"
 												data-ng-model="whereGotPrdct.region" data-ng-disabled="isAutoFill"
@@ -1180,7 +1188,7 @@
 									<div class="form-group">
 										<div data-ng-show="productLabel.country=='Autre'">
 											<label for="productLabel_region">
-												<span class="field-name">SVP sélectionnez pays</span></label>
+												<span class="field-name">Entrez le nom du pays</span></label>
 											<input type="text" class="form-control word-wrap hidden-print"
 												id="productLabel_region" name="submitter_region"
 												data-ng-model="productLabel.region" data-ng-disabled="isAutoFill"
@@ -1411,7 +1419,7 @@
 							<div class="col-md-12">
 								<div class="form-group">
 									<div data-ng-show="submitter.country=='Autre'">
-										<label for="submitter_region"><span class="field-name">SVP sélectionnez pays</span></label>
+										<label for="submitter_region"><span class="field-name">Entrez le nom du pays</span></label>
 										<input type="text" class="form-control word-wrap hidden-print"
 											id="submitter_region" name="country-name"
 											data-ng-model="submitter.region" data-ng-disabled="isAutoFill"
@@ -1584,10 +1592,11 @@
 				
               </fieldset>
               <div class="steps">
-               	<div class=" internalUse">
+               	<div class=" internalUse radar-text-align-left">
                		<h2 data-ng-if="!isAutoFill"> Merci, votre rapport a été soumis avec succès. </h2>
                		<h2 data-ng-if="isAutoFill"> Merci d'avoir consulté le rapport. </h2>
                	</div>
+				<div id="waiting" class="radar-loader hide"></div>
                 <div class="row radar-text-align-left">
                 	<div class="col-md-12">
                 		<div><b>Date de soumission: 	 </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
@@ -1595,7 +1604,7 @@
                 		<div><b>Numéro de soumission:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
-                <div class="row radar-text-align-left">
+                <div class="row radar-text-align-left hide" id="downloadButtons">
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<p><strong>Télécharger une copie de votre rapport</strong></p>
@@ -1692,7 +1701,7 @@
 
 			<script> 
 				var _gaq = _gaq || []; 
-	            _gaq.push(['_setAccount', 'UA-21671527-4']); 
+	            _gaq.push(['_setAccount', 'UA-127043734-1']); 
 	            _gaq.push(['_gat._anonymizeIp']); 
 	            _gaq.push(['_setDomainName', 'none']); 
 	            _gaq.push(['_setAllowLinker', true]); 

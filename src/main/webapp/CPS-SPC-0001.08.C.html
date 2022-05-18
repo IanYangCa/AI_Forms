@@ -71,8 +71,16 @@
 			} ],
 			breadcrumbs: [{
 				title: "Home",
-				href: "http://www.canada.ca/en/index.html"
-			}]
+				href: "https://www.canada.ca/en/index.html"},
+				{title: "Health Canada",
+				href: "https://www.canada.ca/en/health-canada.html"},
+				{title: "Product safety",
+					href: "https://www.canada.ca/en/services/health/product-safety.html"},
+				{title: "Consumer products",
+				href: "https://www.canada.ca/en/health-canada/services/consumer-product-safety.html"},
+				{title: "Report an incident",
+				href: " https://sante.canada.ca/en/health-canada/services/consumer-product-safety/advisories-warnings-recalls/report-incident-involving-consumer-product-b.html"}
+			]
 		});
 	</script>
 
@@ -128,7 +136,7 @@
 				</div>
 				<div class="col-md-12">
 					<div id="desc_start_2" class="alert alert-info hide">
-						<p>To view an existing report, upload a saved copy of the .hcxs file. Note that this is a read-only version where you can not make modifications to the report using this option. You will be able to download a pdf copy of the report using this option.</p>
+						<p>To view an existing report, upload a saved copy of the .hcxs file. Note that this is a read-only version where you cannot make modifications to the report using this option. You will be able to download a pdf copy of the report using this option.</p>
 					</div>
 				</div>
 				<div class="col-md-12" data-ng-if="start == 'VIEW' || start == 'UPDATE'">
@@ -191,7 +199,7 @@
 					accept-charset="UTF-8" data-ng-submit="submitForm1()">
 					<fieldset class="panel panel-primary"
 						data-ng-repeat="person in affectedPersons.affectedPerson"
-						data-on-finish-render-affected-persons>
+						>
 						<legend class="panel-heading">
 							<h3 class="panel-title">Person {{$index + 1}}</h3>
 						</legend>
@@ -326,14 +334,14 @@
 							<div class="row">
 								<div class="col-md-12">
 									<div class="form-group">
-										<label for="submitter_lkpReltnshpAffctdPrsnId_{{$index}}">
+										<label for="person_lkpReltnshpAffctdPrsnId_{{$index}}">
 											<span class="field-name">Person {{$index + 1}} - Who was injured/involved in the incident</span>?
 										</label>
-										<select class="form-control" id="submitter_lkpReltnshpAffctdPrsnId_{{$index}}"
-											name="submitter_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
-											data-ng-model="submitter.lkpReltnshpAffctdPrsnId">
+										<select class="form-control" id="person_lkpReltnshpAffctdPrsnId_{{$index}}"
+											name="person_lkpReltnshpAffctdPrsnId_{{$index}}" data-ng-disabled="isAutoFill"
+											data-ng-model="person.lkpReltnshpAffctdPrsnId">
 											<option value="">Select</option>
-											<option data-ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}">{{obj.name}}</option>
+											<option data-ng-repeat="obj in lstRelationshipTypes" value="{{obj.id}}" data-ng-selected="obj.id == person.lkpReltnshpAffctdPrsnId">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
@@ -476,10 +484,10 @@
 													<select class="form-control" data-ng-disabled="isAutoFill"
 														id="affectedPerson_lkpBodyPartId_{{$index}}"
 														name="affectedPerson_lkpBodyPartId_{{$index}}"
-														data-ng-model="person.lkpBodyPartId"
+														data-ng-model="person.lkpBodyPartId" data-ng-selected="{{person.lkpBodyPartId}}"
 														data-ng-if="person.lkpBodyCategory == '51581'">
 														<option value=""></option>
-														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart">{{item.name}}</option>
+														<option value="{{item.id}}" data-ng-repeat="item in lstBodyPart" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 													</select>
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -487,7 +495,7 @@
 													data-ng-model="person.lkpBodyPartId"
 													data-ng-if="person.lkpBodyCategory == '640903'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'lowerBody': true" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 												</select> 
 												<select class="form-control" data-ng-disabled="isAutoFill"
 													id="affectedPerson_lkpBodyPartId_{{$index}}"
@@ -495,7 +503,7 @@
 													data-ng-model="person.lkpBodyPartId"
 													data-ng-if="person.lkpBodyCategory == '640902'">
 														<option value=""></option>
-													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true">{{item.name}}</option>
+													 <option value="{{item.id}}" data-ng-repeat="item in lstBodyPart | filter: 'upperBody': true" data-ng-selected="{{item.id == person.lkpBodyPartId}}">{{item.name}}</option>
 												</select>
 											</div>
 									</div>
@@ -1586,7 +1594,7 @@
 						</div>
 						<div class="row">
 							<div class="row col-md-12 internalUse">
-              			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">SAVE AS .hcxs FILE</a>
+              			    	<a class="next-step btn btn-primary bottom-space-10" id="formDataLink4" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()" data-ng-class="{'hide':isAutoFill}">Save as .hcxs file</a>
 				            </div>
 							<div class="row col-md-12">
 				                <input type="button" name="previous-step" class="next-step btn btn-primary pull-left bottom-space-10 internalUse" value="Previous" data-ng-click="gotoPrevious4()"/>
@@ -1602,10 +1610,12 @@
 				
               </fieldset>
               <div class="steps">
-               	<div class="internalUse">
+               	<div class="internalUse radar-text-align-left">
                		<h2 data-ng-if="!isAutoFill"> Thank you, your report was successfully submitted. </h2>
                		<h2 data-ng-if="isAutoFill"> Thank you for viewing the report. </h2>
                	</div>
+				<div id="waiting" class="radar-loader hide"></div>
+
                 <div class="row radar-text-align-left">
                 	<div class="col-md-12">
                 		<div><b>Date Submitted: 	  </b><span>{{form.submissionNo.substring(0,10)}}</span></div> 
@@ -1613,18 +1623,18 @@
                 		<div><b>Submission Number:    </b><span>{{form.submissionNo}}</span></div>
                 	</div>
                 </div>
-                <div class="row radar-text-align-left">
+                <div class="row radar-text-align-left hide" id="downloadButtons">
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
 	                	<p><strong>Download a copy of your report</strong></p>
 	                </div>
 	                <div class="col-md-12" data-ng-class="{'hide':isAutoFill}">
            				<p class="col-md-12 small bottom-space-10">Download the .hcxs of your report if you want to update your report in the future</p>
-           				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">SAVE AS .hcxs FILE</a></p>
+           				<p class="col-md-12"><a class="next-step btn btn-primary" id="formDataLink5" download="{{downloadFileName}}" href="{{exportLink}}" data-ng-mousedown="formDataChange()">Save as .hcxs file</a></p>
                 	</div>
                 	<div class="col-md-12"><br/></div>
                 	<div class="col-md-12">
-                		<p class="col-md-12"><a href="" class="next-step btn btn-primary bottom-space-10" id="formDataLink8" data-ng-mousedown="saveAsPdf()">SAVE AS PDF</a></p>
+                		<p class="col-md-12"><a href="" class="next-step btn btn-primary bottom-space-10" id="formDataLink8" data-ng-mousedown="saveAsPdf()">Save as PDF</a></p>
                 	</div>
                 </div>
               </div>
@@ -1676,7 +1686,6 @@
 			</div>
 		</section>
 </div>
-	
 </main>
 
 	<div id="def-footer"></div>
@@ -1709,7 +1718,7 @@
 
 			<script> 
 				var _gaq = _gaq || []; 
-	            _gaq.push(['_setAccount', 'UA-21671527-4']); 
+	            _gaq.push(['_setAccount', 'UA-127043734-1']); 
 	            _gaq.push(['_gat._anonymizeIp']); 
 	            _gaq.push(['_setDomainName', 'none']); 
 	            _gaq.push(['_setAllowLinker', true]); 
@@ -1724,7 +1733,7 @@
         <!-- GA Code Ends -->
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
- 		validateMaxDate('maxDate', 'This date can not be in the future');
+ 		validateMaxDate('maxDate', 'This date cannot be in the future');
 // 		validateMinMths('minMths', 1, 36, 'The months should be 1 to 36');
 // 		$('[aria-hidden="true"]').each(function(key,value){
 // 			$(this).attr('aria-hidden', false);

@@ -195,6 +195,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					$scope[name] = jsonDoc[name];
 				}
 			}//end of for
+			$scope['submitter'].lstCountry = $scope.submitter.country;
+			$scope['agent'].lstCountry = $scope.agent.country;
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
@@ -1137,7 +1139,18 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		      		if ( vars.length > 0){
 		      			vars.forEach( function(child, index) {
 		      				if(list[child] == null || typeof(list) == 'undefined' || ( index == vars.length -1 && ! Array.isArray(list[child]))){
-		      					list[child] = [];
+		      					temp = [];
+		      					if(list[child]){
+		      						if(list[child].indexOf(',') > 0){
+		      							temps = list[child].split(',');
+		      							temps.forEach(function(item,index){
+		      								temp.push(item);
+		      							});
+		      						} else {
+			      						temp.push(list[child]);
+		      						}
+		      					}
+		      					list[child] = temp;
 		      				}
 		      				list = list[child];
 		      			});

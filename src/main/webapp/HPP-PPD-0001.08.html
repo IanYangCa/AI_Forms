@@ -267,7 +267,7 @@
 								data-ng-model="submitter.lstProvince" size="1" required
 								data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 								<option value="">Select Province or Territory</option>
-								<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
 							</select>
 						</div>
 						<div data-ng-if="submitter.lstCountry=='United States'">
@@ -276,7 +276,7 @@
 								name="submitter_lstState" data-ng-model="submitter.lstState" required
 								data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 								<option value="">Select State</option>
-								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == submitter.provinceRegion}}">{{obj.name}}</option>
 							</select>
 						</div>
 						<div data-ng-if="submitter.lstCountry=='Other'">
@@ -473,7 +473,7 @@
 									name="agent_lstProvince" data-ng-model="agent.lstProvince" required
 									data-ng-change="populateObjectProperty('agent.lstProvince', 'agent.provinceRegion')">
 									<option value="">Select Province or Territory</option>
-									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='United States'">
@@ -483,7 +483,7 @@
 									name="agent_lstState" data-ng-model="agent.lstState" required
 									data-ng-change="populateObjectProperty('agent.lstState', 'agent.provinceRegion')">
 									<option value="">Select State</option>
-									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstStates" value="{{obj.id}}" data-ng-selected="{{obj.id == agent.provinceRegion}}">{{obj.name}}</option>
 								</select>
 							</div>
 							<div data-ng-if="agent.lstCountry=='Other'">
@@ -1084,7 +1084,7 @@
 											<div class="col-md-6">
 												<label for="lowerConcentration_{{$index}}"><span class="field-name">Total Lower Concentration (%):</span>
 												</label>
-												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required></br>
+												<input type="number" min="0" max="100" step="any" class="form-control" id="lowerConcentration_{{$index}}" name="lowerConcentration_{{$index}}" data-ng-model="claim.product.lowerConcentration" readonly required><br/>
 											</div>
 											<div class="col-md-6">
 												<label for="upperConcentration_{{$index}}"><span class="field-name">Total Upper Concentration (%):</span>

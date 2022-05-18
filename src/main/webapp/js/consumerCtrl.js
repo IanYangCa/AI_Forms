@@ -56,7 +56,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}).then(function(){ 		
 			//new
 			angular.element('#uuid').remove();
-			$scope.isAutoFill=true;    			
+			$scope.isAutoFill=false;
+			radar_submission_endpoint = $scope.env.radar_submission_endpoint;
+			radar_cosmetic_endpoint = $scope.env.radar_cosmetic_endpoint;
 			angular.element('#report_lkpReportTypeId').focus();
 		});
 	}
