@@ -555,7 +555,7 @@
 								data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                         resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
 								<option value="">Select Country</option>
-								<option data-ng-repeat="obj in lstCountries" ng-selected="$first" value="{{obj.id}}">{{obj.name}}</option>
+								<option data-ng-repeat="obj in lstCountries" data-ng-selected="$first" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>

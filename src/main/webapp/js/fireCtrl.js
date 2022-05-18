@@ -107,7 +107,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "657971", "name": "Air Conditioner"}, 
         {"id": "657972", "name": "Lamp"},
         {"id": "657973", "name": "Fan"},
-        {"id": "14", "name": "Clothes Dryer"},
+        {"id": "657974", "name": "Clothes Dryer"},
         {"id": "657975", "name": "Extension Cord/Power bar"},
         {"id": "657976", "name": "Rags/Clothing"},
         {"id": "657978", "name": "Luminaire/Light Fixture"},
@@ -131,7 +131,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
         {"id": "657971", "name": "Climatiseur"},
         {"id": "657972", "name": "Lampe"},
         {"id": "657973", "name": "Ventilateur"},
-        {"id": "15", "name": "Sécheuse de linge"},
+        {"id": "657974", "name": "Sécheuse de linge"},
         {"id": "657975", "name": "Rallonge électrique/barre d’alimentation"},
         {"id": "657976", "name": "Chiffons/Vêtements"},
         {"id": "657977", "name": "Séchoir à cheveux"},
@@ -319,27 +319,27 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     // Industry
 	
     $scope.lstfireContained = [
-        {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"},
+        {"id": "662953", "name": "Yes"},
+        {"id": "662954", "name": "No"},
         {"id": "662952", "name": "Not Applicable"}
     ];
     
     $scope.lstfireContainedF = [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"},
+        {"id": "662953", "name": "Oui"},
+        {"id": "662954", "name": "Non"},
         {"id": "662952", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstpropertyDamage = [
-        {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"},
+        {"id": "662957", "name": "Yes"},
+        {"id": "662958", "name": "No"},
         {"id": "662956", "name": "Not Applicable"}
     ];
     
     $scope.lstpropertyDamageF = [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"},
-        {"id": "662958", "name": "Ne s'applique pas"}
+        {"id": "662957", "name": "Oui"},
+        {"id": "662958", "name": "Non"},
+        {"id": "662956", "name": "Ne s'applique pas"}
     ];
     
     $scope.lstcertMark = [
