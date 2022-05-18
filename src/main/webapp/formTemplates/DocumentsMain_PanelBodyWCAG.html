@@ -1,0 +1,66 @@
+
+                            <div class="form-group"><strong><span class="field-name">{{fileNameMsg}}</span></strong>
+                                 <div data-ng-show="{{!canUseMSSaveorOpenBlobMthd}}">
+                                       <a id="document_fileDataUrl_{{$index}}" data-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href=""  download="{{document.fileName}}">{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 </div>
+                                 <div data-ng-show="{{canUseMSSaveorOpenBlobMthd}}">                                                                 
+                                     <a id="document_fileDataUrl_{{$index}}" data-prevent-right-click-default-document-section="{{document.fileDataUrl}}::{{document.fileName}}" href="" >{{document.fileName}}</a><span class="field-name"> ({{document.fileSize/1000000}} {{fileUnit}})</span>  
+                                 </div>                                
+                            </div>                            
+                            <div class="form-group"><label for="document_documentType_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
+	                                 <select class="form-control" id="document_documentType_{{$index}}" name="document_documentType_{{$index}}" data-ng-model="document.lkpInfoResourceTypeId" required
+										 data-ng-options="obj.id as obj.name for obj in lstDocumentTypes" size="1">
+	                                        <option value="">{{selectDocumentType}}</option>
+	                                 </select>
+                            </div>
+                            <div class="row">
+             	                <div class="col-sm-10"> 
+                                    <div class="form-group"><label for="document_documentTitle_{{$index}}" class="required"><span class="field-name">{{title}}</span> <strong class="required">({{requiredMsg}})</strong></label>
+                                        <textarea class="form-control word-wrap hidden-print msd-elastic" id="document_documentTitle_{{$index}}" name="document_documentTitle_{{$index}}" data-ng-model="document.infoResourceTitle" 
+                                               placeholder="{{title}}" rows="1" cols="150" maxlength="255" required data-ng-change="copyText(document.infoResourceTitle, 'document_documentTitle_{{$index}}')">
+                                        </textarea>
+                                        <div class="panel panel-default visible-print">
+                                            <div class="panel-body">
+                                                <p id="document_documentTitle_{{$index}}_txt" class="visible-print">{{document.infoResourceTitle}}</p>                                      
+                                            </div>
+                                        </div>	
+                                    </div>
+                            	</div>
+                            </div>
+                            <div data-ng-show="{{documents.document.length > 0}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-md btn-danger pull-right" 
+                            
+                            data-ng-click="deleteComponent('document', $index, -1, document.fileSize);" >
+                            <!-- confirm-click="deleteDocument($index,document.fileSize)" data-ng-confirm-box="{{deleteDocumentMsg}}:{{$index + 1}}"> -->
+                            {{removeSingleDocument}} {{$index +1}}</button></div>
+
+
+
+	<div class="mfp-content">
+		<section id="mid-screen"
+			class="modal-dialog modal-content overlay-def mfp-hide mfp-close-btn-in"
+			style="min-height: 260px; min-width: 300px;">
+			<header class="modal-header">
+				<h2 class="modal-title">{{deleteComponentTitle}}</h2>
+			</header>
+			<div class="modal-body">
+				<p>{{deleteComponentMsg}}</p>
+			</div>
+			<div class="modal-footer" style="border: 0px;">
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					style="background: #335075">
+					No <span class="wb-inv">No</span>
+				</button>
+				&nbsp;&nbsp;
+				<button type="button"
+					class="btn btn-sm btn-primary popup-modal-dismiss pull-left"
+					data-ng-click="confirmDelComponent()"
+					style="background: #335075">
+					Yes <span class="wb-inv">Yes</span>
+				</button>
+			</div>
+		</section>
+	</div>
+
+
+                          

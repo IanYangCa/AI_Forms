@@ -13,7 +13,7 @@
 					
 				 	<div id="loadData">
 				 		<label for="loadfile">{{documentChooseFile}}</label>
-	                    <input type="file" id="loadfile" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
+	                    <input type="file" id="loadfile" class="browse-button-wcag" onchange="setFileName(document.getElementById('loadfile').value);"/><br>
 	                    <button data-ng-click="importFormData()" class="btn btn-primary" type="button">
 	                      {{howToViewformButton}}
 	                    </button>
@@ -25,7 +25,7 @@
     	</div>
 <div class="mfp-content">
 		<section id="importAlertPopup"
-			class="mfp-hide modal-dialog modal-content overlay-def" role="dialog" aria-describedby="lbx-title">
+			class="mfp-hide modal-dialog modal-content overlay-def" role="dialog" aria-describedby="importAlertPopupHeader">
 			<header class="modal-header">
 				<h2 class="modal-title" id="importAlertPopupHeader">{{informationBoxTitle}}</h2>
 			</header>
