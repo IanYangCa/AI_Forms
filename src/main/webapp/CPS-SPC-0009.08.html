@@ -151,9 +151,9 @@
 								class="form-control"
 								id="incident_incidentNature_{{$index}}"
 								name="incident_incidentNature_{{$index}}"
-								data-ng-model="incident.incidentNature"
-								data-ng-options="obj.id as obj.name for obj in lstIncidentNature">
+								data-ng-model="incident.incidentNature">
 								<option value="">Select Incident Type</option>
+								<option data-ng-repeat="obj in lstIncidentNature" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -173,9 +173,9 @@
 								class="form-control"
 								id="incident_injuryType_{{$index}}"
 								name="incident_injuryType_{{$index}}"
-								data-ng-model="incident.injuryType"
-								data-ng-options="obj.id as obj.name for obj in lstCivilianInjury" required>
+								data-ng-model="incident.injuryType" required>
 								<option value="">Select Civilian Injury Type</option>
+								<option data-ng-repeat="obj in lstCivilianInjury" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -237,26 +237,26 @@
 				</div> -->
 				<br />
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12">
 						<fieldset class="chkbxrdio-grp">
 							<legend><span class="field-name">Was the fire contained within the product?</span></legend>
-							<div data-ng-repeat="obj in lstfireContained">
+							<div class="row col-md-12" data-ng-repeat="obj in lstfireContained">
 								<input type="radio" 
 									name="incident_fireContainedInProduct" id="incident_fireContainedInProduct_{{$index}}" data-ng-model="incident.fireContainedInProduct"
-									value="{{obj.id}}"/>&nbsp;<label for="incident_fireContainedInProduct_{{$index}}">{{obj.name}}</label>
+									value="{{obj.id}}"/><label for="incident_fireContainedInProduct_{{$index}}">&nbsp;{{obj.name}}</label>
 							</div>
 						</fieldset>
 					</div>
 				</div>
 				<br />
 				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-12">
 						<fieldset class="chkbxrdio-grp">
 							<legend><span class="field-name">Property Damage</span></legend>
-							<div data-ng-repeat="obj in lstpropertyDamage">
+							<div class="row col-md-12" data-ng-repeat="obj in lstpropertyDamage">
 								<input type="radio" 
 									name="incident_PropertyDamage" id="incident_PropertyDamage_{{$index}}" data-ng-model="incident.propertyDamage"
-									value="{{obj.id}}"/>&nbsp;<label for="incident_PropertyDamage_{{$index}}">{{obj.name}}</label>
+									value="{{obj.id}}"/><label for="incident_PropertyDamage_{{$index}}">&nbsp;{{obj.name}}</label>
 							</div>
 						</fieldset>
 						<br>
@@ -278,9 +278,9 @@
 								class="form-control"
 								id="incident_securedBy_{{$index}}"
 								name="incident_securedBy_{{$index}}"
-								data-ng-model="incident.securedBy"
-								data-ng-options="obj.id as obj.name for obj in lstSecuredBy">
+								data-ng-model="incident.securedBy">
 								<option value="">Select</option>
+								<option data-ng-repeat="obj in lstSecuredBy" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -423,10 +423,9 @@
 										class="form-control"
 										id="certificationMark_markOn_{{$index}}"
 										name="certificationMark_markOn_{{$index}}"
-										data-ng-model="certificationMark.markOn"
-										data-ng-options="obj.id as obj.name for obj in lstMarkIsOn"
-										>
+										data-ng-model="certificationMark.markOn">
 										<option value="">Select</option>
+										<option data-ng-repeat="obj in lstMarkIsOn" value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
 			            	</div>

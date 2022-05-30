@@ -152,10 +152,10 @@
 								id="incident_incidentNature_{{$index}}"
 								name="incident_incidentNature_{{$index}}"
 								data-ng-model="incident.incidentNature"
-								data-ng-options="obj.id as obj.name for obj in lstIncidentNatureF"
 								data-ng-change="populateObjectPropertyByValue(affectedPerson.incidentNature, 'submission.lkpCaseSubtypeId', $index)"
 								>
 								<option value="">Sélectionnez la nature de l'incident</option>
+								<option data-ng-repeat="obj in lstIncidentNatureF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -173,9 +173,9 @@
 								class="form-control"
 								id="incident_injuryType_{{$index}}"
 								name="incident_injuryType_{{$index}}"
-								data-ng-model="incident.injuryType"
-								data-ng-options="obj.id as obj.name for obj in lstCivilianInjuryF" required>
+								data-ng-model="incident.injuryType" required>
 								<option value="">Sélectionnez le type de blessure civile</option>
+								<option data-ng-repeat="obj in lstCivilianInjuryF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -278,9 +278,9 @@
 								class="form-control"
 								id="incident_securedBy_{{$index}}"
 								name="incident_securedBy_{{$index}}"
-								data-ng-model="incident.securedBy"
-								data-ng-options="obj.id as obj.name for obj in lstSecuredByF">
+								data-ng-model="incident.securedBy">
 								<option value="">Sélectionnez</option>
+								<option data-ng-repeat="obj in lstSecuredByF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
 						</div>
 					</div>
@@ -422,10 +422,9 @@
 										class="form-control"
 										id="certificationMark_markOn_{{$index}}"
 										name="certificationMark_markOn_{{$index}}"
-										data-ng-model="certificationMark.markOn"
-										data-ng-options="obj.id as obj.name for obj in lstMarkIsOnF"
-										>
+										data-ng-model="certificationMark.markOn">
 										<option value="">Sélectionnez</option>
+										<option data-ng-repeat="obj in lstMarkIsOnF" value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
