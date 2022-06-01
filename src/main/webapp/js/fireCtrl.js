@@ -578,61 +578,41 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
 	//END OF SUBMISSION, PRODUCTLABEL AND FORM
     
     //----------------------------START OF CALLING COMMON FUNCTIONS---------------------------------------------------------------------------
-	$scope.populateObjectPropertyByValue= function (valueFrom, valueTo, index) {
-    	if (index == 0) {
-    		var caseSubTypeValue="";
-    		 //Death
-    		if(valueFrom=="52121")
-			 {
-    			 caseSubTypeValue="51619";
-			 }
-    		 //Serious Injury
-			 else if(valueFrom=="52122")
-			 {
-				 caseSubTypeValue="51620";
-			 }
-    		 //Injury
-			 else if(valueFrom=="52123")
-			 {
-				 caseSubTypeValue="51621";
-			 }
-    		 //Product Defect
-			 else if(valueFrom=="52124")
-			 {
-				 caseSubTypeValue="51622";
-			 }
-    		 //Incorrect/Insufficient Information   		
-			 else if(valueFrom=="52125")
-			 {	
-	             caseSubTypeValue="51623";
-	         }
-    		 //Recall   		
-			 else if(valueFrom=="52126")
-			 {	
-	             caseSubTypeValue="51624";
-	         }
-    		 //Property Damage   		
-			 else if(valueFrom=="52127")
-			 {	
-	             caseSubTypeValue="51625";
-	         }
-    		 //Incident, No Injury 		
-			 else if(valueFrom=="52128")
-			 {	
-	             caseSubTypeValue="52457";
-	         }
-    		 //Other  		
-			 else if(valueFrom=="52129")
-			 {	
-	             caseSubTypeValue="51626";
-	         }
-			 else 
-			 {
-				 caseSubTypeValue="";
-			 }		
-    		commonCtrlMethods.populateObjectPropertyByValue(caseSubTypeValue, valueTo, $scope);
-    	}
-    };
+	$scope.setHiddenValues = function(incident, submission)
+	{	
+		//Death
+		if(incident.injuryType=="655987")
+		{			
+			submission.lkpCaseSubtypeId="655987";			
+		}
+		//Incident, No Injury
+		else if(incident.injuryType=="655989")
+		{			
+			submission.lkpCaseSubtypeId="655989";			
+		}
+		//Injury
+		else if(incident.injuryType=="655991")
+		{			
+			submission.lkpCaseSubtypeId="655991";
+			//report.regulatoryIdentifier = "";
+		}
+		//Serious Injury
+		else if(incident.injuryType=="655988")
+		{			
+			submission.lkpCaseSubtypeId="655988";
+			//report.regulatoryIdentifier = "";
+		}
+		//Unknown
+		else if(incident.injuryType=="655990")
+		{			
+			submission.lkpCaseSubtypeId="655990";
+			//report.regulatoryIdentifier = "";
+		}
+		else {
+			//report.regulatoryIdentifier = "";
+			submission.lkpCaseSubtypeId="";			
+		}
+	}
     
     $scope.populateObjectProperty = function (valueFrom, valueTo) {
     	commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
@@ -767,7 +747,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
      $scope.form.formIdentifier=formIdentifier;
    	 $scope.form.formLang=languageId;
    	 $scope.submission.prgrmId=1;
-   	 $scope.submission.lkpCaseTypeId=51605;
+   	 $scope.submission.lkpCaseTypeId=655986;
    	 $scope.submission.subjectDefId=1;
    	 $scope.submission.lkpSubmissionTypeId=1531;
     }

@@ -173,7 +173,7 @@
 								class="form-control"
 								id="incident_injuryType_{{$index}}"
 								name="incident_injuryType_{{$index}}"
-								data-ng-model="incident.injuryType" required>
+								data-ng-model="incident.injuryType" ng-change="setHiddenValues(report,submission)" required>
 								<option value="">Sélectionnez le type de blessure civile</option>
 								<option data-ng-repeat="obj in lstCivilianInjuryF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
