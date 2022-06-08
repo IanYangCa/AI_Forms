@@ -226,11 +226,11 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_businessName" class="required"><span
+							<label for="submitter_businessName"><span
 								class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations)</label>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
-								data-ng-model="submitter.organizationName" required
+								data-ng-model="submitter.organizationName"
 								rows="1" cols="60" maxlength="512" >
 							</textarea>
 						</div>
@@ -757,7 +757,7 @@
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
+													rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
 												<div id="characterRemaining_{{$index}}">
 													<small>Il vous reste <span>{{1500-claim.product.productDescription.length}}</span> caractères sur 1500</small>
