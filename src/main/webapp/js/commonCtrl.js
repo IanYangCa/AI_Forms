@@ -3384,11 +3384,6 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         	if(jsonDoc.claims != undefined && jsonDoc.claims != null){
                         		jsonDoc.claims.claim.forEach(
                         				function(item){
-                        					if(item.assignCaseNo && item.assignCaseNo !=''){
-                        						item.lkpReportTypeId = '594897';
-                        						item.regulatoryIdentifier = item.assignCaseNo;
-                        						item.assignCaseNo = '';
-                        					}
                         					if(item.subjectClaimExemptions != null && item.subjectClaimExemptions.lkpCaseCategoryId != null){
                         						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
                         					}
