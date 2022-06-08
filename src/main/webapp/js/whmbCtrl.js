@@ -1306,9 +1306,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.toggleSingleCheckbox = function(element, value){
 					var eles = element.split('.');
 					if (value){
-						commonCtrlMethods.populateObjectPropertyByValue(1,element, $scope);
+						commonCtrlMethods.populateObjectPropertyByValue(true,element, $scope);
 					} else {
-						commonCtrlMethods.populateObjectPropertyByValue(0,element, $scope);
+						commonCtrlMethods.populateObjectPropertyByValue(false,element, $scope);
 					}
 				}
 		      	$scope.toggleCheckboxes = function (item, index, names) {
