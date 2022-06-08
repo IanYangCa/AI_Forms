@@ -197,6 +197,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			}//end of for
 			$scope['submitter'].lstCountry = $scope.submitter.country;
 			$scope['agent'].lstCountry = $scope.agent.country;
+			if($scope.submitter.country == 'Canada'){
+				$scope['submitter'].lstProvince = $scope.submitter.provinceRegion;
+				$scope['agent'].lstProvince = $scope.agent.provinceRegion;
+			} else if ($scope.submitter.country == 'United States' || $scope.submitter.country == 'États-Unis'){
+				$scope['submitter'].lstState = $scope.submitter.provinceRegion;
+				$scope['agent'].lstState = $scope.agent.provinceRegion;
+			} else {
+				$scope['submitter'].region = $scope.submitter.provinceRegion;
+				$scope['agent'].region = $scope.agent.provinceRegion;
+			}
 		}).then(function(){
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
@@ -204,6 +214,164 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		});
 
 	}//end of if
+	
+	$scope.fixCountryProvince = function(){
+        if($scope.submitter.country){
+    		$scope.submitter['lstCountry'] = null;
+        	if($scope.language == 'fr'){
+        		$scope.lstCountries.forEach(function(item, index){
+        			if(item.id == $scope.submitter.country){
+        				$scope.submitter.lstCountry = $scope.lstCountriesF[index].id;
+        				$scope.submitter.country = $scope.submitter.lstCountry;
+        			}
+        		});
+            	if(! $scope.submitter.lstCountry){
+            		$scope.submitter['lstCountry'] = 'Autre';
+            		$scope.submitter.otherCountry = $scope.submitter.country;
+            	}
+        	} else {
+        		$scope.lstCountriesF.forEach(function(item, index){
+        			if(item.id == $scope.submitter.country){
+        				$scope.submitter.lstCountry = $scope.lstCountries[index].id;
+        				$scope.submitter.country = $scope.submitter.lstCountry;
+        			}
+        		});
+            	if(! $scope.submitter.lstCountry){
+            		$scope.submitter['lstCountry'] = 'Other';
+            		$scope.submitter.otherCountry = $scope.submitter.country;
+            	}
+        	}
+        } 
+        if($scope.agent.country){
+    		$scope.agent['lstCountry'] = null;
+        	if($scope.language == 'fr'){
+        		$scope.lstCountries.forEach(function(item, index){
+        			if(item.id == $scope.agent.country){
+        				$scope.agent.lstCountry = $scope.lstCountriesF[index].id;
+        				$scope.agent.country = $scope.agent.lstCountry;
+        			}
+        		});
+            	if(! $scope.agent.lstCountry){
+            		$scope.agent['lstCountry'] = 'Autre';
+            		$scope.agent.region = $scope.agent.country;
+            	}
+        	} else {
+        		$scope.lstCountriesF.forEach(function(item, index){
+        			if(item.id == $scope.agent.country){
+        				$scope.agent.lstCountry = $scope.lstCountries[index].id;
+        				$scope.agent.country = $scope.agent.lstCountry;
+        			}
+        		});
+            	if(! $scope.agent.lstCountry){
+            		$scope.agent['lstCountry'] = 'Other';
+            		$scope.agent.region = $scope.submitter.country;
+            	}
+        	}
+        	$scope.$apply(function(){$scope.agent.lstCountry});
+        } 
+       if($scope.submitter.provinceRegion){
+        	if($scope.language == 'fr'){
+        		if($scope.submitter && $scope.submitter.country == 'Canada'){
+        			$scope.lstEngFraCa.forEach(function(item, index){
+            			if(item.en == $scope.submitter.provinceRegion){
+            				$scope.submitter.provinceRegion = $scope.lstEngFraCa[index].fr;
+            			}	                                				
+        			});
+        			if($scope.submitter.provinceRegion){
+        				$scope.submitter.lstProvince = $scope.submitter.provinceRegion;
+        			}
+    	        	$scope.$apply(function(){$scope.submitter.lstProvince});
+        		} else if($scope.submitter.country == 'United States' || $scope.submitter.country == 'États-Unis'){
+        			$scope.lstEngFraUS.forEach(function(item, index){
+            			if(item.en == $scope.submitter.provinceRegion){
+            				$scope.submitter.provinceRegion = $scope.lstEngFraUS[index].fr;
+            			}	                                				
+        			});
+        			if($scope.submitter.provinceRegion){
+        				$scope.submitter.lstState = $scope.submitter.provinceRegion;
+        			}
+    	        	$scope.$apply(function(){$scope.submitter.lstState});
+        		} else {
+        			$scope.submitter.region = $scope.submitter.provinceRegion;
+        		}
+        	} else {
+        		if($scope.submitter.country == 'Canada'){
+        			$scope.lstEngFraCa.forEach(function(item, index){
+            			if(item.fr == $scope.submitter.provinceRegion){
+            				$scope.submitter.provinceRegion = $scope.lstEngFraCa[index].en;
+            			}	                                				
+        			});
+        			if($scope.submitter.provinceRegion){
+        				$scope.submitter.lstProvince = $scope.submitter.provinceRegion;
+        			}
+        		} else if($scope.submitter && ($scope.submitter.country == 'United States' || $scope.submitter.country == 'États-Unis')){
+        			$scope.lstEngFraUS.forEach(function(item, index){
+            			if(item.fr == $scope.submitter.provinceRegion){
+            				$scope.submitter.provinceRegion = $scope.lstEngFraUS[index].en;
+            			}	                                				
+        			});
+        			if($scope.submitter.provinceRegion){
+        				$scope.submitter.lstState = $scope.submitter.provinceRegion;
+        			}
+    	        	$scope.$apply(function(){$scope.submitter.lstState});
+        		} else {
+        			$scope.submitter.region = $scope.submitter.provinceRegion;
+        		}
+        	}
+        }
+       if($scope.agent.provinceRegion){
+       	if($scope.language == 'fr'){
+    		if($scope.agent && $scope.agent.country == 'Canada'){
+    			$scope.lstEngFraCa.forEach(function(item, index){
+        			if(item.en == $scope.agent.provinceRegion){
+        				$scope.agent.provinceRegion = $scope.lstEngFraCa[index].fr;
+        			}	                                				
+    			});
+    			if($scope.agent.provinceRegion){
+    				$scope.agent.lstProvince = $scope.agent.provinceRegion;
+    			}
+	        	$scope.$apply(function(){$scope.agent.lstProvince});
+    		} else if($scope.agent && ($scope.agent.country == 'United States' || $scope.agent.country == 'États-Unis')){
+    			$scope.lstEngFraUS.forEach(function(item, index){
+        			if(item.en == $scope.agent.provinceRegion){
+        				$scope.agent.provinceRegion = $scope.lstEngFraUS[index].fr;
+        			}	                                				
+    			});
+    			if($scope.agent.provinceRegion){
+    				$scope.agent.lstState = $scope.agent.provinceRegion;
+    			}
+	        	$scope.$apply(function(){$scope.agent.lstState});
+    		} else {
+    			$scope.agent.region = $scope.agent.provinceRegion;
+    		}
+       	} else {
+    		if($scope.agent && $scope.agent.country == 'Canada'){
+    			$scope.lstEngFraCa.forEach(function(item, index){
+        			if(item.fr == $scope.agent.provinceRegion){
+        				$scope.agent.provinceRegion = $scope.lstEngFraCa[index].en;
+        			}	                                				
+    			});
+    			if($scope.agent.provinceRegion){
+    				$scope.agent.lstProvince = $scope.agent.provinceRegion;
+    			}
+	        	$scope.$apply(function(){$scope.agent.lstProvince});
+    		} else if($scope.agent && ($scope.agent.country == 'United States' || $scope.agent.country == 'États-Unis')){
+    			$scope.lstEngFraUS.forEach(function(item, index){
+        			if(item.fr == $scope.agent.provinceRegion){
+        				$scope.agent.provinceRegion = $scope.lstEngFraUS[index].en;
+        			}	                                				
+    			});
+    			if($scope.agent.provinceRegion){
+    				$scope.agent.lstState = $scope.agent.provinceRegion;
+    			}
+	        	$scope.$apply(function(){$scope.agent.lstState});
+    		} else {
+    			$scope.agent.region = $scope.agent.provinceRegion;
+    		}
+
+       	}
+       }
+	}
 
 	$scope.$on('$locationChangeStart', function( event ) {			
 		var answer = confirm("Are you sure you want to leave this page?")		
@@ -961,20 +1129,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstExemptionSubject=[
-			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of an ingredient of a hazardous product"},                
+			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of a material or substance, or an ingredient of a hazardous product"},                
 			   {"id": "594855", "contactType":0, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
-			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies an ingredient of a hazardous product."},
-			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its Product Brand and Name as reported below"},
+			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies a material or substance, or an ingredient of a hazardous product."},
+			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its chemical name, common name, generic name, trade-name or brand name as reported below"},
 			   {"id": "601865", "contactType":574752, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
 			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
 			   ]; 
 		   $scope.lstExemptionSubjectF=[
-			   {"id": "594854", "contactType":0, "name": "Fournisseur ou employeur: Identité chimique d'un ingrédient d'un produit dangereux"},                
-			   {"id": "594855", "contactType":0, "name": "Fournisseur ou employeur: concentration d'un ingrédient d'un produit dangereux"},
-			   {"id": "594858", "contactType":0, "name": "Fournisseur ou employeur: Nom d'une étude toxicologique identifiant un ingrédient d'un produit dangereux."},
-			   {"id": "594856", "contactType":574752, "name": "Employeur uniquement: l'identifiant du produit, à savoir la marque et le nom du produit, comme indiqué ci-dessous."},
+			   {"id": "594854", "contactType":0, "name": "Fournisseur ou employeur: Dénomination chimique qui identifie une matière ou une substance, ou un ingrédient d’un produit dangereux"},                
+			   {"id": "594855", "contactType":0, "name": "Fournisseur ou employeur: Concentration d'un ingrédient d'un produit dangereux"},
+			   {"id": "594858", "contactType":0, "name": "Fournisseur ou employeur: Nom d’une étude toxicologique qui identifie une matière ou une substance, ou un ingrédient d’un produit dangereux"},
+			   {"id": "594856", "contactType":574752, "name": "Employeur uniquement: L’identificateur du produit, c’est-à-dire la marque, la dénomination chimique ou l’appellation courante, commerciale ou générique d’un produit telle qu’indiquée ci-dessous"},
 			   {"id": "601865", "contactType":574752, "name": "Employeur uniquement: informations autres que l'identificateur de produit constituant un moyen d'identification"},
-			   {"id": "594857", "contactType":574752, "name": "Employeur uniquement: informations pouvant être utilisées pour identifier le fournisseur d'un produit dangereux"}
+			   {"id": "594857", "contactType":574752, "name": "Employeur uniquement:  informations pouvant être utilisées pour identifier le fournisseur d'un produit dangereux"}
 			   ];
 
 		   $scope.lstIngConditionE = [
@@ -992,26 +1160,26 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   //594896:new, 594897:refile
 		   $scope.feeTable = [
 			   {'type':'594896','value':[
-				   ['Claims 1 to 15',1876.39, 1872.64, 938.20,936.32],
-				   ['Claims 16 to 25',416.98, 416.15,208.49,208.07],
-				   ['Claims 26 and above',208.49, 208.07,104.25, 104.04]
+				   ['Claims 1 to 15', 1872.64, 1936.31, 936.32, 968.16],
+				   ['Claims 16 to 25', 416.15, 430.30, 208.07, 215.15],
+				   ['Claims 26 and above', 208.07, 215.14, 104.04, 107.57]
 			   ]},
 			   {'type':'594897','value':[
-				   ['Claims 1 to 15',1501.11, 1498.11,750.56, 749.06],
-				   ['Claims 16 to 25',333.58,332.91,166.79, 166.46],
-				   ['Claims 26 and above',166.79, 166.46,83.40, 83.23]
+				   ['Claims 1 to 15', 1498.11, 1549.05, 749.06, 774.53],
+				   ['Claims 16 to 25',332.91, 344.23, 166.46, 172.12],
+				   ['Claims 26 and above', 166.46, 172.12, 83.23, 86.06]
 			   ]}
 		   ];
 		   $scope.feeTableFr = [
 			   {'type':'594896','value':[
-				   ['1 à 15',1876.39, 1872.64, 938.20,936.32],
-				   ['16 à 25',416.98, 416.15,208.49,208.07],
-				   ['26 et plus',208.49, 208.07,104.25, 104.04]
+				   ['1 à 15', 1872.64, 1936.31, 936.32, 968.16],
+				   ['16 à 25',416.15, 430.30, 208.07, 215.15],
+				   ['26 et plus',208.07, 215.14, 104.04, 107.57]
 			   ]},
 			   {'type':'594897','value':[
-				   ['1 à 15',1501.11, 1498.11,750.56, 749.06],
-				   ['16 à 25',333.58,332.91,166.79, 166.46],
-				   ['26 et plus',166.79, 166.46,83.40, 83.23]
+				   ['1 à 15',1498.11, 1549.05, 749.06, 774.53],
+				   ['16 à 25',332.91, 344.23, 166.46, 172.12],
+				   ['26 et plus',166.46, 172.12, 83.23, 86.06]
 			   ]}
 		   ];
 
@@ -1132,7 +1300,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					validateRegNum('validate-registry-number', regErrorMsg);
 
 				}
-
+				$scope.checkPoint = function(ele, value){
+					console.log("check me");
+				}
+				$scope.toggleSingleCheckbox = function(element, value){
+					var eles = element.split('.');
+					if (value){
+						commonCtrlMethods.populateObjectPropertyByValue(1,element, $scope);
+					} else {
+						commonCtrlMethods.populateObjectPropertyByValue(0,element, $scope);
+					}
+				}
 		      	$scope.toggleCheckboxes = function (item, index, names) {
 		      		var list = $scope.claims.claim[index];
 		      		var vars = names.split('.');
@@ -1324,6 +1502,25 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else {
 					focusOnElement('submitterType');
 				}
+				console.log('declare: ' + $scope.submission.declare);
+				if($scope.submission.acknowledge == 1){
+					$scope.submission.acknowledge = true;
+				} else if($scope.submission.acknowledge == 0){
+					$scope.submission.acknowledge = false;
+				}
+				if($scope.submission.declare == 1){
+					$scope.submission.declare = true;
+				} else if($scope.submission.declare == 0){
+					$scope.submission.declare = false;
+				}
+				$scope.claims.claim.forEach(function(claim, index){
+					if(claim.product.ecoLoss != ''){
+						requireDepends($('#claim_ecoLoss_'+index), 'claim_ecoGain_', 'claim_ecoGainYears_');
+					}
+					if(claim.product.ecoGain != ''){
+						requireDepends($('#claim_ecoGain_'+index), 'claim_ecoLoss_', 'claim_ecoLossYears_');
+					}
+				});
 			};
 
 			$scope.exportModel = function () {
@@ -1389,6 +1586,40 @@ function validateMin100(groupClassName, language) {
 			});
 		});
 	}
+}
+
+function validateSignature(){
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Signature is not same as the contact.";
+	var minMsgFr="";
+	var isThirdParty = $('#submission_isThirdParty').val()
+
+	var minMsg="";
+	
+	if(language=="en")
+	{	
+			minMsg=minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg=minMsgFr;
+	}		
+	$.validator.addMethod("matchContact", function(value, element) {
+    	console.log('value:' + value);
+    	console.log('element: ' + element);
+    	console.log('thirdParty: ' + $('#submission_isThirdParty').val());
+        if($('#submission_isThirdParty').val() == '1501'){
+        	return $('#agent_personName').val() == value;
+        } else {
+        	return $('#submitter_personName').val() == value;
+        };
+	}, minMsg);
+	$(".submission_signature").each(function () {
+		$(this).rules('add', {				
+			matchContact:true,					
+		});
+	});
+
 }
 
 window.onbeforeunload = function (event) {

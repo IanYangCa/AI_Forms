@@ -992,7 +992,7 @@ return {
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
-		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet in English and French and any other required documents. Consult the guide.";
+		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet and/or label in English and French and any other required documents. Consult the guide.";
 
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
@@ -3384,6 +3384,11 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         	if(jsonDoc.claims != undefined && jsonDoc.claims != null){
                         		jsonDoc.claims.claim.forEach(
                         				function(item){
+                        					if(item.assignCaseNo && item.assignCaseNo !=''){
+                        						item.lkpReportTypeId = '594897';
+                        						item.regulatoryIdentifier = item.assignCaseNo;
+                        						item.assignCaseNo = '';
+                        					}
                         					if(item.subjectClaimExemptions != null && item.subjectClaimExemptions.lkpCaseCategoryId != null){
                         						item.subjectClaimExemptions.lkpCaseCategoryId = item.subjectClaimExemptions.lkpCaseCategoryId.split(',');
                         					}

@@ -96,24 +96,14 @@
 	<div class="wb-frmvld" data-common-message-display data-set-text-whmb>
 		<form role="form" name="hcform" action="#" method="post" id="hcform"
 			enctype="multipart/form-data" accept-charset="UTF-8"
-			autocomplete="off" novalidate data-ng-submit="submitForm($event)">
+			autocomplete="off" data-ng-submit="submitForm($event)">
 			<p>
-				<small>Pursuant to section 5 of the Hazardous Materials
-					Information Review Act. Protected when completed and received by
-					Health Canada. Treasury Board Secretariat Government Security
-					Policy.</small>
+				<small>Pursuant to section 9 of the Hazardous Materials Information Review Act. Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small>
 			</p>
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small>Under the Hazardous Materials Information Review Act
-					(HMIRA), suppliers of and employers using a hazardous product are
-					required to provide information to substantiate a claim for
-					exemption from disclosing confidential business information. The
-					information is being collected for the purpose of assessing and
-					mitigating risks to human health or safety from hazardous products.
-					Non-compliance with the provisions of the HMIRA may result in
-					enforcement action.</small>
+				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the Hazardous Materials Information Review Act (HMIRA) must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
 				</p>
 				<p> <small>Some of the information required may
 					be personal information as that term is defined under the Privacy
@@ -135,21 +125,84 @@
 			<p>
 				<small>Submission of a claim is a declaration that: </small>
 			</p>
-					<ol>
-						<li>The submitter has authority to act on the claimant's behalf.
-						</li>
-						<li>The information in respect of which the exemption is
-							sought is confidential business information that meets the criteria
-							prescribed under paragraph 3(1) of the Hazardous Materials
-							Information Review Regulation (HMIRR).
-						</li>
-						<li>Information
-							substantiating this claim is available to the claimant and will be
-							provided upon request.
-						</li>
-					</ol>
-				
-
+			<ol>
+				<li>The submitter has authority to act on the claimant's behalf;
+				</li>
+				<li>The claimant believes the information in respect of which the exemption is claimed is confidential business information that meets the criteria prescribed under paragraph 3(1) of the Hazardous Materials Information Review Regulations (HMIRR);
+				</li>
+				<li>Information substantiating this claim is in the possession of, or is available to, the claimant and will be provided upon request.
+				</li>
+			</ol>
+			<div class="submitter">	
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+ 							<fieldset class="chkbxrdio-grp">
+								<div class="col-md-12">
+								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
+								</label>
+								<label class="required" for="submission_acknowledge" data-ng-if="! submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
+								</label>
+								</div>
+							</fieldset>
+							<fieldset>
+								<div class="col-md-12">
+								<label class="required" for="submission_declare" data-ng-if="submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
+								</label>
+								<label class="required" for="submission_declare" data-ng-if="! submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
+								</label>
+								</div>
+							</fieldset>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="col-md-6">
+										<label for="submission_signature" class="required">
+										<span class="field-name">Signature(first name and last name)</span>
+												<strong class="required">(required)</strong></label>
+										<input type="text" class="form-control submission_signature" id="submission_signature" required
+											name="submission_signature" data-ng-model="submission.signature">
+									</div>
+									<div class="col-md-6">
+										<label for="submission_signature_date" class="required">
+										<span class="field-name">Date</span>
+												<strong class="required">(required)</strong></label>
+										<input type="date" class="form-control" id="submission_signature_date" required
+											name="submission_signature_date" data-ng-model="submission.signatureDate">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 			<!-- 
 				*********************
 				* Section 1: Submitter information
@@ -157,7 +210,7 @@
 			 -->
 			 
 			<div class="submitter">
-				<h2>Contact Information - Section 1</h2>
+				<h2>Claimant and Contact Information - Section 1</h2>
 				<div class="row">
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
@@ -174,12 +227,11 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_businessName" class="required"><span
-								class="field-name">Business Name</span> (full legal name) <strong
-								class="required">(required)</strong></label>
+							<label for="submitter_businessName"><span
+								class="field-name">Business Name</span> (full legal name) (if available)</label>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
-								data-ng-model="submitter.organizationName" required
+								data-ng-model="submitter.organizationName"
 								rows="1" cols="60" maxlength="512">
 							</textarea>
 						</div>
@@ -628,7 +680,7 @@
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
 													/>
-												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}</label>
+												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}.</label>
 											</div>
 									</fieldset>
 								</div>
@@ -715,14 +767,13 @@
 									<div class="row">
 										<div class="col-sm-10">
 											<div class="form-group">
-												<label for="product_productDescription_{{$index}}" class="required"><span
+												<label for="product_productDescription_{{$index}}"><span
 													class="field-name">Product Description (Maximum 1500 characters)</span> (for example:
-														colour, packaging, warnings on the label) <strong
-													class="required">(required)</strong></label><br>
+														colour, packaging, warnings on the label) </label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
 													data-ng-model="claim.product.productDescription" data-ng-trim="false"
-													required rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
+													rows="5" cols="150" maxlength="1500" aria-labelledby='characterRemaining_{{$index}}'>
                            						</textarea>
 												<div id="characterRemaining_{{$index}}">
 													<small>You have <span>{{1500-claim.product.productDescription.length}}</span> characters of 1500 left</small>
@@ -742,9 +793,8 @@
 									<div class="row">
 										<div class="col-md-12">
 											<fieldset class="checkboxFieldset">
-												<legend class="required">
-													<span class="field-name">Function of Product</span> <strong
-														class="required">(required)</strong>
+												<legend>
+													<span class="field-name">Function of Product</span>
 												</legend>
 												<div class="col-md-6">
 												<div data-ng-repeat="functionProduct in functionProducts"
@@ -754,7 +804,7 @@
 														data-ng-model="functionProduct[$parent.$parent.$index].isSelected"
 														id="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(functionProduct, $parent.$parent.$index, 'product.prdctFunctions.lkpProductCategoryId')"
-														 required data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"/> 
+														data-ng-checked="claim.product.prdctFunctions.lkpProductCategoryId.indexOf(functionProduct.id) > -1"/> 
 													<label for="product_prdctFunction_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{functionProduct.text}}</label>
 												</div>
@@ -780,9 +830,8 @@
 									<div class="row">
 										<div class="col-md-12">
 											<fieldset class="checkboxFieldset">
-												<legend class="required">
-													<span class="field-name">Form of Product </span> <strong
-														class="required">(required)</strong>
+												<legend>
+													<span class="field-name">Form of Product</span>
 												</legend>
 												<div class="col-md-6">
 												<div data-ng-repeat="formProduct in formProducts"
@@ -793,7 +842,7 @@
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
-														required /> 
+														/> 
 													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{formProduct.text}}</label>
 												</div>
@@ -807,12 +856,106 @@
 														id="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}" 
 														data-ng-click="toggleCheckboxes(formProduct, $parent.$parent.$index, 'product.prdctForms.lkpProductCategoryId')"
 														data-ng-checked="claim.product.prdctForms.lkpProductCategoryId.indexOf(formProduct.id) > -1"
-														required />
+														/>
 													<label for="product_prdctForm_lkpProductCategoryId_{{$parent.$parent.$index}}_{{$index}}"
 														class="alignCheckboxLabel">{{formProduct.text}}</label>
 												</div>
 												</div>
 											</fieldset>
+										</div>
+									</div>
+									<div class="row">
+										<br/>
+										<div class="col-md-12">
+											<p><strong>Information in Support of the Claim for Exemption</strong></p>
+											<ol>
+											<li class="col-md-12">
+											<div>
+												<div class="form-group">
+													<label for="claim_isConfidential_{{$index}}" class="required">
+													<span class="field-name">Is the information which is the subject of each claim considered confidential by the claimant?</span>
+															<strong class="required">(required)</strong></label>
+													<select class="form-control" id="claim_isConfidential_{{$index}}" required size="1"
+														name="claim_isConfidential_{{$index}}" data-ng-model="claim.product.isConfidential">
+														<option value="">Select</option>
+														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
+													</select>
+												</div>
+											</div>
+											</li>
+											<li class="col-md-12">
+											<div>
+												<div class="form-group">
+													<label for="claim_isMeasures_{{$index}}" class="required">
+													<span class="field-name">Are there measures in place to ensure confidentiality?</span>
+															<strong class="required">(required)</strong></label>
+													<select class="form-control" id="claim_isMeasures_{{$index}}" required size="1"
+														name="claim_isMeasures_{{$index}}" data-ng-model="claim.product.isMeasures">
+														<option value="">Select</option>
+														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
+													</select>
+												</div>
+											</div>
+											</li>
+											<li class="col-md-12">
+											<div>
+												<p><strong>Give the estimate of the economic value and the material financial loss to your company <u>OR</u> an estimate of the economic value and material financial gain to your competitor relative to each product you are submitting a claim for.</strong></p>
+												<div class="col-md-12">
+													<ol class="lst-lwr-alph">
+													<li>
+													<p><strong>Economic value and material financial loss to the claimant</strong></p>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoLoss_{{$index}}" class="required">
+															<span class="field-name">Estimate of the actual or potential value of the information to the claimant, over the time period indicated, because it is confidential: </span>
+																	<strong class="required">(required)</strong></label>
+															<input type="text" id="claim_ecoLoss_{{$index}}" name="claim_ecoLoss_{{$index}}" 
+															data-ng-model="claim.product.ecoLoss" class="form-control" required maxlength="50"
+															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
+															>
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoLossYears_{{$index}}" class="required">
+															<span class="field-name">Estimate of the material financial loss to the claimant over the same time period that would result from the disclosure of the information (years): </span>
+																	<strong class="required">(required)</strong></label>
+															<input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" data-ng-model="claim.product.ecoLossYears" class="form-control" required
+															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
+															>
+														</div>
+													</div>
+													</li>
+													<li>
+													<p><strong>Economic value and material financial gain to the claimant's competitors</strong></p>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoGain_{{$index}}" class="required">
+															<span class="field-name">Estimate of the potential value of the information to the claimant’s competitors, over the time period indicated, because it is confidential:</span>
+																	<strong class="required">(required)</strong></label>
+															<input type="text" id="claim_ecoGain_{{$index}}" name="claim_ecoGain_{{$index}}" 
+															data-ng-model="claim.product.ecoGain" class="form-control" required maxlength="50"
+															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
+															>
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoGainYears_{{$index}}" class="required">
+															<span class="field-name">Estimate of the material financial gain to the claimant’s competitors over the same time period that would result from the disclosure of the information (years):</span>
+																	<strong class="required">(required)</strong></label>
+															<input type="number" id="claim_ecoGainYears_{{$index}}" name="claim_ecoGainYears_{{$index}}" data-ng-model="claim.product.ecoGainYears" class="form-control" required
+															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
+															>
+														</div>
+													</div>
+													</li>
+													</ol>
+												</div>
+											</div>
+											</li>
+											</ol>
+											
 										</div>
 									</div>
 									<br/>
@@ -1094,6 +1237,7 @@
 										</div>
 									</div>
 								</div>
+								
 							</div>
 						</div>
 						<div data-ng-if="$index > 0">
@@ -1149,10 +1293,10 @@
 									Number of Claims (Filed at one time)
 								</th>
 								<th class="text-center" rowspan="2" scope="col">
-									2020-2021 Fee Amount <br> (per claim)
+									2021-2022 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" rowspan="2" scope="col">
-									2021-2022 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									2022-2023 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 								<th colspan="2" class="text-center" scope="colgroup">
@@ -1162,10 +1306,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										2020-2021 Fee Amount <br> (per claim)
+										2021-2022 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2021-2022 Adjusted
+									2022-2023 Adjusted
 										Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
@@ -1215,7 +1359,7 @@
 											</dd>
 											<dt>note 2</dt>
 											<dd id="fn1">
-												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, -0.2%.</p>
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 3.4%.</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
 													<a href="#fn1-1-rf"><span class="wb-invisible">Return to </span>Note 2<span class="wb-invisible"> referrer</span></a>
 												</p>
@@ -1277,10 +1421,10 @@
 									Number of Claims (Filed at one time)
 								</th>
 								<th class="text-center" scope="col">
-									2020-2021 Fee Amount <br> (per claim)
+									2021-2022 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2021-2022 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
+									2022-2023 Adjusted Fee Amount <sup id="fn1-1-rf"><a class="fn-lnk" href="#fn1"><span
 												class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1329,7 +1473,7 @@
 											</dd>
 											<dt>note 2</dt>
 											<dd id="fn1">
-												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, -0.2%.</p>
+												<p style="margin-left: 4.875em !important;">Fee adjustment based on the CPI, 3.4%.</p>
 												<p class="fn-rtn" style="width:5.5em !important;">
 													<a href="#fn1-1-rf"><span class="wb-invisible">Return to </span>Note 2<span class="wb-invisible"> referrer</span></a>
 												</p>
@@ -1358,10 +1502,10 @@
 							</tr>
 							<tr class="bg-primary">
 								<th class="text-center" scope="col">
-										2020-2021 Fee Amount <br> (per claim)
+										2021-2022 Fee Amount <br> (per claim)
 								</th>
 								<th class="text-center" scope="col">
-									2021-2022 Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
+									2022-2023 Adjusted Fee Amount <sup id="fn1-3-rf"><a class="fn-lnk" href="#fn1">
 									<span class="wb-inv">Note</span>2</a></sup> <br> (per claim)
 								</th>
 							</tr>
@@ -1516,7 +1660,7 @@
 							
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
-							
+							validateSignature();
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
 									var temp = $(node).attr('href');
@@ -1539,6 +1683,30 @@
 		}
 		function waitingElementAvailable(id){
 			setTimeout(focusOnElement(id), 200);
+		}
+		function requireDepends(ele, ele1,ele2){
+			var id = $(ele).attr('id');
+			var vars = id.split('_');
+			var index = vars[vars.length - 1];
+			var labelNode1 = $('label[for="'+ele1+index+'"]');
+			var labelNode2 = $('label[for="'+ele2+index+'"]');
+			if($(ele).val() == ''){
+				if(! $(labelNode1).hasClass('required')){
+					$(labelNode1).addClass('required');
+					$(labelNode1).find('span').after(' <strong class="required">(required)</strong>');
+					$(labelNode2).addClass('required');
+					$(labelNode2).find('span').after(' <strong class="required">(required)</strong>');
+				}
+				if($('#'+ele1+index).attr('required') == '') $('#'+ele1+index).addAttr('required');
+				if($('#'+ele2+index).attr('required') == '') $('#'+ele2+index).addAttr('required');
+			} else {
+				$(labelNode1).removeClass('required');
+				$(labelNode1).find('strong').remove();
+				$(labelNode2).removeClass('required');
+				$(labelNode2).find('strong').remove();
+				$('#'+ele1+index).removeAttr('required');
+				$('#'+ele2+index).removeAttr('required');
+			}
 		}
 	</script>
 	<!--<![endif]-->
