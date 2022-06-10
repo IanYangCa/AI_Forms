@@ -183,7 +183,7 @@
 								<div class="col-md-12">
 									<div class="col-md-6">
 										<label for="submission_signature" class="required">
-										<span class="field-name">Signature(prénom et nom)</span>
+										<span class="field-name">Signature (prénom et nom)</span>
 												<strong class="required">(required)</strong></label>
 										<input type="text" class="form-control submission_signature" id="submission_signature" required
 											name="submission_signature" data-ng-model="submission.signature">
@@ -214,7 +214,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitterType" class="required"><span
-								class="field-name">Cat&eacute;gorie De Demandeur</span><strong class="required">(obligatoire)</strong></label>
+								class="field-name">Cat&eacute;gorie de demandeur</span> <strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
 								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
 								<option value="">S&eacute;lectionnez le type de demandeur</option>
@@ -683,7 +683,7 @@
 							<!-- section 4 start for products section in section 3 -->
 							<div class="panel panel-primary">
 								<div class="panel-heading">
-									<h3 class="panel-title">Des produits</h3>
+									<h3 class="panel-title">Produits</h3>
 								</div>
 								<div class="panel-body">
 									<div class="row">
@@ -861,7 +861,7 @@
 															<strong class="required">(required)</strong></label>
 													<select class="form-control" id="claim_isConfidential_{{$index}}" required size="1"
 														name="claim_isConfidential_{{$index}}" data-ng-model="claim.product.isConfidential">
-														<option value="">Select</option>
+														<option value="">Sélectionner</option>
 														<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 													</select>
 												</div>
@@ -875,7 +875,7 @@
 															<strong class="required">(required)</strong></label>
 													<select class="form-control" id="claim_isMeasures_{{$index}}" required size="1"
 														name="claim_isMeasures_{{$index}}" data-ng-model="claim.product.isMeasures">
-														<option value="">Select</option>
+														<option value="">Sélectionner</option>
 														<option data-ng-repeat="obj in lstYesNoF" value="{{obj.id}}">{{obj.name}}</option>
 													</select>
 												</div>
@@ -951,7 +951,7 @@
 										<div class="panel-body">
 											<div class="row">
 												<div class="col-md-12">
-												Veuillez &eacute;num&eacute;rer tous les mati&eacute;res, substances, ingr&eacute;dients, impuret&eacute;s, solvants et additifs de stabilisation que comporte le produit.
+												Veuillez &eacute;num&eacute;rer tous les mati&eacute;res mat&eacute;riaux, substances, ingr&eacute;dients, impuret&eacute;s, solvants et additifs de stabilisation que comporte qui comportent le produit.
 												</div>
 											</div>
 											<div class="row">
@@ -1051,7 +1051,7 @@
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
 																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}" class="required">
-																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique anglais</span> 
+																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique (anglais)</span> 
 																			<strong class="required">(obligatoire)</strong></label>
 																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
@@ -1071,7 +1071,7 @@
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
 																		<label for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}" class="required">
-																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique français</span> 
+																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique (français)</span> 
 																			<strong class="required">(obligatoire)</strong></label>
 																		<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
