@@ -1000,7 +1000,7 @@ return {
 		}
 		else if(language=="fr")
 		{
-			$scope.submitTitleInsertVal="Comment soumettre votre Demande de dérogation - Section 5";
+			$scope.submitTitleInsertVal="Comment soumettre votre demande de dérogation - Section 5";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une demande de dérogation préalablement sauvegardée";
@@ -1017,7 +1017,7 @@ return {
 			$scope.DocumentsSubText="Consultez le guide. Inclure tous les documents supplémentaires qui s'appliquent à toutes les demandes dans cette soumission.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus de détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Attention : Le fichier choisi ne peut être lu pour les raisons suivantes :<br><ul><li>Le fichier est peut être endommagé </li><li>Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "</li></ul>";
@@ -1349,10 +1349,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentNotAccepted='Documents that are not accepted:';
 					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the form.';
 					$scope.documentRemove='Removing a document:';
-					$scope.documentRemoveBullet1='Click on button "Remove Document" to remove a document from the form.';
+					$scope.documentRemoveBullet1='Click on button "Remove Document #" to remove a document from the form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Browse"/"Choose Files" button to select one or many documents.';
+					$scope.documentAttachBullet1='Click on the "Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
@@ -1473,7 +1473,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentRemoveBullet1='Cliquez sur le bouton « Enlever document » afin de retirer un document du formulaire en ligne.';
 				$scope.documentRemoveBullet2='Pour retirer tous les documents à la fois, cliquez sur le bouton « Enlever tous les documents ».'; 
 				$scope.documentAttach='Ajouter un document :';
-				$scope.documentAttachBullet1='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
+				$scope.documentAttachBullet1='Cliquez sur le bouton « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
 				$scope.ClaimDocumentMainPanelTitle="Demandes";
@@ -3605,7 +3605,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	htmlFormHelpLink_en:'Click HERE for tips on how to use our HTML forms',
 	htmlFormHelpLinkText_en:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-eng.php',
 	
-	howToViewFormMsg2_fr:'À l\'aide du bouton « Parcourir/Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
+	howToViewFormMsg2_fr:'À l\'aide du bouton « Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
 	howToViewFormMsg3_fr:'Cliquez sur le bouton « Télécharger les renseignements » ci-dessous.',
 	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire.',
 	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements.',
@@ -3629,7 +3629,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 	howToSaveFormMsgMain_fr:'Avant de sauvegarder, veuillez noter ce qui suit :',
 	howToSaveFormMsgMain1_fr:'Vous devez sauvegarder une copie de votre formulaire. Vous aurez besoin de cette copie pour faire une mise à jour, une modification ou un rapport final.',
-	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
+	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le Numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
 	howToSaveFormMsg_fr: 'Veuillez utiliser le bouton suivant pour enregistrer les données du formulaire.',
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
 	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',

@@ -97,27 +97,30 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Conform&eacute;ment &agrave; l&lsquo;article 9 de la Lloi sur le contr&ocirc;le des renseignements relatifs aux mati&eacute;res dangereuses. Prot&eacute;g&eacute; une fois rempli et soumis &agrave; Sant&eacute; Canada. Politique sur la s&eacute;curit&eacute;, du Secr&eacute;tariat du Conseil du Tr&eacute;sor.</small>
+				<small>Conform&eacute;ment &agrave; l&lsquo;article 9 de la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&egrave;res 
+				dangereuses. Prot&eacute;g&eacute; une fois rempli et soumis &agrave; Sant&eacute; Canada. Politique sur la s&eacute;curit&eacute;, 
+				du Secr&eacute;tariat du Conseil du Tr&eacute;sor.</small>
 			</p>
 			<h2>&Eacute;nonc&eacute; de confidentialit&eacute;</h2>
 			<p>
 				<small>Un fournisseur ou un employeur souhaitant &ecirc;tre soustrait de l&lsquo;obligation de divulguer des renseignements 
-				commerciaux confidentiels (RCC) conform&eacute;ment &agrave; la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&eacute;res 
+				commerciaux confidentiels (RCC) conform&eacute;ment &agrave; la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&egrave;res 
 				dangereuses (LCRMD) doit fournir les renseignements exig&eacute;s par le formulaire ci-dessous. Les informations sont 
-				recueillies dans le but d&lsquo;&eacute;valuer et d&lsquo;att&eacute;nuer les risques pour la sant&eacute; humaine ou la s&eacute;curit&eacute; li&eacute;s aux produits 
+				recueillies dans le but d&lsquo;&eacute;valuer et d&lsquo;att&eacute;nuer les risques pour la sant&eacute; humaine ou la s&eacute;
+				curit&eacute; li&eacute;s aux produits 
 				dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d&lsquo;application de la loi.</small> 
 			</p>
 			<p><small>Une partie de l&lsquo;information &agrave; 
 				fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des 
 				renseignements personnels. Les renseignements personnels demand&eacute;s dans le cadre de cette soumission 
-				sont recueillis en vertu de la Loi sur le minist&eacute;re de la Sant&eacute; aux fins de l&lsquo;ex&eacute;cution de diverses 
-				activit&eacute;s de Sant&eacute; Canada en mati&eacute;re de promotion et pr&eacute;servation de sant&eacute;, notamment du suivi des 
+				sont recueillis en vertu de la Loi sur le minist&egrave;re de la Sant&eacute; aux fins de l&lsquo;ex&eacute;cution de diverses 
+				activit&eacute;s de Sant&eacute; Canada en mati&egrave;re de promotion et pr&eacute;servation de sant&eacute;, notamment du suivi des 
 				tendances &agrave; cet &eacute;gard. </small>
 			</p>
 			<p><small>Les renseignements personnels que vous pr&eacute;sentez sont prot&eacute;g&eacute;s en vertu 
 				de la Loi sur la protection des renseignements personnels qui autorise la communication de tels 
 				renseignements dans certaines circonstances. Cette loi pr&eacute;voit &eacute;galement que vous pouvez avoir 
-				acc&eacute;s &agrave; vos renseignements personnels et les modifier.
+				acc&egrave;s &agrave; vos renseignements personnels et les modifier.
 				</small>
 			</p>
 			<h2>D&eacute;claration</h2>
@@ -131,76 +134,6 @@
 				renseignements relatifs aux mati&egrave;res dangereuses.</li>
 				<li>Des renseignements &agrave; l&rsquo;appui de cette demande sont en la possession du demandeur ou sont &agrave; sa disposition et seront fournis sur demande. </li>
 			</ol>
-			<div class="submitter">	
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
- 							<fieldset class="chkbxrdio-grp">
-								<div class="col-md-12">
-								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
-									<input type="checkbox"
-										name="submission_acknowledge" required
-										id="submission_acknowledge"
-										data-ng-model="submission.acknowledge"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
-										/>
-									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
-								</label>
-								<label class="required" for="submission_acknowledge" data-ng-if="! submission.acknowledge">
-									<input type="checkbox"
-										name="submission_acknowledge" required
-										id="submission_acknowledge"
-										data-ng-model="submission.acknowledge"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
-										/>
-									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
-								</label>
-								</div>
-							</fieldset>
-							<fieldset>
-								<div class="col-md-12">
-								<label class="required" for="submission_declare" data-ng-if="submission.declare">
-									<input type="checkbox"
-										name="submission_declare" required
-										id="submission_declare"
-										data-ng-model="submission.declare"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
-										/>
-										<span class="field-name"> Je d&eacute;clare que les renseignements fournis dans le formulaire ou avec celui-ci sont, &agrave; ma connaissance, v&eacute;ridiques, complets et exacts. </span><strong class="required">(obligatoire)</strong></label>
-								</label>
-								<label class="required" for="submission_declare" data-ng-if="! submission.declare">
-									<input type="checkbox"
-										name="submission_declare" required
-										id="submission_declare"
-										data-ng-model="submission.declare"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
-										/>
-										<span class="field-name"> Je d&eacute;clare que les renseignements fournis dans le formulaire ou avec celui-ci sont, &agrave; ma connaissance, v&eacute;ridiques, complets et exacts. </span><strong class="required">(obligatoire)</strong></label>
-								</label>
-								</div>
-							</fieldset>
-							<div class="row">
-								<div class="col-md-12">
-									<div class="col-md-6">
-										<label for="submission_signature" class="required">
-										<span class="field-name">Signature (prénom et nom)</span>
-												<strong class="required">(required)</strong></label>
-										<input type="text" class="form-control submission_signature" id="submission_signature" required
-											name="submission_signature" data-ng-model="submission.signature">
-									</div>
-									<div class="col-md-6">
-										<label for="submission_signature_date" class="required">
-										<span class="field-name">Date</span>
-												<strong class="required">(required)</strong></label>
-										<input type="date" class="form-control" id="submission_signature_date" required
-											name="submission_signature_date" data-ng-model="submission.signatureDate">
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
 
 			<!-- 
 				*********************
@@ -230,7 +163,7 @@
 								class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations)</label>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
-								data-ng-model="submitter.organizationName"
+								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512" >
 							</textarea>
 						</div>
@@ -352,7 +285,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_personName" class="required"> 
-								<span class="field-name">Nom</span> (pr&eacute;nom et nom)  <strong class="required">(obligatoire)</strong>
+								<span class="field-name">Personne-ressource</span> (prénom et nom) <strong class="required">(obligatoire)</strong>
 							</label>
 							<input type="text" class="form-control"
 								id="submitter_personName" name="submitter_personName"
@@ -375,12 +308,12 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Num&eacute;ro de t&eacute;l&eacute;phone</span> (inclure l'indicatif r&eacute;gional)(ex. 999-999-9999) <strong
+								class="field-name">Num&eacute;ro de t&eacute;l&eacute;phone</span> (inclure l'indicatif r&eacute;gional) (ex. 999-999-9999) <strong
 								class="required">(obligatoire)</strong></label> 
 							<input class="form-control phoneValidationRequired" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
 								data-ng-model="submitter.telephoneNumber"
-								maxlength="50" size="70" onkeypress="return noEnter(event)" />
+								maxlength="50" size="60" onkeypress="return noEnter(event)" />
 						</div>
 					</div>
 				</div>
@@ -414,8 +347,8 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submission_isThirdParty" class="required"><span
-								class="field-name">La demande sera-t-elle g&eacute;r&eacute;e par un tiers agent autoris&eacute; &agrave; agir pour le compte du demandeur ?</span><strong
-								class="required">(obligatoire)</strong></label> 
+								class="field-name">La demande sera-t-elle g&eacute;r&eacute;e par un tiers agent autoris&eacute; &agrave; agir pour le compte du demandeur ?</span>
+								<strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
 								<option value="">s&eacute;lectionner</option>
@@ -440,7 +373,7 @@
 									class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations) <strong
 									class="required">(obligatoire)</strong></label>
 								<textarea class="form-control word-wrap hidden-print" id="agent_organizationName" name="agent_organizationName"
-									data-ng-model="agent.organizationName" required data-msd-elastic
+									data-ng-model="agent.organizationName" data-msd-elastic
 									rows="1" cols="60" maxlength="512">
 								</textarea>
 							</div>
@@ -476,7 +409,7 @@
 								 <strong class="required">(obligatoire)</strong></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode" required
+									data-ng-model="agent.postalCode" required size="60"
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -571,13 +504,83 @@
 									<input class="form-control phoneValidationRequired" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
 										data-ng-model="agent.telephoneNumber"
-										maxlength="50" size="70" onkeypress="return noEnter(event)" />
+										maxlength="50" size="60" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
 					</div>
 				</div>
 			</div>
 			
+			<div class="submitter">	
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+ 							<fieldset class="chkbxrdio-grp">
+								<div class="col-md-12">
+								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
+								</label>
+								<label class="required" for="submission_acknowledge" data-ng-if="! submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
+								</label>
+								</div>
+							</fieldset>
+							<fieldset>
+								<div class="col-md-12">
+								<label class="required" for="submission_declare" data-ng-if="submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> Je d&eacute;clare que les renseignements fournis dans le formulaire ou avec celui-ci sont, &agrave; ma connaissance, v&eacute;ridiques, complets et exacts. </span><strong class="required">(obligatoire)</strong></label>
+								</label>
+								<label class="required" for="submission_declare" data-ng-if="! submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> Je d&eacute;clare que les renseignements fournis dans le formulaire ou avec celui-ci sont, &agrave; ma connaissance, v&eacute;ridiques, complets et exacts. </span><strong class="required">(obligatoire)</strong></label>
+								</label>
+								</div>
+							</fieldset>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="col-md-6">
+										<label for="submission_signature" class="required">
+										<span class="field-name">Signature (prénom et nom)</span>
+												<strong class="required">(obligatoire)</strong></label>
+										<input type="text" class="form-control submission_signature" id="submission_signature" required
+											name="submission_signature" data-ng-model="submission.signature">
+									</div>
+									<div class="col-md-6">
+										<label for="submission_signature_date">
+										<span class="field-name">Date</span></label>
+										<input type="text" class="form-control" id="submission_signature_date" readonly
+											name="submission_signature_date" data-ng-model="submission.signatureDate">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
 			<!-- 
 				*********************
 				* Section 2: Main Documents
@@ -604,7 +607,7 @@
 							<div class="alert alert-info">
 								<p>&nbsp;<p>
 								<ul class="lst-spcd">
-									<li><small>Soumettez-vous une nouvelle demande originale,  une nouvelle demande repr&eacute;sent&eacute;e, ou une mise &agrave; jour d'une demande en cours d'&eacute;valuation?</small></li>
+									<li><small>Soumettez-vous une nouvelle demande originale,  une nouvelle demande renouvel&eacute;e, ou une mise &agrave; jour d'une demande en cours d'&eacute;valuation?</small></li>
 									<li><small>Si vous ne devez envoyer que des documents, il est plus facile d'utiliser le formulaire pour soumettre des documents additionnels.</small></li>
 								</ul>
 							</div>
@@ -617,8 +620,8 @@
 									<select class="form-control" id="claim_Type_{{$index}}" name="claimType_{{$index}}" size="1"
 										data-ng-model="claim.lkpReportTypeId" required data-ng-change="updateSubmissionValues()" data-custom-autofocus>
 										<option value="" selected>s&eacute;lectionner</option>
-										<option value="594896">Nouveau</option>
-										<option value="594897">Refaire</option>
+										<option value="594896">Originale</option>
+										<option value="594897">Renouvelée</option>
 									</select>
 								</div>
 							</div>
@@ -654,7 +657,7 @@
 								<div class="form-group">
 									<fieldset class="checkboxFieldset">
 										<legend class="required">
-												<span class="field-name">Le section ci-dessous contiennent plusieurs cases &agrave; cocher. Choisissez toutes les cases 
+												<span class="field-name">Le section ci-dessous contient plusieurs cases &agrave; cocher. Choisissez toutes les cases 
 												qui s'appliquent. Indiquez l'objet de la demande de d&eacute;rogation.</span> <strong class="required">(obligatoire)</strong>
 										</legend>
 											<div data-ng-repeat="exemptionSubject in lstExemptionSubjectF track by $index">
@@ -666,7 +669,7 @@
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
 													/>
-												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}</label>
+												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}.</label>
 											</div>
 									</fieldset>
 								</div>
@@ -701,16 +704,16 @@
 										</div>
 									</div>
 
-									<h4>Autres identifiants de produit</h4>
+									<h4>Autres identificateur de produit</h4>
 									<div>
-										<p>Si l'identifiant de produit fait l'objet de cette demande, indiquez l'identifiant de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
+										<p>Si l'identificateur de produit fait l'objet de cette demande, indiquez l'identificateur de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
 									</div>
 									<div id="otherProductName_{{$index}}">
 										<div class="panel panel-primary"
 											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
 											data-on-finish-render-other-product-names>
 											<div class="panel-heading">
-												<h5 class="panel-title">Autres identifiants de produit {{$index + 1}}</h5>
+												<h5 class="panel-title">Autres identificateurs de produit {{$index + 1}}</h5>
 											</div>
 											<div class="panel-body">
 												<div class="row">
@@ -718,7 +721,7 @@
 														<div class="form-group">
 															<label
 																for="otherProduct_name_{{$parent.$index}}_{{$index}}"><span
-																class="field-name">Identifiant</span></label>
+																class="field-name">Identificateur</span></label>
 															<textarea class="form-control word-wrap"
 																id="otherProduct_name_{{$parent.$index}}_{{$index}}"
 																name="otherProduct_name_{{$parent.$index}}_{{$index}}"
@@ -733,7 +736,7 @@
 															onclick="return false;" 
 															data-ng-disabled="isAutoFill"
 															aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
-																Enlever identifiant # {{$index + 1}}
+																Enlever identificateur # {{$index + 1}}
 														</button>
 												</div>
 											</div>
@@ -743,7 +746,7 @@
 												<button type="button" data-ng-disabled="isAutoFill"
 													id="otherProduct_addAnotherName_{{$index}}"
 													class="btn btn-lg btn-primary pull-left"
-													data-ng-click="addOtherProduct($index)">Ajouter un autre identifiant</button>
+													data-ng-click="addOtherProduct($index)">Ajouter un autre identificateur</button>
 											</div>
 										</div>
 										<br>
@@ -752,7 +755,7 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}"><span
-													class="field-name">Description du produit (1500 caractères maximum)</span> (&agrave; savoir couleur, emballage, avertissement ou mises en garde sur l'&eacute;tiquette) 
+													class="field-name">Description du produit (1500 caractères maximum)</span> (par example : couleur, emballage, avertissement ou mises en garde sur l’étiquette)
 													</label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
@@ -858,7 +861,7 @@
 												<div class="form-group">
 													<label for="claim_isConfidential_{{$index}}" class="required">
 													<span class="field-name">L'information faisant l'objet de chaque demande, est-elle considérée comme confidentielle par le demandeur?</span>
-															<strong class="required">(required)</strong></label>
+															<strong class="required">(obligatoire)</strong></label>
 													<select class="form-control" id="claim_isConfidential_{{$index}}" required size="1"
 														name="claim_isConfidential_{{$index}}" data-ng-model="claim.product.isConfidential">
 														<option value="">Sélectionner</option>
@@ -872,7 +875,7 @@
 												<div class="form-group">
 													<label for="claim_isMeasures_{{$index}}" class="required">
 													<span class="field-name">Y a-t-il des mesures en place pour assurer la confidentialité de l'information?</span>
-															<strong class="required">(required)</strong></label>
+															<strong class="required">(obligatoire)</strong></label>
 													<select class="form-control" id="claim_isMeasures_{{$index}}" required size="1"
 														name="claim_isMeasures_{{$index}}" data-ng-model="claim.product.isMeasures">
 														<option value="">Sélectionner</option>
@@ -891,8 +894,9 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLoss_{{$index}}" class="required">
-															<span class="field-name">Estimation de la valeur économique réelle ou potentielle des informations pour le demandeur, au cours de la période indiqué, en raison de leur caractère confidentiel:</span>
-																	<strong class="required">(required)</strong></label>
+															<span class="field-name">Estimation de la valeur économique réelle ou potentielle des informations pour le demandeur, 
+															au cours de la période indiqué, en raison de leur caractère confidentiel:</span>
+																	<strong class="required">(obligatoire)</strong></label>
 															<input type="text" id="claim_ecoLoss_{{$index}}" name="claim_ecoLoss_{{$index}}" 
 															data-ng-model="claim.product.ecoLoss" class="form-control" required maxlength="50"
 															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
@@ -902,8 +906,9 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLossYears_{{$index}}" class="required">
-															<span class="field-name">Estimation de la perte financière importante pour le demandeur durant la même période, qui résulterait de la divulgation des informations Période (ans):</span>
-																	<strong class="required">(required)</strong></label>
+															<span class="field-name">Estimation de la perte financière importante pour le demandeur durant la même période, 
+															qui résulterait de la divulgation des informations Période (ans):</span>
+																	<strong class="required">(obligatoire)</strong></label>
 															<input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" 
 															data-ng-model="claim.product.ecoLossYears" class="form-control" required
 															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
@@ -916,7 +921,8 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoGain_{{$index}}" class="required">
-															<span class="field-name">Estimation de la valeur économique réelle ou potentielle des informations pour les concurrents du demandeur, au cours de la période indiqué, en raison de leur caractère confidentiel:</span>
+															<span class="field-name">Estimation de la valeur économique réelle ou potentielle des informations pour les concurrents du 
+															demandeur, au cours de la période indiqué, en raison de leur caractère confidentiel:</span>
 																	<strong class="required">(required)</strong></label>
 															<input type="text" id="claim_ecoGain_{{$index}}" name="claim_ecoGain_{{$index}}" 
 															data-ng-model="claim.product.ecoGain" class="form-control" required maxlength="50"
@@ -927,7 +933,8 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoGainYears_{{$index}}" class="required">
-															<span class="field-name">Estimation du gain financier importante pour les concurrents du demandeur durant la même période, qui résulterait de la divulgation des informations Période (ans):</span>
+															<span class="field-name">Estimation du gain financier important pour les concurrents du demandeur durant la même période, 
+															qui résulterait de la divulgation des informations Période (ans):</span>
 																	<strong class="required">(required)</strong></label>
 															<input type="number" id="claim_ecoGainYears_{{$index}}" name="claim_ecoGainYears_{{$index}}" data-ng-model="claim.product.ecoGainYears" class="form-control" required
 															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
@@ -953,6 +960,7 @@
 												<div class="col-md-12">
 												Veuillez &eacute;num&eacute;rer tous les mati&eacute;res mat&eacute;riaux, substances, ingr&eacute;dients, impuret&eacute;s, solvants et additifs de stabilisation que comporte qui comportent le produit.
 												</div>
+												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
 												<div class="panel panel-primary"
@@ -1267,9 +1275,8 @@
 			<!-- Section 4 Start -->
 			<div id="product">
 				<h2>Frais - Section 4</h2>
-				<p>Les droits associ&eacute;s aux demandes de d&eacute;rogation en vertu de cette loi sont assujettis &agrave; un rajustement annuel en 
-				vertu de la Loi sur les frais de service. Les droits ci-dessous sont valables pour les demandes de d&eacute;rogation reçues 
-				jusqu'au 31 mars 2022.</p>
+				<p>Les droits associés aux demandes de dérogation en vertu de la LCRMD sont assujettis à un rajustement annuel en vertu de la Loi sur les frais de service.
+					Les droits ci-dessous sont valables pour les demandes de d&eacute;rogation reçues jusqu'au 31 mars 2023.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>R&eacute;sum&eacute; des frais rajust&eacute;s:</h3>
 					<table class="table table-bordered">

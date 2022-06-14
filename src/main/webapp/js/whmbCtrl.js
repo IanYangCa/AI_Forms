@@ -984,7 +984,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			//START OF SUBMISSION REPORT AND FORM
 			$scope.report = {};
-			$scope.submission={'totalClaims':1,'totalOriginal':0,'totalRefile':0,'totalFee':0};
+			var whbmToday = new Date();
+			whbmToday = whbmToday.toISOString().split('T')[0];
+			$scope.submission={'totalClaims':1,'totalOriginal':0,'totalRefile':0,'totalFee':0, signatureDate: whbmToday};
 			$scope.form={};
 			$scope.submitter={};		
 			//END OF SUBMISSION REPORT AND FORM
@@ -1131,7 +1133,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.lstExemptionSubject=[
 			   {"id": "594854", "contactType":0, "name": "Supplier or Employer: Chemical identity of a material or substance, or an ingredient of a hazardous product"},                
 			   {"id": "594855", "contactType":0, "name": "Supplier or Employer: Concentration of an ingredient of a hazardous product"},
-			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies a material or substance, or an ingredient of a hazardous product."},
+			   {"id": "594858", "contactType":0, "name": "Supplier or Employer: Name of a toxicological study that identifies a material or substance, or an ingredient of a hazardous product"},
 			   {"id": "594856", "contactType":574752, "name": "Employer only: The product identifier, being its chemical name, common name, generic name, trade-name or brand name as reported below"},
 			   {"id": "601865", "contactType":574752, "name": "Employer only: Information other than the product identifier that constitutes a means of identification"},
 			   {"id": "594857", "contactType":574752, "name": "Employer only: Information that could be used to identify a supplier of a hazardous product"}
@@ -1141,8 +1143,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   {"id": "594855", "contactType":0, "name": "Fournisseur ou employeur: Concentration d'un ingrédient d'un produit dangereux"},
 			   {"id": "594858", "contactType":0, "name": "Fournisseur ou employeur: Nom d’une étude toxicologique qui identifie une matière ou une substance, ou un ingrédient d’un produit dangereux"},
 			   {"id": "594856", "contactType":574752, "name": "Employeur uniquement: L’identificateur du produit, c’est-à-dire la marque, la dénomination chimique ou l’appellation courante, commerciale ou générique d’un produit telle qu’indiquée ci-dessous"},
-			   {"id": "601865", "contactType":574752, "name": "Employeur uniquement: informations autres que l'identificateur de produit constituant un moyen d'identification"},
-			   {"id": "594857", "contactType":574752, "name": "Employeur uniquement:  informations pouvant être utilisées pour identifier le fournisseur d'un produit dangereux"}
+			   {"id": "601865", "contactType":574752, "name": "Employeur uniquement: Informations autres que l'identificateur de produit constituant un moyen d'identification"},
+			   {"id": "594857", "contactType":574752, "name": "Employeur uniquement:  Informations pouvant être utilisées pour identifier le fournisseur d'un produit dangereux"}
 			   ];
 
 		   $scope.lstIngConditionE = [
@@ -1152,7 +1154,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Name of a toxicological study"}
 		   ];
 		   $scope.lstIngConditionF = [
-				 {"id": "0", "name":"notClaimed", "text":"Exempt de réclamation"}, 
+				 {"id": "0", "name":"notClaimed", "text":"Non réclamé"}, 
 				 {"id": "1", "name":"chemicalIdentify", "text":"Identité chimique"}, 
 				 {"id": "2", "name":"concentration", "text":"Concentration"}, 
 				 {"id": "3", "name":"nameOfToxicologicalStudy", "text":"Nom d'une étude toxicologique"}
@@ -1160,9 +1162,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   //594896:new, 594897:refile
 		   $scope.feeTable = [
 			   {'type':'594896','value':[
-				   ['Claims 1 to 15', 1872.64, 1936.31, 936.32, 968.16],
-				   ['Claims 16 to 25', 416.15, 430.30, 208.07, 215.15],
-				   ['Claims 26 and above', 208.07, 215.14, 104.04, 107.57]
+				   ['Claims 1 to 15', 1872.64, 1936.31, 936.32, 968.15],
+				   ['Claims 16 to 25', 416.15, 430.30, 208.07, 215.14],
+				   ['Claims 26 and above', 208.07, 215.14, 104.04, 107.58]
 			   ]},
 			   {'type':'594897','value':[
 				   ['Claims 1 to 15', 1498.11, 1549.05, 749.06, 774.53],
@@ -1172,9 +1174,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		   ];
 		   $scope.feeTableFr = [
 			   {'type':'594896','value':[
-				   ['1 à 15', 1872.64, 1936.31, 936.32, 968.16],
-				   ['16 à 25',416.15, 430.30, 208.07, 215.15],
-				   ['26 et plus',208.07, 215.14, 104.04, 107.57]
+				   ['1 à 15', 1872.64, 1936.31, 936.32, 968.15],
+				   ['16 à 25',416.15, 430.30, 208.07, 215.14],
+				   ['26 et plus',208.07, 215.14, 104.04, 107.58]
 			   ]},
 			   {'type':'594897','value':[
 				   ['1 à 15',1498.11, 1549.05, 749.06, 774.53],
@@ -1269,6 +1271,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						if('594896' == $scope.claims.claim[i].lkpReportTypeId){
 							$scope.submission.totalOriginal++;
 							$scope.claims.claim[i].regulatoryIdentifier = '';
+							$scope.claims.claim[i].assignCaseNo = '';
 						} else if('594897' == $scope.claims.claim[i].lkpReportTypeId){
 							$scope.submission.totalRefile++
 						}
@@ -1502,7 +1505,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else {
 					focusOnElement('submitterType');
 				}
-				console.log('declare: ' + $scope.submission.declare);
 				if($scope.submission.acknowledge == 1){
 					$scope.submission.acknowledge = true;
 				} else if($scope.submission.acknowledge == 0){
@@ -1521,6 +1523,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						requireDepends($('#claim_ecoGain_'+index), 'claim_ecoLoss_', 'claim_ecoLossYears_');
 					}
 				});
+				var whbmToday = new Date();
+				whbmToday = whbmToday.toISOString().split('T')[0];
+
+				$scope.submission.signatureDate = whbmToday;
 			};
 
 			$scope.exportModel = function () {

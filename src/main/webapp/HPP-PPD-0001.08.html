@@ -133,76 +133,6 @@
 				<li>Information substantiating this claim is in the possession of, or is available to, the claimant and will be provided upon request.
 				</li>
 			</ol>
-			<div class="submitter">	
-				<div class="row">
-					<div class="col-md-12">
-						<div class="form-group">
- 							<fieldset class="chkbxrdio-grp">
-								<div class="col-md-12">
-								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
-									<input type="checkbox"
-										name="submission_acknowledge" required
-										id="submission_acknowledge"
-										data-ng-model="submission.acknowledge"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
-										/>
-									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
-								</label>
-								<label class="required" for="submission_acknowledge" data-ng-if="! submission.acknowledge">
-									<input type="checkbox"
-										name="submission_acknowledge" required
-										id="submission_acknowledge"
-										data-ng-model="submission.acknowledge"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
-										/>
-									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
-								</label>
-								</div>
-							</fieldset>
-							<fieldset>
-								<div class="col-md-12">
-								<label class="required" for="submission_declare" data-ng-if="submission.declare">
-									<input type="checkbox"
-										name="submission_declare" required
-										id="submission_declare"
-										data-ng-model="submission.declare"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
-										/>
-										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
-								</label>
-								<label class="required" for="submission_declare" data-ng-if="! submission.declare">
-									<input type="checkbox"
-										name="submission_declare" required
-										id="submission_declare"
-										data-ng-model="submission.declare"
-										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
-										/>
-										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
-								</label>
-								</div>
-							</fieldset>
-							<div class="row">
-								<div class="col-md-12">
-									<div class="col-md-6">
-										<label for="submission_signature" class="required">
-										<span class="field-name">Signature (first name and last name)</span>
-												<strong class="required"> (required)</strong></label>
-										<input type="text" class="form-control submission_signature" id="submission_signature" required
-											name="submission_signature" data-ng-model="submission.signature">
-									</div>
-									<div class="col-md-6">
-										<label for="submission_signature_date" class="required">
-										<span class="field-name">Date</span>
-												<strong class="required"> (required)</strong></label>
-										<input type="date" class="form-control" id="submission_signature_date" required
-											name="submission_signature_date" data-ng-model="submission.signatureDate">
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
 			<!-- 
 				*********************
 				* Section 1: Submitter information
@@ -227,11 +157,12 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="form-group">
-							<label for="submitter_businessName"><span
-								class="field-name">Business Name</span> (full legal name) (if available)</label>
+							<label for="submitter_businessName" class="required"><span
+								class="field-name">Business Name</span> (full legal name)
+								<strong class="required">(required)</strong></label>
 							<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 								id="submitter_businessName" name="submitter_businessName"
-								data-ng-model="submitter.organizationName"
+								data-ng-model="submitter.organizationName" required
 								rows="1" cols="60" maxlength="512">
 							</textarea>
 						</div>
@@ -244,11 +175,11 @@
 					<div class="col-md-6">
 						<div class="form-group">
 							<label for="submitter_businessNumber"><span
-								class="field-name">Business number</span></label>
+								class="field-name">Business Number</span></label>
 							<input type="text" class="form-control"
 								id="submitter_businessNumber" name="submitter_businessNumber"
 								data-ng-model="submitter.organizationIdentifier"
-								maxlength="50"/>
+								maxlength="60"/>
 						</div>
 					</div>
 					<div class="col-md-6">
@@ -268,7 +199,7 @@
 							<textarea class="form-control word-wrap"
 								id="submitter_city" name="submitter_city" required
 								data-ng-model="submitter.city" rows="1" cols="60"
-								maxlength="50">
+								maxlength="60">
                      		</textarea>
 						</div>
 					</div>
@@ -280,7 +211,7 @@
 							<input
 								class="form-control" type="text" id="submitter_postalCode"
 								name="submitter_postalCode" data-ng-model="submitter.postalCode"
-								maxlength="10" required
+								maxlength="10" required size="60"
 								onkeypress="return noEnter(event)" />
 						</div>
 					</div>
@@ -359,7 +290,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submitter_email" class="required"><span
-								class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
+								class="field-name">Email</span> (e.g. email@example.com) <strong class="required">(required)</strong></label>
 							<input type="text" class="form-control emailValidationRequired" 
 								id="submitter_email" name="submitter_email"
 								data-ng-model="submitter.email"
@@ -369,7 +300,7 @@
 					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_telephoneNumber" class="required"><span
-								class="field-name">Telephone</span> (including area code)(ex. 999-999-9999) <strong
+								class="field-name">Telephone</span> (including area code) (e.g. 999-999-9999) <strong
 								class="required">(required)</strong></label> 
 							<input class="form-control phoneValidationRequired" type="tel" required
 								id="submitter_telephoneNumber" name="submitter_telephoneNumber"
@@ -438,11 +369,11 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="agent_organizationName" class="required"><span
-									class="field-name">Business Name</span> (full legal name) <strong
+									class="field-name">Business Name</span> (full legal name) (if available) <strong
 									class="required">(required)</strong></label>
 								<textarea class="form-control word-wrap required_group hidden-print" data-msd-elastic
 									id="agent_organizationName" name="agent_organizationName"
-									data-ng-model="agent.organizationName" required
+									data-ng-model="agent.organizationName"
 									rows="1" cols="60" maxlength="512">
                       			</textarea>
 							</div>
@@ -483,7 +414,7 @@
 								<strong class="required">(required)</strong></label>
 								<input class="form-control" type="text"
 									id="agent_postalCode" name="agent_postalCode"
-									data-ng-model="agent.postalCode" required
+									data-ng-model="agent.postalCode" required size="60"
 									maxlength="10" onkeypress="return noEnter(event)" />
 							</div>
 						</div>
@@ -566,7 +497,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
-									class="field-name">Email</span> (ex. email@example.com) <strong class="required">(required)</strong></label>
+									class="field-name">Email</span> (e.g. email@example.com) <strong class="required">(required)</strong></label>
 								<input class="form-control word-wrap emailValidationRequired"
 									id="agent_email" name="agent_email" required
 									data-ng-model="agent.email"
@@ -576,18 +507,88 @@
 						<div class="col-md-6 pull-right">
 								<div class="form-group">
 									<label for="agent_telephoneNumber" class="required"><span
-										class="field-name">Telephone</span> (including area code)(ex. 999-999-9999) 
+										class="field-name">Telephone</span> (including area code) (e.g. 999-999-9999) 
 										<strong class="required">(required)</strong></label>
 									<input class="form-control phoneValidationRequired" type="tel" required
 										id="agent_telephoneNumber" name="agent_phone"
 										data-ng-model="agent.telephoneNumber"
-										maxlength="50" size="70" onkeypress="return noEnter(event)" />
+										maxlength="60" size="70" onkeypress="return noEnter(event)" />
 								</div>
 						</div>
 					</div>
 				</div>
 			</div>
 			
+			<div class="submitter">	
+				<div class="row">
+					<div class="col-md-12">
+						<div class="form-group">
+ 							<fieldset class="chkbxrdio-grp">
+								<div class="col-md-12">
+								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
+								</label>
+								<label class="required" for="submission_acknowledge" data-ng-if="! submission.acknowledge">
+									<input type="checkbox"
+										name="submission_acknowledge" required
+										id="submission_acknowledge"
+										data-ng-model="submission.acknowledge"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.acknowledge',$(this).prop('checked'))"
+										/>
+									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
+								</label>
+								</div>
+							</fieldset>
+							<fieldset>
+								<div class="col-md-12">
+								<label class="required" for="submission_declare" data-ng-if="submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
+								</label>
+								<label class="required" for="submission_declare" data-ng-if="! submission.declare">
+									<input type="checkbox"
+										name="submission_declare" required
+										id="submission_declare"
+										data-ng-model="submission.declare"
+										onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleSingleCheckbox('submission.declare',$(this).prop('checked'))"
+										/>
+										<span class="field-name"> I declare that the information provided in or with the form is, to the best of my knowledge, true, complete and accurate. </span><strong class="required">(required)</strong></label>
+								</label>
+								</div>
+							</fieldset>
+							<div class="row">
+								<div class="col-md-12">
+									<div class="col-md-6">
+										<label for="submission_signature" class="required">
+										<span class="field-name">Signature (first name and last name)</span>
+												<strong class="required"> (required)</strong></label>
+										<input type="text" class="form-control submission_signature" id="submission_signature" required
+											name="submission_signature" data-ng-model="submission.signature">
+									</div>
+									<div class="col-md-6">
+										<label for="submission_signature_date">
+										<span class="field-name">Date</span></label>
+										<input type="text" class="form-control" id="submission_signature_date" readonly
+											name="submission_signature_date" data-ng-model="submission.signatureDate">
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
 			<!-- 
 				*********************
 				* Section 2: Main Documents
@@ -966,6 +967,7 @@
 										<div class="panel-body">
 											<div class="row">
 												<div class="col-md-12">Please list all materials, substances, ingredients, impurities, stabilizing additives and stabilizing solvents in the product.</div>
+												<div class="col-md-12">&nbsp;</div>
 											</div>
 											<div class="row">
 												<div class="panel panel-primary"
@@ -1058,7 +1060,7 @@
 																	<div class="form-group">
 																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																			class="required"><span
-																			class="field-name">Generic chemical name (English)</span> <strong class="required">(required)</strong></label>
+																			class="field-name">Generic Chemical Name (English)</span> <strong class="required">(required)</strong></label>
 																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
 																			name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
@@ -1077,7 +1079,7 @@
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
 																		<label for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}" class="required">
-																			<span class="field-name">Generic chemical name (French)</span> <strong class="required">(required)</strong></label>
+																			<span class="field-name">Generic Chemical Name (French)</span> <strong class="required">(required)</strong></label>
 																		<div class="errorMessageClr">{{ingredient.errorMessage}}</div>
 																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 																			id="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}"
@@ -1277,7 +1279,7 @@
 				<p>Fees associated with claims for exemption under the HMIRA are
 					subject to an annual fee adjustment in accordance with the Service
 					Fees Act (SFA). The fees below are valid for claims received until
-					March 31, 2022.</p>
+					March 31, 2023.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>
 					<table class="table table-bordered">
