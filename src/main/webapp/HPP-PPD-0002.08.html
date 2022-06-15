@@ -371,7 +371,7 @@
 							<div class="form-group">
 								<label for="agent_organizationName" class="required"><span
 									class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations) <strong
-									class="required">(obligatoire)</strong></label>
+									class="required">(obligatoire lorsqu’il est disponible)</strong></label>
 								<textarea class="form-control word-wrap hidden-print" id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName" data-msd-elastic
 									rows="1" cols="60" maxlength="512">
@@ -477,7 +477,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_personName" class="required"><span
-									class="field-name">Nom</span> (pr&eacute;nom et nom) <strong class="required">(obligatoire)</strong></label>
+									class="field-name">Personne-ressource</span> (pr&eacute;nom et nom) <strong class="required">(obligatoire)</strong></label>
 								<input type="text"
 									class="form-control word-wrap hidden-print required_group" id="agent_personName" name="agent_personName"
 									data-ng-model="agent.personName"
@@ -489,7 +489,7 @@
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="agent_email" class="required"><span
-									class="field-name">Courriel</span> (ex. email@example.com)<strong class="required">(obligatoire)</strong></label>
+									class="field-name">Courriel</span> (ex. email@example.com) <strong class="required">(obligatoire)</strong></label>
 								<input class="form-control word-wrap emailValidationRequired"
 									id="agent_email" name="agent_email" required
 									data-ng-model="agent.email"
@@ -657,7 +657,7 @@
 								<div class="form-group">
 									<fieldset class="checkboxFieldset">
 										<legend class="required">
-												<span class="field-name">Le section ci-dessous contient plusieurs cases &agrave; cocher. Choisissez toutes les cases 
+												<span class="field-name">La section ci-dessous contient plusieurs cases &agrave; cocher. Choisissez toutes les cases 
 												qui s'appliquent. Indiquez l'objet de la demande de d&eacute;rogation.</span> <strong class="required">(obligatoire)</strong>
 										</legend>
 											<div data-ng-repeat="exemptionSubject in lstExemptionSubjectF track by $index">
@@ -917,13 +917,13 @@
 													</div>
 													</li>
 													<li>
-													<p><strong>Economic value and material financial gain to the claimant's competitors</strong></p>
+													<p><strong>Valeur économique et gain financier important pour les concurrents du demandeur</strong></p>
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoGain_{{$index}}" class="required">
 															<span class="field-name">Estimation de la valeur économique réelle ou potentielle des informations pour les concurrents du 
 															demandeur, au cours de la période indiqué, en raison de leur caractère confidentiel:</span>
-																	<strong class="required">(required)</strong></label>
+																	<strong class="required">(obligatoire)</strong></label>
 															<input type="text" id="claim_ecoGain_{{$index}}" name="claim_ecoGain_{{$index}}" 
 															data-ng-model="claim.product.ecoGain" class="form-control" required maxlength="50"
 															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
@@ -935,7 +935,7 @@
 															<label for="claim_ecoGainYears_{{$index}}" class="required">
 															<span class="field-name">Estimation du gain financier important pour les concurrents du demandeur durant la même période, 
 															qui résulterait de la divulgation des informations Période (ans):</span>
-																	<strong class="required">(required)</strong></label>
+																	<strong class="required">(obligatoire)</strong></label>
 															<input type="number" id="claim_ecoGainYears_{{$index}}" name="claim_ecoGainYears_{{$index}}" data-ng-model="claim.product.ecoGainYears" class="form-control" required
 															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
 															>
@@ -1664,9 +1664,9 @@
 			if($(ele).val() == ''){
 				if(! $(labelNode1).hasClass('required')){
 					$(labelNode1).addClass('required');
-					$(labelNode1).find('span').after(' <strong class="required">(required)</strong>');
+					$(labelNode1).find('span').after(' <strong class="required">(obligatoire)</strong>');
 					$(labelNode2).addClass('required');
-					$(labelNode2).find('span').after(' <strong class="required">(required)</strong>');
+					$(labelNode2).find('span').after(' <strong class="required">(obligatoire)</strong>');
 				}
 				if($('#'+ele1+index).attr('required') == '') $('#'+ele1+index).addAttr('required');
 				if($('#'+ele2+index).attr('required') == '') $('#'+ele2+index).addAttr('required');
