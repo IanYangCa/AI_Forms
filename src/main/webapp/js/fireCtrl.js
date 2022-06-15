@@ -201,7 +201,7 @@ commonCtrlMethods.retrieveDataAjaxXml($scope.uuidTemp,$scope.formIdTemp,$scope.t
     
     $scope.lstCertBody = [
         {"id": "657953", "name": "Canadian Standards Association (CSA)", "lang":""},
-        {"id": "657954", "name": "Underwriters Laboratories (UL) or Unlimited Liability Corporation (ULC)", "lang":""},
+        {"id": "657954", "name": "Underwriters Laboratories (UL) or Underwriters Laboratories Canada (ULC)", "lang":""},
         {"id": "657955", "name": "Intertek (ETL)", "lang":""},
         {"id": "657956", "name": "TÜV Sud (Technischer Uberwachungsverein)", "lang":"de"},
         {"id": "657957", "name": "TÜV Rheinland (Technischer Uberwachungsverein)", "lang":"de"},
