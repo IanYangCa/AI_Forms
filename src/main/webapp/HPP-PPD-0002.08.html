@@ -1659,6 +1659,7 @@
 							var language = $("html").attr("lang");
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
+							validateSignature();
 
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
