@@ -908,22 +908,35 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLoss_{{$index}}" class="required">
-															<span class="field-name">Estimate of the actual or potential value of the information to the claimant, over the time period indicated, because it is confidential: </span>
+															<span class="field-name">Estimate of the actual or potential value of the information to the claimant, over the time period indicated, because it is confidential</span> :
 																	<strong class="required">(required)</strong></label>
-															<input type="text" id="claim_ecoLoss_{{$index}}" name="claim_ecoLoss_{{$index}}" 
-															data-ng-model="claim.product.ecoLoss" class="form-control" required maxlength="50"
-															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
-															>
+															<span>$ <input type="number" id="claim_ecoLoss_{{$index}}" name="claim_ecoLoss_{{$index}}" 
+															data-ng-model="claim.product.ecoLoss" class="" required maxlength="50"
+															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainFinancial_','claim_ecoGainYears_')"
+															min="0" max="9999999999.9"
+															></span>
 														</div>
 													</div>
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLossYears_{{$index}}" class="required">
-															<span class="field-name">Estimate of the material financial loss to the claimant over the same time period that would result from the disclosure of the information (years): </span>
+															<span class="field-name">Estimate of the material financial loss to the claimant over the same time period that would result from the disclosure of the information</span> :
 																	<strong class="required">(required)</strong></label>
-															<input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" data-ng-model="claim.product.ecoLossYears" class="form-control" required
-															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainYears_')"
-															>
+															<span>$ <input type="number" id="claim_ecoLossFinancial_{{$index}}" name="claim_ecoLossFinancial_{{$index}}" data-ng-model="claim.product.ecoLossFinancial" class="" required
+															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainFinancial_','claim_ecoGainYears_')"
+															min="0" max="9999999999.9"
+															></span>
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoLossYears_{{$index}}" class="required">
+															<span class="field-name">Time period for economic value and material financial loss to the claimant (years)</span> : 
+																	<strong class="required">(required)</strong></label>
+															<span>$ <input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" data-ng-model="claim.product.ecoLossYears" class="form-control" required
+															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainFinancial_','claim_ecoGainYears_')"
+															min="0" max="99" style="width:60px;"
+															></span>
 														</div>
 													</div>
 													</li>
@@ -934,19 +947,32 @@
 															<label for="claim_ecoGain_{{$index}}" class="required">
 															<span class="field-name">Estimate of the potential value of the information to the claimant’s competitors, over the time period indicated, because it is confidential:</span>
 																	<strong class="required">(required)</strong></label>
-															<input type="text" id="claim_ecoGain_{{$index}}" name="claim_ecoGain_{{$index}}" 
-															data-ng-model="claim.product.ecoGain" class="form-control" required maxlength="50"
-															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
-															>
+															<span>$ <input type="number" id="claim_ecoGain_{{$index}}" name="claim_ecoGain_{{$index}}" 
+															data-ng-model="claim.product.ecoGain" class="" required
+															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossFinancial_','claim_ecoLossYears_')"
+															min="0"	max="9999999999.9"
+															></span>
 														</div>
 													</div>
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoGainYears_{{$index}}" class="required">
-															<span class="field-name">Estimate of the material financial gain to the claimant’s competitors over the same time period that would result from the disclosure of the information (years):</span>
+															<span class="field-name">Estimate of the material financial gain to the claimant’s competitors over the same time period that would result from the disclosure of the information</span> :
+																	<strong class="required">(required)</strong></label>
+															<span>$ <input type="number" id="claim_ecoGainFinancial_{{$index}}" name="claim_ecoGainFinancial_{{$index}}" data-ng-model="claim.product.ecoGainFinancial" class="" required
+															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossFinancial_','claim_ecoLossYears_')"
+															min="0" max="9999999999.9"
+															></span>
+														</div>
+													</div>
+													<div class="col-md-12">
+														<div class="form-group">
+															<label for="claim_ecoGainYears_{{$index}}" class="required">
+															<span class="field-name">Time period for economic value and material financial gain to the claimant’s competitors (years)</span> : 
 																	<strong class="required">(required)</strong></label>
 															<input type="number" id="claim_ecoGainYears_{{$index}}" name="claim_ecoGainYears_{{$index}}" data-ng-model="claim.product.ecoGainYears" class="form-control" required
-															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossYears_')"
+															onblur="requireDepends($(this), 'claim_ecoLoss_','claim_ecoLossFinancial_','claim_ecoLossYears_')"
+															min="0" max="99" style="width:60px;"
 															>
 														</div>
 													</div>
@@ -1686,28 +1712,35 @@
 		function waitingElementAvailable(id){
 			setTimeout(focusOnElement(id), 200);
 		}
-		function requireDepends(ele, ele1,ele2){
+		function requireDepends(ele, ele1,ele2,ele3){
 			var id = $(ele).attr('id');
 			var vars = id.split('_');
 			var index = vars[vars.length - 1];
 			var labelNode1 = $('label[for="'+ele1+index+'"]');
 			var labelNode2 = $('label[for="'+ele2+index+'"]');
+			var labelNode3 = $('label[for="'+ele3+index+'"]');
 			if($(ele).val() == ''){
 				if(! $(labelNode1).hasClass('required')){
 					$(labelNode1).addClass('required');
 					$(labelNode1).find('span').after(' <strong class="required">(required)</strong>');
 					$(labelNode2).addClass('required');
 					$(labelNode2).find('span').after(' <strong class="required">(required)</strong>');
+					$(labelNode3).addClass('required');
+					$(labelNode3).find('span').after(' <strong class="required">(required)</strong>');
 				}
 				if($('#'+ele1+index).attr('required') == '') $('#'+ele1+index).addAttr('required');
 				if($('#'+ele2+index).attr('required') == '') $('#'+ele2+index).addAttr('required');
+				if($('#'+ele3+index).attr('required') == '') $('#'+ele3+index).addAttr('required');
 			} else {
 				$(labelNode1).removeClass('required');
 				$(labelNode1).find('strong').remove();
 				$(labelNode2).removeClass('required');
 				$(labelNode2).find('strong').remove();
+				$(labelNode3).removeClass('required');
+				$(labelNode3).find('strong').remove();
 				$('#'+ele1+index).removeAttr('required');
 				$('#'+ele2+index).removeAttr('required');
+				$('#'+ele3+index).removeAttr('required');
 			}
 		}
 	</script>

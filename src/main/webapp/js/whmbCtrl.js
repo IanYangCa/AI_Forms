@@ -1596,24 +1596,21 @@ function validateMin100(groupClassName, language) {
 
 function validateSignature(){
 	var language = $( "html" ).attr("lang");
-	var minMsgEn="Signature is not same as the contact.";
-	var minMsgFr="";
-	var isThirdParty = $('#submission_isThirdParty').val()
-
-	var minMsg="";
+	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 1 matches the name entered in the Signature field in the Declaration section.";
+	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section";
+	var isThirdParty = $('#submission_isThirdParty').val();
 	
+	var minMsg = "";
+
 	if(language=="en")
 	{	
-			minMsg=minMsgEn;
+			minMsg = minMsgEn;
 	}
 	else if(language=="fr")
 	{
-			minMsg=minMsgFr;
-	}		
+			minMsg = minMsgFr;
+	}
 	$.validator.addMethod("matchContact", function(value, element) {
-    	console.log('value:' + value);
-    	console.log('element: ' + element);
-    	console.log('thirdParty: ' + $('#submission_isThirdParty').val());
         if($('#submission_isThirdParty').val() == '1501'){
         	return $('#agent_personName').val() == value;
         } else {
