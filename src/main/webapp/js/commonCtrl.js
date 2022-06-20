@@ -942,7 +942,7 @@ return {
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Numéro de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Numéro de cas sera affiché à gauche du nom du produit.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Numéro de cas et le Numéro de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus amples détails.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "";
@@ -1017,7 +1017,7 @@ return {
 			$scope.DocumentsSubText="Consultez le guide. Inclure tous les documents supplémentaires qui s'appliquent à toutes les demandes dans cette soumission.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus de détails.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus de détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Attention : Le fichier choisi ne peut être lu pour les raisons suivantes :<br><ul><li>Le fichier est peut être endommagé </li><li>Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "</li></ul>";
@@ -1349,10 +1349,10 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentNotAccepted='Documents that are not accepted:';
 					$scope.documentNotAcceptedBullet1='Some file formats, such as .zip and .exe files, cannot be included on the form.';
 					$scope.documentRemove='Removing a document:';
-					$scope.documentRemoveBullet1='Click on button "Remove Document #" to remove a document from the form.';
+					$scope.documentRemoveBullet1='Click the "Remove Document #" button to remove a document from the form.';
 					$scope.documentRemoveBullet2='To remove all documents at once, click on the "Remove All Documents" button.'; 
 					$scope.documentAttach='Attaching a document:';
-					$scope.documentAttachBullet1='Click on the "Choose Files" button to select one or many documents.';
+					$scope.documentAttachBullet1='Click the "Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
 					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
@@ -3596,7 +3596,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	
-	howToViewFormMsg2_en:'Use "Choose File" button to select previously saved .hcxs file.',
+	howToViewFormMsg2_en:'Use the "Choose File" button to select previously saved .hcxs file.',
 	howToViewFormMsg3_en:'Click on the "Upload Information" button below.',
 	howToViewFormMsg4_en:'The previously saved information will be uploaded into the form.',
 	howToViewFormMsg5_en:'Edit, save and submit the information.',

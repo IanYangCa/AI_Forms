@@ -1597,7 +1597,7 @@ function validateMin100(groupClassName, language) {
 function validateSignature(){
 	var language = $( "html" ).attr("lang");
 	var minMsgEn="Please ensure that the name entered in the Contact Person field in Section 1 matches the name entered in the Signature field in the Declaration section.";
-	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section";
+	var minMsgFr="Veuillez vous assurer que le nom saisi dans le champ Personne-ressource de la section 1 correspond au nom saisi dans le champ Signature de la section Déclaration.";
 	var isThirdParty = $('#submission_isThirdParty').val();
 	
 	var minMsg = "";
