@@ -106,9 +106,8 @@
 				<small>Un fournisseur ou un employeur souhaitant &ecirc;tre soustrait de l&lsquo;obligation de divulguer des renseignements 
 				commerciaux confidentiels (RCC) conform&eacute;ment &agrave; la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&egrave;res 
 				dangereuses (LCRMD) doit fournir les renseignements exig&eacute;s par le formulaire ci-dessous. Les informations sont 
-				recueillies dans le but d&lsquo;&eacute;valuer et d&lsquo;att&eacute;nuer les risques pour la sant&eacute; humaine ou la s&eacute;
-				curit&eacute; li&eacute;s aux produits 
-				dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d&lsquo;application de la loi.</small> 
+				recueillies dans le but d&lsquo;&eacute;valuer et d&lsquo;att&eacute;nuer les risques pour la sant&eacute; humaine ou la s&eacute;curit&eacute; 
+				li&eacute;s aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d&lsquo;application de la loi.</small> 
 			</p>
 			<p><small>Une partie de l&lsquo;information &agrave; 
 				fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des 
@@ -499,12 +498,24 @@
 					</div>
 				</div>
 			</div>
+			<h2>D&eacute;claration</h2>
+			<p>
+				<small>La soumission d&rsquo;une demande de d&eacute;rogation est une d&eacute;claration selon laquelle: </small>
+			</p>
+			<ol>
+				<li>L&lsquo;auteur de la communication est habilit&eacute; &agrave; agir pour le compte du demandeur.</li>
+				<li>Le demandeur croit que les renseignements &agrave; l&rsquo;&eacute;gard desquels est pr&eacute;sent&eacute;e la demande de d&eacute;rogation sont des renseignements 
+				commerciaux confidentiels satisfaisant aux crit&egrave;res &eacute;tablis en application du paragraphe 3(1) du R&eacute;glement sur le contr&ocirc;le des 
+				renseignements relatifs aux mati&egrave;res dangereuses.</li>
+				<li>Des renseignements &agrave; l&rsquo;appui de cette demande sont en la possession du demandeur ou sont &agrave; sa disposition et seront fournis sur demande. </li>
+			</ol>
+
 			
 			<div class="submitter">	
 				<div class="row">
 					<div class="col-md-12">
 						<div class="form-group">
- 							<fieldset class="chkbxrdio-grp">
+ 							<fieldset>
 								<div class="col-md-12">
 								<label class="required" for="submission_acknowledge" data-ng-if="submission.acknowledge">
 									<input type="checkbox"
@@ -525,8 +536,6 @@
 									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
 								</label>
 								</div>
-							</fieldset>
-							<fieldset>
 								<div class="col-md-12">
 								<label class="required" for="submission_declare" data-ng-if="submission.declare">
 									<input type="checkbox"
@@ -557,6 +566,10 @@
 										<input type="text" class="form-control submission_signature" id="submission_signature" required
 											name="submission_signature" data-ng-model="submission.signature">
 									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
 									<div class="col-md-6">
 										<label for="submission_signature_date">
 										<span class="field-name">Date</span></label>
@@ -570,17 +583,6 @@
 				</div>
 			</div>
 
-			<h2>D&eacute;claration</h2>
-			<p>
-				<small>La soumission d&rsquo;une demande de d&eacute;rogation est une d&eacute;claration selon laquelle: </small>
-			</p>
-			<ol>
-				<li>L&lsquo;auteur de la communication est habilit&eacute; &agrave; agir pour le compte du demandeur.</li>
-				<li>Le demandeur croit que les renseignements &agrave; l&rsquo;&eacute;gard desquels est pr&eacute;sent&eacute;e la demande de d&eacute;rogation sont des renseignements 
-				commerciaux confidentiels satisfaisant aux crit&egrave;res &eacute;tablis en application du paragraphe 3(1) du R&eacute;glement sur le contr&ocirc;le des 
-				renseignements relatifs aux mati&egrave;res dangereuses.</li>
-				<li>Des renseignements &agrave; l&rsquo;appui de cette demande sont en la possession du demandeur ou sont &agrave; sa disposition et seront fournis sur demande. </li>
-			</ol>
 
 			<!-- 
 				*********************
@@ -705,7 +707,7 @@
 										</div>
 									</div>
 
-									<h4>Autres identificateur de produit</h4>
+									<h4>Autres identificateurs de produits</h4>
 									<div>
 										<p>Si l'identificateur de produit fait l'objet de cette demande, indiquez l'identificateur de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
 									</div>
@@ -756,7 +758,7 @@
 										<div class="col-sm-10">
 											<div class="form-group">
 												<label for="product_productDescription_{{$index}}"><span
-													class="field-name">Description du produit (1500 caractères maximum)</span> (par example : couleur, emballage, avertissement ou mises en garde sur l’étiquette)
+													class="field-name">Description du produit (1500 caractères maximum)</span> (par exemple : couleur, emballage, avertissement ou mises en garde sur l’étiquette)
 													</label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
@@ -887,7 +889,7 @@
 											</li>
 											<li class="col-md-12">
 											<div>
-												<p><strong>Donner une estimation de la valeur économique et de la perte financière importante pour votre entreprise <u>OU</u> une estimation de la valeur économique et du gain financier important pour votre concurrent pour chaque produit pour lequel vous présentez une demande de dérogation.</strong></p>
+												<p><strong>Donnez une estimation de la valeur économique et de la perte financière importante pour votre entreprise <u>OU</u> une estimation de la valeur économique et du gain financier important pour votre concurrent pour chaque produit pour lequel vous présentez une demande de dérogation.</strong></p>
 												<div class="col-md-12">
 													<ol class="lst-lwr-alph">
 													<li>
@@ -908,7 +910,7 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLossFinancial_{{$index}}" class="required">
-															<span class="field-name">Estimation de la perte financière importante pour le demandeur durant la même période, 
+															<span class="field-name">Estimation de la perte financière importante pour le demandeur durant la même, 
 															qui résulterait de la divulgation des informations Période</span> :
 																	<strong class="required">(obligatoire)</strong></label>
 															<span><input type="number" id="claim_ecoLossFinancial_{{$index}}" name="claim_ecoLossFinancial_{{$index}}" 
@@ -949,7 +951,7 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoGainFinancial_{{$index}}" class="required">
-															<span class="field-name">Estimation du gain financier important pour les concurrents du demandeur durant la même période, 
+															<span class="field-name">Estimation du gain financier important pour les concurrents du demandeur durant la même, 
 															qui résulterait de la divulgation des informations Période</span> :
 																	<strong class="required">(obligatoire)</strong></label>
 															<span><input type="number" id="claim_ecoGainFinancial_{{$index}}" name="claim_ecoGainFinancial_{{$index}}" data-ng-model="claim.product.ecoGainFinancial" class="" required

@@ -942,7 +942,7 @@ return {
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Numéro de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Numéro de cas sera affiché à gauche du nom du produit.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Numéro de cas et le Numéro de soumission.";
-			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour de plus amples détails.";
+			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le(s) Numéro de cas et le Numéro de soumission sont présents sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus amples détails.";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Avertissement : Le fichier choisi ne peut être lu pour les raisons suivantes :<br>  • Le fichier est peut être endommagé <br> • Vous avez sélectionné un fichier de renseignement qui n'est pas un " + $scope.uploadSideBtnMsg + ". Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "";
@@ -3596,7 +3596,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
 	
-	howToViewFormMsg2_en:'Use "Browse/Choose File" button to select previously saved .hcxs file.',
+	howToViewFormMsg2_en:'Use "Choose File" button to select previously saved .hcxs file.',
 	howToViewFormMsg3_en:'Click on the "Upload Information" button below.',
 	howToViewFormMsg4_en:'The previously saved information will be uploaded into the form.',
 	howToViewFormMsg5_en:'Edit, save and submit the information.',
@@ -3605,7 +3605,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	htmlFormHelpLink_en:'Click HERE for tips on how to use our HTML forms',
 	htmlFormHelpLinkText_en:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-eng.php',
 	
-	howToViewFormMsg2_fr:'À l\'aide du bouton « Choisir un fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
+	howToViewFormMsg2_fr:'À l\'aide du bouton « Sélect. fichier » sur la page Web, choisissez la version déjà sauvegardée du fichier .hcxs.',
 	howToViewFormMsg3_fr:'Cliquez sur le bouton « Télécharger les renseignements » ci-dessous.',
 	howToViewFormMsg4_fr:'Les renseignements déjà sauvegardés seront téléchargés dans le formulaire.',
 	howToViewFormMsg5_fr:'Modifiez, sauvegardez et soumettez les renseignements.',
@@ -3617,7 +3617,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	howToSaveFormMsgMain_en:'Before you save, please note:',
 	howToSaveFormMsgMain1_en:'You must save a copy of your form. You will need this copy in order to submit an update, amendment or final report.',
 	howToSaveFormMsgMain2_en:'Because you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
-	howToSaveFormMsg_en: 'Please use following button to save the form data',
+	howToSaveFormMsg_en: 'Please use the following button to save the form data.',
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
 	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
 	howToSaveFormMsg2_en:'For Mac users: hold down the CMD or CTRL key and click on ',

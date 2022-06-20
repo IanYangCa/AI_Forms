@@ -357,8 +357,8 @@
 						<div class="col-md-6">
 							<div class="form-group">
 								<label for="agent_organizationName" class="required"><span
-									class="field-name">Business Name</span> (full legal name) (if available) <strong
-									class="required">(required)</strong></label>
+									class="field-name">Business Name</span> (full legal name)  <strong
+									style="color: #d3080c;font-weight: 700;">(if available)</strong></label>
 								<textarea class="form-control word-wrap required_group hidden-print" data-msd-elastic
 									id="agent_organizationName" name="agent_organizationName"
 									data-ng-model="agent.organizationName"
@@ -506,6 +506,20 @@
 					</div>
 				</div>
 			</div>
+
+			<h2>Declaration</h2>
+			<p>
+				<small>Submission of a claim is a declaration that: </small>
+			</p>
+			<ol>
+				<li>The submitter has authority to act on the claimant's behalf;
+				</li>
+				<li>The claimant believes the information in respect of which the exemption is claimed is confidential business information that meets the criteria prescribed under paragraph 3(1) of the Hazardous Materials Information Review Regulations (HMIRR);
+				</li>
+				<li>Information substantiating this claim is in the possession of, or is available to, the claimant and will be provided upon request.
+				</li>
+			</ol>
+
 			
 			<div class="submitter">	
 				<div class="row">
@@ -532,8 +546,6 @@
 									<span class="field-name ">I acknowledge that, by submitting this application form, I agree to the above declaration. </span><strong class="required">(required)</strong>
 								</label>
 								</div>
-							</fieldset>
-							<fieldset>
 								<div class="col-md-12">
 								<label class="required" for="submission_declare" data-ng-if="submission.declare">
 									<input type="checkbox"
@@ -564,6 +576,11 @@
 										<input type="text" class="form-control submission_signature" id="submission_signature" required
 											name="submission_signature" data-ng-model="submission.signature">
 									</div>
+
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-12">
 									<div class="col-md-6">
 										<label for="submission_signature_date">
 										<span class="field-name">Date</span></label>
@@ -576,18 +593,6 @@
 					</div>
 				</div>
 			</div>
-			<h2>Declaration</h2>
-			<p>
-				<small>Submission of a claim is a declaration that: </small>
-			</p>
-			<ol>
-				<li>The submitter has authority to act on the claimant's behalf;
-				</li>
-				<li>The claimant believes the information in respect of which the exemption is claimed is confidential business information that meets the criteria prescribed under paragraph 3(1) of the Hazardous Materials Information Review Regulations (HMIRR);
-				</li>
-				<li>Information substantiating this claim is in the possession of, or is available to, the claimant and will be provided upon request.
-				</li>
-			</ol>
 
 			<!-- 
 				*********************
@@ -931,9 +936,9 @@
 													<div class="col-md-12">
 														<div class="form-group">
 															<label for="claim_ecoLossYears_{{$index}}" class="required">
-															<span class="field-name">Time period for economic value and material financial loss to the claimant (years)</span> : 
-																	<strong class="required">(required)</strong></label>
-															<span>$ <input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" data-ng-model="claim.product.ecoLossYears" class="form-control" required
+															<span class="field-name">Time period for economic value and material financial loss to the claimant (years)</span>
+																	<strong class="required">(required)</strong> : </label>
+															<span><input type="number" id="claim_ecoLossYears_{{$index}}" name="claim_ecoLossYears_{{$index}}" data-ng-model="claim.product.ecoLossYears" class="form-control" required
 															onblur="requireDepends($(this), 'claim_ecoGain_','claim_ecoGainFinancial_','claim_ecoGainYears_')"
 															min="0" max="99" style="width:60px;"
 															></span>
