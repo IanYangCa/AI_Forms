@@ -174,8 +174,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			var jsonDoc = JSON.parse(JSON.stringify(data), function(key, value) {
 				if(value!=null && key.indexOf("Date") != -1  && value!=null) {
 					newDate = new Date(value);
-					var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
-					value=convertedDate;
+					if(Object.prototype.toString.call(newDate) == "[object Date]"){
+						if(isNaN(newDate.getTime())){
+							var convertedDate = value['year'] + '-' + (value['month']-1) + '-' + value['day'];
+							value = convertedDate;
+						} else {
+							var convertedDate = new Date(newDate.getUTCFullYear(), newDate.getUTCMonth(), newDate.getUTCDate());
+							value=convertedDate;
+						}
+					}
 				}
 				else if(key.indexOf("lkp")!=-1 && value!=null)
 				{
