@@ -218,6 +218,29 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			angular.element('#uuid').remove();
 			$scope.isAutoFill=false;
 			angular.element('#submitterType').focus();
+			$scope.claims.claim.forEach( function(item, index){
+				if(item.product.ecoLoss){
+					$('#claim_ecoGain_'+index).removeAttr('required');
+					$('label[for="claim_ecoGain_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoGain_' + index + '"]').find('strong').remove();
+					$('#claim_ecoGainFinancial_'+index).removeAttr('required');
+					$('label[for="claim_ecoGainFinancial_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoGainFinancial_' + index + '"]').find('strong').remove();
+					$('#claim_ecoGainYears_'+index).removeAttr('required');
+					$('label[for="claim_ecoGainYears_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoGainYears_' + index + '"]').find('strong').remove();
+				} else {
+					$('#claim_ecoLoss_'+index).removeAttr('required');
+					$('label[for="claim_ecoLoss_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoLoss_' + index + '"]').find('strong').remove();
+					$('#claim_ecoLossFinancial_'+index).removeAttr('required');
+					$('label[for="claim_ecoLossFinancial_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoLossFinancial_' + index + '"]').find('strong').remove();
+					$('#claim_ecoGainYears_'+index).removeAttr('required');
+					$('label[for="claim_ecoLossYears_' + index + '"]').removeClass('required');
+					$('label[for="claim_ecoLossYears_' + index + '"]').find('strong').remove();
+				}
+			});
 		});
 
 	}//end of if
