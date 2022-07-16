@@ -13,3 +13,13 @@ var radar_pdfService_endpoint = "http://10.224.4.20:20130/external/services/rest
 var radar_cosmetic_endpoint = "http://10.224.4.20:20170/cosmetic/api/";
 var radar_french_url = "";
 var radar_english_url = "";
+
+
+/*var radar_environment_name = "TRAINING";
+var radar_submission_endpoint = "https://hcxs-trn.hc-sc.gc.ca/external/services/rest/submitXMLForm";
+var radar_pdfService_endpoint = "https://hcxs-trn.hc-sc.gc.ca/external/services/rest/pdf";
+var radar_cosmetic_endpoint = "https://cosmetic-cosmetique-service-training.hc-sc.gc.ca/CosmeticValidation/api/";
+var radar_french_url = "";
+var radar_english_url = "";
+
+*/
