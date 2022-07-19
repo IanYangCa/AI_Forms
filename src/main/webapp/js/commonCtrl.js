@@ -3399,12 +3399,20 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                             					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
                             						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
                             					});
-                        					} 
+                        					} else {
+                        						var filterForms = [];
+                        						filterForms.push(item.product.prdctForms.lkpProductCategoryId.toString());
+                        						item.product.prdctForms.lkpProductCategoryId = filterForms;
+                        					}
                         					if(Array.isArray(item.product.prdctFunctions.lkpProductCategoryId)){
 	                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
 	                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();
 	                        					});
-                        					} 
+                        					} else {
+                        						var filterFunctions = [];
+                        						filterFunctions.push(item.product.prdctFunctions.lkpProductCategoryId.toString());
+                        						item.product.prdctFunctions.lkpProductCategoryId = filterFunctions;
+                        					}
                         				}
                         				);
                         	}
