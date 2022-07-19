@@ -3395,12 +3395,16 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
                         						ingredient.nominallimit = !ingredient.nominallimit ? '' : Number(ingredient.nominallimit);
                         						ingredient.upperlimit = !ingredient.upperlimit ? '' : Number(ingredient.upperlimit);
                         					});
-                        					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
-                        						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
-                        					});
-                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
-                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();
-                        					});
+                        					if(Array.isArray(item.product.prdctForms.lkpProductCategoryId)){
+                            					item.product.prdctForms.lkpProductCategoryId.forEach(function(value,index){
+                            						item.product.prdctForms.lkpProductCategoryId[index] = value.toString();
+                            					});
+                        					} 
+                        					if(Array.isArray(item.product.prdctFunctions.lkpProductCategoryId)){
+	                        					item.product.prdctFunctions.lkpProductCategoryId.forEach(function(value,index){
+	                        						item.product.prdctFunctions.lkpProductCategoryId[index] = value.toString();
+	                        					});
+                        					} 
                         				}
                         				);
                         	}
