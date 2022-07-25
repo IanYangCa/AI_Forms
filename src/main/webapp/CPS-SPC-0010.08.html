@@ -404,7 +404,7 @@
 										name="certificationMark_certificationBody_{{$index}}"
 										data-ng-model="certificationMark.certificationBody">
 										<option value="">Sélectionnez</option>
-										<option data-ng-repeat="obj in lstCertBodyF" value="{{obj.id}}" lang="{{obj.lang}}" selected="obj.id == certificationMark.certificationBody">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstCertBodyF" value="{{obj.id}}" lang="{{obj.lang}}" data-ng-selected="obj.id == certificationMark.certificationBody">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
@@ -423,7 +423,7 @@
 										name="certificationMark_markOn_{{$index}}"
 										data-ng-model="certificationMark.markOn">
 										<option value="">Sélectionnez</option>
-										<option data-ng-repeat="obj in lstMarkIsOnF" value="{{obj.id}}" selected="obj.id == certificationMark.markOn">{{obj.name}}</option>
+										<option data-ng-repeat="obj in lstMarkIsOnF" value="{{obj.id}}" data-ng-selected="obj.id == certificationMark.markOn">{{obj.name}}</option>
 									</select>
 								</div>
 							</div>
