@@ -1315,6 +1315,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_en;
 					$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_en;
 					$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_en;
+					$scope.howToSaveFormMsgMain3=commonCtrlMessages.howToSaveFormMsgMain3_en;
 					$scope.howToSaveFormMsg=commonCtrlMessages.howToSaveFormMsg_en;
 					$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_en;
 					//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_en;
@@ -1431,6 +1432,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.howToSaveFormMsgMain=commonCtrlMessages.howToSaveFormMsgMain_fr;
 				$scope.howToSaveFormMsgMain1=commonCtrlMessages.howToSaveFormMsgMain1_fr;
 				$scope.howToSaveFormMsgMain2=commonCtrlMessages.howToSaveFormMsgMain2_fr;
+				$scope.howToSaveFormMsgMain3=commonCtrlMessages.howToSaveFormMsgMain3_fr;
 				$scope.howToSaveFormMsg=commonCtrlMessages.howToSaveFormMsg_fr;
 				$scope.howToSaveFormMsg1=commonCtrlMessages.howToSaveFormMsg1_fr;
 				//$scope.howToSaveFormMsg1a=commonCtrlMessages.howToSaveFormMsg1a_fr;
@@ -3626,9 +3628,10 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	htmlFormHelpLink_fr:'Cliquez ICI pour voir les conseils sur la manière d\'utiliser nos formulaires HTML',
 	htmlFormHelpLinkText_fr:'http://www.hc-sc.gc.ca/cps-spc/advisories-avis/incident/cpir-ricpc-help-aide-fra.php',
 	
-	howToSaveFormMsgMain_en:'Before you save, please note:',
-	howToSaveFormMsgMain1_en:'You must save a copy of your form. You will need this copy in order to submit an update, amendment or final report.',
-	howToSaveFormMsgMain2_en:'Because you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
+	howToSaveFormMsgMain_en:'Before you exit the form, please note:',
+	howToSaveFormMsgMain1_en:'You must save a copy of your form in the .HCXS file format (default). You will need this copy in order to submit an update, amendment or final report. Please note that .HCXS files can only be viewed by uploading them into Section 9 of a blank form – they cannot be opened/accessed outside the form.',
+	howToSaveFormMsgMain2_en:'We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the Cosmetic Notification Form with third parties.',
+	howToSaveFormMsgMain3_en:'As you must use the Case and Submission number(s) when communicating with Health Canada about your file, it is a good idea to include either of them/one of them in the file name when saving your form.',
 	howToSaveFormMsg_en: 'Please use the following button to save the form data.',
 	howToSaveFormMsg1_en:'For PC users: Right click on ',
 	//howToSaveFormMsg1a_en:'For Mac users: hold down the CMD or CTRL key and click on Save My Form',
@@ -3639,9 +3642,10 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 //	howToSaveFormMsg6_en:'To make it easier to find your file later you can also include the Product Name in the file name.',
 	howToSaveFormLinkMsg_en:'Save My Form',
 
-	howToSaveFormMsgMain_fr:'Avant de sauvegarder, veuillez noter ce qui suit :',
-	howToSaveFormMsgMain1_fr:'Vous devez sauvegarder une copie de votre formulaire. Vous aurez besoin de cette copie pour faire une mise à jour, une modification ou un rapport final.',
-	howToSaveFormMsgMain2_fr:'Comme vous devez utiliser le Numéro de cas et de soumission lorsque vous communiquez avec Santé Canada à propos de votre dossier, il serait préférable d\'inclure un de ces numéros ou les deux dans le nom du dossier lorsque vous sauvegardez votre formulaire.',
+	howToSaveFormMsgMain_fr:'Avant de quitter le formulaire, veuillez noter :',
+	howToSaveFormMsgMain1_fr:'Vous devez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Vous aurez besoin de cette copie pour soumettre une mise à jour, une modification ou un rapport final.  Veuillez noter que les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 9 d’un formulaire vierge – ils ne peuvent pas être ouverts/accessibles en dehors du formulaire.',
+	howToSaveFormMsgMain2_fr:'Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager le formulaire de notification cosmétique avec des tiers.',
+	howToSaveFormMsgMain3_fr:'Comme vous devez utiliser le(s) numéro(s) de cas et de soumission lorsque vous communiquez avec Santé Canada au sujet de votre dossier, il est judicieux d’inclure l’un ou l’autre dans le nom du fichier lors de la sauvegarde de votre formulaire.',
 	howToSaveFormMsg_fr: 'Veuillez utiliser le bouton suivant pour enregistrer les données du formulaire.',
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
 	//howToSaveFormMsg1a_fr:'Pour les utilisateurs de Mac : maintenez enfoncées les touches CMD ou CTRL et cliquez sur l¿icône Sauvegarder mon formulaire',

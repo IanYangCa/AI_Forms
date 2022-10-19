@@ -663,11 +663,19 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
-   			<p>Enter one ingredient per line. Use the International Nomenclature of Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible.
-			Click the “Search Ingredient” button to validate the ingredient. The status of the ingredient will appear in the “Search Result” field below.  Any condition that applies to the ingredient will appear in the “Condition of Use” field. 
-			Check the spelling, spaces and punctuation if the status is “Unknown” or “Not found”. For exact concentration, enter the same value in both “Lower Concentration %” and “Upper Concentration %” fields OR 
-			select a range code from the drop-down list. If a range code is selected, the lower and upper concentrations will be automatically entered. 
-			Check “May Contain” if the ingredient is variable. </p>
+   			<p>Enter one ingredient per line using the International Nomenclature of
+					Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible. 
+					Click the “Search Ingredient” button to validate the ingredient. The status of the
+					ingredient will appear in the “Search Result” field. Any condition
+					that applies to the ingredient will appear in the “Condition of
+					Use” field. If the status of the ingredient is “Unknown” or “Not
+					found” check the spelling, punctuation, and for extra spaces. If
+					entering the exact concentration, enter the same value in both the
+					“Lower Concentration %” and “Upper Concentration %” fields. You may
+					also select a range code from the drop-down list and the lower and
+					upper concentrations will be automatically entered. Check “May
+					Contain” if the ingredient is variable.
+			</p>
 			
    			
    			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
