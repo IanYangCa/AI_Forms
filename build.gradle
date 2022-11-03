@@ -2,8 +2,8 @@ apply plugin: 'war'
 apply plugin: 'project-report'
 apply plugin: 'eclipse-wtp'
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+sourceCompatibility = 11
+targetCompatibility = 11
 
     group = 'hc.radar.forms'
     version = '8.4.0'
