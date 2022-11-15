@@ -3644,7 +3644,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 
 	howToSaveFormMsgMain_fr:'Avant de quitter le formulaire, veuillez noter :',
 	howToSaveFormMsgMain1_fr:'Vous devez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Vous aurez besoin de cette copie pour soumettre une mise à jour, une modification ou un rapport final.  Veuillez noter que les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 9 d’un formulaire vierge – ils ne peuvent pas être ouverts/accessibles en dehors du formulaire.',
-	howToSaveFormMsgMain2_fr:'Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager le formulaire de notification cosmétique avec des tiers.',
+	howToSaveFormMsgMain2_fr:'Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre Déclaration de cosmétique avec des tiers.',
 	howToSaveFormMsgMain3_fr:'Comme vous devez utiliser le(s) numéro(s) de cas et de soumission lorsque vous communiquez avec Santé Canada au sujet de votre dossier, il est judicieux d’inclure l’un ou l’autre dans le nom du fichier lors de la sauvegarde de votre formulaire.',
 	howToSaveFormMsg_fr: 'Veuillez utiliser le bouton suivant pour enregistrer les données du formulaire.',
 	howToSaveFormMsg1_fr:' Pour les utilisateurs de PC : Cliquez à droite sur l\'icône ',
