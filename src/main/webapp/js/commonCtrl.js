@@ -618,13 +618,13 @@ return {
 		else if(language=="fr")
 		{
 			$scope.formTitle="Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie";
-			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident liés à des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 7";
+			$scope.submitTitleInsertVal="Comment soumettre votre Rapport d'incident pour des produits de consommation - autorités de sécurité et services d’incendie - Section 7";
 			$scope.sectionNumber="- Section 11";
 			$scope.uploadSideBtnMsg="Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'un Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie";
-			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 8";
-			$scope.saveViewMainTitle2="Comment consulter ou modifier un Rapport d'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie - Section 9";
+			$scope.saveViewMainTitle1="Comment sauvegarder votre Rapport d'incident pour des produits de consommation - autorités de sécurité et services d’incendie - Section 8";
+			$scope.saveViewMainTitle2="Comment consulter ou modifier un Rapport d'incident pour des produits de consommation - autorités de sécurité et services d’incendie - Section 9";
 			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour des produits de consommation auprès de l’Autorité de sécurité-incendie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
