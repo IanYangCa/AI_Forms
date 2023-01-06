@@ -1716,10 +1716,6 @@
 	<script>
 	$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
  		validateMaxDate('maxDate', "Cette date ne peut pas être dans l’avenir");
-		$.extend($.validator.messages, {
-		    email: "Veuillez fournir un courriel valide.",
-		    pattern: "Format incorrect."
-		});
  		$('#characterRemaining_0').attr('aria-hidden', false);
  		$('#prdct_characterRemaining1').attr('aria-hidden', false);
 	});
