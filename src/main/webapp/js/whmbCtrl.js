@@ -1550,7 +1550,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						requireDepends($('#claim_ecoLoss_'+index), 'claim_ecoGain_', 'claim_ecoGainFinancial_', 'claim_ecoGainYears_');
 					}
 					if(claim.product.ecoGain != ''){
-						requireDepends($('#claim_ecoGain_'+index), 'claim_ecoLoss_', 'claim_ecoGainFinancial_', 'claim_ecoLossYears_');
+						requireDepends($('#claim_ecoGain_'+index), 'claim_ecoLoss_', 'claim_ecoLossFinancial_', 'claim_ecoLossYears_');
 					}
 				});
 				var whbmToday = new Date();
