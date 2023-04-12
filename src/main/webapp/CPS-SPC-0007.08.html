@@ -361,9 +361,10 @@
                     </div>
                     <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
                             <select class="form-control" id="submitter_lstState" name="submitter_lstState" ng-model="submitter.lstState" 
-                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+                                    ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')"
+                                    ng-options="obj.id as obj.name for obj in lstStates">
                                 <option value="">Select State</option>
-                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+                                <!-- <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option> -->
                             </select>
                     </div>
                     <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
