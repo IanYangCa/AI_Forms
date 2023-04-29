@@ -884,7 +884,7 @@
 													<select class="form-control" id="claim_isConfidential_{{$index}}" required size="1"
 														name="claim_isConfidential_{{$index}}" data-ng-model="claim.product.isConfidential">
 														<option value="">Select</option>
-														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
+														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}" data-ng-selected="obj.id == claim.product.isConfidential">{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
@@ -898,7 +898,7 @@
 													<select class="form-control" id="claim_isMeasures_{{$index}}" required size="1"
 														name="claim_isMeasures_{{$index}}" data-ng-model="claim.product.isMeasures">
 														<option value="">Select</option>
-														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}">{{obj.name}}</option>
+														<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}" data-ng-selected="obj.id == claim.product.isMeasures">{{obj.name}}</option>
 													</select>
 												</div>
 											</div>
