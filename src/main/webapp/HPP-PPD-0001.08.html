@@ -671,15 +671,15 @@
 						<div class="row" >
 							<div class="col-md-12">
 								<div class="form-group">
-									<fieldset class="checkboxFieldset">
+									<fieldset class="chkbxrdio-grp">
 										<legend class="required">
 												<span class="field-name">The section below has multiple check boxes. Choose all
 										boxes that apply. Indicate the subject of the claim for
 										exemption</span> <strong class="required">(required)</strong>
 										</legend>
-											<div data-ng-repeat="exemptionSubject in lstExemptionSubject track by $index">
+											<div class="checkbox" data-ng-repeat="exemptionSubject in lstExemptionSubject track by $index">
 												<input type="checkbox"
-													name="claim_exemptionSubjectId_lkpProductCategoryId" required
+													name="claim_exemptionSubjectId_lkpProductCategoryId" data-ng-required="atLeastOneSelected($parent.$index)"
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}"
 													data-ng-model="exemptionSubject[$parent.$index].isSelected"
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
@@ -1289,7 +1289,7 @@
 			</div>
 
 			<!-- Add claim button -->
-			<div data-ng-show="claims.claim.length <20">
+			<div>
 				<div class="row">
 					<div class="col-md-12">
 					<div class="col-md-12">
@@ -1705,6 +1705,7 @@
 							    max: $.validator.format( "Invalid lower limit concentration values. Nominal value is used if lower concentration is blank. The total lower concentration for all the entered ingredients must be <=100%." ),
 							    min: $.validator.format( "Invalid upper concentration values. Nominal value is used if upper concentration is blank. The total upper concentration for all the entered ingredients must be >=100%." )
 							});
+							
 						});
 		function focusOnElement(id){
 			console.log("id: " + id);
