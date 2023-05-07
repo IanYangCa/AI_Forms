@@ -665,7 +665,7 @@
 										</legend>
 											<div data-ng-repeat="exemptionSubject in lstExemptionSubjectF track by $index">
 												<input type="checkbox"
-													name="claim_exemptionSubjectId_lkpProductCategoryId" required
+													name="claim_{{$parent.$index}}_exemptionSubjectId[]" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" 
 													data-ng-model="exemptionSubject[$parent.$index].isSelected"
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"

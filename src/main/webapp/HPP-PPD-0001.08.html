@@ -671,20 +671,21 @@
 						<div class="row" >
 							<div class="col-md-12">
 								<div class="form-group">
-									<fieldset class="chkbxrdio-grp">
+									<fieldset class="checkboxFieldset">
 										<legend class="required">
-												<span class="field-name">The section below has multiple check boxes. Choose all
-										boxes that apply. Indicate the subject of the claim for
-										exemption</span> <strong class="required">(required)</strong>
+											<span class="field-name">The section below has multiple check boxes. Choose all
+													boxes that apply. Indicate the subject of the claim for
+													exemption</span> <strong class="required">(required)</strong>
 										</legend>
 											<div class="checkbox" data-ng-repeat="exemptionSubject in lstExemptionSubject track by $index">
 												<input type="checkbox"
-													name="claim_exemptionSubjectId_lkpProductCategoryId" data-ng-required="atLeastOneSelected($parent.$index)"
+													name="claim_{{$parent.$index}}_exemptionSubjectId[]" required
 													id="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}"
-													data-ng-model="exemptionSubject[$parent.$index].isSelected"
+													data-ng-model="claim.exemptionSubject[$parent.$index].isSelected"
 													data-ng-disabled="exemptionSubject.contactType != 0 && 574752 != submitter.lkpContactContextId"
 													data-ng-click="toggleCheckboxes(exemptionSubject, $parent.$index, 'subjectClaimExemptions.lkpCaseCategoryId')"
 													data-ng-checked="claim.subjectClaimExemptions.lkpCaseCategoryId.indexOf(exemptionSubject.id) > -1"
+													style="margin-left:0px;"
 													/>
 												<label class="alignCheckboxLabel" for="claim_exemptionSubjectId_{{$parent.$index}}_{{$index}}" >{{exemptionSubject.name}}.</label>
 											</div>
