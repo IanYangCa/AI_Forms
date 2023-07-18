@@ -106,6 +106,7 @@
 	   				</div>
 	     		</div>      		
 		</div>
+		
 	   	<div id="product">
    			<h2>Produit - Section 2</h2>
    			<div class="row">
@@ -134,15 +135,32 @@
 		    		</div>
 		    	</div>
 		    </div>
-		      <div class="row">  
- 			    <div class="col-md-6 pull-left">  
-                     <div class="form-group"><label for="product_retailSaleBeginDate"><span class="field-name">Date de la première vente au Canada, réelle ou prévue</span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>  
-                        <input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate"   
-                         ng-model="product.retailSaleBeginDate" hcform-datepicker   
-                          type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
-                     </div>  
-                 </div>  
- 		 </div>	    
+
+			<br>
+		    
+		    <div class="row">
+                  	<div class="form-group col-md-12">
+                  		<label for="product_retailSaleBeginDate">
+                  			<span class="field-name">Date de la première vente au Canada, réelle ou prévue </span>
+                  			<span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+                  		</label>  
+                   		<input class="form-control" id="product_retailSaleBeginDate" name="product_retailSaleBeginDate" ng-model="product.retailSaleBeginDate" hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>  
+ 					</div>  
+   
+			</div>
+		    
+			<br>
+			
+			<div class="row">
+				  	<div class="form-group col-md-12">
+						<input type="checkbox" name="product_lkpGovernanceId" ng-model="product.lkpGovernanceId" id="product_lkpGovernanceId" title="Product not tested on animals" ng-checked="product.lkpGovernanceId" />
+						<!-- 
+						<label for="product_lkpGovernanceId class="alignCheckboxLabel""><span class="field-name"> J'atteste par la présente que, conformément à l'article 16.1 de la Loi sur les aliments et drogues, l'innocuité du produit visé par la présente déclaration de cosmétique peut être établie sans recourir à des données provenant d'expérimentations animales ou en ayant recours à des données provenant d'expérimentations animales qui satisfont aux critères énoncés à l'article 16.1(2). </span></label><br>				    
+						 -->
+						<label  class="alignCheckboxLabel" for="product_lkpGovernanceId" format-txt-to-html-form-product > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  J'atteste par la présente que, conformément à l'article 16.1 de la Loi sur les aliments et drogues, l'innocuité du produit visé par la présente déclaration de cosmétique peut être établie sans recourir à des données provenant d'expérimentations animales ou en ayant recours à des données provenant d'expérimentations animales qui satisfont aux critères énoncés à l'article 16.1(2).</label>
+						 
+				  	</div>
+			</div>
 		    		   
 			<h3>Autres noms du produit</h3>
 			 <div>
