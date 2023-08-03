@@ -1076,6 +1076,11 @@ angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReport', f
 	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReport.html'};	
 });
 
+
+angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReportCaptcha', function() {
+	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReportCaptcha.html'};
+});
+
 angular.module('commonCtrl').directive('commonSaveReport', function() {
 	return{templateUrl:'formTemplates/HowToSaveReport.html'};
 });
