@@ -1,34 +1,32 @@
-const secretKey = '6LdTYHonAAAAAD6uP1UI3lsglc0J8RH1RQ2RcS8z';
-
-const url = 'https://www.google.com/recaptcha/api/siteverify';
-
 async function verifyRecaptcha(recaptchaToken) {
-    const params = {
+    const secretKey = '6LdTYHonAAAAAD6uP1UI3lsglc0J8RH1RQ2RcS8z';
+    const url = 'https://www.google.com/recaptcha/api/siteverify';
+
+    const requestBody = {
         secret: secretKey,
         response: recaptchaToken
     };
 
-    const options = {
-        method: 'POST',
-        body: JSON.stringify(params)
-    };
-
     try {
-        const response = await fetch(url, options);
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestBody)
+        });
+
         const result = await response.json();
 
-		console.log(result);
-
-        if (result.score) {
+        if (result.success) {
             // reCAPTCHA verification successful
-            alert(result);
+            alert('Successfully verified reCAPTCHA');
         } else {
             // reCAPTCHA verification failed
-            alert('reCAPTCHA verification failed');
+            alert('An error occurred during verification.');
         }
     } catch (error) {
-        console.error('Error verifying reCAPTCHA:', error);
-        return "Error";
+        alert('Error verifying reCAPTCHA:', error);
+        return false;
     }
 }
-	
