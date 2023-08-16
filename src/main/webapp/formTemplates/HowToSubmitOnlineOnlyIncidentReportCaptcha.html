@@ -1,44 +1,30 @@
 <script src="https://www.google.com/recaptcha/api.js?render=6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy"></script>
 <script src="js/captchaVerification.js"></script>
 
-Access-Control-Allow-Origin: https://www.google.com/recaptcha/api/siteverify
-Vary: Origin
-
-<!-- <script>
-      function onSubmit(token) {
-        grecaptcha.ready(function() {
-          grecaptcha.execute('6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy', {action: 'submit'}).then(function(token) {
-	        verifyRecaptcha(token);
-          });
-        });
-      }
-</script> -->
- 
- 
 <div>
- <div><h2>{{submitTitleInsertVal}}</h2></div> 				
-        
-    <div class="row alert alert-info">
-	<p><strong>{{howToSubmitSectionBulletNotePre}}</strong>{{howToSubmitSectionBulletNote}}</p>
-</div>
-<div class="row">
-	<ol>
-		<li>{{howToSubmitSectionBulletMsg1}}</li>
-		<li>{{howToSubmitSectionBulletMsg2}}</li>
-		<li>{{howToSubmitSectionBulletMsg3}}</li>
-		<li>{{howToSubmitSectionBulletMsg4}}</li>
-	</ol>
-</div>
+  <div><h2>{{submitTitleInsertVal}}</h2></div> 				
+  <div class="row alert alert-info">
+    <p><strong>{{howToSubmitSectionBulletNotePre}}</strong>{{howToSubmitSectionBulletNote}}</p>
+  </div>
+  <div class="row">
+    <ol>
+      <li>{{howToSubmitSectionBulletMsg1}}</li>
+      <li>{{howToSubmitSectionBulletMsg2}}</li>
+      <li>{{howToSubmitSectionBulletMsg3}}</li>
+      <li>{{howToSubmitSectionBulletMsg4}}</li>
+    </ol>
+  </div>
 
-<div class="row">
-	    <div id="submit" class="col-md-6 pull-left">
-	        <button class="g-recaptcha btn btn-primary"
-        		data-sitekey="6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy" 
-        		data-callback='onSubmit' 
-        		data-action='submit'>Submit</button>  	
-	    </div>
+  <div class="row">
+    <div id="submit" class="col-md-6 pull-left">
+      <button class="g-recaptcha btn btn-primary"
+        data-sitekey="6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy" 
+        data-callback="onSubmit" 
+        data-action="submit">Submit</button>
+       <input id="submitButton" type="submit" data-ng-disabled="isAutoFill" data-ng-if="!isSubmitProcessing" value="{{submitProceedBtn}}" class="btn btn-primary" style="display: none;" /> 
+    </div>
+  </div>
 </div>
-
     
     
 <div class="row">
@@ -67,5 +53,3 @@ Vary: Origin
                                 </div>
                              </div>
                     </div> 
-
-</div>

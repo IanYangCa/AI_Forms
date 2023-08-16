@@ -1,32 +1,45 @@
-async function verifyRecaptcha(recaptchaToken) {
-    const secretKey = '6LdTYHonAAAAAD6uP1UI3lsglc0J8RH1RQ2RcS8z';
-    const url = 'https://www.google.com/recaptcha/api/siteverify';
 
-    const requestBody = {
-        secret: secretKey,
-        response: recaptchaToken
-    };
+  	function onSubmit(token) {
+  	    grecaptcha.ready(function() {
+  	        grecaptcha.execute('6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy', { action: 'submit' }).then(function(token) {
+  	            const formData = new FormData();
+  	            formData.append('token', token);
 
-    try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(requestBody)
-        });
+  	            fetch('http://localhost:20131/external/services/rest/verifyRecaptcha', {
+  	                method: 'POST',
+  	                body: formData
+  	            })
+  	            .then(response => response.json())
+  	            .then(result => {
+  	                if (result.success) {
+  	                	// success handling code
+  	                	console.log("reCAPTCHA verification successful");
+  	                    console.log("Server response:", result);
+  	                    
+  	                	if (result.score > 0.3) {
+  	                		// proceed with submission if score is greater than 0.3
+							submit();
+  	                			
+  	                	} else {
+  	                		// block submission
+  	                		alert("An issue occurred during form verification. Please try again later.")
+  	                	}
+  	                	                    
+  	                } else {
+  	               		// failure handling code
+  	                    console.log("reCAPTCHA verification failed");
+  	                    console.log("Server response:", result);
+  	                	alert("Your verification failed to process. Please try again later.")
+  	                }
+  	            })
+  	            .catch(error => {
+  	                console.error("Fetch error:", error);
+  	              	alert("An error occured during verification. Please try again later.")
+  	            });
+  	        });
+  	    });
+  	}
 
-        const result = await response.json();
-
-        if (result.success) {
-            // reCAPTCHA verification successful
-            alert('Successfully verified reCAPTCHA');
-        } else {
-            // reCAPTCHA verification failed
-            alert('An error occurred during verification.');
-        }
-    } catch (error) {
-        alert('Error verifying reCAPTCHA:', error);
-        return false;
-    }
-}
+	function submit() {
+  		document.getElementById("submitButton").click(); // Click on the checkbox
+	}
