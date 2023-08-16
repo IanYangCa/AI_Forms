@@ -189,8 +189,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    {"id": "538271", "name": "Trade"},
 	    {"id": "538272", "name": "Government Organization - Health Canada"},
 	    {"id": "667951", "name": "Government Organization - Other"},
-	    {"id": "538277", "name": "Media Personnel"}
-
 	 ];
 		                                               
 	 $scope.lstReporterTypesF= [        
@@ -199,7 +197,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "538271", "name": "Industrie"},
    		{"id": "538272", "name": "Organisation Gouvernementale - Santé Canada"},
 	    {"id": "667951", "name": "Organisation Gouvernementale - Autre"},
-	    {"id": "538277", "name": "Employé d’un media"}
 	 ]; 
 	 
 	 $scope.lstNatureOfComplaint= [
@@ -242,21 +239,22 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     
      $scope.lstProductType= [     
         {"id": "543759", "name": "Blood and Blood Components"},  
-        {"id": "543760", "name": "Cells, Tissues, Organs and Xenografts"},
+        {"id": "543760", "name": "Cells, tissues and Organs"},
         {"id": "541051", "name": "Clinical Trial Health Product"},
         {"id": "536068", "name": "Drugs (Animal use)"},
         {"id": "536066", "name": "Drugs (Human use including biologics and radiopharmaceuticals)"},        
         {"id": "536067", "name": "Natural Health Products"},
+        {"id": "548762", "name": "Unknown"},
         {"id": "600852", "name": "Veterinary Health Product"},
      ];
                                                                           
      $scope.lstProductTypeF= [
-	    {"id": "543760", "name": "Cellules, tissus, organes et xénogreffes"},
-	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},	     
-        {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques et radiopharmaceutiques)"},
-        {"id": "536068", "name": "Médicaments (à usage animal)"},
-        {"id": "536067", "name": "Produits de santé naturels"},
         {"id": "543759", "name": "Sang et les composantes du sang"},     
+	    {"id": "543760", "name": "Cellules, tissus et organes"},
+	    {"id": "541051", "name": "Étude d'essais cliniques pour les produits de santé"},	     
+        {"id": "536068", "name": "Médicaments (à usage animal)"},
+        {"id": "536066", "name": "Médicaments (à usage humain incluant les produits biologiques et radiopharmaceutiques)"},
+        {"id": "536067", "name": "Produits de santé naturels"},
         {"id": "548762", "name": "Inconnu"},
 		{"id": "600852", "name": "Produit de Santé animale"},
      ];  
