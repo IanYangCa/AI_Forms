@@ -1,11 +1,10 @@
 
   	function onSubmit(token) {
-  	    grecaptcha.ready(function() {
-  	        grecaptcha.execute('6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy', { action: 'submit' }).then(function(token) {
   	            const formData = new FormData();
   	            formData.append('token', token);
 
-  	            fetch('http://10.224.4.20:20131/external/services/rest/verifyRecaptcha', {
+  	            
+				fetch('http://10.224.4.20:20131/external/services/rest/verifyRecaptcha', {
   	                method: 'POST',
   	                body: formData
   	            })
@@ -36,8 +35,6 @@
   	                console.error("Fetch error:", error);
   	              	alert("An error occured during verification. Please try again later.")
   	            });
-  	        });
-  	    });
   	}
 
 	function submit() {
