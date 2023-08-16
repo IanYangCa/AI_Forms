@@ -5,7 +5,7 @@
   	            const formData = new FormData();
   	            formData.append('token', token);
 
-  	            fetch('http://localhost:20131/external/services/rest/verifyRecaptcha', {
+  	            fetch('http://10.224.4.20:20131/external/services/rest/verifyRecaptcha', {
   	                method: 'POST',
   	                body: formData
   	            })
