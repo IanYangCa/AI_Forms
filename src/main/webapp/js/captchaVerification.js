@@ -13,11 +13,12 @@
   	                if (result.success) {
   	                	// success handling code
   	                	console.log("reCAPTCHA verification successful");
+						result.token = token;
   	                    console.log("Server response:", result);
   	                    
   	                	if (result.score > 0.3) {
   	                		// proceed with submission if score is greater than 0.3
-							submit();
+							document.getElementById("submitButton").click(); // Click on the invisible submit button
   	                			
   	                	} else {
   	                		// block submission
@@ -36,7 +37,3 @@
   	              	alert("An error occured during verification. Please try again later.")
   	            });
   	}
-
-	function submit() {
-  		document.getElementById("submitButton").click(); // Click on the checkbox
-	}
