@@ -1,4 +1,7 @@
-const RECAPTCHA_URL = 'http://localhost:20131/external/services/rest/verifyRecaptcha';
+// const RECAPTCHA_URL = 'http://localhost:20131/external/services/rest/verifyRecaptcha';
+const RECAPTCHA_URL = 'http://10.224.4.20:20131/external/services/rest/verifyRecaptcha';
+
+
 const MIN_SCORE_THRESHOLD = 0.3;
 
 function onSubmit(token) {
