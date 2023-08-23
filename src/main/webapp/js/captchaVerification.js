@@ -54,7 +54,7 @@ function disableBtn() {
 
 function enableBtn() {
     var btn = document.getElementById("submitRecaptcha");
-    btn.innerHTML = 'Submit';
+    btn.innerHTML = 'Proceed to submit';
     btn.disabled = false;
 }
 
