@@ -145,11 +145,11 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
               <div class="col-md-6 pull-left">		
 							<div class="form-group">
 								<label for="submitter_personName"><span
-									class="field-name">Nom (first name and last name)</span></label>
+									class="field-name">Nom (prénom et nom)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									msd-elastic id="submitter_personName"
 									name="submitter_personName" ng-model="submitter.personName"
-									placeholder="Name" rows="1" cols="60" maxlength="50"
+									placeholder="Nom" rows="1" cols="60" maxlength="50"
 									ng-change="copyText(submitter.personName, 'submitter_personName')">
                         </textarea>
                         <div class="panel panel-default visible-print">
@@ -347,8 +347,13 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					</div>
 					<div class="row">
 						<div class="col-md-6 pull-left">
-	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Est-ce que cette plainte fait suite à une réaction indésirable, une blessure ou la mort</span></label>
-	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" ng-model="incident.lkpReactnInjuryDeathFlgId">
+							<div class="form-group">
+								<label for="incident_lkpReactnInjuryDeathFlgId"><span
+									class="field-name"> La plainte est-elle associée à un
+										effet secondaire, une blessure ou un décès?</span></label> <select
+									class="form-control" id="incident_lkpReactnInjuryDeathFlgId"
+									name="incident_lkpReactnInjuryDeathFlgId"
+									ng-model="incident.lkpReactnInjuryDeathFlgId">
 									<option value="">Sélectionnez oui ou non ou inconnu</option>
 									<option ng-repeat="obj in lstLevelHarmF" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
@@ -427,7 +432,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Nom du produit</span> <strong class="required">(obligatoire)</strong></label>)</strong></label>
 	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" 
-	                                    ng-model="device.productBrandName" required placeholder="Product Name" rows="1" cols="60" maxlength="100"
+	                                    ng-model="device.productBrandName" required placeholder="Nom du produit" rows="1" cols="60" maxlength="100"
 	                                    ng-change="copyText(device.productBrandName, 'device_productBrandName_{{$index}}')">
 	                           </textarea>
 	                           <div class="panel panel-default visible-print">
@@ -440,14 +445,21 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                  </div>
 				<div class="row">
 	                  <div class="col-md-6 pull-left">
-	                       <div class="form-group">
+									<div class="form-group">
 										<label for="device_isProductAuthorized_{{$index}}"><span
 											class="field-name">S'agit-il d'un produit
 												commercialisé ou autorisé pour des essais cliniques par
 												Santé Canada? Vérifiez l'étiquette/l'emballage pour
-												connaître le numéro de licence (DIN, NPN ou DIN-HM) ou la
-												base de données des essais cliniques</span></label> <select
-											class="form-control"
+												connaître le numéro de licence (<a
+												href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN</a>,
+												<a
+												href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=fre">NPN</a>
+												ou <a
+												href="https://health-products.canada.ca/dpd-bdpp/?lang=fre">DIN-HM</a>)
+												ou la <a
+												href="https://www.canada.ca/fr/sante-canada/services/medicaments-produits-sante/medicaments/base-donnees-essais-cliniques-sante-canada.html">base
+													de données des essais cliniques</a>
+										</span></label> <select class="form-control"
 											id="device_isProductAuthorized_{{$index}}"
 											name="device_isProductAuthorized_{{$index}}"
 											ng-model="device.isProductAuthorized">
@@ -457,12 +469,21 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										</select>
 									</div>
 								</div>
-								<div class="col-md-6 pull-right" data-ng-show="device.isProductAuthorized == 1501">
-	                       <div class="form-group"><label for="device_productLicenseNumber_{{$index}}"><span class="field-name">Numéro d’autorisation du produit (DIN, NPN, DIN-HM ou numéro de notification du PSA) ou numéro de contrôle de la demande d'essai clinique (DEC)</span></label>
-	                            <input class="form-control" type="text" id="device_productLicenseNumber_{{$index}}" name="device_productLicenseNumber_{{$index}}" ng-model="device.productLicenseNumber" 
-	                                   placeholder="Nº d'homologation" maxlength="20" size="50" onkeypress="return noEnter(event)"/>
-	                       </div>
-	                  </div>
+								<div class="col-md-6 pull-right"
+									data-ng-show="incident.lkpReportedInjuryDeathFlgId == 1501">
+									<div class="form-group">
+										<label for="device_productLicenseNumber_{{$index}}"><span
+											class="field-name">Numéro d’autorisation du produit
+												(DIN, NPN, DIN-HM ou numéro de notification du PSA) ou
+												numéro de contrôle de la demande d'essai clinique (DEC)</span></label> <input
+											class="form-control" type="text"
+											id="device_productLicenseNumber_{{$index}}"
+											name="device_productLicenseNumber_{{$index}}"
+											ng-model="device.productLicenseNumber"
+											placeholder="Nº d'homologation" maxlength="20" size="50"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
 							</div>
 							<div class="row">
 								<div class="col-md-6 pull-left">
@@ -498,7 +519,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 								</div>
 							</div>
-							<div class="row" ng-show="submission.lkpCaseTypeId == 541051">
+							<div class="row" ng-show="submission.lkpCaseTypeId != 541051">
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"

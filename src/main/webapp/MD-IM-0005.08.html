@@ -460,8 +460,15 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										<label for="device_isProductAuthorized_{{$index}}"><span
 											class="field-name">Is this a Health Canada Marketed or
 												Clinical Trial Authorized Product? Check label/package for
-												licence number (DIN, NPN, or DIN-HM) or Clinical Trial
-												Database</span></label> <select class="form-control"
+												licence number (<a
+												href="https://health-products.canada.ca/dpd-bdpp/">DIN</a>,
+												<a
+												href="https://health-products.canada.ca/lnhpd-bdpsnh/?lang=eng">NPN</a>,
+												or <a href="https://health-products.canada.ca/dpd-bdpp/">DIN-HM</a>)
+												or <a
+												href="https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/health-canada-clinical-trials-database.html">Clinical
+													Trial Database</a>
+										</span></label> <select class="form-control"
 											id="device_isProductAuthorized_{{$index}}"
 											name="device_isProductAuthorized_{{$index}}"
 											ng-model="device.isProductAuthorized">
@@ -469,10 +476,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											<option ng-repeat="obj in lstAuthorizedProduct"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
-                                     </div>
-                                </div>	
+									</div>
+								</div>	
 								<div class="col-md-6 pull-right"
-									data-ng-show="device.isProductAuthorized == 1501">
+									data-ng-show="incident.lkpReportedInjuryDeathFlgId == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
 											class="field-name">Product License Number (DIN, NPN,
@@ -518,7 +525,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                  </div>
 		                   </div>
 	                  </div>
-							<div class="row" ng-show="submission.lkpCaseTypeId == 541051">
+							<div class="row" ng-show="submission.lkpCaseTypeId != 541051">
 	                  <div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"

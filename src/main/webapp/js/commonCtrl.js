@@ -911,14 +911,13 @@ return {
 			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
 
-		//ADDED BY DMYTRO - TODO
 			$scope.documentListExample="Examples:";
 			$scope.documentListExample1="Photos of product packaging (all sides including labels)";
 			$scope.documentListExample2="Photos of contamination, if visible";
 			$scope.documentListExample3="Photo or screen capture of advertising";
 			$scope.documentListExample4="Package insert";
 			$scope.documentListExample5="Certificate of analysis and/or other testing results";
-			$scope.documentListExample6="Sales receipt/invoice etc";
+			$scope.documentListExample6="Sales receipt/invoice etc.";
 
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
