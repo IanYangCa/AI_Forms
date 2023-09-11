@@ -1,14 +1,18 @@
-// const RECAPTCHA_URL = 'http://localhost:20131/external/services/rest/verifyRecaptcha';
-const RECAPTCHA_URL = 'http://10.224.4.20:20131/external/services/rest/verifyRecaptcha';
-
+let lang = "EN";
 
 const MIN_SCORE_THRESHOLD = 0.3;
 
-function onSubmit(token) {
+function onSubmit(token, form_lang) {
+	if (form_lang == "FR") {
+		lang = "FR";
+	}
+
+	disableBtn();
+
     const formData = new FormData();
     formData.append('token', token);
 
-    fetch(RECAPTCHA_URL, {
+    fetch(radar_recaptcha_endpoint, {
         method: 'POST',
         body: formData
     })
@@ -21,6 +25,7 @@ function onSubmit(token) {
 function handleRecaptchaResponse(result) {
     if (result.success) {
         console.log("reCAPTCHA verification successful");
+		console.log(result.score);
 
         if (result.score >= MIN_SCORE_THRESHOLD) {
             submitForm();
@@ -38,23 +43,42 @@ function submitForm() {
 
 function handleVerificationError() {
     console.log("Verification Error: Score < 0.3");
-    alert("Online submission failed. We are experiencing technical difficulties at the moment, please try again later.");
+	if (lang == "EN") {
+		alert("Online submission failed. We are experiencing technical difficulties at the moment, please try again later.");
+	} else {
+		alert("La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.");
+	}
 }
 
 function handleError(error) {
     console.error("Fetch error:", error);
-    alert("Online submission failed. We are experiencing technical difficulties at the moment, please try again later.");
+    if (lang == "EN") {
+		alert("Online submission failed. We are experiencing technical difficulties at the moment, please try again later.");
+	} else {
+		alert("La soumission en ligne a échoué. Nous éprouvons des difficultés techniques pour le moment, veuillez ré-essayer plus tard.");
+	}
 }
 
 function disableBtn() {
     var btn = document.getElementById("submitRecaptcha");
-    btn.innerHTML = 'Please Wait';
-    btn.disabled = true;
+
+	if (lang == "EN") {
+		btn.innerHTML = 'Please Wait';
+	} else {
+		btn.innerHTML = 'Veuillez attendre';
+	}
+	btn.disabled = true;
 }
 
 function enableBtn() {
     var btn = document.getElementById("submitRecaptcha");
-    btn.innerHTML = 'Proceed to submit';
-    btn.disabled = false;
+
+	if (lang == "EN") {
+		btn.innerHTML = 'Proceed to submit';
+	} else {
+		btn.innerHTML = 'Procéder à la soumission';
+	}
+	btn.disabled = false;
+
 }
 
