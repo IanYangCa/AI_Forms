@@ -1,0 +1,63 @@
+<script src="https://www.google.com/recaptcha/api.js?render=6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy"></script>
+<script src="js/captchaVerification.js"></script>
+<script>
+  function onSubmitWrapper(token) {
+    var lang = "EN";
+
+    onSubmit(token, lang);
+  }
+</script>
+
+<div>
+  <div><h2>{{submitTitleInsertVal}}</h2></div> 				
+  <div class="row alert alert-info">
+    <p><strong>{{howToSubmitSectionBulletNotePre}}</strong>{{howToSubmitSectionBulletNote}}</p>
+  </div>
+  <div class="row">
+    <ol>
+      <li>{{howToSubmitSectionBulletMsg1}}</li>
+      <li>{{howToSubmitSectionBulletMsg2}}</li>
+      <li>{{howToSubmitSectionBulletMsg3}}</li>
+      <li>{{howToSubmitSectionBulletMsg4}}</li>
+    </ol>
+  </div>
+
+  <div class="row">
+    <div id="submit" class="col-md-6 pull-left">
+      <button id="submitRecaptcha" class="g-recaptcha btn btn-primary"
+        data-sitekey="6LdTYHonAAAAAAB9igenOw8ooWHrck-o3OgB9eIy" 
+        data-callback="onSubmitWrapper" 
+        data-action="submit">Proceed to submit</button>
+      <input id="submitButton" type="submit" data-ng-disabled="isAutoFill" data-ng-if="!isSubmitProcessing" value="{{submitProceedBtn}}" class="btn btn-primary" style="display: none;" />        
+        
+    </div>
+  </div>
+</div>
+    
+    
+<div class="row">
+	<p><br>{{caseAndSbmssnNoMsgIncidentForms}}</p>
+</div>
+	<div class="row">        
+	   <div class="col-md-3 pull-left" data-ng-if="formIdentifierVal != 'HPP-PPD-0001.08' && formIdentifierVal != 'HPP-PPD-0002.08'">
+	       <div class="form-group">
+	             <label for="form_assignCaseNo"><span class="field-name">{{caseNumberTextBox}}</span></label>
+	              <input class="form-control" type="text" id="form_assignCaseNo" name="form_assignCaseNo" data-ng-model="form.assignCaseNo" value="" readonly="readonly">
+	       </div>
+	  </div>
+	  <div class="col-md-9">
+	     <div class="form-group">
+	         <label for="form_submissionNo"><span class="field-name">{{submissionNumberTextBox}}</span></label>
+	          <input class="form-control" type="text" id="form_submissionNo" name="form_submissionNo" data-ng-model="form.submissionNo" value="" readonly="readonly">
+	     </div>
+	  </div>
+	</div>
+
+                   <div class="row">
+                            <div class="col-md-4 pull-left">
+                                <div class="form-group">
+                                        <label for="form_formIdentifierDisplay"><span class="field-name">{{formIdentifierLbl}}</span></label>
+                                        <input class="form-control" type="text" id="form_formIdentifierDisplay" name="form_formIdentifierDisplay" value="{{formIdentifierVal}}" readonly="readonly"><br>
+                                </div>
+                             </div>
+                    </div> 

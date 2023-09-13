@@ -910,6 +910,15 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
 			$scope.DocumentsTitle="Documents and pictures";
 			$scope.DocumentsSubText="Add any additional information you wish to include in the Health Product Complaint.";
+
+			$scope.documentListExample="Examples:";
+			$scope.documentListExample1="Photos of product packaging (all sides including labels)";
+			$scope.documentListExample2="Photos of contamination, if visible";
+			$scope.documentListExample3="Photo or screen capture of advertising";
+			$scope.documentListExample4="Package insert";
+			$scope.documentListExample5="Certificate of analysis and/or other testing results";
+			$scope.documentListExample6="Sales receipt/invoice etc.";
+
 			$scope.caseAndSbmssnNoMsgMedicalForms="The Case Number(s) and Submission Number are assigned by Health Canada when you submit the form online. A Case Number will be assigned to each Product identified in this online form. The Case Number will be presented on the left of the Product Name.";
 		//	$scope.howToSaveFormMsg5="Save AFTER the Case Number(s) and Submission Number are provided.  Rename your file to include the Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number(s) and Submission Number.";
@@ -939,6 +948,15 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.DocumentsTitle="Documents et images";
 			$scope.DocumentsSubText="Ajouter toute information supplémentaire que vous désirez joindre au Formulaire de plainte d\'un produit de santé.";
+			
+			$scope.documentListExample="Exemples:";
+			$scope.documentListExample1="Photos de l'emballage du produit (toutes les faces, y compris les étiquettes)";
+			$scope.documentListExample2="Photos de la contamination, si elle est visible";
+			$scope.documentListExample3="Photo ou capture d'écran de la publicité";
+			$scope.documentListExample4="Notice d'emballage";
+			$scope.documentListExample5="Certificat d'analyse et/ou autres résultats de tests";
+			$scope.documentListExample6="Reçu de vente/facture, etc";
+
 			$scope.caseAndSbmssnNoMsgMedicalForms="Le(s) Numéro de cas et le Numéro de soumission sont attribués par Santé Canada quand vous soumettez le formulaire en ligne. Un Numéro de cas est attribué à chacun des produits identifiés dans ce formulaire en ligne. Le Numéro de cas sera affiché à gauche du nom du produit.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le(s) Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le(s) Numéro de cas et le Numéro de soumission.";
@@ -1057,6 +1075,15 @@ angular.module('commonCtrl').directive('commonSubmitOnlineOnlyFire', function() 
 });
 angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReport', function() {
 	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReport.html'};	
+});
+
+
+angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReportCaptcha', function() {
+	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReportCaptcha.html'};
+});
+
+angular.module('commonCtrl').directive('commonSubmitOnlineOnlyIncidentReportCaptchaFr', function() {
+	return{templateUrl:'formTemplates/HowToSubmitOnlineOnlyIncidentReportCaptcha_FR.html'};
 });
 
 angular.module('commonCtrl').directive('commonSaveReport', function() {
@@ -2658,8 +2685,8 @@ angular.module('commonCtrl').factory('commonCtrlMethods', function ($http) {
 					method: 'POST',
 					url: serviceEndPoint,
 					headers: {
-						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846',
-						'Content-Length': formData.length
+						'Content-Type': 'multipart/form-data; boundary=13758877493679251113282846'
+						//'Content-Length': formData.length
 
 					},
 					data: formData,
