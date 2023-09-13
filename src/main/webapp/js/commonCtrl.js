@@ -980,11 +980,12 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
-			$scope.DocumentsTitle="Common Documents - Section 2";
-			$scope.DocumentsSubText="Consult the Guide. Include any additional documents which apply to all claims in this submission.";
+			$scope.DocumentsTitle="General Documents - Section 2";
+			$scope.DocumentsSubText="Include documents which apply to all claims in this submission";
 			//$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
-			$scope.howToSubmitSectionBulletMsg3="You will see a pop up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
+			$scope.howToSubmitSectionBulletMsg3="You will see a pop-up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
+			$scope.howToSubmitSectionBulletMsg5="Please confirm that you have attached the following required documents to your submission: English SDS, French SDS, and a label (for employer claims only)";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> <ul><li>The file selected might be damaged</li><li>You selected an Information file that is not right one. Please ensure the file selected is for online form with Form Titles ";
 		    $scope.alertMsg2_post = "</li></ul>";
@@ -1013,11 +1014,12 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
-			$scope.DocumentsTitle="Documents communs - Section 2";
-			$scope.DocumentsSubText="Consultez le guide. Inclure tous les documents supplémentaires qui s'appliquent à toutes les demandes dans cette soumission.";
+			$scope.DocumentsTitle="Documents Généraux - Section 2";
+			$scope.DocumentsSubText="Inclure les documents qui s'appliquent à toutes les demandes de dérogations dans cette soumission";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus de détails.";
+			$scope.howToSubmitSectionBulletMsg5="Veuillez confirmer que vous avez joint les documents requis suivants à votre soumission : FDS en anglais, FDS en français et une étiquette (pour les demandes de l'employeur uniquement)";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Attention : Le fichier choisi ne peut être lu pour les raisons suivantes :<br><ul><li>Le fichier est peut être endommagé </li><li>Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "</li></ul>";
@@ -1356,7 +1358,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentAttachBullet1='Click the "Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
-					$scope.ClaimDocumentMainPanelTitle="Claim Documents";
+					$scope.ClaimDocumentMainPanelTitle="Claim Specific Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
 					$scope.ClaimDocumentSubSectionsPanelTitle="Claim";
 					$scope.removeSingleDocument="Remove Document";
@@ -1478,7 +1480,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.ClaimDocumentMainPanelTitle="Demandes";
+				$scope.ClaimDocumentMainPanelTitle="Documents spécifiques à la Demande de dérogation";
 				$scope.DocumentSubSectionsPanelTitle="Document";
 				$scope.ClaimDocumentSubSectionsPanelTitle="Demande ";
 				$scope.removeAll="Enlever tous les documents";
@@ -3832,6 +3834,9 @@ function reverseArrays(target) {
 function stripBlanks(target) {
 	if(target) {
         for(var property in target) {
+        	if(property == 'assignCaseNo'){
+        		continue;
+        	}
             if(target.hasOwnProperty(property)) {
                 var value = target[property];
 
