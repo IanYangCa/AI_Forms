@@ -694,9 +694,19 @@
 					upper concentrations will be automatically entered. Check “May
 					Contain” if the ingredient is variable.
 			</p>
-			
-   			
-   			<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
+
+					<div class="row">
+						<div class="col-md-9 pull-left">
+							<div class="form-group">
+								<label for="TEST" class="required"><span
+									class="field-name">TEST</span> <strong class="required">(required)</strong></label>
+								<input class="upperLimitError" required type="text"
+									name="upperLimitError" />
+							</div>
+						</div>
+					</div>
+
+					<div class="panel panel-primary" ng-repeat="ingredient in ingredients.ingredient track by $index" on-finish-render-ingredients>
 	   			<div class="panel-heading"><h3 class="panel-title">Ingredient {{$index + 1}}</h3></div>
 	   			<div class="panel-body">
 			   		<div class="row">
@@ -745,14 +755,14 @@
 				    <div class="row">
 				        <div class="col-md-9 pull-left">				    	    		
 						     <div class="form-group"><label for="ingredient_lowerlimit_{{$index}}" class="required"><span class="field-name">Lower Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
-							      <input class="form-control ingredLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+							      <input class="form-control ingredLimit_validation lowerLimit_validation" type="text" id="ingredient_lowerlimit_{{$index}}" lower-limit name="ingredient_lowerlimit_{{$index}}" ng-model="ingredient.lowerlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Lower Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   				     </div>
 		   				</div>				    	
 				    </div>
 				    <div class="row">
 				   		<div class="col-md-9 pull-left">
 							 <div class="form-group"><label for="ingredient_upperlimit_{{$index}}" class="required"><span class="field-name">Upper Concentration % (number between 0 and 100, format: 99 or 99.999999)</span> <strong class="required">(required)</strong></label>
-								<input class="form-control ingredLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
+								<input class="form-control ingredLimit_validation upperLimit_validation" type="text" id="ingredient_upperlimit_{{$index}}" upper-limit  name="ingredient_upperlimit_{{$index}}" ng-model="ingredient.upperlimit" ng-change="resetRangeDropDownMenu(ingredient)" placeholder="Upper Concentration %" required size="30" onkeypress="return noEnter(event)"/>
 		   					</div>
 				    	</div>
 				    </div>				  
@@ -791,7 +801,7 @@
     <div id="document">
   		<div common-documents-main></div>
   	</div>
-  	<div id="submitForm" >                    
+  	<div id="submitForm">                    
          <div common-Submit-Online-Only-Incident-Report-Captcha></div>
     </div>
 	<div id="SaveOrExport" >	
@@ -854,8 +864,14 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	    min: $.validator.format( "One of the contacts in section 3 or 4 must be located in Canada" )
 	});
 });
+$(document).ready(function(){
+	var language = $( "html" ).attr("lang");
+	$('#submitForm').on("click",function(event){
+		validateUpperLimit100();
+	});
+});
 </script>
-<!--<![endif]-->
+<!--<![endif]  -->
 <!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
 <![endif]-->

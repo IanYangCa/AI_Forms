@@ -1217,8 +1217,54 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	event.preventDefault();
 
     };
+
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+//-----------------------RADAR-3313-----------------------
+
+function validateUpperLimit100() {
+			var language = $( "html" ).attr("lang");
+			var upperLimits = $('.upperLimit_validation');
+
+			var minMsgEn="Minimum Ingredients entered does not equal at least 100%.";
+			var minMsgFr="Le nombre minimum d'ingrédients entré n'est pas égal à au moins 100%";
+		
+			var minMsg="";
+		
+			if(language=="en")
+			{	
+					minMsg=minMsgEn;
+			}
+			else if(language=="fr")
+			{
+					minMsg=minMsgFr;
+			}		
+			
+				$.validator.addMethod("minValue100", function(value, element) {	
+				var upperLimits = $('.upperLimit_validation');
+
+				upperLimits.each(function(){
+				if(language=="fr")
+				{
+					valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+				}
+				else if(language=="en")
+				{
+					valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+				}
+
+				totalSum += valueTmpMin;
+				});
+				
+			    return valueTmpMin >= 100; 
+				}, minMsg);
+				
+				$(".upperLimitError").each(function () {
+					$(this).rules('add', {				
+						minValue100:true,					
+					});
+				});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
