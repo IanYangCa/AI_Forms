@@ -1226,8 +1226,8 @@ function validateUpperLimit100() {
 			var language = $( "html" ).attr("lang");
 			var upperLimits = $('.upperLimit_validation');
 
-			var minMsgEn="Minimum Ingredients entered does not equal at least 100%.";
-			var minMsgFr="Le nombre minimum d'ingrédients entré n'est pas égal à au moins 100%";
+			var minMsgEn="The sum of the Upper Concentrations has to be at least 100.<br>";
+			var minMsgFr="FR_The sum of the Upper Concentrations has to be at least 100.";
 		
 			var minMsg="";
 		
@@ -1242,7 +1242,7 @@ function validateUpperLimit100() {
 			
 				$.validator.addMethod("minValue100", function(value, element) {	
 				var upperLimits = $('.upperLimit_validation');
-
+				var totalSum = 0;
 				upperLimits.each(function(){
 				if(language=="fr")
 				{
@@ -1259,7 +1259,7 @@ function validateUpperLimit100() {
 			    return valueTmpMin >= 100; 
 				}, minMsg);
 				
-				$(".upperLimitError").each(function () {
+				$(".yoyo").each(function () {
 					$(this).rules('add', {				
 						minValue100:true,					
 					});
