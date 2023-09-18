@@ -1224,10 +1224,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 function validateUpperLimit100() {
 	var language = $( "html" ).attr("lang");
-
 	var minMsgEn="The sum of the Upper Concentrations has to be at least 100.<br>";
 	var minMsgFr="FR_The sum of the Upper Concentrations has to be at least 100.";
-		
 	var minMsg="";
 		
 	if(language=="en")
