@@ -1223,47 +1223,46 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 //-----------------------RADAR-3313-----------------------
 
 function validateUpperLimit100() {
-			var language = $( "html" ).attr("lang");
-			var upperLimits = $('.upperLimit_validation');
+	var language = $( "html" ).attr("lang");
+	var upperLimits = $('.upperLimit_validation');
 
-			var minMsgEn="The sum of the Upper Concentrations has to be at least 100.<br>";
-			var minMsgFr="FR_The sum of the Upper Concentrations has to be at least 100.";
+	var minMsgEn="The sum of the Upper Concentrations has to be at least 100.<br>";
+	var minMsgFr="FR_The sum of the Upper Concentrations has to be at least 100.";
 		
-			var minMsg="";
+	var minMsg="";
 		
-			if(language=="en")
-			{	
+	if(language=="en")
+	{	
 					minMsg=minMsgEn;
-			}
-			else if(language=="fr")
-			{
-					minMsg=minMsgFr;
-			}		
+	}
+	else if(language=="fr")
+	{
+			minMsg=minMsgFr;
+	}		
 			
-				$.validator.addMethod("minValue100", function(value, element) {	
-				var upperLimits = $('.upperLimit_validation');
-				var totalSum = 0;
-				upperLimits.each(function(){
-				if(language=="fr")
-				{
-					valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
-				}
-				else if(language=="en")
-				{
-					valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
-				}
-
-				totalSum += valueTmpMin;
-				});
+	$.validator.addMethod("minValue100", function(value, element) {	
+	var upperLimits = $('.upperLimit_validation');
+	var totalSum = 0;
+	upperLimits.each(function(){
+	if(language=="fr")
+	{
+		valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+		valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+	}
+	totalSum += valueTmpMin;
+	});
 				
-			    return valueTmpMin >= 100; 
-				}, minMsg);
+	 return valueTmpMin >= 100; 
+	}, minMsg);
 				
-				$(".yoyo").each(function () {
-					$(this).rules('add', {				
-						minValue100:true,					
-					});
-				});
+	$(".yoyo").each(function () {
+		$(this).rules('add', {				
+			minValue100:true,					
+		});
+	});
 }
 
 window.onbeforeunload = function (event) {
