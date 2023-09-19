@@ -1224,8 +1224,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 function validateUpperLimit100() {
 	var language = $( "html" ).attr("lang");
-	var minMsgEn="The sum of the Upper Concentrations has to be at least 100.<br>";
-	var minMsgFr="FR_The sum of the Upper Concentrations has to be at least 100.";
+	var minMsgEn="Invalid upper concentration value(s). The total upper concentration for all the entered ingredients must be >=100%.";
+	var minMsgFr="Valeur(s) supérieure(s) de concentration non valide(s). La concentration supérieure totale pour tous les ingrédients saisis doit être >=100%.";
 	var minMsg="";
 		
 	if(language=="en")
@@ -1238,9 +1238,52 @@ function validateUpperLimit100() {
 	}		
 			
 	$.validator.addMethod("minValue100", function(value, element) {	
-	var upperLimits = $('.upperLimit_validation');
 	var totalSum = 0;
+	var upperLimits = $('.upperLimit_validation');
+
 	upperLimits.each(function(){
+		totalSum += valueTmpMin;
+	});
+
+	var valueTmpMin="";
+	if(language=="fr")
+	{
+		valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+		valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
+	}
+				
+	 return this.optional(element) || valueTmpMin >= 100; 
+	}, minMsg);
+				
+	$(".limitValidationError").each(function () {
+		$(this).rules('add', {				
+			minValue100:true,					
+		});
+	});
+}
+
+function validateLowerLimit100() {
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Invalid lower concentration value(s). The total lower concentration for all the entered ingredients must be <=100%.";
+	var minMsgFr="Valeur(s) baisser(s) de concentration non valide(s). La concentration baissers totale pour tous les ingrédients saisis doit être <=100%.";
+	var minMsg="";
+		
+	if(language=="en")
+	{	
+					minMsg=minMsgEn;
+	}
+	else if(language=="fr")
+	{
+			minMsg=minMsgFr;
+	}		
+			
+	$.validator.addMethod("maxValue100", function(value, element) {	
+	var lowerLimits = $('.lowerLimit_validation');
+	var totalSum = 0;
+	lowerLimits.each(function(){
 	if(language=="fr")
 	{
 		valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
@@ -1252,12 +1295,12 @@ function validateUpperLimit100() {
 	totalSum += valueTmpMin;
 	});
 				
-	 return valueTmpMin >= 100; 
+	 return valueTmpMin <= 100; 
 	}, minMsg);
 				
-	$(".yoyo").each(function () {
+	$(".limitValidationError").each(function () {
 		$(this).rules('add', {				
-			minValue100:true,					
+			maxValue100:true,					
 		});
 	});
 }
