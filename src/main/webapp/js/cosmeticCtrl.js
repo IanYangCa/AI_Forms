@@ -1230,11 +1230,11 @@ function validateUpperLimit100() {
 		
 	if(language=="en")
 	{	
-					minMsg=minMsgEn;
+		minMsg=minMsgEn;
 	}
 	else if(language=="fr")
 	{
-			minMsg=minMsgFr;
+		minMsg=minMsgFr;
 	}		
 			
 	$.validator.addMethod("minValue100", function(value, element) {	
@@ -1242,19 +1242,17 @@ function validateUpperLimit100() {
 	var upperLimits = $('.upperLimit_validation');
 
 	upperLimits.each(function(){
-		totalSum += valueTmpMin;
-	});
-
-	var valueTmpMin="";
-	if(language=="fr")
-	{
-		valueTmpMin=value.replace(/\,/g,".").replace(/\s+/g, '');
-		}
-		else if(language=="en")
+		var valueTmpMin="";
+		if(language=="fr")
 		{
-		valueTmpMin=value.replace(/\,/g,"").replace(/\s+/g, '');
-	}
-				
+			valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+			valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+		}
+			totalSum += parseFloat(valueTmpMin) || 0;
+	});				
 	 return this.optional(element) || valueTmpMin >= 100; 
 	}, minMsg);
 				
@@ -1273,29 +1271,30 @@ function validateLowerLimit100() {
 		
 	if(language=="en")
 	{	
-					minMsg=minMsgEn;
+		minMsg=minMsgEn;
 	}
 	else if(language=="fr")
 	{
-			minMsg=minMsgFr;
+		minMsg=minMsgFr;
 	}		
 			
 	$.validator.addMethod("maxValue100", function(value, element) {	
-	var lowerLimits = $('.lowerLimit_validation');
 	var totalSum = 0;
+	var lowerLimits = $('.lowerLimit_validation');
+
 	lowerLimits.each(function(){
-	if(language=="fr")
-	{
-		valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
-		}
-		else if(language=="en")
+		var valueTmpMin="";
+		if(language=="fr")
 		{
-		valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
-	}
-	totalSum += valueTmpMin;
-	});
-				
-	 return valueTmpMin <= 100; 
+			valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+			valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+		}
+			totalSum += parseFloat(valueTmpMin) || 0;
+	});				
+	 return this.optional(element) || valueTmpMin <= 100; 
 	}, minMsg);
 				
 	$(".limitValidationError").each(function () {
