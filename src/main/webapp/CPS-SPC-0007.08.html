@@ -683,13 +683,17 @@
    		  <h2>Product Ingredients - Section 5</h2>
 					<div class="row">
 						<div class="col-md-12 pull-left">
-							<label for="limitError"><span class="field-name"></span></label>
-							<input class="limitValidationError"
-								style="visibility: hidden;" type="text" id="limitError"
-								name="limitError" />
+							<label for="limitLowerError"><span class="field-name"></span></label>
+							<input class="limitLowerErrorValidation"
+								style="visibility: hidden;" type="text" id="limitLowerError"
+								name="limitLowerError" ng-model="limitLowerError" /> 
+							<label for="limitUpperError"><span class="field-name"></span></label> 
+							<input class="limitUpperErrorValidation" style="visibility: hidden;"
+								type="text" id="limitUpperError" name="limitUpperError"
+								ng-model="limitUpperError" />
 						</div>
 					</div>
-					
+
 					<p>Enter one ingredient per line using the International Nomenclature of
 					Cosmetic Ingredients (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) where possible. 
 					Click the “Search Ingredient” button to validate the ingredient. The status of the
@@ -865,7 +869,7 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 $(document).ready(function(){
 	var language = $( "html" ).attr("lang");
 	$('#submitForm').on("click",function(event){
-		validateUpperLimit100();
+		validateConcentrationLimits();
 	});
 });
 </script>
