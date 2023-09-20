@@ -1283,7 +1283,7 @@ function validateConcentrationLimits() {
 					
 	$(".limitLowerErrorValidation").each(function () {
 		$(this).rules('add', {				
-			maxValue100:true,		
+			maxValue100:true,
 		});
 	});
 	$(".limitUpperErrorValidation").each(function () {

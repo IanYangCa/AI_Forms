@@ -681,16 +681,19 @@
    	</div>     
    	<div id="ingredient">   		
    		  <h2>Product Ingredients - Section 5</h2>
+
 					<div class="row">
 						<div class="col-md-12 pull-left">
+							<label for="limitUpperError"><span class="field-name"></span></label>
+							<input class="limitUpperErrorValidation"
+								style="visibility: hidden;" type="text"
+								id="limitUpperError" name="limitUpperError"
+								ng-model="limitUpperError" />
 							<label for="limitLowerError"><span class="field-name"></span></label>
 							<input class="limitLowerErrorValidation"
-								style="visibility: hidden;" type="text" id="limitLowerError"
-								name="limitLowerError" ng-model="limitLowerError" /> 
-							<label for="limitUpperError"><span class="field-name"></span></label> 
-							<input class="limitUpperErrorValidation" style="visibility: hidden;"
-								type="text" id="limitUpperError" name="limitUpperError"
-								ng-model="limitUpperError" />
+								style="visibility: hidden;" type="text"
+								id="limitLowerError" name="limitLowerError"
+								ng-model="limitLowerError" />
 						</div>
 					</div>
 
