@@ -112,6 +112,12 @@
                                 <option ng-repeat="obj in lstFdSubTypesNovelFd" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
+                         <div ng-show="submission.lkpCaseTypeId==665965">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesSupplement" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
                     </div>
                 </div>
             </div>           

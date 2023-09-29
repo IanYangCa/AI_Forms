@@ -204,25 +204,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFoodTypes= [
         {"id": "527061", "name": "Food Additives"},                
         {"id": "531125", "name": "Infant Formula"},
-        {"id": "531124", "name": "Novel Foods"}
+        {"id": "531124", "name": "Novel Foods"},
+        {"id": "665965", "name": "Supplemented Foods"}
     ];
     
     $scope.lstFoodTypesF= [
         {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "531125", "name": "Formules pour enfant"},
-        {"id": "531124", "name": "Nouveaux aliments"}       
+        {"id": "531124", "name": "Nouveaux aliments"},
+        {"id": "665965", "name": "Supplemented Foods"}
     ];
     
     $scope.lstFdSubTypesAdditive= [
         {"id": "531056", "name": "New Food Additive"},                
         {"id": "527063", "name": "Extension of Use"},
-        {"id": "532061", "name": "Level of Use Change"}
+        {"id": "675950", "name": "Food Enzyme"}
     ];
     
     $scope.lstFdSubTypesAdditiveF= [
         {"id": "531056", "name": "Additif alimentaire nouveau"},                
         {"id": "527063", "name": "Élargissement d'utilisation"},
-        {"id": "532061", "name": "Niveau de changement d'utilisation"}
+        {"id": "675950", "name": "Enzyme alimentaire"}
     ];
     
     $scope.lstFdSubTypesFormula= [
@@ -240,18 +242,28 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFdSubTypesNovelFd= [
         {"id": "531128", "name": "New Novel Food"},
         {"id": "531127", "name": "Novel Process"},
-        {"id": "531126", "name": "GMO"}                
-        
-        
+        {"id": "531126", "name": "GMO"},
+        {"id": "671953", "name": "Retransformant"}
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF= [
         {"id": "531128", "name": "Produit nouveau"},                        
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"}
-        
+        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},
+        {"id": "671953", "name": "Retransformants"}
     ];
     
+    $scope.lstFdSubTypesSupplement= [
+        {"id": "665966", "name": "New Supplemental Ingredient"},                
+        {"id": "665967", "name": "Modification to Supplemental Ingredient"},
+        {"id": "665968", "name": "Food Category"}
+    ];
+    $scope.lstFdSubTypesSupplementF= [
+        {"id": "665966", "name": "Nouvel ingrédient supplémentaire"},                
+        {"id": "665967", "name": "Modification apportée à un ingrédient supplémentaire"},
+        {"id": "665968", "name": "Catégorie d’aliments"}
+    ];
+
     $scope.lstWhoAreYouFd= [                      
         {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}
