@@ -212,7 +212,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "531125", "name": "Formules pour enfant"},
         {"id": "531124", "name": "Nouveaux aliments"},
-        {"id": "665965", "name": "Supplemented Foods"}
+        {"id": "665965", "name": "Aliments supplémentés"}
     ];
     
     $scope.lstFdSubTypesAdditive= [
