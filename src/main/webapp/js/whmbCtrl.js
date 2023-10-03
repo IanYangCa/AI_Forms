@@ -508,11 +508,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
 		if(concentration == 'lower' || concentration == 'upper'){
 		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit = '';
+		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit = '';
 		        return false;
 		    }
 	        return true; 
 		} else {
-			if ( !isNaN(tempLow) && angular.isNumber(tempLow) && !isNaN(tempUp) && angular.isNumber(tempUp)){
+			if ( !isNaN(tempLow) && angular.isNumber(tempLow) || !isNaN(tempUp) && angular.isNumber(tempUp)){
+				$scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit = '';
 				return false;
 			}
 			return true;
@@ -658,7 +661,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			//----------------------------START CONTACTS---------------------------------------------------------------------------
 			$scope.contacts = {};
-			$scope.contacts.contact = [{}];
+			$scope.contacts.contact = [];
 
 			$scope.$on('ngRepeatFinishedContacts', function(event, args) {
 				// Set focus on the first element of the newly added contact block.
@@ -1081,6 +1084,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstDocumentTypes= [
+				{'id': '52023', 'name':'Correspondence'},
+				{'id': '618905', 'name':'Cover Letter'},
+				{'id': '618910', 'name':'Declaration'},
+				{'id': '52089', 'name':'Other Documents'}
+				];
+
+			$scope.lstDocumentTypesF= [
+				{'id': '52023', 'name':'Correspondance'},
+				{'id': '618905', 'name':'Lettre de motivation'},
+				{'id': '618910', 'name':'Déclaration'},
+				{'id': '52089', 'name':'Autres documents'}
+				];
+
+			$scope.lstClaimDocumentTypes= [
 				{'id': '618900', 'name':'Authorization - Third Party'},
 				{'id': '636911', 'name':'Cancellation Notice - Response'},
 				{'id': '616901', 'name':'Complaint'},
@@ -1089,9 +1106,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
 				{'id': '594902', 'name':'Confidential business information substantiation'},
 				{'id': '636904', 'name':'Consultation - Response'},
-				{'id': '52023', 'name':'Correspondence'},
-				{'id': '618905', 'name':'Cover Letter'},
-				{'id': '618910', 'name':'Declaration'},
 				{'id': '52030', 'name':'Evidence of Safety'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
@@ -1108,7 +1122,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '636907', 'name':'Withdrawal Request'}
 				];
 
-			$scope.lstDocumentTypesF= [
+			$scope.lstClaimDocumentTypesF= [
 				{'id': '618900', 'name':'Autorisation de tiers'},
 				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
 				{'id': '616901', 'name':'Plainte'},
@@ -1117,9 +1131,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
 				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
 				{'id': '636904', 'name':'Consultation - réponse'},
-				{'id': '52023', 'name':'Correspondance'},
-				{'id': '618905', 'name':'Lettre de motivation'},
-				{'id': '618910', 'name':'Déclaration'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
@@ -1135,7 +1146,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '594911', 'name':'Étude toxicologique'},
 				{'id': '636907', 'name':'Demande de retrait'}
 				];
-
 
 			//WHMB form new IDs
 			$scope.lstSubmitterType=[
@@ -1214,13 +1224,41 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				   ['26 et plus',172.12, 183.82, 86.06, 91.91]
 			   ]}
 		   ];
+		    $scope.lstRange=[
+		        {"id": "1", "name": "1 = 30%-100%", "lower": "30", "upper":"100"},                
+		        {"id": "2", "name": "2 = 10%-30%", "lower": "10", "upper":"30"},                
+		        {"id": "3", "name": "3 = 3%-10%", "lower": "3", "upper":"10"}, 
+		        {"id": "4", "name": "4 = 1%-3%", "lower": "1", "upper":"3"}, 
+		        {"id": "5", "name": "5 = 0.3%-1%", "lower": "0.3","upper":"1"}, 
+		        {"id": "6", "name": "6 = 0.1%-0.3%", "lower": "0.1","upper":"0.3"}, 
+		        {"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
+		     ];
+		     		     
+		     $scope.lstReporterType= [
+		         {"id": "51748", "name": "Distributor"},                
+		         {"id": "51749", "name": "Importer"},
+		         {"id": "51751", "name": "Manufacturer"},
+		         {"id": "51747", "name": "Retailer"}
+		      ];
+		                          
+		      $scope.lstReporterTypeF= [
+		         {"id": "51747", "name": "Détaillant"},                
+		         {"id": "51748", "name": "Distributeur"},
+		         {"id": "51751", "name": "Fabricant"},
+		         {"id": "51749", "name": "Importateur"}
+		      ];
 
 			$scope.agent = {};
 			$scope.claims = {};
-
+			$scope.addContact = function () {
+				$scope.contacts.contact.push ({
+					'lkpContactContextId':''
+				});
+			};
 			$scope.claims['claim'] = [{'lkpReportTypeId':'', 
 										'subjectClaimExemptions':{
 											'lkpCaseCategoryId':[]},
+											'lkpHPRId':'',
 										'product':{
 											'industryProductIdentifier':'', 
 											'otherProducts':{'otherProduct':[{}]}, 
@@ -1240,6 +1278,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 						{'lkpReportTypeId':'', 
 							'subjectClaimExemptions':{
 								'lkpCaseCategoryId':[]},
+							'lkpHPRId':'',
 							'product':{
 								'otherProducts':{'otherProduct':[{}]}, 
 								'productDescription':'', 
@@ -1343,6 +1382,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					} else {
 						commonCtrlMethods.populateObjectPropertyByValue(false,element, $scope);
 					}
+				}
+				$scope.toggleClaimRadio = function(which, element, value){
+					var id = jQuery(element).attr('id');
+					var index = id.substring(id.lastIndexOf('_')+1);
+					var claim = $scope.claims.claim[index];
+					var claim = angular.extend({}, claim, {which:value});
 				}
 		      	$scope.toggleCheckboxes = function (item, index, names) {
 		      		var list = $scope.claims.claim[index];
@@ -1586,6 +1631,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    		return x1 || x2 || x3;
 		    	}
 		    };
+		    //update the upper and lower limit range values based on  selected value from the range code drop down menu
+			$scope.rangeChange = function(ingredient,range)
+			{
+				var ingredientVar = $filter('getIngredientRangeById')($scope.lstRange, range);
+				if(ingredientVar!=null)
+				{
+					ingredient.lowerlimit=parseFloat(ingredientVar.lower);
+					ingredient.upperlimit=parseFloat(ingredientVar.upper);
+				}
+				
+			}
 }]);
 function validateMin100(groupClassName, language) {
 	
@@ -1650,6 +1706,39 @@ function validateSignature(){
 	$(".submission_signature").each(function () {
 		$(this).rules('add', {				
 			matchContact:true,					
+		});
+	});
+
+}
+
+function validateUpperLimitMin(){
+	var language = $( "html" ).attr("lang");
+	var MsgEn="Upper limit value must be great than lower limit value;";
+	var MsgFr="fr_Upper limit value must be great than lower limit value;";
+	
+	var msg = "";
+
+	if(language=="en")
+	{	
+			msg = MsgEn;
+	}
+	else if(language=="fr")
+	{
+			msg = MsgFr;
+	}
+	$.validator.addMethod("minValue", function(value, element) {
+		if(value && !isNaN(parseFloat(value)) && isFinite(value)){
+			var id = element.id;
+			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
+			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
+	        return value < lowerValue;
+		} else {
+			return true;
+		}
+	}, msg);
+	$(".upperLimitMinValue").each(function () {
+		$(this).rules('add', {				
+			minValue:true,					
 		});
 	});
 

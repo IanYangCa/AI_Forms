@@ -97,29 +97,15 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" novalidate data-ng-submit="submitForm()">
 			<p>
-				<small>Conform&eacute;ment &agrave; l&lsquo;article 9 de la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&egrave;res 
-				dangereuses. Prot&eacute;g&eacute; une fois rempli et soumis &agrave; Sant&eacute; Canada. Politique sur la s&eacute;curit&eacute; 
-				du Secr&eacute;tariat du Conseil du Tr&eacute;sor.</small>
+				<small>Conform&eacute;ment à l‘article 9 de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses (LCRMD). Protégé une fois rempli et soumis à Santé Canada. Politique sur la sécurité du Secrétariat du Conseil du Trésor.</small>
 			</p>
 			<h2>&Eacute;nonc&eacute; de confidentialit&eacute;</h2>
 			<p>
-				<small>Un fournisseur ou un employeur souhaitant &ecirc;tre soustrait de l&lsquo;obligation de divulguer des renseignements 
-				commerciaux confidentiels (RCC) conform&eacute;ment &agrave; la Loi sur le contr&ocirc;le des renseignements relatifs aux mati&egrave;res 
-				dangereuses (LCRMD) doit fournir les renseignements exig&eacute;s par le formulaire ci-dessous. Les informations sont 
-				recueillies dans le but d&lsquo;&eacute;valuer et d&lsquo;att&eacute;nuer les risques pour la sant&eacute; humaine ou la s&eacute;curit&eacute; 
-				li&eacute;s aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d&lsquo;application de la loi.</small> 
+				<small>Un fournisseur ou un employeur souhaitant être soustrait de l‘obligation de divulguer des renseignements commerciaux confidentiels (RCC) conformément à la (LCRMD) doit fournir les renseignements exigés par le formulaire ci-dessous. Les informations sont recueillies dans le but d‘évaluer et d‘atténuer les risques pour la santé humaine ou la sécurité liés aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d‘application de la loi.</small> 
 			</p>
-			<p><small>Une partie de l&lsquo;information &agrave; 
-				fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des 
-				renseignements personnels. Les renseignements personnels demand&eacute;s dans le cadre de cette soumission 
-				sont recueillis en vertu de la Loi sur le minist&egrave;re de la Sant&eacute; aux fins de l&lsquo;ex&eacute;cution de diverses 
-				activit&eacute;s de Sant&eacute; Canada en mati&egrave;re de promotion et pr&eacute;servation de sant&eacute;, notamment du suivi des 
-				tendances &agrave; cet &eacute;gard. </small>
+			<p><small>Une partie de l‘information à fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des renseignements personnels. Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis en vertu de la Loi sur le ministère de la Santé aux fins de l‘exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small>
 			</p>
-			<p><small>Les renseignements personnels que vous pr&eacute;sentez sont prot&eacute;g&eacute;s en vertu 
-				de la Loi sur la protection des renseignements personnels qui autorise la communication de tels 
-				renseignements dans certaines circonstances. Cette loi pr&eacute;voit &eacute;galement que vous pouvez avoir 
-				acc&egrave;s &agrave; vos renseignements personnels et les modifier.
+			<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la Loi sur la protection des renseignements personnels qui autorise la communication de tels renseignements dans certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier.
 				</small>
 			</p>
 			<!-- 
@@ -513,7 +499,7 @@
 			
 			<div class="submitter">	
 				<div class="row">
-					<div class="col-md-12">
+					<div class="col-md-12" style="line-height:23px;">
 						<div class="form-group">
  							<fieldset>
 								<div class="col-md-12">
@@ -536,7 +522,7 @@
 									<span class="field-name "> Je reconnais qu&rsquo;en soumettant ce formulaire de demande, j&rsquo;accepte la d&eacute;claration ci-dessus. </span><strong class="required">(obligatoire)</strong>
 								</label>
 								</div>
-								<div class="col-md-12">
+								<div class="col-md-12" style="line-height:23px;">
 								<label class="required" for="submission_declare" data-ng-if="submission.declare">
 									<input type="checkbox"
 										name="submission_declare" required
@@ -606,15 +592,6 @@
 						<details open="open">
 						<summary id="claim_{{$index+1}}">Demande {{$index + 1}}</summary>
 					<div class="panel panel-body">
-						<div class="row">
-							<div class="alert alert-info">
-								<p>&nbsp;<p>
-								<ul class="lst-spcd">
-									<li><small>Soumettez-vous une nouvelle demande originale,  une nouvelle demande renouvel&eacute;e, ou une mise &agrave; jour d'une demande en cours d'&eacute;valuation?</small></li>
-									<li><small>Si vous ne devez envoyer que des documents, il est plus facile d'utiliser le formulaire pour soumettre des documents additionnels.</small></li>
-								</ul>
-							</div>
-						</div>
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -706,17 +683,32 @@
 											</div>
 										</div>
 									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="product_productIdentifierTranslation_{{$index}}" class="required"><span
+													class="field-name">Product Identifier Translation </span> <strong
+													class="required">(required when available)</strong></label>
+												<textarea class="form-control word-wrap hidden-print required-group" 
+													id="product_productIdentifierTranslation{{$index}}" data-msd-elastic
+													name="product_productIdentifierTranslation_{{$index}}"
+													data-ng-model="claim.product.productIdentifierTranslation"
+													rows="1" cols="60" maxlength="100">
+                         						</textarea>
+											</div>
+										</div>
+									</div>
 
-									<h4>Autres identificateurs de produits</h4>
+									<h4>Identifiants de produit alternatifs</h4>
 									<div>
-										<p>Si l'identificateur de produit fait l'objet de cette demande, indiquez l'identificateur de remplacement. Fournissez toutes les traductions dans d'autres langues.</p>
+										<p>Si l'identificateur de produit fait l'objet de cette demande de dérogation, indiquez l'autre identificateur.</p>
 									</div>
 									<div id="otherProductName_{{$index}}">
 										<div class="panel panel-primary"
 											data-ng-repeat="otherProduct in claim.product.otherProducts.otherProduct track by $index"
 											data-on-finish-render-other-product-names>
 											<div class="panel-heading">
-												<h5 class="panel-title">Autres identificateurs de produit {{$index + 1}}</h5>
+												<h5 class="panel-title">Identifiants de produit alternatif {{$index + 1}}</h5>
 											</div>
 											<div class="panel-body">
 												<div class="row">
@@ -988,7 +980,7 @@
 										<div class="panel-body">
 											<div class="row">
 												<div class="col-md-12">
-												Veuillez &eacute;num&eacute;rer tous les mat&eacute;riaux, substances, ingr&eacute;dients, impuret&eacute;s, solvants et additifs de stabilisation que comporte qui comportent le produit.
+												 Veuillez énumérer tous les matériaux, substances, ingrédients, impuretés, solvants et additifs de stabilisation que comporte que comporte le produit.
 												</div>
 												<div class="col-md-12">&nbsp;</div>
 											</div>
@@ -1088,26 +1080,6 @@
 															<div class="row">
 																<div class="col-md-9 pull-left">
 																	<div class="form-group">
-																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}" class="required">
-																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique (anglais)</span> 
-																			<strong class="required">(obligatoire)</strong></label>
-																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
-																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
-																			name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
-																			data-ng-model="ingredient.genericChemicalNameEn" required
-																			rows="1" cols="150" maxlength="4000">
-						    											</textarea>
-																	</div>
-												                	 <div class="panel panel-default visible-print">
-												                         <div class="panel-body">
-												                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
-												                         </div>
-												                     </div>
-																</div>
-															</div>
-															<div class="row">
-																<div class="col-md-9 pull-left">
-																	<div class="form-group">
 																		<label for="ingredient_genericChemicalNameFr_{{$parent.$index}}_{{$index}}" class="required">
 																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique (français)</span> 
 																			<strong class="required">(obligatoire)</strong></label>
@@ -1122,6 +1094,26 @@
 												                	 <div class="panel panel-default visible-print">
 												                         <div class="panel-body">
 												                              <p id="ingredient_genericChemicalNameFr_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameFr}}</p>                              
+												                         </div>
+												                     </div>
+																</div>
+															</div>
+															<div class="row">
+																<div class="col-md-9 pull-left">
+																	<div class="form-group">
+																		<label for="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}" class="required">
+																			<span class="field-name">D&eacute;nomination chimique g&eacute;n&eacute;rique (anglais)</span> 
+																			<strong class="required">(obligatoire)</strong></label>
+																		<textarea class="form-control word-wrap hidden-print" data-msd-elastic
+																			id="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			name="ingredient_genericChemicalNameEn_{{$parent.$index}}_{{$index}}"
+																			data-ng-model="ingredient.genericChemicalNameEn" required
+																			rows="1" cols="150" maxlength="4000">
+						    											</textarea>
+																	</div>
+												                	 <div class="panel panel-default visible-print">
+												                         <div class="panel-body">
+												                              <p id="ingredient_genericChemicalNameEn_txt_{{$parent.$index}}_{{$index}}" class="visible-print">{{ingredient.genericChemicalNameEn}}</p>                              
 												                         </div>
 												                     </div>
 																</div>
@@ -1169,6 +1161,32 @@
 																</div>
 															</div>
 														</div>
+														<div class="row alert alert-info">
+															<div class="col-md-9 pull-left" style="font-size:12px;line-height:18px;">
+																<ol style="list-style-type: disc;">
+																	<li>Veuillez entrer les valeurs de concentration selon l'une des options suivantes :
+																	</li>
+																	<ol style="list-style-type: circle;">
+																	<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale</li>
+																	<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur</li>
+																	</ol>
+																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire CBI, sur la FDS</li>
+																</ol>
+															</div>
+														</div>
+									            	 	<div class="row">
+													   		<div class="col-md-9 pull-left">  
+																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Code de plage</span></label>
+									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
+									    							          ng-model="ingredient.range"
+									    							          ng-change="rangeChange(ingredient,ingredient.range)"
+									    							          ng-options="obj.id as obj.name for obj in lstRange"
+									    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
+									    							  	<option value="">Sélectionnez un code de plage</option>
+																	  </select>
+																</div>							
+													    	</div>
+													    </div>	
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
