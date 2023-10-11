@@ -998,6 +998,7 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0001.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptions;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypes;
+			$scope.lstClaimDocumentTypes=$scope.lstClaimDocumentTypes;
 			$scope.DocumentsTitle="General Documents - Section 2";
 			$scope.DocumentsSubText="Include documents which apply to all claims in this submission";
 			//$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
@@ -1011,7 +1012,7 @@ return {
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
-		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet and/or label in English and French and any other required documents. Consult the guide.";
+		    $scope.ClaimDocumentsSubText = "Provide the Safety Data Sheet and/or label in English and French and any other required documents.";
 
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
@@ -1032,6 +1033,7 @@ return {
 			$scope.formIdentifierVal="HPP-PPD-0002.08";
 			$scope.lstSubmitOption=$scope.lstSubmitOptionsF;
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
+			$scope.lstClaimDocumentTypes=$scope.lstClaimDocumentTypesF;
 			$scope.DocumentsTitle="Documents Généraux - Section 2";
 			$scope.DocumentsSubText="Inclure les documents qui s'appliquent à toutes les demandes de dérogations dans cette soumission";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
@@ -1045,7 +1047,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
 		    $scope.formTitle = "Demande de dérogation en vertu de la Loi sur le contrôle des renseignements relatifs aux matières dangereuses - Formulaire de demande";
-		    $scope.ClaimDocumentsSubText = "Documents spécifiques à cette demande. Fournir la fiche de données de sécurité et/ou l’étiquette en anglais et en français ainsi que tout autre document requis. Consultez le guide."
+		    $scope.ClaimDocumentsSubText = "Fournir la fiche de données de sécurité et/ou l’étiquette en anglais et en français ainsi que tout autre document requis."
 		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
 		    $scope.claimFileUploadSuccessMsg = "Avertissement:  Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		    $scope.fileUploadSuccessMsg = "Avertissement: Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";

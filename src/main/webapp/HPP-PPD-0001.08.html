@@ -98,7 +98,7 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" data-ng-submit="submitForm($event)">
 			<p>
-				<small>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small>
+				<small><i>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</i></small>
 			</p>
 			<h2>Privacy Notice</h2>
 			<p>
@@ -123,7 +123,7 @@
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
 				</li>
-				<li>For each product you are submitting, you will be asked to indicate which version of the Hazardous Products Regulations (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the amended HPR after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
+				<li>For each product you are submitting, you will be asked to indicate which version of the Hazardous Products Regulations (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
 				</li>
 			</ol>
 			</div>
@@ -324,7 +324,7 @@
 					<div data-ng-repeat="contact in contacts.contact" data-ng-class="{'lightgrey': $index % 2 == 0}" data-on-finish-render-contacts>
 						<div id="contacts_{{$index}}">
 						<hr/>
-						<h3>Contact {{$index +1}}</h3>
+						<h3>Contact {{$index +2}}</h3>
 						<hr/>
 						<div class="row">
 							<div class="col-md-6 pull-left">
@@ -507,6 +507,11 @@
 							</div>
 						</div>
 					</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-12">
+						<p>If not the same as the claimant information above, please provide all relevant Canadian supplier/employer information in the fields below (including Canadian importers of this product).</p>
 					</div>
 				</div>
 				<div class="row">

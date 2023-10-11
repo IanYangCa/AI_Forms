@@ -11,7 +11,7 @@
 	<label for="document_documentType_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">{{documentType}}</span> <strong class="required">({{requiredMsg}})</strong></label>
     <select class="form-control" id="document_documentType_{{$parent.$index}}_{{$index}}" name="document_documentType_{{$parent.$index}}_{{$index}}" 
     	data-ng-model="document.lkpInfoResourceTypeId" data-check-document-type required size="1"
-            data-ng-options="obj.id as obj.name for obj in lstDocumentTypes">
+            data-ng-options="obj.id as obj.name for obj in lstClaimDocumentTypes">
            <option value="">{{selectDocumentType}}</option>
     </select>
 </div>

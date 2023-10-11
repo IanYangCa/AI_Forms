@@ -1225,13 +1225,19 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   ]}
 		   ];
 		    $scope.lstRange=[
-		        {"id": "1", "name": "1 = 30%-100%", "lower": "30", "upper":"100"},                
-		        {"id": "2", "name": "2 = 10%-30%", "lower": "10", "upper":"30"},                
-		        {"id": "3", "name": "3 = 3%-10%", "lower": "3", "upper":"10"}, 
-		        {"id": "4", "name": "4 = 1%-3%", "lower": "1", "upper":"3"}, 
-		        {"id": "5", "name": "5 = 0.3%-1%", "lower": "0.3","upper":"1"}, 
-		        {"id": "6", "name": "6 = 0.1%-0.3%", "lower": "0.1","upper":"0.3"}, 
-		        {"id": "7", "name": "7 = 0%-0.1%", "lower": "0","upper":"0.1"} 
+		        {"id": "1", "name": "1 = 1 to 1%", "lower": "1", "upper":"1"},                
+		        {"id": "2", "name": "2 = 0.5 to 1.5%", "lower": "0.5", "upper":"1.5"},                
+		        {"id": "3", "name": "3 = 1 to 5%", "lower": "1", "upper":"5"}, 
+		        {"id": "4", "name": "4 = 3 to 7%", "lower": "3", "upper":"7"}, 
+		        {"id": "5", "name": "5 = 5 to 10%", "lower": "5","upper":"10"}, 
+		        {"id": "6", "name": "6 = 7 to 13%", "lower": "7","upper":"13"}, 
+		        {"id": "7", "name": "7 = 10 to 30%", "lower": "10","upper":"30"}, 
+		        {"id": "7", "name": "7 = 15 to 40%", "lower": "15","upper":"40"}, 
+		        {"id": "7", "name": "7 = 30 to 60%", "lower": "30","upper":"60"}, 
+		        {"id": "7", "name": "7 = 45 to 70%", "lower": "45","upper":"70"}, 
+		        {"id": "7", "name": "7 = 60 to 80%", "lower": "60","upper":"80"}, 
+		        {"id": "7", "name": "7 = 65 to 85%", "lower": "65","upper":"85"}, 
+		        {"id": "7", "name": "7 = 80 to 100%", "lower": "80","upper":"100"} 
 		     ];
 		     		     
 		     $scope.lstReporterType= [
