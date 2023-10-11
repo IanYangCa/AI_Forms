@@ -536,7 +536,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											id="device_availableForEvaluationFlg_{{$index}}"
 											name="device_availableForEvaluationFlg_{{$index}}"
 											ng-model="device.availableForEvaluationFlg"
-											ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}">
+											ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF | filter: { name: '!Inconnu'}">
 											required>
 											<option value="">Sélectionnez oui ou non</option>
 										</select>
@@ -712,7 +712,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="manufacturer_websiteAddress_{{$index}}"><span
-													class="field-name">Website Address</span></label>
+													class="field-name">Le site web</span></label>
 												<textarea class="form-control word-wrap hidden-print"
 													msd-elastic id="manufacturer_websiteAddress_{{$index}}"
 													name="manufacturer_websiteAddress_{{$index}}"
@@ -975,7 +975,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="retailer_websiteAddress_{{$index}}"><span
-													class="field-name">Website Address</span></label>
+													class="field-name">Le site web</span></label>
 												<textarea class="form-control word-wrap hidden-print"
 													msd-elastic id="retailer_websiteAddress_{{$index}}"
 													name="retailer_websiteAddress_{{$index}}"
