@@ -1753,7 +1753,7 @@ function validateUpperLimitMin(){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value > lowerValue;
+	        return value/1 > lowerValue;
 		} else {
 			return true;
 		}
