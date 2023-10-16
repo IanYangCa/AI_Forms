@@ -1476,21 +1476,33 @@
 																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Range Code</span></label>
 									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
 									    							          ng-model="ingredient.range"
-									    							          ng-change="rangeChange(ingredient,ingredient.range)"
+									    							          ng-change="rangeChange(ingredient,ingredient.range);updateLowerUpperConcentration($parent.$index)"
 									    							          ng-options="obj.id as obj.name for obj in lstRange"
 									    							          title="Range Code: If you select a range code from the list, the lower and upper limits will be automatically populated">
 									    							  	<option value="">Select Range Code</option>
 																	  </select>
 																</div>
 														 	</div>
-														</div>					
+														</div>
+														<div class="row" data-ng-if='ingredient.range'>
+															<div class="col-md-12">
+																<input type="checkbox"
+																	name="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	data-ng-model="ingredient.rangeConfirm"
+																	id="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	data-ng-checked="ingredient.rangeConfirm"
+																	> 
+																<label for="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	class="alignCheckboxLabel">Are you sure the concentration range entered in the form is the actual range for the product ? </label>																
+															</div>
+														</div>				
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100) 
 																	</label>
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  class="required" data-ng-if="!ingredient.range && showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1500,7 +1512,7 @@
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%" data-ng-readonly="! showHideLabel('lower', $parent.$index, $index)"
+																		placeholder="%" data-ng-readonly="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>
@@ -1529,10 +1541,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="ingredient.range || ! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="!ingredient.range && showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1542,7 +1554,7 @@
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"  data-ng-readonly="! showHideLabel('upper', $parent.$index, $index)"
+																		placeholder="%"  data-ng-readonly="ingredient.range || ! showHideLabel('upper', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>

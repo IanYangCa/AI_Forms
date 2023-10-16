@@ -1225,7 +1225,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			   ]}
 		   ];
 		    $scope.lstRange=[
-		        {"id": "1", "name": "1 = 1 to 1%", "lower": "1", "upper":"1"},                
+		        {"id": "1", "name": "1 = 0.1 to 1%", "lower": "0.1", "upper":"1"},                
 		        {"id": "2", "name": "2 = 0.5 to 1.5%", "lower": "0.5", "upper":"1.5"},                
 		        {"id": "3", "name": "3 = 1 to 5%", "lower": "1", "upper":"5"}, 
 		        {"id": "4", "name": "4 = 3 to 7%", "lower": "3", "upper":"7"}, 
@@ -1238,6 +1238,21 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        {"id": "7", "name": "7 = 60 to 80%", "lower": "60","upper":"80"}, 
 		        {"id": "7", "name": "7 = 65 to 85%", "lower": "65","upper":"85"}, 
 		        {"id": "7", "name": "7 = 80 to 100%", "lower": "80","upper":"100"} 
+		     ];
+		    $scope.lstRangeF=[
+		        {"id": "1", "name": "1 = 0.1 à 1%", "lower": "0.1", "upper":"1"},                
+		        {"id": "2", "name": "2 = 0.5 à 1.5%", "lower": "0.5", "upper":"1.5"},                
+		        {"id": "3", "name": "3 = 1 à 5%", "lower": "1", "upper":"5"}, 
+		        {"id": "4", "name": "4 = 3 à 7%", "lower": "3", "upper":"7"}, 
+		        {"id": "5", "name": "5 = 5 à 10%", "lower": "5","upper":"10"}, 
+		        {"id": "6", "name": "6 = 7 à 13%", "lower": "7","upper":"13"}, 
+		        {"id": "7", "name": "7 = 10 à 30%", "lower": "10","upper":"30"}, 
+		        {"id": "7", "name": "7 = 15 à 40%", "lower": "15","upper":"40"}, 
+		        {"id": "7", "name": "7 = 30 à 60%", "lower": "30","upper":"60"}, 
+		        {"id": "7", "name": "7 = 45 à 70%", "lower": "45","upper":"70"}, 
+		        {"id": "7", "name": "7 = 60 à 80%", "lower": "60","upper":"80"}, 
+		        {"id": "7", "name": "7 = 65 à 85%", "lower": "65","upper":"85"}, 
+		        {"id": "7", "name": "7 = 80 à 100%", "lower": "80","upper":"100"} 
 		     ];
 		     		     
 		     $scope.lstReporterType= [
@@ -1393,7 +1408,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					var id = jQuery(element).attr('id');
 					var index = id.substring(id.lastIndexOf('_')+1);
 					var claim = $scope.claims.claim[index];
-					var claim = angular.extend({}, claim, {which:value});
+					claim[which] = value;
 				}
 		      	$scope.toggleCheckboxes = function (item, index, names) {
 		      		var list = $scope.claims.claim[index];
@@ -1638,7 +1653,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    	}
 		    };
 		    //update the upper and lower limit range values based on  selected value from the range code drop down menu
-			$scope.rangeChange = function(ingredient,range)
+			$scope.rangeChange = function(ingredient,range, pIdx, idx)
 			{
 				var ingredientVar = $filter('getIngredientRangeById')($scope.lstRange, range);
 				if(ingredientVar!=null)
@@ -1733,11 +1748,12 @@ function validateUpperLimitMin(){
 			msg = MsgFr;
 	}
 	$.validator.addMethod("minValue", function(value, element) {
+		console.log("minValue:" + value);
 		if(value && !isNaN(parseFloat(value)) && isFinite(value)){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value < lowerValue;
+	        return value > lowerValue;
 		} else {
 			return true;
 		}

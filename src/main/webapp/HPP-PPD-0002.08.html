@@ -885,7 +885,7 @@
 										<div class="col-md-12">
 											<div class="form-group">
 					 							<fieldset class="chkbxrdio-grp">
-													<legend class="required"><span class="field-name ">The product SDS and/or label aligns with requirements of the: </span><strong class="required">(required)</strong></legend> 								
+													<legend class="required"><span class="field-name ">La FDS et/ou l'étiquette du produit est conforme aux exigences du:: </span><strong class="required">(required)</strong></legend> 								
 													<div class="col-md-12" style="line-height:23px;">
 													<label for="claim_former_hpr_{{$index}}" data-ng-if="claim.lkpHPRId == '679954'">
 														<input type="radio"
@@ -1255,7 +1255,7 @@
 										<div class="panel-body">
 											<div class="row">
 												<div class="col-md-12">
-												 Veuillez énumérer tous les matériaux, substances, ingrédients, impuretés, solvants et additifs de stabilisation que comporte que comporte le produit.
+												 Veuillez énumérer tous les matériaux, substances, ingrédients, impuretés, solvants et additifs de stabilisation que comporte le produit.
 												</div>
 												<div class="col-md-12">&nbsp;</div>
 											</div>
@@ -1445,7 +1445,7 @@
 																	<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale</li>
 																	<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur</li>
 																	</ol>
-																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire CBI, sur la FDS</li>
+																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS</li>
 																</ol>
 															</div>
 														</div>
@@ -1454,21 +1454,33 @@
 																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Code de plage</span></label>
 									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
 									    							          ng-model="ingredient.range"
-									    							          ng-change="rangeChange(ingredient,ingredient.range)"
-									    							          ng-options="obj.id as obj.name for obj in lstRange"
+									    							          ng-change="rangeChange(ingredient,ingredient.range);updateLowerUpperConcentration($parent.$index)"
+									    							          ng-options="obj.id as obj.name for obj in lstRangeF"
 									    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 									    							  	<option value="">Sélectionnez un code de plage</option>
 																	  </select>
 																</div>							
 													    	</div>
 													    </div>	
+														<div class="row" data-ng-if='ingredient.range'>
+															<div class="col-md-12">
+																<input type="checkbox"
+																	name="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	data-ng-model="ingredient.rangeConfirm"
+																	id="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	data-ng-checked="ingredient.rangeConfirm"
+																	> 
+																<label for="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
+																	class="alignCheckboxLabel">Are you sure the concentration range entered in the form is the actual range for the product ? </label>																
+															</div>
+														</div>				
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Concentration inf&eacute;rieure</span> % (nombre entre 0 et 100)
 																	</label>
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="ingredient.range && showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Concentration inf&eacute;rieure</span> % (nombre entre 0 et 100) 
 																		<strong class="required">(obligatoire)</strong>
 																	</label>
@@ -1478,7 +1490,7 @@
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"
+																		placeholder="%"  data-ng-readonly="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -1507,10 +1519,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="ingredient.range || ! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Concentration sup&eacute;rieure</span> % (nombre entre 0 et 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="ingredient.range && showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Concentration sup&eacute;rieure</span> % (nombre entre 0 et 100)
 																		<strong class="required">(obligatoire)</strong>
 																	</label>
@@ -1520,7 +1532,7 @@
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"
+																		placeholder="%"  data-ng-readonly="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
