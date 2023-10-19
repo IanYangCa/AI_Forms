@@ -566,7 +566,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
-													ng-model="manufacturer_availableProductInfo"
+													ng-model="device.manufacturer.availableProductInfo"
 													ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfo"
 													required>
 													<option value="">Select Yes or No</option>
@@ -586,8 +586,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="device_productSameManufacturer_{{$index}}"
 													name="device_productSameManufacturer_{{$index}}"
-													ng-model="manufacturer_productSameManufacturer"
-													ng-change="sameManufacturerQuestion(manufacturer_productSameManufacturer, {{$index}})">
+													ng-model="device.manufacturer.productSameManufacturer"
+													ng-change="sameManufacturerQuestion(device.manufacturer.productSameManufacturer, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option ng-repeat="obj in lstProductSameManufacturer"
 														value="{{obj.id}}">{{obj.name}}</option>
@@ -794,7 +794,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productAvailablePurchaseInfo_{{$index}}"
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
-													ng-model="retailer_productAvailablePurchaseInfo">
+													ng-model="device.retailer.productAvailablePurchaseInfo">
 													<option value="">Select Yes or No</option>
 													<option ng-repeat="obj in lstAvailablePurchaseInfo"
 														value="{{obj.id}}">{{obj.name}}</option>
@@ -815,8 +815,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													name="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
-													ng-model="retailer_productSameManufacturerPurchaseLocation"
-													ng-change="samePurchaseLocationAsManufacturer(retailer_productSameManufacturerPurchaseLocation, {{$index}})">
+													ng-model="device.retailer.productSameManufacturerPurchaseLocation"
+													ng-change="samePurchaseLocationAsManufacturer(device.retailer.productSameManufacturerPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														ng-repeat="obj in lstPurchaseSameLocationManufacturer"
@@ -835,8 +835,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
 													name="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
-													ng-model="retailer_productSamePreviousProductPurchaseLocation"
-													ng-change="samePurchaseLocationAsPreviousProduct(retailer_productSamePreviousProductPurchaseLocation, {{$index}})">
+													ng-model="device.retailer.productSamePreviousProductPurchaseLocation"
+													ng-change="samePurchaseLocationAsPreviousProduct(device.retailer.productSamePreviousProductPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
