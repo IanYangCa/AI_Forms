@@ -439,9 +439,9 @@
 				        <div class="row">
 				            <div class="col-md-6 pull-left">
 				                <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
-				                     <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" ng-model="contact.lkpContactContextId" required>
+				                     <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" data-ng-model="contact.lkpContactContextId" required>
 				                             <option value="">Select who you are</option>
-				                             <option ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
+				                             <option data-ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
 				                     </select>
 				                </div>
 				            </div>
@@ -840,7 +840,7 @@
 								<div class="col-md-6">
 									<div class="form-group">
 										<label for="form_assignCaseNo_{{$index}}"><span
-											class="field-name ng-binding">Num&eacute;ro de cas</span></label> 
+											class="field-name data-ng-binding">Num&eacute;ro de cas</span></label> 
 										<input class="form-control"
 											type="text" id="form_assignCaseNo_{{$index}}"
 											name="form_assignCaseNo" data-ng-model="claim.assignCaseNo"
@@ -1453,9 +1453,9 @@
 													   		<div class="col-md-9 pull-left">  
 																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Code de plage</span></label>
 									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
-									    							          ng-model="ingredient.range"
-									    							          ng-change="rangeChange(ingredient,ingredient.range);updateLowerUpperConcentration($parent.$index)"
-									    							          ng-options="obj.id as obj.name for obj in lstRangeF"
+									    							          data-ng-model="ingredient.range"
+									    							          data-ng-change="rangeChange(ingredient,ingredient.range);updateLowerUpperConcentration($parent.$index)"
+									    							          data-ng-options="obj.id as obj.name for obj in lstRangeF"
 									    							          title="Code de plage : Si vous sélectionnez un code de plage de la liste, le niveau inférieur et le niveau supérieur seront automatiquement inscrits">
 									    							  	<option value="">Sélectionnez un code de plage</option>
 																	  </select>
