@@ -503,6 +503,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	'form_formIdentifierDisplay');
 	};
 	$scope.showHideLabel = function(concentration, parentId, id) {
+		if(!parentId){
+			return true;
+		}
 		var tempLow = $scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit; 
 		var temp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit; 
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
