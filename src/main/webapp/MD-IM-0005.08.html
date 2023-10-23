@@ -502,8 +502,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											msd-elastic id="device_dateCode_{{$index}}"
 											name="device_dateCode_{{$index}}" data-ng-model="device.dateCode"
 											placeholder="Expiry Date" rows="1" cols="60" maxlength="50"
-											data-ng-change="copyText(device.dateCode, 'device_dateCode_{{$index}}')"
-											style="border: 2px solid red;">
+											data-ng-change="copyText(device.dateCode, 'device_dateCode_{{$index}}')">
 		                        </textarea>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
@@ -520,12 +519,11 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											id="device_batchNumber_{{$index}}"
 											name="device_batchNumber_{{$index}}"
 											data-ng-model="device.batchNumber" placeholder="Lot/Batch Number"
-											maxlength="45" size="70" onkeypress="return noEnter(event)"
-											style="border: 2px solid red;" />
+											maxlength="45" size="70" onkeypress="return noEnter(event)"/>
                  </div>
 		                   </div>
 	                  </div>
-							<div class="row" data-ng-show="submission.lkpCaseTypeId != 541051">
+							<div class="row" data-ng-show="submission.lkpCaseTypeId == 541051">
 	                  <div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
