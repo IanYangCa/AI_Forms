@@ -1235,6 +1235,18 @@
 													</div>
 													<div class="col-md-12" data-ng-if="claim.product.ecoLossFinancial > claim.product.ecoLoss">
 														<div class="form-group">
+															<label for="claim_isConfidential_{{$index}}" class="required">
+															<span class="field-name">Is the financial loss is greater than the financial value?</span>
+																	<strong class="required">(required)</strong></label>
+															<select class="form-control" id="claim_isGreaterLoss_{{$index}}" required size="1"
+																name="claim_isGreaterLoss_{{$index}}" data-ng-model="claim.product.isGreaterLoss">
+																<option value="">Select</option>
+																<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}" data-ng-selected="obj.id == claim.product.isGreaterLoss">{{obj.name}}</option>
+															</select>
+														</div>
+													</div>
+													<div class="col-md-12" data-ng-if="claim.product.isGreaterLoss == 1501">
+														<div class="form-group">
 															<label for="claim_ecoLossYears_{{$index}}" class="required">
 															<span class="field-name">The values inputted on the application form indicate that the actual or potential economic value is equal to or less than the material financial loss. 
 															Please note the economic value is usually the sales revenue of this product (not a product line) in Canada, 
@@ -1243,7 +1255,7 @@
 															Please provide a brief explanation" </span>
 																	<strong class="required">(required)</strong> : </label>
 															<span>
-																<textarea id="claim_prdct_notifier_{{$index}}" name="claim_prdct_notifier_{{$index}}"class="form-control" data-ng-model="claim.product.notifier" required cols="80" rows="5" ></textarea>
+																<textarea id="claim_prdct_notifier_{{$index}}" name="claim_prdct_notifier_{{$index}}"class="form-control" data-ng-model="claim.product.notifier" required cols="80" rows="5" maxlength="2000"></textarea>
 															</span>
 														</div>
 													</div>
