@@ -44,6 +44,7 @@ formApp.directive('checkReporterType', function() {
 	    	scope.$watch(attrs.ngModel, function() {
 	    		if(scope.submission!=null && scope.submission.lkpCaseTypeId!=null && scope.submitter!=null && scope.submitter.lkpContactContextId!=null)
 	    		{
+					//Check if the submitter is a consumer
 	    			if(scope.submitter.lkpContactContextId=="538270")
 	    			{
 	    				if(scope.submission.lkpCaseTypeId=="543759")
@@ -58,17 +59,13 @@ formApp.directive('checkReporterType', function() {
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="541057";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="543761")
-	    				{
-	    					scope.submission.lkpCaseSubtypeId="543788";
-	    				}
 	    				else if(scope.submission.lkpCaseTypeId=="536068")
 	    				{
-	    					scope.submission.lkpCaseSubtypeId="542202";
+	    					scope.submission.lkpCaseSubtypeId="542213";
 	    				}
 	    				else if(scope.submission.lkpCaseTypeId=="536066")
 	        			{
-	    					scope.submission.lkpCaseSubtypeId="542226";
+	    					scope.submission.lkpCaseSubtypeId="542235";
 	        			}
 	    				else if(scope.submission.lkpCaseTypeId=="545590")
 	        			{
@@ -83,7 +80,74 @@ formApp.directive('checkReporterType', function() {
 	    					scope.submission.lkpCaseSubtypeId="548763";
 	        			}    			
 	    			}
-	        		if(scope.submitter.lkpContactContextId!="538270")
+					//Check if the submitter is a Government Organization - Health Canada
+					else if(scope.submitter.lkpContactContextId=="538272")
+	        			{
+	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543771";
+	        				}    				
+	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543778";
+	        				}     				
+	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543756";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				{    					
+	        					scope.submission.lkpCaseSubtypeId="542213";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	            			{    					
+	        					scope.submission.lkpCaseSubtypeId="542235";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="542223";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="682531";
+	            			}    				
+	    			}
+					//Check if the submitter is a Government Organization - Other
+					else if(scope.submitter.lkpContactContextId=="667951")
+	        			{
+	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543772";
+	        				}    				
+	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543777";
+	        				}     				
+	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543757";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				{    					
+	        					scope.submission.lkpCaseSubtypeId="542214";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	            			{    					
+	        					scope.submission.lkpCaseSubtypeId="542237";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="542224";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="682532";
+	            			}    				
+	    			}
+					//Check if the submitter is NOT a consumer or a Government Organization
+	        		else if(scope.submitter.lkpContactContextId!="538270" || 
+							scope.submitter.lkpContactContextId!="538272" ||
+							scope.submitter.lkpContactContextId!="667951")
 	        			{
 	        				if(scope.submission.lkpCaseTypeId=="543759")
 	        				{
