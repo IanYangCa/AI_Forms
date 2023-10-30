@@ -564,7 +564,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
-													data-ng-model="device.manufacturer.availableProductInfo"
+													data-ng-model="device.availableProductInfo"
 													ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfo"
 													required>
 													<option value="">Select Yes or No</option>
@@ -574,7 +574,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.manufacturer.availableProductInfo == 1501">
+									data-ng-show="device.availableProductInfo == 1501">
 									<div class="row" data-ng-show="{{$index + 1}} > 1">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
@@ -584,8 +584,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="device_productSameManufacturer_{{$index}}"
 													name="device_productSameManufacturer_{{$index}}"
-													data-ng-model="device.manufacturer.productSameManufacturer"
-													data-ng-change="sameManufacturerQuestion(device.manufacturer.productSameManufacturer, {{$index}})">
+													data-ng-model="device.productSameManufacturer"
+													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option ng-repeat="obj in lstProductSameManufacturer"
 														value="{{obj.id}}">{{obj.name}}</option>
@@ -708,20 +708,20 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						    <div class="row">
 						   		<div class="col-md-6 pull-left">
 											<div class="form-group">
-												<label for="manufacturer_websiteAddress_{{$index}}"><span
+												<label for="manufacturer_website_{{$index}}"><span
 													class="field-name">Website Address</span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="manufacturer_websiteAddress_{{$index}}"
-													name="manufacturer_websiteAddress_{{$index}}"
-													data-ng-model="device.manufacturer.websiteAddress"
+													msd-elastic id="manufacturer_website_{{$index}}"
+													name="manufacturer_website_{{$index}}"
+													data-ng-model="device.manufacturer.website"
 													placeholder="Website Address" rows="1" cols="60"
 													maxlength="50"
-													data-ng-change="copyText(device.manufacturer.websiteAddress, 'manufacturer_websiteAddress_{{$index}}')">
+													data-ng-change="copyText(device.manufacturer.website, 'manufacturer_website_{{$index}}')">
 					                      </textarea>
 												<div class="panel panel-default visible-print">
 													<div class="panel-body">
-														<p id="manufacturer_websiteAddress_{{$index}}"
-															class="visible-print">{{device.retailer.websiteAddress}}</p>
+														<p id="manufacturer_website_{{$index}}"
+															class="visible-print">{{device.retailer.website}}</p>
 													</div>
 												</div>
 											</div>
@@ -768,7 +768,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group" ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+						   			<div class="form-group" data-ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                data-ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
@@ -792,7 +792,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productAvailablePurchaseInfo_{{$index}}"
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
-													data-ng-model="device.retailer.productAvailablePurchaseInfo">
+													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Select Yes or No</option>
 													<option ng-repeat="obj in lstAvailablePurchaseInfo"
 														value="{{obj.id}}">{{obj.name}}</option>
@@ -802,7 +802,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.retailer.productAvailablePurchaseInfo == 1501">
+									data-ng-show="device.productAvailablePurchaseInfo == 1501">
 									<div class="row" data-ng-show="{{$index}} == 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
@@ -813,8 +813,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													name="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
-													data-ng-model="device.retailer.productSameManufacturerPurchaseLocation"
-													data-ng-change="samePurchaseLocationAsManufacturer(device.retailer.productSameManufacturerPurchaseLocation, {{$index}})">
+													data-ng-model="device.productSameManufacturerPurchaseLocation"
+													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														ng-repeat="obj in lstPurchaseSameLocationManufacturer"
@@ -833,8 +833,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
 													name="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
-													data-ng-model="device.retailer.productSamePreviousProductPurchaseLocation"
-													data-ng-change="samePurchaseLocationAsPreviousProduct(device.retailer.productSamePreviousProductPurchaseLocation, {{$index}})">
+													data-ng-model="device.productSamePreviousProductPurchaseLocation"
+													data-ng-change="samePurchaseLocationAsPreviousProduct(device.productSamePreviousProductPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
@@ -947,20 +947,20 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
-												<label for="retailer_websiteAddress_{{$index}}"><span
+												<label for="retailer_website_{{$index}}"><span
 													class="field-name">Website Address</span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="retailer_websiteAddress_{{$index}}"
-													name="retailer_websiteAddress_{{$index}}"
-													data-ng-model="device.retailer.websiteAddress"
+													msd-elastic id="retailer_website_{{$index}}"
+													name="retailer_website_{{$index}}"
+													data-ng-model="device.retailer.website"
 													placeholder="Website Address" rows="1" cols="60"
 													maxlength="50"
-													data-ng-change="copyText(device.retailer.websiteAddress, 'retailer_websiteAddress_{{$index}}')">
-					                      </textarea>
+													data-ng-change="copyText(device.retailer.website, 'retailer_website_{{$index}}')">
+					                      		</textarea>
 												<div class="panel panel-default visible-print">
 													<div class="panel-body">
-														<p id="retailer_websiteAddress_{{$index}}"
-															class="visible-print">{{device.retailer.websiteAddress}}</p>
+														<p id="retailer_website_{{$index}}"
+															class="visible-print">{{device.retailer.website}}</p>
 													</div>
 												</div>
 											</div>
