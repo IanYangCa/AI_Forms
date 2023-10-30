@@ -1199,6 +1199,31 @@
 															>
 														</div>
 													</div>
+													<div class="col-md-12" data-ng-if="claim.product.ecoLossFinancial > claim.product.ecoLoss">
+														<div class="form-group">
+															<label for="claim_isConfidential_{{$index}}" class="required">
+															<span class="field-name">La perte financière est-elle supérieure à la valeur financière ?</span>
+																	<strong class="required">(obligatoire)</strong></label>
+															<select class="form-control" id="claim_isGreaterLoss_{{$index}}" required size="1"
+																name="claim_isGreaterLoss_{{$index}}" data-ng-model="claim.product.isGreaterLoss">
+																<option value="">Select</option>
+																<option data-ng-repeat="obj in lstYesNo" value="{{obj.id}}" data-ng-selected="obj.id == claim.product.isGreaterLoss">{{obj.name}}</option>
+															</select>
+														</div>
+													</div>
+													<div class="col-md-12" data-ng-if="claim.product.isGreaterLoss == 1501">
+														<div class="form-group">
+															<label for="claim_ecoLossYears_{{$index}}" class="required">
+															<span class="field-name">Les valeurs saisies dans le formulaire de demande indiquent que la valeur économique réelle ou potentielle est égale ou inférieure à la perte financière matérielle. 
+															Veuillez noter que la valeur économique correspond généralement aux recettes des ventes de ce produit (et non d'une ligne de produits) au Canada, et que la perte financière 
+															importante = valeur économique * marge bénéficiaire% * % de perte de ventes. Par conséquent, il est peu probable que la perte financière soit égale ou supérieure à la valeur potentielle s'il s'agit de chiffres nets. 
+															Veuillez fournir une brève explication </span>
+																	<strong class="required">(obligatoire)</strong> : </label>
+															<span>
+																<textarea id="claim_prdct_notifier_{{$index}}" name="claim_prdct_notifier_{{$index}}"class="form-control" data-ng-model="claim.product.notifier" required cols="80" rows="5" maxlength="2000"></textarea>
+															</span>
+														</div>
+													</div>
 													</li>
 													<li>
 													<p><strong>Valeur économique et gain financier important pour les concurrents du demandeur</strong></p>
