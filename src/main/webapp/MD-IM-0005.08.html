@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
-<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" ng-app="hcFormApp"><!--<![endif]-->
+<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp"><!--<![endif]-->
 	<head>
 		<meta charset="utf-8">
 		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
@@ -34,7 +34,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 		</script>
 	</head>
 
-<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" ng-controller="hcFormCtrl">
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" data-ng-controller="hcFormCtrl">
 <div id="def-top">
 			<!-- Write closure fall-back static file -->
 			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/top-en.html -->
@@ -65,7 +65,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 <div id="version">
      <div class="row">
             <div class="pull-right">
-                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" data-ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
             </div>
      </div>
 </div>
@@ -74,7 +74,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 <!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
   <div class="wb-frmvld" common-message-display set-text-vol>
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-          novalidate ng-submit="submitForm()">
+          novalidate data-ng-submit="submitForm()">
 				<p>
 					<small>Protected when completed and received by Health
 						Canada. Treasury Board Secretariat Government Security Policy.</small>
@@ -97,7 +97,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                             <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" data-ng-model="submission.lkpCaseTypeId" check-reporter-type 
                                 	 required>
                                    	<option value="">Select Product Type</option>
-                                    <option ng-repeat="obj in lstProductType" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option data-ng-repeat="obj in lstProductType" value="{{obj.id}}">{{obj.name}}</option>
                               </select>
                     </div>         
                  </div>
@@ -110,13 +110,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                    <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
                         <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
                                     data-ng-model="submitter.lkpContactContextId"
-                                    ng-options="reporterType.id as reporterType.name for reporterType in lstReporterTypes"   
+                                    data-ng-options="reporterType.id as reporterType.name for reporterType in lstReporterTypes"   
                                 	check-reporter-type  required>
                          </select>                        
                     </div>
               </div>
 						<div class="col-md-6 pull-right"
-							data-ng-show="submitter.lkpContactContextId != 538270">
+							data-data-ng-show="submitter.lkpContactContextId != 538270">
 							<div class="form-group">
 								<label for="submitter_organizationName"><span
 									class="field-name">Your Business/Organization Name (full
@@ -184,7 +184,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                           resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
                                     <option value="">Select Country</option>
-                                    <option ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+                                    <option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
                         </select>                      
                    </div>
               </div>            
@@ -192,21 +192,21 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
         <div class="row">            
              <div class="col-md-6 pull-left">
                  <div class="form-group">
-                      <div ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
+                      <div data-ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
 	                       <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" data-ng-model="submitter.lstProvince" 
 	                                    data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
 	                                <option value="">Select Province or Territory</option>
-	                                <option ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
+	                                <option data-ng-repeat="obj in lstProvinces" value="{{obj.id}}">{{obj.name}}</option>
 	                        </select>
 	                  </div>
-	                  <div ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
+	                  <div data-ng-show="submitter.lstCountry=='United States'"><label for="submitter_lstState"><span class="field-name">State</span></label>
 	                       <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState" 
 	                               data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
 	                                <option value="">Select State</option>
-	                                <option ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
+	                                <option data-ng-repeat="obj in lstStates" value="{{obj.id}}">{{obj.name}}</option>
 	                       </select>	                      
 	                  </div>
-                      <div data-ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
+                      <div data-data-ng-show="submitter.lstCountry=='Other'"><label for="submitter_otherCountry"><span class="field-name">Other Country</span></label>
                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" data-ng-model="submitter.otherCountry" 
                                      data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
                                               copyText(submitter.otherCountry, 'submitter_otherCountry');"   
@@ -222,7 +222,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
              </div>             
              <div class="col-md-6 pull-right">
                   <div class="form-group">                    
-                       <div ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
+                       <div data-ng-show="submitter.lstCountry=='Other'"><label for="submitter_region"><span class="field-name">Region</span></label>
                             <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" data-ng-model="submitter.region" 
                                       data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
                                                 copyText(submitter.region, 'submitter_region');"
@@ -292,7 +292,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							name="submitter_lkpPersonalInfoReleaseId"
 							data-ng-model="submitter.lkpPersonalInfoReleaseId" required>
 							<option value="">Select Yes or No</option>
-							<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
+							<option data-ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
 					</div>
 					<div class="form-group">
@@ -308,7 +308,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							name="submitter_lkpPrivacyNoticeCbiId"
 							data-ng-model="submitter.lkpPrivacyNoticeCbiId" required>
 							<option value="">Select Yes or No</option>
-							<option ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
+							<option data-ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
 					</div>
          <div class="form-group">
@@ -340,14 +340,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	               <div class="form-group"><label for="incident_lkpNatureOfComplaintId" class="required"><span class="field-name">Nature of Complaint</span> <strong class="required">(required)</strong></label>
 	                     <select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" data-ng-model="incident.lkpNatureOfComplaintId" required>
 	                              <option value="">Select Nature of Complaint</option>
-									<option ng-repeat="obj in lstNatureOfComplaint"
+									<option data-ng-repeat="obj in lstNatureOfComplaint"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
 					</div>
 					<div class="row"
-						data-ng-show="incident.lkpNatureOfComplaintId == 542395">
+						data-data-ng-show="incident.lkpNatureOfComplaintId == 542395">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="incident_lktProductQualityTypeId"><span
@@ -356,7 +356,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									name="incident_lktProductQualityTypeId"
 									data-ng-model="incident.lktProductQualityTypeId" required>
 									<option value="">Select Product Quality Type</option>
-									<option ng-repeat="obj in lstProductQualityType"
+									<option data-ng-repeat="obj in lstProductQualityType"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
@@ -367,13 +367,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Is the complaint associated with a side effect, injury or death</span></label>
 	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" data-ng-model="incident.lkpReactnInjuryDeathFlgId">
 	                              <option value="">Select Yes or No or Unknown</option>
-	                              <option ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
+	                              <option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
 	                      </select>
 	               </div>	               
 	          </div>	
 	    </div>
 					<div class="row"
-						data-ng-show="incident.lkpReactnInjuryDeathFlgId == 1501">
+						data-data-ng-show="incident.lkpReactnInjuryDeathFlgId == 1501">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="incident_lkpReportedInjuryDeathFlgId"><span
@@ -384,7 +384,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									name="incident_lkpReportedInjuryDeathFlgId"
 									data-ng-model="incident.lkpReportedInjuryDeathFlgId">
 									<option value="">Select Yes or No or Unknown</option>
-									<option ng-repeat="obj in lstHarmReported" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstHarmReported" value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -413,7 +413,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								<textarea class="form-control word-wrap hidden-print"
 									msd-elastic id="incident_incidentDescription"
 									name="incident_incidentDescription"
-									data-ng-model="incident.incidentDescription" ng-trim="false"
+									data-ng-model="incident.incidentDescription" data-ng-trim="false"
 									required placeholder="Description of Incident"
 									aria-multiline="true" rows="5" cols="150" maxlength="2000"
 									data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
@@ -430,7 +430,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
     <div id="device">
     	<h2>Product</h2>
     	<p>Enter the product details and information regarding the manufacturer and where it was purchased. To enter additional products, click on the "Add Product" button. To remove one product and its related information, click on the "Remove Product" button.</p>
-    	<div class="panel panel-primary" ng-repeat="device in devices.device track by $index" ng-init="sectionIndex = $index" on-finish-render-devices>
+    	<div class="panel panel-primary" data-ng-repeat="device in devices.device track by $index" data-ng-init="sectionIndex = $index" on-finish-render-devices>
         	<div class="panel-heading"><h3 class="panel-title">Product {{$index + 1}}</h3></div>    	
           	<div class="panel-body">
           		<div class="row">
@@ -473,13 +473,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											name="device_isProductAuthorized_{{$index}}"
 											data-ng-model="device.isProductAuthorized">
 											<option value="">Select Yes or No or Unknown</option>
-											<option ng-repeat="obj in lstAuthorizedProduct"
+											<option data-ng-repeat="obj in lstAuthorizedProduct"
 												value="{{obj.id}}">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>	
 								<div class="col-md-6 pull-right"
-									data-ng-show="device.isProductAuthorized == 1501">
+									data-data-ng-show="device.isProductAuthorized == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
 											class="field-name">Product License Number (DIN, NPN,
@@ -523,7 +523,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                  </div>
 		                   </div>
 	                  </div>
-							<div class="row" data-ng-show="submission.lkpCaseTypeId == 541051">
+							<div class="row" data-data-ng-show="submission.lkpCaseTypeId == 541051">
 	                  <div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
@@ -541,7 +541,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											id="device_availableForEvaluationFlg_{{$index}}"
 											name="device_availableForEvaluationFlg_{{$index}}"
 											data-ng-model="device.availableForEvaluationFlg" required
-											ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}">
+											data-ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}">
 											<option value="">Select Yes or No</option>
 										</select>
 									</div>
@@ -565,7 +565,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
 													data-ng-model="device.availableProductInfo"
-													ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfo"
+													data-ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfo"
 													required>
 													<option value="">Select Yes or No</option>
 												</select>
@@ -574,8 +574,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.availableProductInfo == 1501">
-									<div class="row" data-ng-show="{{$index + 1}} > 1">
+									data-data-ng-show="device.availableProductInfo == 1501">
+									<div class="row" data-data-ng-show="{{$index + 1}} > 1">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="device_productSameManufacturer_{{$index}}"><span
@@ -587,7 +587,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-model="device.productSameManufacturer"
 													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})">
 													<option value="">Select Yes or No</option>
-													<option ng-repeat="obj in lstProductSameManufacturer"
+													<option data-ng-repeat="obj in lstProductSameManufacturer"
 														value="{{obj.id}}">{{obj.name}}</option>
 												</select>
 											</div>
@@ -649,14 +649,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					                              data-ng-model="device.manufacturer.lstCountry" 
                                     			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                  ng-options="obj.id as obj.name for obj in lstCountries">
+                                                  data-ng-options="obj.id as obj.name for obj in lstCountries">
                                                   <option value="">Select Country</option>
 	                            		 </select>					                     
 					                </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
-					                       <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
+					                       <div data-ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
 					                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" data-ng-model="device.manufacturer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);                                          				  
 				                                             copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');"  
@@ -668,19 +668,19 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                                      </div>
                                                 </div>	
 					                       </div>
-					                       <div ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+					                       <div data-ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                            <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
 					                                    data-ng-model="device.manufacturer.lstProvince" 
 	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
-	                                    				ng-options="obj.id as obj.name for obj in lstProvinces">
+	                                    				data-ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                    				<option value="">Select Province or Territory</option>
 	                            				</select>
 					                    </div>
-					                    <div ng-show="device.manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">State</span></label>
+					                    <div data-ng-show="device.manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">State</span></label>
 					                         <select class="form-control" id="manufacturer_lstState_{{$index}}" name="manufacturer_lstState_{{$index}}"
 					                                 data-ng-model="device.manufacturer.lstState" 
 	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
-	                                    			 ng-options="obj.id as obj.name for obj in lstStates">
+	                                    			 data-ng-options="obj.id as obj.name for obj in lstStates">
 	                                    			 <option value="">Select State</option>
 	                            			 </select>
 					                    </div>
@@ -690,7 +690,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
-					                    <div ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Region</span></label>
+					                    <div data-ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Region</span></label>
 					                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" data-ng-model="device.manufacturer.region" 
 	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
 	                                     		  		          copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');" 
@@ -762,13 +762,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					                                 data-ng-model="device.manufacturer.lkpCntctCntxtId"	
 					                                 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null);
                   "				                                 
-					                                 ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
+					                                 data-ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
 					                                 <option value="">Select Yes or No</option>
 					                          </select>					                       
 					                    </div>			            	    		
 						    	</div>
 						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group" data-ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+						   			<div class="form-group" data-data-ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
 				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
 				                                data-ng-model="device.manufacturer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
@@ -794,7 +794,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
 													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Select Yes or No</option>
-													<option ng-repeat="obj in lstAvailablePurchaseInfo"
+													<option data-data-ng-repeat="obj in lstAvailablePurchaseInfo"
 														value="{{obj.id}}">{{obj.name}}</option>
 												</select>
 											</div>
@@ -802,8 +802,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									</div>
 								</div>
 								<div class="panel-body"
-									data-ng-show="device.productAvailablePurchaseInfo == 1501">
-									<div class="row" data-ng-show="{{$index}} == 0">
+									data-data-ng-show="device.productAvailablePurchaseInfo == 1501">
+									<div class="row" data-data-ng-show="{{$index}} == 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -817,13 +817,13 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
-														ng-repeat="obj in lstPurchaseSameLocationManufacturer"
+														data-ng-repeat="obj in lstPurchaseSameLocationManufacturer"
 														value="{{obj.id}}">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
 									</div>
-									<div class="row" data-ng-show="{{$index}} > 0">
+									<div class="row" data-data-ng-show="{{$index}} > 0">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label
@@ -837,7 +837,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-change="samePurchaseLocationAsPreviousProduct(device.productSamePreviousProductPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
-														ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
+														data-ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
 														value="{{obj.id}}">{{obj.name}}</option>
 												</select>
 											</div>
@@ -906,14 +906,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					                              data-ng-model="device.retailer.lstCountry" 
                                     			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.lstCountry);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                  ng-options="obj.id as obj.name for obj in lstCountries">
+                                                  data-ng-options="obj.id as obj.name for obj in lstCountries">
                                                   <option value="">Select Country</option>
 	                            		  </select>					                     
 					                </div>
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
-					                       <div ng-show="device.retailer.lstCountry=='Other'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
+					                       <div data-ng-show="device.retailer.lstCountry=='Other'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
 					                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" data-ng-model="device.retailer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry);
                                           				  copyText(device.retailer.otherCountry, 'retailer_otherCountry_{{$index}}');" 
@@ -925,19 +925,19 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                                      </div>
                                                 </div>
 					                       </div>
-					                       <div ng-show="device.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+					                       <div data-ng-show="device.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                            <select class="form-control" id="retailer_lstProvince_{{$index}}" name="retailer_lstProvince_{{$index}}"
 					                                    data-ng-model="device.retailer.lstProvince" 
 	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
-	                                    				ng-options="obj.id as obj.name for obj in lstProvinces">
+	                                    				data-ng-options="obj.id as obj.name for obj in lstProvinces">
 	                                    				<option value="">Select Province or Territory</option>
 	                            				</select>
 					                    </div>
-					                    <div ng-show="device.retailer.lstCountry=='United States'"><label for="retailer_lstState_{{$index}}"><span class="field-name">State</span></label>
+					                    <div data-ng-show="device.retailer.lstCountry=='United States'"><label for="retailer_lstState_{{$index}}"><span class="field-name">State</span></label>
 					                         <select class="form-control" id="retailer_lstState_{{$index}}" name="retailer_lstState_{{$index}}"
 					                                 data-ng-model="device.retailer.lstState" 
 	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
-	                                    			 ng-options="obj.id as obj.name for obj in lstStates">
+	                                    			 data-ng-options="obj.id as obj.name for obj in lstStates">
 	                                    			 <option value="">Select State</option>
 	                            			 </select>
 					                    </div>
@@ -969,7 +969,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									<div class="row">
 										<div class="col-md-6 pull-left">
 											<div class="form-group">
-												<div ng-show="device.retailer.lstCountry=='Other'">
+												<div data-ng-show="device.retailer.lstCountry=='Other'">
 													<label for="retailer_region_{{$index}}"><span
 														class="field-name">Region</span></label>
 													<textarea class="form-control word-wrap hidden-print"
@@ -1022,7 +1022,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 					                                data-ng-model="device.retailer.lkpCntctCntxtId"
 					                               data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate',null)"
  
-					                                ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
+					                                data-ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
 					                                <option value="">Select Yes or No</option>
 					                        </select>					                        
 					                    </div>						    		    	
@@ -1030,7 +1030,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 				            </div>
                             <div class="row">						   
 				               	 <div class="col-md-6 pull-left"> 
-						   			<div class="form-group" ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
+						   			<div class="form-group" data-ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
 						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
 				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
 				                                data-ng-model="device.retailer.reportedDate" hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
@@ -1041,14 +1041,14 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 			   	 </div>
 			   	 <div class="row">
 				   	 <div class="form-group">				   		  
-			        	  <div ng-show="{{devices.device.length > 1}}"><button type="button" ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Product # {{$index + 1}}</button></div>
+			        	  <div data-ng-show="{{devices.device.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" confirm-click="deleteDevice($index)" data-ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Product # {{$index + 1}}</button></div>
 			         </div>	 
           		</div>
           	</div>       
         </div>  
-	    <div class="row" ng-show="devices.device.length < 20">
+	    <div class="row" data-ng-show="devices.device.length < 20">
 	    	<div class="form-group">
-				<button type="button" ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" ng-click="addDevice()">Add Product</button>
+				<button type="button" data-ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" data-ng-click="addDevice()">Add Product</button>
 			</div>
 		</div>
 	</div>
