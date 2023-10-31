@@ -1217,8 +1217,81 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
       	event.preventDefault();
 
     };
+
     //----------------------------END OF IMPORT/EXPORT FUNCTIONS---------------------------------------------------------------------------
 }]);
+//-----------------------RADAR-3313-----------------------
+
+function validateConcentrationLimits() {
+	var language = $( "html" ).attr("lang");
+	var minMsgEn="Invalid upper concentration value(s). The total upper concentration for all the entered ingredients must be >=100%.";
+	var minMsgFr="Valeur(s) supérieure(s) de concentration non valide(s). La concentration supérieure totale pour tous les ingrédients saisis doit être >=100%.";
+	var minMsg="";
+
+	var maxMsgEn="Invalid lower concentration value(s). The total lower concentration for all the entered ingredients must be <=100%.";
+	var maxMsgFr="Valeur(s) baisser(s) de concentration non valide(s). La concentration baissers totale pour tous les ingrédients saisis doit être <=100%.";
+	var maxMsg="";
+		
+	if(language=="en")
+	{	
+		minMsg=minMsgEn;
+		maxMsg=maxMsgEn;
+	}
+	else if(language=="fr")
+	{
+		minMsg=minMsgFr;
+		maxMsg=MaxMsgFr;
+	}		
+			
+	$.validator.addMethod("minValue100", function(value, element) {	
+	var totalSum = 0;
+	var upperLimits = $('.upperLimit_validation');
+	upperLimits.each(function(){
+		var valueTmpMin="";
+		if(language=="fr")
+		{
+			valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+		}
+		else if(language=="en")
+		{
+			valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+		}
+		totalSum += parseFloat(valueTmpMin) || 0;
+	});				
+		return totalSum >= 100; 
+	}, minMsg);
+
+	$.validator.addMethod("maxValue100", function(value, element) {	
+	var totalSum = 0;
+	var lowerLimits = $('.lowerLimit_validation');
+
+	lowerLimits.each(function(){
+		var valueTmpMax="";
+		if(language=="fr")
+		{
+			valueTmpMax=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+			valueTmpMax=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+		}
+			totalSum += parseFloat(valueTmpMax) || 0;
+	});				
+	 return totalSum <= 100; 
+	}, maxMsg);
+				
+					
+	$(".limitLowerErrorValidation").each(function () {
+		$(this).rules('add', {				
+			maxValue100:true,
+		});
+	});
+	$(".limitUpperErrorValidation").each(function () {
+		$(this).rules('add', {				
+			minValue100:true,			
+		});
+	});
+}
 
 window.onbeforeunload = function (event) {
     var message = 'Sure you want to leave?';
