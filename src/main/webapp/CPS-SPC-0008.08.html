@@ -884,6 +884,12 @@ $(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
 	    min: $.validator.format( "Une des personne-ressource de la section 3 ou 4 doit être située au Canada." )
 	});
 });
+$(document).ready(function(){
+	var language = $( "html" ).attr("lang");
+	$('#submitForm').on("click",function(event){
+		validateConcentrationLimits();
+	});
+});
 </script>
 <!--<![endif]-->
 <!--[if lt IE 9]>
