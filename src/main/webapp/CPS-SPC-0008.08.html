@@ -692,6 +692,20 @@
 		</div>     
 	  	<div id="ingredient">   		
 	   		  <h2>Ingrédients - Section 5</h2>
+					<div class="row">
+						<div class="col-md-12 pull-left">
+							<label for="limitUpperError"><span class="field-name"></span></label>
+							<input class="limitUpperErrorValidation"
+								style="visibility: hidden;" type="text"
+								id="limitUpperError" name="limitUpperError"
+								ng-model="limitUpperError" />
+							<label for="limitLowerError"><span class="field-name"></span></label>
+							<input class="limitLowerErrorValidation"
+								style="visibility: hidden;" type="text"
+								id="limitLowerError" name="limitLowerError"
+								ng-model="limitLowerError" />
+						</div>
+					</div>
 	   			<p>Indiquez un ingrédient par ligne en utilisant la Nomenclature
 					internationale des ingrédients cosmétiques (<abbr title="International Nomenclature of Cosmetic Ingredients">INCI</abbr>) 
 					dans la mesure du possible. Cliquez sur le bouton « Rechercher l’ingrédient » pour
