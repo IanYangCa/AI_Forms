@@ -1240,7 +1240,7 @@ function validateConcentrationLimits() {
 	else if(language=="fr")
 	{
 		minMsg=minMsgFr;
-		maxMsg=MaxMsgFr;
+		maxMsg=maxMsgFr;
 	}		
 			
 	$.validator.addMethod("minValue100", function(value, element) {	
