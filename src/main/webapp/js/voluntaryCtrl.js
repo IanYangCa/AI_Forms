@@ -536,7 +536,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };    
 
 	$scope.sameManufacturerQuestion = function(event, index){
-
 		if (event == 1501 && index > 0){
 			var previousManufacturer = $scope.devices.device[index - 1].manufacturer;
 			$scope.devices.device[index].manufacturer = angular.copy(previousManufacturer);
@@ -549,7 +548,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	};
 
 	$scope.samePurchaseLocationAsManufacturer = function(event, index){
-
 		if (event == 1501){
 			var manufacturerInfo = $scope.devices.device[index].manufacturer;
 			$scope.devices.device[index].retailer = angular.copy(manufacturerInfo);
@@ -562,7 +560,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	};
 
 	$scope.samePurchaseLocationAsPreviousProduct = function(event, index){
-
 		if (event == 1501){
 			var previousRetailer = $scope.devices.device[index - 1].retailer;
 			$scope.devices.device[index].retailer = angular.copy(previousRetailer);
