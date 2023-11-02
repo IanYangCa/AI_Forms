@@ -569,9 +569,11 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
 													data-ng-model="device.availableProductInfo"
-													 data-ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfo"
 													required>
 													<option value="">Select Yes or No</option>
+													<option data-ng-repeat="obj in lstAvailableManufacturerInfo"
+														value="{{obj.id}}" data-ng-selected="obj.id == device.availableProductInfo">{{obj.name}}</option>
+												</select>
 												</select>
 											</div>
 										</div>
@@ -590,9 +592,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													name="device_productSameManufacturer_{{$index}}"
 													data-ng-model="device.productSameManufacturer"
 													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})"
-													data-ng-options="obj.id as obj.name for obj in lstProductSameManufacturer"
 													>
 													<option value="">Select Yes or No</option>
+													<option data-ng-repeat="obj in lstProductSameManufacturer"
+														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -672,7 +675,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
                                                      </div>
                                                 </div>	
 					                       </div>
-					                       <div data-data-ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+					                       <div data-ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                            <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
 					                                    data-ng-model="device.manufacturer.lstProvince" 
 	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
@@ -796,10 +799,10 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													class="form-control"
 													id="retailer_productAvailablePurchaseInfo_{{$index}}"
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
-													data-ng-model="device.productAvailablePurchaseInfo"
-													data-ng-options="obj.id as obj.name for obj in lstAvailablePurchaseInfo"
-													>
+													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Select Yes or No</option>
+													<option data-ng-repeat="obj in lstAvailablePurchaseInfo"
+														value="{{obj.id}}" data-ng-selected="obj.id == device.productAvailablePurchaseInfo">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -821,6 +824,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})"
 													data-ng-options="obj.id as obj.name for obj in lstPurchaseSameLocationManufacturer">
 													<option value="">Select Yes or No</option>
+													<option
+														data-ng-repeat="obj in lstPurchaseSameLocationManufacturer"
+														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturerPurchaseLocation">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -839,6 +845,9 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-change="samePurchaseLocationAsPreviousProduct(device.productSamePreviousProductPurchaseLocation, {{$index}})"
 													data-ng-options="obj.id as obj.name for obj in lstPurchaseSameLocationPreviousProduct">>
 													<option value="">Select Yes or No</option>
+													<option
+														data-ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
+														value="{{obj.id}}" data-ng-selected="obj.id == device.productSamePreviousProductPurchaseLocation">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
