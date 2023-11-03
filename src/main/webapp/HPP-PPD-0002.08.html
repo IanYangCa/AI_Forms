@@ -101,11 +101,11 @@
 			</p>
 			<h2>&Eacute;nonc&eacute; de confidentialit&eacute;</h2>
 			<p>
-				<small>Un fournisseur ou un employeur souhaitant être soustrait de l‘obligation de divulguer des renseignements commerciaux confidentiels (RCC) conformément à la (LCRMD) doit fournir les renseignements exigés par le formulaire ci-dessous. Les informations sont recueillies dans le but d‘évaluer et d‘atténuer les risques pour la santé humaine ou la sécurité liés aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d‘application de la loi.</small> 
+				<small><i>Un fournisseur ou un employeur souhaitant être soustrait de l‘obligation de divulguer des renseignements commerciaux confidentiels (RCC) conformément à la (LCRMD) doit fournir les renseignements exigés par le formulaire ci-dessous. Les informations sont recueillies dans le but d‘évaluer et d‘atténuer les risques pour la santé humaine ou la sécurité liés aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d‘application de la loi.</i></small> 
 			</p>
-			<p><small>Une partie de l‘information à fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des renseignements personnels. Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis en vertu de la Loi sur le ministère de la Santé aux fins de l‘exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small>
+			<p><small><i>Une partie de l‘information à fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des renseignements personnels. Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis en vertu de la Loi sur le ministère de la Santé aux fins de l‘exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des tendances à cet égard.</i></small>
 			</p>
-			<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la Loi sur la protection des renseignements personnels qui autorise la communication de tels renseignements dans certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier.
+			<p><small><i>Les renseignements personnels que vous présentez sont protégés en vertu de la Loi sur la protection des renseignements personnels qui autorise la communication de tels renseignements dans certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier.</i>
 				</small>
 			</p>
 			<!-- 
@@ -120,7 +120,7 @@
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
 				</li>
-				<li>For each product you are submitting, you will be asked to indicate which version of the Hazardous Products Regulations (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
+				<>For each product you are submitting, you will be asked to indicate which version of the <i>Hazardous Products Regulations</i> (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
 				</li>
 			</ol>
 			</div>
@@ -896,7 +896,7 @@
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															checked
 														 >
-														Former HPR
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Former HPR</a>
 													</label>
 													<label for="claim_former_hpr_{{$index}}" data-ng-if="claim.lkpHPRId != '679954'">
 														<input type="radio"
@@ -906,7 +906,7 @@
 															value="679954"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 														 >
-														Former HPR
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Former HPR</a>
 													</label>
 													</div>
 													<div class="col-md-12" style="line-height:23px;">
@@ -918,7 +918,7 @@
 															value="679955" checked
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														Amended HPR
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
 													</label>
 													<label for="claim_amendedHPR_{{$index}}"  data-ng-if="claim.lkpHPRId != '679955'">
 														<input type="radio"
@@ -928,7 +928,7 @@
 															value="679955"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														Amended HPR
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
 													</label>
 													</div>
 												</fieldset>
@@ -1467,8 +1467,9 @@
 																	<li>Veuillez entrer les valeurs de concentration selon l'une des options suivantes :
 																	</li>
 																	<ol style="list-style-type: circle;">
-																	<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale</li>
-																	<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur</li>
+																	<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale;</li>
+																	ou
+																	<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
 																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS</li>
 																</ol>
@@ -1523,10 +1524,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="! showHideLabel('nominal', $parent.$index, $index)">
+																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="ingredient.range || ! showHideLabel('nominal', $parent.$index, $index)">
 																		<span class="field-name">Concentration nominale</span> % (nombre entre 0 et 100)
 																	</label>
-																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="showHideLabel('nominal', $parent.$index, $index)">
+																	<label for="ingredient_nominallimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="ingredient.range && showHideLabel('nominal', $parent.$index, $index)">
 																		<span class="field-name">Concentration nominale</span> % (nombre entre 0 et 100)
 																		<strong class="required">(obligatoire)</strong>
 																	</label>

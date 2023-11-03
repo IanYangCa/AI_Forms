@@ -103,11 +103,11 @@
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
+				<p><small><i>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</i></small>
 				</p>
-				<p> <small>Some of the information required may be personal information as that term is defined under the Privacy Act. The personal information requested in this submission is collected under the authority of the Department of Health Act for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
+				<p> <small><i></i>Some of the information required may be personal information as that term is defined under the Privacy Act. The personal information requested in this submission is collected under the authority of the Department of Health Act for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</i></small>
 				</p>
-				<p><small>Personal information that you provide is protected under the provisions of the Privacy Act which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives you the right to access and/or to correct your personal information.</small>
+				<p><small><i>Personal information that you provide is protected under the provisions of the Privacy Act which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives you the right to access and/or to correct your personal information.</i></small>
 				</p>
 				
 			</p>
@@ -123,7 +123,7 @@
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
 				</li>
-				<li>For each product you are submitting, you will be asked to indicate which version of the Hazardous Products Regulations (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
+				<li>For each product you are submitting, you will be asked to indicate which version of the <i>Hazardous Products Regulations</i> (HPR) the SDS and/or label aligns with. If you transition to using an SDS and/or label that aligns with the <a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/">amended HPR</a> after you have submitted your application, please notify Health Canada and provide us with a copy of your updated SDS and/or label. Please consult our <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">WHMIS webpage on the HPR amendments and transition period.</a>
 				</li>
 			</ol>
 			</div>
@@ -263,14 +263,6 @@
 				</div>
 		        <div class="row">
 		            <div class="col-md-6 pull-left">
-		                <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
-		                     <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" data-ng-model="submitter.lkpContactContextId" required>
-		                             <option value="">Select who you are</option>
-		                             <option data-ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
-		                     </select>
-		                </div>
-		            </div>
-		            <div class="col-md-6 pull-right">
 		                <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
 		                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
 		                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
@@ -282,9 +274,7 @@
 		                   	 </div>
 		                </div>
 		            </div>
-		        </div>
-				<div class="row">
-					<div class="col-md-6 pull-left">
+					<div class="col-md-6 pull-right">
 						<div class="form-group">
 							<label for="submitter_personName" class="required"> 
 								<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
@@ -520,7 +510,7 @@
 						onclick="return false;" 
 						data-ng-disabled="isAutoFill"
 						aria-controls="mid-screen" class="btn btn-lg btn-primary pull-left" role="button">
-							Another Supplier/Employer 
+							Add Another Supplier/Employer 
 					</button>
 					<br/><br/><br/>
 					</div>
@@ -561,8 +551,7 @@
 					<div class="col-md-6 pull-left">
 						<div class="form-group">
 							<label for="submission_isThirdParty" class="required">
-							<span class="field-name">Will the claim be managed by a third
-									party agent authorised to act on the submitter’s behalf ?</span>
+							<span class="field-name">Will the claim be managed by a third-party agent authorised to act on the submitter’s behalf ?</span>
 									<strong class="required">(required)</strong></label>
 							<select class="form-control" id="submission_isThirdParty" required size="1"
 								name="submission_isThirdParty" data-ng-model="submission.isThirdParty">
@@ -924,7 +913,7 @@
 					 							<fieldset class="chkbxrdio-grp">
 													<legend class="required"><span class="field-name ">The product SDS and/or label aligns with requirements of the: </span><strong class="required">(required)</strong></legend> 								
 													<div class="col-md-12" style="line-height:23px;">
-													<label for="claim_former_hpr_{{$index}}" data-ng-if="claim.lkpHPRId == '679954'">
+													<label data-ng-if="claim.lkpHPRId == '679954'">
 														<input type="radio"
 															name="claim_hpr_{{$index}}" required
 															id="claim_former_hpr_{{$index}}"
@@ -933,9 +922,9 @@
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															checked
 														 >
-														Former HPR
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a> 
 													</label>
-													<label for="claim_former_hpr_{{$index}}" data-ng-if="claim.lkpHPRId != '679954'">
+													<label data-ng-if="claim.lkpHPRId != '679954'">
 														<input type="radio"
 															name="claim_hpr_{{$index}}" required
 															id="claim_former_hpr_{{$index}}"
@@ -943,11 +932,11 @@
 															value="679954"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 														 >
-														Former HPR
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a>
 													</label>
 													</div>
 													<div class="col-md-12" style="line-height:23px;">
-													<label for="claim_amendedHPR_{{$index}}"  data-ng-if="claim.lkpHPRId == '679955'">
+													<label data-ng-if="claim.lkpHPRId == '679955'">
 														<input type="radio"
 															name="claim_hpr_{{$index}}" required
 															id="claim_amendedHPR_{{$index}}"
@@ -955,9 +944,9 @@
 															value="679955" checked
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														Amended HPR
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
 													</label>
-													<label for="claim_amendedHPR_{{$index}}"  data-ng-if="claim.lkpHPRId != '679955'">
+													<label data-ng-if="claim.lkpHPRId != '679955'">
 														<input type="radio"
 															name="claim_hpr_{{$index}}" required
 															id="claim_amendedHPR_{{$index}}"
@@ -965,7 +954,7 @@
 															value="679955"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														Amended HPR
+														<a href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2015-17/" target="_blank">Amended HPR</a>
 													</label>
 													</div>
 												</fieldset>
@@ -1489,11 +1478,12 @@
 																	<li>Please enter concentration values according to one of the following options:
 																	</li>
 																	<ol style="list-style-type: circle;">
-																		<li>The exact concentration value, entered in the nominal concentration % field</li>
+																		<li>The exact concentration value, entered in the nominal concentration % field;</li>
+																		or
 																		<li>The actual concentration range, entered in the lower concentration % field and the upper concentration % field</li>
 																	</ol>
 																	
-																	<li>The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS</li>
+																	<li>The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS.</li>
 																</ol>
 															</div>
 														</div>
