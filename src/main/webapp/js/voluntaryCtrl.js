@@ -245,7 +245,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	
 	 //----------------------------START OF LIST------------------------------------------------------------------------------
-     
   	     
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
@@ -295,10 +294,10 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "542409", "name": "Adultérés"},        
         {"id": "542412", "name": "Contaminé"},
         {"id": "542416", "name": "Produit périmé"},
-        {"id": "682152", "name": "Ineffective FR"},
+        {"id": "682152", "name": "Inefficace"},
         {"id": "542414", "name": "Cas de non-conformit"},
-        {"id": "682484", "name": "Counterfeit FR"},
-		{"id": "682513", "name": "Tampered FR"},
+        {"id": "682484", "name": "Contrefaire"},
+		{"id": "682513", "name": "Trafiqué"},
      ];
     
      $scope.lstProductType= [     
@@ -539,11 +538,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if (event == 1501 && index > 0){
 			var previousManufacturer = $scope.devices.device[index - 1].manufacturer;
 			$scope.devices.device[index].manufacturer = angular.copy(previousManufacturer);
-			$scope.devices.device[index].manufacturer.lkpContactContextId = 51751;
 
 		}else if(event == 1502){
 			delete $scope.devices.device[index].manufacturer;
-			$scope.devices.device[index].manufacturer.lkpContactContextId = 51751;
 		}
 	};
 
@@ -551,11 +548,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if (event == 1501){
 			var manufacturerInfo = $scope.devices.device[index].manufacturer;
 			$scope.devices.device[index].retailer = angular.copy(manufacturerInfo);
-			$scope.devices.device[index].retailer.lkpContactContextId = 51747;
-
 		}else if(event == 1502 || event == 1503){
 			delete $scope.devices.device[index].retailer;
-			$scope.devices.device[index].retailer.lkpContactContextId = 51747;
 		}
 	};
 
@@ -563,11 +557,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		if (event == 1501){
 			var previousRetailer = $scope.devices.device[index - 1].retailer;
 			$scope.devices.device[index].retailer = angular.copy(previousRetailer);
-			$scope.devices.device[index].retailer.lkpContactContextId = 51747;
-
 		}else if(event == 1502){
 			delete $scope.devices.device[index].retailer;
-			$scope.devices.device[index].retailer.lkpContactContextId = 51747;
 		}
 	};
          
@@ -724,7 +715,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
 
     $scope.importFormData = function() {     	
-     	commonCtrlMethods.formDataImport($scope);         
+     	commonCtrlMethods.formDataImport($scope); 
+		delete $scope.report['caseNo'];      
     };
      
     $scope.exportModel = function () {

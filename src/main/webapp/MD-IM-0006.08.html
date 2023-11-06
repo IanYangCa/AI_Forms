@@ -71,7 +71,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 <main role="main" property="mainContentOfPage" class="container">
   <h1 property="name" id="wb-cont">Formulaire de plainte d'un produit de santé (FRM-0317)</h1>
 		<!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
-		<div class="wb-frmvld" common-message-display set-text-vol>
+		<div class="wb-frmvld" data-common-message-display data-set-text-vol>
 			<form role="form" name="hcform" action="#" method="post" id="hcform"
 				enctype="multipart/form-data" accept-charset="UTF-8"
 				autocomplete="off" novalidate data-ng-submit="submitForm()">
@@ -126,7 +126,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										l’organisation (nom légal complet sans abbreviations), le cas
 										échéant</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_organizationName"
+									data-msd-elastic id="submitter_organizationName"
 									name="submitter_organizationName"
 									data-ng-model="submitter.organizationName"
 									placeholder="Nom de l'entreprise" rows="1" cols="60"
@@ -147,7 +147,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								<label for="submitter_personName"><span
 									class="field-name">Nom (prénom et nom)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_personName"
+									data-msd-elastic id="submitter_personName"
 									name="submitter_personName" data-ng-model="submitter.personName"
 									placeholder="Nom" rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(submitter.personName, 'submitter_personName')">
@@ -161,7 +161,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
               </div>
               <div class="col-md-6 pull-right">
                    <div class="form-group"><label for="submitter_city"><span class="field-name">Ville</span></label>
-                        <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_city" name="submitter_city" 
+                        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_city" name="submitter_city" 
                                data-ng-model="submitter.city" placeholder="Ville" rows="1" cols="60" maxlength="50"
                                data-ng-change="copyText(submitter.city, 'submitter_city')">
                         </textarea>
@@ -181,7 +181,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_lstCountry"><span class="field-name"> Pays</span></label>
+                   <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
                          <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" data-ng-model="submitter.lstCountry" 
                                  data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
@@ -191,44 +191,61 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                    </div>
               </div>          
         </div>
-        <div class="row">            
-             <div class="col-md-6 pull-left">
-                 <div class="form-group">
-                      <div data-ng-show="submitter.lstCountry=='Canada'"><label for="submitter_lstProvince"><span class="field-name">Province</span></label>
-	                       <select class="form-control" id="submitter_lstProvince" name="submitter_lstProvince" data-ng-model="submitter.lstProvince" 
-	                                data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez une province ou un territoire</option>
-	                                <option data-ng-repeat="obj in lstProvincesF" value="{{obj.id}}">{{obj.name}}</option>
-	                        </select>
-	                  </div>
-	                  <div data-ng-show="submitter.lstCountry=='États-Unis'"><label for="submitter_lstState"><span class="field-name">État</span></label>
-	                       <select class="form-control" id="submitter_lstState" name="submitter_lstState" data-ng-model="submitter.lstState" 
-	                               data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
-	                                <option value="">Sélectionnez un état</option>
-	                                <option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
-	                       </select>	                      
-	                  </div>
-                      <div data-ng-show="submitter.lstCountry=='Autre'"><label for="submitter_otherCountry"><span class="field-name">Autre pays</span></label>
-                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_otherCountry" name="submitter_otherCountry" data-ng-model="submitter.otherCountry" 
-                                      data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
-                                                copyText(submitter.otherCountry, 'submitter_otherCountry');"    
-                                     placeholder="Pays" rows="1" cols="60" maxlength="50">
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<div data-ng-show="submitter.lstCountry=='Canada'">
+									<label for="submitter_lstProvince"><span
+										class="field-name">Province</span></label> <select
+										class="form-control" id="submitter_lstProvince"
+										name="submitter_lstProvince"
+										data-ng-model="submitter.lstProvince"
+										data-ng-change="populateObjectProperty('submitter.lstProvince', 'submitter.provinceRegion')">
+										<option value="">Sélectionnez une province ou un
+											territoire</option>
+										<option data-ng-repeat="obj in lstProvincesF"
+											value="{{obj.id}}">{{obj.name}}</option>
+									</select>
+								</div>
+								<div data-ng-show="submitter.lstCountry=='États-Unis'">
+									<label for="submitter_lstState"><span
+										class="field-name">État</span></label> <select class="form-control"
+										id="submitter_lstState" name="submitter_lstState"
+										data-ng-model="submitter.lstState"
+										data-ng-change="populateObjectProperty('submitter.lstState', 'submitter.provinceRegion')">
+										<option value="">Sélectionnez un état</option>
+										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
+									</select>
+								</div>
+								<div data-ng-show="submitter.lstCountry=='Autre'">
+									<label for="submitter_otherCountry"><span
+										class="field-name">Autre pays</span></label>
+									<textarea class="form-control word-wrap hidden-print"
+										data-msd-elastic id="submitter_otherCountry"
+										name="submitter_otherCountry"
+										data-ng-model="submitter.otherCountry"
+										data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
+                                                copyText(submitter.otherCountry, 'submitter_otherCountry');"
+										placeholder="Pays" rows="1" cols="60" maxlength="50">
                            </textarea>
-                           <div class="panel panel-default visible-print">
-                              	<div class="panel-body">
-                                    <p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
-                              	</div>
-                           </div>                                 
-                      </div>
-                 </div>
-             </div>            
-             <div class="col-md-6 pull-right">
-                  <div class="form-group">                    
-                       <div data-ng-show="submitter.lstCountry=='Autre'"><label for="submitter_region"><span class="field-name">Région</span></label>
-                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_region" name="submitter_region" data-ng-model="submitter.region" 
-                                      data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
-                                                copyText(submitter.region, 'submitter_region');" 
-                                      placeholder="Région" rows="1" cols="60" maxlength="50">
+									<div class="panel panel-default visible-print">
+										<div class="panel-body">
+											<p id="submitter_otherCountry_txt" class="visible-print">{{submitter.otherCountry}}</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<div data-ng-show="submitter.lstCountry=='Autre'">
+									<label for="submitter_region"><span class="field-name">Région</span></label>
+									<textarea class="form-control word-wrap hidden-print"
+										data-msd-elastic id="submitter_region" name="submitter_region"
+										data-ng-model="submitter.region"
+										data-ng-change="populateObjectProperty('submitter.region', 'submitter.provinceRegion'); 
+                                                copyText(submitter.region, 'submitter_region');"
+										placeholder="Région" rows="1" cols="60" maxlength="50">
                             </textarea>
 									<div class="panel panel-default visible-print">
 										<div class="panel-body">
@@ -245,7 +262,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								<label for="submitter_address"><span class="field-name">Adresse
 										(numéro et rue) </span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="submitter_address" name="submitter_address"
+									data-msd-elastic id="submitter_address" name="submitter_address"
 									data-ng-model="submitter.address" placeholder="Adresse" rows="1"
 									cols="60" maxlength="100"
 									data-ng-change="copyText(submitter.address, 'submitter_address')">
@@ -261,7 +278,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
          <div class="row">
               <div class="col-md-6 pull-left">
                    <div class="form-group"><label for="submitter_email"><span class="field-name">Courriel</span></label>
-                        <textarea class="form-control word-wrap hidden-print emailValidation" msd-elastic id="submitter_email" name="submitter_email" 
+                        <textarea class="form-control word-wrap hidden-print emailValidation" data-msd-elastic id="submitter_email" name="submitter_email" 
                                  data-ng-model="submitter.email" required placeholder="courriel@exemple.com" maxlength="50"
                                  data-ng-change="copyText(submitter.email, 'submitter_email')">
                          </textarea>
@@ -340,7 +357,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									data-ng-model="incident.lktProductQualityTypeId" required>
 									<option value="">Qualité du produit type</option>
 									<option data-ng-repeat="obj in lstProductQualityTypeF"
-										value="{{obj.id}}">{{obj.name}}</option>
+										value="{{obj.id}}"
+										data-ng-selected="obj.id == incident.lktProductQualityTypeId">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
@@ -381,7 +399,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						<div class="col-lg-9 pull-left">
 	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date de l'incident </span><span class="datepicker-format">(<abbr title="Les quatres chiffres de l'année, tiret, les deux chiffres du mois, tiret, les deux chiffres du jour">AAAA-MM-JJ</abbr>)</span></label>
 	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                               data-ng-model="incident.incidentOccuredDate" hcform-datepicker type="date"    data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
+	                               data-ng-model="incident.incidentOccuredDate" data-hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>
 							</div>
 						</div>
 					</div>
@@ -400,7 +418,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									<small>Caractères restants : <span>{{2000-incident.incidentDescription.length}}</span></small>
 								</div>
 								<textarea class="form-control word-wrap hidden-print"
-									msd-elastic id="incident_incidentDescription"
+									data-msd-elastic id="incident_incidentDescription"
 									name="incident_incidentDescription"
 									data-ng-model="incident.incidentDescription" data-ng-trim="false"
 									required placeholder="Description de l'incident"
@@ -431,7 +449,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                      </div>
                      <div class="col-md-6 pull-right">
 	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Nom du produit</span> <strong class="required">(obligatoire)</strong></label>)</strong></label>
-	                           <textarea class="form-control word-wrap hidden-print" msd-elastic id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" 
+	                           <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" 
 	                                    data-ng-model="device.productBrandName" required placeholder="Nom du produit" rows="1" cols="60" maxlength="100"
 	                                    data-ng-change="copyText(device.productBrandName, 'device_productBrandName_{{$index}}')">
 	                           </textarea>
@@ -470,7 +488,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 									</div>
 								</div>
 								<div class="col-md-6 pull-right"
-									 data-ng-show="incident.lkpReportedInjuryDeathFlgId == 1501">
+									 data-ng-show="device.isProductAuthorized == 1501">
 									<div class="form-group">
 										<label for="device_productLicenseNumber_{{$index}}"><span
 											class="field-name">Numéro d’autorisation du produit
@@ -491,7 +509,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										<label for="device_dateCode_{{$index}}"><span
 											class="field-name">Date d'expiration</span></label>
 										<textarea class="form-control word-wrap hidden-print"
-											msd-elastic id="device_dateCode_{{$index}}"
+											data-msd-elastic id="device_dateCode_{{$index}}"
 											name="device_dateCode_{{$index}}" data-ng-model="device.dateCode"
 											placeholder="Date d'expiration" rows="1" cols="60"
 											maxlength="50"
@@ -534,8 +552,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											id="device_availableForEvaluationFlg_{{$index}}"
 											name="device_availableForEvaluationFlg_{{$index}}"
 											data-ng-model="device.availableForEvaluationFlg"
+											required
 											data-ng-options="obj.id as obj.name for obj in lstAvailableEvaluationF | filter: { name: '!Inconnu'}">
-											required>
 											<option value="">Sélectionnez oui ou non</option>
 										</select>
 									</div>
@@ -558,10 +576,12 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="form-control"
 													id="manufacturer_availableProductInfo_{{$index}}"
 													name="manufacturer_availableProductInfo_{{$index}}"
-													data-ng-model="device.availableProductInfo"
-													data-ng-options="obj.id as obj.name for obj in lstAvailableManufacturerInfoF"
-													required>
+													data-ng-model="device.availableProductInfo" required>
 													<option value="">Sélectionnez oui ou non</option>
+													<option
+														data-ng-repeat="obj in lstAvailableManufacturerInfoF"
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.availableProductInfo">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -582,7 +602,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})">
 													<option value="">Sélectionnez oui ou non</option>
 													<option data-ng-repeat="obj in lstProductSameManufacturerF"
-														value="{{obj.id}}">{{obj.name}}</option>
+														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -594,7 +614,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="field-name">Nom de l'entreprise (dénomination
 														sociale officielle - pas d'abréviations) </span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="manufacturer_organizationName_{{$index}}"
+													data-msd-elastic id="manufacturer_organizationName_{{$index}}"
 													name="manufacturer_organizationName_{{$index}}"
 													data-ng-model="device.manufacturer.organizationName"
 													placeholder="Nom de l'entreprise" rows="1" cols="60"
@@ -610,7 +630,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								</div>
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="manufacturer_address_{{$index}}"><span class="field-name">Adresse (numéro et rue)</span></label>					                      
-					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_address_{{$index}}" name="manufacturer_address_{{$index}}" 
+					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_address_{{$index}}" name="manufacturer_address_{{$index}}" 
 					                             data-ng-model="device.manufacturer.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"
 					                             data-ng-change="copyText(device.manufacturer.address, 'manufacturer_address_{{$index}}')">
 					                      </textarea>
@@ -625,7 +645,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="manufacturer_city_{{$index}}"><span class="field-name">Ville</span></label>
-					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_city_{{$index}}" name="manufacturer_city_{{$index}}" 
+					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_city_{{$index}}" name="manufacturer_city_{{$index}}" 
 					                             data-ng-model="device.manufacturer.city" placeholder="Ville" rows="1" cols="60" maxlength="50"
 					                             data-ng-change="copyText(device.manufacturer.city, 'manufacturer_city_{{$index}}')">
 					                      </textarea>
@@ -658,7 +678,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
 					                       <div data-ng-show="device.manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
-					                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" data-ng-model="device.manufacturer.otherCountry" 
+					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" data-ng-model="device.manufacturer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);                                          				  
 				                                                    copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');"
                                           				  placeholder="Pays" rows="1" cols="60" maxlength="50">
@@ -692,7 +712,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
 					                    <div data-ng-show="device.manufacturer.lstCountry=='Autre'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Région</span></label>
-					                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" data-ng-model="device.manufacturer.region" 
+					                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" data-ng-model="device.manufacturer.region" 
 	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
 	                                     		  		          copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');" 
 	                                      		  		placeholder="Région" rows="1" cols="60" maxlength="50">
@@ -712,7 +732,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												<label for="manufacturer_website_{{$index}}"><span
 													class="field-name">Le site web</span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="manufacturer_website_{{$index}}"
+													data-msd-elastic id="manufacturer_website_{{$index}}"
 													name="manufacturer_website_{{$index}}"
 													data-ng-model="device.manufacturer.website"
 													placeholder="Website Address" rows="1" cols="60"
@@ -735,7 +755,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="field-name">Courriel</span><br></label>
 												<textarea
 													class="form-control word-wrap hidden-print emailValidation"
-													msd-elastic id="manufacturer_email_{{$index}}"
+													data-msd-elastic id="manufacturer_email_{{$index}}"
 													name="manufacturer_email_{{$index}}"
 													data-ng-model="device.manufacturer.email"
 													placeholder="courriel@exemple.com" rows="1" cols="60"
@@ -802,7 +822,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Sélectionnez oui ou non</option>
 													<option data-ng-repeat="obj in lstAvailablePurchaseInfoF"
-														value="{{obj.id}}">{{obj.name}}</option>
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.productAvailablePurchaseInfo">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -825,7 +846,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													<option value="">Sélectionnez oui ou non</option>
 													<option
 														data-ng-repeat="obj in lstPurchaseSameLocationManufacturerF"
-														value="{{obj.id}}">{{obj.name}}</option>
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.productSameManufacturerPurchaseLocation">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -845,7 +867,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													<option value="">Sélectionnez oui ou non</option>
 													<option
 														data-ng-repeat="obj in lstPurchaseSameLocationPreviousProductF"
-														value="{{obj.id}}">{{obj.name}}</option>
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.productSamePreviousProductPurchaseLocation">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -857,7 +880,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="field-name">Nom de l'entreprise (dénomination
 														sociale officielle - pas d'abréviations)</span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="retailer_organizationName_{{$index}}"
+													data-msd-elastic id="retailer_organizationName_{{$index}}"
 													name="retailer_organizationName_{{$index}}"
 													data-ng-model="device.retailer.organizationName"
 													placeholder="Nom de l'entreprise" rows="1" cols="60"
@@ -873,7 +896,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 								</div>
 								<div class="col-md-6 pull-right"> 
 									 <div class="form-group"><label for="retailer_address_{{$index}}"><span class="field-name">Adresse (numéro et rue)</span></label>					                      
-					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="retailer_address_{{$index}}" name="retailer_address_{{$index}}" 
+					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_address_{{$index}}" name="retailer_address_{{$index}}" 
 					                             data-ng-model="device.retailer.address" placeholder="Adresse" rows="1" cols="60" maxlength="100"
 					                             data-ng-change="copyText(device.retailer.address, 'retailer_address_{{$index}}')">
 					                      </textarea>
@@ -888,7 +911,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						   <div class="row">
 					            <div class="col-md-6 pull-left">
 					                 <div class="form-group"><label for="retailer_city_{{$index}}"><span class="field-name">Ville</span></label>
-					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="retailer_city_{{$index}}" name="retailer_city_{{$index}}" 
+					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_city_{{$index}}" name="retailer_city_{{$index}}" 
 					                             data-ng-model="device.retailer.city" placeholder="Ville" rows="1" cols="60" maxlength="50"
 					                             data-ng-change="copyText(device.retailer.city, 'retailer_city_{{$index}}')">
 					                      </textarea>
@@ -921,7 +944,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
 					                       <div data-ng-show="device.retailer.lstCountry=='Autre'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
-					                            <textarea class="form-control word-wrap hidden-print" msd-elastic id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" data-ng-model="device.retailer.otherCountry" 
+					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" data-ng-model="device.retailer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry);
                                           				  copyText(device.retailer.otherCountry, 'retailer_otherCountry_{{$index}}');"
                                           				  placeholder="Pays" rows="1" cols="60" maxlength="50">
@@ -955,7 +978,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
 					                    <div data-ng-show="device.retailer.lstCountry=='Autre'"><label for="retailer_region_{{$index}}"><span class="field-name">Région</span></label>
-					                         <textarea class="form-control word-wrap hidden-print" msd-elastic id="retailer_region_{{$index}}" name="retailer_region_{{$index}}" data-ng-model="device.retailer.region" 
+					                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_region_{{$index}}" name="retailer_region_{{$index}}" data-ng-model="device.retailer.region" 
 	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.region);
 	                                     		  		          copyText(device.retailer.region, 'retailer_region_{{$index}}');"  
 	                                      		  		placeholder="Région" rows="1" cols="60" maxlength="50">
@@ -975,7 +998,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 												<label for="retailer_website_{{$index}}"><span
 													class="field-name">Le site web</span></label>
 												<textarea class="form-control word-wrap hidden-print"
-													msd-elastic id="retailer_website_{{$index}}"
+													data-msd-elastic id="retailer_website_{{$index}}"
 													name="retailer_website_{{$index}}"
 													data-ng-model="device.retailer.website"
 													placeholder="Website Address" rows="1" cols="60"
@@ -998,7 +1021,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													class="field-name">Courriel</span><br></label>
 												<textarea
 													class="form-control word-wrap hidden-print emailValidation"
-													msd-elastic id="retailer_email_{{$index}}"
+													data-msd-elastic id="retailer_email_{{$index}}"
 													name="retailer_email_{{$index}}"
 													data-ng-model="device.retailer.email"
 													placeholder="courriel@exemple.com" rows="1" cols="60"
