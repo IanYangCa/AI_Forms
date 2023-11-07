@@ -1,3 +1,9 @@
+       <div class="formGroup">
+			<label for="claimDocValidation_{{$index}}" >
+				<span class="field-name"></span>
+			</label>
+			<input name="claimDocValidation_{{$index}}" id="claimDocValidation_{{$index}}" data-ng-model="claim.documentError"  class="missedDocumentType" style="visibility:hidden;">
+       </div>
 <label for="document_fileName_claim_{{$index}}" class="form-group required">
 	<span class="field-name">{{fileNameMsgLbl_claim}}</span>
 	<strong class="required"> ({{requiredMsg}})</strong>
@@ -7,11 +13,7 @@
 	data-ng-file-select="storeClaimDocument($files, $index)" 
 	data-ng-file-change="storeClaimDocument($files, $index)" multiple/>
 <br /><br />
-<!-- onClick="document.getElementById('document_fileName_claim_{{$index}}').click();" /> <br> -->
-<!-- onClick="$(this).parent().children([1]).click();" /> <br> -->
-<!-- <label for="document_fileName_claim_{{$index}}" id='document_uploadButton_{{$index}}' class="btn btn-primary" >
-	<span>{{fileUploadButtonText}}</span>
-</label> -->
+
 <span class="field-name"><strong>{{numFileUploadMsg}}</strong>{{claim.documents.document.length}}</span><br>
 <span class="field-name"><strong>{{totalFileSizeUploadMsg}}</strong> {{totalFileSize.size/1000000}} {{fileUnit}} {{maximumFileSizeMsg}}</span><br>
 <div data-ng-repeat="message in claimFileCheckingError[$index]">{{message.errorMessage}}</div>

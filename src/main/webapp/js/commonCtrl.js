@@ -1004,7 +1004,7 @@ return {
 			//$scope.howToSaveFormMsg5="Save AFTER the Case Number and Submission Number are provided. Rename your file to include the Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg3="You will see a pop-up displaying a confirmation that your submission was successful along with the assigned Case Number and Submission Number.";
 			$scope.howToSubmitSectionBulletMsg4="Save the information entered on the online form on your computer once the Case Number and Submission Number are provided.  See section on 'How to save' for more details.";
-			//$scope.howToSubmitSectionBulletMsg5="Please confirm that you have attached the following required documents to your submission: English SDS, French SDS, and a label (for employer claims only)";
+			$scope.howToSubmitSectionBulletMsg5="";
 			$scope.alertMsg1 = "Confirmation: The " + $scope.uploadSideBtnMsg + " information was uploaded onto the online form.";
 		    $scope.alertMsg2 = "Warning: Unable to read the file selected for one of the following reasons:<br> <ul><li>The file selected might be damaged</li><li>You selected an Information file that is not right one. Please ensure the file selected is for online form with Form Titles ";
 		    $scope.alertMsg2_post = "</li></ul>";
@@ -1039,7 +1039,7 @@ return {
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus de détails.";
-			//$scope.howToSubmitSectionBulletMsg5="Veuillez confirmer que vous avez joint les documents requis suivants à votre soumission : FDS en anglais, FDS en français et une étiquette (pour les demandes de l'employeur uniquement)";
+			$scope.howToSubmitSectionBulletMsg5="";
 			$scope.alertMsg1 = "Confirmation : Les renseignements du " + $scope.uploadSideBtnMsg + " ont été téléchargées dans le formulaire en ligne.";
 		  	$scope.alertMsg2 = "Attention : Le fichier choisi ne peut être lu pour les raisons suivantes :<br><ul><li>Le fichier est peut être endommagé </li><li>Vous avez sélectionné un fichier d'information qui n'est pas le bon. Veuillez vous assurer que le fichier sélectionné est pour le formulaire en ligne soit ";
 		    $scope.alertMsg2_post = "</li></ul>";

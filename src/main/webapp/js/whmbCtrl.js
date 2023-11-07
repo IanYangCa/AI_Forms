@@ -25,6 +25,18 @@ formApp.directive('onFinishRenderContacts', function ($timeout) {
 		}
 	}
 });
+formApp.directive('onFinishRenderClaim', function ($timeout) {
+	return {
+		restrict: 'A',
+		link: function (scope, element, attr) {
+			if (scope.$last === true) {
+				$timeout(function () {
+					scope.$emit('ngRepeatFinishedClaim', [scope.$index]);
+				});
+			}
+		}
+	}
+});
 
 formApp.directive('onFinishRenderIngredients', function ($timeout) {
 	return {
@@ -681,7 +693,16 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					angular.element("#contact_sameAsNotifier_" + args[0]).focus();
 				}
 			});
+			
 			//----------------------------END OF CONTACTS---------------------------------------------------------------------------
+			$scope.$on('ngRepeatFinishedClaim', function(event, args) {
+				if (args[0] != 0) {
+					if(!$scope.isAutoFill)
+					{
+						validateClaimDocType();
+					}
+				}
+			});
 
 			//----------------------------START INGREDIENTS---------------------------------------------------------------------------
 
@@ -1292,7 +1313,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 												'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
 											'lowerConcentration':0,
 											'upperConcentration':0 },
-										'documents':{'document':[]}
+										'documents':{'document':[]},
+										'documentError':'No Error'
 										}];
 
 			$scope.addClaim = function () {
@@ -1312,13 +1334,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 									'ingredient':[{"notClaimed":false, "chemicalIdentify":false,"concentration":false, "nameOfToxicologicalStudy":false}]},
 								'lowerConcentration':0,
 								'upperConcentration':0 },
-							'documents':{'document':[]}
+							'documents':{'document':[]},
+							'documentError':'No Error'
 							}
 						);
 				$scope.addNewElement = "claim_Type_";
 				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
 				$scope.claimFileSuccessMessage.push({'successMessage':''});
 				$scope.claimFilesRejected.push([{'filename':''}]);
+				validateClaimDocType();
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){
@@ -1574,6 +1598,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				validateClaimDocType();
 			};
 
 			$scope.clickAlertOk = function(){
@@ -1637,6 +1662,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};
 
 		    $scope.submitForm = function($event) {
+				//$scope.validateClaimDocs();
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};
@@ -1655,6 +1681,32 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		    		return x1 || x2 || x3;
 		    	}
 		    };
+		    //Check claim document type
+		    $scope.validateClaimDocs = function(){
+				$scope.claims.claim.forEach(function(c){
+					c.documents.document.forEach(function(doc){
+						if(doc.lkpInfoResourceTypeId == "618917"){
+							c.documentError = "";
+							c.documentErrorVal = "618918";
+							c.documents.document.forEach(function(d){
+								if(d.lkpInfoResourceTypeId == "618918"){
+									c.documentError = "No Error";
+									$scope.$apply();
+								}
+							});
+						} else if(doc.lkpInfoResourceTypeId == "618918"){
+							c.documentError = "";
+							c.documentErrorVal = "618917";
+							c.documents.document.forEach(function(d){
+								if(d.lkpInfoResourceTypeId == "618917"){
+									c.documentError = "No Error";
+									$scope.$apply();
+								}
+							});
+						}
+					})
+				});
+			}
 		    //update the upper and lower limit range values based on  selected value from the range code drop down menu
 			$scope.rangeChange = function(ingredient,range, pIdx, idx)
 			{
@@ -1751,7 +1803,6 @@ function validateUpperLimitMin(){
 			msg = MsgFr;
 	}
 	$.validator.addMethod("minValue", function(value, element) {
-		console.log("minValue:" + value);
 		if(value && !isNaN(parseFloat(value)) && isFinite(value)){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
@@ -1764,6 +1815,65 @@ function validateUpperLimitMin(){
 	$(".upperLimitMinValue").each(function () {
 		$(this).rules('add', {				
 			minValue:true,					
+		});
+	});
+
+}
+
+function validateClaimDocType(){
+	var language = $( "html" ).attr("lang");
+	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
+	var MsgFr="Missed Document Type: Product Safety Data Sheet French or English;";
+	
+	var msg = "";
+
+	if(language=="en")
+	{	
+			msg = MsgEn;
+	}
+	else if(language=="fr")
+	{
+			msg = MsgFr;
+	}
+	$.validator.addMethod("missedDocType", function(value, element) {
+		var id = element.id;
+		var temps = id.split('_');
+		var i = 0;
+		var prefix_docId = 'document_documentType_' + temps[1] + '_';
+		var check_doc_618917 = 0;
+		var check_doc_618918 = 0;
+		var doc_ele;
+		while( i < 50 ){
+			check_doc = prefix_docId + i;
+			doc_ele = document.getElementById(check_doc);
+			if(doc_ele){
+				check_doc = doc_ele.value;
+				if("15" == check_doc){
+					check_doc_618917++;
+				}
+				if("16" == check_doc){
+					check_doc_618918++;
+				}
+			} else {
+				break;
+			}
+			i++;
+		}
+		if(check_doc_618917 > 0 && check_doc_618918 > 0 ){
+			if(check_doc_618917 == check_doc_618918){
+				return true;
+			}
+		} else if(check_doc_618917 > 0){
+			return false;
+		} else if(check_doc_618918 > 0){
+			return false;
+		} else {
+			return true;
+		}
+	}, msg);
+	$(".missedDocumentType").each(function () {
+		$(this).rules('add', {				
+			missedDocType:true,					
 		});
 	});
 

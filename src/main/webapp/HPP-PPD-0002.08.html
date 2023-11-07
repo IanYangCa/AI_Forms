@@ -805,7 +805,7 @@
 			<div id="claim">
 				<h2>Demandes - Section 3</h2>
 				<ul class="list-unstyled">
-					<li data-ng-repeat="claim in claims.claim track by $index">
+					<li data-ng-repeat="claim in claims.claim track by $index" data-ng-finish-render-claim>
 						<details open="open">
 						<summary id="claim_{{$index+1}}">Demande {{$index + 1}}</summary>
 					<div class="panel panel-body">
@@ -1993,7 +1993,7 @@
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);
 							validateSignature();
-
+							validateClaimDocType();
 							(function resolveNullPrefix(){
 								var nodes = $('a[href^="null"]').each(function(index, node){
 									var temp = $(node).attr('href');
