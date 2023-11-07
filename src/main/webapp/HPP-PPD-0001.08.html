@@ -103,11 +103,11 @@
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small><i>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</i></small>
+				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
 				</p>
-				<p> <small><i></i>Some of the information required may be personal information as that term is defined under the Privacy Act. The personal information requested in this submission is collected under the authority of the Department of Health Act for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</i></small>
+				<p> <small>Some of the information required may be personal information as that term is defined under the Privacy Act. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
 				</p>
-				<p><small><i>Personal information that you provide is protected under the provisions of the Privacy Act which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives you the right to access and/or to correct your personal information.</i></small>
+				<p><small>Personal information that you provide is protected under the provisions of the Privacy Act which also authorizes the disclosure of personal information in certain circumstances. The Privacy Act gives you the right to access and/or to correct your personal information.</small>
 				</p>
 				
 			</p>
@@ -1487,7 +1487,7 @@
 																</ol>
 															</div>
 														</div>
-									            	 	<div class="row">
+<!--									            	 	<div class="row">
 													   		<div class="col-md-9 pull-left">  
 																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Range Code</span></label>
 									    							  <select class="form-control" id="ingredient_range_{{$parent.$parent.$index}}_{{$index}}" name="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"
@@ -1500,6 +1500,7 @@
 																</div>
 														 	</div>
 														</div>
+-->
 														<div class="row" data-ng-if='ingredient.range'>
 															<div class="col-md-12">
 																<input type="checkbox"
@@ -1515,10 +1516,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100) 
 																	</label>
-																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  class="required" data-ng-if="!ingredient.range && showHideLabel('lower', $parent.$index, $index)">
+																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
 																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1528,7 +1529,7 @@
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.lowerlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%" data-ng-readonly="ingredient.range || ! showHideLabel('lower', $parent.$index, $index)"
+																		placeholder="%" data-ng-readonly="! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>
@@ -1557,10 +1558,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-if="ingredient.range || ! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-if="!ingredient.range && showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1570,7 +1571,7 @@
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.upperlimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"  data-ng-readonly="ingredient.range || ! showHideLabel('upper', $parent.$index, $index)"
+																		placeholder="%"  data-ng-readonly="! showHideLabel('upper', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>

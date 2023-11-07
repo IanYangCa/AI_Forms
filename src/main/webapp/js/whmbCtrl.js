@@ -515,7 +515,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	'form_formIdentifierDisplay');
 	};
 	$scope.showHideLabel = function(concentration, parentId, id) {
-		if(!parentId){
+		if(parentId && parentId == null){
 			return true;
 		}
 		var tempLow = $scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit; 
@@ -1807,7 +1807,7 @@ function validateUpperLimitMin(){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value/1 >= lowerValue;
+	        return value/1 > lowerValue;
 		} else {
 			return true;
 		}
