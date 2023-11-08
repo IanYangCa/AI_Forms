@@ -586,7 +586,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-model="device.availableProductInfo" required>
 													<option value="">Select Yes or No</option>
 													<option
-														data-ng-repeat="obj in lstAvailableManufacturerInfo"
+														data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}"
 														data-ng-selected="obj.id == device.availableProductInfo">{{obj.name}}</option>
 												</select>
@@ -609,7 +609,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})"
 													>
 													<option value="">Select Yes or No</option>
-													<option data-ng-repeat="obj in lstProductSameManufacturer"
+													<option data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
 												</select>
 											</div>
@@ -816,7 +816,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
 													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Select Yes or No</option>
-													<option data-ng-repeat="obj in lstAvailablePurchaseInfo"
+													<option data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}"
 														data-ng-selected="obj.id == device.productAvailablePurchaseInfo">{{obj.name}}</option>
 												</select>

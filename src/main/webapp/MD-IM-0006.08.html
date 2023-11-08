@@ -580,7 +580,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													data-ng-model="device.availableProductInfo" required>
 													<option value="">Sélectionnez oui ou non</option>
 													<option
-														data-ng-repeat="obj in lstAvailableManufacturerInfoF"
+														data-ng-repeat="obj in lstManufacturerProductInfoF"
 														value="{{obj.id}}"
 														data-ng-selected="obj.id == device.availableProductInfo">{{obj.name}}</option>
 												</select>
@@ -602,7 +602,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													data-ng-model="device.productSameManufacturer"
 													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})">
 													<option value="">Sélectionnez oui ou non</option>
-													<option data-ng-repeat="obj in lstProductSameManufacturerF"
+													<option data-ng-repeat="obj in lstManufacturerProductInfoF"
 														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
 												</select>
 											</div>
@@ -822,7 +822,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 													name="retailer_productAvailablePurchaseInfo_{{$index}}"
 													data-ng-model="device.productAvailablePurchaseInfo">
 													<option value="">Sélectionnez oui ou non</option>
-													<option data-ng-repeat="obj in lstAvailablePurchaseInfoF"
+													<option data-ng-repeat="obj in lstManufacturerProductInfoF"
 														value="{{obj.id}}"
 														data-ng-selected="obj.id == device.productAvailablePurchaseInfo">{{obj.name}}</option>
 												</select>

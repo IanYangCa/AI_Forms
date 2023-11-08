@@ -63,7 +63,15 @@ formApp.directive('checkReporterType', function() {
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="542213";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="536066")
+						else if(scope.submission.lkpCaseTypeId=="536066")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="542226";
+	    				}
+						else if(scope.submission.lkpCaseTypeId=="600852")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="600855";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="542202")
 	        			{
 	    					scope.submission.lkpCaseSubtypeId="542235";
 	        			}
@@ -107,6 +115,10 @@ formApp.directive('checkReporterType', function() {
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542223";
 	            			}
+							else if(scope.submission.lkpCaseTypeId=="600852")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="600867";
+	            			}
 	        				else if(scope.submission.lkpCaseTypeId=="548762")
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682531";
@@ -139,53 +151,16 @@ formApp.directive('checkReporterType', function() {
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="542224";
 	            			}
+							else if(scope.submission.lkpCaseTypeId=="600852")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="600868";
+	            			}
 	        				else if(scope.submission.lkpCaseTypeId=="548762")
 	            			{
 	        					scope.submission.lkpCaseSubtypeId="682532";
 	            			}    				
-	    			}
-					//Check if the submitter is NOT a consumer or a Government Organization
-	        		else if(scope.submitter.lkpContactContextId!="538270" || 
-							scope.submitter.lkpContactContextId!="538272" ||
-							scope.submitter.lkpContactContextId!="667951")
-	        			{
-	        				if(scope.submission.lkpCaseTypeId=="543759")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543763";
-	        				}    				
-	        				else if(scope.submission.lkpCaseTypeId=="543760")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543786";
-	        				}     				
-	        				else if(scope.submission.lkpCaseTypeId=="541051")
-	        				{
-	        					scope.submission.lkpCaseSubtypeId="543750";
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="543761")
-	        				{    				
-	        					scope.submission.lkpCaseSubtypeId="543789" ;
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536068")
-	        				{    					
-	        					scope.submission.lkpCaseSubtypeId="542203";
-	        				}
-	        				else if(scope.submission.lkpCaseTypeId=="536066")
-	            			{    					
-	        					scope.submission.lkpCaseSubtypeId="542227";
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="545590")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="545594" ;
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="536067")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="542217";
-	            			}
-	        				else if(scope.submission.lkpCaseTypeId=="548762")
-	            			{
-	        					scope.submission.lkpCaseSubtypeId="548764";
-	            			}
-	    			}
+	    				}
+					
 	    		}
 
 	    	});
@@ -370,35 +345,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1503", "name": "Inconnu"}
      ];
 
-	$scope.lstAvailableManufacturerInfo= [
+	$scope.lstManufacturerProductInfo= [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"},
      ];
 
-	$scope.lstAvailableManufacturerInfoF= [
+	$scope.lstManufacturerProductInfoF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"},
-     ];
-
-	$scope.lstProductSameManufacturer= [
-        {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"},
-     ];
-
-	$scope.lstProductSameManufacturerF= [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"},
-     ];
-    
-	$scope.lstAvailablePurchaseInfo= [
-        {"id": "1501", "name": "Yes"},                
-        {"id": "1502", "name": "No"},
-     ];   
-
-	$scope.lstAvailablePurchaseInfoF= [
-        {"id": "1501", "name": "Oui"},                
-        {"id": "1502", "name": "Non"},
-     ];        
+     ];     
 
 	$scope.lstPurchaseSameLocationManufacturer= [
         {"id": "1501", "name": "Yes"},                
