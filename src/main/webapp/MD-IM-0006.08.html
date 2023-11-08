@@ -181,9 +181,9 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                    </div>
               </div>
               <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Pays</span></label>
-                         <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" data-ng-model="submitter.lstCountry" 
-                                 data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+                   <div class="form-group"><label for="submitter_country"><span class="field-name">Pays</span></label>
+                         <select class="form-control" id="submitter_country" name="submitter_country" data-ng-model="submitter.country" 
+                                 data-ng-change="populateObjectProperty('submitter.country', 'submitter.country');
                                             resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
                                   <option value="">Sélectionnez un pays</option>
                                   <option data-ng-repeat="obj in lstCountriesF" value="{{obj.id}}">{{obj.name}}</option>
@@ -194,7 +194,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
-								<div data-ng-show="submitter.lstCountry=='Canada'">
+								<div data-ng-show="submitter.country=='Canada'">
 									<label for="submitter_lstProvince"><span
 										class="field-name">Province</span></label> <select
 										class="form-control" id="submitter_lstProvince"
@@ -207,7 +207,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
-								<div data-ng-show="submitter.lstCountry=='États-Unis'">
+								<div data-ng-show="submitter.country=='États-Unis'">
 									<label for="submitter_lstState"><span
 										class="field-name">État</span></label> <select class="form-control"
 										id="submitter_lstState" name="submitter_lstState"
@@ -217,14 +217,14 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 										<option data-ng-repeat="obj in lstStatesF" value="{{obj.id}}">{{obj.name}}</option>
 									</select>
 								</div>
-								<div data-ng-show="submitter.lstCountry=='Autre'">
+								<div data-ng-show="submitter.country=='Autre'">
 									<label for="submitter_otherCountry"><span
 										class="field-name">Autre pays</span></label>
 									<textarea class="form-control word-wrap hidden-print"
 										data-msd-elastic id="submitter_otherCountry"
 										name="submitter_otherCountry"
 										data-ng-model="submitter.otherCountry"
-										data-ng-change="populateCounty('submitter.lstCountry', 'submitter.otherCountry', 'submitter.country'); 
+										data-ng-change="populateCounty('submitter.country', 'submitter.otherCountry', 'submitter.country'); 
                                                 copyText(submitter.otherCountry, 'submitter_otherCountry');"
 										placeholder="Pays" rows="1" cols="60" maxlength="50">
                            </textarea>
@@ -238,7 +238,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 						</div>
 						<div class="col-md-6 pull-right">
 							<div class="form-group">
-								<div data-ng-show="submitter.lstCountry=='Autre'">
+								<div data-ng-show="submitter.country=='Autre'">
 									<label for="submitter_region"><span class="field-name">Région</span></label>
 									<textarea class="form-control word-wrap hidden-print"
 										data-msd-elastic id="submitter_region" name="submitter_region"
@@ -483,7 +483,8 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 											data-ng-model="device.isProductAuthorized">
 											<option value="">Sélectionnez oui ou non ou inconnu</option>
 											<option data-ng-repeat="obj in lstAuthorizedProductF"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}"
+												data-ng-selected="obj.id == device.isProductAuthorized">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
@@ -665,10 +666,10 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 		          		   </div>
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_lstCountry_{{$index}}"><span class="field-name">Pays</span></label>
-					                      <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}"
-					                              data-ng-model="device.manufacturer.lstCountry" 
-                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
+					                 <div class="form-group"><label for="manufacturer_country_{{$index}}"><span class="field-name">Pays</span></label>
+					                      <select class="form-control" id="manufacturer_country_{{$index}}" name="manufacturer_country_{{$index}}"
+					                              data-ng-model="device.manufacturer.country" 
+                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.country);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
                                                   data-ng-options="obj.id as obj.name for obj in lstCountriesF">
                                                   <option value="">Sélectionnez un pays</option>
@@ -677,7 +678,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
-					                       <div data-ng-show="device.manufacturer.lstCountry=='Autre'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
+					                       <div data-ng-show="device.manufacturer.country=='Autre'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
 					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" data-ng-model="device.manufacturer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);                                          				  
 				                                                    copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');"
@@ -689,7 +690,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                      </div>
                                                 </div>	
 					                       </div>
-					                       <div data-ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+					                       <div data-ng-show="device.manufacturer.country=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                            <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
 					                                    data-ng-model="device.manufacturer.lstProvince" 
 	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
@@ -697,7 +698,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                                    				<option value="">Sélectionnez une province ou un territoire</option>
 	                            				</select>
 					                    </div>
-					                    <div data-ng-show="device.manufacturer.lstCountry=='États-Unis'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">État</span></label>
+					                    <div data-ng-show="device.manufacturer.country=='États-Unis'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">État</span></label>
 					                         <select class="form-control" id="manufacturer_lstState_{{$index}}" name="manufacturer_lstState_{{$index}}"
 					                                 data-ng-model="device.manufacturer.lstState" 
 	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
@@ -711,7 +712,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
-					                    <div data-ng-show="device.manufacturer.lstCountry=='Autre'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Région</span></label>
+					                    <div data-ng-show="device.manufacturer.country=='Autre'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Région</span></label>
 					                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" data-ng-model="device.manufacturer.region" 
 	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
 	                                     		  		          copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');" 
@@ -931,10 +932,10 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 		          		   </div>
 		          		   <div class="row">
 					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="retailer_lstCountry_{{$index}}"><span class="field-name">Pays</span></label>
-					                      <select class="form-control" id="retailer_lstCountry_{{$index}}" name="retailer_lstCountry_{{$index}}"
-					                              data-ng-model="device.retailer.lstCountry" 
-                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.lstCountry);
+					                 <div class="form-group"><label for="retailer_country_{{$index}}"><span class="field-name">Pays</span></label>
+					                      <select class="form-control" id="retailer_country_{{$index}}" name="retailer_country_{{$index}}"
+					                              data-ng-model="device.retailer.country" 
+                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.country);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
                                                   data-ng-options="obj.id as obj.name for obj in lstCountriesF">
                                                   <option value="">Sélectionnez un pays</option>
@@ -943,7 +944,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 					            </div>
 					            <div class="col-md-6 pull-right">
 					                 <div class="form-group">
-					                       <div data-ng-show="device.retailer.lstCountry=='Autre'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
+					                       <div data-ng-show="device.retailer.country=='Autre'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Autre pays</span></label>
 					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" data-ng-model="device.retailer.otherCountry" 
                                           				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry);
                                           				  copyText(device.retailer.otherCountry, 'retailer_otherCountry_{{$index}}');"
@@ -955,7 +956,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
                                                      </div>
                                                 </div>
 					                       </div>
-					                       <div data-ng-show="device.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
+					                       <div data-ng-show="device.retailer.country=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
 					                            <select class="form-control" id="retailer_lstProvince_{{$index}}" name="retailer_lstProvince_{{$index}}"
 					                                    data-ng-model="device.retailer.lstProvince" 
 	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
@@ -963,7 +964,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 	                                    				<option value="">Sélectionnez une province ou un territoire</option>
 	                            				</select>
 					                    </div>
-					                    <div data-ng-show="device.retailer.lstCountry=='États-Unis'"><label for="retailer_lstState_{{$index}}"><span class="field-name">État</span></label>
+					                    <div data-ng-show="device.retailer.country=='États-Unis'"><label for="retailer_lstState_{{$index}}"><span class="field-name">État</span></label>
 					                         <select class="form-control" id="retailer_lstState_{{$index}}" name="retailer_lstState_{{$index}}"
 					                                 data-ng-model="device.retailer.lstState" 
 	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
@@ -977,7 +978,7 @@ Produits de santé naturels; Sang; Produits sanguins; Semence; Tissus; Organes; 
 				       	   <div class="row">
 					        	<div class="col-md-6 pull-left">
 					                 <div class="form-group">
-					                    <div data-ng-show="device.retailer.lstCountry=='Autre'"><label for="retailer_region_{{$index}}"><span class="field-name">Région</span></label>
+					                    <div data-ng-show="device.retailer.country=='Autre'"><label for="retailer_region_{{$index}}"><span class="field-name">Région</span></label>
 					                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_region_{{$index}}" name="retailer_region_{{$index}}" data-ng-model="device.retailer.region" 
 	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.region);
 	                                     		  		          copyText(device.retailer.region, 'retailer_region_{{$index}}');"  

@@ -491,7 +491,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											data-ng-model="device.isProductAuthorized">
 											<option value="">Select Yes or No or Unknown</option>
 											<option data-ng-repeat="obj in lstAuthorizedProduct"
-												value="{{obj.id}}">{{obj.name}}</option>
+												value="{{obj.id}}"
+												data-ng-selected="obj.id == device.isProductAuthorized">{{obj.name}}</option>
 										</select>
 									</div>
 								</div>
@@ -836,7 +837,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													id="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													name="retailer_productSameManufacturerPurchaseLocation_{{$index}}"
 													data-ng-model="device.productSameManufacturerPurchaseLocation"
-													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})"
+													data-ng-change="samePurchaseLocationAsManufacturer(device.productSameManufacturerPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														data-ng-repeat="obj in lstPurchaseSameLocationManufacturer"
@@ -857,7 +858,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													id="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
 													name="retailer_productSamePreviousProductPurchaseLocation_{{$index}}"
 													data-ng-model="device.productSamePreviousProductPurchaseLocation"
-													data-ng-change="samePurchaseLocationAsPreviousProduct(device.productSamePreviousProductPurchaseLocation, {{$index}})"
+													data-ng-change="samePurchaseLocationAsPreviousProduct(device.productSamePreviousProductPurchaseLocation, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option
 														data-ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
