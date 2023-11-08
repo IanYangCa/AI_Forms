@@ -1516,6 +1516,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					{'name':'otherCountry'},{'name':'lstProvince'},{'name':'lstState'},{'name':'hiddenProvinceRegion'},{'name':'region'}]},
 				{'section': 'form', 'fields': [{'name': 'instructions'}, {'name': 'assignCaseNo'}, {'name': 'submissionNo'},{'name':'formEnvironment'}]},
 				{'section': 'documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]},
+				{'section': 'claims.claim', 'fields': [{'name': 'documentError'}]},
 				{'section': 'claims.claim.product', 'fields':[{'name': 'upperConcentration_errorMessage'},{'name':'lowerConcentration_errorMessage'}]},
 				{'section': 'claims.claim.documents.document', 'fields': [{'name': 'fileDataUrl'},{'name':'fileSize'}]}];
 
@@ -1807,7 +1808,7 @@ function validateUpperLimitMin(){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value/1 > lowerValue;
+	        return value/1 > lowerValue || ("100" == value && "100" == lowerValue);
 		} else {
 			return true;
 		}
