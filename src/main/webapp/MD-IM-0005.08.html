@@ -1,80 +1,93 @@
 <!DOCTYPE html>
 <!--[if lt IE 9]><html class="no-js lt-ie9" lang="en" dir="ltr"><![endif]-->
-<!--[if gt IE 8]><!--><html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp"><!--<![endif]-->
-	<head>
-		<meta charset="utf-8">
-		<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en" dir="ltr" data-ng-app="hcFormApp">
+<!--<![endif]-->
+<head>
+<meta charset="utf-8">
+<!-- Web Experience Toolkit (WET) / Boîte à outils de l'expérience Web (BOEW) wet-boew.github.io/wet-boew/License-en.html / wet-boew.github.io/wet-boew/Licence-fr.html -->
 <title>Health Product Complaint Form (FRM-0317)</title>
-		<meta content="width=device-width,initial-scale=1" name="viewport">
-		<!-- Meta data -->
-<meta name="dcterms.title" content="Health Product Complaint Form (FRM-0317) - Health Canada" /> 
-<meta name="dcterms.description" content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada" />
-<meta name="dcterms.subject" content="Product safety; Complaints; Health care products; Therapeutic products; Drugs; Medical devices; 
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<!-- Meta data -->
+<meta name="dcterms.title"
+	content="Health Product Complaint Form (FRM-0317) - Health Canada" />
+<meta name="dcterms.description"
+	content="Mandatory Medical Device Problem Reporting Form for Industry - Adverse Reaction Reporting - Health Canada" />
+<meta name="dcterms.subject"
+	content="Product safety; Complaints; Health care products; Therapeutic products; Drugs; Medical devices; 
 Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinary drugs; Health care industry; Pharmaceutical industry" />
-<meta name="dcterms.creator" content="Government of Canada, Health Canada, Regulatory Operations and Regions Branch" />
-<meta name="dcterms.language" title="ISO639-2" content="eng" />                                                         
-<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />                                                                                            
-<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" /> 		
-		<!-- Meta data-->
-		<!-- Load closure template scripts -->
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
-		<script type="text/javascript" src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
+<meta name="dcterms.creator"
+	content="Government of Canada, Health Canada, Regulatory Operations and Regions Branch" />
+<meta name="dcterms.language" title="ISO639-2" content="eng" />
+<meta name="dcterms.issued" title="W3CDTF" content="2016-08-31" />
+<meta name="dcterms.modified" title="W3CDTF" content="2017-05-16" />
+<!-- Meta data-->
+<!-- Load closure template scripts -->
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
+<script type="text/javascript"
+	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
 
 <link rel="stylesheet" href="css/radarForms.css">
-		<noscript>
-			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/refTop.html -->
-			<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
-		</noscript>
-		<!-- Write closure template -->
-		<script type="text/javascript">
-			document.write(wet.builder.refTop({
-				cdnEnv: "prod"
-			}));
-		</script>
-	</head>
+<noscript>
+	<!-- Write closure fall-back static file -->
+	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/refTop.html -->
+	<!--#include virtual="gcweb/v4_0_39/cdts/static/refTop.html" -->
+</noscript>
+<!-- Write closure template -->
+<script type="text/javascript">
+	document.write(wet.builder.refTop({
+		cdnEnv : "prod"
+	}));
+</script>
+</head>
 
-<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl" data-ng-controller="hcFormCtrl">
-<div id="def-top">
-			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/top-en.html -->
-			<!--#include virtual="gcweb/v4_0_39/cdts/static/top-en.html" -->
+<body vocab="http://schema.org/" typeof="WebPage" id="hcFormCtrl"
+	data-ng-controller="hcFormCtrl">
+	<div id="def-top">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/top-en.html -->
+		<!--#include virtual="gcweb/v4_0_39/cdts/static/top-en.html" -->
+	</div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defTop = document.getElementById("def-top");
+		defTop.outerHTML = wet.builder.top({
+			cdnEnv : "prod",
+			lngLinks : [ {
+				lang : "fr",
+				href : "MD-IM-0006.08.html",
+				text : "Français"
+			} ],
+		//	breadcrumbs: [{
+		//		title: "Home",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}, {
+		//		title: "PEP",
+		//		acronym: "Public Engagement Portal",
+		//		href: "http://www.canada.ca/en/index.html"
+		//	}]
+		});
+	</script>
+
+	<!-- Main page content -->
+	<div id="version">
+		<div class="row">
+			<div class="pull-right">
+				<input type="text" id="form_environnement"
+					value="{{formEnvironment}}" size="10" data-ng-readonly="true"
+					style=""><br>
+			</div>
 		</div>
-		<!-- Write closure template -->
-		<script type="text/javascript">
-			var defTop = document.getElementById("def-top");
-			defTop.outerHTML = wet.builder.top({
-				cdnEnv: "prod",
-				lngLinks: [{
-					lang: "fr",
-					href: "MD-IM-0006.08.html",
-					text: "Français"
-				}],
-			//	breadcrumbs: [{
-			//		title: "Home",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}, {
-			//		title: "PEP",
-			//		acronym: "Public Engagement Portal",
-			//		href: "http://www.canada.ca/en/index.html"
-			//	}]
-			});
-		</script>
-
-<!-- Main page content -->
-<div id="version">
-     <div class="row">
-            <div class="pull-right">
-                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" data-ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
-            </div>
-     </div>
-</div>
-<main role="main" property="mainContentOfPage" class="container">
-  <h1 property="name" id="wb-cont">Health Product Complaint Form (FRM-0317)</h1>
-<!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
-  <div class="wb-frmvld" data-common-message-display data-set-text-vol>
-    <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
-          novalidate data-ng-submit="submitForm()">
+	</div>
+	<main role="main" property="mainContentOfPage" class="container">
+		<h1 property="name" id="wb-cont">Health Product Complaint Form
+			(FRM-0317)</h1>
+		<!--     <p><small>Fields marked with an asterisk(*) must be filled in.</small></p> -->
+		<div class="wb-frmvld" data-common-message-display data-set-text-vol>
+			<form role="form" name="hcform" action="#" method="post" id="hcform"
+				enctype="multipart/form-data" accept-charset="UTF-8"
+				autocomplete="off" novalidate data-ng-submit="submitForm()">
 				<p>
 					<small>Protected when completed and received by Health
 						Canada. Treasury Board Secretariat Government Security Policy.</small>
@@ -89,32 +102,41 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						what to expect following your submission.
 					</small>
 				</p>
-				<div class="report">        
-            <h2>Report</h2>            
-            <div class="row">
-                <div class="col-md-6 pull-left">
-                     <div class="form-group"><label for="submission_lkpCaseTypeId" class="required"><span class="field-name">Product Type</span> <strong class="required">(required)</strong></label>
-                            <select class="form-control" id="submission_lkpCaseTypeId" name="submission_lkpCaseTypeId" data-ng-model="submission.lkpCaseTypeId" data-check-reporter-type 
-                                	 required>
-                                   	<option value="">Select Product Type</option>
-                                    <option data-ng-repeat="obj in lstProductType" value="{{obj.id}}">{{obj.name}}</option>
-                              </select>
-                    </div>         
-                 </div>
-                      </div>      
-                 </div>               
-     <div class="submitter">       
-         <h2>Who is reporting</h2>
-         <div class="row">
-              <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_lkpContactContextId" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
-                        <select class="form-control" id="submitter_lkpContactContextId" name="submitter_lkpContactContextId" 
-                                    data-ng-model="submitter.lkpContactContextId"
-                                	data-check-reporter-type  required>
-                                    <option data-ng-repeat="reporterType in lstReporterTypes" value="{{reporterType.id}}">{{reporterType.name}}</option>
-                         </select>                        
-                    </div>
-              </div>
+				<div class="report">
+					<h2>Report</h2>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="submission_lkpCaseTypeId" class="required"><span
+									class="field-name">Product Type</span> <strong class="required">(required)</strong></label>
+								<select class="form-control" id="submission_lkpCaseTypeId"
+									name="submission_lkpCaseTypeId"
+									data-ng-model="submission.lkpCaseTypeId"
+									data-check-reporter-type required>
+									<option value="">Select Product Type</option>
+									<option data-ng-repeat="obj in lstProductType"
+										value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="submitter">
+					<h2>Who is reporting</h2>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="submitter_lkpContactContextId" class="required"><span
+									class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
+								<select class="form-control" id="submitter_lkpContactContextId"
+									name="submitter_lkpContactContextId"
+									data-ng-model="submitter.lkpContactContextId"
+									data-check-reporter-type required>
+									<option data-ng-repeat="reporterType in lstReporterTypes"
+										value="{{reporterType.id}}">{{reporterType.name}}</option>
+								</select>
+							</div>
+						</div>
 						<div class="col-md-6 pull-right"
 							data-ng-show="submitter.lkpContactContextId != 538270">
 							<div class="form-group">
@@ -128,68 +150,76 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									placeholder="Business Name" rows="1" cols="60" maxlength="60"
 									data-ng-change="copyText(submitter.organizationName, 'submitter_organizationName')">
                         </textarea>
-                        <div class="panel panel-default visible-print">
-                              <div class="panel-body">
-                                  <p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
-                              </div>
-                        </div>
-               		</div>                 
-              </div>
-         </div>         
-         <div class="row">
-              <div class="col-md-6 pull-left">		
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_organizationName_txt" class="visible-print">{{submitter.organizationName}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="submitter_personName"><span
 									class="field-name">Name (first name and last name)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="submitter_personName"
-									name="submitter_personName" data-ng-model="submitter.personName"
-									placeholder="Name" rows="1" cols="60" maxlength="50"
+									name="submitter_personName"
+									data-ng-model="submitter.personName" placeholder="Name"
+									rows="1" cols="60" maxlength="50"
 									data-ng-change="copyText(submitter.personName, 'submitter_personName')">
                         </textarea>
-                        <div class="panel panel-default visible-print">
-                              <div class="panel-body">
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
 										<p id="submitter_personName_txt" class="visible-print">{{submitter.personName}}</p>
-                              </div>
-                        </div>
-                   </div>
-              </div>
-              <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_city"><span class="field-name">City</span></label>
-                        <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="submitter_city" name="submitter_city" data-ng-model="submitter.city" 
-                               placeholder="City" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.city, 'submitter_city')">
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="submitter_city"><span class="field-name">City</span></label>
+								<textarea class="form-control word-wrap hidden-print"
+									data-msd-elastic id="submitter_city" name="submitter_city"
+									data-ng-model="submitter.city" placeholder="City" rows="1"
+									cols="60" maxlength="50"
+									data-ng-change="copyText(submitter.city, 'submitter_city')">
                         </textarea>
-                        <div class="panel panel-default visible-print">
-                              <div class="panel-body">
-                                    <p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
-                              </div>
-                        </div>                        
-                  </div>
-            </div>
-         </div>
-         <div class="row">
-              <div class="col-md-6 pull-left">
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_city_txt" class="visible-print">{{submitter.city}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="submitter_postalCode"><span
 									class="field-name">Postal Code/ZIP Code/PIN Code</span></label> <input
 									class="form-control" type="text" id="submitter_postalCode"
-									name="submitter_postalCode" data-ng-model="submitter.postalCode"
-									placeholder="Postal Code" maxlength="10"
-									onkeypress="return noEnter(event)" />
-                   </div>
-              </div>
-              <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_lstCountry"><span class="field-name">Country</span></label>
-                       <select class="form-control" id="submitter_lstCountry" name="submitter_lstCountry" data-ng-model="submitter.lstCountry" 
-                               data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
+									name="submitter_postalCode"
+									data-ng-model="submitter.postalCode" placeholder="Postal Code"
+									maxlength="10" onkeypress="return noEnter(event)" />
+							</div>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="submitter_lstCountry"><span
+									class="field-name">Country</span></label> <select class="form-control"
+									id="submitter_lstCountry" name="submitter_lstCountry"
+									data-ng-model="submitter.lstCountry"
+									data-ng-change="populateObjectProperty('submitter.lstCountry', 'submitter.country');
                                           resetCountryRelatedFields('submitter.otherCountry', 'submitter.lstProvince', 'submitter.lstState', 'submitter.region', 'submitter.provinceRegion')">
-                                    <option value="">Select Country</option>
-                                    <option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
-                        </select>                      
-                   </div>
-              </div>            
-        </div>
-        <div class="row">
+									<option value="">Select Country</option>
+									<option data-ng-repeat="obj in lstCountries" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+						</div>
+					</div>
+					<div class="row">
 						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<div data-ng-show="submitter.lstCountry=='Canada'">
@@ -252,50 +282,60 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 							</div>
 						</div>
-					</div>         
-         <div class="row">
-              <div class="col-md-6 pull-left">
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
 							<div class="form-group">
 								<label for="submitter_address"><span class="field-name">Address
 										(number and street)</span></label>
 								<textarea class="form-control word-wrap hidden-print"
-									data-msd-elastic id="submitter_address" name="submitter_address"
-									data-ng-model="submitter.address" placeholder="Address" rows="1"
-									cols="60" maxlength="100"
+									data-msd-elastic id="submitter_address"
+									name="submitter_address" data-ng-model="submitter.address"
+									placeholder="Address" rows="1" cols="60" maxlength="100"
 									data-ng-change="copyText(submitter.address, 'submitter_address')">
                       </textarea>
-                      <div class="panel panel-default visible-print">
-                           <div class="panel-body">
-                                <p id="submitter_titleWithinOrganization_txt" class="visible-print">{{submitter.titleWithinOrganization}}</p>
-                           </div>
-                      </div>
-                 </div>
-            </div>
-         </div>        
-         <div class="row">
-              <div class="col-md-6 pull-left">
-                   <div class="form-group"><label for="submitter_email"><span class="field-name">Email</span></label>
-                        <textarea class="form-control word-wrap hidden-print emailValidation" data-msd-elastic id="submitter_email" name="submitter_email" 
-                                 data-ng-model="submitter.email" required placeholder="email@example.com" maxlength="50"
-                                 data-ng-change="copyText(submitter.email, 'submitter_email')">
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_titleWithinOrganization_txt"
+											class="visible-print">{{submitter.titleWithinOrganization}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="submitter_email"><span class="field-name">Email</span></label>
+								<textarea
+									class="form-control word-wrap hidden-print emailValidation"
+									data-msd-elastic id="submitter_email" name="submitter_email"
+									data-ng-model="submitter.email" required
+									placeholder="email@example.com" maxlength="50"
+									data-ng-change="copyText(submitter.email, 'submitter_email')">
                          </textarea>
-                		 <div class="panel panel-default visible-print">
-                              <div class="panel-body">
-                                    <p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p> 
-                              </div>
-                         </div>                        
-                   </div>                   
-              </div>
-              <div class="col-md-6 pull-right">
-                   <div class="form-group"><label for="submitter_telephoneNumber"><span class="field-name">Telephone (including area code)</span></label>
-                        <input class="form-control" type="tel" id="submitter_telephoneNumber" name="submitter_telephoneNumber" 
-                              data-ng-model="submitter.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
-                   </div>                                  
-              </div>
-         </div>
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="submitter_email_txt" class="visible-print">{{submitter.email}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-6 pull-right">
+							<div class="form-group">
+								<label for="submitter_telephoneNumber"><span
+									class="field-name">Telephone (including area code)</span></label> <input
+									class="form-control" type="tel" id="submitter_telephoneNumber"
+									name="submitter_telephoneNumber"
+									data-ng-model="submitter.telephoneNumber"
+									placeholder="Telephone" maxlength="50" size="70"
+									onkeypress="return noEnter(event)" />
+							</div>
+						</div>
+					</div>
 					<div>
 						<h3>Privacy Notice</h3>
-                  </div>       
+					</div>
 					<div class="form-group">
 						<label for="submitter_lkpPersonalInfoReleaseId" class="required"><span
 							class="field-name">I authorize Health Canada to provide
@@ -327,35 +367,64 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 							<option data-ng-repeat="obj in lstReleaseInfo" value="{{obj.id}}">{{obj.name}}</option>
 						</select>
 					</div>
-         <div class="form-group">
-               <p><small>The personal information you provide to Health Canada is governed in accordance with the <em>Privacy Act</em>. 
-                We only collect the information we need to administer national compliance and enforcement activities for health products under Health Canada’s mandate 
-                authorized under the <em>Food and Drugs Act</em>.
-               </small></p>
-               <p><small><strong>Purpose of collection:</strong> To contact you for additional information regarding your complaint and/or, with your consent, 
-               follow up with or refer your complaint to another organization outside Health Canada .
-               </small></p>
-               <p><small><strong>Other uses or disclosures:</strong> In limited and specific situations, your personal information may be disclosed 
-               without your consent in accordance with subsection 8(2) of the <em>Privacy Act</em>.
-               </small></p>
-               <p><small><strong>For more information:</strong> The collection of your personal information is described in  
-               <a href="https://www.canada.ca/en/health-canada/corporate/about-health-canada/activities-responsibilities/access-information-privacy/info-source-federal-government-employee-information.html" rel="nofollow">Info source</a>. 
-               Refer to the personal information bank (PIB): Compliance and Enforcement - Natural Health Products (HC PPU 406), Compliance and Enforcement - Pharmaceutical Drugs (HC PPU 407), and Compliance and Enforcement - Biologics & Radiopharmaceuticals (HC PPU 408).
-               </small></p>
-               <p><small><strong>Your rights under the <em>Privacy Act</em>:</strong> In addition to protecting your personal information, the <em>Privacy Act</em> gives you the right 
-               to request access to and correction of your personal information. For more information about these rights, or about our privacy practices, please 
-               contact Health Canada's Privacy Coordinator at 613-948-1219 or privacy-vie.privee@hc-sc.gc.ca. You also have the right to file a complaint with 
-               the Privacy Commissioner of Canada if you think your personal information has been handled improperly.
-               </small></p>               				
-         </div>        
-    </div>    
-    <div id="incident">
-     	<h2>Incident/Complaint</h2>     	
-    	<div class="row">
-    		 <div class="col-md-6 pull-left">
-	               <div class="form-group"><label for="incident_lkpNatureOfComplaintId" class="required"><span class="field-name">Nature of Complaint</span> <strong class="required">(required)</strong></label>
-	                     <select class="form-control" id="incident_lkpNatureOfComplaintId" name="incident_lkpNatureOfComplaintId" data-ng-model="incident.lkpNatureOfComplaintId" required>
-	                              <option value="">Select Nature of Complaint</option>
+					<div class="form-group">
+						<p>
+							<small>The personal information you provide to Health
+								Canada is governed in accordance with the <em>Privacy Act</em>.
+								We only collect the information we need to administer national
+								compliance and enforcement activities for health products under
+								Health Canada’s mandate authorized under the <em>Food and
+									Drugs Act</em>.
+							</small>
+						</p>
+						<p>
+							<small><strong>Purpose of collection:</strong> To contact
+								you for additional information regarding your complaint and/or,
+								with your consent, follow up with or refer your complaint to
+								another organization outside Health Canada . </small>
+						</p>
+						<p>
+							<small><strong>Other uses or disclosures:</strong> In
+								limited and specific situations, your personal information may
+								be disclosed without your consent in accordance with subsection
+								8(2) of the <em>Privacy Act</em>. </small>
+						</p>
+						<p>
+							<small><strong>For more information:</strong> The
+								collection of your personal information is described in <a
+								href="https://www.canada.ca/en/health-canada/corporate/about-health-canada/activities-responsibilities/access-information-privacy/info-source-federal-government-employee-information.html"
+								rel="nofollow">Info source</a>. Refer to the personal
+								information bank (PIB): Compliance and Enforcement - Natural
+								Health Products (HC PPU 406), Compliance and Enforcement -
+								Pharmaceutical Drugs (HC PPU 407), and Compliance and
+								Enforcement - Biologics & Radiopharmaceuticals (HC PPU 408). </small>
+						</p>
+						<p>
+							<small><strong>Your rights under the <em>Privacy
+										Act</em>:
+							</strong> In addition to protecting your personal information, the <em>Privacy
+									Act</em> gives you the right to request access to and correction of
+								your personal information. For more information about these
+								rights, or about our privacy practices, please contact Health
+								Canada's Privacy Coordinator at 613-948-1219 or
+								privacy-vie.privee@hc-sc.gc.ca. You also have the right to file
+								a complaint with the Privacy Commissioner of Canada if you think
+								your personal information has been handled improperly. </small>
+						</p>
+					</div>
+				</div>
+				<div id="incident">
+					<h2>Incident/Complaint</h2>
+					<div class="row">
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="incident_lkpNatureOfComplaintId" class="required"><span
+									class="field-name">Nature of Complaint</span> <strong
+									class="required">(required)</strong></label> <select
+									class="form-control" id="incident_lkpNatureOfComplaintId"
+									name="incident_lkpNatureOfComplaintId"
+									data-ng-model="incident.lkpNatureOfComplaintId" required>
+									<option value="">Select Nature of Complaint</option>
 									<option data-ng-repeat="obj in lstNatureOfComplaint"
 										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
@@ -380,15 +449,20 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 						</div>
 					</div>
 					<div class="row">
-	    	 <div class="col-md-6 pull-left">
-	          	   <div class="form-group"><label for="incident_lkpReactnInjuryDeathFlgId"><span class="field-name">Is the complaint associated with a side effect, injury or death</span></label>
-	                     <select class="form-control" id="incident_lkpReactnInjuryDeathFlgId" name="incident_lkpReactnInjuryDeathFlgId" data-ng-model="incident.lkpReactnInjuryDeathFlgId">
-	                              <option value="">Select Yes or No or Unknown</option>
-	                              <option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
-	                      </select>
-	               </div>	               
-	          </div>	
-	    </div>
+						<div class="col-md-6 pull-left">
+							<div class="form-group">
+								<label for="incident_lkpReactnInjuryDeathFlgId"><span
+									class="field-name">Is the complaint associated with a
+										side effect, injury or death</span></label> <select class="form-control"
+									id="incident_lkpReactnInjuryDeathFlgId"
+									name="incident_lkpReactnInjuryDeathFlgId"
+									data-ng-model="incident.lkpReactnInjuryDeathFlgId">
+									<option value="">Select Yes or No or Unknown</option>
+									<option data-ng-repeat="obj in lstLevelHarm" value="{{obj.id}}">{{obj.name}}</option>
+								</select>
+							</div>
+						</div>
+					</div>
 					<div class="row"
 						data-ng-show="incident.lkpReactnInjuryDeathFlgId == 1501">
 						<div class="col-md-6 pull-left">
@@ -401,23 +475,31 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 									name="incident_lkpReportedInjuryDeathFlgId"
 									data-ng-model="incident.lkpReportedInjuryDeathFlgId">
 									<option value="">Select Yes or No or Unknown</option>
-									<option data-ng-repeat="obj in lstHarmReported" value="{{obj.id}}">{{obj.name}}</option>
+									<option data-ng-repeat="obj in lstHarmReported"
+										value="{{obj.id}}">{{obj.name}}</option>
 								</select>
 							</div>
 						</div>
 					</div>
-    	<div class="row">
-	         <div class="col-lg-9 pull-left">
-	              <div class="form-group"><label for="incident_incidentOccuredDate"><span class="field-name">Date of Incident </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
-	                   <input class="form-control" id="incident_incidentOccuredDate" name="incident_incidentOccuredDate" 
-	                               data-ng-model="incident.incidentOccuredDate" data-hcform-datepicker type="date" data-rule-dateISO="true" onkeypress="return noEnter(event)"/>
-	              </div>	              
-	         </div>	         
-	     </div>
-	     <div class="row">	   
-<!-- 	    TODO Add system logic/addition to capture this field as the first case note within the Radar case created. -->
-	       	
-		    <div class="col-sm-10"> 	  
+					<div class="row">
+						<div class="col-lg-9 pull-left">
+							<div class="form-group">
+								<label for="incident_incidentOccuredDate"><span
+									class="field-name">Date of Incident </span><span
+									class="datepicker-format">(<abbr
+										title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+								</span></label> <input class="form-control" id="incident_incidentOccuredDate"
+									name="incident_incidentOccuredDate"
+									data-ng-model="incident.incidentOccuredDate"
+									data-hcform-datepicker type="date" data-rule-dateISO="true"
+									onkeypress="return noEnter(event)" />
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<!-- 	    TODO Add system logic/addition to capture this field as the first case note within the Radar case created. -->
+
+						<div class="col-sm-10">
 							<div class="form-group">
 								<label for="incident_incidentDescription" class="required"><span
 									class="field-name">Description of incident or complaint
@@ -430,48 +512,68 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								<textarea class="form-control word-wrap hidden-print"
 									data-msd-elastic id="incident_incidentDescription"
 									name="incident_incidentDescription"
-									data-ng-model="incident.incidentDescription" data-ng-trim="false"
-									required placeholder="Description of Incident"
-									aria-multiline="true" rows="5" cols="150" maxlength="2000"
+									data-ng-model="incident.incidentDescription"
+									data-ng-trim="false" required
+									placeholder="Description of Incident" aria-multiline="true"
+									rows="5" cols="150" maxlength="2000"
 									data-ng-change="copyText(incident.incidentDescription, 'incident_incidentDescription')">
 		                  </textarea>
-		                  <div class="panel panel-default visible-print">
-                               <div class="panel-body">
-                                    <p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>
-                               </div>
-                          </div>
-		          </div>
-		    </div>
-	     </div>	     
-    </div>
-    <div id="device">
-    	<h2>Product</h2>
-    	<p>Enter the product details and information regarding the manufacturer and where it was purchased. To enter additional products, click on the "Add Product" button. To remove one product and its related information, click on the "Remove Product" button.</p>
-    	<div class="panel panel-primary" data-ng-repeat="device in devices.device track by $index" data-ng-init="sectionIndex = $index" data-on-finish-render-devices>
-        	<div class="panel-heading"><h3 class="panel-title">Product {{$index + 1}}</h3></div>    	
-          	<div class="panel-body">
-          		<div class="row">
-                     <div class="col-md-6 pull-left">		                  
-		                   <div class="form-group">                                        		
-		                    	<label for="device_assignCaseNo_{{$index}}"><span class="field-name">Case Number assigned by Health Canada</span></label>
-		                    		<input class="form-control" type="text" id="device_assignCaseNo_{{$index}}" name="device_assignCaseNo_{{$index}}" data-ng-model="device.assignCaseNo" value="" readonly="readonly" onkeypress="return noEnter(event)"/>
-		                   </div>
-                     </div>
-                     <div class="col-md-6 pull-right">
-	                      <div class="form-group"><label for="device_productBrandName_{{$index}}" class="required"><span class="field-name">Product Name</span> <strong class="required">(required)</strong></label>
-	                           <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="device_productBrandName_{{$index}}" name="device_productBrandName_{{$index}}" 
-	                                    data-ng-model="device.productBrandName" required placeholder="Product Name" rows="1" cols="60" maxlength="100"
-	                                    data-ng-change="copyText(device.productBrandName, 'device_productBrandName_{{$index}}')">
+								<div class="panel panel-default visible-print">
+									<div class="panel-body">
+										<p id="incident_incidentDescription_txt" class="visible-print">{{incident.incidentDescription}}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div id="device">
+					<h2>Product</h2>
+					<p>Enter the product details and information regarding the
+						manufacturer and where it was purchased. To enter additional
+						products, click on the "Add Product" button. To remove one product
+						and its related information, click on the "Remove Product" button.</p>
+					<div class="panel panel-primary"
+						data-ng-repeat="device in devices.device track by $index"
+						data-ng-init="sectionIndex = $index" data-on-finish-render-devices>
+						<div class="panel-heading">
+							<h3 class="panel-title">Product {{$index + 1}}</h3>
+						</div>
+						<div class="panel-body">
+							<div class="row">
+								<div class="col-md-6 pull-left">
+									<div class="form-group">
+										<label for="device_assignCaseNo_{{$index}}"><span
+											class="field-name">Case Number assigned by Health
+												Canada</span></label> <input class="form-control" type="text"
+											id="device_assignCaseNo_{{$index}}"
+											name="device_assignCaseNo_{{$index}}"
+											data-ng-model="device.assignCaseNo" value=""
+											readonly="readonly" onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+								<div class="col-md-6 pull-right">
+									<div class="form-group">
+										<label for="device_productBrandName_{{$index}}"
+											class="required"><span class="field-name">Product
+												Name</span> <strong class="required">(required)</strong></label>
+										<textarea class="form-control word-wrap hidden-print"
+											data-msd-elastic id="device_productBrandName_{{$index}}"
+											name="device_productBrandName_{{$index}}"
+											data-ng-model="device.productBrandName" required
+											placeholder="Product Name" rows="1" cols="60" maxlength="100"
+											data-ng-change="copyText(device.productBrandName, 'device_productBrandName_{{$index}}')">
 	                           </textarea>
-	                           <div class="panel panel-default visible-print">
-                                    <div class="panel-body">
-                                         <p id="device_productBrandName_{{$index}}_txt" class="visible-print">{{device.productBrandName}}</p>                                      
-                                    </div>
-                               </div>
-	                      </div>
-                     </div>
-                 </div>
-                <div class="row">
+										<div class="panel panel-default visible-print">
+											<div class="panel-body">
+												<p id="device_productBrandName_{{$index}}_txt"
+													class="visible-print">{{device.productBrandName}}</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
 								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_isProductAuthorized_{{$index}}"><span
@@ -509,26 +611,27 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											placeholder="Licence Number" maxlength="20" size="50"
 											onkeypress="return noEnter(event)" />
 									</div>
-								</div>                           
-	                       </div>
-                 <div class="row">
-	                  <div class="col-md-6 pull-left">
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_dateCode_{{$index}}"><span
 											class="field-name">Expiry Date</span></label>
 										<textarea class="form-control word-wrap hidden-print"
 											data-msd-elastic id="device_dateCode_{{$index}}"
-											name="device_dateCode_{{$index}}" data-ng-model="device.dateCode"
-											placeholder="Expiry Date" rows="1" cols="60" maxlength="50"
+											name="device_dateCode_{{$index}}"
+											data-ng-model="device.dateCode" placeholder="Expiry Date"
+											rows="1" cols="60" maxlength="50"
 											data-ng-change="copyText(device.dateCode, 'device_dateCode_{{$index}}')">
 		                        </textarea>
 										<div class="panel panel-default visible-print">
 											<div class="panel-body">
 												<p id="device_dateCode_{{$index}}_txt" class="visible-print">{{device.dateCode}}</p>
-	                       </div>
-	                  </div>
-	                       </div>	                       
-	                  </div>
+											</div>
+										</div>
+									</div>
+								</div>
 								<div class="col-md-6 pull-right">
 									<div class="form-group">
 										<label for="device_batchNumber_{{$index}}"><span
@@ -536,13 +639,15 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 											class="form-control" type="text"
 											id="device_batchNumber_{{$index}}"
 											name="device_batchNumber_{{$index}}"
-											data-ng-model="device.batchNumber" placeholder="Lot/Batch Number"
-											maxlength="45" size="70" onkeypress="return noEnter(event)"/>
-                 </div>
-		                   </div>
-	                  </div>
-							<div class="row" data-ng-show="submission.lkpCaseTypeId == 541051">
-	                  <div class="col-md-6 pull-left">
+											data-ng-model="device.batchNumber"
+											placeholder="Lot/Batch Number" maxlength="45" size="70"
+											onkeypress="return noEnter(event)" />
+									</div>
+								</div>
+							</div>
+							<div class="row"
+								data-ng-show="submission.lkpCaseTypeId == 541051">
+								<div class="col-md-6 pull-left">
 									<div class="form-group">
 										<label for="device_availableForEvaluationFlg_{{$index}}"
 											class="required"><span class="field-name">Is
@@ -558,8 +663,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 										</label> <select class="form-control"
 											id="device_availableForEvaluationFlg_{{$index}}"
 											name="device_availableForEvaluationFlg_{{$index}}"
-											data-ng-model="device.availableForEvaluationFlg" 
-											required
+											data-ng-model="device.availableForEvaluationFlg" required
 											data-ng-options="obj.id as obj.name for obj in lstAvailableEvaluation | filter: { name: '!Unknown'}">
 											<option value="">Select Yes or No</option>
 										</select>
@@ -573,7 +677,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 								</div>
 								<div class="panel-body">
 									<div class="row">
-										<div class="col-md-6 pull-left">
+										<div class="col-md-12 pull-left">
 											<div class="form-group">
 												<label for="manufacturer_availableProductInfo_{{$index}}"
 													class="required"><span class="field-name">Do
@@ -585,8 +689,7 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													name="manufacturer_availableProductInfo_{{$index}}"
 													data-ng-model="device.availableProductInfo" required>
 													<option value="">Select Yes or No</option>
-													<option
-														data-ng-repeat="obj in lstManufacturerProductInfo"
+													<option data-ng-repeat="obj in lstManufacturerProductInfo"
 														value="{{obj.id}}"
 														data-ng-selected="obj.id == device.availableProductInfo">{{obj.name}}</option>
 												</select>
@@ -606,129 +709,180 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													id="device_productSameManufacturer_{{$index}}"
 													name="device_productSameManufacturer_{{$index}}"
 													data-ng-model="device.productSameManufacturer"
-													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})"
-													>
+													data-ng-change="sameManufacturerQuestion(device.productSameManufacturer, {{$index}})">
 													<option value="">Select Yes or No</option>
 													<option data-ng-repeat="obj in lstManufacturerProductInfo"
-														value="{{obj.id}}" data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.productSameManufacturer">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
-									</div>                                          
-			   		  	   <div class="row">			   		  	   	    
-						   		<div class="col-md-6 pull-left">							
-									 <div class="form-group"><label for="manufacturer_organizationName_{{$index}}"><span class="field-name">Business Name (full legal name - no abbreviations)</span></label>
-					                     <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_organizationName_{{$index}}" name="manufacturer_organizationName_{{$index}}" 
-					                            data-ng-model="device.manufacturer.organizationName" placeholder="Business Name" rows="1" cols="60" maxlength="60" 
-					                            data-ng-change="copyText(device.manufacturer.organizationName, 'manufacturer_organizationName_{{$index}}')">
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="manufacturer_organizationName_{{$index}}"><span
+													class="field-name">Business Name (full legal name -
+														no abbreviations)</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic
+													id="manufacturer_organizationName_{{$index}}"
+													name="manufacturer_organizationName_{{$index}}"
+													data-ng-model="device.manufacturer.organizationName"
+													placeholder="Business Name" rows="1" cols="60"
+													maxlength="60"
+													data-ng-change="copyText(device.manufacturer.organizationName, 'manufacturer_organizationName_{{$index}}')">
 					                     </textarea>
-					                     <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="manufacturer_organizationName_{{$index}}_txt" class="visible-print">{{device.manufacturer.organizationName}}</p>                                       
-                                              </div>
-                                         </div>					                    
-					                </div>
-								</div>
-								<div class="col-md-6 pull-right"> 
-									 <div class="form-group"><label for="manufacturer_address_{{$index}}"><span class="field-name">Address (number and street)</span></label>					                      
-					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_address_{{$index}}" name="manufacturer_address_{{$index}}" 
-					                             data-ng-model="device.manufacturer.address" placeholder="Address" rows="1" cols="60" maxlength="100"
-					                             data-ng-change="copyText(device.manufacturer.address, 'manufacturer_address_{{$index}}')">
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="manufacturer_organizationName_{{$index}}_txt"
+															class="visible-print">{{device.manufacturer.organizationName}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="manufacturer_address_{{$index}}"><span
+													class="field-name">Address (number and street)</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic id="manufacturer_address_{{$index}}"
+													name="manufacturer_address_{{$index}}"
+													data-ng-model="device.manufacturer.address"
+													placeholder="Address" rows="1" cols="60" maxlength="100"
+													data-ng-change="copyText(device.manufacturer.address, 'manufacturer_address_{{$index}}')">
 					                      </textarea>
-					                      <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="manufacturer_address_{{$index}}_txt" class="visible-print">{{device.manufacturer.address}}</p>                                       
-                                              </div>
-                                         </div>						                     
-					                 </div>
-							    </div>
-						   </div>
-						   <div class="row">
-					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_city_{{$index}}"><span class="field-name">City</span></label>
-					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_city_{{$index}}" name="manufacturer_city_{{$index}}" 
-					                             data-ng-model="device.manufacturer.city" placeholder="City" rows="1" cols="60" maxlength="50"
-					                             data-ng-change="copyText(device.manufacturer.city, 'manufacturer_city_{{$index}}')">
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="manufacturer_address_{{$index}}_txt"
+															class="visible-print">{{device.manufacturer.address}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="manufacturer_city_{{$index}}"><span
+													class="field-name">City</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic id="manufacturer_city_{{$index}}"
+													name="manufacturer_city_{{$index}}"
+													data-ng-model="device.manufacturer.city" placeholder="City"
+													rows="1" cols="60" maxlength="50"
+													data-ng-change="copyText(device.manufacturer.city, 'manufacturer_city_{{$index}}')">
 					                      </textarea>
-					                      <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="manufacturer_city_{{$index}}_txt" class="visible-print">{{device.manufacturer.city}}</p>                                       
-                                              </div>
-                                         </div>						                     
-					                 </div>
-					            </div>
-					            <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="manufacturer_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
-					                      <input class="form-control" type="text" id="manufacturer_postalCode_{{$index}}" name="manufacturer_postalCode_{{$index}}" 
-					                           data-ng-model="device.manufacturer.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
-					                 </div>
-					            </div>
-		          		   </div>
-		          		   <div class="row">
-					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="manufacturer_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
-					                      <select class="form-control" id="manufacturer_lstCountry_{{$index}}" name="manufacturer_lstCountry_{{$index}}"
-					                              data-ng-model="device.manufacturer.lstCountry" 
-                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="manufacturer_city_{{$index}}_txt"
+															class="visible-print">{{device.manufacturer.city}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="manufacturer_postalCode_{{$index}}"><span
+													class="field-name">Postal Code</span></label> <input
+													class="form-control" type="text"
+													id="manufacturer_postalCode_{{$index}}"
+													name="manufacturer_postalCode_{{$index}}"
+													data-ng-model="device.manufacturer.postalCode"
+													placeholder="Postal Code" maxlength="10"
+													onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="manufacturer_lstCountry_{{$index}}"><span
+													class="field-name">Country</span></label> <select
+													class="form-control"
+													id="manufacturer_lstCountry_{{$index}}"
+													name="manufacturer_lstCountry_{{$index}}"
+													data-ng-model="device.manufacturer.lstCountry"
+													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.lstCountry);
                                                              resetCountryRelatedFieldsNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                  data-ng-options="obj.id as obj.name for obj in lstCountries">
-                                                  <option value="">Select Country</option>
-	                            		 </select>					                     
-					                </div>
-					            </div>
-					            <div class="col-md-6 pull-right">
-					                 <div class="form-group">
-					                       <div data-ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
-					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_otherCountry_{{$index}}" name="manufacturer_otherCountry_{{$index}}" data-ng-model="device.manufacturer.otherCountry" 
-                                          				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);                                          				  
-				                                             copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');"  
-                                          				  placeholder="Country" rows="1" cols="60" maxlength="50">
+													data-ng-options="obj.id as obj.name for obj in lstCountries">
+													<option value="">Select Country</option>
+												</select>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<div data-ng-show="device.manufacturer.lstCountry=='Other'">
+													<label for="manufacturer_otherCountry_{{$index}}"><span
+														class="field-name">Other Country</span></label>
+													<textarea class="form-control word-wrap hidden-print"
+														data-msd-elastic id="manufacturer_otherCountry_{{$index}}"
+														name="manufacturer_otherCountry_{{$index}}"
+														data-ng-model="device.manufacturer.otherCountry"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'country',device.manufacturer.otherCountry);                                          				  
+				                                             copyText(device.manufacturer.otherCountry, 'manufacturer_otherCountry_{{$index}}');"
+														placeholder="Country" rows="1" cols="60" maxlength="50">
                                           		</textarea>
-                                          		<div class="panel panel-default visible-print">
-                                                     <div class="panel-body">
-                                                         <p id="manufacturer_otherCountry_{{$index}}_txt" class="visible-print">{{device.manufacturer.otherCountry}}</p>                                       
-                                                     </div>
-                                                </div>	
-					                       </div>
-					                       <div data-ng-show="device.manufacturer.lstCountry=='Canada'"><label for="manufacturer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
-					                            <select class="form-control" id="manufacturer_lstProvince_{{$index}}" name="manufacturer_lstProvince_{{$index}}"
-					                                    data-ng-model="device.manufacturer.lstProvince" 
-	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
-	                                    				 data-ng-options="obj.id as obj.name for obj in lstProvinces">
-	                                    				<option value="">Select Province or Territory</option>
-	                            				</select>
-					                    </div>
-					                    <div data-ng-show="device.manufacturer.lstCountry=='United States'"><label for="manufacturer_lstState_{{$index}}"><span class="field-name">State</span></label>
-					                         <select class="form-control" id="manufacturer_lstState_{{$index}}" name="manufacturer_lstState_{{$index}}"
-					                                 data-ng-model="device.manufacturer.lstState" 
-	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
-	                                    			 data-ng-options="obj.id as obj.name for obj in lstStates">
-	                                    			 <option value="">Select State</option>
-	                            			 </select>
-					                    </div>
-					              </div>
-					            </div>					            
-				       	   </div>
-				       	   <div class="row">
-					        	<div class="col-md-6 pull-left">
-					                 <div class="form-group">
-					                    <div data-ng-show="device.manufacturer.lstCountry=='Other'"><label for="manufacturer_region_{{$index}}"><span class="field-name">Region</span></label>
-					                         <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="manufacturer_region_{{$index}}" name="manufacturer_region_{{$index}}" data-ng-model="device.manufacturer.region" 
-	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
-	                                     		  		          copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');" 
-	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
+													<div class="panel panel-default visible-print">
+														<div class="panel-body">
+															<p id="manufacturer_otherCountry_{{$index}}_txt"
+																class="visible-print">{{device.manufacturer.otherCountry}}</p>
+														</div>
+													</div>
+												</div>
+												<div data-ng-show="device.manufacturer.lstCountry=='Canada'">
+													<label for="manufacturer_lstProvince_{{$index}}"><span
+														class="field-name">Province</span></label> <select
+														class="form-control"
+														id="manufacturer_lstProvince_{{$index}}"
+														name="manufacturer_lstProvince_{{$index}}"
+														data-ng-model="device.manufacturer.lstProvince"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstProvince)"
+														data-ng-options="obj.id as obj.name for obj in lstProvinces">
+														<option value="">Select Province or Territory</option>
+													</select>
+												</div>
+												<div
+													data-ng-show="device.manufacturer.lstCountry=='United States'">
+													<label for="manufacturer_lstState_{{$index}}"><span
+														class="field-name">State</span></label> <select
+														class="form-control" id="manufacturer_lstState_{{$index}}"
+														name="manufacturer_lstState_{{$index}}"
+														data-ng-model="device.manufacturer.lstState"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.lstState)"
+														data-ng-options="obj.id as obj.name for obj in lstStates">
+														<option value="">Select State</option>
+													</select>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<div data-ng-show="device.manufacturer.lstCountry=='Other'">
+													<label for="manufacturer_region_{{$index}}"><span
+														class="field-name">Region</span></label>
+													<textarea class="form-control word-wrap hidden-print"
+														data-msd-elastic id="manufacturer_region_{{$index}}"
+														name="manufacturer_region_{{$index}}"
+														data-ng-model="device.manufacturer.region"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'provinceRegion',device.manufacturer.region);
+	                                     		  		          copyText(device.manufacturer.region, 'manufacturer_region_{{$index}}');"
+														placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>
-	                                    	 <div class="panel panel-default visible-print">
-                                                  <div class="panel-body">
-                                                       <p id="manufacturer_region_{{$index}}_txt" class="visible-print">{{device.manufacturer.region}}</p>                                       
-                                                  </div>
-                                             </div>					                         
-					                    </div>
-					                </div>					               	
-						        </div>					           				            
-				        	</div>
-						    <div class="row">
-						   		<div class="col-md-6 pull-left">
+													<div class="panel panel-default visible-print">
+														<div class="panel-body">
+															<p id="manufacturer_region_{{$index}}_txt"
+																class="visible-print">{{device.manufacturer.region}}</p>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
 											<div class="form-group">
 												<label for="manufacturer_website_{{$index}}"><span
 													class="field-name">Website Address</span></label>
@@ -761,49 +915,76 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-model="device.manufacturer.email"
 													placeholder="email@example.com" rows="1" cols="60"
 													maxlength="50"
-                                                    data-ng-change="copyText(device.manufacturer.email, 'manufacturer_email_{{$index}}')">
+													data-ng-change="copyText(device.manufacturer.email, 'manufacturer_email_{{$index}}')">
                                           </textarea>
-                                          <div class="panel panel-default visible-print">
-                                               <div class="panel-body">
-                                                   <p id="manufacturer_email_{{$index}}_txt" class="visible-print">{{device.manufacturer.email}}</p>
-                                               </div>
-                                          </div>				                          
-				                     </div>							   		    
-						    	</div>
-						    	<div class="col-md-6 pull-right">	    		
-									  <div class="form-group"><label for="manufacturer_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span></label><br>
-				                         <input class="form-control" type="tel" id="manufacturer_telephoneNumber_{{$index}}" name="manufacturer_telephoneNumber_{{$index}}" 
-				                                data-ng-model="device.manufacturer.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
-				                	 </div>    		    		
-						    	</div>
-						    </div>
-						    <div class="row">					    	
-				               	 <div class="col-md-6 pull-left">
-					                    <div class="form-group"><label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the complaint reported to the manufacturer/establishment/clinical trial sponsor?</span></label>
-					                         <select class="form-control" id="manufacturer_lkpCntctCntxtId_{{$index}}" name="manufacturer_lkpCntctCntxtId_{{$index}}"
-					                                 data-ng-model="device.manufacturer.lkpCntctCntxtId"	
-					                                 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null);
-                  "				                                 
-					                                 data-ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
-					                                 <option value="">Select Yes or No</option>
-					                          </select>					                       
-					                    </div>			            	    		
-						    	</div>
-						   		<div class="col-md-6 pull-right">
-						   			<div class="form-group" data-ng-show="device.manufacturer.lkpCntctCntxtId==1501"><label for="manufacturer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this manufacturer </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
-						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
-				                         <input class="form-control" id="manufacturer_reportedDate_{{$index}}" name="manufacturer_reportedDate_{{$index}}" 
-				                                data-ng-model="device.manufacturer.reportedDate" data-hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
-				                    </div>
-						   		</div>
-						   	</div>							   		
-				      </div>					  			   		  	   		   		  
-			   	</div>
-                <div class="panel panel-primary">
-        			 <div class="panel-heading"><h3 class="panel-title">Where was the health product advertised, purchased, obtained, used or seen available for sale</h3></div>    	
-          	         <div class="panel-body">
-			   		  	  <div class="row">
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="manufacturer_email_{{$index}}_txt"
+															class="visible-print">{{device.manufacturer.email}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="manufacturer_telephoneNumber_{{$index}}"><span
+													class="field-name">Telephone (including area code)</span></label><br>
+												<input class="form-control" type="tel"
+													id="manufacturer_telephoneNumber_{{$index}}"
+													name="manufacturer_telephoneNumber_{{$index}}"
+													data-ng-model="device.manufacturer.telephoneNumber"
+													placeholder="Telephone" maxlength="50" size="70"
+													onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+									<div class="row">
 										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="manufacturer_lkpCntctCntxtId_{{$index}}"><span
+													class="field-name">Was the complaint reported to the
+														manufacturer/establishment/clinical trial sponsor?</span></label> <select
+													class="form-control"
+													id="manufacturer_lkpCntctCntxtId_{{$index}}"
+													name="manufacturer_lkpCntctCntxtId_{{$index}}"
+													data-ng-model="device.manufacturer.lkpCntctCntxtId"
+													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.manufacturer',$index,sectionIndex,'reportedDate',null);
+                  "
+													data-ng-options="obj.id as obj.name for obj in lstIncidentReportedManufacturer">
+													<option value="">Select Yes or No</option>
+												</select>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group"
+												data-ng-show="device.manufacturer.lkpCntctCntxtId==1501">
+												<label for="manufacturer_reportedDate_{{$index}}"
+													class="required"><span class="field-name">Date
+														reported to this manufacturer </span><span
+													class="datepicker-format">(<abbr
+														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+												</span> <strong class="required">(required if the
+														complaint was reported to this organization)</strong></label> <input
+													class="form-control"
+													id="manufacturer_reportedDate_{{$index}}"
+													name="manufacturer_reportedDate_{{$index}}"
+													data-ng-model="device.manufacturer.reportedDate"
+													data-hcform-datepicker type="date" data-rule-dateISO="true"
+													required onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="panel panel-primary">
+								<div class="panel-heading">
+									<h3 class="panel-title">Where was the health product
+										advertised, purchased, obtained, used or seen available for
+										sale</h3>
+								</div>
+								<div class="panel-body">
+									<div class="row">
+										<div class="col-md-12 pull-left">
 											<div class="form-group">
 												<label
 													for="retailer_productAvailablePurchaseInfo_{{$index}}"
@@ -862,7 +1043,8 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													<option value="">Select Yes or No</option>
 													<option
 														data-ng-repeat="obj in lstPurchaseSameLocationPreviousProduct"
-														value="{{obj.id}}" data-ng-selected="obj.id == device.productSamePreviousProductPurchaseLocation">{{obj.name}}</option>
+														value="{{obj.id}}"
+														data-ng-selected="obj.id == device.productSamePreviousProductPurchaseLocation">{{obj.name}}</option>
 												</select>
 											</div>
 										</div>
@@ -879,113 +1061,125 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 													data-ng-model="device.retailer.organizationName"
 													placeholder="Business Name" rows="1" cols="60"
 													maxlength="60"
-					                            data-ng-change="copyText(device.retailer.organizationName, 'retailer_organizationName_{{$index}}')">
+													data-ng-change="copyText(device.retailer.organizationName, 'retailer_organizationName_{{$index}}')">
 					                     </textarea>
-					                     <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="retailer_organizationName_{{$index}}_txt" class="visible-print">{{device.retailer.organizationName}}</p>                                       
-                                              </div>
-                                         </div>						                     
-					                </div>
-								</div>
-								<div class="col-md-6 pull-right"> 
-									 <div class="form-group"><label for="retailer_address_{{$index}}"><span class="field-name">Address (number and street)</span></label>					                      
-					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_address_{{$index}}" name="retailer_address_{{$index}}" 
-					                             data-ng-model="device.retailer.address" placeholder="Address" rows="1" cols="60" maxlength="100"
-					                             data-ng-change="copyText(device.retailer.address, 'retailer_address_{{$index}}')">
-					                     </textarea>
-					                     <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="retailer_address_{{$index}}_txt" class="visible-print">{{device.retailer.address}}</p>                                       
-                                              </div>
-                                         </div>						                     
-					                 </div>
-							    </div>
-						   </div>
-						   <div class="row">
-					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="retailer_city_{{$index}}"><span class="field-name">City</span></label>
-					                      <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_city_{{$index}}" name="retailer_city_{{$index}}" 
-					                             data-ng-model="device.retailer.city" placeholder="City" rows="1" cols="60" maxlength="50"
-					                             data-ng-change="copyText(device.retailer.city, 'retailer_city_{{$index}}')">
-					                      </textarea>
-					                      <div class="panel panel-default visible-print">
-                                              <div class="panel-body">
-                                                  <p id="retailer_city_{{$index}}_txt" class="visible-print">{{device.retailer.city}}</p>                                       
-                                              </div>
-                                         </div>							                     
-					                 </div>
-					            </div>
-					            <div class="col-md-6 pull-right">
-					                 <div class="form-group"><label for="retailer_postalCode_{{$index}}"><span class="field-name">Postal Code</span></label>
-					                      <input class="form-control" type="text" id="retailer_postalCode_{{$index}}" name="retailer_postalCode_{{$index}}" 
-					                            data-ng-model="device.retailer.postalCode" placeholder="Postal Code" maxlength="10" onkeypress="return noEnter(event)"/>
-					                 </div>
-					            </div>
-		          		   </div>
-		          		   <div class="row">
-					            <div class="col-md-6 pull-left">
-					                 <div class="form-group"><label for="retailer_lstCountry_{{$index}}"><span class="field-name">Country</span></label>
-					                      <select class="form-control" id="retailer_lstCountry_{{$index}}" name="retailer_lstCountry_{{$index}}"
-					                              data-ng-model="device.retailer.lstCountry" 
-                                    			  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.lstCountry);
-                                                             resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
-                                                  data-ng-options="obj.id as obj.name for obj in lstCountries">
-                                                  <option value="">Select Country</option>
-	                            		  </select>					                     
-					                </div>
-					            </div>
-					            <div class="col-md-6 pull-right">
-					                 <div class="form-group">
-					                       <div data-ng-show="device.retailer.lstCountry=='Other'"><label for="retailer_otherCountry_{{$index}}"><span class="field-name">Other Country</span></label>
-					                            <textarea class="form-control word-wrap hidden-print" data-msd-elastic id="retailer_otherCountry_{{$index}}" name="retailer_otherCountry_{{$index}}" data-ng-model="device.retailer.otherCountry" 
-                                          				  data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry);
-                                          				  copyText(device.retailer.otherCountry, 'retailer_otherCountry_{{$index}}');" 
-                                          				  placeholder="Country" rows="1" cols="60" maxlength="50">
-                                          		</textarea>
-                                          		<div class="panel panel-default visible-print">
-                                                     <div class="panel-body">
-                                                         <p id="retailer_otherCountry_{{$index}}_txt" class="visible-print">{{device.retailer.otherCountry}}</p>                                       
-                                                     </div>
-                                                </div>
-					                       </div>
-					                       <div data-ng-show="device.retailer.lstCountry=='Canada'"><label for="retailer_lstProvince_{{$index}}"><span class="field-name">Province</span></label>
-					                            <select class="form-control" id="retailer_lstProvince_{{$index}}" name="retailer_lstProvince_{{$index}}"
-					                                    data-ng-model="device.retailer.lstProvince" 
-	                                    				data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
-	                                    				 data-ng-options="obj.id as obj.name for obj in lstProvinces">
-	                                    				<option value="">Select Province or Territory</option>
-	                            				</select>
-					                    </div>
-					                    <div data-ng-show="device.retailer.lstCountry=='United States'"><label for="retailer_lstState_{{$index}}"><span class="field-name">State</span></label>
-					                         <select class="form-control" id="retailer_lstState_{{$index}}" name="retailer_lstState_{{$index}}"
-					                                 data-ng-model="device.retailer.lstState" 
-	                                    			 data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
-	                                    			 data-ng-options="obj.id as obj.name for obj in lstStates">
-	                                    			 <option value="">Select State</option>
-	                            			 </select>
-					                    </div>
-					              </div>
-					            </div>					            
-				       	   </div>
-				       	   <div class="row">
-					        	<div class="col-md-6 pull-left">
-					                 <div class="form-group">
-												<label for="retailer_website_{{$index}}"><span
-													class="field-name">Website Address</span></label>
-												<textarea class="form-control word-wrap hidden-print"
-													data-msd-elastic id="retailer_website_{{$index}}"
-													name="retailer_website_{{$index}}"
-													data-ng-model="device.retailer.website"
-													placeholder="Website Address" rows="1" cols="60"
-													maxlength="50"
-													data-ng-change="copyText(device.retailer.website, 'retailer_website_{{$index}}')">
-					                      		</textarea>
 												<div class="panel panel-default visible-print">
 													<div class="panel-body">
-														<p id="retailer_website_{{$index}}"
-															class="visible-print">{{device.retailer.website}}</p>
+														<p id="retailer_organizationName_{{$index}}_txt"
+															class="visible-print">{{device.retailer.organizationName}}</p>
 													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="retailer_address_{{$index}}"><span
+													class="field-name">Address (number and street)</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic id="retailer_address_{{$index}}"
+													name="retailer_address_{{$index}}"
+													data-ng-model="device.retailer.address"
+													placeholder="Address" rows="1" cols="60" maxlength="100"
+													data-ng-change="copyText(device.retailer.address, 'retailer_address_{{$index}}')">
+					                     </textarea>
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="retailer_address_{{$index}}_txt"
+															class="visible-print">{{device.retailer.address}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="retailer_city_{{$index}}"><span
+													class="field-name">City</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic id="retailer_city_{{$index}}"
+													name="retailer_city_{{$index}}"
+													data-ng-model="device.retailer.city" placeholder="City"
+													rows="1" cols="60" maxlength="50"
+													data-ng-change="copyText(device.retailer.city, 'retailer_city_{{$index}}')">
+					                      </textarea>
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="retailer_city_{{$index}}_txt" class="visible-print">{{device.retailer.city}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="retailer_postalCode_{{$index}}"><span
+													class="field-name">Postal Code</span></label> <input
+													class="form-control" type="text"
+													id="retailer_postalCode_{{$index}}"
+													name="retailer_postalCode_{{$index}}"
+													data-ng-model="device.retailer.postalCode"
+													placeholder="Postal Code" maxlength="10"
+													onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="retailer_lstCountry_{{$index}}"><span
+													class="field-name">Country</span></label> <select
+													class="form-control" id="retailer_lstCountry_{{$index}}"
+													name="retailer_lstCountry_{{$index}}"
+													data-ng-model="device.retailer.lstCountry"
+													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.lstCountry);
+                                                             resetCountryRelatedFieldsNgRepeatSection('devices.device.retailer',$index,sectionIndex,'otherCountry.lstProvince.lstState.region.provinceRegion')"
+													data-ng-options="obj.id as obj.name for obj in lstCountries">
+													<option value="">Select Country</option>
+												</select>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<div data-ng-show="device.retailer.lstCountry=='Other'">
+													<label for="retailer_otherCountry_{{$index}}"><span
+														class="field-name">Other Country</span></label>
+													<textarea class="form-control word-wrap hidden-print"
+														data-msd-elastic id="retailer_otherCountry_{{$index}}"
+														name="retailer_otherCountry_{{$index}}"
+														data-ng-model="device.retailer.otherCountry"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'country',device.retailer.otherCountry);
+                                          				  copyText(device.retailer.otherCountry, 'retailer_otherCountry_{{$index}}');"
+														placeholder="Country" rows="1" cols="60" maxlength="50">
+                                          		</textarea>
+													<div class="panel panel-default visible-print">
+														<div class="panel-body">
+															<p id="retailer_otherCountry_{{$index}}_txt"
+																class="visible-print">{{device.retailer.otherCountry}}</p>
+														</div>
+													</div>
+												</div>
+												<div data-ng-show="device.retailer.lstCountry=='Canada'">
+													<label for="retailer_lstProvince_{{$index}}"><span
+														class="field-name">Province</span></label> <select
+														class="form-control" id="retailer_lstProvince_{{$index}}"
+														name="retailer_lstProvince_{{$index}}"
+														data-ng-model="device.retailer.lstProvince"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstProvince)"
+														data-ng-options="obj.id as obj.name for obj in lstProvinces">
+														<option value="">Select Province or Territory</option>
+													</select>
+												</div>
+												<div
+													data-ng-show="device.retailer.lstCountry=='United States'">
+													<label for="retailer_lstState_{{$index}}"><span
+														class="field-name">State</span></label> <select
+														class="form-control" id="retailer_lstState_{{$index}}"
+														name="retailer_lstState_{{$index}}"
+														data-ng-model="device.retailer.lstState"
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.lstState)"
+														data-ng-options="obj.id as obj.name for obj in lstStates">
+														<option value="">Select State</option>
+													</select>
 												</div>
 											</div>
 										</div>
@@ -1000,143 +1194,213 @@ Natural health products; Blood; Blood products; Semen; Tissue; Organs; Veterinar
 														data-msd-elastic id="retailer_region_{{$index}}"
 														name="retailer_region_{{$index}}"
 														data-ng-model="device.retailer.region"
-	                                     		  		data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.region);
-	                                     		  		          copyText(device.retailer.region, 'retailer_region_{{$index}}');" 
-	                                      		  		placeholder="Region" rows="1" cols="60" maxlength="50">
+														data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'provinceRegion',device.retailer.region);
+	                                     		  		          copyText(device.retailer.region, 'retailer_region_{{$index}}');"
+														placeholder="Region" rows="1" cols="60" maxlength="50">
 	                                    	 </textarea>
-	                                    	 <div class="panel panel-default visible-print">
-                                                     <div class="panel-body">
-                                                         <p id="retailer_region_{{$index}}_txt" class="visible-print">{{device.retailer.region}}</p>                                       
-                                                     </div>
-                                             </div>					                         
-					                    </div>
-					                </div>					               	
-						        </div>					           				            
-				        	</div>
-						    <div class="row">
-						   		<div class="col-md-6 pull-left">
-						   		     <div class="form-group"><label for="retailer_email_{{$index}}"><span class="field-name">Email</span><br></label>
-						   		          <textarea class="form-control word-wrap hidden-print emailValidation" data-msd-elastic id="retailer_email_{{$index}}" name="retailer_email_{{$index}}" 
-                                                    data-ng-model="device.retailer.email" placeholder="email@example.com" rows="1" cols="60" maxlength="50" 
-                                                    data-ng-change="copyText(device.retailer.email, 'retailer_email_{{$index}}')">
+													<div class="panel panel-default visible-print">
+														<div class="panel-body">
+															<p id="retailer_region_{{$index}}_txt"
+																class="visible-print">{{device.retailer.region}}</p>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="retailer_website_{{$index}}"><span
+													class="field-name">Website Address</span></label>
+												<textarea class="form-control word-wrap hidden-print"
+													data-msd-elastic id="retailer_website_{{$index}}"
+													name="retailer_website_{{$index}}"
+													data-ng-model="device.retailer.website"
+													placeholder="Website Address" rows="1" cols="60"
+													maxlength="50"
+													data-ng-change="copyText(device.retailer.website, 'retailer_website_{{$index}}')">
+					                      		</textarea>
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="retailer_website_{{$index}}" class="visible-print">{{device.retailer.website}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="retailer_telephoneNumber_{{$index}}"><span
+													class="field-name">Telephone (including area code)</span><br></label>
+												<input class="form-control" type="tel"
+													id="retailer_telephoneNumber_{{$index}}"
+													name="retailer_telephoneNumber_{{$index}}"
+													data-ng-model="device.retailer.telephoneNumber"
+													placeholder="Telephone" maxlength="50" size="70"
+													onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="retailer_email_{{$index}}"><span
+													class="field-name">Email</span><br></label>
+												<textarea
+													class="form-control word-wrap hidden-print emailValidation"
+													data-msd-elastic id="retailer_email_{{$index}}"
+													name="retailer_email_{{$index}}"
+													data-ng-model="device.retailer.email"
+													placeholder="email@example.com" rows="1" cols="60"
+													maxlength="50"
+													data-ng-change="copyText(device.retailer.email, 'retailer_email_{{$index}}')">
                                           </textarea>
-                                          <div class="panel panel-default visible-print">
-                                               <div class="panel-body">
-                                                   <p id="retailer_email_{{$index}}_txt" class="visible-print">{{device.retailer.email}}</p>
-                                               </div>
-                                          </div>				                          
-				                     </div>
-						    	</div>
-						    	<div class="col-md-6 pull-right">	    		
-									 <div class="form-group"><label for="retailer_telephoneNumber_{{$index}}"><span class="field-name">Telephone (including area code)</span><br></label>
-				                         <input class="form-control" type="tel" id="retailer_telephoneNumber_{{$index}}" name="retailer_telephoneNumber_{{$index}}" data-ng-model="device.retailer.telephoneNumber" placeholder="Telephone" maxlength="50" size="70" onkeypress="return noEnter(event)"/>
-				                	 </div>   		    		
-						    	</div>
-						    </div>
-						    <div class="row">						   
-				               	 <div class="col-md-6 pull-left">
-				               	 		<div class="form-group"><label for="retailer_productAcquiredDate_{{$index}}"><span class="field-name">Date acquired </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span></label>
-				                             <input class="form-control" id="retailer_productAcquiredDate_{{$index}}" name="retailer_productAcquiredDate_{{$index}}" 
-				                                   data-ng-model="device.retailer.productAcquiredDate" data-hcform-datepicker type="date"   data-rule-dateISO="true"  onkeypress="return noEnter(event)"/>
-				                       </div>
-				                  </div>
-				                  <div class="col-md-6 pull-right">
-				                        <div class="form-group"><label for="retailer_lkpCntctCntxtId_{{$index}}"><span class="field-name">Was the complaint reported to this organization</span></label>
-					                        <select class="form-control" id="retailer_lkpCntctCntxtId_{{$index}}" name="retailer_lkpCntctCntxtId_{{$index}}"
-					                                data-ng-model="device.retailer.lkpCntctCntxtId"
-					                               data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate',null)"
- 
-					                                data-ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
-					                                <option value="">Select Yes or No</option>
-					                        </select>					                        
-					                    </div>						    		    	
-					    	     </div>
-				            </div>
-                            <div class="row">						   
-				               	 <div class="col-md-6 pull-left"> 
-						   			<div class="form-group" data-ng-show="device.retailer.lkpCntctCntxtId==1501"><label for="retailer_reportedDate_{{$index}}" class="required"><span class="field-name">Date reported to this organization </span><span class="datepicker-format">(<abbr title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)</span>
-						   			             <strong class="required">(required if the complaint was reported to this organization)</strong></label>
-				                         <input class="form-control" id="retailer_reportedDate_{{$index}}" name="retailer_reportedDate_{{$index}}" 
-				                                data-ng-model="device.retailer.reportedDate" data-hcform-datepicker type="date"   data-rule-dateISO="true" required onkeypress="return noEnter(event)"/>
-				                    </div>						   			
-						   		</div>
-						   	</div>  	   		   		  
-			   		  </div>			   		
-			   	 </div>
-			   	 <div class="row">
-				   	 <div class="form-group">				   		  
-			        	  <div data-ng-show="{{devices.device.length > 1}}"><button type="button" data-ng-disabled="isAutoFill" class="btn btn-lg btn-danger pull-right" data-confirm-click="deleteDevice($index)" data-ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove Product # {{$index + 1}}</button></div>
-			         </div>	 
-          		</div>
-          	</div>       
-        </div>  
-	    <div class="row" data-ng-show="devices.device.length < 20">
-	    	<div class="form-group">
-				<button type="button" data-ng-disabled="isAutoFill" id="device_addDevice" class="btn btn-lg btn-primary pull-left" data-ng-click="addDevice()">Add Product</button>
-			</div>
+												<div class="panel panel-default visible-print">
+													<div class="panel-body">
+														<p id="retailer_email_{{$index}}_txt"
+															class="visible-print">{{device.retailer.email}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group">
+												<label for="retailer_lkpCntctCntxtId_{{$index}}"><span
+													class="field-name">Was the complaint reported to
+														this organization</span></label> <select class="form-control"
+													id="retailer_lkpCntctCntxtId_{{$index}}"
+													name="retailer_lkpCntctCntxtId_{{$index}}"
+													data-ng-model="device.retailer.lkpCntctCntxtId"
+													data-ng-change="populateObjectPropertyNgRepeatSection('devices.device.retailer',$index,sectionIndex,'reportedDate',null)"
+													data-ng-options="obj.id as obj.name for obj in lstIncidentReportedOrganization">
+													<option value="">Select Yes or No</option>
+												</select>
+											</div>
+										</div>
+									</div>
+									<div class="row">
+										<div class="col-md-6 pull-left">
+											<div class="form-group">
+												<label for="retailer_productAcquiredDate_{{$index}}"><span
+													class="field-name">Date acquired </span><span
+													class="datepicker-format">(<abbr
+														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+												</span></label> <input class="form-control"
+													id="retailer_productAcquiredDate_{{$index}}"
+													name="retailer_productAcquiredDate_{{$index}}"
+													data-ng-model="device.retailer.productAcquiredDate"
+													data-hcform-datepicker type="date" data-rule-dateISO="true"
+													onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+										<div class="col-md-6 pull-right">
+											<div class="form-group"
+												data-ng-show="device.retailer.lkpCntctCntxtId==1501">
+												<label for="retailer_reportedDate_{{$index}}"
+													class="required"><span class="field-name">Date
+														reported to this organization </span><span
+													class="datepicker-format">(<abbr
+														title="Four digits year, dash, two digits month, dash, two digits day">YYYY-MM-DD</abbr>)
+												</span> <strong class="required">(required if the
+														complaint was reported to this organization)</strong></label> <input
+													class="form-control" id="retailer_reportedDate_{{$index}}"
+													name="retailer_reportedDate_{{$index}}"
+													data-ng-model="device.retailer.reportedDate"
+													data-hcform-datepicker type="date" data-rule-dateISO="true"
+													required onkeypress="return noEnter(event)" />
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="form-group">
+									<div data-ng-show="{{devices.device.length > 1}}">
+										<button type="button" data-ng-disabled="isAutoFill"
+											class="btn btn-lg btn-danger pull-right"
+											data-confirm-click="deleteDevice($index)"
+											data-ng-confirm-box="{{deleteDeviceMultiSubSectionMsg}}:{{$index + 1}}">Remove
+											Product # {{$index + 1}}</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row" data-ng-show="devices.device.length < 20">
+						<div class="form-group">
+							<button type="button" data-ng-disabled="isAutoFill"
+								id="device_addDevice" class="btn btn-lg btn-primary pull-left"
+								data-ng-click="addDevice()">Add Product</button>
+						</div>
+					</div>
+				</div>
+				<div id="document">
+					<div data-common-documents-main></div>
+				</div>
+				<div id="submitForm">
+					<div data-common-submit-online-medical-report></div>
+				</div>
+				<div id="SaveOrExport">
+					<div data-common-save-view-report-main></div>
+				</div>
+			</form>
 		</div>
-	</div>
-    <div id="document">
-  	    <div data-common-documents-main></div>
-  	</div>
- 	<div id="submitForm" >                    
-         <div data-common-submit-online-medical-report></div>
-    </div>
-	<div id="SaveOrExport" >
-		<div data-common-save-view-report-main></div>
-	</div>
-    </form>
-</div>
-<div id="def-preFooter">
-				<!-- Write closure fall-back static file -->
-				<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/preFooter-en.html -->
-				<!--#include virtual="gcweb/v4_0_39/cdts/static/preFooter-en.html" -->
-			</div>
-			<!-- Write closure template -->
-			<script type="text/javascript">
-				var defPreFooter = document.getElementById("def-preFooter");
-				defPreFooter.outerHTML = wet.builder.preFooter({
-					cdnEnv: "prod",
-					dateModified: "2021-07-19"
-				});
-			</script>
-		</main>
-		
-		<div id="def-footer">
+		<div id="def-preFooter">
 			<!-- Write closure fall-back static file -->
-			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/footer-en.html -->
-			<!--#include virtual="gcweb/v4_0_39/cdts/static/footer-en.html" -->
+			<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/preFooter-en.html -->
+			<!--#include virtual="gcweb/v4_0_39/cdts/static/preFooter-en.html" -->
 		</div>
 		<!-- Write closure template -->
 		<script type="text/javascript">
-			var defFooter = document.getElementById("def-footer");
-			defFooter.outerHTML = wet.builder.footer({
-				cdnEnv: "prod"
+			var defPreFooter = document.getElementById("def-preFooter");
+			defPreFooter.outerHTML = wet.builder.preFooter({
+				cdnEnv : "prod",
+				dateModified : "2021-07-19"
 			});
 		</script>
-		<!-- Write closure template -->
-		<script type="text/javascript">
-			document.write(wet.builder.refFooter({
-				cdnEnv: "prod"
-			}));
-		</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
-<script src="js/environment.js"></script>
-<script src="js/commonCtrl.js"></script>
-<script src="js/voluntaryCtrl.js"></script>
-<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
-<script src="js/fileUpload/angular-file-upload.min.js"></script>
-<script src="js/elastic/elastic.js"></script>
-<script>
-$(".wb-frmvld").on("wb-ready.wb-frmvld", function (event) {
-	  var language = $( "html" ).attr("lang");
-    validateDeviceCaseNumber("0", "Wrong format for this field. Use this format: ex. 2014-000001.");
-    validateEmail('emailValidation', language);
-});
-</script>
-<!--<![endif]-->
-<!--[if lt IE 9]>
+	</main>
+
+	<div id="def-footer">
+		<!-- Write closure fall-back static file -->
+		<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/footer-en.html -->
+		<!--#include virtual="gcweb/v4_0_39/cdts/static/footer-en.html" -->
+	</div>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		var defFooter = document.getElementById("def-footer");
+		defFooter.outerHTML = wet.builder.footer({
+			cdnEnv : "prod"
+		});
+	</script>
+	<!-- Write closure template -->
+	<script type="text/javascript">
+		document.write(wet.builder.refFooter({
+			cdnEnv : "prod"
+		}));
+	</script>
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.1/dist/js/bootstrap.bundle.min.js"></script>
+	<script
+		src="https://ajax.googleapis.com/ajax/libs/angularjs/1.3.11/angular.js"></script>
+	<script src="js/environment.js"></script>
+	<script src="js/commonCtrl.js"></script>
+	<script src="js/voluntaryCtrl.js"></script>
+	<script src="js/fileUpload/angular-file-upload-shim.min.js"></script>
+	<script src="js/fileUpload/angular-file-upload.min.js"></script>
+	<script src="js/elastic/elastic.js"></script>
+	<script>
+		$(".wb-frmvld")
+				.on(
+						"wb-ready.wb-frmvld",
+						function(event) {
+							var language = $("html").attr("lang");
+							validateDeviceCaseNumber("0",
+									"Wrong format for this field. Use this format: ex. 2014-000001.");
+							validateEmail('emailValidation', language);
+						});
+	</script>
+	<!--<![endif]-->
+	<!--[if lt IE 9]>
 <script src="./wet-boew/js/ie8-wet-boew2.min.js"></script>
  <![endif]-->
 </body>
