@@ -42,8 +42,13 @@
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/soyutils.js"></script>
 <script type="text/javascript"
 	src="https://www.canada.ca/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/compiled/wet-en.js"></script>
-
 <link rel="stylesheet" href="css/radarForms.css">
+<style>
+.alert-info>:first-child:before {
+    color: #269abc;
+    content: "";
+}
+</style>
 <noscript>
 	<!-- Write closure fall-back static file -->
 	<!-- /ROOT/etc/designs/canada/cdts/gcweb/v4_0_39/cdts/static/refTop.html -->
@@ -105,7 +110,7 @@
 				
 				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
 				</p>
-				<p> <small>Some of the information required may be personal information as that term is defined under the Privacy Act. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
+				<p> <small><i>Some of the information required may be personal information as that term is defined under the Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
 				</p>
 				<p><small>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.</small>
 				</p>
@@ -118,7 +123,7 @@
 			 -->
 			<div class="row alert alert-info">
 			<h2>Important:</h2>
-			<ol>
+			<ol style="list-style-type: inherit;">
 				<li>Refer to the guide to learn more about how to use the claim for exemption online application form: <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/exemptions-confidential-business-information/filing-claim/guide-using-online-application-form.html" target="_blank">Guide for using the claim for exemption online application form for workplace hazardous products.</a>
 				</li>
 				<li>Use the <a href="https://healthycanadians.gc.ca/apps/radar/HCT-TSC-0001.08.html" target="_blank">Transport Form</a> to submit additional documents relating to previously filed claims that have an active Case Number.
@@ -263,6 +268,17 @@
 				</div>
 		        <div class="row">
 		            <div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submitter_personName" class="required"> 
+								<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
+							</label>
+							<input type="text" class="form-control"
+								id="submitter_personName" name="submitter_personName"
+								data-ng-model="submitter.personName" required
+								size="60" maxlength="50">
+						</div>
+		            </div>
+					<div class="col-md-6 pull-right">
 		                <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
 		                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
 		                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
@@ -273,17 +289,6 @@
 		                          </div>
 		                   	 </div>
 		                </div>
-		            </div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="submitter_personName" class="required"> 
-								<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
-							</label>
-							<input type="text" class="form-control"
-								id="submitter_personName" name="submitter_personName"
-								data-ng-model="submitter.personName" required
-								size="60" maxlength="50">
-						</div>
 					</div>
 				</div>
 				<div class="row">
@@ -444,23 +449,6 @@
 							</div>
 						</div>
 				        <div class="row">
-				            <div class="col-md-6 pull-left">
-				                <div class="form-group"><label for="contact_lkpContactContextId_{{$index}}" class="required"><span class="field-name">Who are you</span> <strong class="required">(required)</strong></label>
-				                     <select class="form-control" id="contact_lkpContactContextId_{{$index}}" name="contact_lkpContactContextId_{{$index}}" data-ng-model="contact.lkpContactContextId" required>
-				                             <option value="">Select who you are</option>
-				                             <option data-ng-repeat="obj in lstReporterType" value="{{obj.id}}">{{obj.name}}</option>
-				                     </select>
-				                </div>
-				            </div>
-				            <div class="col-md-6 pull-right">
-				                <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
-				                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
-				                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
-				                      </textarea>
-				                </div>
-				            </div>
-				        </div>
-						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
 									<label for="contact_personName_{{$index}}" class="required"> 
@@ -472,7 +460,14 @@
 										size="60" maxlength="50">
 								</div>
 							</div>
-						</div>
+				            <div class="col-md-6 pull-right">
+				                <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
+				                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
+				                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
+				                      </textarea>
+				                </div>
+				            </div>
+				        </div>
 						<div class="row">
 							<div class="col-md-6 pull-left">
 								<div class="form-group">
@@ -568,7 +563,7 @@
 				*********************
 			 -->
 				<div data-ng-show="submission.isThirdParty=='1501'">
-					<h3>Provide the third-party agent contact information.</h3>
+					<h3>Provide the third-party agent contact information</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
 						<div class="col-md-6">
@@ -785,7 +780,8 @@
 								</div>
 							</fieldset>
 							<div class="row">
-								<div class="col-md-12">
+								<div class="col-md-12"><br></div>
+								<div class="col-md-12 form-group">
 									<div class="col-md-6">
 										<label for="submission_signature" class="required">
 										<span class="field-name">Signature (first name and last name)</span>
@@ -1475,7 +1471,7 @@
 														<div class="row alert alert-info">
 															<div class="col-md-9 pull-left" style="font-size:12px;line-height:18px;">
 																<ol style="list-style-type: disc;">
-																	<li>Please enter concentration values according to one of the following options:
+																	<li>Please enter concentration values according to <b>one</b> of the following options:
 																	</li>
 																	<ol style="list-style-type: circle;">
 																		<li>The exact concentration value, entered in the nominal concentration % field;</li>
@@ -1517,10 +1513,10 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  data-ng-if="! showHideLabel('lower', $parent.$index, $index)">
-																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100) 
+																		<span class="field-name">Actual Lower Concentration</span> % (number between 0 and 100) 
 																	</label>
 																	<label for="ingredient_lowerlimit_{{$parent.$parent.$index}}_{{$index}}"  class="required" data-ng-if="showHideLabel('lower', $parent.$index, $index)">
-																		<span class="field-name">Lower Concentration</span> % (number between 0 and 100)
+																		<span class="field-name">Actual Lower Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
 																	<input class="form-control ingredLimit_validation required_lower validateDecimal"
@@ -1559,10 +1555,10 @@
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
 																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
-																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
+																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																	</label>
 																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
-																		<span class="field-name">Upper Concentration</span> % (number between 0 and 100)
+																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
 																	<input class="form-control ingredLimit_validation required_upper minValue"
@@ -1653,8 +1649,8 @@
 			<div id="product" class="col-md-12">
 				<h2>Fees - Section 4</h2>
 				<p>Fees associated with claims for exemption under the HMIRA are
-					subject to an annual fee adjustment in accordance with the Service
-					Fees Act (SFA). The fees below are valid for claims received until
+					subject to an annual fee adjustment in accordance with the <i>Service
+					Fees Act (SFA)</i>. The fees below are valid for claims received until
 					March 31, 2024.</p>
 				<div class="row" data-ng-if="! isMobile">
 					<h3>Summary of the Annual Adjusted Fees:</h3>

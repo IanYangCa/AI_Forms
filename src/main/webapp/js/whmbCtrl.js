@@ -1108,6 +1108,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstDocumentTypes= [
+				{'id': '618900', 'name':'Authorization - Third Party'},
 				{'id': '52023', 'name':'Correspondence'},
 				{'id': '618905', 'name':'Cover Letter'},
 				{'id': '618910', 'name':'Declaration'},
@@ -1115,6 +1116,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstDocumentTypesF= [
+				{'id': '618900', 'name':'Autorisation de tiers'},
 				{'id': '52023', 'name':'Correspondance'},
 				{'id': '618905', 'name':'Lettre de motivation'},
 				{'id': '618910', 'name':'Déclaration'},
@@ -1790,8 +1792,8 @@ function validateSignature(){
 
 function validateUpperLimitMin(){
 	var language = $( "html" ).attr("lang");
-	var MsgEn="Upper limit value must be great than lower limit value;";
-	var MsgFr="fr_Upper limit value must be great than lower limit value;";
+	var MsgEn="Upper limit value must be greater than or equal to lower limit value;";
+	var MsgFr="La valeur limite supérieure doit être supérieure ou égale à la valeur limite inférieure;";
 	
 	var msg = "";
 
@@ -1808,7 +1810,7 @@ function validateUpperLimitMin(){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value/1 > lowerValue || ("100" == value && "100" == lowerValue);
+	        return value/1 >= lowerValue;
 		} else {
 			return true;
 		}
@@ -1824,7 +1826,7 @@ function validateUpperLimitMin(){
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
 	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
-	var MsgFr="Missed Document Type: Product Safety Data Sheet French or English;";
+	var MsgFr="Fiche de données de sécurité du produit: Product Safety Data Sheet French or English;";
 	
 	var msg = "";
 
