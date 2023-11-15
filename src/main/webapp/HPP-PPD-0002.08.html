@@ -498,6 +498,12 @@
 									</div>
 								</div>
 							</div>
+							<button data-ng-click="deleteComponent('contact', $index, 0);"
+								onclick="return false;" 
+								data-ng-disabled="isAutoFill"
+								aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
+									Enlever personne-sessource # {{$index + 1}}
+							</button>
 						</div>
 					</div>
 				</div>

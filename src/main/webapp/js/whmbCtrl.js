@@ -592,6 +592,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('allDocuments' == component){
 					$scope.deleteComponentTitle = 'Documents' ; 
 					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+				} else if ('contact' == component){
+					$scope.deleteComponentTitle = 'Contact' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
 				}
 //				$('#mid-screen').trigger('open.wb-overlay');
 				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
@@ -644,6 +647,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('allDocuments' == $scope.component){
 					$scope.deleteAllDocuments();
 					focusOnElement('claim_1');
+				} else if ('contact' == $scope.component){
+					$scope.deleteContact($scope.componentIdx);
+//					focusOnElement('claim_1');
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -661,6 +667,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
+			$scope.deleteContact = function(index){
+				if($scope.contacts.contact[index]){
+					$scope.contacts.contact.splice(index,1);
+				}
+			}
 
 			$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
 				// Set focus on the first element of the newly added other product name block.
@@ -1826,7 +1837,7 @@ function validateUpperLimitMin(){
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
 	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
-	var MsgFr="Fiche de données de sécurité du produit: Product Safety Data Sheet French or English;";
+	var MsgFr="Fiche de données de sécurité du produit: Fiche de données de sécurité du produit français ou anglais;";
 	
 	var msg = "";
 
