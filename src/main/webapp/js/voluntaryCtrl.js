@@ -44,6 +44,7 @@ formApp.directive('checkReporterType', function() {
 	    	scope.$watch(attrs.ngModel, function() {
 	    		if(scope.submission!=null && scope.submission.lkpCaseTypeId!=null && scope.submitter!=null && scope.submitter.lkpContactContextId!=null)
 	    		{
+					//Check if the submitter is a consumer
 	    			if(scope.submitter.lkpContactContextId=="538270")
 	    			{
 	    				if(scope.submission.lkpCaseTypeId=="543759")
@@ -58,17 +59,21 @@ formApp.directive('checkReporterType', function() {
 	    				{
 	    					scope.submission.lkpCaseSubtypeId="541057";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="543761")
-	    				{
-	    					scope.submission.lkpCaseSubtypeId="543788";
-	    				}
 	    				else if(scope.submission.lkpCaseTypeId=="536068")
 	    				{
-	    					scope.submission.lkpCaseSubtypeId="542202";
+	    					scope.submission.lkpCaseSubtypeId="542213";
 	    				}
-	    				else if(scope.submission.lkpCaseTypeId=="536066")
-	        			{
+						else if(scope.submission.lkpCaseTypeId=="536066")
+	    				{
 	    					scope.submission.lkpCaseSubtypeId="542226";
+	    				}
+						else if(scope.submission.lkpCaseTypeId=="600852")
+	    				{
+	    					scope.submission.lkpCaseSubtypeId="600855";
+	    				}
+	    				else if(scope.submission.lkpCaseTypeId=="542202")
+	        			{
+	    					scope.submission.lkpCaseSubtypeId="542235";
 	        			}
 	    				else if(scope.submission.lkpCaseTypeId=="545590")
 	        			{
@@ -83,7 +88,82 @@ formApp.directive('checkReporterType', function() {
 	    					scope.submission.lkpCaseSubtypeId="548763";
 	        			}    			
 	    			}
-	        		if(scope.submitter.lkpContactContextId!="538270")
+					//Check if the submitter is a Government Organization - Health Canada
+					else if(scope.submitter.lkpContactContextId=="538272")
+	        			{
+	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543771";
+	        				}    				
+	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543778";
+	        				}     				
+	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543756";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				{    					
+	        					scope.submission.lkpCaseSubtypeId="542213";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	            			{    					
+	        					scope.submission.lkpCaseSubtypeId="542235";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="542223";
+	            			}
+							else if(scope.submission.lkpCaseTypeId=="600852")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="600867";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="682531";
+	            			}    				
+	    			}
+					//Check if the submitter is a Government Organization - Other
+					else if(scope.submitter.lkpContactContextId=="667951")
+	        			{
+	        				if(scope.submission.lkpCaseTypeId=="543759")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543772";
+	        				}    				
+	        				else if(scope.submission.lkpCaseTypeId=="543760")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543777";
+	        				}     				
+	        				else if(scope.submission.lkpCaseTypeId=="541051")
+	        				{
+	        					scope.submission.lkpCaseSubtypeId="543757";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536068")
+	        				{    					
+	        					scope.submission.lkpCaseSubtypeId="542214";
+	        				}
+	        				else if(scope.submission.lkpCaseTypeId=="536066")
+	            			{    					
+	        					scope.submission.lkpCaseSubtypeId="542237";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="536067")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="542224";
+	            			}
+							else if(scope.submission.lkpCaseTypeId=="600852")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="600868";
+	            			}
+	        				else if(scope.submission.lkpCaseTypeId=="548762")
+	            			{
+	        					scope.submission.lkpCaseSubtypeId="682532";
+	            			}    				
+	    				}
+						//Check if the submitter is NOT a consumer or a Government Organization
+	        		else if(scope.submitter.lkpContactContextId!="538270" || 
+							scope.submitter.lkpContactContextId!="538272" ||
+							scope.submitter.lkpContactContextId!="667951")
 	        			{
 	        				if(scope.submission.lkpCaseTypeId=="543759")
 	        				{
@@ -122,6 +202,8 @@ formApp.directive('checkReporterType', function() {
 	        					scope.submission.lkpCaseSubtypeId="548764";
 	            			}
 	    			}
+	
+					
 	    		}
 
 	    	});
@@ -181,7 +263,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		}
 	
 	 //----------------------------START OF LIST------------------------------------------------------------------------------
-     
   	     
 	 $scope.lstReporterTypes= [
         {"id": "538270", "name": "Consumer"},           	   
@@ -218,23 +299,23 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
      ];
 
 	$scope.lstProductQualityType= [
-        {"id": "000000", "name": "Adulterated"},        
+        {"id": "542409", "name": "Adulterated"},        
         {"id": "542412", "name": "Contaminated"},
-        {"id": "682487", "name": "Expired Product"},
+        {"id": "542416", "name": "Expired Product"},
         {"id": "682152", "name": "Ineffective"},
-        {"id": "682465", "name": "Out of specification"},
+        {"id": "542414", "name": "Out of specification"},
         {"id": "682484", "name": "Counterfeit"},
 		{"id": "682513", "name": "Tampered"},
      ];
 
 	$scope.lstProductQualityTypeF= [
-        {"id": "000000", "name": "Adulterated FR"},        
-        {"id": "542412", "name": "Contaminated FR"},
-        {"id": "682487", "name": "Expired Product FR"},
-        {"id": "682152", "name": "Ineffective FR"},
-        {"id": "682465", "name": "Out of specification FR"},
-        {"id": "682484", "name": "Counterfeit FR"},
-		{"id": "682513", "name": "Tampered FR"},
+        {"id": "542409", "name": "Adultérés"},        
+        {"id": "542412", "name": "Contaminé"},
+        {"id": "542416", "name": "Produit périmé"},
+        {"id": "682152", "name": "Inefficace"},
+        {"id": "542414", "name": "Cas de non-conformit"},
+        {"id": "682484", "name": "Contrefaire"},
+		{"id": "682513", "name": "Trafiqué"},
      ];
     
      $scope.lstProductType= [     
@@ -307,35 +388,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		{"id": "1503", "name": "Inconnu"}
      ];
 
-	$scope.lstAvailableManufacturerInfo= [
+	$scope.lstManufacturerProductInfo= [
         {"id": "1501", "name": "Yes"},
         {"id": "1502", "name": "No"},
      ];
 
-	$scope.lstAvailableManufacturerInfoF= [
+	$scope.lstManufacturerProductInfoF= [
         {"id": "1501", "name": "Oui"},
         {"id": "1502", "name": "Non"},
-     ];
-
-	$scope.lstProductSameManufacturer= [
-        {"id": "1501", "name": "Yes"},
-        {"id": "1502", "name": "No"},
-     ];
-
-	$scope.lstProductSameManufacturerF= [
-        {"id": "1501", "name": "Oui"},
-        {"id": "1502", "name": "Non"},
-     ];
-    
-	$scope.lstAvailablePurchaseInfo= [
-        {"id": "1501", "name": "Yes"},                
-        {"id": "1502", "name": "No"},
-     ];   
-
-	$scope.lstAvailablePurchaseInfoF= [
-        {"id": "1501", "name": "Oui"},                
-        {"id": "1502", "name": "Non"},
-     ];        
+     ];     
 
 	$scope.lstPurchaseSameLocationManufacturer= [
         {"id": "1501", "name": "Yes"},                
@@ -472,43 +533,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     };    
 
 	$scope.sameManufacturerQuestion = function(event, index){
-
 		if (event == 1501 && index > 0){
 			var previousManufacturer = $scope.devices.device[index - 1].manufacturer;
-
 			$scope.devices.device[index].manufacturer = angular.copy(previousManufacturer);
 
 		}else if(event == 1502){
-			var currentDevice = $scope.devices.device[index];
-				delete $scope.devices.device[index].manufacturer;
+			delete $scope.devices.device[index].manufacturer;
 		}
 	};
 
 	$scope.samePurchaseLocationAsManufacturer = function(event, index){
-
 		if (event == 1501){
 			var manufacturerInfo = $scope.devices.device[index].manufacturer;
-
 			$scope.devices.device[index].retailer = angular.copy(manufacturerInfo);
-			$scope.devices.device[index].retailer.lkpContactContextId = 51747;
-
-
 		}else if(event == 1502 || event == 1503){
-			var currentDevice = $scope.devices.device[index];
-				delete $scope.devices.device[index].retailer;
+			delete $scope.devices.device[index].retailer;
 		}
 	};
 
 	$scope.samePurchaseLocationAsPreviousProduct = function(event, index){
-
 		if (event == 1501){
 			var previousRetailer = $scope.devices.device[index - 1].retailer;
-
 			$scope.devices.device[index].retailer = angular.copy(previousRetailer);
-
 		}else if(event == 1502){
-			var currentDevice = $scope.devices.device[index];
-				delete $scope.devices.device[index].retailer;
+			delete $scope.devices.device[index].retailer;
 		}
 	};
          
@@ -609,6 +657,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
                     	     'documents'];
 
     $scope.exportExclusions = [{'section': 'submitter', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name':'lstState'},{'name': 'region'}]},
+                               {'section': 'report', 'fields': [{'name': 'caseNo'}]},
                                {'section': 'devices.device', 'fields': [{'name': 'assignCaseNo'}]},
                                {'section': 'devices.device.retailer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
                                {'section': 'devices.device.manufacturer', 'fields': [{'name': 'lstCountry'}, {'name': 'otherCountry'}, {'name': 'lstProvince'}, {'name': 'lstState'}, {'name': 'region'}]}, 
@@ -665,7 +714,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     }
 
     $scope.importFormData = function() {     	
-     	commonCtrlMethods.formDataImport($scope);         
+     	commonCtrlMethods.formDataImport($scope); 
+		delete $scope.report['caseNo'];      
     };
      
     $scope.exportModel = function () {
