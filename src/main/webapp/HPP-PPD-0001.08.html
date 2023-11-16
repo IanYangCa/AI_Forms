@@ -115,7 +115,7 @@
 				
 				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
 				</p>
-				<p> <small><i>Some of the information required may be personal information as that term is defined under the Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
+				<p> <small>Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
 				</p>
 				<p><small>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.</small>
 				</p>
@@ -737,7 +737,7 @@
 			<ol>
 				<li>The submitter has authority to act on the claimant's behalf;
 				</li>
-				<li>The claimant believes the information in respect of which the exemption is claimed is confidential business information that meets the criteria prescribed under paragraph 3(1) of the Hazardous Materials Information Review Regulations (HMIRR);
+				<li>The claimant believes the information in respect of which the exemption is claimed is confidential business information that meets the criteria prescribed under paragraph 3(1) of the <i>Hazardous Materials Information Review Regulations</i> (HMIRR);
 				</li>
 				<li>Information substantiating this claim is in the possession of, or is available to, the claimant and will be provided upon request.
 				</li>
@@ -1487,7 +1487,7 @@
 																	<ol style="list-style-type: circle;">
 																		<li>The exact concentration value, entered in the nominal concentration % field;</li>
 																		or
-																		<li>The actual concentration range, entered in the lower concentration % field and the upper concentration % field</li>
+																		<li>The actual concentration range, entered in the lower concentration % field and the upper concentration % field.</li>
 																	</ol>
 																	
 																	<li>The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS.</li>
@@ -1534,7 +1534,7 @@
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.lowerlimit"
+																		data-ng-model="ingredient.lowerlimit" data-ng-required="showHideLabel('lower', $parent.$index, $index)"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%" data-ng-readonly="! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
@@ -1576,7 +1576,7 @@
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.upperlimit"
+																		data-ng-model="ingredient.upperlimit" data-ng-required="showHideLabel('upper', $parent.$index, $index)"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%"  data-ng-readonly="! showHideLabel('upper', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" >
@@ -2040,8 +2040,8 @@
 						function(event) {
 							var language = $("html").attr("lang");
 							validateGroup('required_group', 'An email or telephone number is required.');
-							validateGroup('required_lower', 'This field is required');
-							validateGroup('required_upper', 'This field is required');
+							//validateGroup('required_lower', 'This field is required');
+							//validateGroup('required_upper', 'This field is required');
 							
 							validateEmail('emailValidationRequired', language);
 							validatePhone('phoneValidationRequired', language);

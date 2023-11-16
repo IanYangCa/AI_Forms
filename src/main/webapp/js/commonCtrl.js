@@ -1012,7 +1012,7 @@ return {
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
-		    $scope.ClaimDocumentsSubText = "Provide the Safety Data Sheet and/or label in English and French and any other required documents.";
+		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet and/or label in English and French and any other required documents. Consult the guide.";
 
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';

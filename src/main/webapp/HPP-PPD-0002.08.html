@@ -115,7 +115,7 @@
 			<p>
 				<small>Un fournisseur ou un employeur souhaitant être soustrait de l‘obligation de divulguer des renseignements commerciaux confidentiels (RCC) conformément à la (LCRMD) doit fournir les renseignements exigés par le formulaire ci-dessous. Les informations sont recueillies dans le but d‘évaluer et d‘atténuer les risques pour la santé humaine ou la sécurité liés aux produits dangereux. Le non-respect des dispositions du LCRMD peut entraîner des mesures d‘application de la loi.</small> 
 			</p>
-			<p><small><i>Une partie de l‘information à fournir peut constituer des renseignements personnels au sens de la Loi sur la protection des renseignements personnels</i>. Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis en vertu de la <i>Loi sur le ministère de la Santé</i> aux fins de l‘exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small>
+			<p><small>Une partie de l‘information à fournir peut constituer des renseignements personnels au sens de la <i>Loi sur la protection des renseignements personnels</i>. Les renseignements personnels demandés dans le cadre de cette soumission sont recueillis en vertu de la <i>Loi sur le ministère de la Santé</i> aux fins de l‘exécution de diverses activités de Santé Canada en matière de promotion et préservation de santé, notamment du suivi des tendances à cet égard.</small>
 			</p>
 			<p><small>Les renseignements personnels que vous présentez sont protégés en vertu de la <i>Loi sur la protection des renseignements personnels</i> qui autorise la communication de tels renseignements dans certaines circonstances. Cette loi prévoit également que vous pouvez avoir accès à vos renseignements personnels et les modifier.
 				</small>
@@ -131,8 +131,9 @@
 				<li>Consultez le guide pour en savoir plus sur la façon d’utiliser le formulaire de demande de dérogation en ligne : <a href="https://www.canada.ca/fr/sante-canada/services/sante-environnement-milieu-travail/sante-securite-travail/systeme-information-matieres-dangereuses-utilisees-travail/derogations-renseignements-commerciaux-confidentiels/guide-utilisation-formulaire-en-ligne.html" target="_blank">Guide d’utilisation du formulaire de demande de dérogation en ligne pour les produits dangereux utilisés en milieu de travail</a>.
 				</li>
 				<li>Utilisez le <a href="https://sante.canada.ca/apps/radar/HCT-TSC-0002.08.html" target="_blank">formulaire pour soumettre des documents additionnels</a> relatifs à des demandes déposées antérieurement qui ont un numéro de dossier actif.
-				</li>Pour chaque produit que vous soumettez, on vous demandera d’indiquer à quelle version du Règlement sur les produits 
-				dangereux (RPD) la FDS et/ou l’étiquette s’aligne. Si, après avoir présenté votre demande, vous passez à l’utilisation 
+				</li>
+				<li>Pour chaque produit que vous soumettez, on vous demandera d’indiquer à quelle version du <i>Règlement sur les produits 
+				dangereux</i> (RPD) la FDS et/ou l’étiquette s’aligne. Si, après avoir présenté votre demande, vous passez à l’utilisation 
 				d’une FDS et/ou d’une étiquette qui s’aligne avec le RPD modifié, veuillez en aviser Santé Canada et nous fournir une 
 				copie mise à jour de votre FDS et/ou de votre étiquette. Veuillez consulter notre <a href="https://www.canada.ca/fr/sante-canada/services/sante-environnement-milieu-travail/sante-securite-travail/systeme-information-matieres-dangereuses-utilisees-travail/modifications-r&egrave;glement-produits-dangereux.html" target="_blank">page Web SIMDUT sur les modifications 
 				au RPD et la période de transition</a>.
@@ -296,7 +297,7 @@
 					<div class="col-md-6 pull-right">
 		                <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Titre du poste</span></label>
 		                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
-		                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
+		                                rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
 		                      </textarea>
 		                      <div class="panel panel-default visible-print">
 		                          <div class="panel-body">
@@ -475,7 +476,7 @@
 					            <div class="col-md-6 pull-right">
 					                <div class="form-group"><label for="contact_titleWithinOrganization_{{$index}}"><span class="field-name">Title</span></label>
 					                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$index}}" name="contact_titleWithinOrganization_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
-					                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
+					                                rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
 					                      </textarea>
 					                </div>
 					            </div>
@@ -575,7 +576,7 @@
 				*********************
 			 -->
 				<div data-ng-show="submission.isThirdParty=='1501'">
-					<h3>Fournir les coordonn&eacute;es de l'agent</h3>
+					<h3>Fournir les coordonnées de l’agent tiers</h3>
 					<input type="hidden" data-ng-model="agent.lkpContactContextId" value="51764" />
 					<div class="row">
 						<div class="col-md-6">
@@ -728,8 +729,8 @@
 			<ol>
 				<li>L&lsquo;auteur de la communication est habilit&eacute; &agrave; agir pour le compte du demandeur.</li>
 				<li>Le demandeur croit que les renseignements &agrave; l&rsquo;&eacute;gard desquels est pr&eacute;sent&eacute;e la demande de d&eacute;rogation sont des renseignements 
-				commerciaux confidentiels satisfaisant aux crit&egrave;res &eacute;tablis en application du paragraphe 3(1) du R&egrave;glement sur le contr&ocirc;le des 
-				renseignements relatifs aux mati&egrave;res dangereuses.</li>
+				commerciaux confidentiels satisfaisant aux crit&egrave;res &eacute;tablis en application du paragraphe 3(1) du <i>R&egrave;glement sur le contr&ocirc;le des 
+				renseignements relatifs aux mati&egrave;res dangereuses</i>.</li>
 				<li>Des renseignements &agrave; l&rsquo;appui de cette demande sont en la possession du demandeur ou sont &agrave; sa disposition et seront fournis sur demande. </li>
 			</ol>
 
@@ -917,7 +918,7 @@
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															checked
 														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Former HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Version antérieur du RPD</a>
 													</label>
 													<label for="claim_former_hpr_{{$index}}" data-ng-if="claim.lkpHPRId != '679954'">
 														<input type="radio"
@@ -927,7 +928,7 @@
 															value="679954"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Former HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Version antérieur du RPD</a>
 													</label>
 													</div>
 													<div class="col-md-12" style="line-height:23px;">
@@ -939,7 +940,7 @@
 															value="679955" checked
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">RPD modifié</a>
 													</label>
 													<label for="claim_amendedHPR_{{$index}}"  data-ng-if="claim.lkpHPRId != '679955'">
 														<input type="radio"
@@ -949,7 +950,7 @@
 															value="679955"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">RPD modifié</a>
 													</label>
 													</div>
 												</fieldset>
@@ -1492,7 +1493,7 @@
 																	ou
 																	<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
-																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS</li>
+																	<li>La plage soumise ne doit pas être une plage prescrite par le RPD que vous utilisez pour protéger une concentration ou une plage de concentration, c'est-à-dire RCC, sur la FDS.</li>
 																</ol>
 															</div>
 														</div>
@@ -1535,7 +1536,7 @@
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_lowerlimit_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.lowerlimit"
+																		data-ng-model="ingredient.lowerlimit" data-ng-required="showHideLabel('lower', $parent.$index, $index)"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
 																		placeholder="%"  data-ng-readonly="! showHideLabel('lower', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" />
@@ -1558,7 +1559,7 @@
 																		name="ingredient_nominallimit_{{$parent.$index}}_{{$index}}"
 																		data-ng-model="ingredient.nominallimit"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"
+																		placeholder="%" data-ng-readonly="! showHideLabel('nominal', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -1577,9 +1578,9 @@
 																		type="number" min="0" max="100" step="any"
 																		id="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
 																		name="ingredient_upperlimit_{{$parent.$index}}_{{$index}}"
-																		data-ng-model="ingredient.upperlimit"
+																		data-ng-model="ingredient.upperlimit"  data-ng-required="showHideLabel('upper', $parent.$index, $index)"
 																		data-ng-change="updateLowerUpperConcentration($parent.$index)"
-																		placeholder="%"  data-ng-readonly="! showHideLabel('lower', $parent.$index, $index)"
+																		placeholder="%"  data-ng-readonly="! showHideLabel('upper', $parent.$index, $index)"
 																		onkeypress="return noEnter(event)" />
 																</div>
 															</div>
@@ -2007,8 +2008,8 @@
 						"wb-ready.wb-frmvld",
 						function(event) {
 							validateGroup('required_group', 'An courriel or t&eacute;l&eacute;phone est obligatoire.');
-							validateGroup('required_lower', 'Ce champ est obligatoire.');
-							validateGroup('required_upper', 'Ce champ est obligatoire.');
+							//validateGroup('required_lower', 'Ce champ est obligatoire.');
+							//validateGroup('required_upper', 'Ce champ est obligatoire.');
 
 							var language = $("html").attr("lang");
 							validateEmail('emailValidationRequired', language);

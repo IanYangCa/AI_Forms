@@ -1135,53 +1135,53 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstClaimDocumentTypes= [
-				{'id': '618900', 'name':'Authorization - Third Party'},
-				{'id': '636911', 'name':'Cancellation Notice - Response'},
-				{'id': '616901', 'name':'Complaint'},
+//				{'id': '618900', 'name':'Authorization - Third Party'},
+//				{'id': '636911', 'name':'Cancellation Notice - Response'},
+//				{'id': '616901', 'name':'Complaint'},
 				{'id': '641901', 'name':'Component Safety Data Sheet Bilingual'},
 				{'id': '641902', 'name':'Component Safety Data Sheet English'},
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
 				{'id': '594902', 'name':'Confidential business information substantiation'},
-				{'id': '636904', 'name':'Consultation - Response'},
+//				{'id': '636904', 'name':'Consultation - Response'},
 				{'id': '52030', 'name':'Evidence of Safety'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
-				{'id': '641904', 'name':'Order - Response'},
+//				{'id': '641904', 'name':'Order - Response'},
 				{'id': '52089', 'name':'Other Documents'},
 				{'id': '611852', 'name':'Physical Chemistry'},
 				{'id': '618916', 'name':'Product Safety Data Sheet Bilingual'},
 				{'id': '618917', 'name':'Product Safety Data Sheet English'},
 				{'id': '618918', 'name':'Product Safety Data Sheet French'},
 				{'id': '52069', 'name':'Product Specifications'},
-				{'id': '636908', 'name':'Reinstatement  Notice - Response'},
-				{'id': '636914', 'name':'Suspension Notice - Response'},
-				{'id': '594911', 'name':'Toxicological study'},
-				{'id': '636907', 'name':'Withdrawal Request'}
+//				{'id': '636908', 'name':'Reinstatement  Notice - Response'},
+//				{'id': '636914', 'name':'Suspension Notice - Response'},
+				{'id': '594911', 'name':'Toxicological study'}
+//				{'id': '636907', 'name':'Withdrawal Request'}
 				];
 
 			$scope.lstClaimDocumentTypesF= [
-				{'id': '618900', 'name':'Autorisation de tiers'},
-				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
-				{'id': '616901', 'name':'Plainte'},
+//				{'id': '618900', 'name':'Autorisation de tiers'},
+//				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
+//				{'id': '616901', 'name':'Plainte'},
 				{'id': '641901', 'name':'Fiche de données de sécurité du composant bilingue'},
 				{'id': '641902', 'name':'Fiche de données de sécurité du composant anglais'},
 				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
 				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
-				{'id': '636904', 'name':'Consultation - réponse'},
+//				{'id': '636904', 'name':'Consultation - réponse'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
-				{'id': '641904', 'name':'Ordre - Réponse'},
+//				{'id': '641904', 'name':'Ordre - Réponse'},
 				{'id': '52089', 'name':'Autres documents'},
 				{'id': '611852', 'name':'Chimie physique'},
 				{'id': '618916', 'name':'Fiche de données de sécurité du produit bilingue'},
 				{'id': '618917', 'name':'Fiche de données de sécurité du produit anglais'},
 				{'id': '618918', 'name':'Fiche de données de sécurité du produit français'},
 				{'id': '52069', 'name':'Spécifications du produit'},
-				{'id': '636908', 'name':"L'avis de rétablissement - Réponse"},
-				{'id': '636914', 'name':"L'avis de suspension - Réponse"},
-				{'id': '594911', 'name':'Étude toxicologique'},
-				{'id': '636907', 'name':'Demande de retrait'}
+//				{'id': '636908', 'name':"L'avis de rétablissement - Réponse"},
+//				{'id': '636914', 'name':"L'avis de suspension - Réponse"},
+				{'id': '594911', 'name':'Étude toxicologique'}
+//				{'id': '636907', 'name':'Demande de retrait'}
 				];
 
 			//WHMB form new IDs
