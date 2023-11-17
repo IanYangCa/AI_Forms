@@ -3640,6 +3640,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
+	howToSubmitSectionBulletMsg5:'',
 	
 	howToViewFormMsg2_en:'Use the "Choose File" button to select previously saved .hcxs file.',
 	howToViewFormMsg3_en:'Click on the "Upload Information" button below.',
