@@ -205,6 +205,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "527061", "name": "Food Additives"},                
         {"id": "531125", "name": "Infant Formula"},
         {"id": "531124", "name": "Novel Foods"},
+        {"id": "570851", "name": "Human Milk Fortifiers"},
+        {"id": "550600", "name": "New Infant Formula Ingredient"},
         {"id": "665965", "name": "Supplemented Foods"}
     ];
     
@@ -212,6 +214,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "531125", "name": "Formules pour enfant"},
         {"id": "531124", "name": "Nouveaux aliments"},
+        {"id": "570851", "name": "Fortifiant de lait maternel"},
+        {"id": "550600", "name": "Nouvel ingrédient d'aliment pour bébés"},
         {"id": "665965", "name": "Aliments supplémentés"}
     ];
     
@@ -230,13 +234,15 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     $scope.lstFdSubTypesFormula= [
         {"id": "531129", "name": "New Infant Formula"},                
         {"id": "531130", "name": "Major Change"},
-        {"id": "531131", "name": "Minor Change"}
+        {"id": "531131", "name": "Minor Change"},
+        {"id": "555601", "name": "New Manufacturing Facility"}
     ];
 	              
     $scope.lstFdSubTypesFormulaF= [
         {"id": "531129", "name": "Nouvelle préparation pour nourrisson"},                
         {"id": "531130", "name": "Changement majeur"},
-        {"id": "531131", "name": "Changement mineur"}
+        {"id": "531131", "name": "Changement mineur"},
+        {"id": "555601", "name": "Nouvelle installation de fabrication"}
     ];
     
     $scope.lstFdSubTypesNovelFd= [
