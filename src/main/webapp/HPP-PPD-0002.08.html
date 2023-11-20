@@ -148,7 +148,7 @@
 							<label for="submitterType" class="required"><span
 								class="field-name">Cat&eacute;gorie de demandeur</span> <strong class="required">(obligatoire)</strong></label>
 							<select class="form-control" id="submitterType" data-ng-change="claimantTypeChange()" size="1"
-								required name="submitterType" data-ng-model="submitter.lkpContactContextId">
+								required name="submitterType" data-ng-model="submitter.lkpClaimTypeId">
 								<option value="">S&eacute;lectionnez le type de demandeur</option>
 								<option data-ng-repeat="obj in lstSubmitterTypeF" value="{{obj.id}}">{{obj.name}}</option>
 							</select>
