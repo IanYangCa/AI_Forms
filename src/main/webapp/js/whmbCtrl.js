@@ -1659,26 +1659,30 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				if($scope.skipTo != 0){
 					focusOnElement('loadfile');
 					angular.forEach($scope.claims.claim,function(claim, key){
-						var functions = claim.product.prdctFunctions.lkpProductCategoryId;
-						var filteredFunctions = [];
-						for(var j=0; j<functions.length; j++){
-							for(var i = 0; i<$scope.functionProducts.length; i++){
-								if($scope.functionProducts[i].id == functions[j]){
-									filteredFunctions.push(functions[j]);
+						if(claim.product.prdctFunctions){
+							var functions = claim.product.prdctFunctions.lkpProductCategoryId;
+							var filteredFunctions = [];
+							for(var j=0; j<functions.length; j++){
+								for(var i = 0; i<$scope.functionProducts.length; i++){
+									if($scope.functionProducts[i].id == functions[j]){
+										filteredFunctions.push(functions[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
-						var forms = claim.product.prdctForms.lkpProductCategoryId;
-						var filteredForms = [];
-						for(var j=0; j<forms.length; j++){
-							for(var i = 0; i<$scope.formProducts.length; i++){
-								if($scope.formProducts[i].id == forms[j]){
-									filteredForms.push(forms[j]);
+							};
+							claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
+						}
+						if(claim.product.prdctForms){
+							var forms = claim.product.prdctForms.lkpProductCategoryId;
+							var filteredForms = [];
+							for(var j=0; j<forms.length; j++){
+								for(var i = 0; i<$scope.formProducts.length; i++){
+									if($scope.formProducts[i].id == forms[j]){
+										filteredForms.push(forms[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+							};
+							claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+						}
 					});
 				} else {
 					focusOnElement('submitterType');
