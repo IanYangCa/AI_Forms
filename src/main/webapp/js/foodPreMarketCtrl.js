@@ -206,69 +206,92 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 	    		});
 		}
 	//----------------------------START FOOD LIST---------------------------------------------------------------------------
-    $scope.lstFoodTypes= [
+    $scope.lstFoodTypes = [
         {"id": "527061", "name": "Food Additives"},                
         {"id": "531125", "name": "Infant Formula"},
         {"id": "531124", "name": "Novel Foods"},
-        {"id": "665965", "name": "Supplemented Foods"}
+        {"id": "665965", "name": "Supplemented Foods"},
+        {"id": "550600", "name": "New Infant Formula Ingredient"},
+        {"id": "570851", "name": "Human Milk Fortifier"}
     ];
     
-    $scope.lstFoodTypesF= [
+    $scope.lstFoodTypesF = [
         {"id": "527061", "name": "Additifs alimentaires"},        
         {"id": "531125", "name": "Formules pour enfant"},
         {"id": "531124", "name": "Nouveaux aliments"},
-        {"id": "665965", "name": "Aliments supplémentés"}
+        {"id": "665965", "name": "Aliments supplémentés"},
+        {"id": "550600", "name": "Nouvel ingrédient d'aliment pour bébés"},
+        {"id": "570851", "name": "Fortifiant de lait maternel"}
     ];
     
-    $scope.lstFdSubTypesAdditive= [
+    $scope.lstFdSubTypesAdditive = [
         {"id": "531056", "name": "New Food Additive"},                
         {"id": "527063", "name": "Extension of Use"},
         {"id": "675950", "name": "Food Enzyme"}
     ];
     
-    $scope.lstFdSubTypesAdditiveF= [
+    $scope.lstFdSubTypesAdditiveF = [
         {"id": "531056", "name": "Additif alimentaire nouveau"},                
         {"id": "527063", "name": "Élargissement d'utilisation"},
         {"id": "675950", "name": "Enzyme alimentaire"}
     ];
     
-    $scope.lstFdSubTypesFormula= [
+    $scope.lstFdSubTypesFormula = [
         {"id": "531129", "name": "New Infant Formula"},                
         {"id": "531130", "name": "Major Change"},
         {"id": "531131", "name": "Minor Change"}
     ];
 	              
-    $scope.lstFdSubTypesFormulaF= [
+    $scope.lstFdSubTypesFormulaF = [
         {"id": "531129", "name": "Nouvelle préparation pour nourrisson"},                
         {"id": "531130", "name": "Changement majeur"},
         {"id": "531131", "name": "Changement mineur"}
     ];
     
-    $scope.lstFdSubTypesNovelFd= [
+    $scope.lstFdSubTypesNovelFd = [
         {"id": "531128", "name": "New Novel Food"},
+        {"id": "555601", "name": "New Manufacturing Facility"},
         {"id": "531127", "name": "Novel Process"},
-        {"id": "531126", "name": "GMO"},
+        {"id": "531126", "name": "GMO-Retransformant"},
         {"id": "671953", "name": "Retransformant"}
     ]; 
 	                                           
-    $scope.lstFdSubTypesNovelFdF= [
+    $scope.lstFdSubTypesNovelFdF = [
         {"id": "531128", "name": "Produit nouveau"},                        
+        {"id": "555601", "name": "Nouvelle installation de fabrication"},
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"},
+        {"id": "531126", "name": "OGM-Retransformant"},
         {"id": "671953", "name": "Retransformants"}
     ];
     
-    $scope.lstFdSubTypesSupplement= [
+    $scope.lstFdSubTypesSupplement = [
         {"id": "665966", "name": "New Supplemental Ingredient"},                
         {"id": "665967", "name": "Modification to Supplemental Ingredient"},
         {"id": "665968", "name": "Food Category"}
     ];
-    $scope.lstFdSubTypesSupplementF= [
+    $scope.lstFdSubTypesSupplementF = [
         {"id": "665966", "name": "Nouvel ingrédient supplémentaire"},                
         {"id": "665967", "name": "Modification apportée à un ingrédient supplémentaire"},
         {"id": "665968", "name": "Catégorie d’aliments"}
     ];
-
+    $scope.lstFdSubTypesNewFormula = [
+        {"id": "550601", "name": "New Infant Formula Ingredient"}
+	]
+    $scope.lstFdSubTypesNewFormulaF = [
+        {"id": "550601", "name": "Nouvel ingrédient d'aliment pour bébés"}
+	]
+    $scope.lstFdSubTypesMilk = [
+        {"id": "691005", "name": "New Human Milk Formula"},                
+        {"id": "691006", "name": "Major Change"},                
+        {"id": "691007", "name": "Minor Change"},                
+        {"id": "690002", "name": "New Manufacturing Facility"}
+	]
+    $scope.lstFdSubTypesMilkF = [
+        {"id": "691005", "name": "Nouvelle fortifiant pour lait human"},                
+        {"id": "691006", "name": "Changement majeur"},                
+        {"id": "691007", "name": "Changement mineur"},                
+        {"id": "690002", "name": "Nouvelle installation de fabrication"}
+	]
     $scope.lstWhoAreYouFd= [                      
         {"id": "531063", "name": "Consultant"},        
         {"id": "531062", "name": "Petitioner"}

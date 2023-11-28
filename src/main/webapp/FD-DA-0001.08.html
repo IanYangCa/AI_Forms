@@ -64,7 +64,7 @@
 <div id="version">
      <div class="row">
             <div class="pull-right">
-                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="{{formEnvironmentstyleColor}}"><br>
+                <input type="text" id="form_environnement" value="{{formEnvironment}}" size="10" ng-readonly="true" style="${formEnvironmentstyleColor}"><br>
             </div>
      </div>
 </div>
@@ -74,6 +74,24 @@
     <form role="form" name="hcform" action="#" method="post" id="hcform" enctype="multipart/form-data" accept-charset="UTF-8" autocomplete="off"
           novalidate ng-submit="submitForm()">
     <p><small>Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</small></p>
+	<div class="row alert radar-alert-info">
+		<div class="col-md-12 pull-left" style="font-size:16px;line-height:18px;">
+			<ol style="list-style-type: none;">
+				<li>Do not use this form for the following submission types:
+				</li>
+				<ol style="list-style-type: circle;">
+					<li>Novelty Determination Requests</li>
+					<li>Classification Requests</li>
+					<li>Health Claims</li>
+					<liTemporary Marketing Authorizations (TMA)</li>
+					<li>Food Fortifications</li>
+					<li>Foods for Special Dietary Use</li>
+				</ol>
+				
+				<li>The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS.</li>
+			</ol>
+		</div>
+	</div>
     <div class="report">
             <h2>Type of Food Product - Section 1</h2>            
             <p>Choose a Food Type first, then a Food Sub-Type. If you do not know the food sub-type, please choose to the best of your knowledge.</p>
@@ -116,6 +134,18 @@
                             <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
                                 <option value="">Select Food Sub-Type</option>
                                 <option ng-repeat="obj in lstFdSubTypesSupplement" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==550600">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesNewFormula" value="{{obj.id}}">{{obj.name}}</option>
+                            </select>
+                         </div>
+                         <div ng-show="submission.lkpCaseTypeId==570851">
+                            <select class="form-control" id="submission_lkpCaseSubtypeId" name="submission_lkpCaseSubtypeId" ng-model="submission.lkpCaseSubtypeId" required>
+                                <option value="">Select Food Sub-Type</option>
+                                <option ng-repeat="obj in lstFdSubTypesMilk" value="{{obj.id}}">{{obj.name}}</option>
                             </select>
                          </div>
                     </div>
