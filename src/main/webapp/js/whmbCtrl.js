@@ -523,11 +523,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
 		if(concentration == 'lower' || concentration == 'upper'){
 		    if ( !isNaN(temp) && angular.isNumber(temp)) {
+		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit = '';
+		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit = '';
 		        return false;
 		    }
 	        return true; 
 		} else {
-			if ( !isNaN(tempLow) && angular.isNumber(tempLow) && !isNaN(tempUp) && angular.isNumber(tempUp)){
+			if ( !isNaN(tempLow) && angular.isNumber(tempLow) || !isNaN(tempUp) && angular.isNumber(tempUp)){
+				$scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit = '';
 				return false;
 			}
 			return true;
@@ -646,7 +649,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					focusOnElement('claim_1');
 				} else if ('contact' == $scope.component){
 					$scope.deleteContact($scope.componentIdx);
-//					focusOnElement('claim_1');
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -665,8 +667,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				}
 			};
 			$scope.deleteContact = function(index){
-				if($scope.contacts.contact[index]){
-					$scope.contacts.contact.splice(index,1);
+				if($scope.claims.claim[$scope.componentPIdx].contacts.contact[index]){
+					$scope.claims.claim[$scope.componentPIdx].contacts.contact.splice(index,1);
 				}
 			}
 
@@ -683,8 +685,8 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			//----------------------------END OF PRODUCTS---------------------------------------------------------------------------
 
 			//----------------------------START CONTACTS---------------------------------------------------------------------------
-			$scope.contacts = {};
-			$scope.contacts.contact = [];
+//			$scope.contacts = {};
+//			$scope.contacts.contact = [];
 
 			$scope.$on('ngRepeatFinishedContacts', function(event, args) {
 				// Set focus on the first element of the newly added contact block.
@@ -1062,12 +1064,27 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};    
 			$scope.populateObjectProperty= function (valueFrom, valueTo) {
 				commonCtrlMethods.populateObjectProperty(valueFrom, valueTo, $scope);
-			};    
+			};
+			$scope.populateClaimContactProperty= function (value, valueTo, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][valueTo] = value;
+			};
 			$scope.populateCounty= function (lstCountry, otherCountry, hiddenCountry) {
 				commonCtrlMethods.populateCounty(lstCountry, otherCountry, hiddenCountry, $scope);
 			};    
+			$scope.populateClaimCounty= function (lstCountry, otherCountry, hiddenCountry, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][lstCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][otherCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][hiddenCountry] = '';
+			};    
 			$scope.resetCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion) {
 				commonCtrlMethods.resetCountryRelatedFields(otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, $scope);
+			};	
+			$scope.resetClaimContactCountryRelatedFields= function (otherCountry, lstProvince, lstState, region, hiddenProvinceRegion, index, parent_index) {
+				$scope.claims.claim[parent_index].contacts.contact[index][otherCountry] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][lstProvince] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][lstState] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][region] = '';
+				$scope.claims.claim[parent_index].contacts.contact[index][hiddenProvinceRegion] = '';
 			};	
 			$scope.resetCountryRelatedFieldsNgRepeatSection= function (sectionLst,index, fieldsToEmpty) {
 				var parentIndex=null;
@@ -1117,59 +1134,20 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.lstDocumentTypes= [
 				{'id': '618900', 'name':'Authorization - Third Party'},
-				{'id': '636911', 'name':'Cancellation Notice - Response'},
-				{'id': '616901', 'name':'Complaint'},
-				{'id': '641901', 'name':'Component Safety Data Sheet Bilingual'},
-				{'id': '641902', 'name':'Component Safety Data Sheet English'},
-				{'id': '641903', 'name':'Component Safety Data Sheet French'},
-				{'id': '594902', 'name':'Confidential business information substantiation'},
-				{'id': '636904', 'name':'Consultation - Response'},
 				{'id': '52023', 'name':'Correspondence'},
 				{'id': '618905', 'name':'Cover Letter'},
 				{'id': '618910', 'name':'Declaration'},
-				{'id': '52030', 'name':'Evidence of Safety'},
-				{'id': '52060', 'name':'Label - Marketplace'},
-				{'id': '52061', 'name':'Label - Text'},
-				{'id': '641904', 'name':'Order - Response'},
-				{'id': '52089', 'name':'Other Documents'},
-				{'id': '611852', 'name':'Physical Chemistry'},
-				{'id': '618916', 'name':'Product Safety Data Sheet Bilingual'},
-				{'id': '618917', 'name':'Product Safety Data Sheet English'},
-				{'id': '618918', 'name':'Product Safety Data Sheet French'},
-				{'id': '52069', 'name':'Product Specifications'},
-				{'id': '636908', 'name':'Reinstatement  Notice - Response'},
-				{'id': '636914', 'name':'Suspension Notice - Response'},
-				{'id': '594911', 'name':'Toxicological study'},
-				{'id': '636907', 'name':'Withdrawal Request'}
+				{'id': '52089', 'name':'Other Documents'}
 				];
 
 			$scope.lstDocumentTypesF= [
 				{'id': '618900', 'name':'Autorisation de tiers'},
-				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
-				{'id': '616901', 'name':'Plainte'},
-				{'id': '641901', 'name':'Fiche de données de sécurité du composant bilingue'},
-				{'id': '641902', 'name':'Fiche de données de sécurité du composant anglais'},
-				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
-				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
-				{'id': '636904', 'name':'Consultation - réponse'},
 				{'id': '52023', 'name':'Correspondance'},
 				{'id': '618905', 'name':'Lettre de motivation'},
 				{'id': '618910', 'name':'Déclaration'},
-				{'id': '52030', 'name':"Preuve d'innocuité"},
-				{'id': '52060', 'name':'Étiquette - Marché'},
-				{'id': '52061', 'name':'Étiquette - Texte'},
-				{'id': '641904', 'name':'Ordre - Réponse'},
-				{'id': '52089', 'name':'Autres documents'},
-				{'id': '611852', 'name':'Chimie physique'},
-				{'id': '618916', 'name':'Fiche de données de sécurité du produit bilingue'},
-				{'id': '618917', 'name':'Fiche de données de sécurité du produit anglais'},
-				{'id': '618918', 'name':'Fiche de données de sécurité du produit français'},
-				{'id': '52069', 'name':'Spécifications du produit'},
-				{'id': '636908', 'name':"L'avis de rétablissement - Réponse"},
-				{'id': '636914', 'name':"L'avis de suspension - Réponse"},
-				{'id': '594911', 'name':'Étude toxicologique'},
-				{'id': '636907', 'name':'Demande de retrait'}
+				{'id': '52089', 'name':'Autres documents'}
 				];
+
 			$scope.lstClaimDocumentTypes= [
 				{'id': '618900', 'name':'Authorization - Third Party'},
 				{'id': '636911', 'name':'Cancellation Notice - Response'},
@@ -1179,9 +1157,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
 				{'id': '594902', 'name':'Confidential business information substantiation'},
 				{'id': '636904', 'name':'Consultation - Response'},
-				{'id': '52023', 'name':'Correspondence'},
-				{'id': '618905', 'name':'Cover Letter'},
-				{'id': '618910', 'name':'Declaration'},
 				{'id': '52030', 'name':'Evidence of Safety'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
@@ -1207,9 +1182,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
 				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
 				{'id': '636904', 'name':'Consultation - réponse'},
-				{'id': '52023', 'name':'Correspondance'},
-				{'id': '618905', 'name':'Lettre de motivation'},
-				{'id': '618910', 'name':'Déclaration'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
@@ -1350,10 +1322,12 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 
 			$scope.agent = {};
 			$scope.claims = {};
-			$scope.addContact = function () {
-				$scope.contacts.contact.push ({
-					'lkpContactContextId':''
-				});
+			$scope.addContact = function (claimIdx) {
+				if(! $scope.claims.claim[claimIdx].contacts){
+					$scope.claims.claim[claimIdx].contacts = {};
+					$scope.claims.claim[claimIdx].contacts.contact = [];
+				}
+				$scope.claims.claim[claimIdx].contacts.contact.push({'address':'','city':'','email':'','organiztionName':'','lstCountry':'','personName':'','postalCode':'','telephoneNumber':''});
 			};
 			$scope.claims['claim'] = [{'lkpReportTypeId':'', 
 										'subjectClaimExemptions':{
@@ -1397,6 +1371,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
 				$scope.claimFileSuccessMessage.push({'successMessage':''});
 				$scope.claimFilesRejected.push([{'filename':''}]);
+				validateClaimDocType();
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){
@@ -1653,6 +1628,7 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
+				validateClaimDocType();
 			};
 
 			$scope.clickAlertOk = function(){
