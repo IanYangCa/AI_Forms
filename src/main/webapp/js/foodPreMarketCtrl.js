@@ -252,16 +252,14 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
         {"id": "531128", "name": "New Novel Food"},
         {"id": "555601", "name": "New Manufacturing Facility"},
         {"id": "531127", "name": "Novel Process"},
-        {"id": "531126", "name": "GMO-Retransformant"},
-        {"id": "671953", "name": "Retransformant"}
+        {"id": "531126", "name": "GMO-Retransformant"}
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF = [
         {"id": "531128", "name": "Produit nouveau"},                        
         {"id": "555601", "name": "Nouvelle installation de fabrication"},
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "531126", "name": "OGM-Retransformant"},
-        {"id": "671953", "name": "Retransformants"}
+        {"id": "531126", "name": "OGM-Retransformant"}
     ];
     
     $scope.lstFdSubTypesSupplement = [
