@@ -765,6 +765,13 @@
 									</div>
 								</div>
 						        <div class="row">
+						            <div class="col-md-6">
+						                <div class="form-group"><label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Title</span></label>
+						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
+						                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
+						                      </textarea>
+						                </div>
+						            </div>
 									<div class="col-md-6">
 										<div class="form-group">
 											<label for="contact_personName_{{$parent.$index}}_{{$index}}" class="required"> 
@@ -776,13 +783,6 @@
 												size="60" maxlength="50">
 										</div>
 									</div>
-						            <div class="col-md-6">
-						                <div class="form-group"><label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Title</span></label>
-						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
-						                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
-						                      </textarea>
-						                </div>
-						            </div>
 								</div>
 								<div class="row">
 									<div class="col-md-6 pull-left">
@@ -1472,7 +1472,7 @@
 															</div>
 														</div>
 														<div class="row alert radar-alert-info">
-															<div class="col-md-9 pull-left" style="font-size:12px;line-height:18px;">
+															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																<ol style="list-style-type: disc;">
 																	<li>Please enter concentration values according to <b>one</b> of the following options:
 																	</li>
@@ -1487,7 +1487,7 @@
 															</div>
 														</div>
 														<div class="row alert radar-alert-info" data-ng-if="claim.product.ingredients.ingredient[$index]['concentration'] == true">
-															<div class="col-md-9 pull-left" style="font-size:12px;line-height:18px;">
+															<div class="col-md-9 pull-left" style="font-size:14px;line-height:18px;">
 																The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS." Place this text beneath the upper concentration % input field
 															</div>
 														</div>
