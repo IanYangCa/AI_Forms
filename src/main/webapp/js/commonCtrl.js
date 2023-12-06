@@ -1012,7 +1012,7 @@ return {
 		    $scope.title="Title";
 		    $scope.formTitle = "Claim for Exemption under the Hazardous Materials Information Review Act - Application Form";
 		    
-		    $scope.ClaimDocumentsSubText = "Provide the Safety Data Sheet and/or label in English and French and any other required documents.";
+		    $scope.ClaimDocumentsSubText = "Claim specific documents. Provide the Safety Data Sheet and/or label in English and French and any other required documents. Consult the guide.";
 
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
@@ -1035,7 +1035,7 @@ return {
 			$scope.lstDocumentTypes=$scope.lstDocumentTypesF;
 			$scope.lstClaimDocumentTypes=$scope.lstClaimDocumentTypesF;
 			$scope.DocumentsTitle="Documents Généraux - Section 2";
-			$scope.DocumentsSubText="Inclure les documents qui s'appliquent à toutes les demandes de dérogations dans cette soumission.";
+			$scope.DocumentsSubText="Inclure les documents qui s'appliquent à toutes les demandes de dérogation dans cette soumission.";
 		//	$scope.howToSaveFormMsg5="Sauvegardez APRÈS avoir reçu le Numéro de cas et le Numéro de soumission. Renommez votre fichier pour y inclure le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg3="Une fois le formulaire soumis avec succès, une fenêtre contextuelle s\'ouvrira et elle affichera la confirmation d\'envoi de la soumission ainsi que le Numéro de cas et le Numéro de soumission.";
 			$scope.howToSubmitSectionBulletMsg4="Sauvegardez les renseignements de votre formulaire en ligne lorsque le Numéro de cas et le Numéro de soumission sont fournis sur le formulaire. Veuillez consulter la section « Comment sauvegarder » pour plus de détails.";
@@ -1387,7 +1387,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 					$scope.documentAttachBullet1='Click the "Choose Files" button to select one or many documents.';
 					$scope.documentAttachBullet2='Give each document a title and select a document type from the drop-down list.';
 					$scope.DocumentMainPanelTitle="Documents";
-					$scope.ClaimDocumentMainPanelTitle="Claim-specific Documents";
+					$scope.ClaimDocumentMainPanelTitle="Claim Specific Documents";
 					$scope.DocumentSubSectionsPanelTitle="Document";
 					$scope.ClaimDocumentSubSectionsPanelTitle="Claim";
 					$scope.removeSingleDocument="Remove Document";
@@ -1509,7 +1509,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.ClaimDocumentMainPanelTitle="Documents-spécifiques à la Demande de dérogation";
+				$scope.ClaimDocumentMainPanelTitle="Documents spécifiques à la demande de dérogation";
 				$scope.DocumentSubSectionsPanelTitle="Document";
 				$scope.ClaimDocumentSubSectionsPanelTitle="Demande ";
 				$scope.removeAll="Enlever tous les documents";
@@ -3640,6 +3640,7 @@ angular.module('commonCtrl').factory('commonCtrlMessages', function () {
 	
 	howToSubmitSectionBulletMsg1_fr:'Cliquez sur le bouton « Procéder à la soumission » ci-dessous.',
 	howToSubmitSectionBulletMsg2_fr:'Les champs obligatoires identifiés sur le formulaire pour soumettre des documents additionnels en ligne et la taille maximum du fichier (70 Mo) seront automatiquement vérifiés.',
+	howToSubmitSectionBulletMsg5:'',
 	
 	howToViewFormMsg2_en:'Use the "Choose File" button to select previously saved .hcxs file.',
 	howToViewFormMsg3_en:'Click on the "Upload Information" button below.',

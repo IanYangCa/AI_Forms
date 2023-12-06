@@ -523,14 +523,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		var tempUp = $scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit;
 		if(concentration == 'lower' || concentration == 'upper'){
 		    if ( !isNaN(temp) && angular.isNumber(temp)) {
-		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].lowerlimit = '';
-		    	$scope.claims.claim[parentId].product.ingredients.ingredient[id].upperlimit = '';
 		        return false;
 		    }
 	        return true; 
 		} else {
-			if ( !isNaN(tempLow) && angular.isNumber(tempLow) || !isNaN(tempUp) && angular.isNumber(tempUp)){
-				$scope.claims.claim[parentId].product.ingredients.ingredient[id].nominallimit = '';
+			if ( !isNaN(tempLow) && angular.isNumber(tempLow) && !isNaN(tempUp) && angular.isNumber(tempUp)){
 				return false;
 			}
 			return true;
@@ -592,6 +589,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('allDocuments' == component){
 					$scope.deleteComponentTitle = 'Documents' ; 
 					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
+				} else if ('contact' == component){
+					$scope.deleteComponentTitle = 'Contact' ; 
+					$scope.deleteComponentMsg = $scope.messageTextBeginning + " " + $scope.deleteComponentTitle + '?';
 				}
 //				$('#mid-screen').trigger('open.wb-overlay');
 				wb.doc.trigger( "open.wb-lbx", [ [ { src: "#mid-screen", type: "inline"} ],true ]);
@@ -644,6 +644,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				} else if ('allDocuments' == $scope.component){
 					$scope.deleteAllDocuments();
 					focusOnElement('claim_1');
+				} else if ('contact' == $scope.component){
+					$scope.deleteContact($scope.componentIdx);
+//					focusOnElement('claim_1');
 				}
 			}
 			$scope.deleteOtherProduct = function (index, parentIndex) {
@@ -661,6 +664,11 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					});
 				}
 			};
+			$scope.deleteContact = function(index){
+				if($scope.contacts.contact[index]){
+					$scope.contacts.contact.splice(index,1);
+				}
+			}
 
 			$scope.$on('ngRepeatFinishedOtherProductNames', function(event, args) {
 				// Set focus on the first element of the newly added other product name block.
@@ -1108,19 +1116,60 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				];
 
 			$scope.lstDocumentTypes= [
+				{'id': '618900', 'name':'Authorization - Third Party'},
+				{'id': '636911', 'name':'Cancellation Notice - Response'},
+				{'id': '616901', 'name':'Complaint'},
+				{'id': '641901', 'name':'Component Safety Data Sheet Bilingual'},
+				{'id': '641902', 'name':'Component Safety Data Sheet English'},
+				{'id': '641903', 'name':'Component Safety Data Sheet French'},
+				{'id': '594902', 'name':'Confidential business information substantiation'},
+				{'id': '636904', 'name':'Consultation - Response'},
 				{'id': '52023', 'name':'Correspondence'},
 				{'id': '618905', 'name':'Cover Letter'},
 				{'id': '618910', 'name':'Declaration'},
-				{'id': '52089', 'name':'Other Documents'}
+				{'id': '52030', 'name':'Evidence of Safety'},
+				{'id': '52060', 'name':'Label - Marketplace'},
+				{'id': '52061', 'name':'Label - Text'},
+				{'id': '641904', 'name':'Order - Response'},
+				{'id': '52089', 'name':'Other Documents'},
+				{'id': '611852', 'name':'Physical Chemistry'},
+				{'id': '618916', 'name':'Product Safety Data Sheet Bilingual'},
+				{'id': '618917', 'name':'Product Safety Data Sheet English'},
+				{'id': '618918', 'name':'Product Safety Data Sheet French'},
+				{'id': '52069', 'name':'Product Specifications'},
+				{'id': '636908', 'name':'Reinstatement  Notice - Response'},
+				{'id': '636914', 'name':'Suspension Notice - Response'},
+				{'id': '594911', 'name':'Toxicological study'},
+				{'id': '636907', 'name':'Withdrawal Request'}
 				];
 
 			$scope.lstDocumentTypesF= [
+				{'id': '618900', 'name':'Autorisation de tiers'},
+				{'id': '636911', 'name':"L'avis d'annulation - Réponse"},
+				{'id': '616901', 'name':'Plainte'},
+				{'id': '641901', 'name':'Fiche de données de sécurité du composant bilingue'},
+				{'id': '641902', 'name':'Fiche de données de sécurité du composant anglais'},
+				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
+				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
+				{'id': '636904', 'name':'Consultation - réponse'},
 				{'id': '52023', 'name':'Correspondance'},
 				{'id': '618905', 'name':'Lettre de motivation'},
 				{'id': '618910', 'name':'Déclaration'},
-				{'id': '52089', 'name':'Autres documents'}
+				{'id': '52030', 'name':"Preuve d'innocuité"},
+				{'id': '52060', 'name':'Étiquette - Marché'},
+				{'id': '52061', 'name':'Étiquette - Texte'},
+				{'id': '641904', 'name':'Ordre - Réponse'},
+				{'id': '52089', 'name':'Autres documents'},
+				{'id': '611852', 'name':'Chimie physique'},
+				{'id': '618916', 'name':'Fiche de données de sécurité du produit bilingue'},
+				{'id': '618917', 'name':'Fiche de données de sécurité du produit anglais'},
+				{'id': '618918', 'name':'Fiche de données de sécurité du produit français'},
+				{'id': '52069', 'name':'Spécifications du produit'},
+				{'id': '636908', 'name':"L'avis de rétablissement - Réponse"},
+				{'id': '636914', 'name':"L'avis de suspension - Réponse"},
+				{'id': '594911', 'name':'Étude toxicologique'},
+				{'id': '636907', 'name':'Demande de retrait'}
 				];
-
 			$scope.lstClaimDocumentTypes= [
 				{'id': '618900', 'name':'Authorization - Third Party'},
 				{'id': '636911', 'name':'Cancellation Notice - Response'},
@@ -1130,6 +1179,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Component Safety Data Sheet French'},
 				{'id': '594902', 'name':'Confidential business information substantiation'},
 				{'id': '636904', 'name':'Consultation - Response'},
+				{'id': '52023', 'name':'Correspondence'},
+				{'id': '618905', 'name':'Cover Letter'},
+				{'id': '618910', 'name':'Declaration'},
 				{'id': '52030', 'name':'Evidence of Safety'},
 				{'id': '52060', 'name':'Label - Marketplace'},
 				{'id': '52061', 'name':'Label - Text'},
@@ -1155,6 +1207,9 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				{'id': '641903', 'name':'Fiche de données de sécurité du composant français'},
 				{'id': '594902', 'name':'Justification des informations commerciales confidentielles'},
 				{'id': '636904', 'name':'Consultation - réponse'},
+				{'id': '52023', 'name':'Correspondance'},
+				{'id': '618905', 'name':'Lettre de motivation'},
+				{'id': '618910', 'name':'Déclaration'},
 				{'id': '52030', 'name':"Preuve d'innocuité"},
 				{'id': '52060', 'name':'Étiquette - Marché'},
 				{'id': '52061', 'name':'Étiquette - Texte'},
@@ -1342,7 +1397,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 				$scope.claimFileCheckingError.push([{'errorMessage':''}]);
 				$scope.claimFileSuccessMessage.push({'successMessage':''});
 				$scope.claimFilesRejected.push([{'filename':''}]);
-				validateClaimDocType();
 			};
 			$scope.claimantTypeChange = function() {
 				if($scope.submitter.lkpContactContextId == '574751'){
@@ -1599,33 +1653,36 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			$scope.importFormData = function() {
 				var checkBoxArrays = [];
 				commonCtrlMethods.formDataImport($scope,checkBoxArrays);
-				validateClaimDocType();
 			};
 
 			$scope.clickAlertOk = function(){
 				if($scope.skipTo != 0){
 					focusOnElement('loadfile');
 					angular.forEach($scope.claims.claim,function(claim, key){
-						var functions = claim.product.prdctFunctions.lkpProductCategoryId;
-						var filteredFunctions = [];
-						for(var j=0; j<functions.length; j++){
-							for(var i = 0; i<$scope.functionProducts.length; i++){
-								if($scope.functionProducts[i].id == functions[j]){
-									filteredFunctions.push(functions[j]);
+						if(claim.product.prdctFunctions){
+							var functions = claim.product.prdctFunctions.lkpProductCategoryId;
+							var filteredFunctions = [];
+							for(var j=0; j<functions.length; j++){
+								for(var i = 0; i<$scope.functionProducts.length; i++){
+									if($scope.functionProducts[i].id == functions[j]){
+										filteredFunctions.push(functions[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
-						var forms = claim.product.prdctForms.lkpProductCategoryId;
-						var filteredForms = [];
-						for(var j=0; j<forms.length; j++){
-							for(var i = 0; i<$scope.formProducts.length; i++){
-								if($scope.formProducts[i].id == forms[j]){
-									filteredForms.push(forms[j]);
+							};
+							claim.product.prdctFunctions.lkpProductCategoryId = filteredFunctions;
+						}
+						if(claim.product.prdctForms){
+							var forms = claim.product.prdctForms.lkpProductCategoryId;
+							var filteredForms = [];
+							for(var j=0; j<forms.length; j++){
+								for(var i = 0; i<$scope.formProducts.length; i++){
+									if($scope.formProducts[i].id == forms[j]){
+										filteredForms.push(forms[j]);
+									}
 								}
-							}
-						};
-						claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+							};
+							claim.product.prdctForms.lkpProductCategoryId = filteredForms;
+						}
 					});
 				} else {
 					focusOnElement('submitterType');
@@ -1663,7 +1720,6 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 			};
 
 		    $scope.submitForm = function($event) {
-				//$scope.validateClaimDocs();
 		   	 	$("#hcform").data("validator").settings.submitHandler = function () {
 		   	 		$scope.exportModel();
 		   	 	};
@@ -1790,8 +1846,8 @@ function validateSignature(){
 
 function validateUpperLimitMin(){
 	var language = $( "html" ).attr("lang");
-	var MsgEn="Upper limit value must be great than lower limit value;";
-	var MsgFr="fr_Upper limit value must be great than lower limit value;";
+	var MsgEn="Upper limit value must be greater than or equal to lower limit value;";
+	var MsgFr="La valeur limite supérieure doit être supérieure ou égale à la valeur limite inférieure;";
 	
 	var msg = "";
 
@@ -1808,7 +1864,7 @@ function validateUpperLimitMin(){
 			var id = element.id;
 			var suffix = id.substring(id.indexOf('_', id.indexOf('_')+1));
 			var lowerValue = $("#ingredient_lowerlimit"+suffix).val();
-	        return value/1 > lowerValue || ("100" == value && "100" == lowerValue);
+	        return value/1 >= lowerValue;
 		} else {
 			return true;
 		}
@@ -1824,7 +1880,7 @@ function validateUpperLimitMin(){
 function validateClaimDocType(){
 	var language = $( "html" ).attr("lang");
 	var MsgEn="Missed Document Type: Product Safety Data Sheet English or French;";
-	var MsgFr="Missed Document Type: Product Safety Data Sheet French or English;";
+	var MsgFr="Fiche de données de sécurité du produit: Fiche de données de sécurité du produit français ou anglais;";
 	
 	var msg = "";
 
