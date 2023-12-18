@@ -1562,10 +1562,10 @@
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" data-ng-show="! showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																	</label>
-																	<label for="ingredient_upperlimit_{{$parent.$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
+																	<label for="ingredient_upperlimit_{{$parent.$index}}_{{$index}}" class="required" data-ng-show="showHideLabel('upper', $parent.$index, $index)">
 																		<span class="field-name">Actual Upper Concentration</span> % (number between 0 and 100)
 																		<strong class="required">(required)</strong>
 																	</label>
@@ -1579,6 +1579,21 @@
 																		onkeypress="return noEnter(event)" >
 																</div>
 															</div>
+														</div>
+														<div class="row" data-ng-show="claim.product.ingredients.ingredient[$index]['concentration']">
+															<fieldset class="col-md-12 checkboxFieldset">
+																<legend class="required">The lower and upper concentration values provided correspond to the actual concentration range of the ingredient <strong class="required">(required)</strong></legend>
+																<div class="col-md-12">
+																	<input type="checkbox"
+																		name="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}"
+																		data-ng-model="claim.product.ingredients.ingredient[$index].mayContain"
+																		id="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}" 
+																		required
+																		>
+																	<label for="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}"
+																		class="alignCheckboxLabel"> click the checkbox the confirm.</label>
+																</div>
+															</fieldset>
 														</div>
 														<!-- Remove Ingredients Button -->
 														<div data-ng-if="$index > 0">
