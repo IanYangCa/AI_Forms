@@ -1504,6 +1504,17 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 		        		}
 		        	}
 		        };
+		        $scope.checkLowUpperConcentration = function(pIdx, idx){
+					var lower = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].lowerlimit;
+					var upper = $scope.claims.claim[pIdx].product.ingredients.ingredient[idx].upperlimit;
+					var result = false;
+					$scope.lstRange.forEach(function(item){
+						if(item['lower'] == lower && item['upper'] == upper){
+							result = true;
+						}
+					})
+					return result;
+				}
 		        $scope.formatRegNum = function (event, index, value){
 		        	if(!isNaN(value)){
 			        	var temp = 100000000 + value;

@@ -1491,6 +1491,7 @@
 																The range submitted should not be an HPR prescribed range that you use to protect a concentration or concentration range, that is CBI, on the SDS." Place this text beneath the upper concentration % input field
 															</div>
 														</div>
+<!--
 									            	 	<div class="row">
 													   		<div class="col-md-9 pull-left">  
 																 <div class="form-group" on-Model-Update="ngModelUpdate"><label for="ingredient_range_{{$parent.$parent.$index}}_{{$index}}"><span class="field-name">Range Code</span></label>
@@ -1504,19 +1505,7 @@
 																</div>
 														 	</div>
 														</div>
-
-														<div class="row" data-ng-if='ingredient.range'>
-															<div class="col-md-12">
-																<input type="checkbox"
-																	name="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	data-ng-model="ingredient.rangeConfirm"
-																	id="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	data-ng-checked="ingredient.rangeConfirm"
-																	> 
-																<label for="ingredient_range_confirm_{{$parent.$parent.$index}}_{{$index}}"
-																	class="alignCheckboxLabel">Are you sure the concentration range entered in the form is the actual range for the product ? </label>																
-															</div>
-														</div>				
+-->
 														<div class="row">
 															<div class="col-md-9 pull-left">
 																<div class="form-group">
@@ -1580,9 +1569,9 @@
 																</div>
 															</div>
 														</div>
-														<div class="row" data-ng-show="claim.product.ingredients.ingredient[$index]['concentration']">
+														<div class="row" data-ng-if='checkLowUpperConcentration($parent.$index, $index)'>
 															<fieldset class="col-md-12 checkboxFieldset">
-																<legend class="required">The lower and upper concentration values provided correspond to the actual concentration range of the ingredient <strong class="required">(required)</strong></legend>
+																<legend class="required"><span class="field-name">Lower and upper concentration values provided correspond to the actual concentration range of the ingredient </span><strong class="required">(required)</strong></legend>
 																<div class="col-md-12">
 																	<input type="checkbox"
 																		name="ingredients_ingredient_mayContain_{{$parent.$index}}_{{$index}}"
