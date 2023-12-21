@@ -162,8 +162,8 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0003.08'].formName + ' with third parties.';
 
-			
 		}
 		else if(language=="fr")
 		{
@@ -192,6 +192,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['CPS-SPC-0004.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -233,6 +234,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -261,6 +263,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['CPS-SPC-0002.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -379,6 +382,7 @@ return {
 			$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 			$scope.documentAttachBullet3Trans='Select a document type from the drop-down list for each document.';
 			$scope.documentAttachBullet4Trans='Give each document a title that appropriately describes its content.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HCT-TSC-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -416,6 +420,7 @@ return {
 			$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 			$scope.documentAttachBullet3Trans='Pour chaque document, sélectionnez un type de document du menu déroulant.';
 			$scope.documentAttachBullet4Trans='Donnez au document un titre qui décrit de façon approprié son contenu.';
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['HCT-TSC-0002.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -466,6 +471,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 				$scope.documentAttachBullet3Trans='Give each document a title and select a document type from the drop-down list.';
 				$scope.documentBoxTitle = 'Document';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HCE-ESC-0001.08'].formName + ' with third parties.';
 			}
 			else if(language=="fr")
 			{
@@ -503,6 +509,7 @@ angular.module('commonCtrl').directive('setTextEnq', function (commonCtrlMessage
 				$scope.documentAttachBullet2Trans='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet3Trans='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.documentBoxTitle = 'Document';
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['HCE-ESC-0002.08'].formName + ' avec des tiers.';
 			}
 		}
 	}
@@ -544,6 +551,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0007.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -572,6 +580,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour une "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['CPS-SPC-0008.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -612,7 +621,7 @@ return {
 		    $scope.alertMsg2_post = "";
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". An ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.title="Title";
-
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['CPS-SPC-0009.08'].formName + ' with third parties.';
 			
 		}
 		else if(language=="fr")
@@ -643,6 +652,7 @@ return {
 		    $scope.alertMsg3 = "Avertissement : Vous avez cliqué sur « Télécharger les renseignements ». Un fichier de renseignements pour un "+ $scope.uploadSideBtnMsg + " doit être choisi avant que vous essayez d'en télécharger un dans le formulaire en ligne." +
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['CPS-SPC-0010.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -693,6 +703,7 @@ return {
 		    $scope.title="Title";
 			$scope.documentAttachBullet1Food='Click on the "Browse"/"Choose Files" button to select one or many documents.';
 			$scope.documentAttachBullet2Food='Give each document a title.';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['FD-DA-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -731,6 +742,7 @@ return {
 		    $scope.title="Titre";
 		    $scope.documentAttachBullet1Food='Cliquez sur le bouton « Parcourir » ou « Sélect. fichiers » pour sélectionner un ou plusieurs documents.';
 			$scope.documentAttachBullet2Food='Veuillez intituler chaque document ajouté dans ce formulaire.';
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['FD-DA-0002.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -774,6 +786,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= "Warning: You uploaded a Medical Device Incident Report Form previously sent to Health Canada. The Submission Type has been changed automatically to \"Update\".";
 		    $scope.title="Title";
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['MD-IM-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -804,6 +817,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6="Avertissement : Vous avez téléchargé un Formulaire pour rapporter les incidents liés aux instruments médicaux précédemment envoyé à Santé Canada. Le type de soumission a été modifiée automatiquement à \"Mise à jour\".";
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['MD-IM-0002.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -929,6 +943,7 @@ return {
 		    $scope.alertMsg3 = 'Warning: You clicked on "Upload Information". A ' + $scope.uploadSideBtnMsg + ' Information file must be selected before you attempt to upload one. <br><br>Please select a file using the "Browse" button.';
 		    $scope.alertMsg6= $scope.alertMsg1;
 		    $scope.title="Title";
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['MD-IM-0005.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -968,6 +983,7 @@ return {
 		     		"<br><br>Veuillez choisir un fichier à l'aide du bouton « Parcourir »";
 		    $scope.alertMsg6= $scope.alertMsg1;		
 		    $scope.title="Titre";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['MD-IM-0006.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -1017,6 +1033,7 @@ return {
 		    $scope.claimDuplicationMsg = 'Warning: At least one document you attempted to attach is a duplicate of a document already attached to your online form. See warning for details.';
 		    $scope.claimFileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
 		    $scope.fileUploadSuccessMsg = 'Confirmation: Document(s) attached successfully to the form. Please select document type(s) and enter a title(s).';
+			$scope.howToSaveFormMsgMain2='We also recommend that you save a readable copy of your form (e.g. “Print to PDF” from the webpage) should you wish to share the ' + formList['HPP-PPD-0001.08'].formName + ' with third parties.';
 		}
 		else if(language=="fr")
 		{
@@ -1051,6 +1068,7 @@ return {
 		    $scope.claimDuplicationMsg = "Avertissement: Au moins un document que vous avez tenté d\'ajouter est un double d\'un document déjà ajouté au formulaire en ligne. Voir l’avertissement sur la demande pour les détails.";
 		    $scope.claimFileUploadSuccessMsg = "Avertissement:  Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
 		    $scope.fileUploadSuccessMsg = "Avertissement: Le(s) document(s) sélectionné(s) joint(s) avec succès à la demande. Veuillez sélectionner le(s) type(s) de document et saisir le(s) titre(s).";
+			$scope.howToSaveFormMsgMain2='Nous vous recommandons également d’enregistrer une copie lisible de votre formulaire (p. ex. « Imprimer au format PDF » à partir de la page Web) si vous souhaitez partager votre ' + formList['HPP-PPD-0002.08'].formName + ' avec des tiers.';
 		}
 	}
 }
@@ -3814,8 +3832,8 @@ var formList = {
 	'CPS-SPC-0004.08.B':{ 'compatibleForm':'CPS-SPC-0003.08.B', 'formName':'PRODigy Form Phase I French', 'lang':'fr'},
 	'CPS-SPC-0007.08':{ 'compatibleForm':'CPS-SPC-0008.08', 'formName':'Cosmetic Notification Form', 'lang':'en'}, 
 	'CPS-SPC-0008.08':{ 'compatibleForm':'CPS-SPC-0007.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
-    'CPS-SPC-0009.08':{ 'compatibleForm':'CPS-SPC-0010.08', 'formName':'Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie formulaire', 'lang':'en'}, 
-	'CPS-SPC-0010.08':{ 'compatibleForm':'CPS-SPC-0009.08', 'formName':'Déclaration de cosmétique - Formulaire', 'lang':'fr'}, 
+    'CPS-SPC-0009.08':{ 'compatibleForm':'CPS-SPC-0010.08', 'formName':'Consumer Product Incident Report Form for Fire and Safety Authorities', 'lang':'en'}, 
+	'CPS-SPC-0010.08':{ 'compatibleForm':'CPS-SPC-0009.08', 'formName':'Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie formulaire', 'lang':'fr'}, 
 	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
 	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
 	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
