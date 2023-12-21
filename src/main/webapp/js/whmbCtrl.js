@@ -1408,30 +1408,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
 					}
 					var scale = 1;
 					var level = 0;
-					if($scope.submission.totalOriginal > 0 && $scope.submission.totalOriginal < 16){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-					} else if($scope.submission.totalOriginal > 15 && $scope.submission.totalOriginal < 26){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 1;
-					} else if($scope.submission.totalOriginal > 25){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 2;
+					scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
+					if($scope.submission.totalOriginal > 15 ){
+						$scope.submission.totalFee = $scope.feeTable[0].value[level][scale] * 15;
+						if($scope.submission.totalOriginal > 25 ){
+							$scope.submission.totalFee += $scope.feeTable[0].value[1][scale] * 10;
+							$scope.submission.totalFee += $scope.feeTable[0].value[2][scale] * ($scope.submission.totalOriginal - 25);
+						} else {
+							$scope.submission.totalFee += $scope.feeTable[0].value[1][scale] * ($scope.submission.totalOriginal - 15);
+						}
+					} else {
+						$scope.submission.totalFee = $scope.feeTable[0].value[0][scale] * $scope.submission.totalOriginal;
 					}
-					$scope.submission.totalFee = $scope.feeTable[0].value[level][scale] * $scope.submission.totalOriginal;
-					if($scope.submission.totalRefile > 0 && $scope.submission.totalRefile < 16){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 0;
-					} else if($scope.submission.totalRefile > 15 && $scope.submission.totalRefile < 26){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 1;
-					} else if($scope.submission.totalRefile > 25){
-						scale = $scope.submission.isSmallBusiness == 1501 ? 4 : 2;
-						level = 2;
+					if($scope.submission.totalRefile > 15){
+						$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * 15;
+						if($scope.submission.totalRefile > 25){
+							$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * 10;
+							$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * ($scope.submission.totalRefile - 25);
+						} else {
+							$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * ($scope.submission.totalRefile - 15);
+						}
+					} else {
+						$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * $scope.submission.totalRefile
 					}
-					$scope.submission.totalFee += $scope.feeTable[1].value[level][scale] * $scope.submission.totalRefile;
 					regErrorMsg = $scope.language == 'fr' ? 'Format non valide (ex, 00026547)' : 'Invalid Format(ex.00026547)';
 					validateRegNum('validate-registry-number', regErrorMsg);
-
 				}
 				$scope.checkPoint = function(ele, value){
 					console.log("check me");
