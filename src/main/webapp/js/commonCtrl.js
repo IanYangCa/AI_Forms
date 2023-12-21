@@ -3836,7 +3836,7 @@ var formList = {
 	'CPS-SPC-0010.08':{ 'compatibleForm':'CPS-SPC-0009.08', 'formName':'Rapports d’incidents liés à des produits de consommation auprès de l’Autorité de sécurité-incendie formulaire', 'lang':'fr'}, 
 	'FD-DA-0001.08':{ 'compatibleForm':'FD-DA-0002.08', 'formName':'Online Application Form for Pre-Market Submissions to the Food Directorate', 'lang':'en'}, 
 	'FD-DA-0002.08':{ 'compatibleForm':'FD-DA-0001.08', 'formName':'Formulaire d\’application en ligne pour la préparation des demandes à soumettre à la Direction des aliments', 'lang':'fr'}, 
-	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
+	'HCT-TSC-0001.08':{ 'compatibleForm':'HCT-TSC-0002.08', 'formName':'Transport Form for Submitting Additional Documents to Health Canada', 'lang':'en'}, 
 	'HCT-TSC-0002.08':{ 'compatibleForm':'HCT-TSC-0001.08', 'formName':'Formulaire pour soumettre des documents additionnels à Santé Canada', 'lang':'fr'}, 
 	'HCE-ESC-0001.08':{ 'compatibleForm':'HCE-ESC-0002.08', 'formName':'Enquiry Form', 'lang':'en'}, 
 	'HCE-ESC-0002.08':{ 'compatibleForm':'HCE-ESC-0001.08', 'formName':'Formulaire d\'enquête', 'lang':'fr'}, 
