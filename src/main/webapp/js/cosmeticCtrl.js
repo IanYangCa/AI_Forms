@@ -1246,37 +1246,59 @@ function validateConcentrationLimits() {
 	$.validator.addMethod("minValue100", function(value, element) {	
 	var totalSum = 0;
 	var upperLimits = $('.upperLimit_validation');
-	upperLimits.each(function(){
+	var mayContains = $('.may_contain');
+
+	let i = 0;
+
+	while (i < upperLimits.length) {
+		
 		var valueTmpMin="";
-		if(language=="fr")
-		{
-			valueTmpMin=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
-		}
-		else if(language=="en")
-		{
-			valueTmpMin=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+
+		// if the ingredient has "May Contain" checkbox checked, do not add to calculation
+		if(!mayContains[i].checked){
+			if(language=="fr")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
+			}
+			else if(language=="en")
+			{
+				valueTmpMin=upperLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
 		}
 		totalSum += parseFloat(valueTmpMin) || 0;
-	});				
+
+	    i++;
+	}
 		return totalSum >= 100; 
 	}, minMsg);
 
 	$.validator.addMethod("maxValue100", function(value, element) {	
 	var totalSum = 0;
 	var lowerLimits = $('.lowerLimit_validation');
+	var mayContains = $('.may_contain');
 
-	lowerLimits.each(function(){
+	let i = 0;
+
+	while (i < lowerLimits.length) {
+		
 		var valueTmpMax="";
-		if(language=="fr")
-		{
-			valueTmpMax=$(this).val().replace(/\,/g,".").replace(/\s+/g, '');
+
+		// if the ingredient has "May Contain" checkbox checked, do not add to calculation
+		if(!mayContains[i].checked){
+			if(language=="fr")
+			{
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,".").replace(/\s+/g, '');
 			}
 			else if(language=="en")
 			{
-			valueTmpMax=$(this).val().replace(/\,/g,"").replace(/\s+/g, '');
+				valueTmpMax=lowerLimits[i].value.replace(/\,/g,"").replace(/\s+/g, '');
+			}
 		}
-			totalSum += parseFloat(valueTmpMax) || 0;
-	});				
+		totalSum += parseFloat(valueTmpMax) || 0;
+
+	    i++;
+	}
+
 	 return totalSum <= 100; 
 	}, maxMsg);
 				
