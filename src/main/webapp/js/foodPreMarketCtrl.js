@@ -237,29 +237,31 @@ formApp.controller('hcFormCtrl', ['$scope', '$upload', '$filter', '$http', '$tim
     ];
     
     $scope.lstFdSubTypesFormula = [
-        {"id": "531129", "name": "New Infant Formula"},                
-        {"id": "555601", "name": "New Manufacturing Facility"},
+        {"id": "531129", "name": "New Infant Formula"},
         {"id": "531130", "name": "Major Change"},
-        {"id": "531131", "name": "Minor Change"}
+        {"id": "531131", "name": "Minor Change"},
+        {"id": "555601", "name": "New Manufacturing Facility"}
     ];
 	              
     $scope.lstFdSubTypesFormulaF = [
         {"id": "531129", "name": "Nouvelle préparation pour nourrisson"},                
-        {"id": "555601", "name": "Nouvelle installation de fabrication"},
         {"id": "531130", "name": "Changement majeur"},
-        {"id": "531131", "name": "Changement mineur"}
+        {"id": "531131", "name": "Changement mineur"},
+        {"id": "555601", "name": "Nouvelle installation de fabrication"}
     ];
     
     $scope.lstFdSubTypesNovelFd = [
         {"id": "531128", "name": "New Novel Food"},
         {"id": "531127", "name": "Novel Process"},
-        {"id": "671953", "name": "GMO-Retransformant"}
+        {"id": "671953", "name": "GMO-Retransformant"},
+        {"id": "531126", "name": "GMO"}
     ]; 
 	                                           
     $scope.lstFdSubTypesNovelFdF = [
         {"id": "531128", "name": "Produit nouveau"},                        
         {"id": "531127", "name": "Processus pour produits nouveaux"},
-        {"id": "671953", "name": "OGM-Retransformant"}
+        {"id": "671953", "name": "OGM-Retransformant"},
+        {"id": "531126", "name": "Organisme génétiquement modifié (OGM)"}
     ];
     
     $scope.lstFdSubTypesSupplement = [
