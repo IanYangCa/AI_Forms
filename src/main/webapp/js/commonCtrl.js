@@ -1008,7 +1008,8 @@ return {
 			$scope.howToSaveFormHeader="Saving your Claim for Exemption";
 			$scope.saveViewMainTitle1="How to save your Form - Section 6";
 			$scope.saveViewMainTitle2="How to view/edit your previous Form - Section 7";
-			$scope.howToViewFormMsg1='From a blank form webpage (use F5/refresh to clear current form and refresh the page).';
+			$scope.howToSaveFormMsgMain1='You must save a copy of your form in the .HCXS file format (default). You will need this copy in order to submit an amendment or to discontinue the sale of the product. Please note that .HCXS files can only be viewed by uploading them into Section 7 of a blank form – they cannot be opened/accessed outside the form.';
+			$scope.howToViewFormMsg1='From a blank form webpage, use F5/refresh to clear current form and refresh the page.';
 			$scope.howToViewFormMsg7='Ensure the online form is empty (does not contain information from another Incident Report for Industry) BEFORE you upload your information file.';
 			$scope.howToViewFormMsg8='In order for others to view OR edit the content of your Incident Report for Industry, they must first find the online form on the Health Canada Website, view it on their browser, then upload the information file you forwarded to them.';
 			$scope.formIdentifierVal="HPP-PPD-0001.08";
@@ -1043,8 +1044,9 @@ return {
 			$scope.howToViewFormHeader="Consulter ou modifier les renseignements d'une demande de dérogation préalablement sauvegardée";
 			$scope.howToSaveFormHeader="Sauvegarder les renseignements de votre demande de dérogation";
 			$scope.saveViewMainTitle1="Comment sauvegarder votre formulaire - Section 6";
+			$scope.howToSaveFormMsgMain1="Vous devez enregistrer une copie de votre formulaire au format de fichier .HCXS (par défaut). Vous aurez besoin de cette copie pour soumettre une modification ou un arrêt de la vente.  Veuillez noter que les fichiers .HCXS ne peuvent être consultés qu’en les téléchargeant dans la section 7 d’un formulaire vierge – ils ne peuvent pas être ouverts/accessibles en dehors du formulaire.";
 			$scope.saveViewMainTitle2="Comment consulter ou modifier un formulaire préalablement sauvegardé - Section 7";
-			$scope.howToViewFormMsg1='À partir d\'un formulaire vierge de la page Web (tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page).';
+			$scope.howToViewFormMsg1="À partir d'un formulaire vierge de la page Web, tapez F5 ou Actualiser pour vider le formulaire et rafraîchir la page.";
 			$scope.howToViewFormMsg7=' Assurez-vous que le formulaire en ligne soit vide (ne contienne pas de renseignements d\'un autre Rapport d\'incident) AVANT de télécharger les renseignements.';
 			$scope.howToViewFormMsg8=' Pour permettre à d\'autre de consulter ou modifier le contenu de votre Rapport d\'incident pour l\'industrie, ils doivent d\'abord trouver le formulaire en ligne sur le site Web de Santé Canada, puis le visionnez dans leur navigateur, et enfin télécharger le fichier que vous leur avez fait parvenir.';
 			$scope.formIdentifierVal="HPP-PPD-0002.08";
@@ -1527,7 +1529,7 @@ angular.module('commonCtrl').directive('commonMessageDisplay', function() {
 				$scope.documentAttachBullet1='Cliquez sur le bouton « Sélect. fichiers » pour sélectionner un ou plusieurs documents. ';
 				$scope.documentAttachBullet2='Veuillez nommer le document de même que sélectionner un type de document du menu déroulant.';
 				$scope.DocumentMainPanelTitle="Documents";
-				$scope.ClaimDocumentMainPanelTitle="Documents-spécifiques à la demande de dérogation";
+				$scope.ClaimDocumentMainPanelTitle="Documents spécifiques à la demande de dérogation";
 				$scope.DocumentSubSectionsPanelTitle="Document";
 				$scope.ClaimDocumentSubSectionsPanelTitle="Demande ";
 				$scope.removeAll="Enlever tous les documents";

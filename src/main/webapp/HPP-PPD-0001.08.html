@@ -115,16 +115,16 @@
 			enctype="multipart/form-data" accept-charset="UTF-8"
 			autocomplete="off" data-ng-submit="submitForm($event)">
 			<p>
-				<small><i>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</i></small>
+				<i>Pursuant to section 9 of the Hazardous Materials Information Review Act (HMIRA). Protected when completed and received by Health Canada. Treasury Board Secretariat Government Security Policy.</i>
 			</p>
 			<h2>Privacy Notice</h2>
 			<p>
 				
-				<p><small>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.</small>
+				<p>A supplier or employer wishing to benefit from an exemption from disclosure of confidential business information (CBI) in accordance with the HMIRA must provide the information as required by the form listed below. The information is being collected for the purpose of assessing and mitigating risks to human health or safety from hazardous products. Non-compliance with the provisions of the HMIRA may result in enforcement action.
 				</p>
-				<p> <small>Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.</small>
+				<p> Some of the information required may be personal information as that term is defined under the <i>Privacy Act</i>. The personal information requested in this submission is collected under the authority of the <i>Department of Health Act</i> for the purpose of informing a broad range of Health Canada's activities in relation to promotion and preservation of health, including monitoring trends.
 				</p>
-				<p><small>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.</small>
+				<p>Personal information that you provide is protected under the provisions of the <i>Privacy Act</i> which also authorizes the disclosure of personal information in certain circumstances. The <i>Privacy Act</i> gives you the right to access and/or to correct your personal information.
 				</p>
 				
 			</p>
@@ -280,6 +280,17 @@
 				</div>
 		        <div class="row">
 		            <div class="col-md-6 pull-left">
+						<div class="form-group">
+							<label for="submitter_personName" class="required"> 
+								<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
+							</label>
+							<input type="text" class="form-control"
+								id="submitter_personName" name="submitter_personName"
+								data-ng-model="submitter.personName" required
+								size="60" maxlength="50">
+						</div>
+		            </div>
+					<div class="col-md-6 pull-right">
 		                <div class="form-group"><label for="submitter_titleWithinOrganization"><span class="field-name">Title</span></label>
 		                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="submitter_titleWithinOrganization" name="submitter_titleWithinOrganization" data-ng-model="submitter.titleWithinOrganization" 
 		                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(submitter.titleWithinOrganization, 'submitter_titleWithinOrganization')">
@@ -290,17 +301,6 @@
 		                          </div>
 		                   	 </div>
 		                </div>
-		            </div>
-					<div class="col-md-6 pull-right">
-						<div class="form-group">
-							<label for="submitter_personName" class="required"> 
-								<span class="field-name">Contact Person</span> (first name and last name) <strong class="required">(required)</strong>
-							</label>
-							<input type="text" class="form-control"
-								id="submitter_personName" name="submitter_personName"
-								data-ng-model="submitter.personName" required
-								size="60" maxlength="50">
-						</div>
 					</div>
 				</div>
 				<div class="row">
@@ -765,13 +765,6 @@
 									</div>
 								</div>
 						        <div class="row">
-						            <div class="col-md-6">
-						                <div class="form-group"><label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Title</span></label>
-						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
-						                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
-						                      </textarea>
-						                </div>
-						            </div>
 									<div class="col-md-6">
 										<div class="form-group">
 											<label for="contact_personName_{{$parent.$index}}_{{$index}}" class="required"> 
@@ -783,6 +776,13 @@
 												size="60" maxlength="50">
 										</div>
 									</div>
+						            <div class="col-md-6">
+						                <div class="form-group"><label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Title</span></label>
+						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
+						                                placeholder="Title" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
+						                      </textarea>
+						                </div>
+						            </div>
 								</div>
 								<div class="row">
 									<div class="col-md-6 pull-left">
