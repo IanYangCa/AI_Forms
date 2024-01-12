@@ -3757,8 +3757,8 @@ angular.module('commonCtrl').factory('commonCtrlLabels', function () {
 		title_en:'Title',
 		docTypeReminderMsg_en:'Reminder',
 
-		numFileUploadMsg_fr :'Nombre de documents ajoutés : ',
-		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents ajoutés est de :',
+		numFileUploadMsg_fr :'Nombre de documents ajoutés: ',
+		totalFileSizeUploadMsg_fr:'La taille totale cumulative des documents ajoutés est de: ',
 		maximumFileSizeMsg_fr:'(Le maximum est de 70 Mo)',
 		rejectedFilesMsg_fr:'Fichiers rejetés : ',
 		fileNameMsgLbl_fr:'Sélectionnez un ou plusieurs documents',
