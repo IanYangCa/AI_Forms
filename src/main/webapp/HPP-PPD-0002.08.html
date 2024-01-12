@@ -150,7 +150,7 @@
 				</li>
 				<li>Utilisez le <a href="https://sante.canada.ca/apps/radar/HCT-TSC-0002.08.html" target="_blank">formulaire pour soumettre des documents additionnels</a> relatifs à des demandes déposées antérieurement qui ont un numéro de dossier actif.
 				</li>
-				<li>Pour chaque produit que vous soumettez, on vous demandera d’indiquer à quelle version du Règlement sur les produits dangereux (RPD) la FDS et/ou l’étiquette s’aligne. Si, après avoir présenté votre 
+				<li>Pour chaque produit que vous soumettez, on vous demandera d’indiquer à quelle version du <i>Règlement sur les produits dangereux</i> (RPD) la FDS et/ou l’étiquette s’aligne. Si, après avoir présenté votre 
 					demande, vous passez à l’utilisation d’une FDS et/ou d’une étiquette qui s’aligne avec le <a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/">RPD modifié</a>, veuillez en aviser Santé Canada et nous fournir une copie mise à jour de votre FDS et/ou de 
 					votre étiquette. Veuillez consulter notre <a href="https://www.canada.ca/en/health-canada/services/environmental-workplace-health/occupational-health-safety/workplace-hazardous-materials-information-system/amendments-hazardous-products-regulations.html" target="_blank">page Web SIMDUT sur les modifications au RPD et la période de transition.</a>
 				</li>
@@ -680,7 +680,7 @@
 									<div class="col-md-6 pull-left">
 										<div class="form-group">
 											<label for="contact_address_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Adresse (num&eacute;ro et rue)</span>
-							<strong class="required">(obligatoire)</label>
+							<strong class="required">(obligatoire)</strong></label>
 											<textarea class="form-control word-wrap" data-msd-elastic
 												id="contact_address_{{$parent.$index}}_{{$index}}" name="contact_address_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.address" rows="1" required
@@ -823,7 +823,7 @@
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-								<p>à S’ils ne correspondent pas aux renseignements ci-dessus, veuillez fournir tous les renseignements pertinents sur le fournisseur ou l’employeur canadien dans les champs ci-dessous (y compris les importateurs canadiens de ce produit).</p>
+								<p>S’ils ne correspondent pas aux renseignements ci-dessus, veuillez fournir tous les renseignements pertinents sur le fournisseur ou l’employeur canadien dans les champs ci-dessous (y compris les importateurs canadiens de ce produit).</p>
 							</div>
 						</div>
 						<div class="row">
@@ -914,7 +914,7 @@
 										<div class="col-md-12">
 											<div class="form-group">
 					 							<fieldset class="chkbxrdio-grp">
-													<legend class="required"><span class="field-name ">La FDS et/ou l'étiquette du produit est conforme aux exigences du: </span><strong class="required">(obligatoire)</strong></legend> 								
+													<legend class="required"><span class="field-name ">La FDS et/ou l’étiquette du produit est conforme aux exigences de: </span><strong class="required">(obligatoire)</strong></legend> 								
 													<div class="col-md-12" style="line-height:23px;">
 													<label data-ng-if="claim.lkpHPRId == '679954'">
 														<input type="radio"
@@ -925,7 +925,7 @@
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															checked
 														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">Former HPR</a> 
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/20200318/p1tt3xt3.html" target="_blank">La version antérieur du RPD</a> 
 													</label>
 													<label data-ng-if="claim.lkpHPRId != '679954'">
 														<input type="radio"
@@ -935,7 +935,7 @@
 															value="679954"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 														 >
-														<a href="https://laws-lois.justice.gc.ca/fra/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">Former HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/regulations/SOR-2015-17/20200318/P1TT3xt3.html" target="_blank">La version antérieur du RPD</a>
 													</label>
 													</div>
 													<div class="col-md-12" style="line-height:23px;">
@@ -947,7 +947,7 @@
 															value="679955" checked
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
 													</label>
 													<label data-ng-if="claim.lkpHPRId != '679955'">
 														<input type="radio"
@@ -957,7 +957,7 @@
 															value="679955"
 															onchange="angular.element(document.getElementById('submission_acknowledge')).scope().toggleClaimRadio('lkpHPRId', $(this), value)"
 															>
-														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Amended HPR</a>
+														<a href="https://laws-lois.justice.gc.ca/fra/reglements/DORS-2015-17/" target="_blank">Le RPD modifié</a>
 													</label>
 													</div>
 												</fieldset>
@@ -1494,7 +1494,7 @@
 																	</li>
 																	<ol style="list-style-type: circle;">
 																		<li>La valeur exacte de la concentration, saisie dans le champ pourcentage de concentration nominale; </li>
-																		ou
+																		<b>ou</b>
 																		<li>La plage de concentration réelle, entrée dans le champ % de concentration inférieur et le champ % de concentration supérieur.</li>
 																	</ol>
 																	
