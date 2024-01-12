@@ -645,7 +645,8 @@
 					<li data-ng-repeat="claim in claims.claim track by $index" data-ng-finish-render-claim>
 						<details open="open">
 						<summary id="claim_{{$index+1}}">Demande {{$index + 1}}</summary>
-						<!-- Added Contacts -->
+					<div class="panel panel-body">
+							<!-- Added Contacts -->
 						<div data-ng-if="claim.contacts.contact.length > 0 " >
 							<div data-ng-repeat="contact in claim.contacts.contact" data-ng-class="{'lightgrey': $cntctIdx % 2 == 0}" data-on-finish-render-contacts>
 								<div id="contacts_{{$cntctIdx}}">
@@ -655,9 +656,10 @@
 								<div class="row">
 									<div class="col-md-6">
 										<div class="form-group">
-											<label for="contact_businessName_{{$parent.$index}}_{{$index}}" class="required"><span
-												class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations)
-								<strong class="required">(obligatoire)</strong></label>
+											<label for="contact_businessName_{{$parent.$index}}_{{$index}}" class="required">
+												<span class="field-name">Nom de l'entreprise</span> (d&eacute;nomination sociale officielle – pas d'abr&eacute;viations)
+												<strong class="required">(obligatoire)</strong>
+											</label>
 											<textarea class="form-control word-wrap hidden-print" data-msd-elastic
 												id="contact_businessName_{{$parent.$index}}_{{$index}}" name="contact_businessName_{{$parent.$index}}_{{$index}}"
 												data-ng-model="ontact.organizationName" required
@@ -680,7 +682,7 @@
 									<div class="col-md-6 pull-left">
 										<div class="form-group">
 											<label for="contact_address_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Adresse (num&eacute;ro et rue)</span>
-							<strong class="required">(obligatoire)</strong></label>
+												<strong class="required">(obligatoire)</strong></label>
 											<textarea class="form-control word-wrap" data-msd-elastic
 												id="contact_address_{{$parent.$index}}_{{$index}}" name="contact_address_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.address" rows="1" required
@@ -691,7 +693,7 @@
 									<div class="col-md-6">
 										<div class="form-group">
 											<label for="contact_city_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">Ville</span>
-							<strong class="required">(obligatoire)</strong></label>
+												<strong class="required">(obligatoire)</strong></label>
 											<textarea class="form-control word-wrap"
 												id="contact_city_{{$parent.$index}}_{{$index}}" name="contact_city_{{$parent.$index}}_{{$cntctIdx}}" required
 												data-ng-model="contact.city" rows="1" cols="60"
@@ -749,7 +751,7 @@
 										</div>
 										<div data-ng-if="contact.lstCountry=='United States'" class="form-group">
 											<label for="contact_lstState_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">État</span>
-						<strong class="required">(obligatoire)</strong></label>
+												<strong class="required">(obligatoire)</strong></label>
 											<select class="form-control" id="contact_lstState_{{$parent.$index}}_{{$index}}" size="1"
 												name="contact_lstState_{{$parent.$index}}_{{$index}}" data-ng-model="contact.lstState" required
 												data-ng-change="populateObjectProperty('contact.lstState', 'contact.provinceRegion')">
@@ -759,7 +761,7 @@
 										</div>
 										<div data-ng-if="contact.lstCountry=='Autre'" class="form-group">
 											<label for="contact_region_{{$parent.$index}}_{{$index}}" class="required"><span class="field-name">R&eacute;gion</span>
-							<strong class="required">(obligatoire)</strong></label>
+												<strong class="required">(obligatoire)</strong></label>
 											<textarea class="form-control word-wrap"
 												id="contact_region_{{$parent.$index}}_{{$index}}" name="contact_region_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.region" required
@@ -782,7 +784,8 @@
 										</div>
 									</div>
 						            <div class="col-md-6">
-						                <div class="form-group"><label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Titre du poste</span></label>
+						                <div class="form-group">
+											<label for="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}"><span class="field-name">Titre du poste</span></label>
 						                      <textarea class="form-control word-wrap hidden-print" msd-elastic id="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" name="contact_titleWithinOrganization_{{$parent.$index}}_{{$index}}" data-ng-model="contact.titleWithinOrganization" 
 						                                placeholder="Titre du poste" rows="1" cols="60" maxlength="50" data-ng-change="copyText(contact.titleWithinOrganization, 'contact_titleWithinOrganization')">
 						                      </textarea>
@@ -803,8 +806,8 @@
 									<div class="col-md-6 pull-right">
 										<div class="form-group">
 											<label for="contact_telephoneNumber_{{$parent.$index}}_{{$index}}" class="required"><span
-												class="field-name">Num&eacute;ro de t&eacute;l&eacute;phone</span> (inclure l'indicatif r&eacute;gional) (ex. 999-999-9999) <strong
-								class="required">(obligatoire)</strong></label> 
+												class="field-name">Num&eacute;ro de t&eacute;l&eacute;phone</span> (inclure l'indicatif r&eacute;gional) (ex. 999-999-9999) 
+												<strong class="required">(obligatoire)</strong></label>
 											<input class="form-control phoneValidationRequired" type="tel" required
 												id="contact_telephoneNumber_{{$parent.$index}}_{{$index}}" name="contact_telephoneNumber_{{$parent.$index}}_{{$index}}"
 												data-ng-model="contact.telephoneNumber"
@@ -818,7 +821,7 @@
 									aria-controls="mid-screen" class="btn btn-sm btn-danger overlay-lnk" role="button">
 										Enlever personne-ressource # {{$index + 1}}
 								</button>
-							</div>
+								</div>
 							</div>
 						</div>
 						<div class="row">
@@ -1044,7 +1047,7 @@
 											<div class="row col-md-9" data-ng-if="claim.product.otherProducts.otherProduct.length < 150">
 												<button type="button" data-ng-disabled="isAutoFill"
 													id="otherProduct_addAnotherName_{{$index}}"
-													class="btn btn-lg btn-primary pull-left"
+													class="btn btn-sm btn-primary pull-left"
 													data-ng-click="addOtherProduct($index)">Ajouter un autre Identifiant</button>
 											</div>
 										</div>
@@ -1053,8 +1056,9 @@
 									<div class="row">
 										<div class="col-sm-10">
 											<div class="form-group">
+												<br>
 												<label for="product_productDescription_{{$index}}"><span
-													class="field-name">Description du produit (1500 caractères maximum)</span> (par exemple : couleur, emballage, avertissement ou mises en garde sur l’étiquette)
+													class="field-name">Description du produit</span><span style="font-weight: 400;"> (1500 caractères maximum) (par exemple : couleur, emballage, avertissement ou mises en garde sur l’étiquette)</span>
 													</label><br>
 												<textarea class="form-control word-wrap hidden-print" id="product_productDescription_{{$index}}"
 													name="product_productDescription_{{$index}}" data-msd-elastic
@@ -1631,6 +1635,7 @@
 									Enlever demande # {{$index + 1}}
 							</button>
 						</div>
+					</div>
 					</div>
 						</details>
 					</li>
